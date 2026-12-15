@@ -1,0 +1,29 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/img"
+public_folder: "/assets/img"
+
+collections:
+  - name: "cursos"
+    label: "Cursos"
+    folder: "docs"
+    create: true
+    slug: "{{cursoId}}"
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+      - { label: "Descripción", name: "descripcion", widget: "text" }
+      - { label: "Facultad", name: "facultad", widget: "string" }
+      - { label: "Nivel", name: "nivel", widget: "string" }
+      - { label: "Curso ID", name: "cursoId", widget: "string" }
+      - { label: "Estado", name: "status", widget: "string", default: "draft" }
+      - { label: "Versión", name: "version", widget: "string", default: "1.0.0" }
+      - { label: "Ruta config", name: "rutaConfig", widget: "string" }
+      - { label: "Color", name: "color", widget: "string" }
+      - { label: "HTML disponible", name: "htmlDisponible", widget: "boolean" }
+      - { label: "Módulos", name: "modulos", widget: "number" }
+      - { label: "Total lecciones", name: "leccionesTotales", widget: "number" }
+      - { label: "Proyectos", name: "proyectos", widget: "number" }
+      - { label: "Ficha académica", name: "fichaAcademica", widget: "string" }
