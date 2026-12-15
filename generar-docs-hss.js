@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Análisis de un proceso cognitivo — descripción detallada de un proceso cognitivo con evidencia de investigación.",
     bibliografia: ["Sternberg (2011) Cognitive Psychology", "Matlin (2012) Cognitive Psychology"],
     departamento: "HSS-PSY",
-    descripcionDept: "Psicología Cognitiva"],
+    descripcionDept: "Psicología Cognitiva",
   "hss-psy-003": {
     prerrequisitos: ["HSS-PSY-001 (obligatorio)"],
     objetivos: ["Aplicar teorías del aprendizaje", "Diferenciar condicionamiento clásico y operante", "Entender aprendizaje social", "Aplicar motivación al aprendizaje"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Plan de intervención de aprendizaje — diseño de una estrategia de aprendizaje basada en teorías psicológicas para un contexto educativo.",
     bibliografia: ["Ormrod (2019) Human Learning", "Schunk (2019) Learning Theories: An Educational Perspective"],
     departamento: "HSS-PSY",
-    descripcionDept: "Psicología del Aprendizaje"],
+    descripcionDept: "Psicología del Aprendizaje",
   "hss-psy-004": {
     prerrequisitos: ["HSS-PSY-001 (obligatorio)", "BIO-007 (obligatorio)"],
     objetivos: ["Entender relación cerebro-conducta", "Describir funciones cerebrales", "Entender neuropsicología de memoria y lenguaje", "Conocer funciones ejecutivas", "Conocer evaluación neuropsicológica básica"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Informe de caso neuropsicológico — análisis de un caso (real o simulado) con correlación cerebro-conducta.",
     bibliografia: ["Kolb (2015) Fundamentals of Human Neuropsychology", "Pinel (2018) Biopsychology"],
     departamento: "HSS-PSY",
-    descripcionDept: "Neuropsicología"],
+    descripcionDept: "Neuropsicología",
   "hss-psy-005": {
     prerrequisitos: ["HSS-PSY-001 (obligatorio)"],
     objetivos: ["Entender pensamiento e influencia social", "Analizar relaciones sociales", "Comprender prejuicios y discriminación", "Estudiar grupos y actitudes", "Aplicar persuasión"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Análisis de un fenómeno social — aplicación de conceptos de psicología social a un evento o fenómeno social real.",
     bibliografia: ["Aronson (2018) The Social Animal", "Myers (2018) Social Psychology"],
     departamento: "HSS-PSY",
-    descripcionDept: "Psicología Social"],
+    descripcionDept: "Psicología Social",
   "hss-psy-006": {
     prerrequisitos: ["HSS-PSY-001 (obligatorio)", "BUS-ADM-001 (obligatorio)"],
     objetivos: ["Aplicar psicología organizacional", "Entender selección y entrenamiento de personal", "Evaluar desempeño", "Motivar empleados", "Entender liderazgo y clima organizacional"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Plan de mejora de clima organizacional — diagnóstico y propuesta de intervención para una organización real o simulada.",
     bibliografia: ["Jex (2017) Organizational Psychology", "Spector (2012) Industrial and Organizational Psychology"],
     departamento: "HSS-PSY",
-    descripcionDept: "Psicología Organizacional"],
+    descripcionDept: "Psicología Organizacional",
   "hss-soc-002": {
     prerrequisitos: ["HSS-PSY-005 (obligatorio)"],
     objetivos: ["Aplicar teorías de psicología social moderna", "Entender identidad social", "Analizar estereotipos y prejuicios", "Gestionar dinámicas grupales", "Resolver conflictos"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Intervención en un conflicto grupal — diseño e implementación de una estrategia de resolución de conflictos basada en teoría de la psicología social.",
     bibliografia: ["Hewstone (2015) Social Psychology: An Introduction", "Brown (2000) Group Processes: Dynamics within and Between Groups"],
     departamento: "HSS-SOC",
-    descripcionDept: "Psicología Social Avanzada"],
+    descripcionDept: "Psicología Social Avanzada",
   "hss-soc-003": {
     prerrequisitos: ["HSS-PSY-005 (obligatorio)", "BUS-ADM-001 (obligatorio)"],
     objetivos: ["Aplicar psicología social a organizaciones", "Entender cultura organizacional", "Analizar liderazgo social", "Gestionar cambio organizacional", "Mejorar comunicación organizacional"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Diagnóstico de cultura organizacional — evaluación de la cultura de una organización con recomendaciones de mejora.",
     bibliografia: ["Schein (2010) Organizational Culture and Leadership", "Hatch (2018) Organization Theory"],
     departamento: "HSS-SOC",
-    descripcionDept: "Psicología Social en Organizaciones"],
+    descripcionDept: "Psicología Social en Organizaciones",
   "hss-pol-002": {
     prerrequisitos: ["HSS-POL-001 (obligatorio)"],
     objetivos: ["Entender sistema internacional", "Aplicar teorías de relaciones internacionales", "Analizar poder y seguridad", "Entender organizaciones internacionales", "Analizar conflictos y cooperación"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Análisis de un conflicto internacional — estudio de un conflicto contemporáneo con teorías de relaciones internacionales.",
     bibliografia: ["Baylis (2017) The Globalization of World Politics", "Goldstein (2018) International Relations"],
     departamento: "HSS-POL",
-    descripcionDept: "Relaciones Internacionales"],
+    descripcionDept: "Relaciones Internacionales",
   "hss-com-001": {
     prerrequisitos: ["HSS-SOC-001 (obligatorio)"],
     objetivos: ["Entender procesos de comunicación", "Analizar medios de comunicación", "Comprender opinión pública", "Estudiar comunicación de masas", "Entender efectos de los medios"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Análisis de un medio de comunicación — estudio de un medio (periódico, televisión, red social) con conceptos de comunicación social.",
     bibliografia: ["McQuail (2010) McQuail's Mass Communication Theory", "Baran (2019) Introduction to Mass Communication"],
     departamento: "HSS-COM",
-    descripcionDept: "Comunicación Social"],
+    descripcionDept: "Comunicación Social",
   "hss-edu-001": {
     prerrequisitos: ["HSS-PSY-003 (obligatorio)"],
     objetivos: ["Entender fundamentos de la educación", "Aplicar teorías del aprendizaje educativo", "Diseñar instrucción", "Evaluar aprendizajes", "Gestionar aulas", "Promover inclusión"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Plan de clase completo — diseño de una unidad de enseñanza con objetivos, actividades y evaluación.",
     bibliografia: ["Woolfolk (2019) Educational Psychology", "Bruner (1996) The Culture of Education"],
     departamento: "HSS-EDU",
-    descripcionDept: "Educación y Pedagogía"],
+    descripcionDept: "Educación y Pedagogía",
   "hss-edu-002": {
     prerrequisitos: ["HSS-SOC-001 (obligatorio)", "MAT-STA-001 (obligatorio)"],
     objetivos: ["Diseñar investigaciones sociales", "Recolectar datos cualitativos y cuantitativos", "Analizar datos", "Aplicar ética en investigación", "Reportar resultados"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Proyecto de investigación social — diseño y ejecución de un mini-estudio de investigación con reporte de resultados.",
     bibliografia: ["Neuman (2019) Social Research Methods", "Creswell (2014) Research Design: Qualitative, Quantitative, and Mixed Methods Approaches"],
     departamento: "HSS-EDU",
-    descripcionDept: "Investigación Social"],
+    descripcionDept: "Investigación Social",
   "hss-edu-003": {
     prerrequisitos: ["HSS-EDU-002 (obligatorio)"],
     objetivos: ["Aplicar métodos cuantitativos y cualitativos", "Diseñar estudios de métodos mixtos", "Integrar datos de diferentes tipos"],
@@ -117,7 +117,8 @@ const infoExtra = {
     proyecto: "Estudio de métodos mixtos — diseño de un estudio que combine métodos cuantitativos y cualitativos con integración de resultados.",
     bibliografia: ["Creswell (2014) Research Design", "Bryman (2016) Social Research Methods"],
     departamento: "HSS-EDU",
-    descripcionDept: "Métodos Cuantitativos y Cualitativos"]
+    descripcionDept: "Métodos Cuantitativos y Cualitativos"
+  }
 };
 
 // Contar módulos y lecciones para cada curso
@@ -262,4 +263,6 @@ console.log("\n==========================================");
 console.log("Generación de fichas HSS completada");
 console.log("==========================================");
 console.log("Total: " + cursos.length + " docs generados en " + docsDir);
+
+
 

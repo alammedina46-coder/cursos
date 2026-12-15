@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de agricultura con análisis de un sistema productivo y propuesta de mejoras.",
     bibliografia: ["FAO (2021) La situación de la agricultura y la alimentación en el mundo", "Altieri (2018) Agroecología: la ciencia de la agricultura sostenible", "Gliessman (2014) Agroecología: bases ecológicas para sistemas alimentarios sostenibles"],
     departamento: "AGR-GEN",
-    descripcionDept: "Agricultura y Ciencias Alimentarias"],
+    descripcionDept: "Agricultura y Ciencias Alimentarias",
   "agr-002": {
     prerrequisitos: ["AGR-001 (recomendado)"],
     objetivos: ["Dominar técnicas de producción de cultivos", "Aplicar fertilización y riego adecuados", "Controlar plagas y enfermedades", "Realizar cosecha y postcosecha"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Plan de producción de un cultivo agrícola con calendario, fertilización, riego y cosecha.",
     bibliografia: ["FAO (2020) Producción de cultivos", "López (2015) Producción de cultivos agrícolas", "Huxley (2016) Crop Production"],
     departamento: "AGR-CULT",
-    descripcionDept: "Producción de Cultivos"],
+    descripcionDept: "Producción de Cultivos",
   "agr-003": {
     prerrequisitos: ["AGR-001 (obligatorio)"],
     objetivos: ["Entender formación y propiedades del suelo", "Clasificar suelos agrícolas", "Evaluar fertilidad del suelo", "Aplicar conservación del suelo"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Estudio de suelos de un área agrícola con análisis de laboratorio y plan de conservación.",
     bibliografia: ["Brady (2017) The Nature and Properties of Soils", "Díaz (2014) Ciencia del Suelo", "FAO (2015) Estado de los recursos del suelo en el mundo"],
     departamento: "AGR-SUELO",
-    descripcionDept: "Ciencia del Suelo"],
+    descripcionDept: "Ciencia del Suelo",
   "agr-004": {
     prerrequisitos: ["AGR-001 (obligatorio)", "AGR-003 (recomendado)"],
     objetivos: ["Entender nutrición y reproducción animal", "Manejar producción pecuaria", "Aplicar sanidad y bienestar animal", "Producir carne, leche y huevos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Plan de producción pecuaria para una especie con nutrición, reproducción y sanidad.",
     bibliografia: ["NRC (2007) Nutrient Requirements of Animals", "FAO (2018) Producción animal sostenible", "Church (2001) Livestock Feeds and Feeding"],
     departamento: "AGR-PEC",
-    descripcionDept: "Producción Animal"],
+    descripcionDept: "Producción Animal",
   "agr-005": {
     prerrequisitos: ["AGR-001 (obligatorio)", "AGR-003 (recomendado)"],
     objetivos: ["Identificar enfermedades de plantas", "Diagnosticar patógenos", "Aplicar control integrado de plagas", "Manejar sanidad vegetal"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Diagnóstico fitosanitario de un cultivo con plan de manejo integrado de plagas y enfermedades.",
     bibliografia: ["Agrios (2005) Plant Pathology", "FAO (2019) Manejo integrado de plagas", "Strange (2003) Plant Diseases"],
     departamento: "AGR-FITO",
-    descripcionDept: "Fitopatología"],
+    descripcionDept: "Fitopatología",
   "agr-006": {
     prerrequisitos: ["AGR-001 (obligatorio)", "AGR-002 (recomendado)"],
     objetivos: ["Identificar peligros alimentarios", "Aplicar buenas prácticas de manufactura", "Implantar sistema HACCP", "Garantizar trazabilidad de alimentos"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Plan HACCP para un producto o proceso alimentario con análisis de peligros y puntos críticos.",
     bibliografia: ["Codex Alimentarius (2020) Principios del HACCP", "FDA (2020) Food Safety Modernization Act", "Mortimore (2013) HACCP: A Practical Approach"],
     departamento: "AGR-INNOC",
-    descripcionDept: "Seguridad e Inocuidad Alimentaria"],
+    descripcionDept: "Seguridad e Inocuidad Alimentaria",
   "agr-007": {
     prerrequisitos: ["AGR-001 (obligatorio)", "AGR-002 (recomendado)", "AGR-003 (recomendado)"],
     objetivos: ["Entender principios de agroecología", "Aplicar agricultura sostenible", "Producir orgánicamente", "Diseñar sistemas resilientes"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Diseño de un sistema agroecológico o granja sostenible con componentes integrados.",
     bibliografia: ["Altieri (2018) Agroecología", "Gliessman (2014) Agroecology", "FAO (2018) Agricultura sostenible"],
     departamento: "AGR-SOST",
-    descripcionDept: "Agricultura Sostenible y Agroecología"],
+    descripcionDept: "Agricultura Sostenible y Agroecología",
   "agr-008": {
     prerrequisitos: ["AGR-001 (obligatorio)", "AGR-006 (recomendado)"],
     objetivos: ["Entender procesamiento de alimentos", "Aplicar métodos de conservación", "Desarrollar productos alimenticios", "Controlar calidad y vida útil"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Desarrollo de un producto alimenticio con procesamiento, envasado y evaluación sensorial.",
     bibliografia: ["Fellows (2016) Food Processing Technology", "Potter (2012) Food Science", "IFT (2020) Food Technology"],
     departamento: "AGR-ALIM",
-    descripcionDept: "Tecnología de Alimentos"],
+    descripcionDept: "Tecnología de Alimentos",
   "agr-009": {
     prerrequisitos: ["AGR-002 (obligatorio)", "AGR-006 (recomendado)", "AGR-007 (recomendado)"],
     objetivos: ["Desarrollar proyecto agroalimentario integral", "Integrar investigación, diseño y documentación", "Elaborar memoria técnica y de financiamiento", "Presentar proyecto públicamente"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto agroalimentario integrador con memoria, documentación y defensa pública.",
     bibliografia: ["FAO (2020) Desarrollo de proyectos agroalimentarios", "Spector (2006) Architectural Research Methods", "Dörnyei (2007) Research Methods"],
     departamento: "AGR-PROY",
-    descripcionDept: "Proyecto Agroalimentario Integrador"],
+    descripcionDept: "Proyecto Agroalimentario Integrador",
   "agr-010": {
     prerrequisitos: ["AGR-009 (obligatorio)"],
     objetivos: ["Realizar investigación agrícola de nivel superior", "Producir tesis de ciencias agrícolas", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de ciencias agrícolas con investigación, análisis, memoria y defensa pública.",
     bibliografia: ["Creswell (2014) Research Design", "Yin (2018) Case Study Research", "FAO (2019) Investigación agrícola"],
     departamento: "AGR-TESIS",
-    descripcionDept: "Tesis de Ciencias Agrícolas"]
+    descripcionDept: "Tesis de Ciencias Agrícolas"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,5 +169,7 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas AGR generadas`);
+
+
 
 

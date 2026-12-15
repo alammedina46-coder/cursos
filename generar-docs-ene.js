@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Análisis de potencial de energías renovables en una región",
     bibliografia: ["Twidell, J. - Renewable Energy Resources", "Duffie, J.A. - Solar Engineering of Thermal Processes"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-002": {
     prerrequisitos: ["ENE-001 recomendado"],
     objetivos: ["Diseñar sistemas fotovoltaicos", "Instalar paneles solares", "Mantener sistemas FV"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Diseño de instalación solar fotovoltaica para vivienda",
     bibliografia: ["Dunlop, J. - Photovoltaic Systems", "Markvart, T. - Solar Electricity"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-003": {
     prerrequisitos: ["ENE-001 recomendado"],
     objetivos: ["Evaluar recurso eólico", "Diseñar parques eólicos", "Integrar energía eólica a red"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estudio de viabilidad de parque eólico",
     bibliografia: ["Hansen, A.D. - Wind Energy", "Manwell, J.F. - Wind Energy Explained"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-004": {
     prerrequisitos: ["ENE-002 recomendado"],
     objetivos: ["Conocer tecnologías de almacenamiento", "Diseñar sistemas de baterías", "Gestionar almacenamiento de energía"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Sistema de almacenamiento con baterías para energía solar",
     bibliografia: ["Linden, D. - Handbook of Batteries", "Boyle, G. - Energy Storage Systems"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-005": {
     prerrequisitos: ["ENE-004 recomendado"],
     objetivos: ["Producir hidrógeno verde", "Operar pilas de combustible", "Aplicar hidrógeno en transporte"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Sistema de producción y uso de hidrógeno verde",
     bibliografia: ["Barbir, F. - PEM Electrolyzer for Hydrogen Production", "Larminie, J. - Fuel Cell Systems Explained"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-006": {
     prerrequisitos: ["ENE-001 recomendado"],
     objetivos: ["Identificar tipos de biomasa", "Aplicar procesos de conversión", "Evaluar sostenibilidad de biocombustibles"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Planta de producción de biocombustibles",
     bibliografia: ["Klass, D.L. - Biomass for Renewable Energy, Fuels, and Chemicals", "Ayhan, D. - Biofuels"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-007": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Realizar auditorías energéticas", "Aplicar eficiencia en edificios", "Implementar iluminación eficiente"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Auditoría energética de un edificio",
     bibliografia: ["Turner, W.C. - Energy Management Handbook", "Thumann, A. - Plant Engineers and Managers Guide to Energy Conservation"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-008": {
     prerrequisitos: ["ENE-002 recomendado"],
     objetivos: ["Diseñar microredes", "Gestionar generación distribuida", "Aplicar gestión de demanda"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Diseño de microred para comunidad rural",
     bibliografia: ["Hatziargyriou, N. - Microgrids", "Lasseter, R.H. - Microgrids"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-009": {
     prerrequisitos: ["ENE-001 recomendado"],
     objetivos: ["Evaluar recurso geotérmico", "Diseñar centrales geotérmicas", "Aplicar bombas de calor geotérmicas"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estudio de viabilidad geotérmica",
     bibliografia: ["DiPippo, R. - Geothermal Power Plants", "Lund, J.W. - Geothermal Energy"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"],
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad",
   "ene-010": {
     prerrequisitos: ["ENE-002, ENE-007 recomendados"],
     objetivos: ["Aplicar política energética", "Planificar transición energética", "Gestionar financiación verde"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Hoja de ruta de transición energética para una ciudad",
     bibliografia: ["Sovacool, B.K. - The Routledge Handbook of Energy Policy", "Kozloff, K. - Energy Policy"],
     departamento: "ENE — Energías Renovables",
-    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"]
+    descripcionDept: "Departamento de Energías Renovables y Sostenibilidad"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad ENE`);
+
+
 

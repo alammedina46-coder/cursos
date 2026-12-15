@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Análisis forense de tráfico de red — captura y análisis de paquetes con identificación de actividad sospechosa.",
     bibliografia: ["Sanders (2017) Practical Packet Analysis", "Bejtlich (2013) The Practice of Network Security Monitoring"],
     departamento: "SEC-GEN",
-    descripcionDept: "Redes y Seguridad de Redes"],
+    descripcionDept: "Redes y Seguridad de Redes",
   "sec-gen-003": {
     prerrequisitos: ["CSC-OPS-001 (recomendado)"],
     objetivos: ["Gestionar permisos y usuarios en Linux", "Configurar SSH", "Aplicar cortafuegos", "Hacer hardening básico", "Auditar logs"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Hardening de un servidor Linux — configuración segura de un servidor Linux básico.",
     bibliografia: ["Donald (2018) Linux Basics for Hackers", "Umbach (2017) Linux Hardening in Hostile Networks"],
     departamento: "SEC-GEN",
-    descripcionDept: "Sistemas de Seguridad"],
+    descripcionDept: "Sistemas de Seguridad",
   "sec-gen-004": {
     prerrequisitos: ["MAT-ALG-002", "MAT-NUM-001 (recomendado)"],
     objetivos: ["Entender criptografía simétrica y asimétrica", "Usar funciones hash y firmas digitales", "Entender PKI", "Configurar TLS/SSL"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Sistema de cifrado de archivos — implementación de cifrado simétrico y asimétrico para protección de archivos.",
     bibliografia: ["Stallings (2017) Cryptography and Network Security", "Paar (2010) Understanding Cryptography"],
     departamento: "SEC-GEN",
-    descripcionDept: "Criptografía"],
+    descripcionDept: "Criptografía",
   "sec-gen-005": {
     prerrequisitos: ["SEC-GEN-003 (obligatorio)", "CSC-OPS-001 (obligatorio)"],
     objetivos: ["Asegurar sistemas operativos Windows y Linux", "Gestionar control de acceso", "Aplicar políticas de seguridad", "Usar herramientas EDR"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Endurecimiento de endpoints corporativos — configuración de seguridad para estaciones de trabajo y servidores.",
     bibliografia: ["Yokota (2020) Windows Security Monitoring", "Dusik (2018) Linux Hardening in Hostile Networks"],
     departamento: "SEC-GEN",
-    descripcionDept: "Seguridad de Sistemas Operativos"],
+    descripcionDept: "Seguridad de Sistemas Operativos",
   "sec-gen-006": {
     prerrequisitos: ["SEC-GEN-002 (obligatorio)"],
     objetivos: ["Configurar firewalls", "Usar IDS/IPS", "Implementar VPN", "Segmentar redes", "Escanear vulnerabilidades de red"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Diseño de red segura para una empresa — arquitectura de red con firewalls, DMZ y segmentación.",
     bibliografia: ["Wasserman (2014) Network Security: A Beginner's Guide", "Foster (2014) Network Security Assessment"],
     departamento: "SEC-GEN",
-    descripcionDept: "Seguridad de Redes"],
+    descripcionDept: "Seguridad de Redes",
   "sec-gen-007": {
     prerrequisitos: ["SEC-GEN-006 (obligatorio)"],
     objetivos: ["Realizar hacking ético siguiendo metodología", "Usar herramientas de reconocimiento y explotación", "Escribir reportes de seguridad", "Respetar marcos legales"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Test de penetración autorizado a una aplicación de prueba — pentest completo en entorno de laboratorio.",
     bibliografia: ["Engebretson (2013) The Basics of Hacking and Penetration Testing", "Patrick (2013) Penetration Testing: A Hands-On Introduction to Hacking"],
     departamento: "SEC-GEN",
-    descripcionDept: "Ethical Hacking"],
+    descripcionDept: "Ethical Hacking",
   "sec-gen-008": {
     prerrequisitos: ["SEC-GEN-007 (obligatorio)"],
     objetivos: ["Realizar pentesting avanzado", "Escalar privilegios", "Moverse lateralmente", "Aplicar ingeniería social", "Escribir reportes ejecutivos"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Pentest completo a una infraestructura simulada — prueba de penetración integral con reporte ejecutivo.",
     bibliografia: ["Whitaker (2014) Penetration Testing: A Hands-On Introduction to Hacking", "OWASP (2023) OWASP Testing Guide"],
     departamento: "SEC-GEN",
-    descripcionDept: "Pentesting"],
+    descripcionDept: "Pentesting",
   "sec-gen-009": {
     prerrequisitos: ["SEC-GEN-003 (obligatorio)", "CSC-PRO-002 (obligatorio)"],
     objetivos: ["Analizar malware estática y dinámicamente", "Hacer ingeniería inversa básica", "Usar sandboxing", "Detectar malware", "Responder incidentes"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Análisis de una muestra de malware — análisis completo de una muestra en entorno aislado.",
     bibliografia: ["Sikorski (2012) Practical Malware Analysis", "Honan (2015) The Art of Memory Forensics"],
     departamento: "SEC-GEN",
-    descripcionDept: "Análisis de Malware"],
+    descripcionDept: "Análisis de Malware",
   "sec-gen-010": {
     prerrequisitos: ["SEC-GEN-003 (obligatorio)"],
     objetivos: ["Adquirir evidencia digital", "Mantener cadena de custodia", "Analizar sistemas de archivos", "Recuperar archivos", "Hacer forense de memoria y red"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Investigación forense simulada — adquisición y análisis de evidencia digital en un escenario simulado.",
     bibliografia: ["Carrier (2005) File System Forensic Analysis", "Kent (2006) Guide to Integrating Forensic Techniques into Incident Response"],
     departamento: "SEC-GEN",
-    descripcionDept: "Forense Digital"],
+    descripcionDept: "Forense Digital",
   "sec-gen-011": {
     prerrequisitos: ["SEC-GEN-006 (obligatorio)", "SEC-GEN-010 (obligatorio)"],
     objetivos: ["Operar un SOC", "Usar SIEM", "Hacer threat hunting", "Responder incidentes", "Usar inteligencia de amenazas", "Crear playbooks"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Operación de SOC simulada — detección y respuesta a incidentes en un entorno de laboratorio.",
     bibliografia: ["Ondrej (2019) The Practice of Network Security Monitoring", "Scarfone (2012) Guide to Security Information and Event Management"],
     departamento: "SEC-GEN",
-    descripcionDept: "SOC y Blue Team"],
+    descripcionDept: "SOC y Blue Team",
   "sec-gen-012": {
     prerrequisitos: ["SEC-GEN-008 (obligatorio)"],
     objetivos: ["Realizar operaciones de Red Team", "Usar frameworks MITRE ATT&CK", "Simular adversarios", "Hacer ejercicios de equipo púrpura"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Ejercicio de Red Team autorizado — simulación de ataque con reporte de hallazgos y recomendaciones.",
     bibliografia: ["Weaver (2020) Red Team Development and Operations", "Mitre (2023) MITRE ATT&CK Framework"],
     departamento: "SEC-GEN",
-    descripcionDept: "Red Team"],
+    descripcionDept: "Red Team",
   "sec-gen-013": {
     prerrequisitos: ["SEC-GEN-011 (obligatorio)"],
     objetivos: ["Implementar ciclo de respuesta a incidentes", "Preparar planes de respuesta", "Detectar y analizar incidentes", "Contener y erradicar amenazas", "Recuperar sistemas"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Plan de respuesta a incidentes para una empresa — documento completo con procedimientos y comunicación.",
     bibliografia: ["Tame (2016) Incident Response & Computer Forensics", "NIST (2012) Computer Security Incident Handling Guide"],
     departamento: "SEC-GEN",
-    descripcionDept: "Respuesta a Incidentes"],
+    descripcionDept: "Respuesta a Incidentes",
   "sec-gen-014": {
     prerrequisitos: ["SWE-DEV-003 (obligatorio)", "SEC-GEN-006 (obligatorio)"],
     objetivos: ["Asegurar entornos de nube", "Gestionar IAM en la nube", "Asegurar contenedores y almacenamiento", "Cumplir normativa en la nube"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Arquitectura de nube segura — diseño de entorno cloud con controles de seguridad.",
     bibliografia: ["NIST (2021) Cloud Computing Security", "CSA (2020) Cloud Controls Matrix"],
     departamento: "SEC-GEN",
-    descripcionDept: "Cloud Security"],
+    descripcionDept: "Cloud Security",
   "sec-gen-015": {
     prerrequisitos: ["SWE-DEV-004 (obligatorio)", "SEC-GEN-009 (obligatorio)"],
     objetivos: ["Integrar seguridad en pipelines de CI/CD", "Hacer escaneo de dependencias", "Aplicar SAST/DAST", "Asegurar contenedores en pipelines"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Pipeline DevSecOps completo — integración de seguridad en CI/CD con escaneo y análisis.",
     bibliografia: ["Hirsch (2021) DevSecOps: A Comprehensive Guide", "Stewart (2020) Practical DevSecOps"],
     departamento: "SEC-GEN",
-    descripcionDept: "DevSecOps"],
+    descripcionDept: "DevSecOps",
   "sec-gen-016": {
     prerrequisitos: ["SEC-GEN-001 (obligatorio)"],
     objetivos: ["Identificar activos", "Evaluar riesgos", "Crear matriz de riesgos", "Aplicar estrategias de mitigación", "Usar marcos de riesgo"],
@@ -144,7 +144,7 @@ const infoExtra = {
     proyecto: "Evaluación de riesgos de ciberseguridad para una PYME — matriz de riesgos y plan de mitigación.",
     bibliografia: ["NIST (2012) Guide for Conducting Risk Assessments", "ISO (2018) ISO 27005"],
     departamento: "SEC-GEN",
-    descripcionDept: "Gestión de Riesgos"],
+    descripcionDept: "Gestión de Riesgos",
   "sec-gen-017": {
     prerrequisitos: ["SEC-GEN-016 (obligatorio)"],
     objetivos: ["Implementar gobierno de TI", "Aplicar marcos de cumplimiento", "Hacer auditoría de seguridad", "Documentar controles", "Asegurar cumplimiento normativo"],
@@ -153,7 +153,7 @@ const infoExtra = {
     proyecto: "Plan de cumplimiento ISO 27001 — documento de alcances y controles para certificación.",
     bibliografia: ["ISO (2022) ISO/IEC 27001", "NIST (2020) NIST Cybersecurity Framework"],
     departamento: "SEC-GEN",
-    descripcionDept: "Gobierno y Cumplimiento"],
+    descripcionDept: "Gobierno y Cumplimiento",
   "sec-app-002": {
     prerrequisitos: ["SEC-APP-001 (obligatorio)"],
     objetivos: ["Identificar vulnerabilidades OWASP Top 10", "Explicar inyección SQL, XSS, CSRF", "Aplicar mitigaciones"],
@@ -162,7 +162,7 @@ const infoExtra = {
     proyecto: "Auditoría OWASP de una aplicación web — análisis de vulnerabilidades y reporte con mitigaciones.",
     bibliografia: ["OWASP (2023) OWASP Top 10", "Dafoulas (2021) Web Application Security"],
     departamento: "SEC-APP",
-    descripcionDept: "Seguridad de Aplicaciones Web"],
+    descripcionDept: "Seguridad de Aplicaciones Web",
   "sec-app-003": {
     prerrequisitos: ["SWE-BAC-004 (obligatorio)", "SEC-APP-001 (obligatorio)"],
     objetivos: ["Asegurar APIs", "Implementar autenticación y autorización", "Aplicar rate limiting", "Validar entrada", "Cifrar tráfico"],
@@ -171,7 +171,7 @@ const infoExtra = {
     proyecto: "API segura con autenticación y rate limiting — implementación de controles de seguridad en una API REST.",
     bibliografia: ["Richardson (2013) RESTful Web APIs", "OWASP (2023) OWASP API Security Top 10"],
     departamento: "SEC-APP",
-    descripcionDept: "Seguridad de APIs"],
+    descripcionDept: "Seguridad de APIs",
   "sec-app-004": {
     prerrequisitos: ["CSC-PRO-003 (obligatorio)"],
     objetivos: ["Aplicar principios de programación segura", "Validar entrada", "Manejar errores de forma segura", "Almacenar secretos", "Revisar código para vulnerabilidades"],
@@ -180,7 +180,7 @@ const infoExtra = {
     proyecto: "Revisión de código segura — análisis de una base de código para identificar y corregir vulnerabilidades.",
     bibliografia: ["Howard (2005) The Secure Coding Standard", "OWASP (2023) OWASP Secure Coding Practices"],
     departamento: "SEC-APP",
-    descripcionDept: "Secure Coding"],
+    descripcionDept: "Secure Coding",
   "sec-app-005": {
     prerrequisitos: ["SEC-APP-002 (obligatorio)", "SEC-APP-003 (obligatorio)"],
     objetivos: ["Auditar aplicaciones de software", "Hacer revisión de código y pruebas de penetración", "Documentar auditorías", "Comunicar hallazgos", "Gestionar remediación"],
@@ -189,7 +189,7 @@ const infoExtra = {
     proyecto: "Auditoría completa de una aplicación web — auditoría de seguridad con reporte y plan de remediación.",
     bibliografia: ["OWASP (2023) OWASP Testing Guide", "Mitre (2023) MITRE ATT&CK for Applications"],
     departamento: "SEC-APP",
-    descripcionDept: "Auditoría de Aplicaciones"],
+    descripcionDept: "Auditoría de Aplicaciones",
   "sec-ai-001": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "SEC-GEN-001 (obligatorio)"],
     objetivos: ["Entender ataques adversariales a IA", "Proteger modelos de envenenamiento", "Prevenir extracción de modelos", "Aplicar gobernanza de IA segura"],
@@ -198,7 +198,8 @@ const infoExtra = {
     proyecto: "Evaluación de seguridad de un modelo de ML — análisis de vulnerabilidades y propuestas de defensa.",
     bibliografia: ["Papernot (2018) Deep Learning: A Technical Overview", "Russell (2019) Human Compatible"],
     departamento: "SEC-AI",
-    descripcionDept: "Seguridad de IA"]
+    descripcionDept: "Seguridad de IA"
+  }
 };
 
 const CHECKLIST_ITEMS = [
@@ -365,4 +366,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\nTotal: ${generados} docs generados en docs/`);
+
+
 

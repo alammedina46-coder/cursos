@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de ciencia de materiales con análisis de un material y su relación estructura-propiedad.",
     bibliografía: ["Callister (2018) Ciencia e Ingeniería de los Materiales", "Askeland (2019) Ciencia e Ingeniería de los Materiales", "Ashby (2018) Materials Selection in Mechanical Design"],
     departamento: "MSC-GEN",
-    descripcionDept: "Introducción a la Ciencia de Materiales"],
+    descripcionDept: "Introducción a la Ciencia de Materiales",
   "msc-002": {
     prerrequisitos: ["MSC-001 (recomendado)"],
     objetivos: ["Dominar estructura de metales", "Aplicar diagramas de fase y tratamientos térmicos", "Conocer aleaciones y corrosión", "Diseñar proyectos con metales"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Componente metálico diseñado con selección de aleación, tratamiento térmico y análisis de propiedades.",
     bibliografía: ["Askeland (2019) The Science and Engineering of Materials", "Askeland (2017] Materials Science and Engineering", "Porter (2017] Phase Transformations in Metals"],
     departamento: "MSC-METALES",
-    descripcionDept: "Metales y Aleaciones"],
+    descripcionDept: "Metales y Aleaciones",
   "msc-003": {
     prerrequisitos: ["MSC-001 (obligatorio)", "MSC-002 (recomendado)"],
     objetivos: ["Entender estructura de cerámicas", "Aplicar procesamiento de cerámicas", "Conocer propiedades y aplicaciones", "Diseñar proyectos cerámicos"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Pieza cerámica funcional con procesamiento, sinterización y análisis de propiedades.",
     bibliografía: ["Richerson (2017] Modern Ceramic Engineering", "Kingery (2015] Introduction to Ceramics", "Barsoum (2019] Fundamentals of Ceramics"],
     departamento: "MSC-CERAM",
-    descripcionDept: "Cerámicas y Vidrios"],
+    descripcionDept: "Cerámicas y Vidrios",
   "msc-004": {
     prerrequisitos: ["MSC-001 (obligatorio)", "MSC-002 (recomendado)", "MSC-003 (recomendado)"],
     objetivos: ["Entender estructura de polímeros", "Identificar tipos de polímeros", "Diseñar materiales compuestos", "Producir proyectos poliméricos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Pieza de polímero o compuesto con selección de material, procesamiento y análisis de propiedades.",
     bibliografía: ["Callister (2018] Materials Science and Engineering", "Fried (2014] Polymer Science and Technology", "Strong (2015] Fundamentals of Polymer Engineering"],
     departamento: "MSC-POLI",
-    descripcionDept: "Polímeros y Compuestos"],
+    descripcionDept: "Polímeros y Compuestos",
   "msc-005": {
     prerrequisitos: ["MSC-001 (obligatorio)", "MSC-002 (recomendado)", "MSC-004 (recomendado)"],
     objetivos: ["Entender fundamentos de nanotecnología", "Identificar nanomateriales", "Aplicar técnicas de caracterización nano", "Diseñar aplicaciones nanotecnológicas"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Aplicación de nanomateriales con diseño, síntesis y caracterización básica.",
     bibliografía: ["Ratner (2017] Nanotechnology", "Hahn (2018] Nanotechnology", "Schmid (2014] Nanotechnology"],
     departamento: "MSC-NANO",
-    descripcionDept: "Introducción a la Nanotecnología"],
+    descripcionDept: "Introducción a la Nanotecnología",
   "msc-006": {
     prerrequisitos: ["MSC-002 (obligatorio)", "MSC-004 (obligatorio)", "MSC-005 (recomendado)"],
     objetivos: ["Entender materiales para almacenamiento de energía", "Diseñar materiales para conversión de energía", "Diseñar materiales para generación y transporte", "Producir proyecto energético"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Prototipo de dispositivo de almacenamiento o conversión de energía con selección y análisis de materiales.",
     bibliografía: ["Goodenough (2017] Lithium Batteries", "Narasimhan (2017] Energy Materials", "Bruce (2019] Materials for Energy"],
     departamento: "MSC-ENERG",
-    descripcionDept: "Materiales para Energía"],
+    descripcionDept: "Materiales para Energía",
   "msc-007": {
     prerrequisitos: ["MSC-001 (obligatorio)", "MSC-004 (obligatorio)", "MSC-005 (recomendado)"],
     objetivos: ["Entender fundamentos de biomateriales", "Diseñar implantes y prótesis", "Aplicar ingeniería de tejidos y liberación de fármacos", "Producir proyecto biomédico"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Dispositivo biomédico con selección de biomaterial, análisis de biocompatibilidad y aplicación médica.",
     bibliografía: ["Buddy (2019] Biomaterials", "Ratner (2016] Biomaterials Science", "Park (2015] Biomaterials Science and Engineering"],
     departamento: "MSC-BIO",
-    descripcionDept: "Biomateriales"],
+    descripcionDept: "Biomateriales",
   "msc-008": {
     prerrequisitos: ["MSC-002 (obligatorio)", "MSC-003 (obligatorio)", "MSC-005 (obligatorio)"],
     objetivos: ["Aplicar caracterización estructural", "Aplicar caracterización química y morfológica", "Ejecutar ensayos mecánicos y térmicos", "Producir proyecto de caracterización"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Informe completo de caracterización de un material con técnicas estructurales, químicas y mecánicas.",
     bibliografía: ["Cullity (2018] Elements of X-ray Diffraction", "Williams (2019] Transmission Electron Microscopy", "ASM Handbook (2019] Materials Characterization"],
     departamento: "MSC-CARAC",
-    descripcionDept: "Caracterización de Materiales"],
+    descripcionDept: "Caracterización de Materiales",
   "msc-009": {
     prerrequisitos: ["MSC-005 (obligatorio)", "MSC-006 (recomendado)", "MSC-008 (recomendado)"],
     objetivos: ["Desarrollar proyecto de materiales integrador", "Integrar procesamiento y caracterización", "Elaborar informe y presentación", "Defender proyecto de materiales"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto integrador de ciencia de materiales con selección, procesamiento, caracterización y presentación.",
     bibliografía: ["Callister (2018] Materials Science and Engineering", "Ashby (2018] Materials Selection in Mechanical Design", "Dörnyei (2007] Research Methods"],
     departamento: "MSC-PROY",
-    descripcionDept: "Proyecto de Materiales Integrador"],
+    descripcionDept: "Proyecto de Materiales Integrador",
   "msc-010": {
     prerrequisitos: ["MSC-009 (obligatorio)"],
     objetivos: ["Realizar investigación en ciencia de materiales de nivel superior", "Producir tesis de ciencia de materiales", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de ciencia de materiales y nanotecnología con investigación, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014] Research Design", "Yin (2018] Case Study Research", "Askeland (2019] The Science and Engineering of Materials"],
     departamento: "MSC-TESIS",
-    descripcionDept: "Tesis de Ciencia de Materiales"]
+    descripcionDept: "Tesis de Ciencia de Materiales"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas MSC generadas`);
+
+
 

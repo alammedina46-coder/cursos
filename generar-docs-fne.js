@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Presupuesto personal y plan de ahorro",
     bibliografia: ["Material académico de Open Knowledge - Finanzas para Emprendedores", "Finanzas personales para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-002": {
     prerrequisitos: ["FNE-001 recomendado"],
     objetivos: ["Separar finanzas personales y del negocio", "Crear presupuesto empresarial", "Gestionar flujo de caja"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Presupuesto empresarial y gestión de flujo de caja",
     bibliografia: ["Material académico de Open Knowledge - Finanzas del Emprendedor", "Gestión financiera para nuevos negocios"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-003": {
     prerrequisitos: ["FNE-002 recomendado"],
     objetivos: ["Estados financieros básicos", "Estado de resultados y balance", "Analizar salud financiera"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estados financieros y análisis de salud financiera",
     bibliografia: ["Material académico de Open Knowledge - Estados Financieros", "Contabilidad y finanzas para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-004": {
     prerrequisitos: ["FNE-003 recomendado"],
     objetivos: ["Buscar financiamiento", "Tipos de capital para startups", "Presentar a inversionistas"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Estrategia de financiamimiento y pitch financiero",
     bibliografia: ["Material académico de Open Knowledge - Financiamiento", "Fuentes de capital para emprendimientos"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-005": {
     prerrequisitos: ["FNE-004 recomendado"],
     objetivos: ["Gestionar inversiones del negocio", "Invertir excedentes", "Diversificar inversiones"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Estrategia de inversión y gestión de excedentes",
     bibliografia: ["Material académico de Open Knowledge - Inversión Empresarial", "Inversión y gestión de capital para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-006": {
     prerrequisitos: ["FNE-005 recomendado"],
     objetivos: ["Gestionar deuda empresarial", "Préstamos y crédito", "Reducir costos financieros"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Plan de gestión de deuda y crédito empresarial",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Deuda", "Crédito y endeudamiento para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-007": {
     prerrequisitos: ["FNE-003, FNE-006 recomendados"],
     objetivos: ["Impuestos para emprendedores", "Obligaciones fiscales", "Planificación tributaria"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Plan de impuestos y planificación tributaria",
     bibliografia: ["Material académico de Open Knowledge - Impuestos para Emprendedores", "Tributación para pequeños negocios"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-008": {
     prerrequisitos: ["FNE-004 recomendado"],
     objetivos: ["Métricas financieras clave", "KPIs de finanzas", "Tomar decisiones financieras basadas en datos"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Dashboard de métricas financieras y toma de decisiones",
     bibliografia: ["Material académico de Open Knowledge - Métricas Financieras", "Indicadores clave de desempeño financiero"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-009": {
     prerrequisitos: ["FNE-007 recomendado"],
     objetivos: ["Planificación financiera a largo plazo", "Proyecciones financieras", "Plan financiero anual"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Plan financiero anual y proyecciones a largo plazo",
     bibliografia: ["Material académico de Open Knowledge - Planificación Financiera", "Planificación financiera estratégica para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"],
+    descripcionDept: "Departamento de Finanzas para Emprendedores",
   "fne-010": {
     prerrequisitos: ["FNE-008, FNE-009 recomendados"],
     objetivos: ["Gestión financiera avanzada", "Finanzas corporativas para emprendedores", "Liderazgo financiero"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Estrategia de gestión financiera avanzada y liderazgo",
     bibliografia: ["Material académico de Open Knowledge - Gestión Financiera Avanzada", "Liderazgo financiero para emprendedores"],
     departamento: "FNE — Finanzas",
-    descripcionDept: "Departamento de Finanzas para Emprendedores"]
+    descripcionDept: "Departamento de Finanzas para Emprendedores"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad FNE`);
+
+
 
 

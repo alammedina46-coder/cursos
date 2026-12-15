@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Informe introductorio sobre un ecosistema marino local con observaciones de campo.",
     bibliografia: ["Garrison (2016) Essentials of Oceanography", "Talley (2011) Descriptive Physical Oceanography", "Levinton (2017) Marine Biology"],
     departamento: "MAR-FUND",
-    descripcionDept: "Fundamentos de Ciencias Marinas"],
+    descripcionDept: "Fundamentos de Ciencias Marinas",
   "mar-002": {
     prerrequisitos: ["MAR-001 (recomendado)"],
     objetivos: ["Identificar organismos marinos principales", "Entender redes tróficas marinas", "Diferenciar ecosistemas costeros y oceánicos", "Aplicar conceptos de conservación marina"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Estudio de biodiversidad de un ecosistema costero con identificación de especies clave.",
     bibliografia: ["Castro (2016) Marine Biology", "Levinton (2017) Marine Biology", "Sumich (2019) Introduction to the Biology of Marine Life"],
     departamento: "MAR-BIO",
-    descripcionDept: "Biología Marina y Ecología de Ecosistemas"],
+    descripcionDept: "Biología Marina y Ecología de Ecosistemas",
   "mar-003": {
     prerrequisitos: ["MAR-001 (obligatorio)"],
     objetivos: ["Entender propiedades físicas y químicas del agua de mar", "Analizar circulación oceánica", "Comprender interacción océano-clima", "Usar instrumentos oceanográficos"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis de propiedades físicas y químicas del agua de mar en una zona costera seleccionada.",
     bibliografia: ["Talley (2011) Descriptive Physical Oceanography", "Pickard (2013) Descriptive Physical Oceanography", "Garrison (2016) Essentials of Oceanography"],
     departamento: "MAR-OCEAN",
-    descripcionDept: "Oceanografía Física y Química"],
+    descripcionDept: "Oceanografía Física y Química",
   "mar-004": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-003 (recomendado)"],
     objetivos: ["Entender formación del fondo marino", "Analizar placas tectónicas marinas", "Identificar tipos de sedimentos marinos", "Estudiar procesos costeros"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Análisis geológico de una zona costera con identificación de formaciones y procesos sedimentarios.",
     bibliografia: ["Thurman (2014) Essentials of Oceanography", "Garrison (2016) Essentials of Oceanography", "Pinet (2019) Invitation to Oceanography"],
     departamento: "MAR-GEO",
-    descripcionDept: "Geología Marina y Costera"],
+    descripcionDept: "Geología Marina y Costera",
   "mar-005": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-002 (recomendado)"],
     objetivos: ["Identificar especies pesqueras comerciales", "Entender sistemas de acuicultura", "Aplicar gestión de recursos pesqueros", "Evaluar sostenibilidad pesquera"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Plan de manejo de una pesquería local con evaluación de stock y propuestas de sostenibilidad.",
     bibliografia: ["Hilborn (2012) Overfishing", "Pauly (2010) Five Easy Pieces", "Naylor (2009) Aquaculture and the Environment"],
     departamento: "MAR-PESQ",
-    descripcionDept: "Pesquerías y Acuicultura"],
+    descripcionDept: "Pesquerías y Acuicultura",
   "mar-006": {
     prerrequisitos: ["MAR-001 (obligatorio)"],
     objetivos: ["Identificar tipos de contaminación marina", "Entender eutrofificación y zonas muertas", "Aplicar métodos de monitoreo de calidad", "Proponer estrategias de mitigación"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Evaluación de calidad del agua en una zona costera con propuesta de mitigación de contaminantes identificados.",
     bibliografia: ["Weis (2014) Marine Pollution", "Clark (2001) Marine Pollution", "Ebbing (2015) Marine Pollution"],
     departamento: "MAR-CONT",
-    descripcionDept: "Contaminación Marina y Gestión de Residuos"],
+    descripcionDept: "Contaminación Marina y Gestión de Residuos",
   "mar-007": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-003 (obligatorio)"],
     objetivos: ["Entender calentamiento oceánico", "Analizar acidificación oceánica", "Evaluar aumento del nivel del mar", "Proponer estrategias de adaptación"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Evaluación de vulnerabilidad de una zona costera al cambio climático con propuesta de adaptación.",
     bibliografia: ["Gattuso (2015) Ocean Acidification", "IPCC (2019) Special Report on the Ocean and Cryosphere", "Bindoff (2019) Changing Ocean, Marine Ecosystems"],
     departamento: "MAR-CLIMA",
-    descripcionDept: "Cambio Climático y Océanos"],
+    descripcionDept: "Cambio Climático y Océanos",
   "mar-008": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-003 (obligatorio)", "MAR-004 (recomendado)"],
     objetivos: ["Usar vehículos submarinos para exploración", "Aplicar batimetría y sondeo", "Evaluar recursos marinos", "Entender comunicaciones submarinas"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Plan de exploración de una zona marina con selección de tecnologías y metodologías de muestreo.",
     bibliografia: ["Millero (2013) Chemical Oceanography", "Garrison (2016) Essentials of Oceanography", "Thurman (2014) Essentials of Oceanography"],
     departamento: "MAR-TEC",
-    descripcionDept: "Tecnología Marina y Exploración"],
+    descripcionDept: "Tecnología Marina y Exploración",
   "mar-009": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-002 (recomendado)", "MAR-006 (recomendado)"],
     objetivos: ["Entender gestión integrada de zonas costeras", "Aplicar planificación espacial marina", "Evaluar turismo costero sostenible", "Proponer adaptación costera al cambio climático"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Plan de gestión integrada de una zona costera con identificación de usos, conflictos y propuestas de sostenibilidad.",
     bibliografia: ["Cicin-Sain (2010) Integrated Coastal and Ocean Management", "Ketchum (1987) Estuaries and Enclosed Seas", "Sorensen (2002) Basin and Coastal Zone Management"],
     departamento: "MAR-GEST",
-    descripcionDept: "Gestión de Zonas Costeras"],
+    descripcionDept: "Gestión de Zonas Costeras",
   "mar-010": {
     prerrequisitos: ["MAR-001 (obligatorio)", "MAR-002 (obligatorio)", "MAR-003 (obligatorio)", "MAR-009 (recomendado)"],
     objetivos: ["Definir problema marino complejo", "Recolectar y preparar datos de campo", "Realizar análisis integral de ciencias marinas", "Presentar resultados técnicos"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto integral de ciencias marinas con definición de problema, recolección de datos, análisis y presentación de resultados.",
     bibliografia: ["Garrison (2016) Essentials of Oceanography", "Talley (2011) Descriptive Physical Oceanography", "Levinton (2017) Marine Biology"],
     departamento: "MAR-PROY",
-    descripcionDept: "Proyecto de Ciencias Marinas Aplicado"]
+    descripcionDept: "Proyecto de Ciencias Marinas Aplicado"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,5 +189,7 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 
 

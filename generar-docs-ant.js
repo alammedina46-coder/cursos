@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de antropología con descripción de una práctica cultural local.",
     bibliografia: ["Kottak (2019) Antropología: Apreciando la Diversidad Humana", "Monaghan (2000) Social and Cultural Anthropology", "Eriksen (2010) Small Places, Large Issues"],
     departamento: "ANT-FUND",
-    descripcionDept: "Fundamentos de Antropología"],
+    descripcionDept: "Fundamentos de Antropología",
   "ant-002": {
     prerrequisitos: ["ANT-001 (recomendado)"],
     objetivos: ["Analizar sistemas de parentesco", "Comprender organización social", "Estudiar religión y simbolismo", "Expresiones artísticas culturales"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Etnografía corta de una comunidad local con énfasis en parentesco y organización social.",
     bibliografia: ["Fortes (1969) Kinship and the Social Order", "Levi-Strauss (1969) The Elementary Structures of Kinship", "Geertz (1973) The Interpretation of Cultures"],
     departamento: "ANT-CULT",
-    descripcionDept: "Antropología Cultural"],
+    descripcionDept: "Antropología Cultural",
   "ant-003": {
     prerrequisitos: ["ANT-001 (obligatorio)"],
     objetivos: ["Estudiar evolución humana", "Analizar genética de poblaciones", "Aplicar osteología forense", "Conocer primatología"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis osteológico de una colección comparativa con informe de identificación.",
     bibliografia: ["Larsen (2015) Essentials of Physical Anthropology", "Jurmain (2018) Introduction to Physical Anthropology", "White (2012) Human Osteology"],
     departamento: "ANT-FIS",
-    descripcionDept: "Antropología Física y Evolución Humana"],
+    descripcionDept: "Antropología Física y Evolución Humana",
   "ant-004": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-003 (recomendado)"],
     objetivos: ["Ejecutar métodos arqueológicos", "Aplicar técnicas de datación", "Gestionar patrimonio cultural", "Conservar sitios arqueológicos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Informe arqueológico de un sitio local con análisis de materiales y plan de conservación.",
     bibliografia: ["Renfrew (2018) Archaeology: Theories, Methods, and Practice", "Fagan (2016) Archaeology: A Brief Introduction", "Hodder (2012) Archaeological Theory Today"],
     departamento: "ANT-ARQ",
-    descripcionDept: "Arqueología y Patrimonio Cultural"],
+    descripcionDept: "Arqueología y Patrimonio Cultural",
   "ant-005": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (recomendado)"],
     objetivos: ["Aplicar antropología en desarrollo", "Analizar salud y medicina", "Estudiar migración y conflicto", "Diseñar políticas públicas culturales"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Propuesta de intervención antropológica para un problema de desarrollo en una comunidad.",
     bibliografia: ["Cowen (2010) Development Anthropology", "Wiley (2016) Anthropology of Development", "Gibson (2014) Anthropology and Development"],
     departamento: "ANT-APL",
-    descripcionDept: "Antropología Aplicada y Desarrollo"],
+    descripcionDept: "Antropología Aplicada y Desarrollo",
   "ant-006": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (recomendado)"],
     objetivos: ["Estudiar lenguaje y pensamiento", "Analizar diversidad lingüística", "Estudiar lenguaje y poder", "Revitalizar lenguas en peligro"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Estudio sociolingüístico de una comunidad con análisis de prácticas del habla.",
     bibliografia: ["Duranti (1997) Linguistic Anthropology", "Agha (2007) Language and Social Relations", "Gumperz (1982) Discourse Strategies"],
     departamento: "ANT-LING",
-    descripcionDept: "Lenguaje y Cultura"],
+    descripcionDept: "Lenguaje y Cultura",
   "ant-007": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (obligatorio)", "ANT-005 (recomendado)"],
     objetivos: ["Analizar ciudad como espacio cultural", "Estudiar informalidad urbana", "Analizar gentrificación", "Identificar subculturas urbanas"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Etnografía urbana de un barrio con análisis de informalidad y dinámicas de desplazamiento.",
     bibliografía: ["Low (2000) On the Plaza", "Stack (1974) All Our Kin", "Hannerz (1980) Exploring the City"],
     departamento: "ANT-URB",
-    descripcionDept: "Antropología Urbana"],
+    descripcionDept: "Antropología Urbana",
   "ant-008": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (obligatorio)"],
     objetivos: ["Estudiar cultura alimentaria", "Analizar producción y consumo", "Examinar comida e identidad", "Analizar sistemas alimentarios"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Estudio etnográfico de prácticas alimentarias en una comunidad con análisis de identidad.",
     bibliografía: ["Mintz (1996) Sweetness and Power", "Counihan (1999) The Anthropology of Food and Body", "Watson (2006) The Anthropology of Food"],
     departamento: "ANT-ALIM",
-    descripcionDept: "Antropología del Alimento"],
+    descripcionDept: "Antropología del Alimento",
   "ant-009": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (obligatorio)", "ANT-005 (recomendado)"],
     objetivos: ["Estudiar medios y cultura", "Analizar cultura digital", "Examinar tecnología y sociedad", "Proyectar sociedades digitales futuras"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Etnografía digital de una comunidad en línea con análisis de prácticas comunicativas.",
     bibliografía: ["Miller (2011) The Internet: An Ethnographic Approach", "boyd (2014) It's Complicated", "Ginsburg (2002) Media Worlds"],
     departamento: "ANT-MED",
-    descripcionDept: "Antropología de los Medios y Tecnología"],
+    descripcionDept: "Antropología de los Medios y Tecnología",
   "ant-010": {
     prerrequisitos: ["ANT-001 (obligatorio)", "ANT-002 (obligatorio)", "ANT-003 (obligatorio)", "ANT-005 (obligatorio)", "ANT-009 (recomendado)"],
     objetivos: ["Definir problema de investigación antropológica", "Realizar trabajo de campo etnográfico", "Analizar datos etnográficos", "Presentar informe etnográfico"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto de investigación antropológica completo con trabajo de campo, análisis y presentación de resultados.",
     bibliografía: ["Hammersley (2007) Ethnography: Principles in Practice", "Spradley (1980) Participant Observation", "Agar (1980) The Professional Stranger"],
     departamento: "ANT-PROY",
-    descripcionDept: "Proyecto de Investigación Antropológica"]
+    descripcionDept: "Proyecto de Investigación Antropológica"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,4 +189,6 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 

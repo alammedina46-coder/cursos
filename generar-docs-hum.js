@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Comparativa de dos filósofos — análisis comparativo del pensamiento de dos filósofos de diferentes épocas.",
     bibliografia: ["Kenny (2010) A New History of Western Philosophy", "Copleston (2003) A History of Philosophy"],
     departamento: "HUM-FIL",
-    descripcionDept: "Historia de la Filosofía"],
+    descripcionDept: "Historia de la Filosofía",
   "hum-003": {
     prerrequisitos: ["HUM-001 (obligatorio)"],
     objetivos: ["Entender naturaleza de la ciencia", "Aplicar método científico", "Distinguir ciencia de pseudociencia", "Debatir realismo vs instrumentalismo", "Entender progreso científico"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Análisis de un debate en filosofía de la ciencia — estudio de una controversia con herramientas filosóficas.",
     bibliografia: ["Chalmers (2013) What Is This Thing Called Science?", "Popper (1959) The Logic of Scientific Discovery"],
     departamento: "HUM-FIL-CIEN",
-    descripcionDept: "Filosofía de la Ciencia"],
+    descripcionDept: "Filosofía de la Ciencia",
   "hum-004": {
     prerrequisitos: ["HUM-001 (obligatorio)"],
     objetivos: ["Entender teoría del conocimiento", "Analizar fuentes del conocimiento", "Entender escepticismo", "Debatir justificación y verdad", "Comparar teorías de la verdad"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Ensayo epistemológico — argumento filosófico sobre una cuestión de teoría del conocimiento.",
     bibliografia: ["Audi (2010) Epistemology: A Contemporary Introduction", "BonJour (2002) Philosophical Problems of Knowledge"],
     departamento: "HUM-FIL-EPIS",
-    descripcionDept: "Epistemología"],
+    descripcionDept: "Epistemología",
   "hum-005": {
     prerrequisitos: ["HUM-001 (obligatorio)"],
     objetivos: ["Entender teorías éticas principales", "Aplicar ética a decisiones cotidianas", "Debatir relativismo vs objetivismo", "Razonar éticamente"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Análisis ético de un dilema — aplicación de teorías éticas a un dilema moral concreto.",
     bibliografia: ["Rachels (2018) The Elements of Moral Philosophy", "Sandel (2009) Justice: What's the Right Thing to Do?"],
     departamento: "HUM-FIL-ETICA",
-    descripcionDept: "Ética"],
+    descripcionDept: "Ética",
   "hum-006": {
     prerrequisitos: ["HUM-005 (obligatorio)", "IAI-FOU-001 (obligatorio)"],
     objetivos: ["Aplicar ética a sistemas de IA", "Identificar sesgos algorítmicos", "Debatir responsabilidad de sistemas autónomos", "Entender privacidad en IA", "Analizar impacto laboral"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Marco ético para un sistema de IA — propuesta de principios y controles éticos para una aplicación de IA específica.",
     bibliografia: ["Floridi (2018) Soft Ethics and the Governance of the Digital", "Boddington (2017) Towards a Code of Ethics for Artificial Intelligence"],
     departamento: "HUM-FIL-IA",
-    descripcionDept: "Ética aplicada a IA"],
+    descripcionDept: "Ética aplicada a IA",
   "hum-008": {
     prerrequisitos: ["HUM-007 (obligatorio)"],
     objetivos: ["Aplicar pensamiento crítico", "Analizar argumentos", "Detectar falacias", "Evaluar evidencia", "Usar razonamiento científico", "Tomar decisiones basadas en evidencia"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Análisis crítico de una noticia o publicación — evaluación crítica de una fuente con detección de falacias y evaluación de evidencia.",
     bibliografia: ["Paul (2012) Critical Thinking: Tools for Taking Charge of Your Learning", "Stanovich (2010) How to Think Straight About Psychology"],
     departamento: "HUM-FIL-PC",
-    descripcionDept: "Pensamiento Crítico"],
+    descripcionDept: "Pensamiento Crítico",
   "hum-010": {
     prerrequisitos: ["HUM-009 (obligatorio)"],
     objetivos: ["Entender desarrollo histórico de la ciencia", "Contextualizar revolución científica", "Entender relación ciencia-sociedad", "Reconocer contribuciones históricas"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Biografía científica de un descubridor — investigación y presentación de la vida y obra de un científico histórico.",
     bibliografia: ["Dear (2015) The Intelligibility of Nature", "Shapin (1996) The Scientific Revolution"],
     departamento: "HUM-HIST-CIEN",
-    descripcionDept: "Historia de la Ciencia"],
+    descripcionDept: "Historia de la Ciencia",
   "hum-011": {
     prerrequisitos: ["HUM-009 (obligatorio)"],
     objetivos: ["Entender evolución tecnológica", "Analizar revoluciones industriales", "Entender historia de la computación", "Evaluar impacto social de la tecnología"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Línea de tiempo de una tecnología — análisis del desarrollo histórico de una tecnología específica con sus impactos sociales.",
     bibliografia: ["McClellan (2006) Science and Technology in World History", "Pacey (1990) Technology in World Civilization"],
     departamento: "HUM-HIST-TEC",
-    descripcionDept: "Historia de la Tecnología"],
+    descripcionDept: "Historia de la Tecnología",
   "hum-012": {
     prerrequisitos: ["HUM-009 (obligatorio)", "BUS-ECO-001 (obligatorio)"],
     objetivos: ["Entender evolución de sistemas económicos", "Analizar mercantilismo, capitalismo y socialismo", "Entender crisis económicas históricas", "Conocer pensamiento económico histórico"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Análisis de una crisis económica histórica — estudio de una crisis con causas, consecuencias y lecciones.",
     bibliografia: ["Landes (1998) The Wealth and Poverty of Nations", "Ferguson (2008) The Ascent of Money"],
     departamento: "HUM-HIST-ECON",
-    descripcionDept: "Historia Económica"],
+    descripcionDept: "Historia Económica",
   "hum-013": {
     prerrequisitos: ["HUM-009 (obligatorio)"],
     objetivos: ["Conocer movimientos artísticos principales", "Analizar obras de arte", "Entender contexto histórico del arte", "Identificar estilos", "Desarrollar apreciación artística"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Análisis de una obra de arte — estudio profundo de una obra con contexto histórico, estilo y significado.",
     bibliografia: ["Gombrich (1995) The Story of Art", "Stokstad (2017) Art History"],
     departamento: "HUM-HIST-ARTE",
-    descripcionDept: "Historia del Arte"],
+    descripcionDept: "Historia del Arte",
   "hum-014": {
     prerrequisitos: ["LNG-ESP-001 (obligatorio)"],
     objetivos: ["Analizar textos literarios", "Identificar géneros y elementos narrativos", "Entender poesía y teatro", "Aplicar crítica literaria básica", "Contextualizar obras literarias"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Ensayo literario — análisis de una obra literaria con argumentos, evidencia textual y contexto.",
     bibliografia: ["Abrams (2015) A Glossary of Literary Terms", "Baldick (2015) The Oxford Dictionary of Literary Terms"],
     departamento: "HUM-LIT",
-    descripcionDept: "Literatura"],
+    descripcionDept: "Literatura",
   "hum-015": {
     prerrequisitos: ["HUM-001 (obligatorio)", "HUM-013 (obligatorio)"],
     objetivos: ["Entender filosofía del arte", "Debatir naturaleza de la belleza", "Analizar juicios estéticos", "Entender experiencia estética", "Aplicar estética al diseño y tecnología"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Ensayo estético — argumento filosófico sobre una cuestión estética.",
     bibliografia: ["Danto (2013) What Art Is", "Eaton (2013) Aesthetics and the Good Life"],
     departamento: "HUM-FIL-ESTET",
-    descripcionDept: "Estética"],
+    descripcionDept: "Estética",
   "hum-016": {
     prerrequisitos: ["HUM-001 (obligatorio)"],
     objetivos: ["Conocer tradiciones religiosas principales", "Entender filosofía de la religión", "Comparar tradiciones", "Entender ateísmo y agnosticismo", "Analizar religión y sociedad"],
@@ -126,7 +126,8 @@ const infoExtra = {
     proyecto: "Comparativa de dos tradiciones — análisis comparativo de dos sistemas religiosos o filosóficos sobre una cuestión específica.",
     bibliografia: ["Smith (1991) The World's Religions", "Pals (2015) Eight Theories of Religion"],
     departamento: "HUM-FIL-REL",
-    descripcionDept: "Religión y Pensamiento Comparado"]
+    descripcionDept: "Religión y Pensamiento Comparado"
+  }
 };
 
 // Mapeo de ids de curso a nombre del archivo de doc
@@ -270,4 +271,6 @@ cursos.forEach(function (curso) {
 });
 
 console.log("\nTotal docs HUM generados: " + cursos.length);
+
+
 

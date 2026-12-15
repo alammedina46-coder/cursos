@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Predicción de precios de viviendas — pipeline completo de ML con dataset real",
     bibliografia: ["Murphy (2012) Machine Learning: A Probabilistic Perspective", "Géron (2019) Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow"],
     departamento: "IAI-ML",
-    descripcionDept: "Machine Learning"],
+    descripcionDept: "Machine Learning",
   "iai-ml-002": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)"],
     objetivos: ["Implementar SVM con kernels", "Usar boosting", "Construir redes neuronales simples", "Calibrar modelos", "Analizar errores"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Clasificación de crédito — modelo de scoring crediticio con validación rigurosa",
     bibliografia: ["Hastie (2009) The Elements of Statistical Learning", "James (2013) An Introduction to Statistical Learning"],
     departamento: "IAI-ML",
-    descripcionDept: "Aprendizaje supervisado"],
+    descripcionDept: "Aprendizaje supervisado",
   "iai-ml-003": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)"],
     objetivos: ["Aplicar algoritmos de clustering", "Reducir dimensionalidad", "Detectar anomalías", "Extraer reglas de asociación"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Segmentación de clientes — clustering de datos de compras con interpretación de segmentos",
     bibliografia: ["Hastie (2009) The Elements of Statistical Learning Cap. 14", "Tan (2005) Introduction to Data Mining"],
     departamento: "IAI-ML",
-    descripcionDept: "Aprendizaje no supervisado"],
+    descripcionDept: "Aprendizaje no supervisado",
   "iai-ml-004": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "MAT-OPT-001 (obligatorio)"],
     objetivos: ["Implementar Q-learning y SARSA", "Usar gradientes de política", "Entender DQN", "Equilibrar exploración y explotación"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Agente que juega al juego de la serpiente — entrenamiento con Q-learning o DQN",
     bibliografia: ["Sutton (2018) Reinforcement Learning: An Introduction", "Szepesvári (2010) Algorithms for Reinforcement Learning"],
     departamento: "IAI-ML",
-    descripcionDept: "Aprendizaje por refuerzo"],
+    descripcionDept: "Aprendizaje por refuerzo",
   "iai-dl-001": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "MAT-LIN-003 (obligatorio)"],
     objetivos: ["Construir redes neuronales", "Aplicar retropropagación", "Usar optimizadores", "Implementar CNN y RNN", "Prevenir sobreajuste"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Clasificador de imágenes con CNN — entrenamiento de una red convolucional en dataset de imágenes",
     bibliografia: ["Goodfellow (2016) Deep Learning", "Nielsen (2015) Neural Networks and Deep Learning"],
     departamento: "IAI-DL",
-    descripcionDept: "Deep Learning"],
+    descripcionDept: "Deep Learning",
   "iai-dl-002": {
     prerrequisitos: ["MAT-LIN-003 (obligatorio)", "CSC-PRO-003 (obligatorio)"],
     objetivos: ["Implementar forward y backward pass", "Calcular gradientes manualmente", "Optimizar pesos", "Entender el funcionamiento interno de las redes"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Red neuronal desde cero para clasificación de dígitos — implementación completa en NumPy sin frameworks",
     bibliografia: ["Nielsen (2015) Neural Networks and Deep Learning", "Raschka (2015) Python Machine Learning"],
     departamento: "IAI-DL",
-    descripcionDept: "Redes neuronales desde cero"],
+    descripcionDept: "Redes neuronales desde cero",
   "iai-nlp-001": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)"],
     objetivos: ["Preprocesar texto", "Crear representaciones vectoriales de palabras", "Aplicar análisis de sentimientos", "Reconocer entidades"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Analizador de sentimientos de reseñas — sistema de clasificación de opiniones de productos",
     bibliografia: ["Jurafsky (2009) Speech and Language Processing", "Bird (2009) Natural Language Processing with Python"],
     departamento: "IAI-NLP",
-    descripcionDept: "Procesamiento del lenguaje natural"],
+    descripcionDept: "Procesamiento del lenguaje natural",
   "iai-nlp-002": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)", "IAI-NLP-001 (obligatorio)"],
     objetivos: ["Entender arquitectura Transformer", "Usar BERT y GPT", "Hacer fine-tuning", "Trabajar con tokenización moderna"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Chatbot con Transformer fine-tuneado — adaptación de un modelo preentrenado a un dominio específico",
     bibliografia: ["Vaswani (2017) Attention Is All You Need", "Devlin (2018) BERT: Pre-training of Deep Bidirectional Transformers"],
     departamento: "IAI-NLP",
-    descripcionDept: "Transformers y modelos de lenguaje"],
+    descripcionDept: "Transformers y modelos de lenguaje",
   "iai-cv-001": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)"],
     objetivos: ["Procesar imágenes", "Detectar objetos", "Segmentar imágenes", "Reconocer rostros", "Aumentar datos de entrenamiento"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Detector de objetos en tiempo real — sistema con YOLO o similar para detección de objetos",
     bibliografia: ["Szeliski (2010) Computer Vision: Algorithms and Applications", "Goodfellow (2016) Deep Learning Cap. 9"],
     departamento: "IAI-CV",
-    descripcionDept: "Computer Vision"],
+    descripcionDept: "Computer Vision",
   "iai-gen-001": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)", "IAI-NLP-001 (obligatorio)"],
     objetivos: ["Entender modelos fundacionales", "Trabajar con LLMs", "Entender entrenamiento a gran escala", "Identificar limitaciones"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Aplicación con LLM — integración de un modelo de lenguaje en una aplicación práctica",
     bibliografia: ["Brown (2020) Language Models are Few-Shot Learners", "Bommasani (2021) On the Opportunities and Risks of Foundation Models"],
     departamento: "IAI-GEN",
-    descripcionDept: "Modelos fundacionales y LLM"],
+    descripcionDept: "Modelos fundacionales y LLM",
   "iai-gen-002": {
     prerrequisitos: ["IAI-GEN-001 (obligatorio)"],
     objetivos: ["Entender GANs, VAEs y modelos de difusión", "Generar contenido (imagen, texto, audio)", "Entender ética de IA generativa"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Generador de imágenes con modelos de difusión — generación de imágenes a partir de texto",
     bibliografia: ["Goodfellow (2014) Generative Adversarial Networks", "Ho (2020) Denoising Diffusion Probabilistic Models"],
     departamento: "IAI-GEN",
-    descripcionDept: "IA generativa"],
+    descripcionDept: "IA generativa",
   "iai-gen-003": {
     prerrequisitos: ["IAI-FOU-001 (obligatorio)"],
     objetivos: ["Diseñar prompts efectivos", "Usar few-shot y chain-of-thought", "Estructurar prompts", "Optimizar respuestas de LLMs"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Biblioteca de prompts para un caso de uso — colección de prompts optimizados para un dominio específico",
     bibliografia: ["White (2023) Prompt Engineering for LLMs", "Schulman (2022) Prompt Engineering Guide"],
     departamento: "IAI-GEN",
-    descripcionDept: "Ingeniería de prompts"],
+    descripcionDept: "Ingeniería de prompts",
   "iai-gen-004": {
     prerrequisitos: ["IAI-GEN-001 (obligatorio)", "CSC-DBS-001 (obligatorio)"],
     objetivos: ["Implementar pipelines RAG", "Usar bases de datos vectoriales", "Generar embeddings", "Evaluar sistemas RAG"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Asistente de documentos empresariales — sistema RAG para responder preguntas sobre documentos internos",
     bibliografia: ["Lewis (2020) Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", "Karpukhin (2020) Dense Passage Retrieval"],
     departamento: "IAI-GEN",
-    descripcionDept: "RAG y recuperación de información"],
+    descripcionDept: "RAG y recuperación de información",
   "iai-agt-001": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "IAI-GEN-001 (obligatorio)"],
     objetivos: ["Diseñar arquitecturas de agentes", "Implementar razonamiento y planificación", "Usar herramientas", "Gestionar memoria de agentes"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Agente de investigación autónomo — agente que busca información, sintetiza y genera informes",
     bibliografia: ["Wooldridge (2009) An Introduction to MultiAgent Systems", "Shoham (2014) Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations"],
     departamento: "IAI-AGT",
-    descripcionDept: "Agentes inteligentes"],
+    descripcionDept: "Agentes inteligentes",
   "iai-agt-002": {
     prerrequisitos: ["IAI-AGT-001 (obligatorio)"],
     objetivos: ["Diseñar agentes autónomos", "Implementar aprendizaje en línea", "Asegurar operaciones autónomas", "Monitorear comportamiento"],
@@ -144,7 +144,7 @@ const infoExtra = {
     proyecto: "Robot autónomo de navegación — agente que navega y toma decisiones en un entorno simulado",
     bibliografia: ["Russell (2020) Artificial Intelligence: A Modern Approach Cap. 2", "Wooldridge (2009) An Introduction to MultiAgent Systems Cap. 6-8"],
     departamento: "IAI-AGT",
-    descripcionDept: "Agentes autónomos"],
+    descripcionDept: "Agentes autónomos",
   "iai-agt-003": {
     prerrequisitos: ["IAI-AGT-002 (obligatorio)"],
     objetivos: ["Diseñar sistemas multiagente", "Implementar comunicación entre agentes", "Coordinar acciones", "Aplicar mecanismos de consenso"],
@@ -153,7 +153,7 @@ const infoExtra = {
     proyecto: "Simulación de tráfico con agentes autónomos — sistema multiagente para gestión de tráfico urbano",
     bibliografia: ["Shoham (2014) Multiagent Systems", "Wooldridge (2009) An Introduction to MultiAgent Systems"],
     departamento: "IAI-AGT",
-    descripcionDept: "Sistemas multiagente"],
+    descripcionDept: "Sistemas multiagente",
   "iai-res-001": {
     prerrequisitos: ["IAI-GEN-001 (obligatorio)"],
     objetivos: ["Hacer fine-tuning de modelos", "Usar LoRA/QLoRA", "Preparar datos de entrenamiento", "Evaluar modelos ajustados"],
@@ -162,7 +162,7 @@ const infoExtra = {
     proyecto: "Modelo de lenguaje para dominio médico — fine-tuning de un modelo base a texto médico",
     bibliografia: ["Hu (2021) LoRA: Low-Rank Adaptation of Large Language Models", "Dettmers (2023) QLoRA: Efficient Finetuning of Quantized LLMs"],
     departamento: "IAI-RES",
-    descripcionDept: "Fine-tuning de modelos"],
+    descripcionDept: "Fine-tuning de modelos",
   "iai-res-002": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "MAT-STA-002 (obligatorio)"],
     objetivos: ["Calcular métricas de evaluación", "Usar benchmarks", "Realizar pruebas A/B", "Evaluar equidad", "Detectar sesgo"],
@@ -171,7 +171,7 @@ const infoExtra = {
     proyecto: "Comparativa de modelos de clasificación — evaluación exhaustiva de múltiples modelos con métricas éticas",
     bibliografia: ["Provost (2013) Data Science for Business", "Barocas (2019) Fairness and Machine Learning"],
     departamento: "IAI-RES",
-    descripcionDept: "Evaluación de modelos de IA"],
+    descripcionDept: "Evaluación de modelos de IA",
   "iai-res-003": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)", "SWE-DEV-001 (obligatorio)"],
     objetivos: ["Implementar pipelines de ML en producción", "Monitorear modelos", "Gestionar versiones", "Desplegar modelos", "Detectar drift"],
@@ -180,7 +180,7 @@ const infoExtra = {
     proyecto: "Pipeline de MLOps completo — entrenamiento automático, despliegue y monitoreo de un modelo",
     bibliografia: ["Mark (2020) Machine Learning Engineering", "Burkov (2020) Machine Learning Engineering"],
     departamento: "IAI-RES",
-    descripcionDept: "MLOps"],
+    descripcionDept: "MLOps",
   "iai-res-004": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)", "IAI-NLP-001 (obligatorio)", "IAI-CV-001 (obligatorio)"],
     objetivos: ["Entender modelos multimodales", "Usar CLIP y modelos visión-lenguaje", "Generar contenido multimodal", "Alinear modalidades"],
@@ -189,7 +189,7 @@ const infoExtra = {
     proyecto: "Asistente multimodal — sistema que procesa texto e imágenes para responder preguntas",
     bibliografia: ["Radford (2021) Learning Transferable Visual Models From Natural Language Supervision", "Alayrac (2022) Flamingo: a Visual Language Model for Few-Shot Learning"],
     departamento: "IAI-RES",
-    descripcionDept: "IA multimodal"],
+    descripcionDept: "IA multimodal",
   "iai-res-005": {
     prerrequisitos: ["IAI-DL-001 (obligatorio)", "ENG-ROB-001 (obligatorio)"],
     objetivos: ["Entender cinemática robótica", "Usar sensores y actuadores", "Planificar movimiento", "Implementar SLAM", "Usar ROS"],
@@ -198,7 +198,7 @@ const infoExtra = {
     proyecto: "Robot navegador autónomo — implementación de navegación y evitación de obstáculos en un robot simulado o real",
     bibliografia: ["Siciliano (2009) Robotics: Modelling, Planning and Control", "Corke (2011) Robotics, Vision and Control"],
     departamento: "IAI-RES",
-    descripcionDept: "Robótica inteligente"],
+    descripcionDept: "Robótica inteligente",
   "iai-res-006": {
     prerrequisitos: ["IAI-ML-001 (obligatorio)"],
     objetivos: ["Aplicar métodos de explicabilidad", "Interpretar modelos de caja negra", "Usar LIME y SHAP", "Comunicar decisiones de modelos"],
@@ -207,7 +207,7 @@ const infoExtra = {
     proyecto: "Informe de explicabilidad para un modelo de crédito — explicación de decisiones de un modelo de scoring",
     bibliografia: ["Molnar (2022) Interpretable Machine Learning", "Rudin (2019) Stop Explaining Black Box Machine Learning Models"],
     departamento: "IAI-RES",
-    descripcionDept: "IA explicable"],
+    descripcionDept: "IA explicable",
   "iai-res-007": {
     prerrequisitos: ["IAI-FOU-001 (obligatorio)", "SEC-GEN-001 (obligatorio)"],
     objetivos: ["Entender ataques adversariales", "Defender modelos", "Aplicar principios de alineación", "Entender gobernanza de IA"],
@@ -216,7 +216,7 @@ const infoExtra = {
     proyecto: "Auditoría de seguridad de un modelo de IA — evaluación de vulnerabilidades y propuestas de mitigación",
     bibliografia: ["Goodfellow (2014) Explaining and Harnessing Adversarial Examples", "Russell (2019) Human Compatible"],
     departamento: "IAI-RES",
-    descripcionDept: "Seguridad y alineamiento de IA"],
+    descripcionDept: "Seguridad y alineamiento de IA",
   "iai-res-008": {
     prerrequisitos: ["IAI-RES-002 (obligatorio)", "IAI-RES-003 (obligatorio)"],
     objetivos: ["Leer y entender papers de IA", "Reproducir experimentos", "Formular hipótesis de investigación", "Diseñar experimentos", "Escribir papers académicos"],
@@ -225,7 +225,8 @@ const infoExtra = {
     proyecto: "Paper de investigación en IA — trabajo de investigación original con experimentos y análisis",
     bibliografia: ["Craswell (2009) Experimental Design for Information Retrieval Machines", "Wohlin (2012) Experimentation in Software Engineering"],
     departamento: "IAI-RES",
-    descripcionDept: "Investigación en IA"]
+    descripcionDept: "Investigación en IA"
+  }
 };
 
 const CHECKLIST_ITEMS = [
@@ -397,4 +398,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\nTotal: ${generados} docs generados en docs/`);
+
+
 

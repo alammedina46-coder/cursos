@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Diagnóstico de mejora de procesos en una empresa",
     bibliografia: ["Chase, R.B. - Operations Management", "Heizer, J. - Operations Management"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-002": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Implementar ISO 9001", "Aplicar control estadístico de procesos", "Implementar Six Sigma"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Sistema de gestión de calidad ISO 9001",
     bibliografia: ["Evans, J.R. - Managing for Quality and Performance Excellence", "Oakland, J.S. - Oakland on Quality Management"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-003": {
     prerrequisitos: ["MAT-CAL-001 recomendado"],
     objetivos: ["Formular modelos matemáticos", "Aplicar programación lineal", "Resolver problemas de redes"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Modelo de optimización de producción",
     bibliografia: ["Taha, H.A. - Investigación de Operaciones", "Hillier, F.S. - Introduction to Operations Research"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-004": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Aplicar ergonomía", "Implementar seguridad industrial", "Gestionar emergencias"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Evaluación ergonómica y de seguridad en puesto de trabajo",
     bibliografia: ["Merry, R.J. - Introduction to Ergonomics", "Goetsch, D.L. - Construction Safety and Health"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-005": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Planificar producción", "Implementar MRP", "Aplicar Lean manufacturing"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Plan maestro de producción y control de inventarios",
     bibliografia: ["Orlicky, J. - MRP II: Evolution and Beyond", "Womack, J.P. - The Machine That Changed the World"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-006": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Implementar mantenimiento preventivo", "Aplicar RCM", "Gestionar paradas de planta"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Plan de mantenimiento para planta industrial",
     bibliografia: ["Moubray, J. - Reliability-Centered Maintenance", "Wilson, A.D. - Maintenance Planning and Control"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-007": {
     prerrequisitos: ["IND-001, LOG-001 recomendados"],
     objetivos: ["Gestionar logística interna", "Aplicar kanban en producción", "Integrar logística con supply chain"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Sistema kanban para línea de producción",
     bibliografia: ["Ohno, T. - Toyota Production System", "Monden, Y. - Toyota Production System"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-008": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Aplicar PMBOK", "Gestionar proyectos industriales", "Controlar tiempo y costo"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de proyecto para planta de manufactura",
     bibliografia: ["PMI - PMBOK Guide", "Meredith, J.R. - Project Management in Practice"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-009": {
     prerrequisitos: ["IND-001 recomendado"],
     objetivos: ["Aplicar pensamiento sistémico", "Simular eventos discretos", "Validar modelos de simulación"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Modelo de simulación de línea de producción",
     bibliografia: ["Banks, J. - Discrete-Event System Simulation", "Checkland, P. - Systems Thinking"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"],
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones",
   "ind-010": {
     prerrequisitos: ["IND-002, IND-005 recomendados"],
     objetivos: ["Aplicar Lean Six Sigma", "Implementar 5S", "Liderar excelencia operacional"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Programa de mejora continua en planta",
     bibliografia: ["Liker, J.K. - The Toyota Way", "Pande, P.S. - The Six Sigma Way"],
     departamento: "IND — Ingeniería Industrial",
-    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"]
+    descripcionDept: "Departamento de Ingeniería Industrial y Operaciones"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad IND`);
+
+
 

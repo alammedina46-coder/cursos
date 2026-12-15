@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de lingüística con análisis de fenómenos lingüísticos en una muestra de textos.",
     bibliografia: ["Fromkin (2018) An Introduction to Language", "Yule (2016) The Study of Language", "Trask (2007) Key Concepts in Language and Linguistics"],
     departamento: "LING-GEN",
-    descripcionDept: "Lingüística y Literatura"],
+    descripcionDept: "Lingüística y Literatura",
   "ling-002": {
     prerrequisitos: ["LING-001 (recomendado)"],
     objetivos: ["Dominar fonética articulatoria, acústica y auditiva", "Transcribir sonidos con el IPA", "Entender fonemas, alófonos y procesos fonológicos", "Analizar el sistema fonológico del español"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Transcripción fonética y análisis fonológico de una muestra de habla en español.",
     bibliografia: ["Ladefoged (2006) A Course in Phonetics", "Catford (2001) A Practical Introduction to Phonetics", "Hualde (2004) Los sonidos del español"],
     departamento: "LING-FON",
-    descripcionDept: "Fonética y Fonología"],
+    descripcionDept: "Fonética y Fonología",
   "ling-003": {
     prerrequisitos: ["LING-001 (obligatorio)"],
     objetivos: ["Identificar categorías gramaticales", "Construir árboles sintácticos", "Analizar oraciones simples y compuestas", "Aplicar análisis sintáctico al español"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis sintáctico de un texto con árboles de derivación y diagramas de oración.",
     bibliografia: ["Carnie (2012) Syntax: A Generative Introduction", "Tallerman (2011) Understanding Syntax", "Bosque (1999) Sintaxis del español"],
     departamento: "LING-SIN",
-    descripcionDept: "Sintaxis y Gramática"],
+    descripcionDept: "Sintaxis y Gramática",
   "ling-004": {
     prerrequisitos: ["LING-001 (obligatorio)", "LING-003 (recomendado)"],
     objetivos: ["Entender significado léxico y composicional", "Aplicar teoría de actos de habla", "Identificar implicaturas conversacionales", "Analizar contexto y deixis"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Análisis semántico-pragmático de un texto con identificación de actos de habla e implicaturas.",
     bibliografia: ["Saeed (2015) Semantics", "Yule (1996) Pragmatics", "Levinson (1983) Pragmatics"],
     departamento: "LING-SEM",
-    descripcionDept: "Semántica y Pragmática"],
+    descripcionDept: "Semántica y Pragmática",
   "ling-005": {
     prerrequisitos: ["LING-001 (obligatorio)"],
     objetivos: ["Identificar morfemas libres y ligados", "Aplicar procesos de formación de palabras", "Analizar flexión gramatical", "Describir el sistema morfológico del español"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Análisis morfológico de una lista de palabras complejas del español con identificación de morfemas y procesos.",
     bibliografia: ["Bauer (2003) Introducing Linguistic Morphology", "Spencer (2004) Morphology", "Bosque & Demonte (1999) Gramática descriptiva de la lengua española"],
     departamento: "LING-MOR",
-    descripcionDept: "Morfología"],
+    descripcionDept: "Morfología",
   "ling-006": {
     prerrequisitos: ["LING-001 (obligatorio)", "LING-003 (recomendado)"],
     objetivos: ["Aplicar lingüística a la enseñanza de lenguas", "Entender procesos de traducción", "Conocer trastornos del lenguaje", "Aplicar planificación lingüística"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Diseño de material didáctico para la enseñanza de una lengua con fundamentos lingüísticos aplicados.",
     bibliografia: ["Ellis (2008) The Study of Second Language Acquisition", "Munday (2016) Introducing Translation Studies", "Crystal (2003) A Dictionary of Linguistics and Phonetics"],
     departamento: "LING-APL",
-    descripcionDept: "Lingüística Aplicada"],
+    descripcionDept: "Lingüística Aplicada",
   "ling-007": {
     prerrequisitos: ["LING-003 (obligatorio)", "LING-004 (recomendado)"],
     objetivos: ["Identificar cohesión y coherencia del discurso", "Analizar géneros discursivos", "Aplicar análisis crítico del discurso", "Estudiar interacción lingüística"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Análisis del discurso de un corpus de textos con identificación de géneros y análisis crítico.",
     bibliografia: ["Fairclough (2010) Critical Discourse Analysis", "Gee (2014) An Introduction to Discourse Analysis", "Van Dijk (2009) Discourse and Knowledge"],
     departamento: "LING-DISC",
-    descripcionDept: "Análisis del Discurso"],
+    descripcionDept: "Análisis del Discurso",
   "ling-008": {
     prerrequisitos: ["LING-001 (obligatorio)", "LING-003 (recomendado)"],
     objetivos: ["Entender variación social y regional del lenguaje", "Identificar dialectos y registros", "Conocer bilinguismo y contacto lingüístico", "Analizar actitudes lingüísticas"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Estudio de variación lingüística en una comunidad con informe sociolingüístico y análisis de datos.",
     bibliografia: ["Wardhaugh (2015) An Introduction to Sociolinguistics", "Holmes (2013) An Introduction to Sociolinguistics", "Trudgill (2000) Sociolinguistics: An Introduction"],
     departamento: "LING-SOC",
-    descripcionDept: "Sociolingüística"],
+    descripcionDept: "Sociolingüística",
   "ling-009": {
     prerrequisitos: ["LING-003 (obligatorio)", "LING-005 (recomendado)"],
     objetivos: ["Entender fundamentos del procesamiento de lenguaje natural", "Aplicar etiquetado y análisis sintáctico automático", "Construir y analizar corpus lingüísticos", "Usar herramientas de corpus"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Análisis de un corpus lingüístico con herramientas computacionales y presentación de resultados.",
     bibliografia: ["Jurafsky (2022) Speech and Language Processing", "Manning (1999) Foundations of Statistical Natural Language Processing", "McEnery (2006) Corpus Linguistics"],
     departamento: "LING-COMP",
-    descripcionDept: "Lingüística Computacional"],
+    descripcionDept: "Lingüística Computacional",
   "ling-010": {
     prerrequisitos: ["LING-009 (obligatorio)"],
     objetivos: ["Realizar investigación lingüística de nivel superior", "Producir tesis de lingüística", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de lingüística con investigación, análisis de datos, memoria escrita y defensa pública.",
     bibliografia: ["Spector (2006) Architectural Research Methods", "Dörnyei (2007) Research Methods in Applied Linguistics", "Larsen-Freeman (2014) Research Methods in Applied Linguistics"],
     departamento: "LING-TESIS",
-    descripcionDept: "Tesis de Lingüística"]
+    descripcionDept: "Tesis de Lingüística"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -172,5 +173,7 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas LING generadas`);
+
+
 
 

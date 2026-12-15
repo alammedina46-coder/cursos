@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Análisis introductorio de una secuencia de proteína con consulta a bases de datos biológicas y alineamiento básico.",
     bibliografia: ["Mount (2004) Bioinformatics: Sequence and Genome Analysis", "Pevsner (2015) Bioinformatics and Functional Genomics", "Lesk (2019) Introduction to Bioinformatics"],
     departamento: "BIF-FUND",
-    descripcionDept: "Fundamentos de Bioinformática"],
+    descripcionDept: "Fundamentos de Bioinformática",
   "bif-002": {
     prerrequisitos: ["BIF-001 (recomendado)"],
     objetivos: ["Comprender tecnologías de secuenciación de ADN", "Aplicar control de calidad a lecturas NGS", "Realizar ensamblado de genomas", "Anotar genes y detectar variantes"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis de lecturas NGS de un genoma bacteriano con control de calidad, ensamblado y anotación.",
     bibliografia: ["Schatz (2013) Genomic Assembly and Algorithms", "Li (2018) Sequence Alignment and Map Format", "Flicek (2018) Ensembl"],
     departamento: "BIF-ADN",
-    descripcionDept: "Secuenciación y Análisis de ADN"],
+    descripcionDept: "Secuenciación y Análisis de ADN",
   "bif-003": {
     prerrequisitos: ["BIF-001 (obligatorio)"],
     objetivos: ["Comprender niveles de estructura proteica", "Utilizar herramientas de visualización molecular", "Predecir estructura de proteínas", "Analizar interacciones proteína-ligando"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis estructural de una proteína diana con predicción de estructura y docking de un ligando candidato.",
     bibliografia: ["Branden (1999) Introduction to Protein Structure", "Berman (2000) The Protein Data Bank", "Jumper (2021) Highly accurate protein structure prediction with AlphaFold"],
     departamento: "BIF-ESTR",
-    descripcionDept: "Bioinformática Estructural"],
+    descripcionDept: "Bioinformática Estructural",
   "bif-004": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-002 (recomendado)"],
     objetivos: ["Comparar genomas entre especies", "Identificar ortólogos y parálogos", "Construir árboles filogenéticos", "Analizar genómica funcional"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Análisis comparativo de genomas de tres especies relacionadas con árbol filogenético y análisis de genes únicos.",
     bibliografia: ["Claverie (2002) Comparative Genomics", "Pelegri (2019) Comparative Genomics", "Koonin (2011) The Logic of Chance"],
     departamento: "BIF-GENCOMP",
-    descripcionDept: "Genómica Comparativa"],
+    descripcionDept: "Genómica Comparativa",
   "bif-005": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-002 (recomendado)"],
     objetivos: ["Diseñar experimentos RNA-seq", "Alinear lecturas al genoma", "Cuantificar expresión génica", "Realizar análisis de expresión diferencial"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Análisis de expresión diferencial de RNA-seq entre dos condiciones biológicas con enriquecimiento GO y KEGG.",
     bibliografia: ["Love (2014) Moderated estimation of fold change and dispersion for RNA-seq data", "Trapnell (2012) Differential gene and transcript expression analysis", "Conesa (2016) A survey of best practices for RNA-seq data analysis"],
     departamento: "BIF-TRANSC",
-    descripcionDept: "Transcriptómica y RNA-seq"],
+    descripcionDept: "Transcriptómica y RNA-seq",
   "bif-006": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-003 (recomendado)"],
     objetivos: ["Comprender fundamentos de proteómica", "Analizar espectros de masas", "Identificar proteínas y péptidos", "Realizar cuantificación proteómica"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Análisis proteómico de una muestra biológica con identificación de proteínas y cuantificación diferencial.",
     bibliografia: ["Aebersold (2016) Proteomics", "Nesvizhskii (2007) Computational and informatics tools for proteomics", "Peng (2003) Evaluation of proteomic data"],
     departamento: "BIF-PROT",
-    descripcionDept: "Proteómica y Espectrometría de Masas"],
+    descripcionDept: "Proteómica y Espectrometría de Masas",
   "bif-007": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-004 (obligatorio)", "BIF-005 (recomendado)"],
     objetivos: ["Modelar sistemas biológicos", "Simular redes de regulación génica", "Analizar vías metabólicas", "Diseñar circuitos génicos sintéticos"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Modelo matemático de una vía metabólica con simulación de comportamiento dinámico y análisis de estabilidad.",
     bibliografia: ["Alon (2006) An Introduction to Systems Biology", "Palsson (2015) Systems Biology", "Kitano (2002) Systems Biology"],
     departamento: "BIF-SIST",
-    descripcionDept: "Biología de Sistemas y Modelado"],
+    descripcionDept: "Biología de Sistemas y Modelado",
   "bif-008": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-002 (obligatorio)"],
     objetivos: ["Implementar algoritmos de alineamiento", "Utilizar modelos de Markov ocultos", "Construir árboles filogenéticos computacionales", "Aplicar algoritmos de ensamblado"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Implementación de un pipeline de alineamiento de múltiples secuencias con BLAST y construcción de árbol filogenético.",
     bibliografia: ["Gusfield (1997) Algorithms on Strings, Trees, and Sequences", "Durbin (1998) Biological Sequence Analysis", "Setubal (2010) Computational Molecular Biology"],
     departamento: "BIF-ALG",
-    descripcionDept: "Algoritmos Bioinformáticos"],
+    descripcionDept: "Algoritmos Bioinformáticos",
   "bif-009": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-002 (obligatorio)", "BIF-003 (obligatorio)", "BIF-005 (obligatorio)", "BIF-008 (recomendado)"],
     objetivos: ["Definir problema bioinformático complejo", "Recolectar y preparar datos biológicos", "Realizar análisis computacional integral", "Presentar resultados científicos"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto integral de bioinformática con definición de problema, recolección de datos, análisis, interpretación y presentación científica.",
     bibliografia: ["Pevsner (2015) Bioinformatics and Functional Genomics", "Mount (2004) Bioinformatics: Sequence and Genome Analysis", "Lesk (2019) Introduction to Bioinformatics"],
     departamento: "BIF-PROY",
-    descripcionDept: "Proyecto Integrador de Bioinformática"],
+    descripcionDept: "Proyecto Integrador de Bioinformática",
   "bif-010": {
     prerrequisitos: ["BIF-001 (obligatorio)", "BIF-002 (recomendado)"],
     objetivos: ["Comprender privacidad de datos genómicos", "Aplicar marcos regulatorios (GDPR, HIPAA)", "Gestionar consentimiento informado", "Analizar casos éticos en bioinformática"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Análisis de caso ético en bioinformática con propuesta de marco regulatorio y plan de gestión de datos genómicos.",
     bibliografia: ["Vayena (2018) Big data and global health", "Malone (2014) Genomic medicine", "Green (2011) Genomic medicine"],
     departamento: "BIF-ETICA",
-    descripcionDept: "Ética y Regulación en Bioinformática"]
+    descripcionDept: "Ética y Regulación en Bioinformática"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,4 +189,6 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 

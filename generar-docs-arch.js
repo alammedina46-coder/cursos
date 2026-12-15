@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de arquitectura con análisis de un edificio emblemático y croquis de espacio arquitectónico.",
     bibliografia: ["Ching (2012) Arquitectura: Forma, Espacio y Orden", "Vitruvio (siglo I a.C.) Los Diez Libros de Arquitectura", "Le Corbusier (1923) Hacia una Arquitectura"],
     departamento: "ARCH-GEN",
-    descripcionDept: "Arquitectura y Urbanismo"],
+    descripcionDept: "Arquitectura y Urbanismo",
   "arch-002": {
     prerrequisitos: ["ARCH-001 (recomendado)"],
     objetivos: ["Conocer la historia de la arquitectura desde la antigüedad", "Identificar estilos y movimientos arquitectónicos", "Analizar obras emblemáticas", "Desarrollar criterio estético arquitectónico"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Ensayo ilustrado sobre un estilo arquitectónico con análisis de 3 obras representativas.",
     bibliografia: ["Fletcher (1996) Historia de la Arquitectura", "Kostof (1995) A History of Architecture", "Frampton (1992) Historia Crítica de la Arquitectura Moderna"],
     departamento: "ARCH-HIST",
-    descripcionDept: "Historia de la Arquitectura"],
+    descripcionDept: "Historia de la Arquitectura",
   "arch-003": {
     prerrequisitos: ["ARCH-001 (obligatorio)"],
     objetivos: ["Dominar técnicas de dibujo arquitectónico", "Aplicar proyecciones ortográficas", "Desarrollar habilidades de representación espacial", "Crear planos y perspectivas arquitectónicas"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Cuaderno de dibujo arquitectónico con croquis, proyecciones y perspectivas de un edificio.",
     bibliografia: ["Ching (2010) Arquitectura: Dibujo y Diseño", "Bertoline (2012) Fundamentos de Comunicación Gráfica", "Laseau (2000) Graphic Thinking for Architects"],
     departamento: "ARCH-DIB",
-    descripcionDept: "Dibujo Arquitectónico y Representación"],
+    descripcionDept: "Dibujo Arquitectónico y Representación",
   "arch-004": {
     prerrequisitos: ["ARCH-001 (obligatorio)", "ARCH-003 (recomendado)"],
     objetivos: ["Conocer materiales de construcción", "Entender sistemas estructurales y constructivos", "Aplicar acabados y cerramientos", "Elaborar detalles constructivos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Memoria constructiva de una vivienda con detalles constructivos de cimentación, muros y cubiertas.",
     bibliografia: ["Ching (2014) Construcción de Edificios", "Allen (2013) Fundamentos de la Construcción de Edificios", "Robarts (2015) Construcción Arquitectónica"],
     departamento: "ARCH-CONS",
-    descripcionDept: "Construcción y Materiales"],
+    descripcionDept: "Construcción y Materiales",
   "arch-005": {
     prerrequisitos: ["ARCH-003 (obligatorio)", "ARCH-004 (recomendado)"],
     objetivos: ["Desarrollar proceso de diseño arquitectónico", "Analizar sitio y programa", "Diseñar vivienda unifamiliar", "Integrar circulación e iluminación"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Proyecto de vivienda unifamiliar completo con análisis de sitio, planos, renders y memoria.",
     bibliografía: ["Chiara (2011) Datos de Diseño Arquitectónico", "Unwin (2009) Análisis de Arquitectura", "Perez-Gomez (1983) Arquitectura y Crisis de la Ciencia"],
     departamento: "ARCH-DISENIO",
-    descripcionDept: "Diseño Arquitectónico I"],
+    descripcionDept: "Diseño Arquitectónico I",
   "arch-006": {
     prerrequisitos: ["ARCH-001 (obligatorio)", "ARCH-005 (recomendado)"],
     objetivos: ["Conocer fundamentos del urbanismo", "Entender planes reguladores y zonificación", "Diseñar espacios públicos y movilidad", "Desarrollar proyectos urbanos"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Plan de desarrollo local para un sector urbano con análisis de movilidad y espacios públicos.",
     bibliografia: ["Jacobs (1961) La Muerte y Vida de las Grandes Ciudades", "Calthorpe (1993) The Next American Metropolis", "UN-Habitat (2019) Planificación Urbana"],
     departamento: "ARCH-URB",
-    descripcionDept: "Urbanismo y Ordenamiento Territorial"],
+    descripcionDept: "Urbanismo y Ordenamiento Territorial",
   "arch-007": {
     prerrequisitos: ["ARCH-005 (obligatorio)", "ARCH-004 (recomendado)"],
     objetivos: ["Diseñar proyectos de mediana complejidad", "Integrar sistemas constructivos y de instalaciones", "Aplicar principios de sustentabilidad", "Presentar proyectos de equipamiento"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Proyecto de edificio público o equipamiento comunitario con documentación técnica completa.",
     bibliografia: ["Chiara (2011) Datos de Diseño Arquitectónico", "Time-Saver Standards (2003) Building Types", "Neufert (2012) Neufert Architects' Data"],
     departamento: "ARCH-DISENIO2",
-    descripcionDept: "Diseño Arquitectónico II"],
+    descripcionDept: "Diseño Arquitectónico II",
   "arch-008": {
     prerrequisitos: ["ARCH-004 (obligatorio)", "ARCH-005 (recomendado)"],
     objetivos: ["Entender principios de arquitectura bioclimática", "Aplicar diseño pasivo y eficiencia energética", "Seleccionar materiales sostenibles", "Diseñar edificios sostenibles certificados"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Diseño de vivienda bioclimática con estrategias de sustentabilidad y certificación ambiental.",
     bibliografia: ["Olgyay (1963) Design with Climate", "Brown (2001) Sun, Wind, and Light", "Kibert (2016) Sustainable Construction"],
     departamento: "ARCH-SOST",
-    descripcionDept: "Arquitectura Sostenible y Bioclimática"],
+    descripcionDept: "Arquitectura Sostenible y Bioclimática",
   "arch-009": {
     prerrequisitos: ["ARCH-005 (obligatorio)", "ARCH-007 (recomendado)", "ARCH-006 (recomendado)"],
     objetivos: ["Desarrollar proyecto arquitectónico integral", "Integrar investigación, diseño y documentación", "Elaborar memoria técnica y constructiva", "Presentar proyecto públicamente"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto arquitectónico integrador con memoria, planos, renders y defensa pública.",
     bibliografia: ["Schön (1983) The Reflective Practitioner", "Peter (2004) Thinking Architecture", "Pallasmaa (1996) The Eyes of the Skin"],
     departamento: "ARCH-PROY",
-    descripcionDept: "Proyecto Arquitectónico Integrador"],
+    descripcionDept: "Proyecto Arquitectónico Integrador",
   "arch-010": {
     prerrequisitos: ["ARCH-009 (obligatorio)"],
     objetivos: ["Realizar investigación arquitectónica de nivel superior", "Producir tesis de arquitectura", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de arquitectura con diseño, documentación técnica, memoria escrita y defensa pública.",
     bibliografia: ["Spector (2006) Architectural Research Methods", "Groat (2013) Architectural Research Methods", "Krippendorf (2005) The Semantic Turn"],
     departamento: "ARCH-TESIS",
-    descripcionDept: "Tesis de Arquitectura"]
+    descripcionDept: "Tesis de Arquitectura"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -176,5 +177,7 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas ARCH generadas`);
+
+
 
 

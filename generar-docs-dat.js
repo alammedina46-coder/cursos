@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Análisis de un dataset de ventas — limpieza y resumen de datos con Python",
     bibliografia: ["McKinney (2022) Python for Data Analysis", "VanderPlas (2016) Python Data Science Handbook"],
     departamento: "DAT-DS",
-    descripcionDept: "Ciencia de datos"],
+    descripcionDept: "Ciencia de datos",
   "dat-ds-003": {
     prerrequisitos: ["CSC-PRO-003 (obligatorio)", "MAT-LIN-003 (recomendado)"],
     objetivos: ["Crear y manipular arrays de NumPy", "Usar operaciones vectorizadas", "Aplicar broadcasting", "Hacer álgebra lineal básica"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Procesamiento de señales con NumPy — operaciones sobre datos de sensores",
     bibliografia: ["Harris (2020) Array programming with NumPy", "Oliphant (2006) A guide to NumPy"],
     departamento: "DAT-DS",
-    descripcionDept: "NumPy"],
+    descripcionDept: "NumPy",
   "dat-ds-004": {
     prerrequisitos: ["DAT-DS-002", "DAT-DS-003"],
     objetivos: ["Crear y manipular DataFrames", "Filtrar y agregar datos", "Hacer joins", "Manejar datos faltantes", "Trabajar con fechas"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Limpieza y combinación de datasets — preparación de datos de múltiples fuentes",
     bibliografia: ["McKinney (2022) Python for Data Analysis", "Chen (2022) Pandas for Everyone"],
     departamento: "DAT-DS",
-    descripcionDept: "Pandas"],
+    descripcionDept: "Pandas",
   "dat-ds-005": {
     prerrequisitos: ["DAT-DS-004 (obligatorio)"],
     objetivos: ["Crear visualizaciones efectivas", "Usar matplotlib y seaborn", "Hacer gráficos interactivos con plotly", "Diseñar paneles"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Dashboard ejecutivo — panel interactivo con KPIs de un negocio",
     bibliografia: ["Cairo (2016) The Functional Art", "Few (2012) Show Me the Numbers"],
     departamento: "DAT-DS",
-    descripcionDept: "Visualización de datos"],
+    descripcionDept: "Visualización de datos",
   "dat-ds-006": {
     prerrequisitos: ["DAT-DS-005", "MAT-STA-001"],
     objetivos: ["Realizar EDA completo", "Detectar outliers", "Analizar correlaciones", "Generar hipótesis a partir de datos"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Informe de EDA de un dataset público — análisis exploratorio completo con visualizaciones y hallazgos",
     bibliografia: ["Healy (2018) Data Visualization", "Wickham (2014) Tidy Data"],
     departamento: "DAT-DS",
-    descripcionDept: "Análisis exploratorio"],
+    descripcionDept: "Análisis exploratorio",
   "dat-ds-007": {
     prerrequisitos: ["MAT-STA-002 (obligatorio)"],
     objetivos: ["Aplicar técnicas estadísticas a datos reales", "Interpretar resultados", "Tomar decisiones basadas en evidencia estadística"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Análisis de efectividad de un tratamiento — estudio estadístico completo con datos reales o simulados",
     bibliografia: ["Altman (1999) Practical Statistics for Medical Research", "Crawley (2012) Statistics: An Introduction using R"],
     departamento: "DAT-DS",
-    descripcionDept: "Estadística aplicada"],
+    descripcionDept: "Estadística aplicada",
   "dat-ds-008": {
     prerrequisitos: ["CSC-DBS-002 (obligatorio)"],
     objetivos: ["Escribir consultas SQL para análisis", "Usar funciones de ventana", "Optimizar consultas", "Extraer insights de bases de datos"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Reporte de ventas con SQL — consultas complejas para análisis de negocio",
     bibliografia: ["Fehily (2018) SQL: Visual QuickStart Guide", "Castro (2012) SQL: Visual QuickStart Guide"],
     departamento: "DAT-DS",
-    descripcionDept: "SQL para análisis"],
+    descripcionDept: "SQL para análisis",
   "dat-ds-009": {
     prerrequisitos: ["DAT-DS-001", "IAI-ML-001 (recomendado)"],
     objetivos: ["Descubrir patrones en datos", "Aplicar reglas de asociación", "Hacer clustering", "Detectar anomalías", "Evaluar modelos de minería"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Análisis de cesta de compras — descubrimiento de reglas de asociación en datos de transacciones",
     bibliografia: ["Tan (2005) Introduction to Data Mining", "Han (2011) Data Mining: Concepts and Techniques"],
     departamento: "DAT-DS",
-    descripcionDept: "Data Mining"],
+    descripcionDept: "Data Mining",
   "dat-de-001": {
     prerrequisitos: ["CSC-DBS-001 (obligatorio)", "CSC-PRO-003 (obligatorio)"],
     objetivos: ["Construir pipelines de datos", "Implementar ETL", "Garantizar calidad de datos", "Orquestar procesos", "Diseñar almacenamiento de datos"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Pipeline de datos para una startup — arquitectura completa de ingesta y transformación",
     bibliografia: ["Kleppmann (2017) Designing Data-Intensive Applications", "Moniruzzaman (2012) Data Engineering"],
     departamento: "DAT-DE",
-    descripcionDept: "Ingeniería de datos"],
+    descripcionDept: "Ingeniería de datos",
   "dat-de-002": {
     prerrequisitos: ["DAT-DE-001 (obligatorio)"],
     objetivos: ["Implementar procesos ETL y ELT", "Usar herramientas de orquestación", "Transformar datos en destino", "Monitorear pipelines"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Pipeline ETL de datos de sensores — extracción, transformación y carga de datos IoT",
     bibliografia: ["Kimball (2008) The Data Warehouse ETL Toolkit", "Wrembel (2014) Data Warehouses and OLAP"],
     departamento: "DAT-DE",
-    descripcionDept: "ETL y ELT"],
+    descripcionDept: "ETL y ELT",
   "dat-de-003": {
     prerrequisitos: ["DAT-DE-001 (obligatorio)"],
     objetivos: ["Diseñar data warehouses", "Aplicar modelado dimensional", "Optimizar consultas analíticas", "Entender almacenamiento columnar"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Data warehouse de ventas minoristas — diseño completo con modelado dimensional",
     bibliografia: ["Kimball (2002) The Data Warehouse Toolkit", "Inmon (2005) Building the Data Warehouse"],
     departamento: "DAT-DE",
-    descripcionDept: "Data Warehousing"],
+    descripcionDept: "Data Warehousing",
   "dat-de-004": {
     prerrequisitos: ["DAT-DE-002 (obligatorio)", "CSC-NET-002 (obligatorio)"],
     objetivos: ["Entender conceptos de Big Data", "Usar Hadoop y Spark", "Procesar datos distribuidos", "Trabajar con streaming"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Análisis de logs de servidor con Spark — procesamiento distribuido de grandes volúmenes de datos",
     bibliografia: ["White (2012) Hadoop: The Definitive Guide", "Zaharia (2015) Spark: The Definitive Guide"],
     departamento: "DAT-DE",
-    descripcionDept: "Big Data"],
+    descripcionDept: "Big Data",
   "dat-de-005": {
     prerrequisitos: ["DAT-DE-001 (obligatorio)", "CSC-PRO-003 (obligatorio)"],
     objetivos: ["Usar Spark para procesamiento distribuido", "Trabajar con DataFrames", "Hacer consultas con Spark SQL", "Procesar streaming"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Procesamiento de eventos en tiempo real con Spark Streaming — pipeline de streaming con agregaciones",
     bibliografia: ["Konwinski (2020) Learning Spark", "Karau (2017) High Performance Spark"],
     departamento: "DAT-DE",
-    descripcionDept: "Apache Spark"],
+    descripcionDept: "Apache Spark",
   "dat-de-006": {
     prerrequisitos: ["MAT-STA-002 (obligatorio)", "DAT-DS-005 (obligatorio)"],
     objetivos: ["Analizar series temporales", "Identificar tendencia y estacionalidad", "Ajustar modelos ARIMA", "Hacer predicciones", "Detectar anomalías"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Pronóstico de demanda de energía — modelo de series temporales para predicción de consumo",
     bibliografia: ["Hyndman (2018) Forecasting: Principles and Practice", "Shumway (2017) Time Series Analysis and Its Applications"],
     departamento: "DAT-DE",
-    descripcionDept: "Series temporales"],
+    descripcionDept: "Series temporales",
   "dat-bi-001": {
     prerrequisitos: ["DAT-DE-001 (obligatorio)"],
     objetivos: ["Implementar gobernanza de datos", "Definir políticas", "Gestionar calidad", "Asegurar cumplimiento", "Rastrear linaje de datos"],
@@ -144,7 +144,7 @@ const infoExtra = {
     proyecto: "Framework de gobernanza de datos para una empresa — políticas y procedimientos de gobernanza",
     bibliografia: ["Ladley (2019) Data Governance", "Taylor (2017) Data Governance: How to Design, Deploy and Sustain an Effective Data Governance Program"],
     departamento: "DAT-BI",
-    descripcionDept: "Data Governance"],
+    descripcionDept: "Data Governance",
   "dat-bi-002": {
     prerrequisitos: ["DAT-DS-005 (obligatorio)", "DAT-DS-006 (obligatorio)"],
     objetivos: ["Crear dashboards de BI", "Definir KPIs", "Usar herramientas de BI", "Hacer análisis OLAP", "Apoyar toma de decisiones"],
@@ -153,7 +153,7 @@ const infoExtra = {
     proyecto: "Dashboard ejecutivo de ventas — dashboard completo con KPIs y drill-down",
     bibliografia: ["Cokins (2008) Performance Management", "Perdana (2020) Business Intelligence Guidebook"],
     departamento: "DAT-BI",
-    descripcionDept: "Business Intelligence"],
+    descripcionDept: "Business Intelligence",
   "dat-bi-003": {
     prerrequisitos: ["DAT-DS-005 (obligatorio)"],
     objetivos: ["Contar historias con datos", "Diseñar presentaciones efectivas", "Estructurar argumentos basados en evidencia", "Comunicar a stakeholders"],
@@ -162,7 +162,7 @@ const infoExtra = {
     proyecto: "Presentación de datos para dirección ejecutiva — presentación narrativa con visualizaciones y recomendaciones",
     bibliografia: ["Cole (2015) Storytelling with Data", "Reynolds (2011) Presentation Zen"],
     departamento: "DAT-BI",
-    descripcionDept: "Storytelling con datos"],
+    descripcionDept: "Storytelling con datos",
   "dat-bi-004": {
     prerrequisitos: ["MAT-STA-002 (obligatorio)", "DAT-DS-007 (obligatorio)"],
     objetivos: ["Diseñar experimentos", "Hacer pruebas A/B", "Inferir causalidad", "Controlar confusores", "Evaluar impacto de intervenciones"],
@@ -171,7 +171,8 @@ const infoExtra = {
     proyecto: "Evaluación de impacto de una función de producto — experimento A/B con análisis causal",
     bibliografia: ["Imbens (2015) Causal Inference for Statistics, Social, and Biomedical Sciences", "Kohavi (2020) Trustworthy Online Controlled Experiments"],
     departamento: "DAT-BI",
-    descripcionDept: "Experimentación y análisis causal"]
+    descripcionDept: "Experimentación y análisis causal"
+  }
 };
 
 const CHECKLIST_ITEMS = [
@@ -338,4 +339,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\nTotal: ${generados} docs generados en docs/`);
+
+
 

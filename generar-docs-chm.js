@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Síntesis de un compuesto orgánico simple — plan de síntesis y análisis de producto.",
     bibliografia: ["McMurry (2015) Organic Chemistry", "Wade (2016) Organic Chemistry"],
     departamento: "CHM-ORG",
-    descripcionDept: "Química Orgánica"],
+    descripcionDept: "Química Orgánica",
   "chm-003": {
     prerrequisitos: ["CHM-001 (obligatorio)"],
     objetivos: ["Entender química inorgánica", "Trabajar con complejos de coordinación", "Entender química de estado sólido", "Clasificar minerales"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Síntesis de un complejo de coordinación — preparación y caracterización de un complejo metálico.",
     bibliografia: ["Housecroft (2018) Inorganic Chemistry", "Miessler (2014) Inorganic Chemistry"],
     departamento: "CHM-INO",
-    descripcionDept: "Química Inorgánica"],
+    descripcionDept: "Química Inorgánica",
   "chm-004": {
     prerrequisitos: ["CHM-001 (obligatorio)"],
     objetivos: ["Realizar análisis químicos volumétricos y gravimétricos", "Usar espectroscopía y cromatografía", "Analizar errores", "Validar métodos"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Análisis de una muestra real — análisis químico completo de una muestra de interés ambiental o industrial.",
     bibliografia: ["Skoog (2017) Principles of Instrumental Analysis", "Harris (2015) Quantitative Chemical Analysis"],
     departamento: "CHM-ANA",
-    descripcionDept: "Química Analítica"],
+    descripcionDept: "Química Analítica",
   "chm-005": {
     prerrequisitos: ["CHM-001 (obligatorio)", "MAT-CAL-002 (obligatorio)", "PHY-005 (obligatorio)"],
     objetivos: ["Aplicar termodinámica a sistemas químicos", "Analizar cinética de reacciones", "Entender equilibrio químico", "Aplicar electroquímica", "Introducirse a química cuántica"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Estudio cinético de una reacción — medición de velocidad de reacción y determinación de orden y constante de velocidad.",
     bibliografia: ["Atkins (2017) Physical Chemistry", "Engel (2019) Physical Chemistry"],
     departamento: "CHM-FIS",
-    descripcionDept: "Fisicoquímica"],
+    descripcionDept: "Fisicoquímica",
   "chm-006": {
     prerrequisitos: ["CHM-002 (obligatorio)", "BIO-002 (obligatorio)"],
     objetivos: ["Entender estructura y función de biomoléculas", "Entender metabolismo y vías metabólicas", "Entender función de enzimas", "Comprender bioenergética"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Análisis de una vía metabólica — descripción detallada de una vía metabólica con regulación y enzimas clave.",
     bibliografia: ["Berg (2015) Biochemistry", "Voet (2016) Fundamentals of Biochemistry"],
     departamento: "CHM-BIOQ",
-    descripcionDept: "Bioquímica"],
+    descripcionDept: "Bioquímica",
   "chm-007": {
     prerrequisitos: ["CHM-001 (obligatorio)", "BIO-005 (obligatorio)"],
     objetivos: ["Entender ecosistemas", "Identificar tipos de contaminación", "Comprender cambio climático", "Proponer soluciones de sostenibilidad"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Plan de sostenibilidad para una comunidad — propuesta de medidas ambientales para una localidad.",
     bibliografia: ["Cunningham (2019) Environmental Science", "Miller (2018) Living in the Environment"],
     departamento: "CHM-AMB",
-    descripcionDept: "Ciencias Ambientales"],
+    descripcionDept: "Ciencias Ambientales",
   "bio-002": {
     prerrequisitos: ["BIO-001 (obligatorio)"],
     objetivos: ["Aplicar leyes de Mendel", "Entender estructura de ADN y ARN", "Describir síntesis de proteínas", "Entender mutaciones básicas"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Árbol genealógico y herencia de un rasgo — análisis de herencia en una familia o población simulada.",
     bibliografia: ["Klug (2019) Essentials of Genetics", "Pierce (2017) Genetics: A Conceptual Approach"],
     departamento: "BIO-GEN",
-    descripcionDept: "Genética"],
+    descripcionDept: "Genética",
   "bio-003": {
     prerrequisitos: ["BIO-002 (obligatorio)", "CHM-006 (obligatorio)"],
     objetivos: ["Entender replicación, transcripción y traducción", "Regular expresión génica", "Usar técnicas de biología molecular básica", "Entender CRISPR"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Diseño de un experimento de PCR — diseño completo de un protocolo de PCR con justificación de cada paso.",
     bibliografia: ["Lodish (2016) Molecular Cell Biology", "Brown (2018) Molecular Biology"],
     departamento: "BIO-MOL",
-    descripcionDept: "Biología Molecular"],
+    descripcionDept: "Biología Molecular",
   "bio-004": {
     prerrequisitos: ["BIO-001 (obligatorio)"],
     objetivos: ["Clasificar microorganismos", "Hacer cultivos microbianos", "Identificar patógenos", "Entender control microbiano", "Entender inmunología básica"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Identificación de un microorganismo — proceso completo de cultivo, tinción e identificación de una muestra microbiana.",
     bibliografia: ["Tortora (2019) Microbiology: An Introduction", "Madigan (2017) Brock Biology of Microorganisms"],
     departamento: "BIO-MIC",
-    descripcionDept: "Microbiología"],
+    descripcionDept: "Microbiología",
   "bio-005": {
     prerrequisitos: ["BIO-001 (obligatorio)"],
     objetivos: ["Entender estructura de ecosistemas", "Analizar interacciones ecológicas", "Entender ciclos biogeoquímicos", "Comprender sucesión y conservación"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Estudio de un ecosistema local — caracterización de un ecosistema con análisis de interacciones y biodiversidad.",
     bibliografia: ["Begon (2006) Ecology: From Individuals to Ecosystems", "Molles (2016) Ecology: Concepts and Applications"],
     departamento: "BIO-ECO",
-    descripcionDept: "Ecología"],
+    descripcionDept: "Ecología",
   "bio-006": {
     prerrequisitos: ["BIO-002 (obligatorio)"],
     objetivos: ["Entender teoría de la evolución", "Explicar selección natural", "Entender especiación", "Interpretar filogenias", "Evaluar evidencia evolutiva"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Árbol filogenético de un grupo de organismos — construcción y análisis de un árbol filogenético basado en características morfológicas o moleculares.",
     bibliografia: ["Futuyma (2017) Evolution", "Ridley (2004) Evolution"],
     departamento: "BIO-EVO",
-    descripcionDept: "Evolución"],
+    descripcionDept: "Evolución",
   "bio-007": {
     prerrequisitos: ["BIO-001 (obligatorio)", "PHY-001 (obligatorio)"],
     objetivos: ["Entender estructura y función del sistema nervioso", "Describir potenciales de acción y sinapsis", "Entender sistemas sensoriales y motores", "Relacionar cerebro y comportamiento"],
@@ -117,7 +117,8 @@ const infoExtra = {
     proyecto: "Análisis de una función cerebral — descripción detallada de una función cerebral con bases neuronales y evidencia científica.",
     bibliografia: ["Kandel (2012) Principles of Neural Science", "Bear (2015) Neuroscience: Exploring the Brain"],
     departamento: "BIO-NEU",
-    descripcionDept: "Neurociencia"]
+    descripcionDept: "Neurociencia"
+  }
 };
 
 const CHECKLIST_ITEMS = [
@@ -284,5 +285,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\nTotal: ${generados} docs generados en docs/`);
+
+
 
 

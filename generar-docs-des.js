@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Identidad visual para un emprendimiento — logo, tarjeta de presentación y piezas gráficas básicas.",
     bibliografia: ["Samara (2015) Design Elements", "Lupton (2010) Graphic Design: The New Basics"],
     departamento: "DES-GRA",
-    descripcionDept: "Diseño Gráfico"],
+    descripcionDept: "Diseño Gráfico",
   "des-005": {
     prerrequisitos: ["DES-004 (obligatorio)"],
     objetivos: ["Diseñar publicaciones", "Usar cuadrículas", "Aplicar tipografía editorial", "Gestionar flujo editorial", "Preparar archivos para impresión"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Diseño de una revista — maquetación completa de una publicación periódica con múltiples secciones.",
     bibliografia: ["Samara (2016) Typography Workbook", "McCrae (2011) Book Design"],
     departamento: "DES-EDI",
-    descripcionDept: "Diseño Editorial"],
+    descripcionDept: "Diseño Editorial",
   "des-006": {
     prerrequisitos: ["DES-004 (obligatorio)"],
     objetivos: ["Desarrollar identidades de marca", "Crear manuales de marca", "Diseñar sistemas visuales", "Gestionar aplicaciones de marca"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Manual de marca completo — identidad visual con manual de uso y aplicaciones.",
     bibliografia: ["Wheeler (2017) Designing Brand Identity", "Airey (2015) Logo Design Love"],
     departamento: "DES-IDV",
-    descripcionDept: "Identidad Visual"],
+    descripcionDept: "Identidad Visual",
   "des-007": {
     prerrequisitos: ["SWE-FRO-002 (obligatorio)"],
     objetivos: ["Diseñar interfaces web", "Crear wireframes y mockups", "Aplicar usabilidad web", "Diseñar responsivamente", "Usar herramientas de diseño web"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Diseño de un sitio web completo — wireframes, mockups y prototipo navegable de un sitio web.",
     bibliografia: ["Krug (2014) Don't Make Me Think", "Nielsen (2000) Designing Web Usability"],
     departamento: "DES-WEB",
-    descripcionDept: "Diseño Web"],
+    descripcionDept: "Diseño Web",
   "des-008": {
     prerrequisitos: ["DES-007 (obligatorio)", "LRN-STU-001 (recomendado)"],
     objetivos: ["Entender UX y UI", "Investigar usuarios", "Crear personas y journey maps", "Hacer pruebas de usabilidad", "Diseñar interacciones", "Estructurar información"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Proyecto UX completo — investigación, diseño y pruebas de usabilidad de una aplicación o sitio web.",
     bibliografia: ["Norman (2013) The Design of Everyday Things", "Garrett (2011) The Elements of User Experience"],
     departamento: "DES-UX",
-    descripcionDept: "UX/UI"],
+    descripcionDept: "UX/UI",
   "des-009": {
     prerrequisitos: ["DES-008 (obligatorio)"],
     objetivos: ["Diseñar sistemas de interfaz", "Crear bibliotecas de componentes", "Desarrollar guías de estilo", "Aplicar patrones de interacción", "Diseñar microinteracciones"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Sistema de diseño para una aplicación — biblioteca de componentes y guía de estilo completa.",
     bibliografia: ["Alla (2019) Atomic Design", "Kaindl (2020) Design Systems"],
     departamento: "DES-UI",
-    descripcionDept: "Diseño de Interfaces"],
+    descripcionDept: "Diseño de Interfaces",
   "des-010": {
     prerrequisitos: ["DES-008 (obligatorio)"],
     objetivos: ["Usar Figma para diseñar interfaces", "Crear componentes y variantes", "Aplicar auto-layout", "Prototipar", "Hacer handoff a desarrollo"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Prototipo de aplicación en Figma — diseño completo con prototipo navegable y handoff.",
     bibliografia: ["McGaw (2020) Figma for UI Designers", "Figma (2023) Figma Help Center"],
     departamento: "DES-FIG",
-    descripcionDept: "Figma"],
+    descripcionDept: "Figma",
   "des-011": {
     prerrequisitos: ["DES-008 (obligatorio)"],
     objetivos: ["Conducir investigación de usuarios", "Hacer entrevistas y encuestas", "Hacer pruebas de usabilidad", "Analizar datos cualitativos", "Reportar hallazgos"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Informe de investigación de usuarios — estudio completo con método, hallazgos y recomendaciones de diseño.",
     bibliografia: ["Goodman (2012) Observing the User Experience", "Kuniavsky (2003) Observing the User Experience"],
     departamento: "DES-INV",
-    descripcionDept: "Investigación de Usuarios"],
+    descripcionDept: "Investigación de Usuarios",
   "des-012": {
     prerrequisitos: ["DES-011 (obligatorio)"],
     objetivos: ["Diseñar productos digitales", "Aplicar diseño centrado en el usuario", "Validar conceptos", "Crear prototipos", "Planificar lanzamiento"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Diseño de un producto digital — desde investigación hasta prototipo de alta fidelidad y plan de lanzamiento.",
     bibliografia: ["Cagan (2018) Inspired", "Olson (2015) The Lean Product Playbook"],
     departamento: "DES-PRO",
-    descripcionDept: "Diseño de Productos"],
+    descripcionDept: "Diseño de Productos",
   "des-013": {
     prerrequisitos: ["DES-009 (obligatorio)", "DES-012 (obligatorio)"],
     objetivos: ["Crear sistemas de diseño", "Gobernar sistemas de diseño", "Documentar sistemas", "Adoptar sistemas en organizaciones", "Diseñar a escala"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Sistema de diseño organizacional — documento completo con componentes, patrones y gobernanza.",
     bibliografia: ["Alla (2019) Atomic Design", "Kaindl (2020) Design Systems"],
     departamento: "DES-SIS",
-    descripcionDept: "Sistemas de Diseño"],
+    descripcionDept: "Sistemas de Diseño",
   "des-014": {
     prerrequisitos: ["DES-008 (obligatorio)"],
     objetivos: ["Aplicar WCAG", "Diseñar de forma inclusiva", "Asegurar navegación por teclado", "Usar contraste adecuado", "Crear formularios accesibles"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Auditoría de accesibilidad de un sitio web — evaluación completa con recomendaciones de mejora.",
     bibliografia: ["Horton (2018) Web Accessibility", "Lawson (2017) Designing for Accessibility"],
     departamento: "DES-ACC",
-    descripcionDept: "Diseño Accesible"],
+    descripcionDept: "Diseño Accesible",
   "des-016": {
     prerrequisitos: ["DES-001 (recomendado)"],
     objetivos: ["Dibujar a mano y digitalmente", "Desarrollar estilo personal", "Aplicar composición ilustrativa", "Usar herramientas digitales"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Serie de ilustraciones para un cuento — conjunto de ilustraciones con estilo coherente para una narrativa.",
     bibliografia: ["Loomis (2011) Figure Drawing for All It's Worth", "Loish (2018) The Art of Loish"],
     departamento: "DES-ILU",
-    descripcionDept: "Ilustración"],
+    descripcionDept: "Ilustración",
   "des-017": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Editar videos", "Aplicar cortes y transiciones", "Usar efectos básicos", "Corregir color", "Mezclar audio", "Exportar para plataformas"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Video promocional corto — video editado de 1-2 minutos con efectos y audio.",
     bibliografia: ["Murch (2001) In the Blink of an Eye", "Dancyger (2018) The Technique of Film and Video Editing"],
     departamento: "DES-VID",
-    descripcionDept: "Edición de Video"],
+    descripcionDept: "Edición de Video",
   "des-018": {
     prerrequisitos: ["DES-017 (obligatorio)"],
     objetivos: ["Aplicar principios de animación", "Crear animación 2D", "Hacer motion graphics", "Animar personajes simples"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Animación corta de 30 segundos — pieza animada con personajes y motion graphics.",
     bibliografia: ["Williams (2012) The Animator's Survival Kit", "Lasseter (1987) Principles of Traditional Animation Applied to 3D Computer Animation"],
     departamento: "DES-ANI",
-    descripcionDept: "Animación"],
+    descripcionDept: "Animación",
   "des-019": {
     prerrequisitos: ["DES-001 (obligatorio)"],
     objetivos: ["Modelar objetos 3D", "Aplicar texturas", "Iluminar escenas", "Renderizar", "Preparar modelos para impresión 3D", "Usar herramientas de modelado 3D"],
@@ -144,7 +144,8 @@ const infoExtra = {
     proyecto: "Modelo 3D de un objeto del mundo real — modelo completo con texturas, iluminación y renderizado.",
     bibliografia: ["Blender Foundation (2023) Blender Manual", "Hoschek (1993) Curves and Surfaces for CAGD"],
     departamento: "DES-3D",
-    descripcionDept: "Modelado 3D"]
+    descripcionDept: "Modelado 3D"
+  }
 };
 
 const DEST_DOCS = path.join(__dirname, "docs");
@@ -256,4 +257,6 @@ function main() {
 }
 
 main();
+
+
 

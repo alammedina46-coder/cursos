@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Diagnóstico del departamento de RRHH",
     bibliografía: ["Noe, R.A. - Fundamentos de la gestión de recursos humanos", "Dessler, G. - Gestión de recursos humanos"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-002": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Diseñar descripciones de puestos", "Aplicar entrevista competencial", "Implementar employer branding"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Proceso completo de selección para posición crítica",
     bibliografía: ["Gatewood, R.D. - Recursos Humanos en las organizaciones", "Mathis, R.L. - Gestión de Recursos Humanos"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-003": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Analizar necesidades de capacitación", "Diseñar programas de entrenamiento", "Evaluar impacto de capacitación"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Programa de capacitación para líderes",
     bibliografía: ["Noe, R.A. - Entrenamiento y desarrollo de empleados", "Kirkpatrick, D.L. - Evaluating Training Programs"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-004": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Implementar sistemas de evaluación", "Aplicar OKRs y Balance Scorecard", "Dar feedback efectivo"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Sistema de evaluación de desempeño 360 grados",
     bibliografía: ["Aguinis, H. - Gestión del desempeño", "Cardy, R. - Performance Management"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-005": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Diseñar estructuras salariales", "Aplicar evaluación de puestos", "Gestionar beneficios e incentivos"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Estructura salarial y programa de beneficios",
     bibliografía: ["Milkovich, G.T. - Compensación", "Martocchio, J.J. - Strategic Compensation"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-006": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Aplicar legislación laboral", "Gestionar contratos de trabajo", "Manejar relaciones sindicales"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Auditoría de cumplimiento laboral",
     bibliografía: ["Byars, L.L. - Gestión de recursos humanos", "Gómez-Mejía, L.R. - Administración de recursos humanos"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-007": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Definir cultura organizacional", "Medir clima laboral", "Aplicar DEI"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Programa de cultura y clima organizacional",
     bibliografía: ["Schein, E.H. - Cultura y liderazgo en las organizaciones", "Cameron, K.S. - Diagnosing and Changing Organizational Culture"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-008": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Aplicar modelos de cambio", "Implementar desarrollo organizacional", "Liderar transformación organizacional"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de gestión del cambio organizacional",
     bibliografía: ["Kotter, J.P. - Liderando el cambio", "Cummings, T.G. - Desarrollo organizacional"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-009": {
     prerrequisitos: ["REC-001 recomendado"],
     objetivos: ["Diseñar programas DEI", "Identificar sesgos inconscientes", "Implementar políticas de inclusión"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Programa DEI para organización",
     bibliografía: ["Kalev, A. - Diversity and Inclusion", "Mor Barak, M.E. - Managing Diversity Toward a Globally Inclusive Workplace"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"],
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional",
   "rec-010": {
     prerrequisitos: ["REC-002, REC-005 recomendados"],
     objetivos: ["Aplicar People Analytics", "Diseñar estrategia de talento", "Implementar tecnología de RRHH"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Panel de métricas de RRHH y estrategia de talento",
     bibliografía: ["Fitz-enz, J. - The ROI of Human Capital", "Marler, J.H. - Strategic Human Resource Management"],
     departamento: "REC — Recursos Humanos",
-    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"]
+    descripcionDept: "Departamento de Recursos Humanos y Desarrollo Organizacional"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad REC`);
+
+
 

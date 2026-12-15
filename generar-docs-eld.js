@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de derecho ambiental con análisis de un caso de protección jurídica del medio ambiente.",
     bibliografia: ["Prieto (2019) Derecho Ambiental", "Orellana (2017) Derecho Internacional del Medio Ambiente", "Sands (2018) Principles of International Environmental Law"],
     departamento: "ELD-GEN",
-    descripcionDept: "Fundamentos de Derecho Ambiental"],
+    descripcionDept: "Fundamentos de Derecho Ambiental",
   "eld-002": {
     prerrequisitos: ["ELD-001 (recomendado)"],
     objetivos: ["Dominar marco legal del cambio climático", "Conocer acuerdos internacionales sobre clima", "Aplicar políticas de mitigación y adaptación", "Entender gobernanza climática"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis de políticas públicas de cambio climático con propuesta de medidas de mitigación o adaptación.",
     bibliografia: ["UNFCCC (2015) Acuerdo de París", "IPCC (2021) Sexto Informe de Evaluación", "Nordhaus (2013) The Climate Casino"],
     departamento: "ELD-CLIMA",
-    descripcionDept: "Cambio Climático y Políticas Públicas"],
+    descripcionDept: "Cambio Climático y Políticas Públicas",
   "eld-003": {
     prerrequisitos: ["ELD-001 (obligatorio)"],
     objetivos: ["Regular el uso de recursos naturales", "Proteger agua, suelos y bosques", "Conservar la biodiversidad", "Gestionar recursos de forma sostenible"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Marco regulatorio para la gestión de un recurso natural con análisis de uso sostenible y conservación.",
     bibliografia: ["Salazar (2018) Derecho de los Recursos Naturales", "FAO (2019) Marco Legal para el Agua", "Bosso (2015) Derecho Ambiental y Recursos Naturales"],
     departamento: "ELD-RECNA",
-    descripcionDept: "Derecho de los Recursos Naturales"],
+    descripcionDept: "Derecho de los Recursos Naturales",
   "eld-004": {
     prerrequisitos: ["ELD-001 (obligatorio)", "ELD-003 (recomendado)"],
     objetivos: ["Regular la gestión de residuos sólidos", "Aplicar principios de economía circular", "Entender responsabilidad extendida del productor", "Analizar ciclo de vida de productos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Plan de gestión de residuos con principios de economía circular y responsabilidad extendida del productor.",
     bibliografia: ["Ellen MacArthur Foundation (2019) Economía Circular", "Directive 2008/98/CE (2008) Residuos", "Geissdoerfer (2017) Circular Economy"],
     departamento: "ELD-RESID",
-    descripcionDept: "Regulación de Residuos y Economía Circular"],
+    descripcionDept: "Regulación de Residuos y Economía Circular",
   "eld-005": {
     prerrequisitos: ["ELD-001 (obligatorio)", "ELD-003 (recomendado)"],
     objetivos: ["Aplicar procedimientos de evaluación de impacto ambiental", "Elaborar estudios ambientales", "Gestionar participación ciudadana", "Obtener autorizaciones ambientales"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Estudio de impacto ambiental de un proyecto con línea base, identificación de impactos y medidas de mitigación.",
     bibliografía: ["Canter (2018) Environmental Impact Assessment", "Wood (2015) Environmental Impact Assessment", "Glasson (2019) Introducción a la Evaluación de Impacto Ambiental"],
     departamento: "ELD-EIA",
-    descripcionDept: "Evaluación de Impacto Ambiental"],
+    descripcionDept: "Evaluación de Impacto Ambiental",
   "eld-006": {
     prerrequisitos: ["ELD-001 (obligatorio)", "ELD-004 (recomendado)"],
     objetivos: ["Regular energías renovables", "Aplicar eficiencia energética", "Entender transición energética", "Garantizar acceso a la energía"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Marco regulatorio para energías renovables con incentivos, subsidios y plan de transición energética.",
     bibliografia: ["International Energy Agency (2020) World Energy Outlook", "REN21 (2021) Renewables Global Status Report", "Sovacool (2014) Energy and Society"],
     departamento: "ELD-ENERG",
-    descripcionDept: "Derecho de la Energía Sostenible"],
+    descripcionDept: "Derecho de la Energía Sostenible",
   "eld-007": {
     prerrequisitos: ["ELD-001 (obligatorio)", "ELD-003 (obligatorio)"],
     objetivos: ["Proteger la biodiversidad jurídicamente", "Gestionar áreas protegidas", "Regular acceso a recursos genéticos", "Aplicar reparto de beneficios"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Plan de protección de biodiversidad con áreas protegidas, especies amenazadas y acceso a recursos genéticos.",
     bibliografía: ["Schei (2018) Biodiversity and International Law", "CBD (1992) Convenio sobre la Diversidad Biológica", "Twarog (2015) Acceso a Recursos Genéticos"],
     departamento: "ELD-BIOD",
-    descripcionDept: "Derecho de la Biodiversidad"],
+    descripcionDept: "Derecho de la Biodiversidad",
   "eld-008": {
     prerrequisitos: ["ELD-001 (obligatorio)", "ELD-005 (recomendado)"],
     objetivos: ["Aplicar responsabilidad civil ambiental", "Entender responsabilidad penal y administrativa", "Aplicar justicia ambiental", "Diseñar planes de reparación y remediación"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Análisis de responsabilidad ambiental con delitos, sanciones y plan de remediación de daño ambiental.",
     bibliografía: ["Lavelle (2018) Environmental Law and Policy", "Baker (2012) Environmental Law and Policy", "De Mendonça (2019) Responsabilidad Ambiental"],
     departamento: "ELD-RESP",
-    descripcionDept: "Responsabilidad Ambiental y Sanciones"],
+    descripcionDept: "Responsabilidad Ambiental y Sanciones",
   "eld-009": {
     prerrequisitos: ["ELD-002 (obligatorio)", "ELD-004 (recomendado)", "ELD-007 (recomendado)"],
     objetivos: ["Desarrollar proyecto de derecho ambiental", "Integrar análisis de caso y propuesta normativa", "Elaborar documentación jurídica", "Presentar proyecto públicamente"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto de derecho ambiental integrador con análisis de caso, propuesta normativa y defensa pública.",
     bibliografía: ["Sands (2018) Principles of International Environmental Law", "Prieto (2019) Derecho Ambiental", "Dörnyei (2007) Research Methods"],
     departamento: "ELD-PROY",
-    descripcionDept: "Proyecto de Derecho Ambiental Integrador"],
+    descripcionDept: "Proyecto de Derecho Ambiental Integrador",
   "eld-010": {
     prerrequisitos: ["ELD-009 (obligatorio)"],
     objetivos: ["Realizar investigación jurídica de nivel superior", "Producir tesis de derecho ambiental", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de derecho ambiental con investigación, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014) Research Design", "Yin (2018) Case Study Research", "Prieto (2019) Derecho Ambiental"],
     departamento: "ELD-TESIS",
-    descripcionDept: "Tesis de Derecho Ambiental"]
+    descripcionDept: "Tesis de Derecho Ambiental"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas ELD generadas`);
+
+
 

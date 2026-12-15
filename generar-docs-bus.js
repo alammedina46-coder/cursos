@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Plan administrativo para una pequeña empresa — documento con funciones, estructura y procesos de gestión.",
     bibliografia: ["Robbins (2018) Management", "Daft (2019) Organization Theory and Design"],
     departamento: "BUS-ADM",
-    descripcionDept: "Administración"],
+    descripcionDept: "Administración",
   "bus-eco-002": {
     prerrequisitos: ["BUS-ECO-001 (obligatorio)"],
     objetivos: ["Analizar comportamiento del consumidor y la empresa", "Comparar estructuras de mercado", "Evaluar bienestar económico", "Identificar fallas de mercado"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Análisis de estructura de mercado de una industria — estudio de competencia y poder de mercado en un sector.",
     bibliografia: ["Varian (2014) Intermediate Microeconomics", "Pindyck (2017) Microeconomics"],
     departamento: "BUS-ECO",
-    descripcionDept: "Economía"],
+    descripcionDept: "Economía",
   "bus-eco-003": {
     prerrequisitos: ["BUS-ECO-001 (obligatorio)"],
     objetivos: ["Calcular e interpretar PIB, inflación y desempleo", "Entender política fiscal y monetaria", "Analizar modelos macroeconómicos", "Interpretar ciclos económicos"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Análisis macroeconómico de un país — reporte con indicadores principales y evaluación de políticas.",
     bibliografia: ["Mankiw (2019) Macroeconomics", "Blanchard (2017) Macroeconomics"],
     departamento: "BUS-ECO",
-    descripcionDept: "Economía"],
+    descripcionDept: "Economía",
   "bus-acc-002": {
     prerrequisitos: ["BUS-ACC-001 (obligatorio)"],
     objetivos: ["Preparar estados financieros completos", "Analizar estados financieros", "Manejar cuentas por cobrar/pagar", "Gestionar inventarios y activos fijos"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Estado financiero de una empresa mediana — elaboración y análisis de estados financieros anuales.",
     bibliografia: ["Libby (2019) Financial Accounting", "Harrison (2018) Financial Accounting"],
     departamento: "BUS-ACC",
-    descripcionDept: "Contabilidad"],
+    descripcionDept: "Contabilidad",
   "bus-acc-003": {
     prerrequisitos: ["BUS-ACC-002 (obligatorio)"],
     objetivos: ["Aplicar sistemas de costos", "Calcular costos de productos", "Usar análisis CVP", "Preparar presupuestos de costos"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Sistema de costos para una empresa manufacturera — diseño e implementación de un sistema de costeo.",
     bibliografia: ["Horngren (2017) Cost Accounting", "Drury (2018) Management and Cost Accounting"],
     departamento: "BUS-ACC",
-    descripcionDept: "Contabilidad"],
+    descripcionDept: "Contabilidad",
   "bus-fin-002": {
     prerrequisitos: ["BUS-ACC-002 (obligatorio)"],
     objetivos: ["Aplicar valor del dinero en el tiempo", "Evaluar inversiones", "Calcular costo de capital", "Tomar decisiones de financiación y dividendos"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Evaluación de un proyecto de inversión — análisis de viabilidad financiera con VAN, TIR y período de recuperación.",
     bibliografia: ["Ross (2019) Fundamentals of Corporate Finance", "Brealey (2019) Principles of Corporate Finance"],
     departamento: "BUS-FIN",
-    descripcionDept: "Finanzas"],
+    descripcionDept: "Finanzas",
   "bus-fin-003": {
     prerrequisitos: ["BUS-FIN-002 (obligatorio)"],
     objetivos: ["Entender fusiones y adquisiciones", "Valorar empresas", "Gestionar riesgo financiero", "Entender derivados y finanzas internacionales"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Valoración de una empresa para adquisición — modelo de valoración completo con múltiplos y flujo de caja descontado.",
     bibliografia: ["Damodaran (2012) Investment Valuation", "Koller (2015) Valuation: Measuring and Managing the Value of Companies"],
     departamento: "BUS-FIN",
-    descripcionDept: "Finanzas"],
+    descripcionDept: "Finanzas",
   "bus-fin-004": {
     prerrequisitos: ["BUS-FIN-002 (obligatorio)", "MAT-STA-001 (obligatorio)"],
     objetivos: ["Analizar activos financieros", "Construir carteras diversificadas", "Aplicar modelo CAPM", "Hacer análisis técnico y fundamental", "Gestionar portafolios"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Construcción de una cartera de inversión — diseño de cartera con justificación de activos y gestión de riesgo.",
     bibliografia: ["Bodie (2018) Investments", "Reilly (2019) Investment Analysis and Portfolio Management"],
     departamento: "BUS-FIN",
-    descripcionDept: "Finanzas"],
+    descripcionDept: "Finanzas",
   "bus-mkt-001": {
     prerrequisitos: [],
     objetivos: ["Entender conceptos de marketing", "Aplicar mezcla de marketing", "Analizar comportamiento del consumidor", "Segmentar mercados", "Posicionar marcas"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Plan de marketing para un producto — estrategia de marketing completa con mezcla de marketing y posicionamiento.",
     bibliografia: ["Kotler (2019) Marketing Management", "Armstrong (2018) Principles of Marketing"],
     departamento: "BUS-MKT",
-    descripcionDept: "Marketing"],
+    descripcionDept: "Marketing",
   "bus-mkt-002": {
     prerrequisitos: ["BUS-MKT-001 (obligatorio)"],
     objetivos: ["Ejecutar campañas en redes sociales", "Aplicar SEO y SEM", "Hacer email marketing", "Crear contenidos", "Medir con analítica web"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Campaña de marketing digital — ejecución y medición de una campaña completa en canales digitales.",
     bibliografia: ["Ryan (2016) Understanding Digital Marketing", "Chaffey (2019) Digital Marketing"],
     departamento: "BUS-MKT",
-    descripcionDept: "Marketing"],
+    descripcionDept: "Marketing",
   "bus-sal-001": {
     prerrequisitos: [],
     objetivos: ["Aplicar proceso de venta", "Hacer prospección", "Manejar objeciones", "Cerrar ventas", "Gestionar postventa"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Simulación de ventas — role play completo de un proceso de ventas desde prospección hasta cierre.",
     bibliografia: ["Tracy (2014) The Psychology of Selling", "Gitomer (2010) Little Red Book of Selling"],
     departamento: "BUS-SAL",
-    descripcionDept: "Ventas"],
+    descripcionDept: "Ventas",
   "bus-sal-002": {
     prerrequisitos: [],
     objetivos: ["Preparar negociaciones", "Aplicar estrategias y tácticas", "Manejar conflictos", "Alcanzar acuerdos ganar-ganar"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Simulación de negociación comercial — negociación completa con preparación, ejecución y análisis de resultados.",
     bibliografia: ["Fisher (2011) Getting to Yes", "Lewicki (2019) Negotiation"],
     departamento: "BUS-SAL",
-    descripcionDept: "Ventas"],
+    descripcionDept: "Ventas",
   "bus-sal-003": {
     prerrequisitos: [],
     objetivos: ["Escribir copy persuasivo", "Crear anuncios efectivos", "Escribir para web y email", "Aplicar storytelling", "Medir resultados"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Campaña de copywriting — creación de copy completo para una campaña publicitaria con múltiples piezas.",
     bibliografia: ["Ray (2011) The Copywriter's Handbook", "Sugarman (1998) The Adweek Copywriting Handbook"],
     departamento: "BUS-SAL",
-    descripcionDept: "Ventas"],
+    descripcionDept: "Ventas",
   "bus-sal-004": {
     prerrequisitos: ["BUS-MKT-001 (obligatorio)", "MAT-STA-001 (obligatorio)"],
     objetivos: ["Diseñar investigaciones de mercado", "Crear encuestas", "Conducir grupos focales", "Analizar datos", "Reportar hallazgos"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Estudio de mercado para un nuevo producto — investigación completa con diseño, recolección y análisis.",
     bibliografia: ["Aaker (2011) Marketing Research", "Malhotra (2019) Marketing Research: An Applied Orientation"],
     departamento: "BUS-SAL",
-    descripcionDept: "Ventas"],
+    descripcionDept: "Ventas",
   "bus-pro-001": {
     prerrequisitos: [],
     objetivos: ["Generar ideas de negocio", "Validar oportunidades", "Crear modelo de negocio", "Elaborar plan de negocio", "Buscar financiación"],
@@ -144,7 +144,7 @@ const infoExtra = {
     proyecto: "Plan de negocio para una startup — documento completo con modelo de negocio, validación y proyecciones.",
     bibliografia: ["Blank (2012) The Four Steps to the Epiphany", "Ries (2011) The Lean Startup"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-002": {
     prerrequisitos: ["BUS-PRO-001 (recomendado)"],
     objetivos: ["Usar Canvas de modelo de negocio", "Definir propuesta de valor", "Identificar segmentos", "Diseñar flujos de ingresos y estructura de costos"],
@@ -153,7 +153,7 @@ const infoExtra = {
     proyecto: "Canvas de modelo de negocio para una idea propia — completado y validado con entrevistas a clientes potenciales.",
     bibliografia: ["Osterwalder (2010) Business Model Generation", "Maurya (2012) Running Lean"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-003": {
     prerrequisitos: ["BUS-PRO-001 (obligatorio)"],
     objetivos: ["Aplicar metodología Lean Startup", "Construir MVP", "Medir innovación", "Decidir pivote o perseverar", "Validar problemas y soluciones"],
@@ -162,7 +162,7 @@ const infoExtra = {
     proyecto: "MVP de una startup — construcción y validación de un producto mínimo viable con usuarios reales.",
     bibliografia: ["Ries (2011) The Lean Startup", "Maurya (2012) Running Lean"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-004": {
     prerrequisitos: ["BUS-PRO-001 (obligatorio)"],
     objetivos: ["Gestionar ciclo de vida de producto", "Crear roadmaps", "Definir requisitos", "Priorizar funcionalidades", "Medir éxito de producto"],
@@ -171,7 +171,7 @@ const infoExtra = {
     proyecto: "Roadmap de producto para una startup — planificación de producto con roadmap, métricas y priorización.",
     bibliografia: ["Cagan (2018) Inspired", "Horowitz (2019) The Product Book"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-005": {
     prerrequisitos: ["BUS-PRO-004 (obligatorio)"],
     objetivos: ["Aplicar product management estratégico", "Hacer descubrimiento y entrega de producto", "Definir estrategia", "Impulsar crecimiento"],
@@ -180,7 +180,7 @@ const infoExtra = {
     proyecto: "Estrategia de producto y crecimiento — plan estratégico de producto con hoja de ruta de crecimiento.",
     bibliografia: ["Cagan (2018) Inspired", "Patel (2020) Hooked"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-006": {
     prerrequisitos: ["BUS-PRO-005 (obligatorio)"],
     objetivos: ["Entender modelo SaaS", "Calcular métricas clave", "Diseñar estrategias de adquisición y retención", "Definir precios de suscripción"],
@@ -189,7 +189,7 @@ const infoExtra = {
     proyecto: "Plan de negocio SaaS — modelo completo con métricas, precios y estrategia de crecimiento.",
     bibliografia: ["Lincoln (2015) The SaaS Sales Method", "Yasufuku (2018) Lean Analytics"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-pro-007": {
     prerrequisitos: ["BUS-FIN-002 (obligatorio)", "BUS-MKT-001 (obligatorio)"],
     objetivos: ["Aplicar marcos de estrategia", "Analizar competencia", "Definir ventajas competitivas", "Diseñar estrategias de crecimiento", "Ejecutar estrategia"],
@@ -198,7 +198,7 @@ const infoExtra = {
     proyecto: "Plan estratégico empresarial — documento completo con análisis externo, interno y plan de acción estratégico.",
     bibliografia: ["Porter (1998) Competitive Strategy", "Kim (2005) Blue Ocean Strategy"],
     departamento: "BUS-PRO",
-    descripcionDept: "Emprendimiento"],
+    descripcionDept: "Emprendimiento",
   "bus-ops-001": {
     prerrequisitos: ["BUS-ADM-001 (obligatorio)"],
     objetivos: ["Gestionar operaciones", "Diseñar procesos", "Planificar capacidad", "Gestionar inventarios", "Controlar calidad", "Entender cadena de suministro"],
@@ -207,7 +207,7 @@ const infoExtra = {
     proyecto: "Diseño de procesos operativos para una empresa — análisis y mejora de procesos operativos con medición de indicadores.",
     bibliografia: ["Heizer (2017) Operations Management", "Slack (2019) Operations Management"],
     departamento: "BUS-OPS",
-    descripcionDept: "Operaciones"],
+    descripcionDept: "Operaciones",
   "bus-ops-002": {
     prerrequisitos: ["BUS-ADM-001 (obligatorio)"],
     objetivos: ["Gestionar reclutamiento y selección", "Diseñar capacitación", "Evaluar desempeño", "Administrar compensación", "Gestionar relaciones laborales"],
@@ -216,7 +216,7 @@ const infoExtra = {
     proyecto: "Plan de recursos humanos para una empresa — política completa de RRHH con procesos de selección, capacitación y evaluación.",
     bibliografia: ["Noe (2019) Human Resource Management", "Dessler (2020) Human Resource Management"],
     departamento: "BUS-OPS",
-    descripcionDept: "Operaciones"],
+    descripcionDept: "Operaciones",
   "bus-ops-003": {
     prerrequisitos: ["BUS-ADM-001 (obligatorio)"],
     objetivos: ["Gestionar proyectos", "Definir alcance", "Planificar tiempo y costo", "Controlar calidad", "Gestionar riesgos y comunicaciones"],
@@ -225,7 +225,7 @@ const infoExtra = {
     proyecto: "Plan de gestión de proyectos — documento completo con todos las áreas de conocimiento del proyecto.",
     bibliografia: ["PMI (2017) PMBOK Guide", "Kerzner (2017) Project Management: A Systems Approach"],
     departamento: "BUS-OPS",
-    descripcionDept: "Operaciones"],
+    descripcionDept: "Operaciones",
   "bus-ops-004": {
     prerrequisitos: ["MAT-STA-002 (obligatorio)", "DAT-DS-005 (obligatorio)"],
     objetivos: ["Aplicar análisis de negocios con datos", "Hacer modelado predictivo", "Optimizar decisiones", "Crear tableros ejecutivos", "Comunicar insights de negocio"],
@@ -234,7 +234,8 @@ const infoExtra = {
     proyecto: "Proyecto de business analytics — análisis de datos de negocio con modelo predictivo y dashboard ejecutivo.",
     bibliografia: ["Evans (2016) Business Analytics", "Ragsdale (2018) Spreadsheet Modeling and Decision Analysis"],
     departamento: "BUS-OPS",
-    descripcionDept: "Operaciones"]
+    descripcionDept: "Operaciones"
+  }
 };
 
 // Mapeo de ids a nombres de archivo de doc
@@ -369,4 +370,6 @@ cursos.forEach(curso => {
 
 console.log(`\nTotal: ${cursos.length} cursos BUS, ${totalLecciones} lecciones`);
 console.log(`Docs guardados en: ${docsDir}`);
+
+
 

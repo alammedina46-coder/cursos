@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Cuaderno de bocetos y proyecto de composición visual con aplicación de elementos y principios del diseño.",
     bibliografia: ["Itten (1970) El Arte del Color", "Arnheim (1954) Arte y Percepción Visual", "Gombrich (1950) Historia del Arte"],
     departamento: "ART-FUND",
-    descripcionDept: "Fundamentos del Arte"],
+    descripcionDept: "Fundamentos del Arte",
   "art-002": {
     prerrequisitos: ["ART-001 (recomendado)"],
     objetivos: ["Conocer la historia del arte desde la prehistoria hasta hoy", "Identificar movimientos artísticos principales", "Analizar obras de diferentes épocas", "Desarrollar criterio estético histórico"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Ensayo ilustrado sobre un movimiento artístico con análisis de 3 obras representativas.",
     bibliografia: ["Gombrich (1950) Historia del Arte", "Janson (2011) Historia del Arte", "Stokstad (2017) Art History"],
     departamento: "ART-HIST",
-    descripcionDept: "Historia del Arte"],
+    descripcionDept: "Historia del Arte",
   "art-003": {
     prerrequisitos: ["ART-001 (obligatorio)"],
     objetivos: ["Dominar técnicas de dibujo y pintura", "Aplicar perspectiva y proporción", "Trabajar con luz, sombra y volumen", "Desarrollar habilidades en retrato y figura"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Serie de 5 obras: 3 dibujos y 2 pinturas aplicando técnicas aprendidas.",
     bibliografia: ["Edwards (1999) Dibujar con el Lado Derecho del Cerebro", "Loomis (1943) Dibujo Creativo", "Pipes (2003) Drawing for Designers"],
     departamento: "ART-DIBPINT",
-    descripcionDept: "Dibujo y Pintura"],
+    descripcionDept: "Dibujo y Pintura",
   "art-004": {
     prerrequisitos: ["ART-001 (obligatorio)", "ART-003 (recomendado)"],
     objetivos: ["Conocer materiales y técnicas de escultura", "Aplicar modelado, tallado y ensamblaje", "Crear obras tridimensionales", "Entender el espacio en la escultura"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Escultura de pequeño formato en arcilla, yeso o material mixto con memoria descriptiva.",
     bibliografia: ["Rogers (2001) Cerámica y Escultura", "Haskell (1993) Historia de la Escultura", "Chilvers (2004) Diccionario de Arte"],
     departamento: "ART-ESC",
-    descripcionDept: "Escultura y Volumen"],
+    descripcionDept: "Escultura y Volumen",
   "art-005": {
     prerrequisitos: ["ART-001 (obligatorio)"],
     objetivos: ["Dominar fundamentos de exposición fotográfica", "Aplicar técnicas de iluminación", "Desarrollar ojo compositivo", "Crear portafolio fotográfico"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Portafolio de 10 fotografías artísticas con tema libre y memoria técnica.",
     bibliografia: ["Sontag (1977) Sobre la Fotografía", "Szarkowski (1978) The Photographer's Eye", "London (2018) Photography"],
     departamento: "ART-FOTO",
-    descripcionDept: "Fotografía Artística"],
+    descripcionDept: "Fotografía Artística",
   "art-006": {
     prerrequisitos: ["ART-003 (obligatorio)"],
     objetivos: ["Dominar técnicas de ilustración", "Crear narrativas visuales secuenciales", "Diseñar personajes y entornos", "Producir cómics y publicaciones"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Cómics corto de 4-6 páginas con guion, dibujo, entintado y lettering.",
     bibliografia: ["McCloud (1993) Understanding Comics", "Eisner (1985) Comics and Sequential Art", "Lodwick (2010) Illustration"],
     departamento: "ART-ILUS",
-    descripcionDept: "Ilustración y Cómics"],
+    descripcionDept: "Ilustración y Cómics",
   "art-007": {
     prerrequisitos: ["ART-002 (obligatorio)"],
     objetivos: ["Conocer movimientos del arte contemporáneo", "Analizar arte de los años 60 al presente", "Entender performance, instalación y new media", "Situar el arte contemporáneo latinoamericano"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Investigación sobre un artista contemporáneo con análisis de 3 obras clave.",
     bibliografia: ["Cotter (2013) Art Now", "Nicholson (2014) Contemporary Art", "Kester (2004) Conversation Pieces"],
     departamento: "ART-CONT",
-    descripcionDept: "Arte Contemporáneo"],
+    descripcionDept: "Arte Contemporáneo",
   "art-008": {
     prerrequisitos: ["ART-002 (obligatorio)", "ART-007 (recomendado)"],
     objetivos: ["Entender el proceso curatorial", "Organizar exposiciones", "Escribir textos curatoriales", "Gestionar espacios culturales"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Proyecto de exposición grupal: concepto, selección de obras, montaje y textos curatoriales.",
     bibliografia: ["O'Neill (2012) The Culture of Curating", "Wilson (2009) The Curatorial Handbook", "Bal (2006) Mieke Bal on Curating"],
     departamento: "ART-CUR",
-    descripcionDept: "Curaduría y Gestión Cultural"],
+    descripcionDept: "Curaduría y Gestión Cultural",
   "art-009": {
     prerrequisitos: ["ART-003 (obligatorio)", "ART-005 (recomendado)", "ART-007 (recomendado)"],
     objetivos: ["Desarrollar un proyecto artístico integral", "Investigar y producir obra de arte", "Documentar el proceso creativo", "Montar y exponer obra públicamente"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Exposición individual de 5-8 obras con memoria artística y dossier completo.",
     bibliografia: ["Elkins (2005) Why Art Cannot Be Taught", "Bishop (2012) Artificial Hells", "Kester (2011) The One and the Many"],
     departamento: "ART-PROY",
-    descripcionDept: "Proyecto de Artes Visuales"],
+    descripcionDept: "Proyecto de Artes Visuales",
   "art-010": {
     prerrequisitos: ["ART-009 (obligatorio)"],
     objetivos: ["Realizar investigación artística de nivel superior", "Producir obra de tesis coherente", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -99,7 +99,8 @@ const infoExtra = {
     proyecto: "Tesis de artes: obra de investigación y creación con memoria escrita y defensa pública.",
     bibliografia: ["Sullivan (2005) Art Practice as Research", "Barrett (2000) Criticizing Art", "Efland (2002) Art and Cognition"],
     departamento: "ART-TESIS",
-    descripcionDept: "Tesis de Artes"]
+    descripcionDept: "Tesis de Artes"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -177,5 +178,7 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas ART generadas`);
+
+
 
 

@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Plan financiero personal",
     bibliografia: ["Ross, S.A. - Fundamentals of Corporate Finance", "Brigham, E.F. - Fundamentals of Financial Management"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-002": {
     prerrequisitos: ["FIN-001 recomendado"],
     objetivos: ["Gestionar finanzas corporativas", "Aplicar presupuesto de capital", "Valorar empresas"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Análisis de inversión y valoración de empresa",
     bibliografia: ["Damodaran, A. - Investment Valuation", "Brealey, R.A. - Principles of Corporate Finance"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-003": {
     prerrequisitos: ["FIN-001 recomendado"],
     objetivos: ["Entender mercados financieros", "Operar en bolsa", "Analizar renta fija y derivados"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Simulación de inversión en mercados financieros",
     bibliografia: ["Mishkin, F.S. - Mercados e Instituciones Financieras", "Hull, J.C. - Opciones, Futuros y otros Derivados"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-004": {
     prerrequisitos: ["FIN-002 recomendado"],
     objetivos: ["Aplicar análisis fundamental", "Aplicar análisis técnico", "Gestionar portafolios de inversión"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Cartera de inversión diversificada",
     bibliografia: ["Graham, B. - The Intelligent Investor", "Elton, E.J. - Modern Portfolio Theory and Investment Analysis"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-005": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Elaborar presupuestos personales", "Gestionar deudas y crédito", "Planificar jubilación"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Plan financiero personal completo",
     bibliografia: ["Ramsey, D. - The Total Money Makeover", "Kiyosaki, R. - Padre Rico, Padre Pobre"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-006": {
     prerrequisitos: ["FIN-001 recomendado"],
     objetivos: ["Entender banca digital", "Aplicar blockchain en finanzas", "Usar robo-advisors"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Análisis de una startup FinTech",
     bibliografia: ["Arner, D. - The Evolution of Fintech", "Chishti, S. - The Fintech Book"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-007": {
     prerrequisitos: ["FIN-002 recomendado"],
     objetivos: ["Identificar riesgos financieros", "Medir valor en riesgo", "Aplicar estrategias de cobertura"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Matriz de riesgos y plan de mitigación",
     bibliografia: ["Hull, J.C. - Risk Management and Financial Institutions", "Jorion, P. - Value at Risk"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-008": {
     prerrequisitos: ["FIN-001 recomendado"],
     objetivos: ["Entender sistema bancario", "Conocer productos bancarios", "Aplicar seguros"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Análisis de productos bancarios y de seguros",
     bibliografia: ["Mishkin, F.S. - Economía Monetaria y Bancaria", "Rejda, G.E. - Principios de Gestión de Riesgos y Seguros"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-009": {
     prerrequisitos: ["FIN-002 recomendado"],
     objetivos: ["Entender finanzas públicas", "Analizar presupuesto público", "Aplicar política fiscal"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Análisis de presupuesto público municipal",
     bibliografia: ["Rosen, H.S. - Finanzas Públicas", "Stiglitz, J.E. - Economía del Sector Público"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"],
+    descripcionDept: "Departamento de Finanzas y FinTech",
   "fin-010": {
     prerrequisitos: ["FIN-002, FIN-004 recomendados"],
     objetivos: ["Valorar empresas", "Estructurar fusiones y adquisiciones", "Realizar due diligence"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Análisis de fusión o adquisición empresarial",
     bibliografia: ["Damodaran, A. - Damodaran on Valuation", "Gaughan, P.A. - Mergers, Acquisitions, and Corporate Restructurings"],
     departamento: "FIN — Finanzas",
-    descripcionDept: "Departamento de Finanzas y FinTech"]
+    descripcionDept: "Departamento de Finanzas y FinTech"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad FIN`);
+
+
 

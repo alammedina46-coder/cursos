@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Diagnóstico logístico de una empresa",
     bibliografia: ["Chopra, S. - Supply Chain Management", "Ballou, R.H. - Gestión de la Logística y la Cadena de Suministro"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-002": {
     prerrequisitos: ["LOG-001 recomendado"],
     objetivos: ["Aplicar modelos de inventario", "Calcular lote económico", "Gestionar stock de seguridad"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Sistema de gestión de inventarios para almacén",
     bibliografia: ["Silver, E.A. - Inventory Management", "Tersine, R.J. - Principles of Inventory and Materials Management"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-003": {
     prerrequisitos: ["LOG-001 recomendado"],
     objetivos: ["Planificar rutas de transporte", "Gestionar flotas de vehículos", "Aplicar normativa de transporte"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Plan de distribución para empresa de retail",
     bibliografia: ["Coyle, J.J. - Supply Chain Management: A Logistics Perspective", "Murphy, P.R. - Contemporary Logistics"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-004": {
     prerrequisitos: ["LOG-001 recomendado"],
     objetivos: ["Diseñar almacenes", "Implementar WMS", "Aplicar automatización de almacenes"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Diseño de centro de distribución",
     bibliografia: ["Tompkins, J.A. - Facilities Planning", "Bartholdi, J.J. - Warehouse & Distribution Science"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-005": {
     prerrequisitos: ["LOG-003 recomendado"],
     objetivos: ["Gestionar transporte internacional", "Aplicar Incoterms", "Realizar trámites aduaneros"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Operación de importación/exportación internacional",
     bibliografia: ["Cavinato, J.L. - The Global Sourcing and Procurement Handbook", "James, S.M. - Guide to Import Compliance"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-006": {
     prerrequisitos: ["LOG-001 recomendado"],
     objetivos: ["Gestionar logística inversa", "Aplicar economía circular", "Diseñar embalajes sostenibles"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Sistema de logística inversa para productos electrónicos",
     bibliografia: ["Rogers, D.S. - Going Backwards: Reverse Logistics Trends and Practices", "Fichtinger, J. - Reverse Logistics"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-007": {
     prerrequisitos: ["LOG-001, LOG-004 recomendados"],
     objetivos: ["Implementar TMS y WMS", "Usar RFID en logística", "Aplicar IoT en cadena de suministro"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Sistema de gestión de almacén con RFID",
     bibliografia: ["Venkatadri, U. - Logistics Information Systems", "Christopher, M. - Logistics and Supply Chain Management"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-008": {
     prerrequisitos: ["LOG-001 recomendado"],
     objetivos: ["Gestionar logística de proyectos", "Aplicar logística humanitaria", "Manejar crisis logísticas"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan logístico para evento humanitario",
     bibliografia: ["Kovács, G. - Humanitarian Logistics", "Thomas, A. - Humanitarian Logistics"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-009": {
     prerrequisitos: ["LOG-001, LOG-004 recomendados"],
     objetivos: ["Gestionar cadena de frío", "Aplicar logística alimentaria", "Gestionar logística farmacéutica"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Sistema de cadena de frío para productos perecibles",
     bibliografia: ["Woxenius, J. - Framework for Analysis of Intermodal Freight Transport", "van der Vorst, J.G. - Food Supply Chain Management"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"],
+    descripcionDept: "Departamento de Logística y Supply Chain",
   "log-010": {
     prerrequisitos: ["LOG-002, LOG-003 recomendados"],
     objetivos: ["Modelar cadenas de suministro", "Aplicar S&OP", "Optimizar redes logísticas"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Diseño y optimización de red de distribución nacional",
     bibliografia: ["Chopra, S. - Supply Chain Management", "Simchi-Levi, D. - Designing and Managing the Supply Chain"],
     departamento: "LOG — Logística",
-    descripcionDept: "Departamento de Logística y Supply Chain"]
+    descripcionDept: "Departamento de Logística y Supply Chain"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad LOG`);
+
+
 

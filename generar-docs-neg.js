@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Plan de negocio para emprendimiento",
     bibliografia: ["Material académico de Open Knowledge - Negocios y Gestión", "Administración de pequeñas empresas"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-002": {
     prerrequisitos: ["NEG-001 recomendado"],
     objetivos: ["Crear plan operativo", "Gestionar procesos diarios", "Optimizar operaciones del negocio"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Plan operativo y gestión de procesos del negocio",
     bibliografia: ["Material académico de Open Knowledge - Operaciones", "Gestión de operaciones para emprendedores"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-003": {
     prerrequisitos: ["NEG-001 recomendado"],
     objetivos: ["Estrategia competitiva", "Análisis de mercado", "Posicionamiento competitivo"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estrategia competitiva y análisis de mercado",
     bibliografia: ["Material académico de Open Knowledge - Estrategia de Negocios", "Estrategia competitiva de Michael Porter"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-004": {
     prerrequisitos: ["NEG-003 recomendado"],
     objetivos: ["Gestionar equipo de trabajo", "Liderazgo en el negocio", "Cultura organizacional"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Plan de gestión de equipos y cultura organizacional",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Equipos", "Liderazgo y cultura en empresas"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-005": {
     prerrequisitos: ["NEG-002 recomendado"],
     objetivos: ["Gestión de proveedores", "Cadena de suministro", "Logística del negocio"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Estrategia de proveedores y cadena de suministro",
     bibliografia: ["Material académico de Open Knowledge - Proveedores y Logística", "Gestión de la cadena de suministro"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-006": {
     prerrequisitos: ["NEG-004 recomendado"],
     objetivos: ["Gestión de calidad", "Mejorar productos y servicios", "Satisfacción del cliente"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Sistema de gestión de calidad y experiencia del cliente",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Calidad", "Calidad total y satisfacción del cliente"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-007": {
     prerrequisitos: ["NEG-005, NEG-006 recomendados"],
     objetivos: ["Expansión del negocio", "Abrir nuevas sedes o mercados", "Escalamiento operativo"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Plan de expansión y apertura de nuevos mercados",
     bibliografia: ["Material académico de Open Knowledge - Expansión de Negocios", "Escalamiento de empresas y nuevos mercados"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-008": {
     prerrequisitos: ["NEG-001 recomendado"],
     objetivos: ["Gestión de riesgos empresariales", "Plan de continuidad", "Protección del negocio"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de gestión de riesgos y continuidad del negocio",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Riesgos", "Riesgos empresariales y continuidad"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-009": {
     prerrequisitos: ["NEG-002 recomendado"],
     objetivos: ["Innovación en el negocio", "Nuevos productos y servicios", "Modelos de negocio innovadores"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estrategia de innovación y nuevos productos",
     bibliografia: ["Material académico de Open Knowledge - Innovación de Negocios", "Innovación disruptiva para empresas"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"],
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora",
   "neg-010": {
     prerrequisitos: ["NEG-007, NEG-009 recomendados"],
     objetivos: ["Gestión estratégica avanzada", "Liderazgo de empresa consolidada", "Toma de decisiones ejecutivas"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Plan estratégico y liderazgo de empresa consolidada",
     bibliografia: ["Material académico de Open Knowledge - Gestión Estratégica", "Liderazgo ejecutivo y gestión de empresas"],
     departamento: "NEG — Negocios",
-    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"]
+    descripcionDept: "Departamento de Negocios y Gestión Emprendedora"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad NEG`);
+
+
 
 

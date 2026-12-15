@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Portafolio de freelancer y propuesta de servicios",
     bibliografia: ["Material académico de Open Knowledge - Freelance y Trabajo Independiente", "Guía de plataformas de trabajo independiente"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-002": {
     prerrequisitos: ["FRE-001 recomendado"],
     objetivos: ["Crear portafolio atractivo", "Escribir propuestas ganadoras", "Optimizar perfiles en plataformas"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Portafolio digital y 3 propuestas de servicios",
     bibliografia: ["Material académico de Open Knowledge - Portafolio y Propuestas", "Casos de éxito de freelancers"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-003": {
     prerrequisitos: ["FRE-001 recomendado"],
     objetivos: ["Definir tarifas competitivas", "Negociar contratos", "Gestionar pagos y facturación"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Plan de precios y modelo de contrato para freelancers",
     bibliografia: ["Material académico de Open Knowledge - Tarifas y Contratos", "Guía de negociación de honorarios"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-004": {
     prerrequisitos: ["FRE-002 recomendado"],
     objetivos: ["Gestionar múltiples clientes", "Organizar tiempo y proyectos", "Mantener comunicación efectiva"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Sistema de gestión de clientes freelance",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Clientes", "Herramientas de productividad para freelancers"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-005": {
     prerrequisitos: ["FRE-001 recomendado"],
     objetivos: ["Identificar mercados internacionales", "Adaptar servicios a otros países", "Trabajar con clientes globales"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Estrategia de expansión internacional para servicios freelance",
     bibliografia: ["Material académico de Open Knowledge - Mercados Globales", "Trabajo remoto transfronterizo"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-006": {
     prerrequisitos: ["FRE-001, FRE-003 recomendados"],
     objetivos: ["Crear agencia de freelancers", "Contratar y gestionar equipo", "Escalar ingresos"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Plan de negocio para agencia freelance",
     bibliografia: ["Material académico de Open Knowledge - Agencia Freelance", "Escalamiento de servicios profesionales"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-007": {
     prerrequisitos: ["FRE-004 recomendado"],
     objetivos: ["Fidelizar clientes recurrentes", "Crear paquetes de servicios", "Generar ingresos recurrentes"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Modelo de negocio con ingresos recurrentes para freelancers",
     bibliografia: ["Material académico de Open Knowledge - Clientes Recurrentes", "Modelos de suscripción profesional"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-008": {
     prerrequisitos: ["FRE-001 recomendado"],
     objetivos: ["Usar herramientas de productividad", "Automatizar tareas repetitivas", "Gestionar flujo de trabajo"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Sistema de automatización para flujo de trabajo freelance",
     bibliografia: ["Material académico de Open Knowledge - Herramientas Freelance", "Automatización para profesionales independientes"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-009": {
     prerrequisitos: ["FRE-002 recomendado"],
     objetivos: ["Especializarse en un nicho", "Posicionarse como experto", "Diferenciarse de la competencia"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estrategia de especialización y posicionamiento de nicho",
     bibliografia: ["Material académico de Open Knowledge - Nicho de Mercado", "Posicionamiento profesional para freelancers"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"],
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente",
   "fre-010": {
     prerrequisitos: ["FRE-006, FRE-008 recomendados"],
     objetivos: ["Crear marca personal sólida", "Atraer clientes de alto valor", "Liderar como experto independiente"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Estrategia de marca personal y atracción de clientes premium",
     bibliografia: ["Material académico de Open Knowledge - Marca Personal", "Branding profesional para freelancers"],
     departamento: "FRE — Freelance",
-    descripcionDept: "Departamento de Freelance y Trabajo Independiente"]
+    descripcionDept: "Departamento de Freelance y Trabajo Independiente"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad FRE`);
+
+
 
 

@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Plan de ventas y estrategia de prospección",
     bibliografia: ["Material académico de Open Knowledge - Ventas y Negociación", "Fundamentos de ventas profesionales"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-002": {
     prerrequisitos: ["VEN-001 recomendado"],
     objetivos: ["Generar leads cualificados", "Usar técnicas de prospección", "Calificar oportunidades"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Sistema de prospección y generación de leads",
     bibliografia: ["Material académico de Open Knowledge - Prospección", "Técnicas de generación de clientes potenciales"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-003": {
     prerrequisitos: ["VEN-001 recomendado"],
     objetivos: ["Construir relaciones con clientes", "Entender necesidades del comprador", "Crear confianza comercial"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estrategia de relación con clientes y embudo de ventas",
     bibliografia: ["Material académico de Open Knowledge - Relación con Clientes", "Venta consultiva y relaciones comerciales"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-004": {
     prerrequisitos: ["VEN-003 recomendado"],
     objetivos: ["Presentar productos efectivamente", "Demostrar valor al cliente", "Manejar objeciones comunes"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Presentación de ventas y guion de demostración",
     bibliografia: ["Material académico de Open Knowledge - Presentación de Ventas", "Técnicas de demostración y cierre"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-005": {
     prerrequisitos: ["VEN-004 recomendado"],
     objetivos: ["Cerrar ventas con confianza", "Usar técnicas de cierre", "Obtener el sí del cliente"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Sistema de cierre de ventas y técnicas de conversión",
     bibliografia: ["Material académico de Open Knowledge - Cierre de Ventas", "Métodos de cierre y conversión comercial"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-006": {
     prerrequisitos: ["VEN-001, VEN-005 recomendados"],
     objetivos: ["Crear embudo de ventas", "Automatizar el proceso comercial", "Medir conversión de ventas"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Embudo de ventas automatizado con métricas",
     bibliografia: ["Material académico de Open Knowledge - Embudo de Ventas", "Automatización del proceso comercial"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-007": {
     prerrequisitos: ["VEN-004 recomendado"],
     objetivos: ["Negociar precios y términos", "Llegar a acuerdos mutuamente beneficiosos", "Mantener rentabilidad"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Estrategia de negociación y precios de venta",
     bibliografia: ["Material académico de Open Knowledge - Negociación de Ventas", "Tácticas de negociación comercial"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-008": {
     prerrequisitos: ["VEN-006 recomendado"],
     objetivos: ["Vender por canales digitales", "Usar redes sociales para ventas", "E-commerce y ventas online"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Estrategia de ventas digitales y social selling",
     bibliografia: ["Material académico de Open Knowledge - Ventas Digitales", "Ventas por redes sociales y e-commerce"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-009": {
     prerrequisitos: ["VEN-002 recomendado"],
     objetivos: ["Retener clientes existentes", "Aumentar valor de vida del cliente", "Generar referidos"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Programa de retención y fidelización de clientes",
     bibliografia: ["Material académico de Open Knowledge - Retención de Clientes", "Customer success y lealtad comercial"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"],
+    descripcionDept: "Departamento de Ventas y Negociación",
   "ven-010": {
     prerrequisitos: ["VEN-007, VEN-009 recomendados"],
     objetivos: ["Liderar equipos de ventas", "Gestionar fuerza de ventas", "Escalar ingresos comerciales"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Plan de liderazgo y gestión de fuerza de ventas",
     bibliografia: ["Material académico de Open Knowledge - Liderazgo de Ventas", "Gestión de equipos comerciales y escalamiento"],
     departamento: "VEN — Ventas",
-    descripcionDept: "Departamento de Ventas y Negociación"]
+    descripcionDept: "Departamento de Ventas y Negociación"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad VEN`);
+
+
 
 

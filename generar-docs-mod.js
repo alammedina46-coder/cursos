@@ -226,3 +226,5 @@ for (const curso of cursos) {
 }
 
 console.log("\nGenerados " + cursos.length + " docs para Facultad MOD");
+
+

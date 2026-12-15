@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de jurimetría con propuesta de digitalización de un despacho legal.",
     bibliografia: ["Susskind (2019) Online Courts and the Future of Justice", "Ruggeri (2020) Legal Tech y Jurimetría", "Gumpert (2021) Transformación Digital del Derecho"],
     departamento: "JUR-FUND",
-    descripcionDept: "Fundamentos de Jurimetría y Legal Tech"],
+    descripcionDept: "Fundamentos de Jurimetría y Legal Tech",
   "jur-002": {
     prerrequisitos: ["JUR-001 (recomendado)"],
     objetivos: ["Crear plantillas de documentos legales", "Aplicar lógica condicional en cláusulas", "Generar documentos automáticamente", "Gestionar flujos de aprobación"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Sistema de generación automática de contratos con plantillas inteligentes y flujos de aprobación.",
     bibliografia: ["D'Amato (2013) Predictive Analytics in Law", "Catanzaro (2021) Document Automation for Lawyers", "Surden (2019) Artificial Intelligence and Law"],
     departamento: "JUR-DOC",
-    descripcionDept: "Automatización de Documentos Legales"],
+    descripcionDept: "Automatización de Documentos Legales",
   "jur-003": {
     prerrequisitos: ["JUR-001 (obligatorio)"],
     objetivos: ["Recolectar datos de sentencias", "Limpiar datos jurídicos", "Construir modelos predictivos", "Calcular scoring de casos"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Modelo predictivo de resultados de procesos basado en jurisprudencia histórica.",
     bibliografia: ["Katz (2016) General Predictions in Law", "Ruggeri (2020) Análisis Predictivo Jurídico", "Engstrom (2020) Algorithmic Decision-Making in Law"],
     departamento: "JUR-PRED",
-    descripcionDept: "Análisis Predictivo Jurídico"],
+    descripcionDept: "Análisis Predictivo Jurídico",
   "jur-004": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-003 (recomendado)"],
     objetivos: ["Desarrollar contratos inteligentes", "Usar Solidity para abogados", "Implementar oracles legales", "Tokenizar activos"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Contrato inteligente de arrendamiento con ejecución automática de cláusulas y oracle de pagos.",
     bibliografia: ["Wright (2018) Blockchain and the Law", "Kshetri (2018) Blockchain and Smart Contracts", "Werbach (2018) Blockchain and the Law"],
     departamento: "JUR-BLOCK",
-    descripcionDept: "Contratos Inteligentes y Blockchain Legal"],
+    descripcionDept: "Contratos Inteligentes y Blockchain Legal",
   "jur-005": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-002 (recomendado)"],
     objetivos: ["Gestionar casos digitales", "Implementar facturación electrónica", "Usar portales de clientes", "Administrar despachos virtuales"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Implementación de sistema de gestión de despacho virtual con expedientes digitales y portal de clientes.",
     bibliografia: ["Nugent (2019) Law Firm Management", "Martin (2020) Despachos Virtuales y Trabajo Remoto Legal", "Surden (2019) Technology and Law Practice"],
     departamento: "JUR-GEST",
-    descripcionDept: "Gestión de Despachos y Despachos Virtuales"],
+    descripcionDept: "Gestión de Despachos y Despachos Virtuales",
   "jur-006": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-003 (recomendado)"],
     objetivos: ["Definir KPIs para despachos", "Crear dashboards legales", "Realizar benchmarking legal", "Tomar decisiones estratégicas"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Dashboard de business intelligence para un despacho legal con métricas de productividad y rentabilidad.",
     bibliografia: ["Davenport (2014) Big Data at Work", "Katz (2020) Legal Analytics", "D'Amato (2013) Predictive Analytics in Law"],
     departamento: "JUR-ANAL",
-    descripcionDept: "Legal Analytics y Business Intelligence Legal"],
+    descripcionDept: "Legal Analytics y Business Intelligence Legal",
   "jur-007": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-004 (recomendado)"],
     objetivos: ["Diseñar procesos de mediación virtual", "Implementar arbitraje electrónico", "Usar plataformas ODR", "Negociar disputas online"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Plataforma de resolución de disputas online con mediación virtual y acuerdos digitales firmados.",
     bibliografia: ["Katsh (2012) Online Dispute Resolution", "Susskind (2019) ODR and Online Justice", "Teubner (2020) Digital Dispute Resolution"],
     departamento: "JUR-ODR",
-    descripcionDept: "Resolución de Disputas Online (ODR)"],
+    descripcionDept: "Resolución de Disputas Online (ODR)",
   "jur-008": {
     prerrequisitos: ["JUR-001 (obligatorio)"],
     objetivos: ["Aplicar GDPR y leyes de privacidad", "Realizar evaluaciones de impacto", "Gestionar brechas de datos", "Ejercer como DPO"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Programa de cumplimiento de protección de datos para una organización con evaluación de impacto y registro de actividades.",
     bibliografia: ["Greenleaf (2021) Global Data Privacy Laws", "Schwartz (2020) Data Protection Law", "Bygrave (2017) Data Protection Law"],
     departamento: "JUR-PRIV",
-    descripcionDept: "Protección de Datos y Privacidad Legal"],
+    descripcionDept: "Protección de Datos y Privacidad Legal",
   "jur-009": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-003 (obligatorio)", "JUR-004 (recomendado)"],
     objetivos: ["Usar IA para revisión de contratos", "Automatizar investigación legal", "Implementar chatbots legales", "Aplicar IA generativa ética"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Sistema de investigación legal automatizado con IA y revisión de contratos asistida por inteligencia artificial.",
     bibliografia: ["Surden (2019) Artificial Intelligence and Law", "Katz (2020) AI in Legal Practice", "Cascio (2021) AI for Lawyers"],
     departamento: "JUR-IA",
-    descripcionDept: "Legal Tech Avanzado e IA en el Derecho"],
+    descripcionDept: "Legal Tech Avanzado e IA en el Derecho",
   "jur-010": {
     prerrequisitos: ["JUR-001 (obligatorio)", "JUR-003 (obligatorio)", "JUR-004 (obligatorio)", "JUR-009 (recomendado)"],
     objetivos: ["Definir problema legal complejo", "Recolectar y analizar datos legales", "Implementar solución Legal Tech", "Presentar resultados del proyecto"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto integral de jurimetría con definición de problema legal, análisis de datos, solución tecnológica y presentación de resultados.",
     bibliografia: ["Katz (2016) General Predictions in Law", "Susskind (2019) Online Courts", "Ruggeri (2020) Legal Tech y Jurimetría"],
     departamento: "JUR-PROY",
-    descripcionDept: "Proyecto de Jurimetría Aplicada"]
+    descripcionDept: "Proyecto de Jurimetría Aplicada"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,4 +189,6 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 

@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Diagnóstico de estilo de liderazgo y plan de desarrollo",
     bibliografia: ["Material académico de Open Knowledge - Liderazgo y Gestión de Equipos", "Fundamentos de liderazgo para equipos"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-002": {
     prerrequisitos: ["LDR-001 recomendado"],
     objetivos: ["Comunicar visión y valores", "Inspirar al equipo", "Alinear al equipo con la misión"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Comunicación de visión y alineación del equipo",
     bibliografia: ["Material académico de Open Knowledge - Comunicación de Líderes", "Comunicar visión y valores al equipo"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-003": {
     prerrequisitos: ["LDR-001 recomendado"],
     objetivos: ["Gestionar desempeño del equipo", "Dar feedback constructivo", "Evaluar rendimiento"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Sistema de feedback y evaluación de desempeño",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Desempeño", "Feedback y evaluación en equipos de trabajo"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-004": {
     prerrequisitos: ["LDR-003 recomendado"],
     objetivos: ["Contratar el talento correcto", "Onboarding de empleados", "Retener empleados valiosos"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Estrategia de contratación y retención de talento",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Talento", "Contratación y retención de empleados"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-005": {
     prerrequisitos: ["LDR-004 recomendado"],
     objetivos: ["Resolver conflictos en el equipo", "Manejar situaciones difíciles", "Mantener armonía laboral"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Plan de resolución de conflictos y armonía del equipo",
     bibliografia: ["Material académico de Open Knowledge - Resolución de Conflictos", "Manejo de conflictos en equipos de trabajo"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-006": {
     prerrequisitos: ["LDR-005 recomendado"],
     objetivos: ["Motivar al equipo", "Reconocer logros", "Mantener engagement laboral"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Estrategia de motivación y reconocimiento del equipo",
     bibliografia: ["Material académico de Open Knowledge - Motivación de Equipos", "Motivación y compromiso laboral"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-007": {
     prerrequisitos: ["LDR-006 recomendado"],
     objetivos: ["Delegar efectivamente", "Empoderar al equipo", "Confiar en el equipo"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Sistema de delegación y empoderamiento del equipo",
     bibliografia: ["Material académico de Open Knowledge - Delegación y Empoderamiento", "Delegar y empoderar en el liderazgo"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-008": {
     prerrequisitos: ["LDR-007 recomendado"],
     objetivos: ["Liderar en tiempos de cambio", "Gestionar resistencia al cambio", "Comunicar cambios organizacionales"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de liderazgo en tiempos de cambio organizacional",
     bibliografia: ["Material académico de Open Knowledge - Liderazgo en el Cambio", "Gestión del cambio y liderazgo adaptativo"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-009": {
     prerrequisitos: ["LDR-008 recomendado"],
     objetivos: ["Equipos de alto rendimiento", "Cultura de excelencia", "Mantener desempeño superior"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estrategia para construir equipos de alto rendimiento",
     bibliografia: ["Material académico de Open Knowledge - Equipos de Alto Rendimiento", "Construcción de equipos de excelencia"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"],
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos",
   "ldr-010": {
     prerrequisitos: ["LDR-009 recomendado"],
     objetivos: ["Liderazgo estratégico", "Toma de decisiones ejecutivas", "Legado como líder"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Plan de liderazgo estratégico y legado",
     bibliografia: ["Material académico de Open Knowledge - Liderazgo Estratégico", "Liderazgo ejecutivo y legado organizacional"],
     departamento: "LDR — Liderazgo",
-    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"]
+    descripcionDept: "Departamento de Liderazgo y Gestión de Equipos"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad LDR`);
+
+
 
 

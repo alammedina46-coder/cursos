@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de blockchain con creación de una billetera digital y primera transacción de prueba.",
     bibliografia: ["Antonopoulos (2017) Mastering Bitcoin", "Narayanan (2016) Bitcoin and Cryptocurrency Technologies", "Tapscott (2016) Blockchain Revolution"],
     departamento: "BLC-FUND",
-    descripcionDept: "Fundamentos de Blockchain y Criptoactivos"],
+    descripcionDept: "Fundamentos de Blockchain y Criptoactivos",
   "blc-002": {
     prerrequisitos: ["BLC-001 (recomendado)"],
     objetivos: ["Dominar funciones hash criptográficas", "Entender firmas digitales", "Comprender prueba de trabajo", "Aplicar seguridad criptográfica"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Implementación de un sistema de firma digital y verificación de integridad para transacciones blockchain.",
     bibliografia: ["Menezes (1996) Handbook of Applied Cryptography", "Stallings (2017) Cryptography and Network Security", "Schneier (2015) Applied Cryptography"],
     departamento: "BLC-CRIPTO",
-    descripcionDept: "Criptografía para Blockchain"],
+    descripcionDept: "Criptografía para Blockchain",
   "blc-003": {
     prerrequisitos: ["BLC-001 (obligatorio)"],
     objetivos: ["Entender arquitectura por capas de blockchain", "Comparar mecanismos de consenso", "Analizar forks y bifurcaciones", "Evaluar escalabilidad de Layer 1 y 2"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis comparativo de arquitecturas de blockchain con propuesta de solución de escalabilidad.",
     bibliografia: ["Buterin (2013) Ethereum Whitepaper", "Satoshi Nakamoto (2008) Bitcoin Whitepaper", "Wood (2014) Ethereum Yellow Paper"],
     departamento: "BLC-ARQ",
-    descripcionDept: "Arquitectura de Blockchain"],
+    descripcionDept: "Arquitectura de Blockchain",
   "blc-004": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-002 (recomendado)"],
     objetivos: ["Entender Bitcoin en profundidad", "Usar billeteras y exchanges", "Conocer altcoins y tokens", "Aplicar trading y regulación"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Guía completa de inversión en criptomonedas con análisis de Bitcoin, Ethereum y altcoins seleccionadas.",
     bibliografia: ["Antonopoulos (2017) Mastering Bitcoin", "Popper (2015) Digital Gold", "Vigna (2016) The Age of Cryptocurrency"],
     departamento: "BLC-BTC",
-    descripcionDept: "Bitcoin y Criptomonedas"],
+    descripcionDept: "Bitcoin y Criptomonedas",
   "blc-005": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-003 (recomendado)"],
     objetivos: ["Desarrollar contratos en Solidity", "Aplicar patrones de contratos", "Probar y desplegar contratos", "Crear contratos avanzados"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Desarrollo de un contrato inteligente de crowdfunding con pruebas y despliegue en testnet de Ethereum.",
     bibliografia: ["Frank (2018) Solidity Programming Essentials", "Modi (2020) Hands-On Smart Contract Development with Solidity", "Atkinson (2019) Building Ethereum DApps"],
     departamento: "BLC-SOL",
-    descripcionDept: "Contratos Inteligentes con Solidity"],
+    descripcionDept: "Contratos Inteligentes con Solidity",
   "blc-006": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-005 (recomendado)"],
     objetivos: ["Entender el ecosistema DeFi", "Usar exchanges descentralizados", "Participar en yield farming", "Evaluar riesgos en DeFi"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Estrategia de inversión en DeFi con análisis de protocolos de préstamo, DEXs y yield farming.",
     bibliografia: ["Hack (2020) Decentralized Finance", "Danielson (2020) DeFi and the Future of Finance", "Werner (2022) Decentralized Finance: A Primer"],
     departamento: "BLC-DEFI",
-    descripcionDept: "Finanzas Descentralizadas (DeFi)"],
+    descripcionDept: "Finanzas Descentralizadas (DeFi)",
   "blc-007": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-005 (obligatorio)"],
     objetivos: ["Entender estándares de tokens", "Crear y gestionar NFTs", "Tokenizar activos reales", "Lanzar un proyecto de tokenización"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Desarrollo de un marketplace de NFTs con contrato ERC-721 y frontend de interacción.",
     bibliografia: ["Ethereum Foundation (2023) ERC Standards", "Entriken (2018) ERC-721 Non-Fungible Token Standard", "Witek (2018) ERC-1155 Multi Token Standard"],
     departamento: "BLC-TOKEN",
-    descripcionDept: "Tokenización y NFTs"],
+    descripcionDept: "Tokenización y NFTs",
   "blc-008": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-005 (obligatorio)"],
     objetivos: ["Identificar vulnerabilidades en contratos", "Usar herramientas de análisis estático", "Realizar auditoría profesional", "Aplicar mejores prácticas de seguridad"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Auditoría de seguridad completa de un contrato inteligente con reporte de vulnerabilidades y mitigaciones.",
     bibliografia: ["ConsenSys (2020) Smart Contract Security", "Atzei (2017) A Survey of Attacks on Ethereum Smart Contracts", "Harz (2018) Towards Blockchain-Based Systems Security"],
     departamento: "BLC-SEG",
-    descripcionDept: "Seguridad y Auditoría de Contratos Inteligentes"],
+    descripcionDept: "Seguridad y Auditoría de Contratos Inteligentes",
   "blc-009": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-003 (obligatorio)", "BLC-005 (recomendado)"],
     objetivos: ["Entender blockchain empresarial", "Usar Hyperledger Fabric", "Comparar Corda y Quorum", "Implementar gobernanza de consorcio"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Prototipo de red de consorcio empresarial con Hyperledger Fabric para cadena de suministro.",
     bibliografia: ["Gorenflo (2019) Blockchain for Enterprise", "Dann (2019) Hyperledger Fabric in Action", "Cachin (2018) Architecture of the Hyperledger Fabric"],
     departamento: "BLC-EMP",
-    descripcionDept: "Blockchain Empresarial"],
+    descripcionDept: "Blockchain Empresarial",
   "blc-010": {
     prerrequisitos: ["BLC-001 (obligatorio)", "BLC-003 (obligatorio)", "BLC-005 (obligatorio)", "BLC-009 (recomendado)"],
     objetivos: ["Definir problema blockchain complejo", "Desarrollar arquitectura completa", "Realizar pruebas de seguridad", "Presentar resultados del proyecto"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto integral de blockchain con definición de problema, desarrollo de contratos, despliegue, auditoría y presentación de resultados.",
     bibliografia: ["Antonopoulos (2017) Mastering Bitcoin", "Wood (2014) Ethereum Yellow Paper", "ConsenSys (2020) Smart Contract Security Best Practices"],
     departamento: "BLC-PROY",
-    descripcionDept: "Proyecto Integrador Blockchain"]
+    descripcionDept: "Proyecto Integrador Blockchain"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,4 +189,6 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 

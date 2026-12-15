@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria sobre gobierno y política pública con análisis de una institución pública local.",
     bibliografia: ["Dahl (1998) On Democracy", "Heywood (2013) Politics", "Easton (1965) A Systems Analysis of Political Life"],
     departamento: "GOV-GEN",
-    descripcionDept: "Gobierno y Política Pública"],
+    descripcionDept: "Gobierno y Política Pública",
   "gov-002": {
     prerrequisitos: ["GOV-001 (recomendado)"],
     objetivos: ["Entender la constitución como norma suprema", "Conocer los derechos humanos fundamentales", "Identificar garantías y recursos constitucionales", "Comprender el sistema de protección de derechos"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Análisis de caso de derechos humanos con propuesta de medidas de protección.",
     bibliografia: ["Kelsen (1960) General Theory of Law and State", "Donnelly (2013) Universal Human Rights", "Nowak (2005) UN Covenant on Civil and Political Rights"],
     departamento: "GOV-CONST",
-    descripcionDept: "Constitución y Derechos Humanos"],
+    descripcionDept: "Constitución y Derechos Humanos",
   "gov-003": {
     prerrequisitos: ["GOV-001 (obligatorio)"],
     objetivos: ["Conocer la administración pública y sus funciones", "Entender la gestión de recursos públicos", "Conocer transparencia y rendición de cuentas", "Aplicar conceptos de reforma del Estado"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Diagnóstico de una institución pública con plan de mejora institucional.",
     bibliografia: ["Ostrom (1990) Governing the Commons", "Pollitt (2008) The Essential Public Manager", "Frederickson (2015) Public Administration"],
     departamento: "GOV-ADM",
-    descripcionDept: "Administración Pública"],
+    descripcionDept: "Administración Pública",
   "gov-004": {
     prerrequisitos: ["GOV-001 (obligatorio)", "GOV-002 (recomendado)"],
     objetivos: ["Conocer el Derecho Administrativo y sus principios", "Entender actos administrativos y procedimiento", "Conocer recursos administrativos y responsabilidad del Estado", "Aplicar conceptos de contratos estatales"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Análisis de acto administrativo con elaboración de recurso administrativo.",
     bibliografia: ["Jacintá (2010) Derecho Administrativo", "Garcia de Enterría (2012) Curso de Derecho Administrativo", "Schwartz (1992) Administrative Law"],
     departamento: "GOV-DERADM",
-    descripcionDept: "Derecho Administrativo"],
+    descripcionDept: "Derecho Administrativo",
   "gov-005": {
     prerrequisitos: ["GOV-001 (obligatorio)", "GOV-003 (recomendado)"],
     objetivos: ["Dominar el ciclo de política pública", "Diseñar e implementar políticas públicas", "Evaluar políticas públicas con indicadores", "Gestionar por resultados"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Diseño de política pública con marco lógico e indicadores de gestión.",
     bibliografia: ["Howlett (2011) Studying Public Policy", "Bardach (2012) A Practical Guide for Policy Analysis", "Heclo (1974) Modern Social Politics"],
     departamento: "GOV-POL",
-    descripcionDept: "Política Pública y Gestión"],
+    descripcionDept: "Política Pública y Gestión",
   "gov-006": {
     prerrequisitos: ["GOV-001 (obligatorio)", "GOV-002 (recomendado)"],
     objetivos: ["Conocer las Relaciones Internacionales", "Entender el derecho internacional y organizaciones", "Analizar política exterior y diplomacia", "Comprender cooperación y conflictos internacionales"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Informe de política exterior con análisis de un conflicto internacional.",
     bibliografia: ["Baylis (2017) The Globalization of World Politics", "Viotti (2010) International Relations Theory", "Keohane (1984) After Hegemony"],
     departamento: "GOV-RI",
-    descripcionDept: "Relaciones Internacionales"],
+    descripcionDept: "Relaciones Internacionales",
   "gov-007": {
     prerrequisitos: ["GOV-001 (obligatorio)", "GOV-003 (recomendado)"],
     objetivos: ["Entender conceptos de gobernanza y buen gobierno", "Aplicar transparencia y participación ciudadana", "Conocer reformas institucionales", "Implementar gobierno abierto"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Diagnóstico de gobernanza local con plan de mejora de institucionalidad.",
     bibliografia: ["Grindle (2007) Going Local", "Kaufmann (2009) Governance Matters", "UNDP (2019) Governance for Sustainable Development"],
     departamento: "GOV-GOV",
-    descripcionDept: "Gobierno y Gobernanza"],
+    descripcionDept: "Gobierno y Gobernanza",
   "gov-008": {
     prerrequisitos: ["GOV-001 (obligatorio)", "GOV-005 (recomendado)"],
     objetivos: ["Conocer políticas sociales y desarrollo", "Diseñar políticas de salud, educación y vivienda", "Entender empleo y lucha contra la pobreza", "Implementar programas de protección social"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Diseño de política social con programa de desarrollo local.",
     bibliografia: ["Midgley (2014) Social Development", "Titmuss (1974) Social Policy", "Esping-Andersen (1990) Three Worlds of Welfare Capitalism"],
     departamento: "GOV-SOC",
-    descripcionDept: "Políticas Sociales y Desarrollo"],
+    descripcionDept: "Políticas Sociales y Desarrollo",
   "gov-009": {
     prerrequisitos: ["GOV-003 (obligatorio)", "GOV-005 (recomendado)", "GOV-007 (recomendado)"],
     objetivos: ["Desarrollar un proyecto integral de gestión pública", "Diagnosticar problemas públicos", "Implementar y monitorear intervenciones", "Presentar resultados públicos"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Proyecto de gestión pública completo con diagnóstico, implementación y evaluación.",
     bibliografia: ["Hatry (1999) Performance Measurement", "Moore (1995) Creating Public Value", "Kaplan (2010) Strategic Performance Management"],
     departamento: "GOV-PROY",
-    descripcionDept: "Proyecto de Gestión Pública"],
+    descripcionDept: "Proyecto de Gestión Pública",
   "gov-010": {
     prerrequisitos: ["GOV-009 (obligatorio)"],
     objetivos: ["Realizar investigación de nivel superior sobre gobierno", "Producir tesis sobre políticas públicas", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -99,7 +99,8 @@ const infoExtra = {
     proyecto: "Tesis de gobierno y políticas públicas con memoria escrita y defensa pública.",
     bibliografia: ["Yin (2018) Case Study Research", "Creswell (2014) Research Design", "Bryman (2016) Social Research Methods"],
     departamento: "GOV-TESIS",
-    descripcionDept: "Tesis de Gobierno y Políticas Públicas"]
+    descripcionDept: "Tesis de Gobierno y Políticas Públicas"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -177,5 +178,7 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas GOV generadas`);
+
+
 
 

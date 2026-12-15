@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Análisis de destino turístico local",
     bibliografia: ["Weaver, D. - Tourism Management", "Page, S.J. - Tourism Management"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-002": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Gestionar operaciones hoteleras", "Aplicar revenue management", "Brindar servicio al cliente"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Plan de operaciones para hotel boutique",
     bibliografia: ["Walker, J.R. - Introduction to Hospitality", "Ofallon, M.J. - Managing Hospitality Organizations"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-003": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Aplicar estándares de servicio", "Manejar quejas de clientes", "Fidelizar clientes"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Programa de excelencia en servicio al cliente",
     bibliografia: ["Zeithaml, V.A. - Services Marketing", "Heskett, J.L. - The Service Profit Chain"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-004": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Aplicar turismo sostenible", "Desarrollar ecoturismo", "Certificar destinos sostenibles"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Plan de turismo sostenible para área protegida",
     bibliografia: ["Honey, M. - Ecotourism and Sustainable Development", "Farrell, B.H. - Tourism and Sustainability"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-005": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Planificar eventos MICE", "Gestionar congresos", "Coordinar proveedores de eventos"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Planificación de congreso internacional",
     bibliografia: ["Hoyle, L. - Event Management", "Bowdin, G.A.J. - Events Management"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-006": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Desarrollar rutas gastronómicas", "Organizar festivales culinarios", "Aplicar maridaje en turismo"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Ruta gastronómica para turistas",
     bibliografia: ["Everett, S. - Food and Drink Tourism", "Hall, C.M. - Food Tourism Around The World"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-007": {
     prerrequisitos: ["TUR-002 recomendado"],
     objetivos: ["Aplicar revenue management", "Optimizar ocupación hotelera", "Gestionar precios dinámicos"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Sistema de precios dinámicos para hotel",
     bibliografia: ["Kimes, S.E. - Revenue Management", "Cross, R.G. - Revenue Management"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-008": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Desarrollar destinos turísticos", "Gestionar atractivos turísticos", "Aplicar accesibilidad turística"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de desarrollo de destino turístico",
     bibliografia: ["Buhalis, D. - Tourism Destination Management", "Page, S.J. - Destination Management"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-009": {
     prerrequisitos: ["TUR-001 recomendado"],
     objetivos: ["Operar agencia de viajes", "Usar sistemas GDS", "Diseñar paquetes turísticos"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Operación de agencia de viajes con paquetes propios",
     bibliografia: ["Georges, M.P. - Travel Agency Operations", "Walker, J.R. - Introduction to Hospitality"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"],
+    descripcionDept: "Departamento de Turismo y Hospitalidad",
   "tur-010": {
     prerrequisitos: ["TUR-001, TUR-002 recomendados"],
     objetivos: ["Aplicar marketing de destinos", "Usar marketing digital turístico", "Desarrollar marca de destino"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Plan de marketing para destino turístico",
     bibliografia: ["Morrison, A.M. - Marketing and Managing Tourism Destinations", "Kotler, P. - Marketing for Hospitality and Tourism"],
     departamento: "TUR — Turismo",
-    descripcionDept: "Departamento de Turismo y Hospitalidad"]
+    descripcionDept: "Departamento de Turismo y Hospitalidad"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad TUR`);
+
+
 

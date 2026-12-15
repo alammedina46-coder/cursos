@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Análisis del desarrollo de un niño de 0-6 años con descripción de hitos en todas las áreas de desarrollo.",
     bibliografía: ["Santrock (2019) Psicología del Desarrollo", "Berk (2017) Desarrollo del Niño", "Papalia (2018) Experiencia Humana"],
     departamento: "EDI-DESAR",
-    descripcionDept: "Desarrollo Infantil 0-6 Años"],
+    descripcionDept: "Desarrollo Infantil 0-6 Años",
   "edi-002": {
     prerrequisitos: ["EDI-001 (recomendado)"],
     objetivos: ["Dominar métodos de enseñanza inicial", "Aplicar estrategias basadas en el juego", "Planificar actividades para niños pequeños", "Crear recursos didácticos"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Planificación de actividades educativas para niños pequeños con métodos de enseñanza inicial y recursos didácticos.",
     bibliografía: ["Bredekamp (2017] Developmentally Appropriate Practice", "Kostelnik (2018) Guiding Children's Learning", "NAEYC (2020] Developmentally Appropriate Practice"],
     departamento: "EDI-METOD",
-    descripcionDept: "Métodos de Enseñanza Inicial"],
+    descripcionDept: "Métodos de Enseñanza Inicial",
   "edi-003": {
     prerrequisitos: ["EDI-001 (obligatorio)"],
     objetivos: ["Entender fundamentos de psicopedagogía", "Detectar necesidades educativas", "Aplicar intervención psicopedagógica", "Trabajar con familias"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Intervención psicopedagógica para un niño con necesidades educativas con detección, plan de apoyo y seguimiento.",
     bibliografía: ["Cohen (2018] Psicopedagogía", "García (2017] Psicopedagogía en la Educación Infantil", "Luria (2015] Fundamentos de Neuropsicología"],
     departamento: "EDI-PSI",
-    descripcionDept: "Psicopedagogía de la Primera Infancia"],
+    descripcionDept: "Psicopedagogía de la Primera Infancia",
   "edi-004": {
     prerrequisitos: ["EDI-001 (obligatorio)", "EDI-002 (recomendado)"],
     objetivos: ["Aplicar educación artística y expresiva", "Desarrollar actividades de arte visual, música y movimiento", "Implementar teatro y narración", "Producir proyecto expresivo"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Muestra artística infantil con actividades de arte visual, música, movimiento y narración.",
     bibliografía: ["Lowenfeld (2017] Creative and Mental Growth", "Gardner (2011] Frames of Mind", "Eisner (2012] The Arts and the Creation of Mind"],
     departamento: "EDI-ARTE",
-    descripcionDept: "Educación Artística y Expresiva"],
+    descripcionDept: "Educación Artística y Expresiva",
   "edi-005": {
     prerrequisitos: ["EDI-001 (obligatorio)", "EDI-002 (obligatorio)", "EDI-003 (recomendado)"],
     objetivos: ["Entender fundamentos de lectoescritura temprana", "Aplicar estrategias de enseñanza", "Crear ambiente letrado", "Evaluar y apoyar el proceso lector"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Programa de iniciación a la lectura y escritura para niños pequeños con actividades, ambiente letrado y evaluación.",
     bibliografía: ["Clay (2016] Literacy Lessons", "Snow (2018] Language and Literacy Development", "Neuman (2016] Handbook of Early Literacy Research"],
     departamento: "EDI-LECT",
-    descripcionDept: "Lectoescritura Temprana"],
+    descripcionDept: "Lectoescritura Temprana",
   "edi-006": {
     prerrequisitos: ["EDI-001 (obligatorio)", "EDI-002 (obligatorio)", "EDI-003 (recomendado)"],
     objetivos: ["Entender fundamentos de educación inclusiva", "Aplicar diseño universal de aprendizaje", "Atender a la diversidad", "Producir proyecto inclusivo"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Actividad educativa inclusiva para niños pequeños con diseño universal de aprendizaje y atención a la diversidad.",
     bibliografía: ["Rose (2016] Universal Design for Learning", "Tomlinson (2017] How to Differentiate Instruction", "UNESCO (2017] Guía para la Garantía de la Equidad y la Inclusión en la Educación"],
     departamento: "EDI-INCL",
-    descripcionDept: "Educación Inclusiva en la Primera Infancia"],
+    descripcionDept: "Educación Inclusiva en la Primera Infancia",
   "edi-007": {
     prerrequisitos: ["EDI-001 (obligatorio)", "EDI-003 (recomendado)", "EDI-006 (recomendado)"],
     objetivos: ["Entender fundamentos de educación emocional", "Reconocer emociones en niños", "Aplicar autorregulación y habilidades sociales", "Producir proyecto emocional"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Rincón de las emociones con actividades de reconocimiento, expresión y autorregulación emocional para niños pequeños.",
     bibliografía: ["Goleman (2011] Inteligencia Emocional", "Denham (2017] Social and Emotional Development", "Elias (2018] Promoting Social and Emotional Learning"],
     departamento: "EDI-EMO",
-    descripcionDept: "Educación Emocional en la Primera Infancia"],
+    descripcionDept: "Educación Emocional en la Primera Infancia",
   "edi-008": {
     prerrequisitos: ["EDI-001 (obligatorio)", "EDI-002 (obligatorio)", "EDI-004 (recomendado)"],
     objetivos: ["Entender pedagogía del juego", "Aplicar aprendizaje activo", "Intervenir como docente en el juego", "Producir proyecto lúdico"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Jornada lúdica educativa con actividades de juego libre y dirigido para la primera infancia.",
     bibliografía: ["Pellegrini (2016] Play and Development", "Vygotsky (1978] Mind in Society", "Russ (2014] Play in Clinical Practice"],
     departamento: "EDI-JUEGO",
-    descripcionDept: "Pedagogía del Juego y el Aprendizaje Activo"],
+    descripcionDept: "Pedagogía del Juego y el Aprendizaje Activo",
   "edi-009": {
     prerrequisitos: ["EDI-002 (obligatorio)", "EDI-004 (recomendado)", "EDI-006 (recomendado)"],
     objetivos: ["Desarrollar proyecto educativo inicial", "Integrar planificación y materiales", "Implementar y evaluar en el aula", "Presentar proyecto educativo"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto educativo inicial integrador con planificación, materiales, implementación, evaluación y presentación.",
     bibliografía: ["Bredekamp (2017] Developmentally Appropriate Practice", "Dodge (2016] The Creative Curriculum", "Kostelnik (2018] Guiding Children's Learning"],
     departamento: "EDI-PROY",
-    descripcionDept: "Proyecto Educativo Inicial Integrador"],
+    descripcionDept: "Proyecto Educativo Inicial Integrador",
   "edi-010": {
     prerrequisitos: ["EDI-009 (obligatorio)"],
     objetivos: ["Realizar investigación en educación inicial de nivel superior", "Producir tesis de educación inicial", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de educación inicial con investigación, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014] Research Design", "Yin (2018] Case Study Research", "Bredekamp (2017] Developmentally Appropriate Practice"],
     departamento: "EDI-TESIS",
-    descripcionDept: "Tesis de Educación Inicial"]
+    descripcionDept: "Tesis de Educación Inicial"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas EDI generadas`);
+
+
 

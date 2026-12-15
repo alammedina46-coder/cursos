@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Análisis de formas farmacéuticas comerciales",
     bibliografia: ["Ansel, H.C. - Pharmaceutical Dosage Forms", "Lachman, L. - The Theory and Practice of Industrial Pharmacy"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-002": {
     prerrequisitos: ["FAR-001 recomendado"],
     objetivos: ["Aplicar farmacocinética", "Entender farmacodinamia", "Identificar interacciones medicamentosas"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Análisis de interacciones medicamentosas",
     bibliografia: ["Katzung, B.G. - Basic & Clinical Pharmacology", "Goodman & Gilman - Las Bases Farmacológicas de la Terapéutica"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-003": {
     prerrequisitos: ["FAR-001 recomendado"],
     objetivos: ["Aplicar química medicinal", "Sintetizar fármacos", "Controlar calidad analítica"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Síntesis y caracterización de un fármaco modelo",
     bibliografia: ["Wilson, C.O. - Química Farmacéutica", "Burger, A. - Medicinal Chemistry"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-004": {
     prerrequisitos: ["FAR-002 recomendado"],
     objetivos: ["Descubrir fármacos", "Conducir ensayos clínicos", "Aplicar regulación sanitaria"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Protocolo de ensayo clínico fase I",
     bibliografía: ["Sato, Y. - Drug Discovery and Development", "Comer, S.P. - The Drug Development Process"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-005": {
     prerrequisitos: ["FAR-004 recomendado"],
     objetivos: ["Producir fármacos biotecnológicos", "Operar bioreactores", "Controlar calidad de biológicos"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Proceso de producción de proteína terapéutica",
     bibliografía: ["Walsh, G. - Pharmaceutical Biotechnology", "Kuchler, M. - Therapeutic Proteins"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-006": {
     prerrequisitos: ["FAR-001 recomendado"],
     objetivos: ["Diseñar formas farmacéuticas", "Evaluar biodisponibilidad", "Asegurar estabilidad de formulaciones"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Formulación de forma farmacéutica de liberación modificada",
     bibliografía: ["Aulton, M.E. - Aulton's Pharmaceutics", "Martin, A. - Physical Pharmacy"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-007": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Aplicar atención farmacéutica", "Dispensar medicamentos", "Consejería al paciente"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Programa de atención farmacéutica en farmacia comunitaria",
     bibliografía: ["Cipolle, R.J. - Pharmaceutical Care Practice", "Ring, M. - Pharmacy Practice"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-008": {
     prerrequisitos: ["FAR-002 recomendado"],
     objetivos: ["Detectar reacciones adversas", "Gestionar farmacovigilancia", "Aplicar seguridad post-comercialización"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Sistema de farmacovigilancia para centro de salud",
     bibliografía: ["Strom, B.L. - Pharmacoepidemiology", "Mann, R.D. - Pharmacovigilance"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-009": {
     prerrequisitos: ["FAR-001 recomendado"],
     objetivos: ["Formular productos cosméticos", "Evaluar seguridad cosmética", "Aplicar normativa cosmética"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Formulación de producto cosmético para cuidado de la piel",
     bibliografía: ["Draelos, Z.D. - Cosmetic Dermatology", "Schmitt, C.M. - Cosmetic Science and Technology"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"],
+    descripcionDept: "Departamento de Farmacia y Biotecnología",
   "far-010": {
     prerrequisitos: ["FAR-002, FAR-004 recomendados"],
     objetivos: ["Aplicar terapia farmacológica", "Practicar farmacia clínica", "Realizar farmacoeconomía"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Intervención de farmacia clínica en paciente complejo",
     bibliografía: ["DiPiro, J.T. - Pharmacotherapy: A Pathophysiologic Approach", "Koda-Kimble, M.A. - Applied Therapeutics"],
     departamento: "FAR — Farmacia",
-    descripcionDept: "Departamento de Farmacia y Biotecnología"]
+    descripcionDept: "Departamento de Farmacia y Biotecnología"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad FAR`);
+
+
 

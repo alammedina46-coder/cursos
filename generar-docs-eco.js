@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Análisis de sesgos en decisiones de consumo o ahorro con aplicación de conceptos de economía conductual.",
     bibliografía: ["Kahneman (2011) Thinking, Fast and Slow", "Thaler (2015) Misbehaving", "Ariely (2008) Predictably Irrational"],
     departamento: "ECO-GEN",
-    descripcionDept: "Principios de Economía del Comportamiento"],
+    descripcionDept: "Principios de Economía del Comportamiento",
   "eco-002": {
     prerrequisitos: ["ECO-001 (recomendado)"],
     objetivos: ["Dominar finanzas conductuales", "Identificar burbujas y crashes", "Analizar comportamiento del inversor", "Detectar anomalías de mercado"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis de comportamiento de inversión con identificación de sesgos y propuestas de inversión racional.",
     bibliografía: ["Shiller (2015) Irrational Exuberance", "Thaler (2015) Misbehaving", "Shefrin (2014) Behavioral Corporate Finance"],
     departamento: "ECO-FIN",
-    descripcionDept: "Finanzas Conductuales"],
+    descripcionDept: "Finanzas Conductuales",
   "eco-003": {
     prerrequisitos: ["ECO-001 (obligatorio)"],
     objetivos: ["Entender procesos de juicio y decisión", "Analizar preferencias y utilidad", "Evaluar contexto y elección", "Tomar decisiones complejas"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis de decisiones complejas con identificación de sesgos y aplicación de arquitectura de elección.",
     bibliografía: ["Kahneman (2011) Thinking, Fast and Slow", "Tversky (1974) Judgment under Uncertainty", "Sunstein (2017) Sludge"],
     departamento: "ECO-DEC",
-    descripcionDept: "Psicología de las Decisiones"],
+    descripcionDept: "Psicología de las Decisiones",
   "eco-004": {
     prerrequisitos: ["ECO-001 (obligatorio)", "ECO-002 (recomendado)"],
     objetivos: ["Diseñar experimentos económicos", "Ejecutar juegos de laboratorio", "Realizar experimentos de mercado", "Desarrollar proyecto experimental"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Experimento económico con diseño, ejecución y análisis de resultados de un juego de laboratorio.",
     bibliografía: ["Camerer (2003) Behavioral Game Theory", "Roth (1995) Experimental Economics", "Kagel (2017] Handbook of Experimental Economics"],
     departamento: "ECO-EXP",
-    descripcionDept: "Economía Experimental"],
+    descripcionDept: "Economía Experimental",
   "eco-005": {
     prerrequisitos: ["ECO-001 (obligatorio)", "ECO-003 (recomendado)"],
     objetivos: ["Dominar teoría del nudge", "Identificar tipos de nudges", "Aplicar nudges en política pública", "Evaluar ética y limitaciones"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Diseño de un nudge para un problema de política pública con justificación teórica y plan de implementación.",
     bibliografía: ["Thaler (2008) Nudge", "Sunstein (2017) Sludge", "Mullainathan (2013) Scarcity"],
     departamento: "ECO-NUDGE",
-    descripcionDept: "Nudges y Arquitectura de Elección"],
+    descripcionDept: "Nudges y Arquitectura de Elección",
   "eco-006": {
     prerrequisitos: ["ECO-001 (obligatorio)", "ECO-003 (recomendado)"],
     objetivos: ["Entender economía del bienestar", "Identificar determinantes del bienestar", "Aplicar políticas de bienestar", "Implementar proyectos prácticos"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Medición de bienestar en una comunidad con indicadores, análisis y recomendaciones de política pública.",
     bibliografía: ["Layard (2011) Happiness", "Diener (2018) Well-Being", "Helliwell (2018) World Happiness Report"],
     departamento: "ECO-BIEN",
-    descripcionDept: "Economía de la Felicidad y Bienestar"],
+    descripcionDept: "Economía de la Felicidad y Bienestar",
   "eco-007": {
     prerrequisitos: ["ECO-001 (obligatorio)", "ECO-003 (obligatorio)", "ECO-005 (recomendado)"],
     objetivos: ["Entender fundamentos de economía cognitiva", "Analizar atención y percepción", "Procesar información para decisiones", "Aplicar en mercados"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Arquitectura cognitiva de un mercado con análisis de atención, memoria y reglas de decisión.",
     bibliografía: ["Simon (1997) Models of Bounded Rationality", "Gigerenzer (2014] Risk Savvy", "Camerer (2003) Behavioral Game Theory"],
     departamento: "ECO-COG",
-    descripcionDept: "Economía Cognitiva"],
+    descripcionDept: "Economía Cognitiva",
   "eco-008": {
     prerrequisitos: ["ECO-002 (obligatorio)", "ECO-004 (recomendado)", "ECO-006 (recomendado)"],
     objetivos: ["Desarrollar proyecto de economía conductual", "Integrar hipótesis y diseño experimental", "Recolectar y analizar datos", "Presentar proyecto"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Proyecto de economía conductual integrador con hipótesis, diseño experimental, recolección y análisis de datos.",
     bibliografía: ["Camerer (2003) Behavioral Game Theory", "Thaler (2015) Misbehaving", "Dörnyei (2007] Research Methods"],
     departamento: "ECO-PROY",
-    descripcionDept: "Proyecto de Economía Conductual Integrador"],
+    descripcionDept: "Proyecto de Economía Conductual Integrador",
   "eco-009": {
     prerrequisitos: ["ECO-002 (obligatorio)", "ECO-004 (recomendado)", "ECO-006 (recomendado)"],
     objetivos: ["Desarrollar proyecto de economía conductual", "Integrar hipótesis y diseño experimental", "Recolectar y analizar datos", "Presentar proyecto"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto de economía conductual integrador con hipótesis, diseño experimental, recolección y análisis de datos.",
     bibliografía: ["Camerer (2003) Behavioral Game Theory", "Thaler (2015) Misbehaving", "Dörnyei (2007] Research Methods"],
     departamento: "ECO-PROY",
-    descripcionDept: "Proyecto de Economía Conductual Integrador"],
+    descripcionDept: "Proyecto de Economía Conductual Integrador",
   "eco-010": {
     prerrequisitos: ["ECO-008 (obligatorio)"],
     objetivos: ["Realizar investigación en economía del comportamiento de nivel superior", "Producir tesis de economía conductual", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de economía del comportamiento con investigación, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014) Research Design", "Yin (2018) Case Study Research", "Kahneman (2011) Thinking, Fast and Slow"],
     departamento: "ECO-TESIS",
-    descripcionDept: "Tesis de Economía del Comportamiento"]
+    descripcionDept: "Tesis de Economía del Comportamiento"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas ECO generadas`);
+
+
 

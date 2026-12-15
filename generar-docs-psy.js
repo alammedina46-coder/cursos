@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de psicología clínica con análisis de una escuela psicológica y su aplicación clínica.",
     bibliografía: ["Hergenhahn (2016) Introducción a la Historia de la Psicología", "Gelso (2014) Psicoterapia de la Gestalt", "Corey (2017) Teoría y Práctica de la Psicoterapia"],
     departamento: "PSY-CLIN",
-    descripcionDept: "Introducción a la Psicología Clínica"],
+    descripcionDept: "Introducción a la Psicología Clínica",
   "psy-002": {
     prerrequisitos: ["PSY-001 (recomendado)"],
     objetivos: ["Identificar trastornos de ansiedad", "Reconocer trastornos del estado de ánimo", "Aplicar intervenciones basadas en evidencia", "Prevenir recaídas"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis de un caso de ansiedad o depresión con formulación, intervención y plan de prevención.",
     bibliografía: ["Barlow (2018) Trastornos Emocionales", "Beck (2011) Terapia Cognitiva de la Depresión", "Clark (2018) Trastornos de Ansiedad"],
     departamento: "PSY-ANSDEP",
-    descripcionDept: "Trastornos de Ansiedad y Depresión"],
+    descripcionDept: "Trastornos de Ansiedad y Depresión",
   "psy-003": {
     prerrequisitos: ["PSY-001 (obligatorio)"],
     objetivos: ["Entender desarrollo humano a lo largo del ciclo vital", "Identificar hitos evolutivos", "Conocer etapas del desarrollo", "Aplicar conocimientos del desarrollo en práctica"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis del desarrollo de una persona en una etapa específica del ciclo vital con hitos y factores influyentes.",
     bibliografía: ["Santrock (2019) Psicología del Desarrollo", "Berk (2017) Desarrollo del Niño", "Papalia (2018) Experiencia Humana"],
     departamento: "PSY-DESAR",
-    descripcionDept: "Psicología del Desarrollo"],
+    descripcionDept: "Psicología del Desarrollo",
   "psy-004": {
     prerrequisitos: ["PSY-001 (obligatorio)", "PSY-002 (recomendado)"],
     objetivos: ["Dominar modelo cognitivo-conductual", "Aplicar técnicas cognitivas", "Aplicar técnicas conductuales", "Estructurar intervenciones TCC"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Intervención TCC para un trastorno de ansiedad o depresión con plan de sesiones y técnicas aplicadas.",
     bibliografía: ["Beck (2011) Terapia Cognitiva de la Depresión", "Hofmann (2012) Terapia Cognitivo-Conductual", "Westra (2016) Terapia Cognitivo-Conductual"],
     departamento: "PSY-TCC",
-    descripcionDept: "Terapia Cognitivo-Conductual"],
+    descripcionDept: "Terapia Cognitivo-Conductual",
   "psy-005": {
     prerrequisitos: ["PSY-001 (obligatorio)", "PSY-002 (recomendado)"],
     objetivos: ["Entender relación mente-cuerpo en salud", "Gestionar estrés y salud", "Promover hábitos saludables", "Aplicar psicología en entornos médicos"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Programa de intervención en psicología de la salud para una condición médica con estrategias de afrontamiento y adherencia.",
     bibliografía: ["Taylor (2018) Psicología de la Salud", "Sarafino (2015) Health Psychology", "Marks (2014) Salud y Bienestar Psicológico"],
     departamento: "PSY-SALUD",
-    descripcionDept: "Psicología de la Salud"],
+    descripcionDept: "Psicología de la Salud",
   "psy-006": {
     prerrequisitos: ["PSY-001 (obligatorio)", "PSY-003 (recomendado)"],
     objetivos: ["Entender sistemas de pareja y familia", "Realizar evaluación sistémica", "Aplicar intervención de pareja", "Ejecutar terapia familiar"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Intervención sistémica para una pareja o familia con evaluación, plan de intervención y seguimiento.",
     bibliografía: ["Nichols (2018) Teoría y Práctica de la Terapia Familiar", "Gurman (2015) Clinical Handbook of Couple Therapy", "Minuchin (2015) Familias y Terapia Familiar"],
     departamento: "PSY-FAM",
-    descripcionDept: "Psicoterapia de Pareja y Familia"],
+    descripcionDept: "Psicoterapia de Pareja y Familia",
   "psy-007": {
     prerrequisitos: ["PSY-001 (obligatorio)", "PSY-002 (recomendado)", "PSY-005 (recomendado)"],
     objetivos: ["Entender fundamentos del trauma", "Identificar TEPT y trastornos relacionados", "Aplicar intervención en trauma", "Prevenir trauma secundario"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Intervención en trauma con evaluación, plan de tratamiento y técnicas de procesamiento del trauma.",
     bibliografía: ["van der Kolk (2014) El Cuerpo Guarda la Punta", "Shapiro (2017) EMDR", "Foa (2007) Trastorno de Estrés Postraumático"],
     departamento: "PSY-TRAUMA",
-    descripcionDept: "Psicología del Trauma y Estrés Postraumático"],
+    descripcionDept: "Psicología del Trauma y Estrés Postraumático",
   "psy-008": {
     prerrequisitos: ["PSY-001 (obligatorio)", "PSY-003 (obligatorio)", "PSY-006 (recomendado)"],
     objetivos: ["Entender fundamentos de neuropsicología", "Identificar funciones neuropsicológicas", "Aplicar evaluación neuropsicológica", "Ejecutar rehabilitación cognitiva"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Evaluación neuropsicológica de un caso con interpretación de pruebas y plan de rehabilitación cognitiva.",
     bibliografía: ["Lezak (2012) Neuropsicología Clínica", "Spreen (2003) Compendium of Neuropsychological Tests", "Ardila (2014) Neuropsicología"],
     departamento: "PSY-NEURO",
-    descripcionDept: "Neuropsicología Clínica"],
+    descripcionDept: "Neuropsicología Clínica",
   "psy-009": {
     prerrequisitos: ["PSY-002 (obligatorio)", "PSY-004 (obligatorio)", "PSY-005 (recomendado)"],
     objetivos: ["Desarrollar caso clínico psicológico", "Integrar evaluación, formulación e intervención", "Ejecutar seguimiento y cierre terapéutico", "Elaborar informe clínico final"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Caso clínico psicológico integrador con evaluación, formulación, intervención, seguimiento y cierre terapéutico.",
     bibliografía: ["Gelso (2014) Psicoterapia de la Gestalt", "Corey (2017) Teoría y Práctica de la Psicoterapia", "Norcross (2011) Relaciones Terapéuticas"],
     departamento: "PSY-PROY",
-    descripcionDept: "Proyecto Clínico de Psicología"],
+    descripcionDept: "Proyecto Clínico de Psicología",
   "psy-010": {
     prerrequisitos: ["PSY-009 (obligatorio)"],
     objetivos: ["Realizar investigación psicológica de nivel superior", "Producir tesis de psicología clínica", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de psicología clínica con investigación, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014) Research Design", "Yin (2018) Case Study Research", "Kazdin (2017) Métodos de Investigación en Psicología Clínica"],
     departamento: "PSY-TESIS",
-    descripcionDept: "Tesis de Psicología Clínica"]
+    descripcionDept: "Tesis de Psicología Clínica"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas PSY generadas`);
+
+
 

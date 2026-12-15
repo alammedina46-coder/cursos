@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Estrategia de marketing y plan de posicionamiento",
     bibliografia: ["Material académico de Open Knowledge - Marketing Digital", "Fundamentos de marketing de Philip Kotler"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-002": {
     prerrequisitos: ["MKT-001 recomendado"],
     objetivos: ["Crear marca personal en redes", "Optimizar perfiles profesionales", "Construir autoridad en línea"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Estrategia de marca personal y perfiles profesionales",
     bibliografia: ["Material académico de Open Knowledge - Personal Branding", "Branding personal para profesionales"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-003": {
     prerrequisitos: ["MKT-001 recomendado"],
     objetivos: ["Crear contenido atractivo", "Distribuir contenido en canales", "Medir impacto del contenido"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estrategia de marketing de contenidos y calendario editorial",
     bibliografia: ["Material académico de Open Knowledge - Marketing de Contenidos", "Estrategias de contenido para marcas"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-004": {
     prerrequisitos: ["MKT-003 recomendado"],
     objetivos: ["Usar redes sociales para negocios", "Crear comunidad en línea", "Publicidad en redes sociales"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Plan de redes sociales y publicidad en plataformas sociales",
     bibliografia: ["Material académico de Open Knowledge - Social Media", "Marketing en redes sociales para negocios"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-005": {
     prerrequisitos: ["MKT-002 recomendado"],
     objetivos: ["Crear embudo de marketing digital", "Capturar leads por internet", "Nutrir prospectos por email"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Embudo de marketing digital y estrategia de email",
     bibliografia: ["Material académico de Open Knowledge - Embudo Digital", "Email marketing y automatización"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-006": {
     prerrequisitos: ["MKT-004, MKT-005 recomendados"],
     objetivos: ["Publicidad en Google Ads", "Publicidad en Meta Ads", "Medir retorno de inversión publicitaria"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Campañas publicitarias pagadas y medición de ROI",
     bibliografia: ["Material académico de Open Knowledge - Publicidad Digital", "Publicidad pagada en plataformas digitales"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-007": {
     prerrequisitos: ["MKT-003 recomendado"],
     objetivos: ["Optimizar para motores de búsqueda", "SEO on-page y off-page", "Posicionamiento orgánico en Google"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Estrategia SEO y optimización para motores de búsqueda",
     bibliografia: ["Material académico de Open Knowledge - SEO", "SEO para negocios digitales"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-008": {
     prerrequisitos: ["MKT-001 recomendado"],
     objetivos: ["Analizar datos de marketing", "Usar Google Analytics", "Tomar decisiones basadas en datos"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Dashboard de analítica y medición de marketing",
     bibliografia: ["Material académico de Open Knowledge - Analítica de Marketing", "Google Analytics para profesionales"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-009": {
     prerrequisitos: ["MKT-006 recomendado"],
     objetivos: ["Crear estrategias de crecimiento", "Crecimiento viral y referidos", "Marketing de crecimiento (growth hacking)"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estrategia de growth marketing y adquisición de usuarios",
     bibliografia: ["Material académico de Open Knowledge - Growth Marketing", "Hacking del crecimiento para startups"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"],
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding",
   "mkt-010": {
     prerrequisitos: ["MKT-007, MKT-009 recomendados"],
     objetivos: ["Gestionar marca a largo plazo", "Estrategia de marca integral", "Liderazgo en marketing"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Estrategia de marca integral y plan de marketing anual",
     bibliografia: ["Material académico de Open Knowledge - Gestión de Marca", "Estrategia de marca y liderazgo de marketing"],
     departamento: "MKT — Marketing",
-    descripcionDept: "Departamento de Marketing Digital y Personal Branding"]
+    descripcionDept: "Departamento de Marketing Digital y Personal Branding"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad MKT`);
+
+
 
 

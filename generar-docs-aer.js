@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Informe introductorio sobre un sistema aeroespacial con descripción de sus componentes principales.",
     bibliografia: ["Anderson (2010) Introduction to Flight", "Brandt (2004) Introduction to Aeronautics", "Geddes (2008) Introduction to Aerospace Engineering"],
     departamento: "AER-FUND",
-    descripcionDept: "Fundamentos de Ingeniería Aeroespacial"],
+    descripcionDept: "Fundamentos de Ingeniería Aeroespacial",
   "aer-002": {
     prerrequisitos: ["AER-001 (recomendado)"],
     objetivos: ["Dominar ecuaciones de gobernanza del flujo", "Analizar capa límite y arrastre", "Calcular sustentación en perfiles alares", "Aplicar aerodinámica en diseño de alas"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis aerodinámico de un perfil alar NACA con cálculo de sustentación y arrastre.",
     bibliografia: ["Anderson (2011) Fundamentals of Aerodynamics", "Katz (2001) Low-Speed Aerodynamics", "Bertin (2008) Aerodynamics for Engineers"],
     departamento: "AER-AERO",
-    descripcionDept: "Aerodinámica I"],
+    descripcionDept: "Aerodinámica I",
   "aer-003": {
     prerrequisitos: ["AER-001 (obligatorio)", "AER-002 (recomendado)"],
     objetivos: ["Resolver ecuaciones de movimiento de aeronaves", "Analizar estabilidad estática y dinámica", "Evaluar modos dinámicos de vuelo", "Diseñar superficies de control"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis de estabilidad y control de una aeronave de ala fija con cálculo de derivados de estabilidad.",
     bibliografia: ["Nelson (1998) Flight Stability and Automatic Control", "Stevens (2015) Aircraft Control and Simulation", "Etkin (2005) Dynamics of Flight"],
     departamento: "AER-VUELO",
-    descripcionDept: "Mecánica del Vuelo y Dinámica de Aeronaves"],
+    descripcionDept: "Mecánica del Vuelo y Dinámica de Aeronaves",
   "aer-004": {
     prerrequisitos: ["AER-001 (obligatorio)", "AER-002 (recomendado)"],
     objetivos: ["Comprender termodinámica de propulsión", "Analizar motores de reacción", "Calcular eficiencia propulsiva", "Entender propulsión de cohetes"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Diseño preliminar de un sistema de propulsión para una aeronave con cálculo de empuje y consumo específico.",
     bibliografia: ["Hill (1992) Mechanics and Thermodynamics of Propulsion", "Mattingly (2006) Elements of Propulsion", "Sutton (2010) Rocket Propulsion Elements"],
     departamento: "AER-PROP",
-    descripcionDept: "Propulsión Aeroespacial"],
+    descripcionDept: "Propulsión Aeroespacial",
   "aer-005": {
     prerrequisitos: ["AER-001 (obligatorio)", "AER-003 (recomendado)"],
     objetivos: ["Analizar esfuerzos y deformaciones", "Identificar materiales aeroespaciales", "Evaluar fatiga y fractura estructural", "Diseñar estructuras de aeronaves"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Análisis estructural de una ala de aeronave con cálculo de esfuerzos y verificación de seguridad estructural.",
     bibliografia: ["Megson (2016) Aircraft Structures for Engineering Students", "Bruhn (1973) Analysis and Design of Flight Vehicle Structures", "Niu (2005) Airframe Stress Analysis"],
     departamento: "AER-ESTR",
-    descripcionDept: "Estructuras Aeroespaciales"],
+    descripcionDept: "Estructuras Aeroespaciales",
   "aer-006": {
     prerrequisitos: ["AER-001 (obligatorio)", "AER-004 (recomendado)"],
     objetivos: ["Diseñar sistemas de potencia espacial", "Implementar control térmico", "Configurar comunicaciones satelitales", "Controlar actitud de naves espaciales"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Diseño de subsistemas de una nave espacial con potencia, térmico, comunicaciones y control de actitud.",
     bibliografia: ["Wertz (2011) Space Mission Analysis and Design", "Larson (2005) Space Vehicle Design", "Fortescue (2003) Spacecraft Systems Engineering"],
     departamento: "AER-ESP",
-    descripcionDept: "Sistemas de Naves Espaciales"],
+    descripcionDept: "Sistemas de Naves Espaciales",
   "aer-007": {
     prerrequisitos: ["AER-001 (obligatorio)", "AER-003 (obligatorio)"],
     objetivos: ["Aplicar leyes de Kepler", "Calcular transferencias orbitales", "Planificar maniobras de encuentro", "Analizar lanzamiento y reentrada"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Diseño de una misión orbital con transferencias, maniobras de encuentro y análisis de reentrada atmosférica.",
     bibliografia: ["Vallado (2007) Fundamentals of Astrodynamics and Applications", "Curtis (2014) Orbital Mechanics for Engineering Students", "Bate (1971) Fundamentals of Astrodynamics"],
     departamento: "AER-ORB",
-    descripcionDept: "Mecánica Orbital y Astrodinámica"],
+    descripcionDept: "Mecánica Orbital y Astrodinámica",
   "aer-008": {
     prerrequisitos: ["AER-003 (obligatorio)", "AER-005 (recomendado)"],
     objetivos: ["Identificar actuadores y sensores de vuelo", "Diseñar leyes de control", "Implementar sistemas fly-by-wire", "Integrar sistemas aviónicos"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Diseño de un sistema de control de vuelo fly-by-wire con leyes de control y redundancia.",
     bibliografia: ["Cook (2007) Flight Dynamics Principles", "Stevens (2015) Aircraft Control and Simulation", "Gravdahl (2003) Aircraft Control Systems"],
     departamento: "AER-CONTROL",
-    descripcionDept: "Sistemas de Control de Vuelo"],
+    descripcionDept: "Sistemas de Control de Vuelo",
   "aer-009": {
     prerrequisitos: ["AER-002 (obligatorio)", "AER-005 (obligatorio)", "AER-008 (recomendado)"],
     objetivos: ["Definir requisitos de diseño de aeronaves", "Realizar diseño aerodinámico de alas", "Seleccionar estructuras y sistemas", "Desarrollar proyecto de diseño completo"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto de diseño de aeronave con configuración, aerodinámica, estructuras, sistemas y análisis de desempeño.",
     bibliografia: ["Raymer (2018) Aircraft Design: A Conceptual Approach", "Roskam (2003) Airplane Design", "Nicolai (2010) Fundamentals of Aircraft and Airship Design"],
     departamento: "AER-DIS",
-    descripcionDept: "Diseño de Aeronaves"],
+    descripcionDept: "Diseño de Aeronaves",
   "aer-010": {
     prerrequisitos: ["AER-002 (obligatorio)", "AER-004 (obligatorio)", "AER-005 (obligatorio)", "AER-009 (recomendado)"],
     objetivos: ["Definir misión aeroespacial compleja", "Diseñar sistema aeroespacial completo", "Realizar análisis de desempeño", "Construir y probar prototipo"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto integral de ingeniería aeroespacial con diseño, análisis, prototipado y validación de un sistema aeroespacial.",
     bibliografia: ["Wertz (2011) Space Mission Analysis and Design", "Raymer (2018) Aircraft Design", "Anderson (2010) Introduction to Flight"],
     departamento: "AER-PROY",
-    descripcionDept: "Proyecto de Ingeniería Aeroespacial"]
+    descripcionDept: "Proyecto de Ingeniería Aeroespacial"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,5 +189,7 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 
 

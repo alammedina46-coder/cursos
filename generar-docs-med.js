@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Memoria introductoria de anatomía y fisiología con descripción de un sistema orgánico y su relación con la salud.",
     bibliografia: ["Tortora (2017) Principios de Anatomía y Fisiología", "Guyton (2016) Fisiología Médica", "Netter (2018) Atlas de Anatomía Humana"],
     departamento: "MED-ANATO",
-    descripcionDept: "Anatomía y Fisiología Humana"],
+    descripcionDept: "Anatomía y Fisiología Humana",
   "med-002": {
     prerrequisitos: ["MED-001 (recomendado)"],
     objetivos: ["Dominar principios de farmacología", "Conocer farmacocinética y farmacodinamia", "Identificar clases terapéuticas", "Aplicar uso racional de fármacos"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Análisis farmacológico de un medicamento con mecanismo, indicaciones y consideraciones de uso racional.",
     bibliografia: ["Katzung (2019) Farmacología Básica y Clínica", "Goodman & Gilman (2018) Bases Farmacológicas de la Terapéutica", "Rang (2016) Farmacología"],
     departamento: "MED-FARMA",
-    descripcionDept: "Farmacología Básica"],
+    descripcionDept: "Farmacología Básica",
   "med-003": {
     prerrequisitos: ["MED-001 (obligatorio)"],
     objetivos: ["Entender causas y mecanismos de enfermedad", "Identificar alteraciones morfológicas", "Correlacionar patología con manifestaciones clínicas", "Clasificar neoplasias y trastornos"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Análisis patológico de un caso clínico con descripción de alteraciones morfológicas y correlación clínica.",
     bibliografia: ["Robbins (2020) Patología Estructural y Funcional", "Cotran (2015) Patología Estructural y Funcional", "Kumar (2019) Robbins Basic Pathology"],
     departamento: "MED-PATOL",
-    descripcionDept: "Patología General"],
+    descripcionDept: "Patología General",
   "med-004": {
     prerrequisitos: ["MED-001 (obligatorio)", "MED-003 (recomendado)"],
     objetivos: ["Identificar microorganismos patógenos", "Conocer el sistema inmunitario", "Describir infecciones y respuesta inmune", "Aplicar diagnóstico microbiológico"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Estudio microbiológico de un patógeno con descripción de transmisión, diagnóstico y prevención.",
     bibliografia: ["Murray (2020) Microbiología Médica", "Jawetz (2019) Microbiología Médica", "Abbas (2019) Inmunología Celular y Molecular"],
     departamento: "MED-MICRO",
-    descripcionDept: "Microbiología e Inmunología"],
+    descripcionDept: "Microbiología e Inmunología",
   "med-005": {
     prerrequisitos: ["MED-001 (obligatorio)", "MED-004 (recomendado)"],
     objetivos: ["Realizar entrevista clínica", "Ejecutar exploración física", "Identificar signos y síntomas", "Elaborar historia clínica"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Historia clínica completa con entrevista, exploración física y registro de signos y síntomas de un paciente simulado.",
     bibliografia: ["Bates (2017) Examen Físico e Historia Clínica", "Seidel (2018) Guía Clínica de Examen Físico", "Hutchison (2017) Métodos Clínicos"],
     departamento: "MED-SEMI",
-    descripcionDept: "Semiología Clínica"],
+    descripcionDept: "Semiología Clínica",
   "med-006": {
     prerrequisitos: ["MED-001 (obligatorio)", "MED-003 (obligatorio)", "MED-005 (recomendado)"],
     objetivos: ["Entender mecanismos fisiopatológicos", "Describir alteraciones de sistemas vitales", "Correlacionar fisiopatología con manifestaciones clínicas", "Aplicar razonamiento clínico"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Análisis fisiopatológico de una enfermedad con descripción de mecanismos, compensación y descompensación.",
     bibliografia: ["Hall (2020) Guyton y Hall Fisiología Médica", "McPhee (2019) Fisiopatología de Enfermedades", "Hammer (2018) Fisiopatología"],
     departamento: "MED-FISIOP",
-    descripcionDept: "Fisiopatología"],
+    descripcionDept: "Fisiopatología",
   "med-007": {
     prerrequisitos: ["MED-001 (obligatorio)", "MED-006 (recomendado)"],
     objetivos: ["Entender principios de salud pública", "Aplicar estrategias de prevención", "Conocer epidemiología básica", "Diseñar políticas de salud poblacional"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Plan de intervención en salud pública para una comunidad con estrategias de prevención y promoción.",
     bibliografia: ["Detels (2017) Oxford Textbook of Public Health", "Last (2018) Diccionario de Epidemiología", "OMS (2020) Determinantes sociales de la salud"],
     departamento: "MED-SALPUB",
-    descripcionDept: "Medicina Preventiva y Salud Pública"],
+    descripcionDept: "Medicina Preventiva y Salud Pública",
   "med-008": {
     prerrequisitos: ["MED-001 (obligatorio)", "MED-003 (recomendado)", "MED-006 (recomendado)"],
     objetivos: ["Entender bases genéticas de enfermedades", "Identificar patrones de herencia", "Aplicar diagnóstico genético", "Realizar asesoramiento genético"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Análisis genético de una enfermedad hereditaria con árbol genealógico y recomendaciones de asesoramiento.",
     bibliografia: ["Strachan (2018) Genética Humana Molecular", "Nussbaum (2016) Genética en Medicina", "Thompson (2016) Genética en Medicina"],
     departamento: "MED-GENET",
-    descripcionDept: "Genética Médica"],
+    descripcionDept: "Genética Médica",
   "med-009": {
     prerrequisitos: ["MED-002 (obligatorio)", "MED-005 (obligatorio)", "MED-006 (recomendado)"],
     objetivos: ["Desarrollar caso clínico completo", "Integrar anamnesis, exploración y diagnóstico", "Elaborar plan de manejo", "Presentar caso clínico públicamente"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Caso clínico integrador con anamnesis, exploración, diagnóstico, plan de manejo y presentación pública.",
     bibliografia: ["Tierney (2019) Guía de CURRENT de Diagnóstico y Tratamiento", "Papadakis (2020) CURRENT Medical Diagnosis", "Hutchison (2017) Métodos Clínicos"],
     departamento: "MED-PROY",
-    descripcionDept: "Proyecto Clínico Integrador"],
+    descripcionDept: "Proyecto Clínico Integrador",
   "med-010": {
     prerrequisitos: ["MED-009 (obligatorio)"],
     objetivos: ["Realizar investigación médica de nivel superior", "Producir tesis de ciencias médicas", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de ciencias médicas con investigación, análisis, memoria y defensa pública.",
     bibliografia: ["Creswell (2014) Research Design", "Yin (2018) Case Study Research", "Porta (2014) Diccionario de Epidemiología"],
     departamento: "MED-TESIS",
-    descripcionDept: "Tesis de Ciencias Médicas"]
+    descripcionDept: "Tesis de Ciencias Médicas"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas MED generadas`);
+
+
 

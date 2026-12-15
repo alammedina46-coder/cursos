@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Primera experiencia inmersiva con un entorno 3D básico en motor XR.",
     bibliografia: ["LaValle (2019) Virtual Reality", "Craig (2013) Understanding Augmented Reality", "Parisi (2016) Learning Virtual Reality"],
     departamento: "XR-FUND",
-    descripcionDept: "Fundamentos de Realidad Extendida"],
+    descripcionDept: "Fundamentos de Realidad Extendida",
   "xr-002": {
     prerrequisitos: ["XR-001 (recomendado)"],
     objetivos: ["Configurar proyectos XR en Unity", "Implementar interacción con controladores", "Crear UI en espacio 3D", "Publicar para visores VR"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Aplicación VR interactiva con objetos manipulables y UI en espacio 3D.",
     bibliografia: ["Unity (2023) Unity XR Documentation", "Parmigiani (2021) Unity Virtual Reality Projects", "Linowes (2020) Unity 2020 Virtual Reality Projects"],
     departamento: "XR-UNITY",
-    descripcionDept: "Desarrollo con Unity para XR"],
+    descripcionDept: "Desarrollo con Unity para XR",
   "xr-003": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-002 (recomendado)"],
     objetivos: ["Configurar AR Foundation", "Detectar planos y seguir imágenes", "Colocar objetos en el mundo real", "Desarrollar para iOS y Android"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Aplicación de realidad aumentada móvil con colocación de objetos y anclados espaciales.",
     bibliografía: ["Unity (2023) AR Foundation Documentation", "Pangilinan (2019) Creating Augmented and Virtual Realities", "Pimentel (2021) Augmented Reality with Unity"],
     departamento: "XR-AR",
-    descripcionDept: "Realidad Aumentada con AR Foundation"],
+    descripcionDept: "Realidad Aumentada con AR Foundation",
   "xr-004": {
     prerrequisitos: ["XR-001 (obligatorio)"],
     objetivos: ["Usar la API WebXR", "Crear escenas 3D con Three.js", "Desarrollar con A-Frame", "Desplegar experiencias web XR"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Experiencia de realidad virtual en el navegador con WebXR y Three.js.",
     bibliografía: ["Marelli (2021) WebXR Device API", "Dirksen (2020) Learning Three.js", "Bell (2016) A-Frame Web VR"],
     departamento: "XR-WEB",
-    descripcionDept: "WebXR y Experiencias Inmersivas en la Web"],
+    descripcionDept: "WebXR y Experiencias Inmersivas en la Web",
   "xr-005": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-002 (recomendado)"],
     objetivos: ["Aplicar principios de diseño inmersivo", "Diseñar interacción natural", "Implementar sonido espacial", "Garantizar accesibilidad en XR"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Experiencia XR con diseño UX inmersivo completo, interacción natural y sonido espacial.",
     bibliografía: ["Norman (2013) The Design of Everyday Things", "Lambert (2021) Designing Immersive Experiences", "Bailenson (2018) Experience on Demand"],
     departamento: "XR-UX",
-    descripcionDept: "Diseño de Experiencias Inmersivas"],
+    descripcionDept: "Diseño de Experiencias Inmersivas",
   "xr-006": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-002 (obligatorio)", "XR-004 (recomendado)"],
     objetivos: ["Mapear espacios reales", "Implementar oclusión virtual-real", "Desarrollar para HoloLens y Magic Leap", "Crear experiencias multiusuario MR"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Experiencia de realidad mixta con mapeo espacial y colaboración multiusuario.",
     bibliografía: ["Murphy (2020) Microsoft HoloLens Development", "Luckey (2021) Mixed Reality Development", "Vangelis (2019) Spatial Computing"],
     departamento: "XR-MR",
-    descripcionDept: "Realidad Mixta y Entornos Híbridos"],
+    descripcionDept: "Realidad Mixta y Entornos Híbridos",
   "xr-007": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-002 (obligatorio)"],
     objetivos: ["Crear simuladores industriales", "Desarrollar entrenamiento médico", "Simular procedimientos de emergencia", "Evaluar riesgos inmersivamente"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Simulador de entrenamiento inmersivo para un procedimiento industrial o médico.",
     bibliografía: ["Partridge (2018) Virtual Reality Training", "Graaff (2020) VR in Medical Training", "Salzman (1999) Virtual Reality for Training"],
     departamento: "XR-SIM",
-    descripcionDept: "Simulación y Entrenamiento con XR"],
+    descripcionDept: "Simulación y Entrenamiento con XR",
   "xr-008": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-005 (recomendado)"],
     objetivos: ["Crear narrativa inmersiva", "Desarrollar arte digital en 3D", "Curar exposiciones virtuales", "Producir experiencias artísticas XR"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Obra de arte inmersiva y exposición virtual con experiencia multiusuario.",
     bibliografía: ["Rheingold (1991) Virtual Reality", "Manuel (2018) Art and Virtual Reality", "Freda (2020) Immersive Art and Technology"],
     departamento: "XR-ART",
-    descripcionDept: "Arte y Narrativa Inmersiva"],
+    descripcionDept: "Arte y Narrativa Inmersiva",
   "xr-009": {
     prerrequisitos: ["XR-002 (obligatorio)", "XR-004 (recomendado)"],
     objetivos: ["Optimizar latencia y tasa de frames", "Reducir polígonos y comprimir texturas", "Optimizar para visores autónomos", "Desplegar builds optimizadas"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Experiencia XR optimizada para visores autónomos (Quest/Pico) con métricas de rendimiento.",
     bibliografía: ["Micheli (2021) VR Performance Optimization", "Hoffman (2020) Optimization for Standalone VR", "Nvidia (2022) VRWorks Best Practices"],
     departamento: "XR-PERF",
-    descripcionDept: "Optimización y Rendimiento XR"],
+    descripcionDept: "Optimización y Rendimiento XR",
   "xr-010": {
     prerrequisitos: ["XR-001 (obligatorio)", "XR-002 (obligatorio)", "XR-005 (obligatorio)", "XR-009 (recomendado)"],
     objetivos: ["Definir proyecto XR integral", "Diseñar y prototipar interacciones", "Desarrollar experiencia inmersiva completa", "Lanzar y documentar proyecto final"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Proyecto integral de realidad extendida con concepto, diseño, desarrollo, pruebas y lanzamiento completo.",
     bibliografía: ["Mitchell (2015) The ESRI Guide to GIS Analysis", "Longley (2015) GIS and Science", "Parisi (2016) Learning Virtual Reality"],
     departamento: "XR-PROY",
-    descripcionDept: "Proyecto de Realidad Extendida"]
+    descripcionDept: "Proyecto de Realidad Extendida"
+  }
 };
 
 // ------------------------------------------------------------
@@ -188,5 +189,7 @@ function generarTodo() {
 }
 
 generarTodo();
+
+
 
 

@@ -17,7 +17,7 @@ const infoExtra = {
     proyecto: "Obra de arte digital completa con ilustración, color, textura y presentación pública.",
     bibliografía: ["Rummel (2018) Digital Art", "Lusted (2015) Digital Art", "Peppler (2014) New Media Art"],
     departamento: "DIG-ARTE",
-    descripcionDept: "Introducción al Arte Digital"],
+    descripcionDept: "Introducción al Arte Digital",
   "dig-002": {
     prerrequisitos: ["DIG-001 (recomendado)"],
     objetivos: ["Dominar edición de video", "Aplicar técnicas de corte y montaje", "Realizar corrección de color y sonido", "Exportar para diferentes plataformas"],
@@ -26,7 +26,7 @@ const infoExtra = {
     proyecto: "Video editado completo con corte, montaje, corrección de color, sonido y exportación.",
     bibliografía: ["Kindem (2017) Understanding Video", "Viera (2016) Edición de Video", "Sandler (2018) Video Editing"],
     departamento: "DIG-VIDEO",
-    descripcionDept: "Edición de Video"],
+    descripcionDept: "Edición de Video",
   "dig-003": {
     prerrequisitos: ["DIG-001 (obligatorio)"],
     objetivos: ["Dominar principios de animación", "Aplicar técnicas de animación 2D y 3D", "Realizar modelado y rigging", "Renderizar animación completa"],
@@ -35,7 +35,7 @@ const infoExtra = {
     proyecto: "Animación corta 2D o 3D con modelado, rigging, animación y renderizado completo.",
     bibliografía: ["Williams (2012) The Animator's Survival Kit", "Lasseter (1987) Principles of Traditional Animation", "Osipa (2013) Stop Staring"],
     departamento: "DIG-ANIM",
-    descripcionDept: "Animación 2D y 3D"],
+    descripcionDept: "Animación 2D y 3D",
   "dig-004": {
     prerrequisitos: ["DIG-001 (obligatorio)", "DIG-002 (recomendado)"],
     objetivos: ["Entender física del sonido", "Grabar y editar audio", "Crear efectos de sonido (Foley)", "Mezclar y masterizar audio"],
@@ -44,7 +44,7 @@ const infoExtra = {
     proyecto: "Diseño sonoro completo de una escena con grabación, edición, efectos y mezcla.",
     bibliografía: ["Viers (2008) The Sound Effects Bible", "Kenny (2016) Designing Sound", "Bezier (2019) Audio Production"],
     departamento: "DIG-SONIDO",
-    descripcionDept: "Diseño de Sonido"],
+    descripcionDept: "Diseño de Sonido",
   "dig-005": {
     prerrequisitos: ["DIG-001 (obligatorio)", "DIG-002 (obligatorio)"],
     objetivos: ["Dominar fundamentos de motion graphics", "Aplicar tipografía cinética", "Crear efectos visuales básicos", "Producir pieza de motion graphics"],
@@ -53,7 +53,7 @@ const infoExtra = {
     proyecto: "Pieza de motion graphics con tipografía cinética, efectos visuales y composición.",
     bibliografía: ["Ang (2015) Motion Graphic Design", "Austin (2010) Motion Graphics", "Copeland (2014) The Motion Graphics Handbook"],
     departamento: "DIG-MOTION",
-    descripcionDept: "Gráficos en Movimiento (Motion Graphics)"],
+    descripcionDept: "Gráficos en Movimiento (Motion Graphics)",
   "dig-006": {
     prerrequisitos: ["DIG-003 (obligatorio)", "DIG-005 (recomendado)"],
     objetivos: ["Crear arte conceptual para videojuegos", "Modelar y texturizar activos 3D de bajo polígono", "Diseñar entornos y personajes para juegos", "Integrar activos en motores de juego"],
@@ -62,7 +62,7 @@ const infoExtra = {
     proyecto: "Activo completo para videojuego con modelo 3D, texturas y preparación para motor de juego.",
     bibliografía: ["Kennedy (2019) Game Art", "Shamos (2018) Game Art", "Van Slyke (2017) Game Art"],
     departamento: "DIG-GAMES",
-    descripcionDept: "Arte para Videojuegos"],
+    descripcionDept: "Arte para Videojuegos",
   "dig-007": {
     prerrequisitos: ["DIG-001 (obligatorio)", "DIG-002 (recomendado)"],
     objetivos: ["Dominar fotografía digital", "Aplicar composición e iluminación", "Editar y retocar imágenes digitales", "Crear portafolio fotográfico"],
@@ -71,7 +71,7 @@ const infoExtra = {
     proyecto: "Portafolio fotográfico digital con imágenes editadas, retocadas y curadas.",
     bibliografía: ["London (2019) Photography", "Langford (2015) Basic Photography", "Freeman (2018) The Photographer's Eye"],
     departamento: "DIG-FOTO",
-    descripcionDept: "Fotografía Digital y Edición"],
+    descripcionDept: "Fotografía Digital y Edición",
   "dig-008": {
     prerrequisitos: ["DIG-003 (obligatorio)", "DIG-005 (obligatorio)"],
     objetivos: ["Entender fundamentos de RV y RA", "Diseñar experiencias inmersivas", "Crear contenido 3D optimizado para inmersión", "Desarrollar proyecto inmersivo"],
@@ -80,7 +80,7 @@ const infoExtra = {
     proyecto: "Experiencia inmersiva de realidad virtual o aumentada con interacción y contenido 3D.",
     bibliografía: ["LaValle (2019) Virtual Reality", "Craig (2013) Understanding Augmented Reality", "Roth (2020) Extended Reality"],
     departamento: "DIG-RVRA",
-    descripcionDept: "Realidad Virtual y Aumentada"],
+    descripcionDept: "Realidad Virtual y Aumentada",
   "dig-009": {
     prerrequisitos: ["DIG-002 (obligatorio)", "DIG-004 (recomendado)", "DIG-006 (recomendado)"],
     objetivos: ["Desarrollar proyecto multimedia completo", "Integrar video, audio, animación y gráficos", "Distribuir en plataformas digitales", "Presentar proyecto multimedia"],
@@ -89,7 +89,7 @@ const infoExtra = {
     proyecto: "Proyecto multimedia integrador con video, audio, animación, gráficos y distribución digital.",
     bibliografía: ["Manovich (2013) Software Takes Command", "Paul (2015) Digital Art", "Lister (2018) New Media"],
     departamento: "DIG-PROY",
-    descripcionDept: "Proyecto Multimedia Integrador"],
+    descripcionDept: "Proyecto Multimedia Integrador",
   "dig-010": {
     prerrequisitos: ["DIG-009 (obligatorio)"],
     objetivos: ["Realizar investigación artística de nivel superior", "Producir tesis de arte digital", "Redactar memoria de tesis", "Defender el trabajo ante un jurado"],
@@ -98,7 +98,8 @@ const infoExtra = {
     proyecto: "Tesis de arte digital con creación artística, análisis, memoria y defensa pública.",
     bibliografía: ["Creswell (2014) Research Design", "Sullivan (2010) Art Practice as Research", "Barrett (2012] Criticizing Art"],
     departamento: "DIG-TESIS",
-    descripcionDept: "Tesis de Arte Digital"]
+    descripcionDept: "Tesis de Arte Digital"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -168,4 +169,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas DIG generadas`);
+
+
 

@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Validación de idea de negocio y modelo canvas",
     bibliografia: ["Material académico de Open Knowledge - Emprendimiento y Startups", "El método Lean Startup de Eric Ries"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-002": {
     prerrequisitos: ["EMP-001 recomendado"],
     objetivos: ["Identificar problemas reales", "Entrevistar a clientes potenciales", "Validar el problema antes de construir"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "10 entrevistas de clientes y reporte de validación de problema",
     bibliografia: ["Material académico de Open Knowledge - Validación de Ideas", "The Mom Test de Rob Fitzpatrick"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-003": {
     prerrequisitos: ["EMP-002 recomendado"],
     objetivos: ["Crear producto mínimo viable", "Definir características esenciales", "Lanzar MVP al mercado"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Producto mínimo viable (MVP) y plan de lanzamiento",
     bibliografia: ["Material académico de Open Knowledge - Desarrollo de MVP", "Running Lean de Ash Maurya"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-004": {
     prerrequisitos: ["EMP-003 recomendado"],
     objetivos: ["Encontrar ajuste producto-mercado", "Medir métricas de tracción", "Iterar basado en feedback"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Estrategia de producto-mercado y métricas de tracción",
     bibliografia: ["Material académico de Open Knowledge - Producto-Mercado", "Traction de Gabriel Weinberg"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-005": {
     prerrequisitos: ["EMP-004 recomendado"],
     objetivos: ["Crear modelo de negocio sostenible", "Definir fuentes de ingresos", "Estructurar costos y operaciones"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Modelo de negocio completo y plan financiero inicial",
     bibliografia: ["Material académico de Open Knowledge - Modelo de Negocio", "Business Model Generation de Alexander Osterwalder"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-006": {
     prerrequisitos: ["EMP-005 recomendado"],
     objetivos: ["Construir equipo fundador", "Definir roles y responsabilidades", "Cultura de startup temprana"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Estructura del equipo fundador y plan de cultura",
     bibliografia: ["Material académico de Open Knowledge - Equipo Fundador", "The Founder's Dilemmas de Noam Wasserman"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-007": {
     prerrequisitos: ["EMP-003, EMP-006 recomendados"],
     objetivos: ["Crear deck de presentación para inversionistas", "Definir estrategia de financiación", "Presentar a inversores"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Pitch deck y estrategia de financiación para inversionistas",
     bibliografia: ["Material académico de Open Knowledge - Financiación de Startups", "The Art of Fundraising para emprendedores"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-008": {
     prerrequisitos: ["EMP-004 recomendado"],
     objetivos: ["Escalar operaciones", "Automatizar procesos", "Gestionar crecimiento acelerado"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Estrategia de escalamiento y automatización de operaciones",
     bibliografia: ["Material académico de Open Knowledge - Escalamiento", "Scaling Up de Verne Harnish"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-009": {
     prerrequisitos: ["EMP-005 recomendado"],
     objetivos: ["Definir estrategia de crecimiento", "Canales de adquisición", "Crecimiento sostenible a largo plazo"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Plan de crecimiento y adquisición de clientes",
     bibliografia: ["Material académico de Open Knowledge - Crecimiento de Startups", "Growth Hacking para emprendedores"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"],
+    descripcionDept: "Departamento de Emprendimiento y Startups",
   "emp-010": {
     prerrequisitos: ["EMP-008, EMP-009 recomendados"],
     objetivos: ["Preparar salida o expansión", "Opciones de salida (venta, IPO, fusión)", "Liderazgo de empresa consolidada"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Estrategia de salida o expansión internacional",
     bibliografia: ["Material académico de Open Knowledge - Salida y Expansión", "Exit strategies para startups y scaleups"],
     departamento: "EMP — Emprendimiento",
-    descripcionDept: "Departamento de Emprendimiento y Startups"]
+    descripcionDept: "Departamento de Emprendimiento y Startups"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad EMP`);
+
+
 
 

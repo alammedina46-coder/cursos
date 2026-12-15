@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Memoria jurídica introductoria — análisis de un caso práctico con fundamentación normativa.",
     bibliografia: ["Alexy (2003) Teoría de los derechos fundamentales", "Kelsen (1967) Teoría Pura del Derecho", "Pavía (2018) Introducción al Derecho"],
     departamento: "LAW-GEN",
-    descripcionDept: "Introducción al Derecho"],
+    descripcionDept: "Introducción al Derecho",
   "law-002": {
     prerrequisitos: ["LAW-001 (obligatorio)"],
     objetivos: ["Entender la Constitución como norma suprema", "Identificar derechos fundamentales y su tutela", "Comprender la estructura del estado y separación de poderes", "Aplicar mecanismos de control de constitucionalidad"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Caso de tutela o acción de cumplimiento — redacción de escrito constitucional con fundamento en la normativa aplicable.",
     bibliografia: ["Alemann (2017) Derecho Constitucional", "Barros (2006) Derecho Constitucional y Teoría de la Constitución", "Tushnet (2015) Advanced Introduction to Comparative Constitutional Law"],
     departamento: "LAW-CONST",
-    descripcionDept: "Derecho Constitucional"],
+    descripcionDept: "Derecho Constitucional",
   "law-003": {
     prerrequisitos: ["LAW-001 (obligatorio)"],
     objetivos: ["Entender persona y familia en el derecho civil", "Clasificar bienes y entender la propiedad", "Comprender obligaciones y contratos", "Redactar contratos básicos"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Contrato de prestación de servicios con cláusulas esenciales y responsabilidad civil.",
     bibliografia: ["Arias (2016) Derecho Civil: Obligaciones y Contratos", "Gordillo (2019) Derecho de las Obligaciones", "Zamora (2014) Derecho Civil"],
     departamento: "LAW-CIVIL",
-    descripcionDept: "Derecho Civil"],
+    descripcionDept: "Derecho Civil",
   "law-004": {
     prerrequisitos: ["LAW-001 (obligatorio)", "LAW-002 (recomendado)"],
     objetivos: ["Entender la teoría del delito y sus elementos", "Identificar tipos de penas y medidas de seguridad", "Conocer las etapas del proceso penal", "Entender derechos del imputado y de la víctima"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Acusación o defensa en caso penal simulado — escrito de acusación o defensa con fundamentación jurídica.",
     bibliografia: ["Cañero (2018) Derecho Penal Parte General", "Roxin (2015) Derecho Penal: Parte General", "García Ambrosetti (2017) Derecho Penal"],
     departamento: "LAW-PENAL",
-    descripcionDept: "Derecho Penal"],
+    descripcionDept: "Derecho Penal",
   "law-005": {
     prerrequisitos: ["LAW-001 (obligatorio)", "LAW-003 (recomendado)"],
     objetivos: ["Entender el contrato de trabajo y sus elementos", "Conocer derechos y obligaciones de empleador y trabajador", "Entender jornada laboral, salario y prestaciones", "Comprender seguridad social y sindicatos"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Reglamento interno de trabajo — documento con políticas, obligaciones y procedimientos internos de una empresa.",
     bibliografia: ["Castro (2019) Derecho del Trabajo", "ILO (2019) Labour Law", "Villalobos (2017) Derecho Laboral"],
     departamento: "LAW-LAB",
-    descripcionDept: "Derecho Laboral"],
+    descripcionDept: "Derecho Laboral",
   "law-006": {
     prerrequisitos: ["LAW-001 (obligatorio)", "LAW-003 (obligatorio)"],
     objetivos: ["Entender comerciante y empresa", "Conocer tipos de sociedades mercantiles", "Entender contratos comerciales y títulos valores", "Comprender propiedad industrial y competencia"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Escritura de constitución de sociedad — documento fundacional de una empresa con estatutos y gobierno corporativo.",
     bibliografia: ["Gutiérrez (2018) Derecho Comercial", "María (2020) Derecho de Sociedades", "Wright (2017) Commercial Law"],
     departamento: "LAW-COM",
-    descripcionDept: "Derecho Comercial"],
+    descripcionDept: "Derecho Comercial",
   "law-007": {
     prerrequisitos: ["LAW-001 (obligatorio)", "LAW-002 (recomendado)"],
     objetivos: ["Entender fuentes del derecho internacional público", "Conocer elementos del estado y reconocimiento", "Entender jurisdicción e inmunidades", "Conocer mecanismos de solución de controversias"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Memoria sobre un caso de derecho internacional público — análisis de controversia estatal con citas a tratados y jurisprudencia.",
     bibliografia: ["Brownlie (2019) Principles of Public International Law", "Shaw (2017) International Law", "Malanczuk (1997) Akehurst's Modern Introduction to International Law"],
     departamento: "LAW-INT",
-    descripcionDept: "Derecho Internacional Público"],
+    descripcionDept: "Derecho Internacional Público",
   "law-008": {
     prerrequisitos: ["LAW-001 (obligatorio)", "SEC-GEN-001 (recomendado)"],
     objetivos: ["Entender protección de datos personales", "Conocer privacidad digital y comunicaciones", "Entender comercio electrónico y firmas electrónicas", "Comprender ciberdelitos e IA y derecho"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Aviso de privacidad y términos de uso — documentos de cumplimiento para una plataforma digital.",
     bibliografia: ["Bygrave (2014) Data Protection Law", "Kuner (2007) European Data Protection Law", "Lessig (2006) Code and Other Laws of Cyberspace"],
     departamento: "LAW-TECH",
-    descripcionDept: "Derecho de las Tecnologías"],
+    descripcionDept: "Derecho de las Tecnologías",
   "law-009": {
     prerrequisitos: ["LAW-001 (obligatorio)", "LAW-003 (recomendado)", "LAW-004 (recomendado)"],
     objetivos: ["Entender teoría de la argumentación jurídica", "Conocer teoría de la prueba", "Dominar técnicas de litigación oral", "Entender ética profesional del abogado"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Alegatos en juicio simulado — presentación oral de apertura y cierre con fundamentación probatoria.",
     bibliografia: ["Lubet (2018) Modern Trial Advocacy", "Nieto (2016) Argumentación Jurídica", "Posner (1999) The Problematics of Moral and Legal Theory"],
     departamento: "LAW-LIT",
-    descripcionDept: "Litigación y Argumentación"],
+    descripcionDept: "Litigación y Argumentación",
   "law-010": {
     prerrequisitos: ["LAW-002 (obligatorio)", "LAW-003 (obligatorio)", "LAW-004 (recomendado)"],
     objetivos: ["Dominar metodología de investigación jurídica", "Recolectar y analizar fuentes jurídicas", "Redactar trabajos académicos jurídicos", "Presentar y defender un proyecto de investigación"],
@@ -99,7 +99,8 @@ const infoExtra = {
     proyecto: "Artículo de investigación jurídica — trabajo académico original con presentación y defensa oral.",
     bibliografia: ["Ruiz Vieytez (2015) Metodología de la Investigación Jurídica", "Xarmiento (2019) Cómo investigar en derecho", "Cranston (2011) Legal Research"],
     departamento: "LAW-INV",
-    descripcionDept: "Investigación Jurídica"]
+    descripcionDept: "Investigación Jurídica"
+  }
 };
 
 const DEST_DIR = path.join(__dirname, "docs");
@@ -177,4 +178,6 @@ cursos.forEach(curso => {
 });
 
 console.log(`\n📊 Total: ${cursos.length} fichas LAW generadas`);
+
+
 

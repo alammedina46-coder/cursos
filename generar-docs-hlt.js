@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Informe de fisiología de un sistema corporal — descripción detallada de la fisiología de un sistema específico.",
     bibliografia: ["Marieb (2018) Human Anatomy & Physiology", "Guyton (2016) Textbook of Medical Physiology"],
     departamento: "HLT-FIS",
-    descripcionDept: "Fisiología Humana"],
+    descripcionDept: "Fisiología Humana",
   "hlt-003": {
     prerrequisitos: ["HLT-002 (obligatorio)", "PHY-002 (obligatorio)"],
     objetivos: ["Aplicar mecánica al movimiento humano", "Analizar fuerzas en el cuerpo", "Entender ergonomía", "Prevenir lesiones biomecánicas"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Análisis biomecánico de un gesto deportivo — análisis de fuerzas y movimiento en un gesto deportivo específico.",
     bibliografia: ["Hall (2018) Basic Biomechanics", "Nordin (2012) Basic Biomechanics of the Musculoskeletal System"],
     departamento: "HLT-BIO",
-    descripcionDept: "Biomecánica"],
+    descripcionDept: "Biomecánica",
   "hlt-004": {
     prerrequisitos: ["HLT-002 (obligatorio)"],
     objetivos: ["Entender respuesta fisiológica al ejercicio", "Describir sistemas energéticos", "Entender adaptación al entrenamiento", "Analizar fatiga y recuperación"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Análisis de respuesta fisiológica al ejercicio — medición y análisis de respuestas cardíacas y respiratorias al ejercicio.",
     bibliografia: ["McArdle (2018) Exercise Physiology", "Powers (2019) Exercise Physiology"],
     departamento: "HLT-FIE",
-    descripcionDept: "Fisiología del Ejercicio"],
+    descripcionDept: "Fisiología del Ejercicio",
   "hlt-005": {
     prerrequisitos: ["CHM-001 (recomendado)"],
     objetivos: ["Identificar nutrientes esenciales", "Entender digestión y absorción", "Conocer requerimientos nutricionales", "Leer etiquetas de alimentos", "Planificar dietas equilibradas"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Plan de alimentación equilibrada — diseño de un plan de comidas para una semana con balance de macronutrientes.",
     bibliografia: ["Whitney (2019) Understanding Nutrition", "Brown (2018) Nutrition: Concepts and Controversies"],
     departamento: "HLT-NUT",
-    descripcionDept: "Nutrición Humana"],
+    descripcionDept: "Nutrición Humana",
   "hlt-006": {
     prerrequisitos: ["HLT-005 (obligatorio)", "CHM-006 (obligatorio)"],
     objetivos: ["Entender metabolismo de nutrientes", "Describir bioenergética humana", "Entender función de enzimas", "Conocer papel de vitaminas y cofactores"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Análisis de una ruta metabólica humana — descripción detallada de una vía metabólica con regulación y relación con la salud.",
     bibliografia: ["Berg (2015) Biochemistry", "Mathews (2012) Biochemistry"],
     departamento: "HLT-BQH",
-    descripcionDept: "Bioquímica Humana"],
+    descripcionDept: "Bioquímica Humana",
   "hlt-007": {
     prerrequisitos: ["HLT-002 (obligatorio)", "HLT-004 (obligatorio)"],
     objetivos: ["Aplicar principios de entrenamiento", "Diseñar periodización", "Diferenciar tipos de entrenamiento", "Evaluar condición física", "Crear programas de entrenamiento"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "Programa de entrenamiento personalizado — diseño de un programa de 12 semanas con objetivos, periodización y evaluación.",
     bibliografia: ["Bompa (2015) Periodization Training for Sports", "NSCA (2016) Essentials of Strength Training and Conditioning"],
     departamento: "HLT-ENT",
-    descripcionDept: "Ciencias del Entrenamiento"],
+    descripcionDept: "Ciencias del Entrenamiento",
   "hlt-008": {
     prerrequisitos: ["HLT-007 (obligatorio)"],
     objetivos: ["Entender mecanismos de hipertrofia", "Diseñar entrenamiento de fuerza para hipertrofia", "Manejar volumen e intensidad", "Aplicar progresión", "Entender nutrición para hipertrofia"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "Programa de hipertrofia de 8 semanas — diseño completo con ejercicios, series, repeticiones, progresión y pautas nutricionales.",
     bibliografia: ["Schoenfeld (2016) Science and Development of Muscle Hypertrophy", "Zatsiorsky (2006) Science and Practice of Strength Training"],
     departamento: "HLT-HIP",
-    descripcionDept: "Hipertrofia Muscular"],
+    descripcionDept: "Hipertrofia Muscular",
   "hlt-009": {
     prerrequisitos: ["HLT-007 (obligatorio)"],
     objetivos: ["Entrenar fuerza máxima y potencia", "Aplicar pliometría", "Entender levantamiento olímpico básico", "Probar fuerza (1RM)", "Programar fuerza y potencia"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "Programa de fuerza y potencia para un atleta — diseño específico para un deporte con pruebas y programación.",
     bibliografia: ["Stone (2007) Periodization-Ready Strength Training Programs", "Haff (2015) Periodization: Theory and Methodology of Training"],
     departamento: "HLT-FYP",
-    descripcionDept: "Fuerza y Potencia"],
+    descripcionDept: "Fuerza y Potencia",
   "hlt-010": {
     prerrequisitos: ["HLT-004 (obligatorio)", "HLT-007 (obligatorio)"],
     objetivos: ["Entrenar resistencia aeróbica", "Usar zonas de frecuencia cardíaca", "Diferenciar entrenamiento continuo e intervalos", "Entender VO2 máx", "Programar resistencia"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Programa de resistencia para una carrera de 10K — diseño de entrenamiento progresivo con monitoreo de intensidad.",
     bibliografia: ["Daniels (2013) Daniels' Running Formula", "Friel (2019) The Cyclist's Training Bible"],
     departamento: "HLT-RES",
-    descripcionDept: "Resistencia Cardiovascular"],
+    descripcionDept: "Resistencia Cardiovascular",
   "hlt-011": {
     prerrequisitos: ["HLT-002 (obligatorio)"],
     objetivos: ["Mejorar movilidad articular y flexibilidad", "Aplicar estiramientos estáticos y dinámicos", "Evaluar rango de movimiento", "Prevenir lesiones por falta de movilidad"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "Rutina de movilidad personalizada — diseño de una rutina diaria de movilidad para una articulación o región corporal específica.",
     bibliografia: ["Kiely (2019) The Complete Guide to Mobility Training", "Spector (2017) Stretching Anatomy"],
     departamento: "HLT-MOV",
-    descripcionDept: "Movilidad y Flexibilidad"],
+    descripcionDept: "Movilidad y Flexibilidad",
   "hlt-012": {
     prerrequisitos: ["HLT-007 (obligatorio)"],
     objetivos: ["Entender procesos de recuperación", "Aplicar técnicas de recuperación", "Reconocer signos de sobreentrenamiento", "Equilibrar entrenamiento y recuperación"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Plan de recuperación para un atleta — diseño de estrategias de recuperación integradas a un programa de entrenamiento.",
     bibliografia: ["Peake (2018) Recovery for Performance in Sport", "Hausswirth (2011) Recovery for Performance in Sport"],
     departamento: "HLT-REC",
-    descripcionDept: "Recuperación"],
+    descripcionDept: "Recuperación",
   "hlt-013": {
     prerrequisitos: ["HLT-002 (obligatorio)"],
     objetivos: ["Entender fisiología del sueño", "Describir ciclos del sueño", "Aplicar higiene del sueño", "Entender relación sueño-rendimiento", "Usar estrategias para mejorar el sueño"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Diario de sueño y plan de mejora — registro de sueño durante 2 semanas con análisis y plan de mejoras.",
     bibliografia: ["Walker (2017) Why We Sleep", "Hirshkowitz (2015) National Sleep Foundation's sleep time duration recommendations"],
     departamento: "HLT-SUE",
-    descripcionDept: "Sueño"],
+    descripcionDept: "Sueño",
   "hlt-014": {
     prerrequisitos: ["HLT-007 (obligatorio)"],
     objetivos: ["Entender factores psicológicos en el deporte", "Aplicar técnicas de motivación y concentración", "Manejar ansiedad competitiva", "Usar visualización", "Establecer metas deportivas"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Plan de habilidades mentales para un atleta — diseño de estrategias psicológicas para mejorar el rendimiento deportivo.",
     bibliografia: ["Weinberg (2018) Foundations of Sport and Exercise Psychology", "Gill (2017) Psychological Dynamics of Sport and Exercise"],
     departamento: "HLT-PSD",
-    descripcionDept: "Psicología Deportiva"],
+    descripcionDept: "Psicología Deportiva",
   "hlt-015": {
     prerrequisitos: ["MAT-STA-002 (obligatorio)", "BIO-001 (obligatorio)"],
     objetivos: ["Aplicar principios de medicina basada en evidencia", "Buscar y evaluar evidencia científica", "Entender jerarquía de evidencia", "Aplicar resultados a decisiones de salud"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Revisión de evidencia sobre una intervención de salud — búsqueda, evaluación y síntesis de evidencia sobre un tema de salud específico.",
     bibliografia: ["Sackett (2000) Evidence-Based Medicine", "Greenhalgh (2019) How to Read a Paper"],
     departamento: "HLT-EBE",
-    descripcionDept: "Medicina Basada en Evidencia"],
+    descripcionDept: "Medicina Basada en Evidencia",
   "hlt-016": {
     prerrequisitos: ["HLT-002 (obligatorio)", "BIO-007 (obligatorio)"],
     objetivos: ["Entender fisiología del sistema nervioso", "Describir transmisión sináptica", "Analizar sistemas sensoriales y motores", "Entender sistema nervioso autónomo"],
@@ -144,7 +144,8 @@ const infoExtra = {
     proyecto: "Análisis de una función neurológica — descripción detallada de una función del sistema nervioso con base fisiológica y evidencia científica.",
     bibliografia: ["Kandel (2012) Principles of Neural Science", "Bear (2015) Neuroscience: Exploring the Brain"],
     departamento: "HLT-NFI",
-    descripcionDept: "Neurofisiología"]
+    descripcionDept: "Neurofisiología"
+  }
 };
 
 // Contar lecciones totales
@@ -234,5 +235,7 @@ cursos.forEach(function (curso) {
 });
 
 console.log("\nTotal: " + cursos.length + " docs generados para HLT");
+
+
 
 

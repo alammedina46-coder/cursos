@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Diseño conceptual de un robot móvil simple",
     bibliografia: ["Siciliano, B. - Robotics: Modelling, Planning and Control", "Craig, J.J. - Introduction to Robotics"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-002": {
     prerrequisitos: ["ROB-001 recomendado"],
     objetivos: ["Programar robots usando ROS", "Implementar arquitecturas de control", "Simular entornos robóticos"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Programar un robot simulado para navegación autónoma",
     bibliografia: ["Quigley, M. - A Gentle Introduction to ROS", "Lentin, J. - ROS Robotics Projects"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-003": {
     prerrequisitos: ["ROB-001 recomendado"],
     objetivos: ["Identificar tipos de sensores robóticos", "Aplicar visión por computadora", "Realizar fusione de sensores"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Sistema de percepción para detección de objetos",
     bibliografia: ["Siegwart, R. - Introduction to Autonomous Mobile Robots", "Trucco, E. - Computer Vision"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-004": {
     prerrequisitos: ["ROB-001 recomendado"],
     objetivos: ["Conocer tipos de actuadores", "Controlar motores eléctricos", "Diseñar sistemas de transmisión"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Brazo robótico con 3 grados de libertad",
     bibliografia: ["Nise, N.S. - Control Systems Engineering", "Merlet, J.P. - Parallel Robots"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-005": {
     prerrequisitos: ["ROB-004 recomendado"],
     objetivos: ["Programar PLCs", "Implementar sistemas SCADA", "Integrar robots con PLC"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Celda de automatización con robot y PLC",
     bibliografia: ["Bolton, W. - Programmable Logic Controllers", "Nolan, D.T. - Fundamentals of Industrial Instrumentation"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-006": {
     prerrequisitos: ["ROB-001, ROB-003 recomendados"],
     objetivos: ["Implementar SLAM", "Planear rutas autónomas", "Navegar robots móviles"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Robot móvil autónomo con navegación SLAM",
     bibliografia: ["Thrun, S. - Probabilistic Robotics", "Lozano-Pérez, T. - Robot Motion Planning"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-007": {
     prerrequisitos: ["ROB-004 recomendado"],
     objetivos: ["Diseñar brazos robóticos", "Aplicar cinemática de manipuladores", "Controlar precisión de movimiento"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Brazo robótico para tarea de ensamblaje",
     bibliografia: ["Spong, M.W. - Robot Modeling and Control", "Sciavicco, L. - Robotics: Modelling, Planning and Control"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-008": {
     prerrequisitos: ["ROB-001, ROB-007 recomendados"],
     objetivos: ["Conocer robots quirúrgicos", "Entender prótesis robóticas", "Aplicar normativa médica"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Diseño de exoesqueleto de rehabilitación",
     bibliografia: ["Dario, P. - Medical Robotics", "Webster, R.J. - Design of Mechanisms for Robotic Surgery"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-009": {
     prerrequisitos: ["ROB-001 recomendado"],
     objetivos: ["Diseñar robots de servicio", "Implementar interacción humano-robot", "Aplicar ética en robótica social"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Robot asistente para el hogar",
     bibliografia: ["Breazeal, C. - Designing Sociable Robots", "Bartneck, C. - Human-Robot Interaction"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"],
+    descripcionDept: "Departamento de Robótica y Automatización",
   "rob-010": {
     prerrequisitos: ["ROB-002, ROB-006 recomendados"],
     objetivos: ["Aplicar aprendizaje por refuerzo", "Implementar visión artificial avanzada", "Coordinar sistemas multi-robot"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Sistema multi-robot coordinado con IA",
     bibliografia: ["Sutton, R.S. - Reinforcement Learning", "Goodfellow, I. - Deep Learning"],
     departamento: "ROB — Robótica",
-    descripcionDept: "Departamento de Robótica y Automatización"]
+    descripcionDept: "Departamento de Robótica y Automatización"
+  }
 };
 
 function generarDoc(curso) {
@@ -212,4 +213,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad ROB`);
+
+
 

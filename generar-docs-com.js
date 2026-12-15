@@ -22,7 +22,7 @@ const infoExtra = {
     proyecto: "Plan de comunicación personal y retroalimentación",
     bibliografia: ["Material académico de Open Knowledge - Comunicación y Oratoria", "Fundamentos de comunicación efectiva"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-002": {
     prerrequisitos: ["COM-001 recomendado"],
     objetivos: ["Hablar en público con confianza", "Crear presentaciones efectivas", "Manejar el escenario"],
@@ -31,7 +31,7 @@ const infoExtra = {
     proyecto: "Presentación pública y manejo del escenario",
     bibliografia: ["Material académico de Open Knowledge - Oratoria", "Hablar en público con confianza"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-003": {
     prerrequisitos: ["COM-001 recomendado"],
     objetivos: ["Persuadir éticamente", "Construir argumentos convincentes", "Influir en otros"],
@@ -40,7 +40,7 @@ const infoExtra = {
     proyecto: "Estrategia de persuasión y argumentos convincentes",
     bibliografia: ["Material académico de Open Knowledge - Comunicación Persuasiva", "Técnicas de persuasión y retórica"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-004": {
     prerrequisitos: ["COM-003 recomendado"],
     objetivos: ["Negociar acuerdos", "Manejar conflictos comunicativos", "Llegar a soluciones mutuamente beneficiosas"],
@@ -49,7 +49,7 @@ const infoExtra = {
     proyecto: "Estrategia de negociación y resolución de conflictos",
     bibliografia: ["Material académico de Open Knowledge - Negociación Comunicativa", "Negociación y comunicación para acuerdos"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-005": {
     prerrequisitos: ["COM-003 recomendado"],
     objetivos: ["Contar historias para negocios", "Usar storytelling en ventas", "Conectar emocionalmente con audiencias"],
@@ -58,7 +58,7 @@ const infoExtra = {
     proyecto: "Estrategia de storytelling y narrativas de negocio",
     bibliografia: ["Material académico de Open Knowledge - Storytelling", "Historias que venden y conectan"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-006": {
     prerrequisitos: ["COM-001 recomendado"],
     objetivos: ["Comunicar por canales digitales", "Escribir emails profesionales", "Gestionar videollamadas efectivas"],
@@ -67,7 +67,7 @@ const infoExtra = {
     proyecto: "Estrategia de comunicación digital y herramientas remotas",
     bibliografia: ["Material académico de Open Knowledge - Comunicación Digital", "Comunicación por canales digitales y remotos"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-007": {
     prerrequisitos: ["COM-002 recomendado"],
     objetivos: ["Gestionar relaciones públicas", "Crear comunicados de prensa", "Construir reputación de marca"],
@@ -76,7 +76,7 @@ const infoExtra = {
     proyecto: "Estrategia de relaciones públicas y gestión de reputación",
     bibliografia: ["Material académico de Open Knowledge - Relaciones Públicas", "RP y gestión de reputación empresarial"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-008": {
     prerrequisitos: ["COM-007 recomendado"],
     objetivos: ["Comunicar en crisis", "Crear plan de comunicación de crisis", "Proteger reputación en momentos difíciles"],
@@ -85,7 +85,7 @@ const infoExtra = {
     proyecto: "Plan de comunicación de crisis y gestión de reputación",
     bibliografia: ["Material académico de Open Knowledge - Comunicación de Crisis", "Gestión de crisis empresarial y comunicación"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-009": {
     prerrequisitos: ["COM-002, COM-005 recomendados"],
     objetivos: ["Comunicar como líder", "Dar feedback efectivo", "Liderar conversaciones difíciles"],
@@ -94,7 +94,7 @@ const infoExtra = {
     proyecto: "Estrategia de comunicación de liderazgo y feedback",
     bibliografia: ["Material académico de Open Knowledge - Liderazgo Comunicativo", "Comunicación para líderes y equipos"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"],
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios",
   "com-010": {
     prerrequisitos: ["COM-007 recomendado"],
     objetivos: ["Etiqueta empresarial", "Protocolo en reuniones y eventos", "Negociar en contextos sensibles"],
@@ -103,7 +103,8 @@ const infoExtra = {
     proyecto: "Plan de protocolo empresarial y diplomacia comercial",
     bibliografia: ["Material académico de Open Knowledge - Diplomacia Empresarial", "Protocolo y etiqueta en negocios"],
     departamento: "COM — Comunicación",
-    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"]
+    descripcionDept: "Departamento de Comunicación y Oratoria para Negocios"
+  }
 };
 
 function generarDoc(curso) {
@@ -211,5 +212,7 @@ for (const curso of cursos) {
 }
 
 console.log(`\n✅ Generados ${cursos.length} docs para Facultad COM`);
+
+
 
 

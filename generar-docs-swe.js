@@ -18,7 +18,7 @@ const infoExtra = {
     proyecto: "Página de presentación personal — sitio estático con HTML y CSS",
     bibliografia: ["Duckett (2011) HTML and CSS: Design and Build Websites", "Meyer (2018) CSS: The Definitive Guide"],
     departamento: "SWE-FRO",
-    descripcionDept: "Desarrollo Frontend"],
+    descripcionDept: "Desarrollo Frontend",
   "swe-fro-003": {
     prerrequisitos: ["CSC-PRO-006 (obligatorio)"],
     objetivos: ["Escribir JavaScript moderno", "Usar características ES6+", "Manejar promesas", "Manipular el DOM", "Manejar errores"],
@@ -27,7 +27,7 @@ const infoExtra = {
     proyecto: "Aplicación de clima con API externa — app que consume una API y muestra datos",
     bibliografia: ["Flanagan (2020) JavaScript: The Definitive Guide", "Marijn (2018) Eloquent JavaScript"],
     departamento: "SWE-FRO",
-    descripcionDept: "Desarrollo Frontend"],
+    descripcionDept: "Desarrollo Frontend",
   "swe-fro-004": {
     prerrequisitos: ["SWE-FRO-003 (obligatorio)"],
     objetivos: ["Construir componentes de React", "Manejar estado con hooks", "Usar routing", "Gestionar estado básico", "Construir SPA"],
@@ -36,7 +36,7 @@ const infoExtra = {
     proyecto: "Aplicación de tareas con React — SPA con CRUD de tareas y routing",
     bibliografia: ["Banks (2020) Learning React", "Robin (2022) The Road to React"],
     departamento: "SWE-FRO",
-    descripcionDept: "Desarrollo Frontend"],
+    descripcionDept: "Desarrollo Frontend",
   "swe-fro-005": {
     prerrequisitos: ["SWE-FRO-004 (obligatorio)"],
     objetivos: ["Construir aplicaciones con Next.js", "Usar SSR y SSG", "Crear API routes", "Optimizar rendimiento", "Desplegar en plataformas serverless"],
@@ -45,7 +45,7 @@ const infoExtra = {
     proyecto: "Blog con Next.js — sitio con renderizado híbrido y API de comentarios",
     bibliografia: ["Sharma (2021) Next.js Cookwright", "Lucero (2022) Production-Ready Next.js"],
     departamento: "SWE-FRO",
-    descripcionDept: "Desarrollo Frontend"],
+    descripcionDept: "Desarrollo Frontend",
   "swe-fro-006": {
     prerrequisitos: ["SWE-FRO-004 (obligatorio)"],
     objetivos: ["Gestionar estado complejo", "Optimizar rendimiento", "Hacer testing de componentes", "Asegurar accesibilidad", "Construir PWA"],
@@ -54,7 +54,7 @@ const infoExtra = {
     proyecto: "Dashboard de analytics avanzado — aplicación con estado complejo, testing y accesibilidad",
     bibliografia: ["Boduch (2021) React Projects", "Wade (2021) Pure React"],
     departamento: "SWE-FRO",
-    descripcionDept: "Desarrollo Frontend"],
+    descripcionDept: "Desarrollo Frontend",
   "swe-bac-002": {
     prerrequisitos: ["CSC-PRO-006 (obligatorio)"],
     objetivos: ["Entender Node.js", "Crear servidores con Express", "Manejar archivos y streams", "Construir APIs REST básicas"],
@@ -63,7 +63,7 @@ const infoExtra = {
     proyecto: "API REST de tareas — servidor con endpoints CRUD y persistencia simple",
     bibliografia: ["Brown (2018) Web Development with Node and Express", "Hunter (2012) Node.js in Action"],
     departamento: "SWE-BAC",
-    descripcionDept: "Desarrollo Backend"],
+    descripcionDept: "Desarrollo Backend",
   "swe-bac-003": {
     prerrequisitos: ["CSC-PRO-003 (obligatorio)"],
     objetivos: ["Crear APIs con FastAPI", "Validar datos con Pydantic", "Documentar automáticamente", "Probar endpoints"],
@@ -72,7 +72,7 @@ const infoExtra = {
     proyecto: "API de libros con FastAPI — API REST con validación y documentación automática",
     bibliografia: ["Kluyver (2021) FastAPI: Build Python Web Applications", "Ramalho (2022) FastAPI Essentials"],
     departamento: "SWE-BAC",
-    descripcionDept: "Desarrollo Backend"],
+    descripcionDept: "Desarrollo Backend",
   "swe-bac-004": {
     prerrequisitos: ["SWE-BAC-002 o SWE-BAC-003 (obligatorio)"],
     objetivos: ["Diseñar APIs RESTful", "Usar métodos HTTP correctamente", "Autenticar con JWT/OAuth2", "Documentar con OpenAPI", "Probar APIs"],
@@ -81,7 +81,7 @@ const infoExtra = {
     proyecto: "API REST de comercio electrónico — API completa con autenticación y documentación",
     bibliografia: ["Richardson (2013) RESTful Web APIs", "Feldman (2018) Designing Web APIs"],
     departamento: "SWE-BAC",
-    descripcionDept: "Desarrollo Backend"],
+    descripcionDept: "Desarrollo Backend",
   "swe-bac-005": {
     prerrequisitos: ["SWE-BAC-004 (obligatorio)"],
     objetivos: ["Diseñar arquitecturas de backend escalables", "Usar colas de mensajes", "Implementar caché", "Monitorear servicios", "Hacer logging estructurado"],
@@ -90,7 +90,7 @@ const infoExtra = {
     proyecto: "Sistema de procesamiento de pagos — backend con colas, caché y monitoreo",
     bibliografia: ["Newman (2015) Building Microservices", "Richardson (2018) Microservices Patterns"],
     departamento: "SWE-BAC",
-    descripcionDept: "Desarrollo Backend"],
+    descripcionDept: "Desarrollo Backend",
   "swe-bac-006": {
     prerrequisitos: ["SWE-BAC-004 (obligatorio)"],
     objetivos: ["Diseñar esquemas GraphQL", "Escribir consultas y mutaciones", "Implementar resolvers", "Usar Apollo", "Comparar con REST"],
@@ -99,7 +99,7 @@ const infoExtra = {
     proyecto: "API GraphQL para una red social — esquema completo con consultas, mutaciones y suscripciones",
     bibliografia: ["Road (2019) The GraphQL Guide", "Mecia (2019) Production Ready GraphQL"],
     departamento: "SWE-BAC",
-    descripcionDept: "Desarrollo Backend"],
+    descripcionDept: "Desarrollo Backend",
   "swe-ful-001": {
     prerrequisitos: ["SWE-BAC-004 (obligatorio)", "SWE-FRO-004 (obligatorio)"],
     objetivos: ["Diseñar arquitecturas de microservicios", "Implementar comunicación entre servicios", "Usar API Gateway", "Manejar desafíos operativos"],
@@ -108,7 +108,7 @@ const infoExtra = {
     proyecto: "Sistema de comercio electrónico con microservicios — arquitectura con múltiples servicios independientes",
     bibliografia: ["Newman (2015) Building Microservices", "Richardson (2018) Microservices Patterns"],
     departamento: "SWE-FUL",
-    descripcionDept: "Desarrollo Full-Stack"],
+    descripcionDept: "Desarrollo Full-Stack",
   "swe-ful-002": {
     prerrequisitos: ["SWE-FRO-004 (obligatorio)", "SWE-BAC-004 (obligatorio)"],
     objetivos: ["Integrar frontend y backend", "Implementar autenticación completa", "Desplegar aplicaciones full-stack", "Configurar CI/CD"],
@@ -117,7 +117,7 @@ const infoExtra = {
     proyecto: "Aplicación full-stack de gestión de proyectos — aplicación completa desplegada en producción",
     bibliografia: ["Semmy (2020) Full-Stack React Projects", "Hoang (2021) Full-Stack Vue.js 2"],
     departamento: "SWE-FUL",
-    descripcionDept: "Desarrollo Full-Stack"],
+    descripcionDept: "Desarrollo Full-Stack",
   "swe-ful-003": {
     prerrequisitos: ["SWE-FUL-001 (obligatorio)"],
     objetivos: ["Aplicar patrones de arquitectura", "Documentar arquitecturas", "Evaluar trade-offs", "Diseñar sistemas a escala"],
@@ -126,7 +126,7 @@ const infoExtra = {
     proyecto: "Documento de arquitectura de sistema empresarial — diseño y documentación completa",
     bibliografia: ["Richards (2020) Fundamentals of Software Architecture", "Bass (2012) Software Architecture in Practice"],
     departamento: "SWE-FUL",
-    descripcionDept: "Desarrollo Full-Stack"],
+    descripcionDept: "Desarrollo Full-Stack",
   "swe-ful-004": {
     prerrequisitos: ["SWE-FUL-002 (obligatorio)"],
     objetivos: ["Diseñar sistemas escalables", "Aplicar principios de escalabilidad, disponibilidad y consistencia", "Diseñar balanceo de carga y caché"],
@@ -135,7 +135,7 @@ const infoExtra = {
     proyecto: "Diseño de sistema tipo Twitter — documento de diseño completo con diagramas y justificaciones",
     bibliografia: ["Xu (2021) System Design Interview", "Lee (2022) Designing Data-Intensive Applications (capítulos de diseño de sistemas)"],
     departamento: "SWE-FUL",
-    descripcionDept: "Desarrollo Full-Stack"],
+    descripcionDept: "Desarrollo Full-Stack",
   "swe-tst-001": {
     prerrequisitos: ["CSC-PRO-003 (obligatorio)"],
     objetivos: ["Escribir pruebas de unidad y integración", "Aplicar TDD/BDD", "Usar frameworks de prueba", "Hacer mocks", "Medir cobertura"],
@@ -144,7 +144,7 @@ const infoExtra = {
     proyecto: "Suite de pruebas para una aplicación completa — pruebas de unidad, integración y sistema con cobertura > 80%",
     bibliografia: ["Beck (2003) Test Driven Development", "Meszaros (2007) xUnit Test Patterns"],
     departamento: "SWE-TST",
-    descripcionDept: "Testing de Software"],
+    descripcionDept: "Testing de Software",
   "swe-tst-002": {
     prerrequisitos: ["Ninguno"],
     objetivos: ["Usar Git para control de versiones", "Colaborar con GitHub", "Hacer pull requests", "Resolver conflictos", "Gestionar issues"],
@@ -153,7 +153,7 @@ const infoExtra = {
     proyecto: "Contribución a un proyecto open source — fork, mejora y pull request en un repositorio real",
     bibliografia: ["Chacon (2014) Pro Git", "Loeliger (2012) Version Control with Git"],
     departamento: "SWE-TST",
-    descripcionDept: "Testing de Software"],
+    descripcionDept: "Testing de Software",
   "swe-dev-001": {
     prerrequisitos: ["CSC-OPS-001 (recomendado)"],
     objetivos: ["Crear imágenes de Docker", "Ejecutar contenedores", "Usar docker-compose", "Gestionar registros", "Aplicar mejores prácticas"],
@@ -162,7 +162,7 @@ const infoExtra = {
     proyecto: "Containerización de una aplicación full-stack — Dockerfile y docker-compose para app completa",
     bibliografia: ["Kane (2015) Docker: Up and Running", "Merkel (2014) Docker: lightweight Linux containers"],
     departamento: "SWE-DEV",
-    descripcionDept: "DevOps e Ingeniería de Software"],
+    descripcionDept: "DevOps e Ingeniería de Software",
   "swe-dev-002": {
     prerrequisitos: ["SWE-DEV-001 (obligatorio)", "SWE-TST-001 (obligatorio)"],
     objetivos: ["Configurar pipelines de CI/CD", "Automatizar pruebas y despliegue", "Usar GitHub Actions/GitLab CI", "Hacer rollback"],
@@ -171,7 +171,7 @@ const infoExtra = {
     proyecto: "Pipeline CI/CD para una aplicación — configuración completa de integración y despliegue continuo",
     bibliografia: ["Humble (2010) Continuous Delivery", "Forsgren (2018) Accelerate"],
     departamento: "SWE-DEV",
-    descripcionDept: "DevOps e Ingeniería de Software"],
+    descripcionDept: "DevOps e Ingeniería de Software",
   "swe-dev-003": {
     prerrequisitos: ["SWE-DEV-001 (obligatorio)", "CSC-NET-001 (obligatorio)"],
     objetivos: ["Entender modelos de nube", "Desplegar en AWS/Azure/GCP", "Usar servicios gestionados", "Implementar serverless", "Gestionar almacenamiento en la nube"],
@@ -180,7 +180,7 @@ const infoExtra = {
     proyecto: "Despliegue de aplicación en AWS — aplicación completa desplegada en la nube con servicios gestionados",
     bibliografia: ["Krutz (2018) Cloud Security", "Haley (2020) Cloud Computing: Concepts, Technology & Architecture"],
     departamento: "SWE-DEV",
-    descripcionDept: "DevOps e Ingeniería de Software"],
+    descripcionDept: "DevOps e Ingeniería de Software",
   "swe-dev-004": {
     prerrequisitos: ["SWE-DEV-002 (obligatorio)", "SWE-DEV-003 (obligatorio)"],
     objetivos: ["Implementar infraestructura como código", "Configurar monitoreo y observabilidad", "Manejar incidentes", "Aplicar cultura DevOps"],
@@ -189,7 +189,7 @@ const infoExtra = {
     proyecto: "Infraestructura como código para una aplicación — Terraform + Ansible + monitoreo completo",
     bibliografia: ["Kim (2014) The Phoenix Project", "Davis (2016) Effective DevOps"],
     departamento: "SWE-DEV",
-    descripcionDept: "DevOps e Ingeniería de Software"],
+    descripcionDept: "DevOps e Ingeniería de Software",
   "swe-dev-005": {
     prerrequisitos: ["SWE-DEV-004 (obligatorio)"],
     objetivos: ["Implementar observabilidad", "Recolectar métricas y logs", "Hacer tracing distribuido", "Definir SLOs/SLIs", "Crear dashboards operativos"],
@@ -198,7 +198,7 @@ const infoExtra = {
     proyecto: "Sistema de observabilidad completo — métricas, logs, tracing y alertas para una aplicación",
     bibliografia: ["Rodriguez (2018) Observability Engineering", "Sutton (2016) Site Reliability Engineering"],
     departamento: "SWE-DEV",
-    descripcionDept: "DevOps e Ingeniería de Software"],
+    descripcionDept: "DevOps e Ingeniería de Software",
   "swe-mob-001": {
     prerrequisitos: ["CSC-PRO-006 (obligatorio)", "SWE-FRO-004 (obligatorio)"],
     objetivos: ["Desarrollar aplicaciones móviles", "Gestionar ciclo de vida", "Consumir APIs", "Desplegar a tiendas de aplicaciones"],
@@ -207,7 +207,7 @@ const infoExtra = {
     proyecto: "Aplicación móvil de tareas con sincronización — app completa con backend y despliegue",
     bibliografia: ["Griffiths (2021) Head First Flutter", "Agarwal (2020) React Native in Action"],
     departamento: "SWE-MOB",
-    descripcionDept: "Desarrollo Móvil"],
+    descripcionDept: "Desarrollo Móvil",
   "swe-gam-001": {
     prerrequisitos: ["CSC-PRO-003 (obligatorio)"],
     objetivos: ["Desarrollar videojuegos simples", "Usar motores de juegos", "Implementar física y renderizado", "Publicar juegos"],
@@ -216,7 +216,8 @@ const infoExtra = {
     proyecto: "Videojuego de plataformas 2D — juego completo con niveles, física y sonido",
     bibliografia: ["Schell (2008) The Art of Game Design", "Tånnander (2020) Godot Engine Game Development Projects"],
     departamento: "SWE-GAM",
-    descripcionDept: "Desarrollo de Videojuegos"]
+    descripcionDept: "Desarrollo de Videojuegos"
+  }
 };
 
 const CHECKLIST_ITEMS = [
@@ -383,4 +384,6 @@ for (const curso of cursos) {
 }
 
 console.log(`\nTotal: ${generados} docs generados en docs/`);
+
+
 
