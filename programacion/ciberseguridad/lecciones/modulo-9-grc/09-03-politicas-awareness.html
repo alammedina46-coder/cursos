@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Políticas, procedimientos y awareness - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 9 · GRC y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Políticas, procedimientos y awareness</h1>
+<p class="lead">Un firewall sin política de uso es solo un gasto: los documentos son los que convierten la tecnología en gobernanza. En esta lección vas a aprender a redactar políticas y procedimientos de seguridad que no queden en un cajón, y a diseñar programas de concientización (awareness) que realmente cambien el comportamiento de las personas, que son la primera línea de defensa.</p>
+
+<blockquote>
+La jerarquía de documentos es clara: la política dice <strong>qué</strong> (obligatorio o prohibido), el estándar dice <strong>cuánto</strong> (mínimos técnicos), el procedimiento dice <strong>cómo</strong> (paso a paso) y la guía recomienda (buenas prácticas). Mezclarlas es el error de redacción más común y el que más confunde a quien tiene que cumplirlas.
+</blockquote>
+
+<h2>La pirámide documental</h2>
+<p>La documentación de seguridad no es un montón de archivos sueltos: tiene una jerarquía. Cada nivel responde una pregunta distinta y se escribe para un público distinto. Si un documento intenta responder dos preguntas a la vez, hay que partirlo en dos.</p>
+<table>
+<thead>
+<tr><th>Documento</th><th>Pregunta que responde</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Política</td><td>Qué está permitido y qué prohibido</td><td>"El acceso remoto solo se permite con VPN corporativa"</td></tr>
+<tr><td>Estándar</td><td>Cuál es el mínimo obligatorio</td><td>"La longitud mínima de contraseña es 12 caracteres"</td></tr>
+<tr><td>Procedimiento</td><td>Cómo se hace paso a paso</td><td>"Cómo tramitar acceso para un empleado nuevo"</td></tr>
+<tr><td>Guía</td><td>Cómo hacerlo mejor (opcional)</td><td>"Recomendaciones para organizar el escritorio"</td></tr>
+</tbody>
+</table>
+<p>La política es el nivel más alto y se aprueba con la dirección. Los procedimientos son operativos y los mantiene el equipo que los ejecuta. Entre ambos no debería haber contradicciones: el estándar baja la política a números y el procedimiento la baja a pasos.</p>
+
+<h2>Cómo se escribe una política</h2>
+<p>Una buena política es corta, clara y aplicable. Si un documento de política tiene más de cinco páginas, probablemente mezcla niveles y nadie lo va a leer. La estructura estándar que se usa en cualquier empresa es:</p>
+<ol>
+<li><strong>Propósito</strong>: una o dos líneas sobre por qué existe la política.</li>
+<li><strong>Alcance</strong>: a quién aplica (toda la organización, un área, los terceros).</li>
+<li><strong>Política</strong>: las reglas concretas, en afirmaciones breves y verificables.</li>
+<li><strong>Roles y responsabilidades</strong>: quién hace qué (usuario, administrador, dueño de datos).</li>
+<li><strong>Cumplimiento y sanciones</strong>: qué pasa si no se cumple y quién lo evalúa.</li>
+<li><strong>Revisión</strong>: fecha de vigencia, responsable y caducidad (típicamente 1-2 años).</li>
+</ol>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Escribí cada regla como algo verificable. En vez de "los empleados deben usar contraseñas fuertes", escribí "las contraseñas deben tener al menos 12 caracteres y activarse MFA". Verificable es lo que después se puede auditar; "fuerte" no se puede auditar.
+</div>
+
+<h3>El ciclo de vida del documento</h3>
+<p>Una política no termina cuando se aprueba: recién empieza. El ciclo de vida tiene cinco momentos: <strong>redacción</strong> (con los dueños del tema), <strong>revisión</strong> (legal y seguridad), <strong>aprobación</strong> (firma de la dirección), <strong>publicación y comunicación</strong> (que todos la conozcan) y <strong>revisión periódica</strong> (para que no caduque). El rol de GRC se encarga de que ninguna política quede huérfana, sin responsable y sin fecha de revisión.</p>
+
+<h2>Procedimientos: de la política al paso a paso</h2>
+<p>El procedimiento es el documento que ejecuta alguien en el día a día. Se escribe de forma tan clara que una persona nueva pueda seguirlo sin preguntar. Los procedimientos típicos de un equipo de seguridad incluyen: otorgar y revocar accesos, dar de alta y baja empleados, responder a un incidente, restaurar un backup, y parchear servidores. Un procedimiento de alta de usuario podría verse así:</p>
+<pre><code>PROCEDIMIENTO: Alta de usuario en la red corporativa
+Versión: 2.1 · Responsable: Soporte · Revisión: semestral
+
+Paso 1  Recibir la solicitud firmada por el jefe del área.
+Paso 2  Crear la cuenta en el directorio con el mínimo privilegio.
+Paso 3  Asignar los grupos de acceso según la matriz de roles.
+Paso 4  Entregar credenciales temporales y exigir cambio en primer ingreso.
+Paso 5  Habilitar MFA antes de cualquier acceso.
+Paso 6  Registrar la creación en la planilla de control.
+Paso 7  Avisar al área de auditoría para verificación aleatoria.</code></pre>
+<p>Fijate en los detalles que hacen profesional a este documento: tiene versión, responsable, fecha de revisión y pasos verificables. Esos metadatos son lo primero que mira un auditor.</p>
+
+<h2>Programas de awareness</h2>
+<p>El <strong>awareness</strong> (concientización) es el programa para que las personas reconozcan amenazas y tomen decisiones seguras. No es "enviar un correo con tips en el Día de la Seguridad": es un programa continuo con medición. La razón es sencilla: el factor humano está en la mayoría de los incidentes (phishing, contraseñas, errores), así que la concientización es un control de seguridad en sí misma.</p>
+<table>
+<thead>
+<tr><th>Actividad</th><th>Frecuencia típica</th><th>Qué logra</th><th>Cómo se mide</th></tr>
+</thead>
+<tbody>
+<tr><td>Capacitación inicial</td><td>Al ingresar</td><td>Reglas básicas desde el día uno</td><td>Examen de aprobación</td></tr>
+<tr><td>Simulacros de phishing</td><td>Mensual o trimestral</td><td>Entrenar la sospecha</td><td>Tasa de clic y de reporte</td></tr>
+<tr><td>Micro-cápsulas mensuales</td><td>Mensual</td><td>Refrescar un tema corto</td><td>Cobertura y quiz</td></tr>
+<tr><td>Recertificación anual</td><td>Anual</td><td>Mantener vigente el conocimiento</td><td>% de completitud</td></tr>
+</tbody>
+</table>
+
+<h3>Simulacros de phishing y métricas</h3>
+<p>La actividad más conocida es el simulacro de phishing: se envía un correo falso a los empleados y se mide quién cae. Las dos métricas clave son la <strong>tasa de clic</strong> (cuántos abrieron o hicieron clic) y la <strong>tasa de reporte</strong> (cuántos lo marcaron como phishing al equipo de seguridad). La meta es bajar la primera y subir la segunda. Ojo: el objetivo no es "cazar culpables", sino medir el riesgo humano y mejorar el programa.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un simulacro mal hecho es peor que no hacerlo: si los correos falsos piden datos personales o generan pánico, la gente pierde confianza en el programa y deja de reportar. El simulacro siempre es ético, anónimo, sin castigos individuales y con un refuerzo formativo para quien cae, no una amonestación.
+</div>
+
+<h2>Por qué las personas importan</h2>
+<p>La estadística que circula en la industria es que la gran mayoría de las brechas tienen un componente humano. Esto no significa culpar a los usuarios: significa que el error humano es una vulnerabilidad esperable y que el programa de awareness es el control que la mitiga. Un empleado que reporta un correo raro al equipo de seguridad en dos minutos está haciendo más por la defensa que muchos controles técnicos.</p>
+<p>El programa de awareness cambia la cultura: se pasa de "no hagas clic en nada" a "sos parte de la defensa y sabés qué hacer si dudás". Ese cambio de actitud es el indicador más valioso y el que cuesta más tiempo lograr.</p>
+
+<h3>Cómo se mide el programa</h3>
+<p>Un programa de awareness sin métricas es un gasto sin evidencia. Las métricas mínimas que se reportan a la dirección son: porcentaje de empleados capacitados, tasa de clic en simulacros (y su evolución en el tiempo), tasa de reporte de phishing real y tiempo promedio en reportar. Con esos números, el programa se puede defender, mejorar y justificar ante presupuesto.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Un programa de awareness no reemplaza los controles técnicos y nunca se usa para culpar empleados. Convertir el simulacro de phishing en una herramienta de sanción destruye la confianza y la tasa de reporte, que es justo lo que el programa necesita subir. La concientización es un control de seguridad más: se mide, se mejora y se complementa con MFA, filtros y políticas.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Una política mínima de contraseñas y acceso en el formato estándar de la pirámide documental:</p>
+<pre><code>POLÍTICA DE CONTRASEÑAS Y ACCESO
+Versión 1.0 · Vigente desde: 01/01/2026 · Revisión: anual
+
+1. Propósito
+   Proteger las cuentas corporativas y reducir el acceso no autorizado.
+
+2. Alcance
+   Todos los empleados, contratistas y proveedores con acceso a la red.
+
+3. Política
+   - Las contraseñas tendrán al menos 12 caracteres.
+   - MFA es obligatorio en todo acceso remoto y en sistemas críticos.
+   - No se permite reutilizar contraseñas en sitios personales.
+   - Las cuentas se bloquean tras 5 intentos fallidos en 10 minutos.
+   - Los accesos se revocan dentro de las 24 horas de la baja.
+
+4. Responsabilidades
+   - Usuario: custodiar sus credenciales y reportar sospechas.
+   - Soporte: ejecutar el alta, baja y reseteo.
+   - Seguridad: auditar intentos fallidos y revisar accesos.
+
+5. Incumplimiento
+   Se evalúa caso por caso por el área de seguridad y RRHH.
+
+6. Revisión
+   Responsable: analista de GRC. Próxima revisión: 01/01/2027.</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los documentos tienen dueños</strong>: cada política y procedimiento tiene un responsable que responde por su contenido y su actualización. Sin dueño, el documento muere.</li>
+<li><strong>La comunicación es parte del documento</strong>: aprobar una política sin comunicarla es no tener política. El lanzamiento se anuncia, se explica y se deja disponible para todos.</li>
+<li><strong>Los simulacros se coordinan con seguridad técnica</strong>: cuando un empleado reporta phishing, el SOC o el equipo de phishing real toma el reporte y lo analiza. El awareness conecta con la operación.</li>
+<li><strong>Se audita con la documentación</strong>: los auditores piden las políticas vigentes, sus versiones, sus fechas de revisión y la evidencia de comunicación. Eso se prepara con la pirámide en orden.</li>
+<li><strong>Se reporta con métricas</strong>: la dirección quiere números: cuántos capacitados, qué tasa de clic, cuántos reportes. El programa se defiende con datos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí el propósito, alcance y cinco reglas de una política de uso de dispositivos móviles.</li>
+<li>Convertí una de esas reglas en un estándar con números verificables.</li>
+<li>Armá un procedimiento de 7 pasos para la baja de un empleado.</li>
+<li>Diseñá un simulacro de phishing: tema, correo falso y qué se mide.</li>
+<li>Definí dos métricas del programa de awareness y explicá cómo se mejoran.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Auditorías de seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vulnerabilidades de lógica de negocio - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>Vulnerabilidades de lógica de negocio</h1>
+<p class="lead">Las inyecciones se cazan con payloads; los fallos de lógica de negocio se cazan con el manual de la empresa. Son vulnerabilidades que los escáneres no encuentran porque el "bug" es que el sistema respeta una regla que no debería: precios manipulables, límites que se eluden, flujos que aceptan estados imposibles. Esta lección te enseña a pensar como el negocio para encontrar los fallos que el negocio no ve.</p>
+
+<blockquote>
+Una vulnerabilidad de lógica de negocio no rompe la máquina: rompe la confianza. El sistema funciona "perfecto" según el código, pero permite comprar una impresora por $1, cobrar dos veces el mismo cupón, o saltarse el paso de verificación. El código correcto que implementa una regla incorrecta es la vulnerabilidad más difícil de detectar.
+</blockquote>
+
+<h2>Qué es y cómo se distingue de una falla técnica</h2>
+<p>Un fallo técnico (SQLi, XSS) ocurre porque el código procesa datos maliciosos de forma insegura. Un <strong>fallo de lógica</strong> ocurre porque el flujo del negocio tiene un agujero en sus reglas: la validación existe pero se puede saltar, el límite existe pero se puede repetir, la regla existe pero se puede forzar un estado inválido. La señal para distinguirlos: si el atacante no necesita ningún payload, solo repetir o reordenar acciones legítimas, es lógica de negocio.</p>
+<table>
+<thead>
+<tr><th>Señal</th><th>Falla técnica</th><th>Falla de lógica</th></tr>
+</thead>
+<tbody>
+<tr><td>Input</td><td>Payload malicioso</td><td>Acciones legítimas reordenadas/repetidas</td></tr>
+<tr><td>Detección</td><td>Escáner y WSTG</td><td>Solo entendiendo el negocio</td></tr>
+<tr><td>Ejemplo</td><td>SQLi en el parámetro id</td><td>Precio negativo en el carrito</td></tr>
+<tr><td>Evidencia</td><td>Request + payload</td><td>Secuencia de pasos completa</td></tr>
+</tbody>
+</table>
+
+<h3>Las tres familias clásicas</h3>
+<p>Casi todos los fallos de lógica entran en una de tres familias. <strong>Precios y valores manipulados</strong>: campos del request (cantidad negativa, precio, cupón) que el backend acepta sin recalcular. <strong>Límites eludidos</strong>: una promoción válida "una vez por usuario" que no guarda estado, o un límite de transferencia que se repite en varios endpoints. <strong>Estados inválidos</strong>: flujos que validan el inicio pero no el orden (llegar a la confirmación sin pagar, activar una cuenta antes de verificarla).</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El riesgo de lógica de negocio no siempre es dinero: puede ser reputación (reservas duplicadas), disponibilidad (agotar un cupo sin pagar) o datos (ver informes ajenos reordenando parámetros). Al reportar, el impacto se mide en lo que pierde el negocio, no en el código; esa es la diferencia de audiencia con un hallazgo técnico.
+</div>
+
+<h2>Cómo encontrar fallos con la lente de negocio</h2>
+<p>La técnica de trabajo es pensar como el dueño del proceso, no como el desarrollador. Los pasos prácticos:</p>
+<ol>
+<li><strong>Mapear el flujo real</strong>: comprar, registrarse, canjear cupón; qué estados hay y en qué orden.</li>
+<li><strong>Preguntar "¿qué pasa si repito esto?"</strong>: canjear el mismo cupón dos veces, aplicar el mismo descuento a cada ítem.</li>
+<li><strong>Preguntar "¿qué pasa si salto un paso?"</strong>: ir directo a la confirmación, o a la descarga sin pagar.</li>
+<li><strong>Preguntar "¿qué pasa si cambio el valor?"</strong>: cantidad 0, negativa, gigante; precio, cupón, porcentaje en el body.</li>
+<li><strong>Probar en el orden imposible</strong>: con el proxy, reenviar requests fuera de secuencia y duplicadas.</li>
+</ol>
+<p>La herramienta clave es el proxy (Burp/ZAP): no se busca "lo que la UI permite", se construyen requests a mano contra lo que la API acepta. El frontend es solo una sugerencia de reglas, no la regla.</p>
+
+<h2>El patrón del precio manipulado</h2>
+<p>El caso más típico: el backend confía en valores que manda el cliente. Un request de carrito con <code>quantity: -5</code> que el sistema acepta porque "es un entero", un cupón que el cliente puede cambiar en el body, o un precio que se envía desde el frontend y el servidor usa sin recalcular desde la base. La corrección es de diseño: el servidor es la única fuente de verdad de precios, descuentos y límites; los valores que manda el cliente se tratan como intención, no como dato.</p>
+<pre><code># El request que NO deberia ser aceptado
+POST /api/v1/cart/items
+{ "product_id": 7, "quantity": -5 }
+
+# Misma compra: el servidor recalculando el total
+# desde su base de precios, ignorando el body
+#   total = sum(precio_db[item] * cantidad_validada)</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: "es una app con usuario logueado, no puede haber manipulación de precios". Falso: la autenticación no valida la lógica. El usuario está autenticado y de todos modos puede mandar quantity -5 en el body de un request que intercepta con el proxy. La corrección: la validación de lógica es independiente de la autenticación; el servidor recalcula precios y valida rangos con la sesión y contra su base, jamás contra el body del cliente.
+</div>
+
+<h2>Estado inválido y la máquina de estados</h2>
+<p>Los flujos largos (compra, registro, checkout) son máquinas de estados: inicio, datos, pago, confirmación. El fallo clásico es validar el estado en la entrada pero no en cada transición. Resultado: se puede llegar a un estado al que no debería accederse, como confirmar una orden sin pagar o activar una suscripción sin cobrar. La corrección es modelar explícitamente los estados permitidos y las transiciones válidas, y rechazar cualquier salto:</p>
+<pre><code># Modelo de estados permitidos (checkout)
+VALIDO = {
+    "carrito": ["datos", "pago"],
+    "datos": ["pago"],
+    "pago": ["confirmado"],   # solo desde pago
+    "confirmado": [],
+}
+
+# Rechazar transiciones fuera de la tabla
+if nuevo_estado not in VALIDO.get(estado_actual, []):
+    return "transicion invalida", 400</code></pre>
+<table>
+<thead>
+<tr><th>Familia</th><th>Ejemplo</th><th>Prueba</th><th>Remediación</th></tr>
+</thead>
+<tbody>
+<tr><td>Precios</td><td>quantity negativo</td><td>Request con -5</td><td>Recalcular en servidor</td></tr>
+<tr><td>Límites</td><td>Cupón repetible</td><td>Canjear dos veces</td><td>Estado persistente del uso</td></tr>
+<tr><td>Estados</td><td>Confirmar sin pagar</td><td>Saltar de carrito a confirmado</td><td>Máquina de estados explícita</td></tr>
+</tbody>
+</table>
+
+<h3>La idempotencia como defensa de los límites</h3>
+<p>El problema de "repetir la misma acción" tiene una solución de diseño llamada <strong>idempotencia</strong>: la operación devuelve el mismo resultado si se ejecuta varias veces con la misma clave. En pagos se usa un <code>Idempotency-Key</code> que el cliente genera y el servidor recuerda: la segunda llamada con la misma clave no cobra dos veces, devuelve el resultado de la primera. Esa es la corrección profesional de "canjear el cupón dos veces" o "pagar doble": no parchear cada endpoint, sino hacer que las operaciones sensibles sean idempotentes por diseño.</p>
+
+<h2>Ejemplo completo: auditar un flujo de checkout de punta a punta</h2>
+<p>La sesión completa de prueba de lógica de negocio contra una API de ecommerce local (http://127.0.0.1:3000). El objetivo es encontrar, documentar y remediar el fallo sin romper el laboratorio:</p>
+<pre><code># 1. Mapear el flujo con la API
+POST /api/v1/checkout/start      # crea la orden en estado "carrito"
+POST /api/v1/checkout/pay        # pasa a "pago"
+POST /api/v1/checkout/confirm    # pasa a "confirmado"
+
+# 2. Repetir: el pago se puede ejecutar dos veces?
+curl -s -X POST http://127.0.0.1:3000/api/v1/checkout/pay \
+  -H "Authorization: Bearer TOKEN" -d '{}'
+#    (segunda llamada -> mismo id de orden, cobro duplicado?)
+
+# 3. Saltar estados: confirmar sin haber pagado
+curl -s -X POST http://127.0.0.1:3000/api/v1/checkout/confirm \
+  -H "Authorization: Bearer TOKEN" -d '{}'
+#    si responde 200 -> transicion invalida aceptada
+
+# 4. Manipular valores: quantity negativa en el carrito
+curl -s -X POST http://127.0.0.1:3000/api/v1/cart/items \
+  -H "Authorization: Bearer TOKEN" \
+  -d '{"product_id": 7, "quantity": -5}'
+
+# 5. Registrar cada prueba en la planilla de hallazgos
+#    familia, pasos exactos, respuesta, impacto y remediacion</code></pre>
+<p>El hallazgo de lógica se documenta con la secuencia completa de pasos (no con un payload): "con un token válido, llamando a confirm sin pagar, la API responde 200 y deja la orden en estado confirmado". Esa secuencia es la evidencia reproducible.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se arranca por el dinero</strong>: en apps transaccionales, la lógica de negocio se prueba primero donde hay valor que robar: precios, cupones, pagos, límites de transferencia.</li>
+<li><strong>Se pide el manual al negocio</strong>: antes de probar, el tester se sienta con el dueño del proceso y escribe las reglas; los fallos se buscan en las reglas, no en el código.</li>
+<li><strong>Se combina con la WSTG</strong>: la categoría Business Logic de la WSTG aporta los casos de prueba (límites, estados, duplicación); la lente del negocio aporta cuáles aplicar.</li>
+<li><strong>El impacto se expresa en negocio</strong>: el reporte dice "se puede cobrar dos veces el mismo pago", no "falta un check de idempotencia". El primero convence; el segundo se discute.</li>
+<li><strong>Se proponen controles de diseño</strong>: la remediación de lógica casi nunca es un parche, es un cambio de diseño: máquina de estados, idempotencia por clave, recálculo en servidor.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una API local de checkout mínima (Express o FastAPI) con los endpoints start, pay y confirm del ejemplo.</li>
+<li>Probá llamar a confirm sin haber llamado a pay y documentá la respuesta de la API.</li>
+<li>Agregá la máquina de estados del ejemplo al backend y verificá que el salto ahora devuelve 400.</li>
+<li>Probá la manipulación de quantity: mandá un valor negativo y registrá si el backend lo acepta.</li>
+<li>Redactá el hallazgo "transición de estado inválida permitida" con familia, secuencia de pasos, impacto y remediación, en el formato de reporte de la lección 06-06.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya cazaste un fallo que ningún escáner encuentra y lo arreglaste con diseño. Esa habilidad es la que distingue al tester junior del que entiende el negocio.</p>
+<p class="lesson-end">Siguiente lección: WebSockets y superficies modernas, el último territorio que se agrega al pentest.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

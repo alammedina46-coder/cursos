@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tríada CIA y modelo de riesgo - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Tríada CIA y modelo de riesgo</h1>
+<p class="lead">Todo lo que hace un profesional de ciberseguridad se puede explicar con tres palabras: confidencialidad, integridad y disponibilidad. Esa es la tríada CIA, el marco conceptual más usado de la disciplina. En esta lección la vas a entender en profundidad y vas a aprender a pensar en términos de riesgo: cómo se calcula, cómo se prioriza y cómo se comunica a quienes toman decisiones.</p>
+
+<blockquote>
+La tríada CIA no es teoría de examen: es el lenguaje con el que el profesional traduce cualquier vulnerabilidad a su impacto real. Si un hallazgo no rompe al menos uno de los tres pilares, probablemente no sea un hallazgo.
+</blockquote>
+
+<h2>Los tres pilares de la tríada</h2>
+<p>La <strong>tríada CIA</strong> (Confidentiality, Integrity, Availability) define los tres objetivos de seguridad que toda organización persigue sobre sus activos. Casi todas las vulnerabilidades conocidas violan al menos uno de estos pilares, y casi todo control de seguridad está pensado para proteger a uno o más de ellos.</p>
+<table>
+<thead>
+<tr><th>Pilar</th><th>Qué garantiza</th><th>Ejemplo de violación</th></tr>
+</thead>
+<tbody>
+<tr><td>Confidencialidad</td><td>Que solo quien debe ver, vea</td><td>Fuga de datos por un permiso mal configurado</td></tr>
+<tr><td>Integridad</td><td>Que los datos no se alteren sin permiso</td><td>Modificar el monto de una transferencia</td></tr>
+<tr><td>Disponibilidad</td><td>Que el servicio esté cuando se necesita</td><td>Ataque de denegación de servicio</td></tr>
+</tbody>
+</table>
+<p>La confidencialidad se rompe cuando alguien no autorizado lee información; la integridad, cuando alguien la modifica o la borra sin autorización; la disponibilidad, cuando el sistema deja de estar accesible para quien legítimamente lo necesita. Notá que un mismo ataque puede violar varios pilares a la vez: un ransomware, por ejemplo, rompe la disponibilidad (cifra y bloquea) y a veces también la confidencialidad (roba datos antes de cifrar).</p>
+
+<h3>Autenticación, autorización y no repudio: los pilares de apoyo</h3>
+<p>La tríada por sí sola no alcanza: se apoya en tres conceptos complementarios. La <strong>autenticación</strong> verifica quién es el usuario ("¿sos quien decís ser?"). La <strong>autorización</strong> define qué puede hacer ("¿tenés permiso para esto?"). El <strong>no repudio</strong> asegura que una acción no se pueda negar después, mediante registros y firmas. Sin autenticación fuerte, la confidencialidad y la integridad pierden sentido: cualquiera puede hacerse pasar por cualquiera.</p>
+
+<h3>Prioridades según el activo</h3>
+<p>No todos los activos valoran igual los tres pilares. Una plataforma de pagos prioriza la integridad (cada transacción debe ser exacta); un hospital valora la disponibilidad de sus sistemas clínicos (deben estar cuando se los necesita); una base de datos de salud valora la confidencialidad. Aprender a leer esas prioridades es parte del trabajo de un analista, porque define qué proteger primero.</p>
+
+<h2>Qué es el riesgo y cómo se compone</h2>
+<p>En seguridad, <strong>riesgo</strong> es la probabilidad de que una amenaza explote una vulnerabilidad y el impacto que eso tendría sobre el negocio. La fórmula conceptual más usada es: riesgo = amenaza x vulnerabilidad x impacto. Ninguno de los tres factores por sí solo genera riesgo: hace falta que exista una amenaza que pueda aprovechar una falla en un activo valioso.</p>
+<table>
+<thead>
+<tr><th>Componente</th><th>Definición</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Amenaza</td><td>Qué o quién puede causar daño</td><td>Un atacante con herramientas automatizadas</td></tr>
+<tr><td>Vulnerabilidad</td><td>Una falla explotable</td><td>SSH con contraseña débil expuesto a internet</td></tr>
+<tr><td>Impacto</td><td>La consecuencia sobre el negocio</td><td>Acceso a datos de clientes, multas, parate</td></tr>
+</tbody>
+</table>
+<p>Con estos tres ingredientes, el analista puede estimar el riesgo de un escenario y decidir si hay que hacer algo. La clave es que el riesgo no se "elimina": se reduce, se transfiere (por ejemplo con un seguro), se acepta (cuando el costo de mitigar supera el impacto esperado) o se evita (dejando de hacer la actividad). Elegir la estrategia correcta es la esencia de la gestión de riesgo.</p>
+
+<h3>La matriz de riesgo</h3>
+<p>La forma práctica de priorizar es la <strong>matriz de riesgo</strong>: un cuadro donde el eje horizontal es la probabilidad y el vertical el impacto. Las celdas se clasifican en riesgo bajo, medio, alto y crítico. Todo hallazgo que documentes en tu carrera va a poder ubicarse en alguna celda de esa matriz, y esa ubicación es lo que la empresa usa para decidir en qué gastar recursos.</p>
+
+<h2>Del hallazgo técnico al riesgo de negocio</h2>
+<p>El salto más importante que da un profesional de seguridad es pasar de decir "hay una vulnerabilidad" a decir "esto representa un riesgo alto para tal proceso de negocio". Para eso hay que traducir: una base de datos expuesta no es un problema porque "se pueda leer", es un problema porque contiene datos de clientes, cuya fuga genera multas y pérdida de confianza.</p>
+<ul>
+<li><strong>Severidad técnica</strong>: cuán fácil y dañino es explotar la falla (baja, media, alta, crítica).</li>
+<li><strong>Exposición</strong>: cuánto de la superficie de ataque está alcanzable (internet, red interna, local).</li>
+<li><strong>Valor del activo</strong>: cuánto le importa al negocio el dato o sistema afectado.</li>
+<li><strong>Probabilidad</strong>: cuán probable es que la amenaza realmente ocurra.</li>
+<li><strong>Impacto</strong>: qué consecuencias concretas tendría (económicas, legales, operativas).</li>
+</ul>
+<p>Con esos cinco datos armás la clasificación final y podés defender tu prioridad ante un gerente. El que sabe hacer esta traducción destaca por encima del que solo enumera CVEs.</p>
+
+<h3>Clasificaciones comunes: CVSS</h3>
+<p>Para calificar vulnerabilidades se usa mucho el estándar <strong>CVSS</strong> (Common Vulnerability Scoring System), que asigna un puntaje de 0 a 10 según vectores de ataque, complejidad, impacto en confidencialidad/integridad/disponibilidad, entre otros. Un 9.0 es crítico; un 3.0 es bajo. Aprender a leer un CVSS te permite hablar el mismo idioma que los sistemas de gestión de vulnerabilidades que vas a usar en el trabajo.</p>
+
+<h2>Estrategias de tratamiento del riesgo</h2>
+<p>Cuando el riesgo se identifica, hay que decidir qué hacer. Las opciones son las mismas en todas las organizaciones, aunque el vocabulario varíe según el marco normativo que usen.</p>
+<table>
+<thead>
+<tr><th>Estrategia</th><th>Qué implica</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td>Reducir</td><td>Agregar controles para bajar probabilidad o impacto</td><td>Cuando el costo del control es menor al impacto esperado</td></tr>
+<tr><td>Transferir</td><td>Pasar el riesgo a otro (seguro, proveedor)</td><td>Cuando otro puede absorberlo mejor</td></tr>
+<tr><td>Aceptar</td><td>Registrar el riesgo y convivir con él</td><td>Cuando el impacto residual es aceptable</td></tr>
+<tr><td>Evitar</td><td>Dejar de hacer la actividad riesgosa</td><td>Cuando el riesgo supera el beneficio</td></tr>
+</tbody>
+</table>
+<p>Una decisión de riesgo bien tomada queda documentada con su análisis y su dueño. Lo que nunca se hace es ignorar el riesgo sin registrarlo: eso deja a la organización a ciegas y al analista sin defensa si algo sale mal.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En cada hallazgo que documentes, escribí siempre la tríada afectada y una celda de la matriz de riesgo. Esa disciplina de dos líneas te obliga a pensar en impacto y te prepara para los reportes profesionales, donde el formato de riesgo es obligatorio.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+La severidad técnica no es lo mismo que el riesgo para la organización. Una vulnerabilidad "crítica" en CVSS dentro de un sistema sin datos valiosos y sin conexión a internet puede ser un riesgo bajo. Y una falla "media" en un sistema crítico para el negocio puede ser un riesgo altísimo. Si solo mirás el puntaje CVSS sin contexto, vas a priorizar mal los recursos.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón del principiante: reportar vulnerabilidades con pánico, sin análisis de riesgo, como "¡hay que arreglar todo ya!". Eso genera ruido, desconfianza y malas decisiones. La corrección: ordená los hallazgos con la matriz de riesgo, cuantificá el impacto, priorizá lo que realmente importa y presentalo con calma y evidencia. El profesional sereno que prioriza bien vale más que el que grita fuerte.
+</div>
+
+<h2>Ejemplo completo: calcular y clasificar un riesgo</h2>
+<p>Veamos el cálculo completo con un caso concreto y ejecutable en tu laboratorio local: un servidor con SSH expuesto y contraseñas habilitadas.</p>
+<pre><code># 1. Verificar el servicio y su configuración (en tu propia máquina)
+ss -tlnp | grep :22
+sudo grep -E "^(PermitRootLogin|PasswordAuthentication)" /etc/ssh/sshd_config
+
+# 2. Ver cuántos intentos de login fallidos hay en el log
+sudo grep -c "Failed password" /var/log/auth.log
+
+# 3. Definir componentes del riesgo en una nota
+# amenaza: fuerza bruta automatizada contra SSH
+# vulnerabilidad: PasswordAuthentication=yes, root puede loguear
+# activo: servidor con acceso a datos de clientes
+# probabilidad: alta (puerto expuesto a internet)
+# impacto: alto (acceso a datos, posible movimiento lateral)
+
+# 4. Clasificar en la matriz: probabilidad alta x impacto alto = riesgo CRITICO
+# tratamiento: reducir (deshabilitar password, usar llaves) y monitorizar</code></pre>
+<p>Fijate que el ejercicio técnico (comandos) es solo el primer tercio del trabajo: el valor está en traducir lo encontrado a componentes de riesgo y proponer tratamiento. Ese razonamiento es el que te va a diferenciar como profesional.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se mantiene un registro de riesgos</strong>: cada riesgo identificado tiene ID, dueño, análisis, tratamiento y fecha de revisión.</li>
+<li><strong>Se revisan los riesgos en ciclos</strong>: el registro no es estático; se actualiza con cada cambio de infraestructura, amenaza o incidente.</li>
+<li><strong>Se presenta a la dirección</strong>: el riesgo se comunica en lenguaje de negocio, con prioridades claras y opciones de tratamiento, no con tecnicismos.</li>
+<li><strong>Se usa un marco</strong>: muchas empresas se apoyan en NIST RMF, ISO 27005 o FAIR para estandarizar el análisis y que sea auditable.</li>
+<li><strong>El riesgo aceptado se firma</strong>: cuando un gerente acepta un riesgo, queda documentado y firmado, para que la decisión sea explícita y trazable.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí un activo propio (por ejemplo, tu cuenta de correo o tu laptop) y listá sus tres riesgos más probables.</li>
+<li>Para cada riesgo, identificá amenaza, vulnerabilidad e impacto, y clasificalo como bajo, medio o alto.</li>
+<li>Armá una matriz de riesgo de 3x3 en una hoja y ubicá los tres riesgos en sus celdas.</li>
+<li>Elegí una estrategia de tratamiento para cada uno (reducir, transferir, aceptar o evitar) y justificá por qué.</li>
+<li>Escribí el hallazgo como lo escribirías en un reporte: descripción, tríada afectada, riesgo y recomendación concreta.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya pensaste un problema en términos de riesgo de punta a punta, que es exactamente el razonamiento que se espera de un analista profesional.</p>
+<p class="lesson-end">Siguiente lección: Kali Linux y herramientas del analista.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

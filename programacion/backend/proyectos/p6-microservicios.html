@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 6 · Microservicios con Docker Compose - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 6 · Microservicios con Docker Compose</h1>
+<p class="lead">Llegó el momento de orquestar varios servicios: este proyecto levanta <strong>dos APIs independientes</strong>, una base de datos compartida en contenedores, una caché Redis y un gateway que las une, todo con un solo comando: <code>docker compose up</code>. Es la arquitectura que usa el backend de casi todas las empresas grandes.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir un sistema de pedidos dividido en dos servicios que se comunican por HTTP interno:</p>
+<ul>
+<li><strong>Servicio de usuarios:</strong> registro, login y verificación de tokens JWT.</li>
+<li><strong>Servicio de pedidos:</strong> crear y listar pedidos; valida el token consultando al servicio de usuarios.</li>
+<li><strong>Redis:</strong> caché de validación de tokens para no golpear a usuarios en cada petición.</li>
+<li><strong>PostgreSQL:</strong> una base por servicio (dos bases en un solo contenedor, patrón "database per service").</li>
+<li><strong>Gateway:</strong> un punto de entrada único que reparte el tráfico a cada servicio.</li>
+<li><strong>Docker Compose:</strong> orquesta todos los contenedores con redes, dependencias y healthchecks.</li>
+</ul>
+
+<blockquote>
+<p>Un microservicio es un servicio pequeño, desplegable por separado, con su propia base de datos y su propio ciclo de vida. Dos servicios que comparten tabla son, en la práctica, un solo servicio partido en dos.</p>
+</blockquote>
+
+<h2>Requisitos funcionales</h2>
+<table>
+<thead>
+<tr><th>Servicio</th><th>Ruta</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>usuarios</td><td><code>POST /registro</code></td><td>Crea un usuario</td></tr>
+<tr><td>usuarios</td><td><code>POST /login</code></td><td>Devuelve JWT</td></tr>
+<tr><td>usuarios</td><td><code>POST /internal/verificar-token</code></td><td>Solo interno: valida un token y devuelve el usuario</td></tr>
+<tr><td>usuarios</td><td><code>GET /health</code></td><td>Healthcheck del servicio</td></tr>
+<tr><td>pedidos</td><td><code>POST /pedidos</code></td><td>Crea un pedido (autenticado)</td></tr>
+<tr><td>pedidos</td><td><code>GET /pedidos</code></td><td>Lista mis pedidos (autenticado)</td></tr>
+<tr><td>pedidos</td><td><code>GET /health</code></td><td>Healthcheck del servicio</td></tr>
+<tr><td>gateway</td><td><code>/api/usuarios/*</code></td><td>Reenvía al servicio de usuarios</td></tr>
+<tr><td>gateway</td><td><code>/api/pedidos/*</code></td><td>Reenvía al servicio de pedidos</td></tr>
+</tbody>
+</table>
+
+<h2>Stack y estructura de carpetas</h2>
+<ul>
+<li>Docker + Docker Compose</li>
+<li>Node.js + Express en cada servicio</li>
+<li>pg (node-postgres) como driver SQL</li>
+<li>Redis con ioredis (caché)</li>
+<li>http-proxy-middleware (gateway)</li>
+</ul>
+
+<pre><code>microservicios/
+├── docker-compose.yml
+├── init.sql                     # crea las bases por servicio
+├── gateway/
+│   ├── Dockerfile
+│   ├── package.json
+│   └── server.js
+├── servicio-usuarios/
+│   ├── Dockerfile
+│   ├── package.json
+│   └── src/
+│       ├── index.js             # Express: registro, login, internal
+│       ├── db.js                # pool de PostgreSQL
+│       └── redis.js             # cliente Redis
+└── servicio-pedidos/
+    ├── Dockerfile
+    ├── package.json
+    └── src/
+        ├── index.js             # Express: pedidos + verificación remota
+        ├── db.js
+        ├── redis.js
+        └── auth.js              # middleware que valida contra usuarios
+</code></pre>
+
+<h2>Paso a paso</h2>
+
+<h3>1. El archivo init.sql</h3>
+<p>PostgreSQL ejecuta los scripts de <code>/docker-entrypoint-initdb.d</code> al crearse el contenedor por primera vez. Crea <code>init.sql</code> con una base por servicio:</p>
+<pre><code>CREATE DATABASE usuarios;
+CREATE DATABASE pedidos;
+</code></pre>
+
+<h3>2. docker-compose.yml</h3>
+<p>Crea el archivo principal de orquestación:</p>
+<pre><code>services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pg-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  servicio-usuarios:
+    build: ./servicio-usuarios
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/usuarios
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: clave-compartida-para-microservicios-2026
+      JWT_EXPIRA_EN: 1h
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  servicio-pedidos:
+    build: ./servicio-pedidos
+    environment:
+      PORT: 3002
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/pedidos
+      REDIS_URL: redis://redis:6379
+      URL_USUARIOS: http://servicio-usuarios:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      servicio-usuarios:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      servicio-usuarios:
+        condition: service_healthy
+      servicio-pedidos:
+        condition: service_healthy
+
+volumes:
+  pg-data:
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Dentro de la red de Docker, los servicios se llaman por su <em>nombre de servicio</em>: <code>postgres</code>, <code>redis</code>, <code>servicio-usuarios</code>. El puerto interno es el del contenedor (3001), no el de la máquina. Solo el gateway expone puerto hacia afuera (8080).</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> <code>depends_on: condition: service_healthy</code> le dice a Compose que no arranque un servicio hasta que el otro pasó su healthcheck. Sin eso, tus servicios intentarían conectarse a una base que todavía no está lista y fallarían al arrancar.</div>
+
+<h3>3. Base común de cada servicio: Dockerfile y package.json</h3>
+<p>Cada servicio tiene su propio Dockerfile. Crea <code>servicio-usuarios/Dockerfile</code> (igual para pedidos y gateway, cambiando EXPOSE):</p>
+<pre><code>FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY . .
+
+EXPOSE 3001
+
+CMD ["node", "src/index.js"]
+</code></pre>
+
+<p>Crea <code>servicio-usuarios/package.json</code>:</p>
+<pre><code>{
+  "name": "servicio-usuarios",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "ioredis": "^5.4.1",
+    "cors": "^2.8.5"
+  }
+}
+</code></pre>
+
+<h3>4. Servicio de usuarios</h3>
+<p>Crea <code>servicio-usuarios/src/db.js</code>:</p>
+<pre><code>const { Pool } = require("pg");
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+module.exports = pool;
+</code></pre>
+
+<p>Crea <code>servicio-usuarios/src/redis.js</code>:</p>
+<pre><code>const Redis = require("ioredis");
+
+const redis = new Redis(process.env.REDIS_URL);
+
+module.exports = redis;
+</code></pre>
+
+<p>Crea <code>servicio-usuarios/src/index.js</code>:</p>
+<pre><code>const express = require("express");
+const cors = require("cors");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const pool = require("./db");
+const redis = require("./redis");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_EXPIRA_EN = process.env.JWT_EXPIRA_EN || "1h";
+
+async function inicializar() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS usuarios (
+      id SERIAL PRIMARY KEY,
+      email TEXT UNIQUE NOT NULL,
+      nombre TEXT NOT NULL,
+      password TEXT NOT NULL,
+      creado_en TIMESTAMPTZ DEFAULT now()
+    )
+  `);
+  console.log("Servicio de usuarios listo");
+}
+
+app.get("/health", (req, res) =&gt; {
+  res.json({ servicio: "usuarios", estado: "ok" });
+});
+
+app.post("/registro", async (req, res) =&gt; {
+  const { email, nombre, password } = req.body;
+
+  if (!email || !nombre || !password) {
+    return res.status(400).json({ error: "email, nombre y password son obligatorios." });
+  }
+
+  const existe = await pool.query("SELECT id FROM usuarios WHERE email = $1", [email]);
+  if (existe.rows.length &gt; 0) {
+    return res.status(409).json({ error: "Email ya registrado." });
+  }
+
+  const hash = await bcrypt.hash(password, 10);
+  const resultado = await pool.query(
+    "INSERT INTO usuarios (email, nombre, password) VALUES ($1, $2, $3) RETURNING id, email, nombre",
+    [email, nombre, hash]
+  );
+
+  res.status(201).json(resultado.rows[0]);
+});
+
+app.post("/login", async (req, res) =&gt; {
+  const { email, password } = req.body;
+
+  const resultado = await pool.query("SELECT * FROM usuarios WHERE email = $1", [email]);
+  const usuario = resultado.rows[0];
+
+  if (!usuario || !(await bcrypt.compare(password, usuario.password))) {
+    return res.status(401).json({ error: "Credenciales inválidas." });
+  }
+
+  const token = jwt.sign({ sub: usuario.id, email: usuario.email }, JWT_SECRET, {
+    expiresIn: JWT_EXPIRA_EN
+  });
+
+  res.json({ token, usuario: { id: usuario.id, email: usuario.email, nombre: usuario.nombre } });
+});
+
+app.post("/internal/verificar-token", async (req, res) =&gt; {
+  const { token } = req.body;
+
+  if (!token) {
+    return res.status(400).json({ error: "Token requerido." });
+  }
+
+  try {
+    const payload = jwt.verify(token, JWT_SECRET);
+    const resultado = await pool.query(
+      "SELECT id, email, nombre FROM usuarios WHERE id = $1",
+      [payload.sub]
+    );
+    const usuario = resultado.rows[0];
+
+    if (!usuario) {
+      return res.status(401).json({ error: "Usuario no encontrado." });
+    }
+
+    res.json({ valido: true, usuario });
+  } catch (error) {
+    res.status(401).json({ error: "Token inválido o expirado." });
+  }
+});
+
+const PORT = process.env.PORT || 3001;
+
+inicializar()
+  .then(() =&gt; app.listen(PORT, () =&gt; console.log(`Escuchando en :${PORT}`)))
+  .catch((error) =&gt; {
+    console.error("No se pudo inicializar:", error);
+    process.exit(1);
+  });
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> El endpoint <code>/internal/verificar-token</code> solo debe ser accesible desde la red interna. Nunca lo expongas en el gateway ni lo documentes como público; es una "puerta de servicio a servicio". En producción se protege con una red privada o una clave de servicio.</div>
+
+<h3>5. Servicio de pedidos</h3>
+<p>Crea <code>servicio-pedidos/package.json</code> con las mismas dependencias más <code>node-fetch</code> para llamar al servicio de usuarios:</p>
+<pre><code>{
+  "name": "servicio-pedidos",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.12.0",
+    "ioredis": "^5.4.1",
+    "cors": "^2.8.5"
+  }
+}
+</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Nota: el servicio de pedidos <strong>no</strong> conoce el secreto JWT. No valida el token él mismo: le pregunta a usuarios. Así, si mañana cambias el esquema de autenticación, solo tocas un servicio.</div>
+
+<p>Crea <code>servicio-pedidos/src/db.js</code> y <code>src/redis.js</code> igual que en usuarios. Luego el middleware de autenticación remota <code>src/auth.js</code>:</p>
+<pre><code>const redis = require("./redis");
+
+const URL_USUARIOS = process.env.URL_USUARIOS;
+
+async function verificarToken(token) {
+  const cacheKey = `token:${token}`;
+
+  const enCache = await redis.get(cacheKey);
+  if (enCache) {
+    return { valido: true, usuario: JSON.parse(enCache) };
+  }
+
+  const respuesta = await fetch(`${URL_USUARIOS}/internal/verificar-token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token })
+  });
+
+  const datos = await respuesta.json();
+
+  if (respuesta.ok &amp;&amp; datos.valido) {
+    await redis.set(cacheKey, JSON.stringify(datos.usuario), "EX", 300);
+  }
+
+  return datos;
+}
+
+async function autenticar(req, res, next) {
+  const header = req.headers.authorization;
+
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Token no proporcionado." });
+  }
+
+  const token = header.split(" ")[1];
+  const resultado = await verificarToken(token);
+
+  if (!resultado.valido) {
+    return res.status(401).json({ error: resultado.error || "Token inválido." });
+  }
+
+  req.usuario = resultado.usuario;
+  next();
+}
+
+module.exports = autenticar;
+</code></pre>
+
+<p>Crea <code>servicio-pedidos/src/index.js</code>:</p>
+<pre><code>const express = require("express");
+const cors = require("cors");
+const pool = require("./db");
+const autenticar = require("./auth");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+async function inicializar() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pedidos (
+      id SERIAL PRIMARY KEY,
+      usuario_id INTEGER NOT NULL,
+      descripcion TEXT NOT NULL,
+      total NUMERIC(10,2) NOT NULL,
+      creado_en TIMESTAMPTZ DEFAULT now()
+    )
+  `);
+  console.log("Servicio de pedidos listo");
+}
+
+app.get("/health", (req, res) =&gt; {
+  res.json({ servicio: "pedidos", estado: "ok" });
+});
+
+app.post("/pedidos", autenticar, async (req, res) =&gt; {
+  const { descripcion, total } = req.body;
+
+  if (!descripcion || typeof total !== "number") {
+    return res.status(400).json({ error: "descripcion y total (número) son obligatorios." });
+  }
+
+  const resultado = await pool.query(
+    "INSERT INTO pedidos (usuario_id, descripcion, total) VALUES ($1, $2, $3) RETURNING *",
+    [req.usuario.id, descripcion, total]
+  );
+
+  res.status(201).json(resultado.rows[0]);
+});
+
+app.get("/pedidos", autenticar, async (req, res) =&gt; {
+  const resultado = await pool.query(
+    "SELECT * FROM pedidos WHERE usuario_id = $1 ORDER BY creado_en DESC",
+    [req.usuario.id]
+  );
+
+  res.json(resultado.rows);
+});
+
+const PORT = process.env.PORT || 3002;
+
+inicializar()
+  .then(() =&gt; app.listen(PORT, () =&gt; console.log(`Escuchando en :${PORT}`)))
+  .catch((error) =&gt; {
+    console.error("No se pudo inicializar:", error);
+    process.exit(1);
+  });
+</code></pre>
+
+<h3>6. El gateway</h3>
+<p>El gateway es un enrutador HTTP: reenvía cada prefijo a su servicio. Crea <code>gateway/package.json</code>:</p>
+<pre><code>{
+  "name": "gateway",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "http-proxy-middleware": "^3.0.0"
+  }
+}
+</code></pre>
+
+<p>Crea <code>gateway/server.js</code>:</p>
+<pre><code>const express = require("express");
+const { createProxyMiddleware } = require("http-proxy-middleware");
+
+const app = express();
+
+app.get("/health", (req, res) =&gt; {
+  res.json({ servicio: "gateway", estado: "ok" });
+});
+
+app.use(
+  "/api/usuarios",
+  createProxyMiddleware({
+    target: "http://servicio-usuarios:3001",
+    changeOrigin: true,
+    pathRewrite: { "^/api/usuarios": "" }
+  })
+);
+
+app.use(
+  "/api/pedidos",
+  createProxyMiddleware({
+    target: "http://servicio-pedidos:3002",
+    changeOrigin: true,
+    pathRewrite: { "^/api/pedidos": "" }
+  })
+);
+
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () =&gt; console.log(`Gateway en :${PORT}`));
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El gateway es el único punto que los clientes ven. En una empresa real el gateway (o un API Gateway como Kong o AWS API Gateway) también se encarga de autenticación centralizada, rate limiting y logging. Aquí lo simplificamos a enrutado.</div>
+
+<h3>7. Levanta todo</h3>
+<p>Desde la raíz del proyecto (donde está el <code>docker-compose.yml</code>):</p>
+<pre><code>docker compose up --build
+</code></pre>
+<p>Primera vez tarda un poco (descarga imágenes y compila). Al final deberías ver los logs de los cuatro contenedores. En otra terminal verifica:</p>
+<pre><code>docker compose ps
+</code></pre>
+<p>Todos deben estar "Up" y "healthy".</p>
+
+<h3>8. Probar la comunicación entre servicios</h3>
+<p>Todo el tráfico pasa por el gateway en <code>http://localhost:8080</code>:</p>
+<pre><code>curl http://localhost:8080/health
+curl http://localhost:8080/api/usuarios/health
+curl http://localhost:8080/api/pedidos/health
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Si acabas de construir los servicios con <code>docker compose up --build</code>, los cambios de código requieren reconstruir: <code>docker compose up --build</code> de nuevo. Los cambios de <code>docker-compose.yml</code> requieren <code>docker compose up -d</code> para recrear los contenedores.</div>
+
+<h2>Prueba la API</h2>
+<p>Registra un usuario a través del gateway:</p>
+<pre><code>curl -X POST http://localhost:8080/api/usuarios/registro \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"ana@empresa.com\", \"nombre\": \"Ana\", \"password\": \"claveSegura123\"}"
+</code></pre>
+
+<p>Inicia sesión y guarda el token:</p>
+<pre><code>curl -X POST http://localhost:8080/api/usuarios/login \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"ana@empresa.com\", \"password\": \"claveSegura123\"}"
+</code></pre>
+
+<p>Crea un pedido (el servicio de pedidos validará el token contra usuarios):</p>
+<pre><code>curl -X POST http://localhost:8080/api/pedidos/pedidos \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -d "{\"descripcion\": \"Laptop para desarrollo\", \"total\": 1200.5}"
+</code></pre>
+
+<p>Lista tus pedidos:</p>
+<pre><code>curl http://localhost:8080/api/pedidos/pedidos \
+  -H "Authorization: Bearer TU_TOKEN"
+</code></pre>
+
+<p>Prueba la caché de Redis: la primera petición de un pedido consulta al servicio de usuarios; las siguientes (durante 5 minutos) se resuelven desde Redis. Puedes comprobarlo viendo los logs:</p>
+<pre><code>docker compose logs servicio-usuarios
+</code></pre>
+
+<p>Prueba el rechazo con token inválido:</p>
+<pre><code>curl -X POST http://localhost:8080/api/pedidos/pedidos \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer token-falso" \
+  -d "{\"descripcion\": \"Intento\", \"total\": 10}"
+# 401
+</code></pre>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Comunicación asíncrona:</strong> en vez de HTTP interno, publicar eventos en Redis pub/sub o una cola (RabbitMQ) cuando se crea un pedido; otros servicios reaccionan.</li>
+<li><strong>Circuit breaker:</strong> si el servicio de usuarios cae, pedidos responde 503 rápido en vez de esperar un timeout.</li>
+<li><strong>Observabilidad:</strong> logs con traceId compartido y métricas con Prometheus + Grafana.</li>
+<li><strong>Secretos con Docker secrets</strong> en lugar de variables de entorno.</li>
+<li><strong>Migraciones automáticas:</strong> ejecutar <code>node migrate.js</code> como entrypoint antes de arrancar cada servicio.</li>
+<li><strong>Escalado horizontal:</strong> <code>docker compose up --scale servicio-pedidos=3</code> con el gateway repartiendo carga.</li>
+<li><strong>Un .env raíz</strong> que alimente las variables del compose.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> docker-compose.yml con 5 servicios: postgres, redis, usuarios, pedidos, gateway.</li>
+<li><input type="checkbox" checked> Una base de datos por servicio (init.sql).</li>
+<li><input type="checkbox" checked> Healthchecks en todos los servicios y <code>depends_on</code> con condición healthy.</li>
+<li><input type="checkbox" checked> Comunicación por HTTP interno entre pedidos y usuarios.</li>
+<li><input type="checkbox" checked> Redis cacheando la verificación de tokens.</li>
+<li><input type="checkbox" checked> Gateway único en el puerto 8080.</li>
+<li><input type="checkbox" checked> README.md con diagrama de arquitectura (texto) y comandos de levantamiento.</li>
+<li><input type="checkbox" checked> Variables de entorno documentadas por servicio.</li>
+<li><input type="checkbox" checked> Commits claros por servicio (p.ej. "feat: servicio de usuarios").</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en un VPS o plataforma con Docker (Render, Railway, Fly.io).</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El concepto que más vas a defender en la entrevista es el de <strong>acoplamiento</strong>: "cada servicio es dueño de sus datos y su ciclo de vida; se comunican por contratos HTTP estables". Separa claramente qué fue fácil y qué fue difícil de orquestar, porque eso demuestra experiencia real.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

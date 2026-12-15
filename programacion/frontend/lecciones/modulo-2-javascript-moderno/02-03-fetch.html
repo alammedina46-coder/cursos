@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fetch y consumo de APIs - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 2 · JavaScript moderno en el navegador</span>
+</header>
+<main class="lesson-content">
+  <h1>Fetch y consumo de APIs</h1>
+  <p class="lead">Las aplicaciones frontend casi nunca funcionan solas: obtienen datos de servicios remotos. Fetch es la API del navegador para hacer peticiones HTTP y leer las respuestas en JSON.</p>
+
+  <blockquote>Fetch es la interfaz entre tu interfaz y el resto del mundo. Piensa en una petición como un encargo: tú la pides, el servidor trabaja y la respuesta llega cuando toca. Fetch devuelve una promesa, porque la respuesta no es inmediata, y tú decides cómo esperarla.</blockquote>
+
+  <h2>Qué es una API REST</h2>
+  <p>Una API es una interfaz que expone datos y funciones de un servidor. Cuando está basada en REST, cada recurso tiene una URL y usas los métodos HTTP:</p>
+  <ul>
+    <li><strong>GET:</strong> leer datos.</li>
+    <li><strong>POST:</strong> crear datos.</li>
+    <li><strong>PUT / PATCH:</strong> actualizar datos.</li>
+    <li><strong>DELETE:</strong> borrar datos.</li>
+  </ul>
+
+  <h3>La URL habla de recursos, los métodos de acciones</h3>
+  <p>En REST, la URL nombra el recurso (sustantivo) y el método HTTP la acción (verbo). <code>GET /api/productos</code> lista productos; <code>POST /api/productos</code> crea uno; <code>GET /api/productos/7</code> lee el producto 7; <code>DELETE /api/productos/7</code> lo borra. Una misma URL con métodos distintos hace cosas distintas. Esa convención es la que te permite saber qué esperar de casi cualquier API sin leer su documentación.</p>
+
+  <h3>Métodos HTTP más usados</h3>
+  <table>
+    <thead>
+      <tr><th>Método</th><th>Uso</th><th>Respuesta típica</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>GET</td><td>Leer uno o varios recursos</td><td>200 con los datos</td></tr>
+      <tr><td>POST</td><td>Crear un recurso nuevo</td><td>201 Created con el recurso</td></tr>
+      <tr><td>PUT</td><td>Reemplazar un recurso entero</td><td>200 OK</td></tr>
+      <tr><td>PATCH</td><td>Actualizar solo parte del recurso</td><td>200 OK</td></tr>
+      <tr><td>DELETE</td><td>Borrar un recurso</td><td>200 o 204 (sin contenido)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Qué es JSON</h2>
+  <p>JSON es el formato de intercambio de datos más usado. Se parece a los objetos de JavaScript y se escribe igual:</p>
+  <pre><code>{
+  "id": 1,
+  "nombre": "Ana",
+  "edad": 27,
+  "activa": true
+}</code></pre>
+
+  <h3>JSON vs objetos de JavaScript</h3>
+  <p>Son casi iguales, con dos diferencias que causan errores típicos: en JSON las claves van siempre entre comillas dobles, y JSON no admite funciones ni valores <code>undefined</code> (solo null). Cuando envías datos usas <code>JSON.stringify()</code> para convertirlos en texto JSON, y cuando llegan los conviertes en objetos con <code>response.json()</code>. El navegador no entiende objetos JavaScript que viajan por red: solo entiende texto, y JSON es ese texto.</p>
+
+  <h2>Petición GET con fetch</h2>
+  <p><code>fetch</code> devuelve una promesa. Con <code>await</code> esperas la respuesta y con <code>response.json()</code> la conviertes en datos:</p>
+  <pre><code>const respuesta = await fetch("https://jsonplaceholder.typicode.com/users");
+const datos = await respuesta.json();
+console.log(datos);</code></pre>
+
+  <h3>Por qué hay dos awaits</h3>
+  <p>El primer <code>await</code> espera a que el servidor responda con las cabeceras; en ese momento tienes el objeto <code>response</code> con el status y los headers. El segundo <code>await</code> espera a que el cuerpo se descargue y se convierta a JSON. Son dos tiempos distintos: uno para la respuesta y otro para el contenido. Por eso la línea de <code>response.ok</code> se comprueba entre ambos, justo cuando ya sabes el status pero todavía no has leído el cuerpo.</p>
+
+  <h2>Manejar errores con response.ok</h2>
+  <p><code>fetch</code> solo falla por problemas de red. Un 404 o un 500 también llegan como respuesta, así que debes comprobarlo con <code>response.ok</code>:</p>
+  <pre><code>const respuesta = await fetch("https://jsonplaceholder.typicode.com/users");
+
+if (!respuesta.ok) {
+  throw new Error(`Error ${respuesta.status}`);
+}
+
+const datos = await respuesta.json();
+console.log(datos);</code></pre>
+
+  <h3>El detalle que casi todos olvidan</h3>
+  <p>Contrario a lo que parece, <code>fetch</code> no lanza error con un 404 o un 500: esos llegan como respuestas normales. La promesa solo se rechaza si hay un problema de red (sin conexión, DNS roto, timeout). Por eso la comprobación con <code>response.ok</code> es obligatoria: sin ella, tu código intentaría convertir en JSON una página de error y fallaría de forma confusa. Lanzar tu propio error con el status te da un mensaje claro y deja que el catch de más arriba lo maneje.</p>
+
+  <h2>Petición POST con body y headers</h2>
+  <p>Para enviar datos usa <code>method: "POST"</code>, el <code>body</code> como JSON y el header <code>Content-Type</code>:</p>
+  <pre><code>const nuevoUsuario = {
+  nombre: "Ana",
+  email: "ana@correo.com",
+};
+
+const respuesta = await fetch("https://jsonplaceholder.typicode.com/users", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(nuevoUsuario),
+});
+
+const creado = await respuesta.json();
+console.log(creado);</code></pre>
+
+  <h3>Para qué sirve Content-Type</h3>
+  <p>El header <code>Content-Type: application/json</code> le dice al servidor qué formato le estás enviando, para que sepa cómo interpretar el cuerpo. Sin él, muchos servidores no parsean el body y la petición falla o llega vacía. <code>JSON.stringify</code> convierte tu objeto en texto; <code>response.json()</code> convierte el texto de vuelta en objeto. Recuerda también: en una petición real puede hacer falta un token de autenticación, que suele viajar en el header <code>Authorization</code>.</p>
+
+  <h2>Ejemplo completo</h2>
+  <p>Este ejemplo carga productos de la API del curso de backend (<code>http://localhost:3000/api/productos</code>). Si el servidor no está levantado, se muestra un mensaje claro en la pantalla. Fíjate en cómo se encadena la lógica y cómo se maneja el caso de error:</p>
+  <pre><code>&lt;div id="estado"&gt;Cargando productos...&lt;/div&gt;
+&lt;ul id="productos"&gt;&lt;/ul&gt;
+
+const estado = document.querySelector("#estado");
+const lista = document.querySelector("#productos");
+
+async function cargarProductos() {
+  estado.textContent = "Cargando productos...";
+
+  try {
+    const respuesta = await fetch("http://localhost:3000/api/productos");
+
+    if (!respuesta.ok) {
+      throw new Error(`Error ${respuesta.status}: no se pudo cargar`);
+    }
+
+    const productos = await respuesta.json();
+
+    if (!productos.length) {
+      estado.textContent = "No hay productos registrados.";
+      return;
+    }
+
+    const items = productos
+      .map((p) =&gt; `&lt;li&gt;&lt;strong&gt;${p.nombre}&lt;/strong&gt; - ${p.precio}€&lt;/li&gt;`)
+      .join("");
+
+    lista.innerHTML = items;
+    estado.textContent = `${productos.length} productos cargados.`;
+  } catch (error) {
+    estado.textContent =
+      "No se pudo conectar con la API: " + error.message;
+  }
+}
+
+cargarProductos();</code></pre>
+  <p>Observa los tres estados que se manejan: cargando (texto inicial), éxito (lista + contador) y error (mensaje del catch). Ese patrón de estados es el estándar en cualquier pantalla que consume datos. Si tu servidor de backend no está en el puerto 3000, cambia la URL; también puedes probar con una API pública como <code>https://jsonplaceholder.typicode.com/users</code> cambiando la URL y los nombres de los campos.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo rara vez llamas a fetch directamente en cada componente: sueles tener una capa de <code>api.js</code> con funciones como <code>obtenerProductos()</code> o <code>crearProducto(datos)</code> que envuelven fetch, comprueban <code>response.ok</code> y devuelven los datos ya parseados. Esa capa se reutiliza en toda la app y facilita cambiar la base URL o añadir tokens. Otras prácticas habituales: usar <code>AbortController</code> para cancelar peticiones cuando el componente desaparece, mostrar skeletons mientras carga y manejar los errores de red con un mensaje amable y un botón de reintentar en lugar de un texto técnico.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: asumir que fetch siempre devuelve datos, sin comprobar <code>response.ok</code> ni validar la forma de la respuesta. Resultado: un 404 o un cambio de esquema en la API rompe la pantalla con un error críptico como "Cannot read properties of undefined". Corrección: comprueba siempre <code>response.ok</code>, lanza un error con el status y trata el caso de respuesta vacía como un estado válido de la interfaz.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Para practicar sin montar un servidor usa APIs de prueba como JSONPlaceholder. Devolverán datos reales en formato JSON listos para consumir. Y si tienes el curso de backend en marcha, usa <code>http://localhost:3000/api/productos</code> para consumir tus propios datos.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Si pides datos a un servidor de otro dominio, puede aplicarse CORS. Asegúrate de que la API permita el origen desde el que haces la petición.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una página con una lista <code>&lt;ul id="posts"&gt;</code>.</li>
+    <li>Haz una petición GET a <code>https://jsonplaceholder.typicode.com/posts</code>.</li>
+    <li>Comprueba <code>response.ok</code> y lanza un error si falla.</li>
+    <li>Muestra el título de cada post como un <code>&lt;li&gt;</code>.</li>
+    <li>Añade un estado de error que se muestre en la lista si algo falla.</li>
+    <li>Añade un botón de recargar que vuelva a llamar a la función.</li>
+  </ol>
+  <p>Ya consumes datos reales. En la próxima lección controlarás el asincronismo a fondo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

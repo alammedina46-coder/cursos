@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP y buenas prácticas de seguridad - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP y buenas prácticas de seguridad</h1>
+<p class="lead">OWASP publica cada pocos años la lista de los 10 riesgos de seguridad más graves en aplicaciones web. Conocerlos en lenguaje claro te convierte en un backend que no solo hace que las cosas funcionen, sino que no se las roban. En esta lección recorremos el Top 10 y las defensas concretas.</p>
+
+<h2>Qué es OWASP</h2>
+<blockquote>OWASP (Open Worldwide Application Security Project) es una fundación que documenta las vulnerabilidades de seguridad más comunes. Su OWASP Top 10 es la referencia que usan empresas, auditores y entrevistadores para evaluar si una app está protegida.</blockquote>
+<p>El Top 10 de hoy, en resumen: control de acceso roto, fallas criptográficas, inyección, diseño inseguro, mala configuración de seguridad, componentes vulnerables, fallas de identificación y autenticación, integridad de datos/software, fallas de logging y monitoreo, y SSRF. En esta lección vemos los que más afectan a un backend como el tuyo.</p>
+
+<h2>1. Inyección SQL (la reina de las vulnerabilidades)</h2>
+<p>Ocurre cuando el SQL se arma concatenando datos del usuario sin protegerlos.</p>
+<pre><code>// MAL: vulnerable a inyección
+const sql = `SELECT * FROM usuarios WHERE email = '${email}' AND password = '${password}'`;</code></pre>
+<p>Si el atacante manda <code>email = "x' OR '1'='1"</code>, la consulta se vuelve: <code>SELECT * FROM usuarios WHERE email = 'x' OR '1'='1'</code>. Devuelve todo, y el "login" queda burlado. Peor aún con <code>--</code> para comentar el resto, o con <code>; DROP TABLE...</code>.</p>
+<h3>La defensa: parámetros, no concatenación</h3>
+<pre><code>// BIEN: parámetros ($1, $2). Los datos van separados del SQL.
+const sql = `SELECT * FROM usuarios WHERE email = $1`;
+const resultado = await pool.query(sql, [email]);</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Un ORM (Prisma, Sequelize, Mongoose) te protege automáticamente de la inyección porque arma el SQL con parámetros por dentro. Ese es uno de los motivos por los que se usan en el trabajo (lección 03-04). Nunca concatenes datos en SQL, ni aunque "confíes" en el origen.
+</div>
+
+<h2>2. XSS (Cross-Site Scripting)</h2>
+<p>Un atacante logra que tu página ejecute su JavaScript. Clásico: un usuario guarda <code>&lt;script&gt;...&lt;/script&gt;</code> en un campo y tu backend lo guarda y lo devuelve sin escapar; otro usuario lo ve y el script corre en su navegador, robando su cookie (por eso HttpOnly, lección 04-02).</p>
+<h3>Defensas</h3>
+<ul>
+<li>Escapar cualquier dato que renderices en HTML (los motores de plantillas como React/Handlebars lo hacen por defecto si no usás dangerouslySetInnerHTML).</li>
+<li>Validar y normalizar la entrada en el backend.</li>
+<li>Cookie HttpOnly + SameSite para que el script robado no sirva.</li>
+<li>Header CSP (Content-Security-Policy) que limita de dónde se puede cargar script.</li>
+</ul>
+
+<h2>3. CSRF (Cross-Site Request Forgery)</h2>
+<p>Si estás logueado y visitás un sitio malicioso, ese sitio puede mandar requests a tu app usando tu sesión (porque tu navegador manda las cookies automáticamente). Ejemplo: <code>&lt;img src="https://tuaapp.com/transferir?monto=1000"&gt;</code>.</p>
+<h3>Defensas</h3>
+<ul>
+<li><code>SameSite=Lax</code> o <code>Strict</code> en las cookies: el navegador no manda la cookie en requests de otros sitios.</li>
+<li>Token anti-CSRF en formularios y requests con efecto.</li>
+<li>Verificar el header Origin/Referer en mutaciones.</li>
+<li>Con JWT (no cookie), el CSRF casi desaparece: el token viaja en el header Authorization, que otro sitio no puede leer ni setear.</li>
+</ul>
+
+<h2>4. Fallas criptográficas y datos sensibles expuestos</h2>
+<p>Datos como contraseñas, tokens y datos personales que viajan o se guardan sin protección:</p>
+<ul>
+<li>HTTPS en TODO (hoy es no negociable).</li>
+<li>Contraseñas con bcrypt/argon2 (lección 04-01), no con MD5/SHA.</li>
+<li>No guardar datos sensibles innecesarios (si no lo necesitás, no lo guardes).</li>
+<li>No devolver campos sensibles en las respuestas de la API (por ejemplo, el password_hash).</li>
+<li>Enmascarar datos personales en logs y en la UI.</li>
+</ul>
+<pre><code>// MAL: devolver todo el registro
+res.json(usuario);   // incluye password_hash
+
+// BIEN: devolver solo lo público
+res.json({ id: usuario.id, email: usuario.email, rol: usuario.rol });</code></pre>
+
+<h2>5. Secretos en el código (el clásico de GitHub)</h2>
+<p>Claves de API, contraseñas de BD y secretos de JWT que se suben al repo. Es de los errores más comunes y más graves:</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Escaneos automáticos (y bots) rastrean GitHub en busca de secretos. Un archivo .env subido por accidente es explotado en minutos. Todo secreto va en variables de entorno (lección 00-08) y en el .gitignore. Si un secreto se filtra, se rota (se cambia) de inmediato.
+</div>
+<ul>
+<li><code>.gitignore</code> siempre con <code>.env</code>.</li>
+<li>Usar herramientas que detectan secretos en CI (como gitleaks).</li>
+<li>Secretos rotados periódicamente, nunca en el código.</li>
+</ul>
+
+<h2>6. Fuerza bruta y rate limiting</h2>
+<p>Un atacante prueba miles de contraseñas por minuto. La defensa principal: limitar la cantidad de requests por IP y por usuario.</p>
+<pre><code>npm install express-rate-limit</code></pre>
+<pre><code>const rateLimit = require("express-rate-limit");
+
+// Máximo 5 intentos de login por IP cada 15 minutos
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  message: { error: "Demasiados intentos, esperá un momento" }
+});
+
+app.use("/login", loginLimiter);</code></pre>
+<p>Complementos: retrasos progresivos tras fallos, bloqueo temporal de cuentas, y en apps serias, CAPTCHA o verificación en dos pasos.</p>
+
+<h2>7. Headers de seguridad con helmet</h2>
+<p>Helmet configura los headers HTTP de seguridad de Express en una línea, protegiendo contra muchos ataques de navegador:</p>
+<pre><code>npm install helmet</code></pre>
+<pre><code>const helmet = require("helmet");
+app.use(helmet());
+// Configura automáticamente: CSP, X-Frame-Options (anti-clickjacking),
+// X-Content-Type-Options (anti-MIME-sniffing), HSTS, y más.</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Helmet es una de las primeras cosas que se añaden a cualquier API Express en el trabajo. Aprendete que existe y que se usa desde el inicio, no cuando ya hubo un incidente.
+</div>
+
+<h2>8. CORS bien configurado</h2>
+<p>CORS (Cross-Origin Resource Sharing) controla qué orígenes pueden consumir tu API. El error típico: abrir todo con <code>app.use(cors())</code> y que cualquier sitio pueda llamar a tu API con credenciales.</p>
+<pre><code>npm install cors</code></pre>
+<pre><code>const cors = require("cors");
+
+// BIEN: solo orígenes conocidos
+app.use(cors({
+  origin: ["https://miapp.com", "https://admin.miapp.com"],
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE"]
+}));
+
+// MAL: cualquiera puede consumir tu API
+app.use(cors());</code></pre>
+<p>En desarrollo se usa un origen amplio; en producción, la lista blanca exacta. Si tu API no usa cookies, no necesitás <code>credentials: true</code>.</p>
+
+<h2>9. Validación de entradas</h2>
+<p>Todo lo que entra por la API debe validarse: tipos, longitudes, rangos. Un backend sin validación termina con datos corruptos y con bugs de seguridad (inyecciones, overflow, etc.).</p>
+<pre><code>npm install zod</code></pre>
+<pre><code>const { z } = require("zod");
+
+const registroSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8).max(64),
+  nombre: z.string().min(2).max(100)
+});
+
+app.post("/registro", (req, res) =&gt; {
+  const parsed = registroSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues });
+  }
+  const { email, password, nombre } = parsed.data;
+  // continuar: hashear y crear usuario
+});</code></pre>
+<p>Regla: valida en el borde (apenas entra el request), con un esquema declarativo, y devolvé 400 con un mensaje claro.</p>
+
+<h2>10. Logging y monitoreo</h2>
+<p>Si no sabés qué pasó cuando algo falló, no podés arreglarlo ni detectar ataques. Buenas prácticas:</p>
+<ul>
+<li>Logs estructurados (JSON) con nivel: info, warn, error.</li>
+<li>Registrar intentos fallidos de login (sin guardar la contraseña).</li>
+<li>Identificador único por request (request id) para rastrear un error completo.</li>
+<li>NUNCA loguear datos sensibles (contraseñas, tokens, tarjetas).</li>
+<li>Alertas ante picos de errores o de intentos fallidos.</li>
+</ul>
+
+<h2>Checklist para revisar tu API</h2>
+<table>
+<tr><th>Check</th><th>¿Cómo lo verificás?</th></tr>
+<tr><td>HTTPS obligatorio</td><td>Todo el tráfico en producción por TLS</td></tr>
+<tr><td>Contraseñas hasheadas</td><td>bcrypt/argon2, nunca texto plano</td></tr>
+<tr><td>Sin secretos en el repo</td><td>.gitignore con .env, escaneo de secretos</td></tr>
+<tr><td>SQL parametrizado</td><td>ORMs o $1/placeholders, nunca concatenar</td></tr>
+<tr><td>Entrada validada</td><td>zod/schema en todos los endpoints</td></tr>
+<tr><td>Cookies seguras</td><td>HttpOnly + Secure + SameSite</td></tr>
+<tr><td>Rate limiting en login</td><td>express-rate-limit en /login</td></tr>
+<tr><td>Helmet aplicado</td><td>app.use(helmet())</td></tr>
+<tr><td>CORS con lista blanca</td><td>orígenes exactos en producción</td></tr>
+<tr><td>Respuestas sin datos sensibles</td><td>nunca devolver password_hash</td></tr>
+<tr><td>Logs sin datos sensibles</td><td>revisar que no se loguee contraseñas</td></tr>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>La seguridad no es un paso final: es parte del desarrollo. En equipos reales: los PRs incluyen revisión de seguridad, las dependencias se actualizan (componentes vulnerables es otro punto del Top 10), hay pruebas automáticas que atacan los endpoints (inyección, acceso sin token), y se corre un escaneo de dependencias (npm audit) en CI. Antes de salir a producción, se hace una revisión con esta misma checklist.</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Concatenar SQL "porque es rápido" (y quedar vulnerable).</li>
+<li>app.use(cors()) sin lista blanca.</li>
+<li>Devolver el password_hash en la respuesta de la API.</li>
+<li>Subir .env al repo "por error" y no rotar el secreto.</li>
+<li>No validar entrada y guardar datos basura.</li>
+<li>Creer que "nadie va a atacar mi app de práctica". Los bots atacan todo lo que está en internet.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agrega helmet y express-rate-limit a tu API y aplica ambos.</li>
+<li>Configura CORS con una lista blanca de orígenes.</li>
+<li>Crea un endpoint /registro validado con zod (email, password mínima, nombre).</li>
+<li>Revisa tus queries y reescribe cualquier concatenación de SQL con parámetros.</li>
+<li>Verifica en Postman que /login falla después de 5 intentos.</li>
+<li>Pasa tu API por la checklist de arriba y anota los pendientes.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

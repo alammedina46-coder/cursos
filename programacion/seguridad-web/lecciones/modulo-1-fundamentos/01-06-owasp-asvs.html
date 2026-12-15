@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP ASVS: estándar de verificación - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP ASVS: estándar de verificación</h1>
+<p class="lead">El Top 10 te dice qué categorías de riesgo existen; el OWASP ASVS (Application Security Verification Standard) te dice cómo verificar, con puntos concretos y niveles, si una aplicación cumple con la seguridad. Es el estándar que usan las auditorías formales y la referencia técnica del analista. Esta lección te enseña la estructura del ASVS, sus tres niveles de verificación y cómo se convierte en un reporte de cumplimiento.</p>
+
+<blockquote>
+El ASVS no es una lista de "vulnerabilidades": es una lista de requisitos verificables. Cada requisito dice qué tiene que cumplir la aplicación, y la auditoría responde sí o no con evidencia. Eso convierte una opinión de seguridad en un documento auditable.
+</blockquote>
+
+<h2>Qué es el ASVS y su estructura</h2>
+<p>El <strong>OWASP ASVS</strong> es un estándar abierto de verificación de seguridad para aplicaciones web y APIs. Se organiza en <strong>categorías</strong> (V1 a V14), cada una con <strong>capítulos</strong>, y cada capítulo con <strong>requisitos numerados</strong>. Cada requisito es una afirmación verificable: "V2.3.1: las contraseñas deben almacenarse con un algoritmo lento y con sal". El documento establece cómo se verifican esos requisitos y qué significa cada nivel de cumplimiento.</p>
+<table>
+<thead>
+<tr><th>Categoría</th><th>Qué cubre</th><th>Ejemplo de requisito</th></tr>
+</thead>
+<tbody>
+<tr><td>V1</td><td>Arquitectura, diseño y threat modeling</td><td>La app tiene un modelo de amenazas documentado</td></tr>
+<tr><td>V2/V3</td><td>Autenticación y gestión de sesiones</td><td>Las sesiones se invalidan al cerrar sesión</td></tr>
+<tr><td>V4</td><td>Control de acceso</td><td>El servidor verifica la autorización en cada endpoint</td></tr>
+<tr><td>V5</td><td>Validación, saneamiento y encoding</td><td>La entrada se valida en el servidor, no solo en el cliente</td></tr>
+<tr><td>V6/V7</td><td>Almacenamiento criptográfico y operaciones</td><td>Las contraseñas se hashean con bcrypt o superior</td></tr>
+<tr><td>V9</td><td>Comunicaciones</td><td>TLS se usa en todo el tráfico, sin versiones viejas</td></tr>
+<tr><td>V14</td><td>Configuración</td><td>No hay archivos sensibles accesibles públicamente</td></tr>
+</tbody>
+</table>
+
+<h3>De la categoría al requisito concreto</h3>
+<p>La jerarquía es importante para la auditoría: la categoría dice el tema, el capítulo acota el subtema y el requisito es la unidad que se verifica y se responde. Un reporte ASVS no dice "la autenticación está mal": cita requisitos concretos (por ejemplo "V2.3.1 no cumple") con la evidencia de por qué.</p>
+<p>La numeración no es decorativa: cada requisito tiene una referencia estable que se usa en toda la documentación, en los tickets y en las conversaciones con el cliente. Cuando un desarrollador pregunta "¿qué es V2.3.1?", el analista abre el capítulo de autenticación del ASVS, lee la afirmación y muestra la evidencia asociada. Esa trazabilidad de punta a punta es lo que hace auditable a una auditoría.</p>
+
+<h2>Los niveles de verificación: L1, L2 y L3</h2>
+<p>El ASVS define tres <strong>niveles de verificación</strong> según el riesgo y la exposición de la aplicación. Elegir el nivel correcto es parte del trabajo: una app interna no necesita el mismo nivel que un sistema bancario. El nivel determina qué requisitos se auditan y con qué profundidad.</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Para quién</th><th>Qué cubre</th><th>Profundidad</th></tr>
+</thead>
+<tbody>
+<tr><td>L1</td><td>Aplicaciones de baja sensibilidad</td><td>Requisitos automatizables y fáciles de verificar</td><td>Superficial, con herramientas y pruebas manuales</td></tr>
+<tr><td>L2</td><td>Aplicaciones que manejan datos sensibles</td><td>Casi todos los requisitos técnicos</td><td>Revisión profunda, auditoría completa</td></tr>
+<tr><td>L3</td><td>Sistemas de alto valor o regulados</td><td>Todos los requisitos, incluidos diseño y cripto avanzada</td><td>Análisis exhaustivo, casi con código</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo elegir el nivel</h3>
+<p>La regla práctica: <strong>L1</strong> es el piso para toda aplicación (los "imprescindibles"), <strong>L2</strong> para la mayoría de las apps de negocio con datos de clientes, y <strong>L3</strong> para sistemas financieros, de salud o de alta criticidad. La decisión la toma el dueño de la app con el equipo de seguridad, mirando qué datos maneja y qué consecuencias tendría una violación.</p>
+<p>El nivel también define el presupuesto de la auditoría: pasar de L1 a L2 duplica el trabajo de revisión, y L3 agrega revisión de código y análisis criptográfico fino. Elegir un nivel de más sin justificación desperdicia recursos; elegir uno de menos deja la app con deudas de seguridad no detectadas. La conversación sobre el nivel es, en sí misma, una conversación sobre el riesgo del negocio.</p>
+
+<h2>Cómo se usa el ASVS en una auditoría</h2>
+<p>La auditoría con ASVS sigue un flujo: se define el nivel objetivo, se recorren los requisitos de ese nivel, se verifica cada uno con evidencia (request, response, revisión de configuración o de código) y se clasifica el resultado como cumple, no cumple o N/A. El entregable es una tabla de cumplimiento: cada requisito con su estado y la evidencia asociada.</p>
+<ol>
+<li>Definir el alcance y el nivel de verificación (L1, L2 o L3).</li>
+<li>Recorrer las categorías del nivel elegido requisito por requisito.</li>
+<li>Verificar cada requisito con evidencia reproducible y guardarla.</li>
+<li>Clasificar: cumple, no cumple o no aplica (N/A).</li>
+<li>Redactar el reporte: tabla de cumplimiento, hallazgos priorizados y plan de corrección.</li>
+</ol>
+
+<h3>ASVS vs Top 10: dos herramientas que se complementan</h3>
+<p>El Top 10 es el resumen ejecutivo de los riesgos; el ASVS es el detalle técnico verificable. Un hallazgo de "broken access control" del Top 10 se traduce en varios requisitos ASVS concretos (V4.x) que la auditoría verifica uno por uno. En los reportes profesionales se citan ambos: el Top 10 para comunicar el riesgo y el ASVS para demostrar el criterio técnico.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es marcar el nivel "L3" para toda la app por ambición, o usar el ASVS como un checklist automático donde "todo cumple" sin evidencia. Elegir un nivel que no corresponde infla el trabajo y degrada el resultado, y marcar cumplimiento sin prueba convierte el informe en una ficción. La corrección: nivel justificado por riesgo, y cada requisito respondido con evidencia que se pueda reproducir.
+</div>
+
+<h2>Ejemplo completo: auditar un login contra el ASVS</h2>
+<p>Este flujo muestra cómo se verifica un módulo de login (de una app local) contra requisitos concretos del ASVS nivel L2, con evidencia reproducible de cada punto.</p>
+<pre><code># Objetivo: login de la app local en http://127.0.0.1:8080
+# Nivel de verificación objetivo: L2
+
+# Requisito V2.2.3: la sesión se invalida al cerrar sesión
+curl -s -c cookies.txt -d "username=admin&amp;password=x" \
+  http://127.0.0.1:8080/login.php
+curl -s -b cookies.txt http://127.0.0.1:8080/logout.php
+# Reutilizar la cookie vieja contra una página autenticada
+curl -s -b cookies.txt http://127.0.0.1:8080/index.php
+# -> si sigue devolviendo contenido: V2.2.3 NO cumple
+
+# Requisito V5.1.1: la entrada se valida en el servidor
+curl -s "http://127.0.0.1:8080/vulnerabilities/sqli/?id=1'" \
+  -b "PHPSESSID=abc; security=low"
+# -> error SQL visible: V5.1.1 NO cumple
+
+# Requisito V9.2.1: TLS en todo el tráfico
+curl -sI http://127.0.0.1:8080/login.php
+# -> HTTP en claro: V9.2.1 NO cumple (en lab, esperado)
+
+# Resultado parcial de la tabla de cumplimiento
+# V2.2.3: No cumple | V5.1.1: No cumple | V9.2.1: No cumple</code></pre>
+<p>Cada requisito quedó verificado con un comando reproducible y su resultado. Así se construye un reporte ASVS: sin opiniones, solo requisitos, evidencias y estados.</p>
+<p>En el lab, esos tres "No cumple" son esperables: DVWA es vulnerable a propósito, y el ejercicio no es sorprenderse, sino aprender a registrar el estado de cada requisito con su evidencia. En una auditoría real, la misma tabla de cumplimiento es el entregable principal y la base de la negociación de prioridades de corrección.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se acuerda el nivel con el cliente</strong>: el nivel de verificación se define en el contrato según el riesgo de la app, no se decide en el último minuto.</li>
+<li><strong>Se audita por categorías de riesgo primero</strong>: V2/V3 (identidad) y V4 (acceso) suelen tener prioridad porque concentran los hallazgos graves.</li>
+<li><strong>Cada "no cumple" lleva su evidencia</strong>: el reporte vincula cada requisito fallido con el request, la respuesta o la configuración que lo demuestra.</li>
+<li><strong>El ASVS también guía el desarrollo</strong>: los equipos AppSec lo usan como lista de requisitos a cumplir antes de release, no solo como herramienta de auditoría.</li>
+<li><strong>Se re-audita contra el mismo nivel</strong>: al corregir hallazgos, el re-test se hace contra los mismos requisitos y con la misma evidencia, para poder comparar la tabla antes y después sin ambigüedad.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Leé la sección de "Authentication Verification Requirements" del ASVS actual y elegí tres requisitos de la categoría V2.</li>
+<li>Para cada requisito, describí con tus palabras qué tendría que tener la aplicación para cumplirlo.</li>
+<li>Probá el login de DVWA local y evaluá esos tres requisitos contra lo que viste en el tráfico; anotá cumple/no cumple con evidencia.</li>
+<li>Armá una tabla con dos requisitos de V4 (control de acceso) y el resultado que obtendrías con el hallazgo de IDOR de la lección 01-03.</li>
+<li>Explicá en un párrafo por qué elegirías nivel L2 para una app que maneja datos de clientes, y qué diferencia habría contra L1.</li>
+</ol>
+<p>Si completaste los 5 pasos, sabés convertir una app en una tabla de cumplimiento ASVS con evidencia: la materia prima de un reporte profesional.</p>
+<p class="lesson-end">Siguiente lección: SQL Injection, la primera vulnerabilidad en profundidad del curso.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

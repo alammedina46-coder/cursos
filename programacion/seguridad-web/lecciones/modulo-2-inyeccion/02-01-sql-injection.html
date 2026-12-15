@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Injection - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 2 · Inyección</span>
+</header>
+<main class="lesson-content">
+<h1>SQL Injection</h1>
+<p class="lead">La inyección SQL (SQLi) es el bug más famoso de la historia de la web: se explica en una frase y se explota con una sola comilla. Ocurre cuando el input del usuario se concatena dentro de una consulta SQL y el servidor lo interpreta como código en lugar de como dato. Esta lección te enseña a detectarlo, a entender cada técnica de ataque y a por qué la corrección no es "escapar comillas" sino parametrizar.</p>
+
+<blockquote>
+SQL injection no es "poner una comilla y romper la página": es lograr que el motor de base de datos ejecute una consulta que vos diseñaste. El input del atacante se convierte en parte de la instrucción, y con eso se lee toda la tabla users, se salta el login o se borran datos. Todo por no separar código de datos.
+</blockquote>
+
+<h2>Qué es la inyección SQL</h2>
+<p>Cuando el código arma una consulta pegando strings, el input deja de ser dato y pasa a ser parte del SQL. Imaginá esta consulta sobre la tabla clásica <code>users</code> de OWASP:</p>
+<pre><code>SELECT id, usuario, password FROM users
+WHERE usuario = '$usuario' AND password = '$pass'</code></pre>
+<p>Si el campo usuario vale <code>admin' --</code>, la consulta final es:</p>
+<pre><code>SELECT id, usuario, password FROM users
+WHERE usuario = 'admin' -- ' AND password = ''</code></pre>
+<p>El <code>--</code> comenta el resto de la línea y la comprobación de contraseña desaparece. El atacante no adivinó la contraseña: borró la condición que la verificaba. Esa es la esencia: <strong>la base de datos ejecuta la consulta que el atacante cerró y reabrió a su gusto</strong>.</p>
+
+<h3>El rol de las comillas en la consulta</h3>
+<p>Todo se reduce a cómo cierran las comillas del string. Un input normal <code>admin</code> queda dentro del string. Una comilla <code>'</code> lo cierra antes de tiempo y lo que sigue se interpreta como SQL. El atacante necesita cerrar las comillas que abrió el servidor para que la consulta quede válida; el resto es descubrir la estructura con prueba y error.</p>
+<table>
+<thead>
+<tr><th>Paso</th><th>Qué hace el atacante</th><th>Resultado en la consulta</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Envía una comilla simple</td><td>Error de sintaxis: confirma la inyección</td></tr>
+<tr><td>2</td><td>Comenta el resto con <code>--</code></td><td>Borra la validación de contraseña</td></tr>
+<tr><td>3</td><td>Agrega <code>OR 1=1</code></td><td>La condición siempre es verdadera</td></tr>
+</tbody>
+</table>
+
+<h2>Tipos de inyección SQL</h2>
+<p>No todas las inyecciones se explotan igual. La clasificación depende de cómo responde el servidor y de cuánta información devuelve. En la práctica se combinan: primero se detecta con un tipo y luego se explota con otro.</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Cómo se detecta</th><th>Qué devuelve</th></tr>
+</thead>
+<tbody>
+<tr><td>UNION-based</td><td>El resultado se ve en la página</td><td>Datos de otras tablas</td></tr>
+<tr><td>Error-based</td><td>El error de SQL aparece en pantalla</td><td>Datos dentro del mensaje de error</td></tr>
+<tr><td>Blind boolean</td><td>La página cambia entre verdadero y falso</td><td>Un sí o un no por petición</td></tr>
+<tr><td>Blind time</td><td>La respuesta tarda si la condición es cierta</td><td>Un sí o un no medido en segundos</td></tr>
+</tbody>
+</table>
+
+<h3>UNION-based: leer otras tablas</h3>
+<p>UNION une dos consultas en una. La primera es la legítima y la segunda la controla el atacante. La regla de UNION es que ambas consultas deben devolver el mismo número de columnas: por eso el clásico es ir probando <code>UNION SELECT null</code>, <code>UNION SELECT null, null</code> y así hasta que la página deje de tirar error. Con dos columnas ya se leen usuario y contraseña:</p>
+<pre><code>' UNION SELECT id, usuario, password FROM users-- -</code></pre>
+<p>Cuando la tabla tiene muchas columnas, probar una a una es lento: se automatiza y se consulta la tabla de metadatos <code>information_schema.columns</code> para listar columnas de todas las tablas de la base.</p>
+
+<h3>Blind boolean y time: cuando no se ve nada</h3>
+<p>Cuando la aplicación no muestra ni datos ni errores, la inyección sigue existiendo pero hay que extraer la información con preguntas de sí o no. En <strong>blind boolean</strong> se envía una condición que cambia el contenido de la respuesta, como <code>' AND 1=1</code> (página normal) contra <code>' AND 1=2</code> (página vacía). En <strong>blind time</strong> la condición se combina con una demora, por ejemplo <code>IF(condicion, SLEEP(5), 0)</code>, y el atacante mide cuánto tarda la respuesta. Es lento, pero funciona hasta en las aplicaciones más opacas.</p>
+<pre><code>' AND (SELECT ascii(substr(password,1,1)) FROM users WHERE id=1)=97-- -
+' AND (SELECT ascii(substr(password,1,1)) FROM users WHERE id=1)=98-- -</code></pre>
+<p>Cada petición extrae un carácter de a uno; por eso las herramientas como sqlmap valen su precio: hacen miles de peticiones por segundo mientras un humano haría decenas.</p>
+
+<h2>Error-based y técnicas avanzadas</h2>
+<p>Además de los tipos más conocidos, existen variantes que aprovechan detalles del motor y de la aplicación. El <strong>error-based</strong> usa el mensaje de error de la base como canal de datos: si la app muestra el error de sintaxis o lo refleja en la página, el atacante fuerza errores que incluyen datos en el texto, como pedir que un valor se convierta a un tipo incompatible:</p>
+<pre><code>' AND CAST((SELECT password FROM users LIMIT 1) AS int)-- -</code></pre>
+<p>El motor intenta convertir la contraseña a entero, falla y el mensaje de error incluye el valor original: la contraseña viaja en el propio error. Por eso los errores de base de datos nunca deben llegar al cliente sin formatear, y menos en producción.</p>
+
+<h3>Qué errores del motor son útiles para el atacante</h3>
+<table>
+<thead>
+<tr><th>Función / técnica</th><th>Motor</th><th>Qué revela</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CAST(... AS int)</code></td><td>MySQL, PostgreSQL, MSSQL</td><td>Datos dentro del mensaje de conversión</td></tr>
+<tr><td><code>UPDATEXML</code></td><td>MySQL</td><td>Datos dentro del error de XPath</td></tr>
+<tr><td><code>substr</code> + comparación</td><td>PostgreSQL</td><td>Extrae carácter por carácter</td></tr>
+</tbody>
+</table>
+
+<h3>Stacked queries: ejecutar varias sentencias</h3>
+<p>En algunos motores se pueden ejecutar varias sentencias separadas por punto y coma. Eso convierte a la inyección en algo mucho más dañino que leer: permite insertar, actualizar y borrar en una sola petición. La clásica sobre la tabla de usuarios:</p>
+<pre><code>'; INSERT INTO users (usuario, password) VALUES ('admin2', 'hacked');-- -</code></pre>
+<p>Muchos drivers no permiten stacked queries por diseño (su API no expone más de una sentencia), y esa es una capa de defensa más: aunque haya inyección, el impacto queda limitado a la lectura. Cuando la aplicación las habilita, es un hallazgo crítico de inmediato.</p>
+
+<h3>Bypasses de filtros: el caso real de los WAF</h3>
+<p>Las aplicaciones que intentan filtrar (quitar espacios, bloquear <code>OR</code>, <code>SELECT</code> o <code>UNION</code>) se evaden combinando variantes: comentarios como espacios (<code>SELECT/**/user</code>), codificación de caracteres, operadores equivalentes (<code>||</code> para concatenar, <code>IN</code> en vez de <code>OR</code>) o tabulación en lugar de espacio. La lección es que ninguna lista negra es completa y la única defensa estructural es la parametrización, no un mejor filtro.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El error de la base de datos no siempre se muestra en pantalla. Que la página no cambie no significa que no haya inyección: puede ser blind boolean o blind time. Antes de descartar un parámetro hay que probar con una demora (<code>SLEEP</code>) y medir el tiempo de respuesta. La ausencia de evidencia visual no es evidencia de ausencia.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón clásico es "escapar" las comillas en vez de parametrizar. Escapar el input (como <code>addslashes</code> en PHP o reemplazar <code>'</code> por <code>\'</code>) parece defensa pero se rompe con codificaciones no UTF-8, con comentarios y con variantes como caracteres NULL. La corrección correcta es eliminar la concatenación: usar placeholders (<code>?</code>) con prepared statements para que la base de datos trate el input como dato puro y jamás como código.
+</div>
+
+<h2>Ejemplo completo: login vulnerable y su versión segura</h2>
+<p>El caso más didáctico, idéntico al que encontrás en DVWA, es un login en PHP sobre la tabla <code>users</code>. Primero la versión vulnerable:</p>
+<pre><code>&lt;?php
+$usuario = $_POST["usuario"];
+$pass    = $_POST["password"];
+$sql = "SELECT * FROM users WHERE usuario = '$usuario' AND password = '$pass'";
+$resultado = $pdo-&gt;query($sql);
+if ($resultado-&gt;rowCount() &gt; 0) { echo "Sesion iniciada"; } else { echo "Credenciales invalidas"; }
+?&gt;</code></pre>
+<p>La atacás con el payload clásico, que en el formulario del laboratorio va en el campo usuario:</p>
+<pre><code>admin' OR '1'='1' -- -</code></pre>
+<p>La consulta final queda así, con la comprobación de contraseña anulada por el comentario:</p>
+<pre><code>SELECT * FROM users WHERE usuario = 'admin' OR '1'='1' -- ' AND password = ''</code></pre>
+<p>El servidor ve la condición <code>OR '1'='1'</code>, que siempre es verdadera, y el login se abre sin conocer contraseña alguna. La corrección es dejar de armar el SQL a mano:</p>
+<pre><code>&lt;?php
+$stmt = $pdo-&gt;prepare("SELECT * FROM users WHERE usuario = ? AND password = ?");
+$stmt-&gt;execute([$_POST["usuario"], $_POST["password"]]);
+$resultado = $stmt-&gt;fetch();
+?&gt;</code></pre>
+<p>Con prepared statements el input nunca entra en contacto con el SQL: llega como parámetro y el motor lo trata como valor literal. El mismo payload de recién se busca como un usuario que literalmente se llama <code>admin' OR '1'='1' -- -</code>, y no existe. Probás el flujo de punta a punta con curl:</p>
+<pre><code>curl -s -X POST http://127.0.0.1:8080/login.php \
+  -d "usuario=admin" -d "password=' OR '1'='1"</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En el análisis de código</strong>: se busca cualquier concatenación en consultas, desde <code>SELECT</code> hasta <code>DELETE</code>. Un grep de <code>query("</code> con variables adentro es el primer paso de toda revisión.</li>
+<li><strong>En la auditoría</strong>: se prueban todos los parámetros, incluidos headers, cookies y JSON. El buscador y el login son los clásicos, pero la inyección también vive en el ordenamiento, los filtros y los endpoints de exportación.</li>
+<li><strong>Con herramientas</strong>: sqlmap se usa para confirmar y extraer, pero el entendimiento manual va primero: sin saber qué parámetro es inyectable, la herramienta solo dispara al azar.</li>
+<li><strong>En la mitigación</strong>: se obliga a prepared statements en toda consulta dinámica, se reduce el privilegio de la cuenta de base de datos de la app y se separan las consultas de reportes que legítimamente son dinámicas.</li>
+<li><strong>En el informe</strong>: un SQLi se reporta con el payload usado, el parámetro afectado y el impacto demostrado (qué tabla se pudo leer), no con una captura del error: el hallazgo vale por la evidencia, no por la pantalla.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA en Docker y entrá a la sección SQL Injection (nivel bajo) en <code>http://127.0.0.1:8080</code>.</li>
+<li>Enviá el payload <code>1' OR '1'='1' -- -</code> en el campo ID y observá cómo se listan más usuarios de los esperados.</li>
+<li>Determiná el número de columnas probando <code>' UNION SELECT null-- -</code>, <code>' UNION SELECT null, null-- -</code> y así sucesivamente.</li>
+<li>Con el número correcto de columnas, ejecutá <code>' UNION SELECT user, password FROM users-- -</code> y anotá los hashes que aparecen.</li>
+<li>Subí el nivel de DVWA a medium y repetí el paso 2: ¿qué cambió y cómo lo detectarías?</li>
+</ol>
+<p>Si completaste los 5 pasos, viste en vivo lo que la teoría describe: una comilla que abre el login, y la diferencia que hace parametrizar.</p>
+<p class="lesson-end">Siguiente lección: cómo se inyecta en bases NoSQL y por qué un ORM no te salva por arte de magia.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optimización de imágenes y assets - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 7 · Rendimiento y calidad</span>
+</header>
+<main class="lesson-content">
+<h1>Optimización de imágenes y assets</h1>
+<p class="lead">Las imágenes suelen ser el mayor peso de una página. En esta lección vas a aprender a elegir el formato correcto, servir el tamaño adecuado a cada pantalla y configurar fuentes para que no afecten el render.</p>
+
+<blockquote>Una imagen optimizada se ve igual y pesa diez veces menos. El arte de la optimización no está en sacrificar calidad, sino en servir exactamente lo que el ojo humano necesita, ni un kilobyte más.</blockquote>
+
+<h2>Formatos modernos: WebP y AVIF</h2>
+<p>WebP y AVIF comprimen mucho mejor que PNG y JPG, con la misma calidad visual y un peso mucho menor.</p>
+<h3>Qué formato usar para cada caso</h3>
+<table>
+<thead><tr><th>Formato</th><th>Cuándo usarlo</th><th>Compresión</th><th>Transparencia</th></tr></thead>
+<tbody>
+<tr><td>AVIF</td><td>Fotos, el estándar actual</td><td>La mejor del mercado</td><td>Sí</td></tr>
+<tr><td>WebP</td><td>Fotos y gráficos, opción segura</td><td>Excelente</td><td>Sí</td></tr>
+<tr><td>PNG</td><td>Capturas de pantalla, texto, poco detalle</td><td>Moderada</td><td>Sí</td></tr>
+<tr><td>JPG</td><td>Solo si no puedes usar los modernos</td><td>Buena</td><td>No</td></tr>
+</tbody>
+</table>
+<h3>Detalle por formato</h3>
+<ul>
+<li><strong>AVIF:</strong> la mejor compresión actual, ideal para fotos. Soporte amplio en navegadores modernos.</li>
+<li><strong>WebP:</strong> excelente equilibrio entre calidad, tamaño y compatibilidad. Es la opción segura por defecto.</li>
+<li><strong>PNG:</strong> sigue siendo útil para imágenes con transparencia y poco detalle, como capturas de pantalla con texto.</li>
+<li><strong>JPG:</strong> aceptable para fotos, pero casi siempre conviene pasarlas a WebP o AVIF.</li>
+</ul>
+<h3>Herramientas para convertir</h3>
+<p>Herramientas como Squoosh, imagemin o la exportación de Figma y Photoshop permiten convertir y comprimir sin instalar nada complicado. En un proyecto real el proceso se automatiza: un script de build pasa todas las imágenes por un compresor y las sube ya optimizadas.</p>
+
+<h2>srcset y sizes para responsive</h2>
+<p>Con srcset le indicas al navegador qué versiones existen, y con sizes cuánto espacio ocupará la imagen en pantalla. El navegador elige la versión más adecuada.</p>
+<pre><code>&lt;img
+  src="foto-1024.webp"
+  srcset="foto-640.webp 640w, foto-1024.webp 1024w, foto-1920.webp 1920w"
+  sizes="(max-width: 768px) 100vw, 1024px"
+  alt="Paisaje de montaña al atardecer"
+  width="1024" height="640"&gt;</code></pre>
+<p>Los valores con w indican el ancho real del archivo y los de sizes, el ancho de renderizado. Así un teléfono carga una imagen pequeña y un monitor grande, una versión nítida sin descargar de más.</p>
+<h3>Cómo decide el navegador</h3>
+<p>El navegador mira el ancho de la ventana, consulta la regla sizes, calcula cuántos píxeles necesita y elige el archivo que alcanza esa nitidez con el menor peso. No le ordenas qué descargar: le das opciones y él elige, considerando también la conexión.</p>
+
+<h2>loading="lazy"</h2>
+<p>El atributo loading="lazy" hace que el navegador difiera las imágenes que están fuera de la pantalla hasta que la persona se acerque con el scroll.</p>
+<pre><code>&lt;img src="producto.webp" alt="Zapatilla deportiva negra" loading="lazy" width="600" height="400"&gt;</code></pre>
+<h3>Qué no debe ser lazy</h3>
+<p>La imagen hero y las primeras imágenes visibles no deben ser lazy, porque retrasaría el LCP. El orden correcto: <code>fetchpriority="high"</code> en la imagen principal, <code>loading="lazy"</code> en todo lo que está fuera de la primera pantalla.</p>
+
+<h2>SVG para íconos y logos</h2>
+<p>Para íconos, logos y gráficos vectoriales el formato correcto es SVG. Escala a cualquier tamaño sin perder nitidez y pesa muy poco.</p>
+<pre><code>&lt;svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Carrito de compra"&gt;
+  &lt;path d="M4 4h2l3 12h9l2-8H8" fill="none" stroke="currentColor" stroke-width="2"/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Usar currentColor permite que el ícono tome el color del texto que lo rodea, ideal para temas claros y oscuros.</p>
+<h3>Inline o sprite</h3>
+<p>Para pocos íconos, el SVG inline es ideal: no genera peticiones extra y hereda el CSS. Para catálogos grandes, un sprite con todos los íconos se descarga una sola vez. Lo que no conviene es una imagen SVG por ícono: multiplica las peticiones.</p>
+
+<h2>Fuentes con font-display: swap</h2>
+<p>Cuando una fuente web tarda en cargar, el texto puede quedar invisible. font-display: swap hace que se muestre primero con una fuente de respaldo y se cambie cuando la definitiva esté lista.</p>
+<pre><code>@font-face {
+  font-family: 'Inter';
+  src: url('/fuentes/Inter.woff2') format('woff2');
+  font-display: swap;
+}</code></pre>
+<p>Además, preload de la fuente, descargar solo el formato woff2 y recortar el subset de caracteres que uses reduce mucho el tiempo de carga.</p>
+<h3>Las tres optimizaciones de fuentes</h3>
+<ul>
+<li><strong>woff2:</strong> el formato más liviano y con el mejor soporte. Nada de ttf ni otf para la web.</li>
+<li><strong>subset:</strong> si tu app es en español, no descargues el alfabeto completo con caracteres cirílicos y griegos. Recorta a lo que usas.</li>
+<li><strong>preload:</strong> declara la fuente como recurso crítico para que no compita con el resto de la página.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Regla simple: fotos en AVIF o WebP, gráficos e íconos en SVG, y dimensiones declaradas siempre. Con eso resuelves el 90 por ciento de los problemas de imágenes.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No uses imágenes más grandes de lo que se muestran. Una foto de 4000 px mostrada en 300 px se descarga igual y arruina tu métrica. Redimensiona en el origen antes de subir.</div>
+
+<h2>Tamaño correcto según uso</h2>
+<h3>Imágenes según su función</h3>
+<ul>
+<li><strong>Imagen hero:</strong> el archivo debe ser lo más liviano posible porque define el LCP. Preload, formato AVIF y compresión fuerte.</li>
+<li><strong>Miniaturas de catálogo:</strong> 300 a 600 px de ancho, con srcset para cubrir los breakpoints.</li>
+<li><strong>Fondos decorativos:</strong> se pueden convertir a degradados CSS o comprimirse al máximo, porque no aportan información.</li>
+</ul>
+<h3>Tabla de referencia rápida</h3>
+<table>
+<thead><tr><th>Uso</th><th>Ancho recomendado</th><th>Formato</th><th>Atributos</th></tr></thead>
+<tbody>
+<tr><td>Hero (LCP)</td><td>Hasta 1920 px</td><td>AVIF o WebP</td><td>fetchpriority="high", sin lazy</td></tr>
+<tr><td>Miniatura</td><td>300 a 600 px</td><td>WebP</td><td>srcset, loading="lazy"</td></tr>
+<tr><td>Detalle de producto</td><td>800 a 1200 px</td><td>WebP</td><td>srcset, width y height</td></tr>
+<tr><td>Decorativo</td><td>Mínimo necesario</td><td>CSS o SVG</td><td>alt="" si es imagen</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: optimizar una galería de productos</h2>
+<p>Una galería con 20 fotos de 2 MB cada una. El proceso completo de optimización.</p>
+<h3>Paso 1: medir el peso actual</h3>
+<pre><code># Antes: 20 x 2 MB = 40 MB totales
+# La portada carga las primeras 6 = 12 MB solo de imagenes.</code></pre>
+<h3>Paso 2: redimensionar y convertir</h3>
+<pre><code># Generar tres versiones por producto:
+# - 640.webp (mini)  - 1024.webp (detalle)  - 1920.webp (zoom)
+# Compresion con Squoosh o imagemin: calidad 70.</code></pre>
+<h3>Paso 3: aplicar atributos</h3>
+<pre><code>&lt;img
+  src="producto-1024.webp"
+  srcset="producto-640.webp 640w, producto-1024.webp 1024w"
+  sizes="(max-width: 768px) 100vw, 640px"
+  alt="Zapatilla deportiva negra con cordones"
+  width="1024" height="768"
+  loading="lazy"&gt;</code></pre>
+<h3>Paso 4: medir el resultado</h3>
+<p>Cada foto pesa ahora entre 40 y 90 KB. La portada pasa de 12 MB a menos de 500 KB, el LCP baja a la mitad y la página se siente instantánea. Misma apariencia visual para el ojo humano.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un proyecto profesional la optimización de imágenes se automatiza en el build: herramientas como Sharp o un servicio de imágenes (imgix, Cloudinary) redimensionan, convierten y sirven el formato correcto según el navegador de cada visitante. El equipo ya no piensa en píxeles: escribe srcset generado automáticamente. La regla se vuelve una política: ninguna imagen entra al repositorio sin pasar por el compresor, y el presupuesto de peso por página se vigila en el CI.</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error que más se repite es usar loading="lazy" también en la imagen hero y en las imágenes de arriba del pliegue. El resultado es el peor de ambos mundos: retrasas el LCP y el usuario ve un hueco gris mientras llega la primera imagen. Lazy es para lo que está fuera de pantalla; la hero merece fetchpriority="high", no laziness.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Revisa las imágenes de tu proyecto y anota sus formatos y pesos actuales.</li>
+<li>Convierte las fotos a WebP y las imágenes grandes a su tamaño real de renderizado.</li>
+<li>Agrega srcset y sizes a una imagen de catálogo.</li>
+<li>Agrega loading="lazy" a las imágenes que están fuera de la primera pantalla.</li>
+<li>Configura font-display: swap en tus fuentes y vuelve a medir con Lighthouse.</li>
+</ol>
+<p class="lesson-end">Con estas técnicas tus páginas se verán igual de bien, pero pesarán mucho menos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

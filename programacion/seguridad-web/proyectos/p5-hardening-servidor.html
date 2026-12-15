@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 5 · Hardening de un servidor web - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 5 · Hardening de un servidor web</h1>
+<p class="lead">Un servidor web bien configurado es la primera defensa: headers de seguridad, TLS con cifrado fuerte, un usuario sin privilegios y sin información que filtre. En este proyecto vas a montar un Nginx local, aplicar un checklist de hardening punto por punto y verificar cada cambio con herramientas reales como curl y sslscan.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un servidor Nginx endurecido y verificado: checklist de hardening completo, configuración con headers de seguridad, TLS con sslscan sin errores críticos, servidor corriendo con un usuario sin privilegios y la evidencia de cada verificación con curl.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>aplicar y verificar un hardening real</strong> a un servidor Nginx local: vas a eliminar la información de versión, agregar los headers de seguridad, configurar TLS con cifrado moderno, correr Nginx como un usuario sin privilegios y limitar la superficie expuesta. Al final vas a poder demostrar con comandos cada punto del checklist.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que configurás headers de seguridad y sabés qué protege cada uno.</li>
+<li>Que configurás TLS correcto y lo verificás con sslscan.</li>
+<li>Que eliminás información que filtra el servidor (banner, errores).</li>
+<li>Que corriés el servicio con un usuario sin privilegios y con permisos mínimos.</li>
+<li>Que documentás un checklist que se puede reutilizar en cualquier servidor.</li>
+</ul>
+<p>Cada header que agregás responde a un ataque concreto del Módulo 3. Esta tabla es la referencia que va en tu README, para que cualquier cambio se entienda y no se toque "por costumbre":</p>
+<table>
+<thead>
+<tr><th>Header</th><th>Qué ataque bloquea</th><th>Valor recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td>Strict-Transport-Security</td><td>Degradación a HTTP</td><td>max-age=31536000</td></tr>
+<tr><td>X-Frame-Options</td><td>Clickjacking</td><td>DENY</td></tr>
+<tr><td>X-Content-Type-Options</td><td>MIME sniffing / type confusion</td><td>nosniff</td></tr>
+<tr><td>Content-Security-Policy</td><td>Contención de XSS</td><td>default-src 'self'</td></tr>
+<tr><td>Referrer-Policy</td><td>Filtrado de la URL previa</td><td>strict-origin-when-cross-origin</td></tr>
+</tbody>
+</table>
+
+<h2>Qué necesitás</h2>
+<p>Nginx instalado localmente (o en un contenedor Linux), un certificado autofirmado para probar TLS y las herramientas de verificación: <code>curl</code> viene con el sistema y <code>sslscan</code> se instala con tu gestor de paquetes. Si estás en Windows, la forma más cómoda es levantar Nginx dentro de un contenedor Docker con el certificado montado.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Estado inicial y checklist</h3>
+<p>Antes de tocar nada, verificá el estado del servidor y guardalo como "antes". Ese punto de partida es lo que después te permite demostrar que el hardening funcionó:</p>
+<pre><code>curl -I http://localhost:80
+# Mirar: Server, X-Powered-By, absence de headers de seguridad</code></pre>
+<table>
+<thead>
+<tr><th>Control del checklist</th><th>Cómo se verifica</th><th>Estado ideal</th></tr>
+</thead>
+<tbody>
+<tr><td>Ocultar version de servidor</td><td><code>server_tokens off</code> + curl</td><td>Server: nginx sin version</td></tr>
+<tr><td>Headers de seguridad</td><td>curl -I</td><td>HSTS, CSP, X-Frame-Options</td></tr>
+<tr><td>TLS moderno</td><td>sslscan</td><td>Sin SSLv2/3, TLS 1.2+</td></tr>
+<tr><td>Usuario sin privilegios</td><td>procesos con ps</td><td>worker como nginx, no root</td></tr>
+<tr><td>Metodos limitados</td><td>curl -X DELETE</td><td>405 Not Allowed</td></tr>
+<tr><td>Sin listado de directorios</td><td>curl de /imagenes</td><td>403 Forbidden</td></tr>
+</tbody>
+</table>
+<p>La tabla completa con estas filas es tu checklist de partida: cada fila tiene el comando de verificación, así que nunca es "confío en que quedó bien", siempre es "lo comprobé con esto".</p>
+
+<h3>2. Ocultar la versión y los headers informativos</h3>
+<p>El servidor por defecto revela su versión y, con frameworks, el lenguaje. Eso le regala información a quien hace el reconocimiento del Proyecto 1. La corrección en <code>nginx.conf</code>:</p>
+<pre><code># nginx.conf - dentro del bloque http
+server_tokens off;
+
+# si hay una app detrás, quitar tambien cabeceras como X-Powered-By
+# se hace en la aplicacion, no en Nginx</code></pre>
+<p>Verificá que la versión desapareció y que quedó solo <code>nginx</code>:</p>
+<pre><code>curl -I http://localhost:80
+# antes: Server: nginx/1.24.0
+# despues: Server: nginx</code></pre>
+<p>Es un cambio de una línea, pero es el que más se nota en una auditoría: eliminar información innecesaria es el primer paso de reducir superficie.</p>
+
+<h3>3. Headers de seguridad</h3>
+<p>Los headers de seguridad que viste en el Módulo 3 se configuran en el bloque <code>server</code>. Este bloque se agrega a la configuración:</p>
+<pre><code># nginx.conf - dentro del bloque server
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Frame-Options "DENY" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Content-Security-Policy "default-src 'self'" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;</code></pre>
+<p>Después de recargar Nginx, verificá que cada header aparezca en la respuesta:</p>
+<pre><code>nginx -s reload
+curl -I http://localhost:80
+# buscar: Strict-Transport-Security, X-Frame-Options,
+#         X-Content-Type-Options, Content-Security-Policy</code></pre>
+<p>Cada header responde a un ataque concreto: X-Frame-Options al clickjacking, nosniff al type confusion, CSP a la contención de XSS y HSTS a la degradación de HTTPS. Cuando documentes el checklist, poné al lado de cada header qué ataque bloquea: es la diferencia entre copiar configuraciones y entenderlas.</p>
+
+<h3>4. TLS con cifrado moderno</h3>
+<p>Con un certificado autofirmado en la máquina local, configurá el bloque HTTPS con protocolos y cifrados modernos. La base segura se ve así:</p>
+<pre><code># nginx.conf - dentro del bloque server :443
+listen 443 ssl;
+ssl_certificate     /etc/ssl/servidor.crt;
+ssl_certificate_key /etc/ssl/servidor.key;
+ssl_protocols       TLSv1.2 TLSv1.3;
+ssl_ciphers         'ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:...';</code></pre>
+<p>La verificación con sslscan te dice si quedó algo antiguo:</p>
+<pre><code>sslscan --no-colour https://localhost:443
+# buscar en la salida: "Accepted" para TLSv1.2 y TLSv1.3
+# y que NO haya SSLv2, SSLv3, TLSv1.0 ni TLSv1.1</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Configurar solo "TLS 1.2+" no es garantía: el listado de cipher suites importa tanto como el protocolo. Si permitís cifrados débiles (RC4, 3DES, cifrados sin forward secrecy), la conexión puede ser "TLS 1.2" pero débil igual. Revisá con sslscan que no figuren, y usá suites con <code>ECDHE</code> o <code>AES-GCM</code>. El comando de verificación es el que manda, no la intención.
+</div>
+
+<h3>5. Usuario sin privilegios y permisos</h3>
+<p>Nginx no debe correr como root: el proceso maestro lo necesita para abrir el puerto 80, pero los workers que atienden peticiones deben ser un usuario dedicado. En los paquetes oficiales ya existe el usuario <code>nginx</code>; verificá que esté activo y que la carpeta del sitio no sea de root:</p>
+<pre><code># verificar quien corre los workers
+ps aux | grep nginx
+# esperado: el worker corre como nginx, no como root
+
+# el usuario de configuracion
+# nginx.conf: user nginx;
+
+# permisos de la web (ejemplo)
+chown -R nginx:nginx /var/www/mi-sitio
+chmod -R 755 /var/www/mi-sitio</code></pre>
+<p>Si un atacante logra ejecutar código en el servidor, el daño queda limitado a los permisos del usuario que corre el proceso. Un servidor como root convierte cada fallo de la aplicación en un compromiso total del sistema: es el control de checklist que más impacto tiene y el que más se saltea.</p>
+
+<h3>6. Limitar métodos y directorios</h3>
+<p>Reducí la superficie: bloqueá los métodos HTTP que no usás y desactivá el listado de directorios. En la configuración:</p>
+<pre><code># limitar metodos en el bloque location
+if ($request_method !~ ^(GET|HEAD|POST)$ ) {
+    return 405;
+}
+
+# desactivar listado de directorios
+location / {
+    autoindex off;
+}</code></pre>
+<p>Y verificá el efecto con curl:</p>
+<pre><code>curl -X DELETE http://localhost:80/           # debe dar 405
+curl -X OPTIONS http://localhost:80/          # debe dar 405
+curl -I http://localhost:80/imagenes/         # debe dar 403</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común de hardening es configurar y no verificar: se agregan headers, se cambia el usuario, y nadie corre los comandos de comprobación. Un header mal escrito (una comilla de más en la CSP) no da error al recargar Nginx: simplemente no se envía, o peor, bloquea la propia página. La regla de oro: cada línea del checklist se acompaña SIEMPRE del comando que la prueba, y la captura de ese comando va al reporte. Hardening sin verificación es una lista de buenas intenciones.
+</div>
+
+<h3>7. Checklist final documentado</h3>
+<p>El entregable de este proyecto es el checklist con estado. Escribilo en el README del repo con la estructura de verificación:</p>
+<pre><code>## Checklist de hardening - Nginx
+
+| Control                        | Verificacion          | Estado  |
+|--------------------------------|-----------------------|---------|
+| server_tokens off              | curl -I               | OK      |
+| Headers de seguridad           | curl -I               | OK      |
+| TLS 1.2+ sin cifrados debiles  | sslscan               | OK      |
+| Worker como usuario sin root   | ps aux | grep nginx   | OK      |
+| Metodos limitados              | curl -X DELETE        | OK      |
+| Sin listado de directorios     | curl /imagenes/       | OK      |
+
+Cada fila OK tiene su captura de salida en la carpeta evidencias/.</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Sin tocar la config, corré <code>curl -I</code> y anotá qué headers de seguridad faltan.</li>
+<li>Agregá <code>server_tokens off</code> y confirmá el cambio en la cabecera Server.</li>
+<li>Corré sslscan antes y después de fijar protocolos, y compará las dos salidas.</li>
+<li>Probá <code>curl -X DELETE</code> contra tu sitio y confirmá la respuesta 405.</li>
+<li>Escribí el checklist completo con el estado de cada control y su comando de verificación.</li>
+</ol>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El checklist se aprueba antes de aplicar</strong>: en producción, el equipo revisa y aprueba cada cambio del checklist antes de tocar el servidor. Ningún hardening se aplica a ciegas sobre un sistema en uso.</li>
+<li><strong>Se usa un estándar como referencia</strong>: CIS Benchmarks y la OWASP tienen listas oficiales de hardening. El checklist propio se construye sobre esas, adaptado al servidor y al equipo.</li>
+<li><strong>Todo cambio va a control de versiones</strong>: la configuración de Nginx se versiona en Git y se prueba en staging antes de producción. Un servidor endurecido sin versionar es un cambio que nadie sabe explicar al mes.</li>
+<li><strong>Se re-verifica después de cada actualización</strong>: una actualización de Nginx o de TLS puede reintroducir configuraciones inseguras. El checklist se re-corre, no se confía en la versión anterior.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li><code>curl -I</code> muestra <code>Server: nginx</code> sin versión y los headers de seguridad presentes.</li>
+<li><code>sslscan</code> acepta solo TLS 1.2 y 1.3, sin protocolos ni cifrados débiles.</li>
+<li><code>ps aux</code> muestra los workers corriendo como usuario <code>nginx</code>, no como root.</li>
+<li><code>curl -X DELETE</code> y <code>curl -X OPTIONS</code> responden 405.</li>
+<li>El listado de directorios devuelve 403.</li>
+<li>El checklist en el README tiene cada control con su comando de verificación y el estado.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>El repositorio con la configuración de Nginx versionada (<code>nginx.conf</code>, sitio y certificado de prueba).</li>
+<li>El checklist de hardening con estado y comando de verificación por control.</li>
+<li>Las capturas de verificación (curl y sslscan) en <code>evidencias/</code>.</li>
+<li>Un README que explique qué protege cada header y por qué corremos sin root.</li>
+<li>El link del repo en tu portafolio.</li>
+</ul>
+
+<p class="lesson-end">Tu servidor ya no filtra información y responde con cifrado moderno. El siguiente desafío es auditar la capa de datos: la API REST, que es el Proyecto 6.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

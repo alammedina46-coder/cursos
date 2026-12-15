@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variables de entorno y .env en frontend - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Variables de entorno y .env en frontend</h1>
+<p class="lead">Nunca debes escribir configuraciones (URLs de API, claves) directamente en tu código. Las variables de entorno se guardan en un archivo <code>.env</code> y tu app las lee en tiempo de ejecución. Así el mismo código funciona en desarrollo y en producción cambiando solo un archivo.</p>
+
+<blockquote>
+Una variable de entorno separa la configuración del código: el mismo código cambia de comportamiento según el entorno donde corre, sin tocar una sola línea de la lógica.
+</blockquote>
+
+<h2>Qué son las variables de entorno</h2>
+<p>Son valores que quedan fuera del código y dependen del entorno (local, testing, producción). Ejemplo: en local tu API está en <code>http://localhost:3000</code> y en producción en <code>https://api.misitio.com</code>.</p>
+<pre><code>VITE_API_URL=http://localhost:3000</code></pre>
+
+<h3>Por qué no se escriben en el código</h3>
+<p>Si pegás la URL directamente en <code>App.jsx</code>, ese valor queda mezclado con la lógica. Para probar en otro entorno tenés que editar el código, y es fácil que un valor de prueba se escape a producción. Con variables de entorno, el código queda genérico y la configuración vive en un archivo que no se toca casi nunca. Además, en un equipo, cada persona puede tener su propio <code>.env</code> sin pisar el de los demás.</p>
+
+<table>
+<thead>
+<tr><th>Entorno</th><th>Archivo</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>Todos</td><td><code>.env</code></td><td>Siempre se carga</td></tr>
+<tr><td>Desarrollo</td><td><code>.env.development</code></td><td>Con <code>npm run dev</code></td></tr>
+<tr><td>Producción</td><td><code>.env.production</code></td><td>Con <code>npm run build</code></td></tr>
+<tr><td>Referencia</td><td><code>.env.example</code></td><td>Se sube a Git, con valores vacíos</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Regla de oro</strong>
+Cualquier variable que empiece con <code>VITE_</code> queda expuesta en el código del navegador. Por eso <strong>jamás</strong> pongas secretos en un frontend: la API key de Stripe, contraseñas de bases de datos o tokens privados van siempre del lado del backend. Aquí solo van URLs y claves públicas (ej. <code>NEXT_PUBLIC_</code> en Next.js, <code>VITE_</code> en Vite).
+</div>
+
+<h2>Cómo se usa en Vite</h2>
+<ol>
+<li>Crea un archivo <code>.env</code> en la raíz del proyecto:</li>
+</ol>
+<pre><code>VITE_API_URL=http://localhost:3000
+VITE_GOOGLE_CLIENT_ID=123456789.apps.googleusercontent.com</code></pre>
+<ol start="2">
+<li>En tu código, accede con <code>import.meta.env</code>:</li>
+</ol>
+<pre><code>const apiUrl = import.meta.env.VITE_API_URL
+
+const res = await fetch(`${apiUrl}/productos`)
+console.log(import.meta.env.MODE)   // "development" o "production"</code></pre>
+<p>Vite las sustituye en tiempo de build: <code>VITE_API_URL</code> se reemplaza por su valor en el archivo final.</p>
+
+<h3>Por qué es "en tiempo de build" y no "en tiempo de ejecución"</h3>
+<p>Las variables de entorno del frontend no se leen cuando la app ya está en el navegador: se inyectan cuando el código se construye (<code>npm run build</code>). Por eso, si cambiás un valor en <code>.env</code> y subís un build viejo, el navegador seguirá viendo el valor anterior. También explica por qué hay que reiniciar el dev server después de editar el <code>.env</code>: el cambio se aplica al reconstruir, no al recargar la página.</p>
+
+<h2>Variables según entorno</h2>
+<p>Puedes tener varios archivos; Vite los carga automáticamente según el modo:</p>
+<pre><code>.env              # para todos los entornos
+.env.development   # cuando usas npm run dev
+.env.production    # cuando usas npm run build</code></pre>
+<p>Los archivos específicos tienen prioridad sobre el <code>.env</code> general. Así tenés valores por defecto en <code>.env</code> y los sobrescribís solo en el entorno que lo necesita.</p>
+
+<h3>Qué pasa si dos archivos definen la misma variable</h3>
+<p>Vite sigue un orden de prioridad: <code>.env</code> es el más "débil", y los específicos de modo lo pisan. Si <code>.env.production</code> define <code>VITE_API_URL</code>, en producción se usa ese valor, aunque <code>.env</code> tenga otro. Esta jerarquía te permite tener un default en <code>.env</code> y sobrescribir puntualmente en cada entorno sin duplicar configuraciones.</p>
+
+<h2>No subas los secretos a Git</h2>
+<p>Agrega siempre los archivos <code>.env</code> a tu <code>.gitignore</code>. Y crea un <code>.env.example</code> (este sí se sube) con las variables vacías para que los compañeros sepan cuáles existen:</p>
+<pre><code># .env.example
+VITE_API_URL=
+VITE_GOOGLE_CLIENT_ID=</code></pre>
+<p>El <code>.env.example</code> funciona como documentación: lista las variables del proyecto, cuáles son obligatorias y (con un comentario) qué valor esperan. Un dev nuevo clona el repo, copia el archivo a <code>.env</code> y completa sus valores.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: creés el <code>.env</code>, lo usás, lo commiteás "sin querer" y luego lo borrás del repo pensando que el problema terminó. No terminó: los secretos ya viven en el historial de Git y cualquier persona con acceso al repo puede verlos. La corrección: si un secreto se llegó a commitear, asumí que está comprometido, rotá (cambiá) esa clave en el proveedor y después limpiá el historial con <code>git filter-repo</code>. Cambiar la clave siempre antes que nada.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si ya commiteaste un <code>.env</code> con secretos, borrarlo del repo no basta: queda en el historial de Git. Rota (cambia) esas claves inmediatamente y limpia el historial con <code>git filter-repo</code>.
+</div>
+
+<h2>Variables en producción</h2>
+<p>En Vercel, Netlify o Railway defines las mismas variables en el panel del proyecto (Settings → Environment Variables). Nunca las pegas en el código: se configuran en la plataforma y el build las inyecta.</p>
+
+<h3>El flujo en la nube</h3>
+<p>La plataforma guarda tus variables cifradas y solo las inyecta en el momento del build. Vos no tenés acceso a lo que guarda el equipo (y eso está bien), pero tu código las lee igual. Si un miembro del equipo deja de trabajar, el acceso a las variables se revoca, pero el build sigue funcionando porque las variables viven en la plataforma, no en la computadora de nadie.</p>
+
+<h2>Ejemplo completo: una app que cambia de API según el entorno</h2>
+<p>Armemos un caso de punta a punta: una app que muestra productos y usa una API distinta en cada entorno.</p>
+<pre><code># .env
+VITE_API_URL=http://localhost:3000
+
+# .env.production
+VITE_API_URL=https://api.misitio.com</code></pre>
+<p>En el código, un solo componente:</p>
+<pre><code>export default function Productos() {
+  const [items, setItems] = useState([])
+
+  useEffect(() =&gt; {
+    fetch(`${import.meta.env.VITE_API_URL}/productos`)
+      .then(res =&gt; res.json())
+      .then(setItems)
+  }, [])
+
+  return (
+    &lt;ul&gt;
+      {items.map(item =&gt; &lt;li key={item.id}&gt;{item.nombre}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  )
+}</code></pre>
+<p>Con <code>npm run dev</code> la app consulta la API local; con <code>npm run build</code> + <code>npm run preview</code> consulta la de producción. El código es idéntico: solo cambió el archivo de configuración. Ese es el poder de separar configuración de lógica.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><strong>La variable llega como <code>undefined</code></strong>: olvidaste el prefijo <code>VITE_</code> (en Vite) o reiniciar el servidor después de crearla.</li>
+<li><strong>Recargar el dev server</strong>: después de editar <code>.env</code>, reinicia <code>npm run dev</code>; a veces no toma los cambios en caliente.</li>
+<li><strong>Confundir URLs</strong>: verifica en la consola con <code>console.log(import.meta.env.VITE_API_URL)</code> qué valor se usó realmente.</li>
+</ul>
+
+<h3>Por qué aparece undefined y qué significa</h3>
+<p><code>undefined</code> casi siempre significa una de dos cosas: la variable no existe en el archivo que Vite está cargando, o no tiene el prefijo correcto. En Vite, solo lo que empieza con <code>VITE_</code> se expone al código del navegador; una variable <code>API_URL=</code> sin prefijo existe en el sistema pero <code>import.meta.env.API_URL</code> devuelve <code>undefined</code>. El primer reflejo ante un <code>undefined</code> es verificar el prefijo y reiniciar el dev server.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Las variables de entorno en un equipo se manejan con mucho cuidado porque un error cuesta plata:</p>
+<ul>
+<li><strong>Nadie conoce los secretos de producción</strong>: el <code>.env.production</code> real vive solo en la plataforma; los devs trabajan con valores de desarrollo.</li>
+<li><strong>Los secretos se rotan</strong>: si un dev se va del equipo o una clave se filtra, la clave se cambia en la plataforma, no se "convive" con el riesgo.</li>
+<li><strong>La configuración se documenta</strong>: el <code>.env.example</code> del repo dice qué variables existen y para qué sirven.</li>
+<li><strong>En el PR no aparecen secretos</strong>: al revisar código, nadie aprueba un commit que traiga un <code>.env</code> con valores reales.</li>
+</ul>
+<p>En las entrevistas preguntan exactamente esto: "¿dónde guardás la API key en un frontend?". La respuesta correcta es: la del backend, y en el frontend solo URLs y claves públicas.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un <code>.env</code> en tu proyecto Vite con <code>VITE_API_URL=http://localhost:3000</code>.</li>
+<li>En <code>App.jsx</code>, muestra <code>import.meta.env.VITE_API_URL</code> en pantalla.</li>
+<li>Reinicia <code>npm run dev</code> y verifica que aparezca el valor.</li>
+<li>Agrega <code>.env</code> a tu <code>.gitignore</code> y crea un <code>.env.example</code>.</li>
+<li>Cambia el valor a otra URL y confirma que la app lo refleja.</li>
+</ol>
+<p>Si completaste los 5 pasos, tu app ya separa la configuración del código como en producción.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

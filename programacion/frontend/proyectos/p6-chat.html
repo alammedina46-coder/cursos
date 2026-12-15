@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 6 · Chat conectado al backend WebSockets - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 6 · Chat conectado al backend WebSockets</h1>
+<p class="lead">Este proyecto te muestra el lado más vivo del frontend: el tiempo real. Un chat que recibe los mensajes de otras personas sin recargar la página, al instante. Es la tecnología de WhatsApp Web y de los soportes en vivo, y aquí la conectas al chat con WebSockets del curso de backend.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir el <strong>frontend de un chat en tiempo real</strong> que se conecta al chat del <strong>Proyecto 5 del curso de backend</strong> (que usa la librería socket.io en el servidor). Tu app muestra la lista de mensajes con scroll, un input para enviar, distingue tus mensajes de los ajenos y maneja la reconexión cuando la conexión se cae. Este proyecto demuestra que dominas el tiempo real y los eventos asíncronos.</p>
+<p>Usa aquí las lecciones del Módulo 5 (consumo de APIs) y del Módulo 3 (hooks y efectos con <code>useEffect</code>). También te sirven las lecciones del curso de backend sobre WebSockets para entender qué eventos emite el servidor. Necesitas el backend del chat corriendo en <code>http://localhost:3000</code>.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Conexión al servidor de socket.io con la librería <code>socket.io-client</code>.</li>
+<li>Login previo para obtener el token que se envía al conectar.</li>
+<li>Lista de mensajes con scroll automático al final al llegar uno nuevo.</li>
+<li>Input para escribir y enviar mensajes con Enter.</li>
+<li>Distinción visual entre mensajes propios y ajenos.</li>
+<li>Cargar el historial al entrar a la sala.</li>
+<li>Indicador de conexión y manejo de reconexión automática.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Crea la app e instala el cliente de socket.io</h3>
+<pre><code>npm create vite@latest chat-frontend
+
+# Elige: React y JavaScript
+cd chat-frontend
+npm install
+npm install socket.io-client
+npm run dev</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> El backend del curso usa <strong>socket.io</strong>, así que el cliente correcto es <code>socket.io-client</code>. Si tu backend usara el WebSocket nativo del navegador, no necesitarías librería: <code>new WebSocket("ws://localhost:3000")</code>. La regla es simple: el cliente debe hablar el mismo protocolo que el servidor.</div>
+
+<h3>2. Conexión y estado global del chat</h3>
+<p>Crea <code>src/App.jsx</code>. La conexión se abre cuando hay token y se cierra (cleanup) al desmontar. Escucha los eventos que emite el backend: <code>historial</code>, <code>nuevo-mensaje</code>, <code>connect</code> y <code>disconnect</code>:</p>
+<pre><code>import { useEffect, useRef, useState } from "react";
+import { io } from "socket.io-client";
+
+const API = "http://localhost:3000/api";
+const SOCKET_URL = "http://localhost:3000";
+
+const usuarioDelToken = (token) =&gt; {
+  try {
+    return JSON.parse(atob(token.split(".")[1])).sub;
+  } catch {
+    return null;
+  }
+};
+
+export default function App() {
+  const [token, setToken] = useState(() =&gt; localStorage.getItem("accessToken"));
+  const [mensajes, setMensajes] = useState([]);
+  const [texto, setTexto] = useState("");
+  const [salaId, setSalaId] = useState(1);
+  const [conectado, setConectado] = useState(false);
+  const socketRef = useRef(null);
+  const finRef = useRef(null);
+
+  useEffect(() =&gt; {
+    if (!token) return;
+
+    const socket = io(SOCKET_URL, { auth: { token } });
+    socketRef.current = socket;
+
+    socket.on("connect", () =&gt; {
+      setConectado(true);
+      socket.emit("unirse-sala", { salaId });
+    });
+    socket.on("disconnect", () =&gt; setConectado(false));
+    socket.on("historial", (historial) =&gt; setMensajes(historial));
+    socket.on("nuevo-mensaje", (m) =&gt; setMensajes((actual) =&gt; [...actual, m]));
+
+    return () =&gt; socket.disconnect();
+  }, [token, salaId]);
+
+  useEffect(() =&gt; {
+    finRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [mensajes]);
+
+  return null;
+}</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> No olvides el cleanup: <code>return () =&gt; socket.disconnect()</code>. Si el efecto se vuelve a ejecutar (por ejemplo al cambiar de sala) sin cerrar la conexión anterior, acumularás sockets abiertos y verás mensajes duplicados.</div>
+
+<h3>3. Login y envío de mensajes</h3>
+<p>Agrega el formulario de login y la función de enviar. socket.io-client incluye reconexión automática por defecto; cuando se restablece, vuelve a entrar a la sala con <code>socket.io.on("reconnect", ...)</code>:</p>
+<pre><code>  const iniciarSesion = async (e) =&gt; {
+    e.preventDefault();
+    const datos = new FormData(e.target);
+    const res = await fetch(API + "/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: datos.get("email"),
+        password: datos.get("password")
+      })
+    });
+    const respuesta = await res.json();
+    if (!res.ok) throw new Error(respuesta.mensaje || "No se pudo iniciar sesión.");
+    localStorage.setItem("accessToken", respuesta.token);
+    setToken(respuesta.token);
+  };
+
+  const enviar = (e) =&gt; {
+    e.preventDefault();
+    if (!texto.trim()) return;
+    socketRef.current?.emit("enviar-mensaje", { salaId, contenido: texto });
+    setTexto("");
+  };
+
+  useEffect(() =&gt; {
+    const socket = socketRef.current;
+    if (!socket) return;
+    const reconectar = () =&gt; socket.emit("unirse-sala", { salaId });
+    socket.io.on("reconnect", reconectar);
+    return () =&gt; socket.io.off("reconnect", reconectar);
+  }, [salaId]);</code></pre>
+
+<h3>4. Interfaz del chat</h3>
+<p>Renderiza el login cuando no hay token y el chat cuando lo hay. El ID del usuario se obtiene del payload del token (<code>sub</code>) para pintar "propio" o "ajeno":</p>
+<pre><code>  if (!token) {
+    return (
+      &lt;form onSubmit={iniciarSesion} className="login-chat"&gt;
+        &lt;h1&gt;Entrar al chat&lt;/h1&gt;
+        &lt;input name="email" placeholder="Email" /&gt;
+        &lt;input name="password" type="password" placeholder="Contraseña" /&gt;
+        &lt;button&gt;Entrar&lt;/button&gt;
+      &lt;/form&gt;
+    );
+  }
+
+  const miId = usuarioDelToken(token);
+
+  return (
+    &lt;main className="chat"&gt;
+      &lt;header&gt;
+        &lt;h1&gt;Chat en tiempo real&lt;/h1&gt;
+        &lt;span className={conectado ? "estado ok" : "estado"}&gt;
+          {conectado ? "Conectado" : "Reconectando..."}
+        &lt;/span&gt;
+      &lt;/header&gt;
+      &lt;label&gt;
+        Sala:
+        &lt;input type="number" value={salaId} onChange={(e) =&gt; setSalaId(Number(e.target.value))} /&gt;
+      &lt;/label&gt;
+      &lt;div className="mensajes"&gt;
+        {mensajes.map((m) =&gt; (
+          &lt;p key={m.id} className={m.usuario.id === miId ? "propio" : "ajeno"}&gt;
+            &lt;strong&gt;{m.usuario.nombre}:&lt;/strong&gt; {m.contenido}
+          &lt;/p&gt;
+        ))}
+        &lt;div ref={finRef} /&gt;
+      &lt;/div&gt;
+      &lt;form onSubmit={enviar}&gt;
+        &lt;input value={texto} onChange={(e) =&gt; setTexto(e.target.value)} placeholder="Escribe un mensaje" /&gt;
+        &lt;button&gt;Enviar&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/main&gt;
+  );</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> El <code>ref</code> (<code>finRef.current?.scrollIntoView()</code>) en un elemento al final de la lista es la forma simple de mantener el scroll abajo. Al ejecutarse en el <code>useEffect</code> dependiente de <code>mensajes</code>, se dispara cada vez que llega un mensaje nuevo.</div>
+
+<h2>Verificación</h2>
+<ul>
+<li>Con el backend corriendo, haces login y entras al chat.</li>
+<li>El historial de la sala se carga al conectarte.</li>
+<li>Abres dos pestañas con dos usuarios: el mensaje aparece en ambas al instante.</li>
+<li>Tus mensajes se ven de una forma y los ajenos de otra.</li>
+<li>El scroll baja automáticamente al recibir mensajes.</li>
+<li>Si detienes el backend, el indicador cambia a "Reconectando...".</li>
+<li>Al volver a levantar el backend, la conexión se restablece y sigues en la sala.</li>
+<li>No hay sockets duplicados (cada mensaje aparece una sola vez).</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Indicador de "alguien está escribiendo" con el evento <code>escribiendo</code>.</li>
+<li>Lista de salas cargada desde <code>GET /api/salas</code> con un selector.</li>
+<li>Mensajes agrupados por fecha y avatares con iniciales.</li>
+<li>Botón de "cerrar sesión" que desconecta y limpia el token.</li>
+<li>Envío con Enter sin recargar y estado de "enviando".</li>
+<li>Tests con Vitest simulando dos clientes con <code>socket.io-client</code>.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>App con <code>socket.io-client</code> instalado.</li>
+<li>Login que obtiene el token y lo envía en la conexión (<code>auth: { token }</code>).</li>
+<li>Eventos <code>historial</code> y <code>nuevo-mensaje</code> manejados.</li>
+<li>Lista con scroll automático y distinción propio/ajeno.</li>
+<li>Reconexión automática que vuelve a unirse a la sala.</li>
+<li>Cleanup correcto de la conexión en <code>useEffect</code>.</li>
+<li>README explicando qué backend levantar y con qué credenciales de prueba.</li>
+<li>Repositorio en GitHub enlazado desde tu página personal.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

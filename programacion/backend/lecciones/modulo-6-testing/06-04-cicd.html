@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI/CD con GitHub Actions - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+<h1>CI/CD con GitHub Actions</h1>
+<p class="lead">En un trabajo real nadie sube código a producción sin verificar. Cada cambio pasa por una tubería automática: se instalan dependencias, corren los tests, se construye el proyecto y, si todo está bien, se despliega. Eso es CI/CD, y en esta lección lo construirás con GitHub Actions.</p>
+
+<h2>Qué es CI/CD</h2>
+<ul>
+<li><strong>CI (Integración Continua)</strong>: cada vez que haces push o creas un pull request, la máquina ejecuta automáticamente los checks (instalar dependencias, linter, tests). Si algo falla, no se integra el cambio.</li>
+<li><strong>CD (Despliegue Continuo / Entrega Continua)</strong>: cuando los checks pasan, el código se despliega automáticamente a un servidor (staging o producción).</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — CI/CD automatiza todo el viaje del código: desde el commit hasta que está corriendo en un servidor, verificando la calidad en cada paso.
+</blockquote>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+CI no es "correr tests en el pasado": es la garantía de que <em>cada</em> cambio nuevo se verifica, no solo los que te acuerdas de probar. El miedo a romper producción desaparece cuando los tests te avisan antes del merge.
+</div>
+
+<h2>GitHub Actions y la estructura de workflows</h2>
+<p>GitHub Actions ejecuta <strong>workflows</strong> definidos en archivos YAML dentro de la carpeta <code>.github/workflows/</code>. Cada workflow:</p>
+<ul>
+<li>Se dispara con <strong>triggers</strong> (push, pull_request, schedule...).</li>
+<li>Corre en una <strong>máquina virtual</strong> efímera (Linux, Windows, macOS).</li>
+<li>Contiene uno o varios <strong>jobs</strong>.</li>
+<li>Cada job tiene <strong>steps</strong>: acciones encadenadas (hacer checkout, instalar Node, correr tests).</li>
+</ul>
+<pre><code>proyecto/
+  .github/
+    workflows/
+      ci.yml        # integración continua (tests)
+      deploy.yml    # despliegue
+  src/
+  tests/
+  package.json</code></pre>
+
+<h2>El workflow básico: ci.yml</h2>
+<pre><code># .github/workflows/ci.yml
+name: CI
+
+# Triggers: cuando se hace push a main o se abre/actualiza un pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    # Sistema operativo de la máquina que ejecutará los steps
+    runs-on: ubuntu-latest
+
+    # Estrategia de versiones de Node (matriz)
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      # 1. Descargar el código del repositorio
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      # 2. Instalar la versión de Node elegida
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      # 3. Instalar dependencias (npm ci usa package-lock.json exacto)
+      - name: Instalar dependencias
+        run: npm ci
+
+      # 4. Correr el linter si lo tienes
+      - name: Lint
+        run: npm run lint
+
+      # 5. Correr los tests (unitarios + integración)
+      - name: Tests
+        run: npm test</code></pre>
+<p>Desglose de los steps más importantes:</p>
+<table>
+<tr><th>Step</th><th>Acción</th><th>Qué hace</th></tr>
+<tr><td><code>checkout@v4</code></td><td>Descargar código</td><td>Trae tu repositorio a la máquina de CI</td></tr>
+<tr><td><code>setup-node@v4</code></td><td>Instalar Node</td><td>Configura la versión y el caché de npm</td></tr>
+<tr><td><code>npm ci</code></td><td>Instalar dependencias</td><td>Instala exactamente lo que dice <code>package-lock.json</code></td></tr>
+<tr><td><code>npm test</code></td><td>Ejecutar tests</td><td>Corre la suite; si falla, el job falla</td></tr>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Usa <code>npm ci</code> en CI, no <code>npm install</code>. <code>npm ci</code> instala exactamente las versiones del <code>package-lock.json</code> y borra <code>node_modules</code> antes, garantizando builds reproducibles. Además es más rápido.
+</div>
+
+<h2>Cache de dependencias</h2>
+<p>Instalar <code>node_modules</code> en cada ejecución es lento. El caché acelera el pipeline:</p>
+<pre><code>- name: Configurar Node.js
+  uses: actions/setup-node@v4
+  with:
+    node-version: 20
+    cache: npm   # detecta package-lock.json y cachea node_modules automáticamente</code></pre>
+<p>El caché se guarda entre ejecuciones: si <code>package-lock.json</code> no cambió, las dependencias ya están instaladas en caché y el step casi no tarda.</p>
+
+<h2>Triggers (cuándo corre el workflow)</h2>
+<pre><code>on:
+  push:                       # cada push
+    branches: [main, develop]
+  pull_request:               # cada PR (y cada actualización del PR)
+    branches: [main]
+  schedule:                   # corre cada día a las 3 a.m. (cron)
+    - cron: "0 3 * * *"
+  workflow_dispatch:          # permite ejecutarlo a mano desde la interfaz</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El flujo estándar en los equipos: <code>pull_request</code> ejecuta CI en cada PR (verificación previa al merge) y <code>push</code> a <code>main</code> ejecuta CI + deploy. Así nadie integra código sin pasar los checks.
+</div>
+
+<h2>Deploy automático con un workflow sencillo</h2>
+<p>Una vez que CI pasa, el deploy puede dispararse. Un ejemplo de despliegue a una plataforma como Render o Railway usando secretos guardados en el repositorio:</p>
+<pre><code># .github/workflows/deploy.yml
+name: Deploy
+
+# Se dispara cuando el job "test" de CI termina con éxito en main
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Solo si CI terminó correctamente
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Desplegar a Render
+        env:
+          # Los secretos se definen en Settings → Secrets and variables → Actions
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          curl -X POST "$RENDER_DEPLOY_HOOK"</code></pre>
+<p>Alternativa simple para mostrar en tu portafolio: desplegar a una plataforma que soporta Git push, o construir una imagen Docker:</p>
+<pre><code>- name: Iniciar sesión en Docker Hub
+  uses: docker/login-action@v3
+  with:
+    username: ${{ secrets.DOCKER_USERNAME }}
+    password: ${{ secrets.DOCKER_PASSWORD }}
+
+- name: Construir y publicar imagen
+  uses: docker/build-push-action@v6
+  with:
+    context: .
+    push: true
+    tags: ${{ secrets.DOCKER_USERNAME }}/mi-api:latest</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Los secretos se guardan en <strong>Settings → Secrets and variables → Actions</strong> del repositorio y se referencian con <code>secrets.NOMBRE</code>. Jamás escribas contraseñas, tokens o URLs de deploy directamente en el archivo YAML: quedan visibles en el historial de Git.
+</div>
+
+<h2>Badges de estado en el README</h2>
+<p>Una marca visual de que tu proyecto pasa CI. GitHub genera el badge automáticamente:</p>
+<pre><code># En tu README.md
+
+[![CI](https://github.com/TU_USUARIO/TU_PROYECTO/actions/workflows/ci.yml/badge.svg)](https://github.com/TU_USUARIO/TU_PROYECTO/actions/workflows/ci.yml)</code></pre>
+<p>Se muestra así en el README: <code>[![CI](...)]</code> — un escudo verde "CI passing" o rojo "CI failing". Es una señal profesional inmediata para cualquiera que visite tu repo.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Un badge verde de CI en tu portafolio dice más que muchas líneas de texto: demuestra que tu proyecto se verifica automáticamente en cada cambio, que es como trabajan los equipos reales.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Todo cambio llega por PR; CI corre en el PR y los checks son obligatorios para hacer merge (protección de rama).</li>
+<li>Los pipelines incluyen: lint, tests unitarios, tests de integración, construcción del build y a veces análisis de seguridad (como <code>npm audit</code>).</li>
+<li>El deploy va a <em>staging</em> primero y, tras validación, a producción (a menudo con aprobación manual en el paso final).</li>
+<li>Los secretos y credenciales nunca viven en el código: se inyectan como variables de entorno en la plataforma o como secretos de GitHub.</li>
+<li>El pipeline de producción suele estar restringido a la rama <code>main</code> y protegido contra ejecuciones maliciosas de PRs externos.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Subir secretos en el YAML o el .env</strong>: compromete tu cuenta y tu servidor.</li>
+<li><strong>Usar <code>npm install</code></strong> en vez de <code>npm ci</code>: builds no reproducibles.</li>
+<li><strong>Olvidar el archivo de configuración de la BD de prueba</strong>: los tests de integración fallan en CI aunque pasen en local.</li>
+<li><strong>Deploy que ignora el resultado de CI</strong>: es el riesgo de desplegar un código sin verificar.</li>
+<li><strong>Tests flaky en CI</strong>: dependen de red, fechas o datos compartidos y fallan aleatoriamente, perdiendo la confianza del equipo en el pipeline.</li>
+<li><strong>No proteger la rama main</strong>: sin "required checks", los PRs se integran sin pasar CI.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea la carpeta <code>.github/workflows/</code> en tu proyecto de backend.</li>
+<li>Escribe <code>ci.yml</code> que corra en <code>push</code> y <code>pull_request</code> hacia <code>main</code>, con checkout, setup-node con caché, <code>npm ci</code> y <code>npm test</code>.</li>
+<li>Sube el repositorio a GitHub y revisa la pestaña <strong>Actions</strong>: el workflow debe ejecutarse y terminar en verde.</li>
+<li>Rompe un test a propósito (cambia un <code>expect</code>), haz push y verifica que el workflow queda en rojo.</li>
+<li>Corrige el test, agrega un segundo job de deploy (a la plataforma que uses, o solo el paso de badge) y guarda el hook/credencial en Settings → Secrets.</li>
+<li>Agrega el badge de estado de CI al README y comprueba que se actualiza con el resultado del último run.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

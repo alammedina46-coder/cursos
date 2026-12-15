@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despliegue: Streamlit, Hugging Face y cloud - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Despliegue: Streamlit, Hugging Face y cloud</h1>
+<p class="lead">Tu modelo ya funciona en local y responde desde una API. Ahora viene la parte que lo vuelve útil: publicarlo para que otras personas lo usen desde el navegador, sin instalar nada. En esta lección vas a armar una app web con Streamlit, publicarla gratis en Hugging Face Spaces y entender qué rol juegan Docker y la nube en un despliegue real.</p>
+
+<blockquote>
+Desplegar un modelo es ponerlo a disposición de sus usuarios. Para una demo o un MVP, Streamlit + Hugging Face alcanza y sobra en minutos. Para producción empresarial, se usan contenedores (Docker) y servicios en la nube. La buena noticia: el modelo no cambia, solo cambia la plataforma.
+</blockquote>
+
+<h2>Opciones de despliegue según tu objetivo</h2>
+<p>No hay un solo "desplegar": hay que elegir según quién usa el modelo y con qué frecuencia. Para decidir, respondé tres preguntas: cuántos usuarios, cuánta latencia toleran y cuánto se puede gastar.</p>
+<table>
+<thead>
+<tr><th>Opción</th><th>Para qué sirve</th><th>Esfuerzo</th></tr>
+</thead>
+<tbody>
+<tr><td>Streamlit</td><td>App web rápida para demo, análisis y decisión</td><td>Muy bajo</td></tr>
+<tr><td>Hugging Face Spaces</td><td>Publicar la app gratis con pocos pasos</td><td>Bajo</td></tr>
+<tr><td>Docker + Cloud Run / AWS</td><td>Producción con tráfico real y escalado</td><td>Medio-alto</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: para tu portafolio y proyectos personales, Streamlit en Hugging Face. Para el trabajo de una empresa, contenedores en la nube.</p>
+
+<h2>Streamlit: una app web con muy poco código</h2>
+<p><strong>Streamlit</strong> convierte un script de Python en una página web interactiva: cada vez que el usuario toca un control, el script vuelve a correr y la interfaz se actualiza. Es la forma más corta de que un modelo sea usado por alguien que no sabe programar. Se instala con <code>pip</code>:</p>
+<pre><code>pip install streamlit pandas joblib scikit-learn</code></pre>
+<p>Una app mínima que carga un modelo y deja predecir:</p>
+<pre><code>import joblib
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Predicción de churn")
+
+st.title("¿Este cliente se va a ir?")
+st.write("Cargá los datos del cliente y apretá Predecir.")
+
+modelo = joblib.load("modelos/modelo_churn_v3.pkl")
+
+edad = st.slider("Edad", 18, 90, 35)
+saldo = st.number_input("Saldo", min_value=0.0, value=1000.0)
+llamadas = st.slider("Cantidad de llamadas", 0, 100, 10)
+
+if st.button("Predecir"):
+    fila = pd.DataFrame([{"edad": edad, "saldo": saldo,
+                          "cantidad_llamadas": llamadas}])
+    prob = float(modelo.predict_proba(fila)[0][1])
+    st.write(f"Probabilidad de churn: {prob:.2%}")
+    if prob &gt; 0.5:
+        st.error("Alto riesgo: este cliente puede irse.")
+    else:
+        st.success("Riesgo bajo: el cliente se queda.")</code></pre>
+<p>La app se levanta con <code>streamlit run app.py</code> y se abre en el navegador. Notá que los controles (sliders, inputs) generan valores que alimentan al modelo sin escribir una línea de HTML.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El preprocesamiento que valida tu modelo debe ser el mismo que corre en la app. Si cambiás el modelo, cambiá también la carpeta de donde se carga el <code>.pkl</code> y verificá con un ejemplo conocido que las predicciones no cambiaron de forma extraña. Una app bonita con un modelo mal conectado es peor que ninguna.
+</div>
+
+<h3>El ciclo de ejecución de Streamlit</h3>
+<p>Cada vez que el usuario mueve un control, Streamlit vuelve a ejecutar todo el script de arriba hacia abajo y redibuja la interfaz. Eso hace que el código sea simple, pero significa que un <code>joblib.load</code> en la parte de arriba se repetiría en cada interacción. La solución oficial es guardar el resultado en un caché:</p>
+<pre><code>import streamlit as st
+import joblib
+
+@st.cache_resource
+def cargar_modelo():
+    return joblib.load("modelos/modelo_churn_v3.pkl")
+
+modelo = cargar_modelo()</code></pre>
+<p>El decorador <code>@st.cache_resource</code> asegura que el modelo se cargue una sola vez por sesión y se reutilice en todas las interacciones. La regla: todo lo que sea caro de construir y no cambie, va dentro de una función con caché.</p>
+
+<h2>Hugging Face Spaces: publicar en minutos</h2>
+<p><strong>Hugging Face</strong> es una plataforma donde se publican modelos, datasets y también <strong>Spaces</strong>: apps web gratis alojadas por ellos. El flujo es: creás un Space (nuevo, público, con SDK Streamlit), subís tus archivos y la app queda online con una URL propia. Estructura mínima del repositorio del Space:</p>
+<pre><code>mi-space/
+   app.py          # el mismo script de Streamlit
+   requirements.txt # las librerías que necesita
+   modelos/
+      modelo_churn_v3.pkl  # el modelo guardado</code></pre>
+<p>En <code>requirements.txt</code> declarás las versiones. Sin esto, el Space no sabe qué instalar:</p>
+<pre><code>streamlit==1.36.0
+pandas==2.2.2
+scikit-learn==1.5.1
+joblib==1.4.2</code></pre>
+<p>Al subir los archivos (por web o con git), Hugging Face instala las dependencias, corre <code>app.py</code> y te da una dirección pública tipo <code>https://tu-usuario-modelo-churn.hf.space</code> para compartir en tu portafolio.</p>
+
+<h2>Docker: un contenedor mínimo</h2>
+<p><strong>Docker</strong> empaqueta tu código, tus librerías y tu modelo en una "caja" que corre igual en cualquier computadora o servidor. Es lo que hace reproducible un despliegue de verdad: si funciona en un contenedor, funciona en todas partes. Un <code>Dockerfile</code> mínimo para una app de Streamlit:</p>
+<pre><code>FROM python:3.11-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8501
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0"]</code></pre>
+<p>Cada línea tiene un propósito: partir de una imagen de Python, copiar los requisitos, instalar, copiar el resto del código, abrir el puerto y definir el comando que arranca la app. Se construye y corre con dos comandos:</p>
+<pre><code>docker build -t mi-app-churn .
+docker run -p 8501:8501 mi-app-churn</code></pre>
+<p>No necesitás dominar Docker para tu primer despliegue, pero sí reconocer un Dockerfile cuando lo veas: es la pieza que usan todos los equipos de producción.</p>
+
+<h2>Nube: AWS, Cloud Run y variables de entorno</h2>
+<p>Cuando la app tiene tráfico real, se aloja en la nube. Opciones comunes: <strong>AWS</strong> (SageMaker o ECS), <strong>Google Cloud Run</strong> (corre contenedores con autoescalado) y <strong>Azure</strong>. La mecánica básica es siempre la misma: subís el contenedor y la plataforma se encarga de ejecutarlo, escalarlo y reiniciarlo si falla. Con Cloud Run, el Dockerfile del ejemplo es casi todo lo que necesitás.</p>
+<p>Un punto crítico en cualquier despliegue: las <strong>variables de entorno</strong>. Nunca se escribe una clave o un secreto en el código. Se pasan al arranque:</p>
+<pre><code>import os
+from dotenv import load_dotenv
+
+load_dotenv()  # lee el archivo .env (que no se sube a git)
+base_de_datos_url = os.getenv("BD_URL")
+api_key = os.getenv("API_KEY")</code></pre>
+<p>En la nube, cada plataforma tiene su sistema para guardar secretos (Secret Manager, parámetros cifrados). La regla es universal: <strong>código y secretos separados</strong>, y el archivo <code>.env</code> siempre en el <code>.gitignore</code>.</p>
+
+<h3>Despliegue continuo (CI/CD)</h3>
+<p>En un equipo, el despliegue no se hace a mano: se automatiza. CI (integración continua) corre las pruebas de tu código en cada cambio; CD (despliegue continuo) publica la versión nueva cuando las pruebas pasan. El flujo típico:</p>
+<ol>
+<li>Subís el cambio a una rama y abrís un pull request.</li>
+<li>El sistema corre los tests y revisa que no haya secretos.</li>
+<li>Al unir a la rama principal, se construye el contenedor.</li>
+<li>El contenedor se despliega automáticamente en la nube.</li>
+</ol>
+<p>Vos escribís el código y el <code>Dockerfile</code>; la plataforma se encarga del resto. Esa automatización es lo que permite desplegar varias veces por semana sin miedo a romper producción.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Publicar una clave de API en un repositorio público es uno de los errores más caros que existen: cualquiera puede usarla (y facturarte). Antes de hacer <code>git push</code>, revisá que no haya archivos con contraseñas, tokens o claves. Si ya la publicaste, revocala en el proveedor, no alcanza con borrar el archivo.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>El flujo completo para publicar tu modelo: de script local a app en línea.</p>
+<pre><code># 1. Instalá las librerías
+pip install streamlit pandas joblib scikit-learn
+
+# 2. Creá la app app.py (el ejemplo de más arriba)
+
+# 3. Probá en local
+streamlit run app.py
+
+# 4. Creá requirements.txt
+pip freeze &gt; requirements.txt
+
+# 5. Creá un Space en huggingface.co
+#    Nuevo Space -> SDK: Streamlit -> subí app.py, requirements.txt y la carpeta modelos
+
+# 6. Compartí la URL pública del Space en tu portafolio</code></pre>
+<p>Con esos pasos, cualquier persona del mundo puede abrir tu app y probar el modelo sin instalar Python ni saber qué es un pipeline.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Demo primero, producción después</strong>: los equipos muestran el prototipo en Streamlit al negocio antes de invertir en infraestructura. Si no se entiende el valor, no se despliega.</li>
+<li><strong>El contenedor es la unidad de despliegue</strong>: todo lo que corre en producción viaja en Docker; nada se instala "a mano" en un servidor.</li>
+<li><strong>Secretos gestionados por la plataforma</strong>: las claves viven en el gestor de secretos de la nube, nunca en el repositorio.</li>
+<li><strong>Monitoreo y logs</strong>: la app registra uso, errores y calidad de predicción. Un modelo sin monitoreo es un riesgo silencioso.</li>
+<li><strong>Rollback planificado</strong>: si la versión nueva falla, se vuelve a la anterior en minutos. El despliegue nunca es un callejón sin salida.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una app Streamlit simple que cargue tu modelo de la lección anterior y permita predecir.</li>
+<li>Correla con <code>streamlit run app.py</code> y probá los controles.</li>
+<li>Creá un <code>requirements.txt</code> con <code>pip freeze</code>.</li>
+<li>Creá un Space público en Hugging Face con SDK Streamlit y subí los archivos.</li>
+<li>Compartí la URL del Space y probála desde el celular o en una ventana de incógnito.</li>
+</ol>
+<p class="lesson-end">Si completaste los 5 pasos, tu modelo ya está publicado y cualquiera puede usarlo. La próxima lección te muestra cómo trabajar en un equipo de datos de verdad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

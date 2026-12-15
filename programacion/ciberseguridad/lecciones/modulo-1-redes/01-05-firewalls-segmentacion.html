@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firewalls y segmentación de red - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>Firewalls y segmentación de red</h1>
+<p class="lead">El firewall es la frontera entre lo que confiás y lo que no: decide qué tráfico entra, qué sale y qué se queda afuera. Pero ninguna regla de firewall salva una red sin segmentación, porque si todo habla con todo, una sola máquina comprometida compromete la red entera. Esta lección te enseña los tipos de firewall, cómo se escriben las reglas y cómo la segmentación limita el daño de un incidente.</p>
+
+<blockquote>
+El firewall no es una caja mágica: es una política hecha reglas. Si las reglas están mal escritas, el firewall protege tan bien como una puerta sin llave. Por eso el analista revisa reglas, no cajas.
+</blockquote>
+
+<h2>Tipos de firewall y qué mira cada uno</h2>
+<p>Los firewalls evolucionaron desde mirar paquetes sueltos hasta entender aplicaciones. El <strong>filtrado de paquetes</strong> decide según IP y puerto. El <strong>stateful</strong> (con estado) recuerda las conexiones establecidas y solo deja pasar las respuestas de conexiones que él inició. El <strong>NGFW</strong> (next-generation firewall) agrega inspección a nivel de aplicación, detección de intrusiones y control por usuario.</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Qué analiza</th><th>Ejemplo de uso</th></tr>
+</thead>
+<tbody>
+<tr><td>Filtrado de paquetes</td><td>IP y puertos</td><td>Reglas simples en routers</td></tr>
+<tr><td>Stateful</td><td>Estado de la conexión</td><td>Firewall de perímetro corporativo</td></tr>
+<tr><td>NGFW</td><td>Aplicación, usuario, IDS</td><td>Perímetro moderno con inspección TLS</td></tr>
+<tr><td>Basado en host</td><td>Tráfico de una máquina</td><td>Windows Defender Firewall, nftables local</td></tr>
+</tbody>
+</table>
+
+<h3>Reglas: el idioma del firewall</h3>
+<p>Toda regla de firewall responde cinco preguntas: origen, destino, protocolo, puerto y acción (permitir o denegar). El orden importa: la mayoría de los firewalls evalúan la primera regla que coincida, así que la regla más específica va antes que la general. Y siempre existe la regla final implícita: denegar todo lo que no coincidió.</p>
+<pre><code># Reglas en formato de tabla (como las verías en cualquier firewall)
+# Origen        Destino       Proto  Puerto  Acción
+192.168.1.0/24  Servidor_web  tcp    443     permitir
+192.168.1.0/24  Servidor_web  tcp    22      denegar
+Cualquiera      Servidor_web  tcp    443     permitir
+Cualquiera      Cualquiera    *      *       denegar</code></pre>
+
+<h3>La tabla de estado: por qué un firewall conoce tus conexiones</h3>
+<p>Un firewall <strong>stateful</strong> mantiene una tabla de conexiones: cuando permitís salir a un puerto 443, el firewall recuerda esa conexión y deja volver la respuesta sin necesidad de abrir el 443 entrante para todo el mundo. Sin esa memoria, tendrías que permitir tráfico entrante en todos los puertos, lo que destruiría la política. La tabla de estados es, en la práctica, la diferencia entre un firewall útil y un colador.</p>
+<table>
+<thead>
+<tr><th>Dirección</th><th>Estado</th><th>Qué permite el firewall</th></tr>
+</thead>
+<tbody>
+<tr><td>Saliente (SYN)</td><td>NEW</td><td>Conexión nueva que el equipo inició</td></tr>
+<tr><td>Entrante (SYN-ACK)</td><td>ESTABLISHED</td><td>Respuesta a una conexión permitida</td></tr>
+<tr><td>Entrante (SYN solo)</td><td>NEW</td><td>Denegada si no está explícitamente permitida</td></tr>
+<tr><td>Tráfico sin estado previo</td><td>INVALID</td><td>Descartado</td></tr>
+</tbody>
+</table>
+<p>Ese razonamiento explica por qué una regla de entrada "permitir 443 establecido" es segura: solo deja pasar respuestas a conexiones que vos iniciaste. Ver esta tabla de estados en un firewall comercial te dice de inmediato qué tráfico se está permitiendo de verdad.</p>
+
+<h2>Segmentación: dividir la red para limitar el daño</h2>
+<p><strong>Segmentación</strong> es dividir la red en zonas con reglas de comunicación claras. La idea central es que una máquina comprometida no tenga acceso directo a todo. Se separa la zona de usuarios de la de servidores, los servidores internos de la <strong>DMZ</strong> (zona desmilitarizada donde viven los servicios expuestos, como el sitio web) y los sistemas de pago de todo lo demás. Si un servidor web de la DMZ cae, no arrastra a la base de datos interna.</p>
+
+<h3>VLANs: la segmentación en la capa 2</h3>
+<p>La herramienta técnica para separar zonas es la <strong>VLAN</strong>: una red lógica dentro del mismo switch que aísla el tráfico aunque los equipos compartan cables. Dos equipos en VLANs distintas no se ven entre sí a nivel de capa 2, y para comunicarse tienen que pasar por un router o un firewall, donde se aplican las reglas. La VLAN es el vehículo físico de la segmentación: sin VLANs, la segmentación es solo una idea en un diagrama.</p>
+<pre><code># Ejemplo conceptual: VLANs en un switch gestionado
+# VLAN 10 = usuarios          (192.168.10.0/24)
+# VLAN 20 = servidores        (192.168.20.0/24)
+# VLAN 30 = DMZ               (192.168.30.0/24)
+
+# El tráfico entre VLANs pasa por el firewall:
+# VLAN 10 -&gt; VLAN 30: permitir solo 443 y 80
+# VLAN 10 -&gt; VLAN 20: denegar todo (excepto lo explícito)
+# VLAN 30 -&gt; VLAN 20: solo hacia la base de datos, puerto 3306</code></pre>
+<p>Un fallo típico de segmentación es tener VLANs bien definidas pero un firewall que las deja hablar "para que no se rompa nada". La regla de oro es al revés: lo que no está permitido, no pasa.</p>
+
+<h3>Zonas típicas de una red corporativa</h3>
+<table>
+<thead>
+<tr><th>Zona</th><th>Qué contiene</th><th>Nivel de confianza</th></tr>
+</thead>
+<tbody>
+<tr><td>WAN / Internet</td><td>Tráfico externo</td><td>Sin confianza</td></tr>
+<tr><td>DMZ</td><td>Servicios públicos: web, correo</td><td>Parcial</td></tr>
+<tr><td>Red interna</td><td>Usuarios y servidores internos</td><td>Confianza</td></tr>
+<tr><td>Red de pago / sensibles</td><td>Datos críticos, base de datos</td><td>Alta confianza y aislada</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Una buena regla para razonar segmentación: cada salto de zona debe estar justificado. Si un usuario de la red interna no tiene por qué llegar a la base de datos, no existe regla que lo permita. La ausencia de regla es tan importante como la presencia.
+</div>
+
+<h3>De la teoría a la matriz de tráfico</h3>
+<p>En el trabajo, la segmentación se documenta con una <strong>matriz de tráfico</strong>: una tabla que cruza zona de origen con zona de destino y define, para cada par, qué se permite. Es el documento que se revisa en las auditorías y el que se discute antes de agregar cualquier regla. Si no existe la matriz, cualquier regla "provisoria" puede quedar para siempre.</p>
+<table>
+<thead>
+<tr><th>Origen \ Destino</th><th>Internet</th><th>DMZ</th><th>Usuarios</th><th>Base de datos</th></tr>
+</thead>
+<tbody>
+<tr><td>Internet</td><td>-</td><td>80, 443</td><td>No</td><td>No</td></tr>
+<tr><td>DMZ</td><td>80, 443 saliente</td><td>-</td><td>No</td><td>3306 (solo app)</td></tr>
+<tr><td>Usuarios</td><td>Vía proxy</td><td>22, 8443 admin</td><td>-</td><td>No</td></tr>
+<tr><td>Base de datos</td><td>No</td><td>No</td><td>No</td><td>-</td></tr>
+</tbody>
+</table>
+<p>Con esa matriz, cualquier propuesta de regla se contrasta en segundos: si no está en la tabla, no se aplica. Es un hábito simple que previene el caos de reglas que afecta a toda red que creció sin documentación.</p>
+
+<h2>Práctica local con nftables e iptables</h2>
+<p>En Linux, los firewalls de host se configuran con <code>iptables</code> (tradicional) o <code>nftables</code> (moderno). Los conceptos se mantienen: cadenas de entrada (input), salida (output) y reenvío (forward). El analista que entiende estas reglas entiende cualquier firewall comercial, porque todos expresan lo mismo: permitir lo mínimo y denegar el resto.</p>
+<table>
+<thead>
+<tr><th>Cadena</th><th>Tráfico que procesa</th><th>Política por defecto recomendada</th></tr>
+</thead>
+<tbody>
+<tr><td>INPUT</td><td>Paquetes que entran a la máquina</td><td>DROP</td></tr>
+<tr><td>OUTPUT</td><td>Paquetes que salen de la máquina</td><td>ACCEPT (o DROP con reglas)</td></tr>
+<tr><td>FORWARD</td><td>Paquetes que la máquina reenvía</td><td>DROP</td></tr>
+</tbody>
+</table>
+<p>La política por defecto (default policy) es el comodín: todo lo que no matchea ninguna regla, cae en ella. Si la default es <code>ACCEPT</code>, el firewall solo filtra lo que listás; si es <code>DROP</code>, filtra todo lo que no listás. La diferencia es la mitad del debate de cualquier revisión de firewall.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Escribir una regla y no probarla es el camino directo a un incidente de disponibilidad: un "denegar" mal puesto puede dejar fuera de línea a toda una oficina. En un trabajo real, las reglas de firewall pasan por revisión, cambio controlado y prueba antes de llegar a producción.
+</div>
+
+<h3>DMZ: la zona que mira hacia afuera</h3>
+<p>La <strong>DMZ</strong> es el lugar donde viven los servicios que necesitan ser alcanzados desde internet: el sitio web, el correo entrante, el portal de la VPN. Su diseño exige un doble filtro: desde internet hacia la DMZ solo llegan los puertos de los servicios públicos (80, 443, 25), y desde la DMZ hacia la red interna solo hay reglas mínimas y puntuales. Un servidor de la DMZ comprometido es grave, pero si la DMZ está bien hecha, es un incidente contenido y no un paseo hacia la base de datos.</p>
+<pre><code># Reglas típicas de una DMZ (conceptual)
+# Internet -&gt; DMZ: solo 80 y 443 al servidor web
+# DMZ      -&gt; Internet: permitir actualizaciones (80/443 saliente)
+# DMZ      -&gt; Interna: solo 3306 hacia la base de datos de la app
+# Interna  -&gt; DMZ: solo los puertos de administración (22, 8443)
+# Interna  -&gt; Internet: por proxy, sin acceso directo salvo excepciones</code></pre>
+<p>La pregunta que define una DMZ bien armada es siempre la misma: si este servidor cae en manos del atacante, ¿qué más puede alcanzar? La respuesta correcta es "lo mínimo que la operación necesita".</p>
+
+<h2>Ejemplo completo: armar un firewall de host con nftables</h2>
+<p>Este ejemplo configura un firewall mínimo en tu propia máquina: acepta lo establecido y lo que tú inicias, bloquea el resto. Ejecutalo en una VM o en tu equipo con cuidado de no cerrarte la sesión remota.</p>
+<pre><code># 1. Flush: limpiar reglas previas
+sudo nft flush ruleset
+
+# 2. Crear la tabla y las cadenas
+sudo nft add table inet filtro
+sudo nft add chain inet filtro entrada { type filter hook input priority 0 ; policy drop ; }
+sudo nft add chain inet filtro salida { type filter hook output priority 0 ; policy accept ; }
+
+# 3. Permitir tráfico establecido y de loopback
+sudo nft add rule inet filtro entrada ct state established,related accept
+sudo nft add rule inet filtro entrada iif lo accept
+
+# 4. Permitir SSH y HTTP locales de tu red de laboratorio
+sudo nft add rule inet filtro entrada tcp dport 22 accept
+sudo nft add rule inet filtro entrada tcp dport 80 accept
+
+# 5. Ver las reglas activas
+sudo nft list ruleset
+
+# 6. Probar con nmap qué puertos quedan visibles
+nmap -sT 127.0.0.1</code></pre>
+<p>La política por defecto es <code>drop</code>: todo lo que no está permitido, se descarta en silencio. Probar con nmap y ver qué responde es la forma correcta de validar que el firewall hace lo que promete.</p>
+
+<h3>Probar el firewall como lo haría un atacante</h3>
+<p>Validar reglas significa probarlas desde afuera, no mirarlas. La forma práctica es escanear los puertos de la máquina desde otra VM del laboratorio y confirmar que solo responden los permitidos. Si algo que debía estar cerrado aparece abierto, la regla está mal, y si algo permitido no responde, hay un error de escritura. Las reglas de firewall se prueban, no se rezan.</p>
+<pre><code># Desde otra máquina del laboratorio
+nmap -sT 192.168.1.50
+
+# Ver los puertos escuchando y qué los abrió
+ss -tunlp
+
+# Probar conectividad específica a un puerto
+nc -vz 192.168.1.50 22
+nc -vz 192.168.1.50 8080   # debería fallar si no está permitido</code></pre>
+<p>El <code>nc -vz</code> a un puerto bloqueado no debería conectar: esa es la confirmación de que la política funciona. Guardar el antes y el después de cada prueba es la evidencia que vas a citar en el informe.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte de una política de denegar por defecto</strong>: se permiten explícitamente las comunicaciones necesarias y el resto queda denegado; es más seguro y más fácil de auditar.</li>
+<li><strong>Se documenta cada regla</strong>: una regla sin ticket ni justificación es deuda técnica; al revisar se quiere saber quién la pidió y por qué.</li>
+<li><strong>Se revisan reglas obsoletas</strong>: periódicamente se detectan reglas que ya no se usan y se eliminan; son la principal fuente de superficie innecesaria.</li>
+<li><strong>Se segmenta por función y por riesgo</strong>: la DMZ, la red interna y los sistemas de pago no comparten zona, y la base de datos no se expone a la web.</li>
+<li><strong>Se prueba antes de aplicar</strong>: toda regla pasa por un entorno de prueba y por una ventana de cambio, con monitoreo durante el despliegue.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es "abrir el puerto para que funcione y después lo cerramos", sin ticket, sin fecha y sin prueba. Ese puerto abierto de más termina siendo el vector de un incidente meses después. La corrección: toda apertura de puerto se documenta, se limita al origen que la necesita y se agenda su revisión; y en tus prácticas, nunca abrís puertos hacia afuera del laboratorio.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En una VM de Linux, listá las reglas actuales con <code>sudo nft list ruleset</code> o <code>sudo iptables -L -n</code>.</li>
+<li>Anotá qué puertos locales están escuchando con <code>ss -tunlp</code> y relacionalos con los servicios instalados.</li>
+<li>Armá una política de entrada que deniegue por defecto y permita solo lo que necesitás, siguiendo el ejemplo completo.</li>
+<li>Probá con <code>nmap -sT 127.0.0.1</code> antes y después de aplicar las reglas y compará los resultados.</li>
+<li>Dibujá (en papel o en un archivo) una red con DMZ, red interna y base de datos, y anotá qué tráfico permitirías entre cada zona y por qué.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés cómo una regla detiene tráfico y cómo la segmentación contiene un incidente: el puente hacia las VPN y los túneles.</p>
+<p class="lesson-end">Siguiente lección: VPN, túneles y posturas de red.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

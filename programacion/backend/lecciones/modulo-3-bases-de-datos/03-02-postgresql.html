@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostgreSQL - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>PostgreSQL</h1>
+<p class="lead">PostgreSQL es la base de datos relacional más usada en startups y empresas modernas. Es gratuita, increíblemente robusta y tiene tipos de datos avanzados como JSONB y UUID. En esta lección la levantamos con Docker, creamos esquemas, tablas, índices y hacemos nuestro primer backup.</p>
+
+<h2>Qué es PostgreSQL y por qué domina el mercado</h2>
+<p>PostgreSQL (o Postgres) es una base de datos relacional open source con más de 30 años de desarrollo. Es la elegida por defecto en la mayoría de proyectos nuevos y aparece en las ofertas de trabajo con mucha frecuencia.</p>
+<blockquote>PostgreSQL es una base de datos relacional y objeto-relacional. Cumple el estándar SQL, es transaccional, extensible y tiene tipos de datos avanzados como JSONB, arrays, UUID y geometrías.</blockquote>
+<ul>
+<li>Gratis y con licencia permisiva: la usás sin pagar incluso en producción.</li>
+<li>Transacciones ACID: los datos nunca quedan a medias.</li>
+<li>Extensiones: PostGIS (mapas), pgvector (búsquedas por similitud para IA).</li>
+<li>Está detrás de millones de apps: el backend conecta a Postgres igual que a cualquier otra base.</li>
+</ul>
+
+<h2>Levantar PostgreSQL con Docker</h2>
+<p>La forma más rápida y limpia de tener Postgres local es con Docker. No instalás nada en tu sistema: solo corrés un contenedor.</p>
+<pre><code>docker run --name mi-postgres \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=secreto \
+  -e POSTGRES_DB=mi_db \
+  -p 5432:5432 \
+  -d postgres:16</code></pre>
+<p>Explicación de cada flag:</p>
+<ul>
+<li><code>--name mi-postgres</code>: nombre del contenedor.</li>
+<li><code>-e</code>: variables de entorno que la imagen usa para crear el usuario y la base.</li>
+<li><code>-p 5432:5432</code>: expone el puerto de Postgres en tu máquina.</li>
+<li><code>-d</code>: corre en segundo plano (detached).</li>
+</ul>
+<p>Verificá que esté corriendo:</p>
+<pre><code>docker ps</code></pre>
+<p>Y conéctate a la consola de Postgres dentro del contenedor:</p>
+<pre><code>docker exec -it mi-postgres psql -U admin -d mi_db</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+En equipos reales Postgres corre en un servidor (o en un servicio gestionado como Supabase, Neon o RDS de AWS). Docker es solo para desarrollo local. No uses el mismo usuario admin con contraseña débil en producción.
+</div>
+
+<h2>Primeros comandos en psql</h2>
+<p>psql es la terminal oficial de Postgres. Estos comandos te ayudan a navegar:</p>
+<pre><code>\l          -- listar bases de datos
+\c mi_db    -- conectarte a una base
+\dt         -- listar tablas
+\d usuarios -- describir la estructura de una tabla
+\q          -- salir</code></pre>
+
+<h2>Schemas (esquemas)</h2>
+<p>Un schema es una carpeta lógica dentro de la base para agrupar tablas. El schema por defecto se llama <code>public</code>. Las apps suelen crear uno propio:</p>
+<pre><code>CREATE SCHEMA app;
+
+-- Usar el schema (calificando el nombre)
+CREATE TABLE app.usuarios (id SERIAL PRIMARY KEY, nombre TEXT NOT NULL);</code></pre>
+
+<h2>Tipos de datos propios de PostgreSQL</h2>
+<p>Postgres tiene tipos que no existen en SQL estándar y que son muy usados en el trabajo real:</p>
+<table>
+<tr><th>Tipo</th><th>Para qué sirve</th><th>Ejemplo</th></tr>
+<tr><td>SERIAL / BIGSERIAL</td><td>Autoincremento (id 1, 2, 3...)</td><td>id SERIAL PRIMARY KEY</td></tr>
+<tr><td>UUID</td><td>Identificadores globales, no adivinables</td><td>id UUID DEFAULT gen_random_uuid()</td></tr>
+<tr><td>JSONB</td><td>Guardar objetos JSON con consultas potentes</td><td>datos JSONB</td></tr>
+<tr><td>TIMESTAMPTZ</td><td>Fecha/hora con zona horaria</td><td>creado_en TIMESTAMPTZ DEFAULT NOW()</td></tr>
+<tr><td>ARRAY</td><td>Listas nativas</td><td>etiquetas TEXT[]</td></tr>
+</table>
+<p>Creemos una tabla moderna con estos tipos:</p>
+<pre><code>CREATE EXTENSION IF NOT EXISTS pgcrypto;  -- habilita gen_random_uuid()
+
+CREATE TABLE usuarios (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT NOT NULL UNIQUE,
+  perfil JSONB DEFAULT '{}',
+  creado_en TIMESTAMPTZ DEFAULT NOW()
+);</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Siempre usa TIMESTAMPTZ (no TIMESTAMP). Guarda el instante con su zona horaria y evita los clásicos bugs de "la hora se corre 5 horas" cuando cambias de servidor.
+</div>
+
+<h2>Constraints: las reglas que protegen tus datos</h2>
+<p>Postgres te deja expresar reglas de negocio directamente en la base. Es la primera línea de defensa:</p>
+<pre><code>CREATE TABLE productos (
+  id SERIAL PRIMARY KEY,
+  nombre TEXT NOT NULL,                    -- no puede estar vacío
+  precio DECIMAL(10,2) NOT NULL CHECK (precio &gt;= 0),
+  codigo TEXT UNIQUE,                      -- sin duplicados
+  stock INTEGER DEFAULT 0 CHECK (stock &gt;= 0)
+);</code></pre>
+<ul>
+<li><code>NOT NULL</code>: la columna es obligatoria.</li>
+<li><code>UNIQUE</code>: no admite valores repetidos.</li>
+<li><code>CHECK</code>: valida una condición booleana.</li>
+<li><code>FOREIGN KEY</code>: valida que la referencia exista.</li>
+</ul>
+<p>Si un INSERT viola una regla, Postgres lo rechaza con un error claro. Tu código no tiene que adivinar: la base te protege.</p>
+
+<h2>Índices y cuándo crearlos</h2>
+<p>Sin índice, Postgres recorre toda la tabla para encontrar una fila (table scan). Con índice, busca directo como en un diccionario. Se crean así:</p>
+<pre><code>CREATE INDEX idx_usuarios_email ON usuarios (email);
+CREATE INDEX idx_pedidos_usuario ON pedidos (usuario_id);</code></pre>
+<p>Reglas de oro:</p>
+<ul>
+<li>Crea índices en las columnas que usás en WHERE, JOIN y ORDER BY.</li>
+<li>Las claves primarias y las UNIQUE ya crean índice automáticamente.</li>
+<li>NO indexes todo: cada índice agrega espacio y hace más lenta la escritura (INSERT/UPDATE).</li>
+<li>En tablas chicas, el índice casi no importa; en tablas de millones de filas, es la diferencia entre 2 ms y 10 segundos.</li>
+</ul>
+
+<h2>EXPLAIN: por qué una consulta es lenta</h2>
+<p><code>EXPLAIN</code> te muestra el plan de ejecución: qué hace Postgres con tu consulta. Es la herramienta número uno para diagnosticar consultas lentas en el trabajo.</p>
+<pre><code>EXPLAIN ANALYZE SELECT * FROM pedidos WHERE usuario_id = 5;</code></pre>
+<p>Lo que vas a ver en la salida:</p>
+<ul>
+<li><code>Seq Scan</code>: recorrió toda la tabla (sin índice, ojo).</li>
+<li><code>Index Scan</code>: usó un índice (buena señal).</li>
+<li>El tiempo real en milisegundos de cada paso.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+EXPLAIN ANALYZE EJECUTA la consulta de verdad. En producción, ejecutarlo sobre un UPDATE o DELETE pesado puede afectar datos. Usá EXPLAIN ANALYZE solo con SELECT en producción, o probalo en una copia.
+</div>
+
+<h2>Backup y restauración con pg_dump</h2>
+<p>Hacer backups es una tarea de todos los días en un equipo real. pg_dump exporta tu base a un archivo:</p>
+<pre><code>docker exec mi-postgres pg_dump -U admin mi_db &gt; backup.sql</code></pre>
+<p>Para restaurar:</p>
+<pre><code>docker exec -i mi-postgres psql -U admin -d mi_db &lt; backup.sql</code></pre>
+<p>En la práctica, los backups se automatizan (cron, servicios gestionados) y se guardan en otro lugar: no sirve un backup en el mismo disco que se quemó.</p>
+
+<h2>Conectarse desde Node</h2>
+<p>El backend conecta a Postgres con un cliente. El más usado en Node es <code>pg</code>:</p>
+<pre><code>npm install pg</code></pre>
+<pre><code>const { Pool } = require("pg");
+
+const pool = new Pool({
+  connectionString: "postgres://admin:secreto@localhost:5432/mi_db"
+});
+
+async function usuarios() {
+  const result = await pool.query("SELECT * FROM usuarios");
+  return result.rows;
+}</code></pre>
+<p>Fijate que <code>result.rows</code> devuelve un array de objetos JavaScript. De ahí sale el JSON que respondés en tu API.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En producción casi nadie maneja Postgres con comandos a mano: usás un servicio gestionado (Supabase, Neon, RDS) que te da alta disponibilidad y backups automáticos, y el esquema lo administran las migraciones del ORM. Pero las skills de esta lección (psql, índices, EXPLAIN, constraints, backups) son las que distinguen a quien realmente entiende de bases de datos.</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Olvidar <code>-p 5432:5432</code> y no poder conectar desde la app.</li>
+<li>Usar TIMESTAMP en vez de TIMESTAMPTZ.</li>
+<li>Guardar UUID en TEXT en vez del tipo UUID.</li>
+<li>Indexar de más y hacer las escrituras lentas.</li>
+<li>No usar transacciones para operaciones de varios pasos.</li>
+<li>Exponer credenciales de la base en variables de entorno sin proteger.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levanta un contenedor de PostgreSQL 16 con Docker como el del ejemplo.</li>
+<li>Conéctate con psql y crea un schema llamado <code>app</code>.</li>
+<li>Crea la tabla usuarios con id UUID, email UNIQUE y creado_en TIMESTAMPTZ.</li>
+<li>Inserta 3 usuarios y haz un SELECT para verlos.</li>
+<li>Crea un índice sobre email y ejecuta EXPLAIN ANALYZE sobre un SELECT por email.</li>
+<li>Haz un backup con pg_dump, borra un dato, y restaura con el backup para recuperarlo.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

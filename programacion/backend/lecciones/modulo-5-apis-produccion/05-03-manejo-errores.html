@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manejo de errores y respuestas estándar - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Manejo de errores y respuestas estándar</h1>
+<p class="lead">En producción los errores son inevitables: la base de datos se cae, un dato duplicado, un token vencido. La diferencia entre una API amateur y una profesional no es que la segunda no falle, sino que <strong>falla de forma controlada, predecible y legible</strong> para el cliente y para quien la mantiene.</p>
+
+<h2>Errores controlados vs no controlados</h2>
+<ul>
+<li><strong>Errores controlados (esperados)</strong>: los que puedes prever, como "usuario no encontrado" (404), "datos inválidos" (400) o "sin permisos" (403). Se traducen en respuestas JSON con su código HTTP.</li>
+<li><strong>Errores no controlados (inesperados)</strong>: fallos de código, de base de datos o del sistema que no anticipaste. Devuelven un 500 genérico y se registran en logs para investigar.</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — Un error controlado es una respuesta esperada del sistema; un error no controlado es una excepción no prevista que nunca debe filtrar detalles internos al cliente.
+</blockquote>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Nunca devuelvas el <code>stack trace</code> (la pila de llamadas) al cliente. Filtra rutas internas, nombres de archivos, credenciales y estructura de tu base de datos. En desarrollo puede verse en la consola; en producción, solo al log interno.
+</div>
+
+<h2>Respuestas JSON consistentes</h2>
+<p>Elige una forma de responder y úsala en toda la API. Una estructura común:</p>
+<pre><code>// Éxito
+{ "data": { "id": 1, "nombre": "Ana" } }
+
+// Listado
+{ "data": [ ... ], "meta": { "total": 47 } }
+
+// Error
+{
+  "error": {
+    "message": "Usuario no encontrado",
+    "code": "NOT_FOUND",
+    "details": null
+  }
+}</code></pre>
+<p>Conseguir <code>message</code> (para humanos) y <code>code</code> (para máquinas/frontend) permite que la app muestre un texto y además tome decisiones (p. ej. redirigir al login si recibe <code>UNAUTHORIZED</code>).</p>
+
+<h2>Clases de error personalizadas</h2>
+<p>Crea errores propios con su código y su status HTTP, y lánzalos desde cualquier parte de tu código:</p>
+<pre><code>// errors/appError.js
+export class AppError extends Error {
+  constructor(message, status, code) {
+    super(message);
+    this.status = status; // 400, 401, 403, 404, 409...
+    this.code = code;     // "VALIDATION_ERROR", "NOT_FOUND"...
+  }
+}
+
+// Errores específicos que reutilizarás en toda la app
+export class NotFoundError extends AppError {
+  constructor(recurso = "Recurso") {
+    super(`${recurso} no encontrado`, 404, "NOT_FOUND");
+  }
+}
+
+export class ValidationError extends AppError {
+  constructor(message) {
+    super(message, 400, "VALIDATION_ERROR");
+  }
+}
+
+export class UnauthorizedError extends AppError {
+  constructor() {
+    super("No autorizado", 401, "UNAUTHORIZED");
+  }
+}
+
+export class ForbiddenError extends AppError {
+  constructor() {
+    super("Sin permisos para esta acción", 403, "FORBIDDEN");
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(message) {
+    super(message, 409, "CONFLICT");
+  }
+}</code></pre>
+<p>Uso en una ruta:</p>
+<pre><code>import { NotFoundError, ConflictError } from "../errors/appError.js";
+
+router.get("/:id", async (req, res, next) =&gt; {
+  try {
+    const usuario = await prisma.usuario.findUnique({ where: { id: req.params.id } });
+    if (!usuario) {
+      throw new NotFoundError("Usuario"); // se traduce solo en 404
+    }
+    res.json({ data: usuario });
+  } catch (error) {
+    next(error); // se lo entregamos al middleware de errores
+  }
+});</code></pre>
+
+<h2>asyncHandler: eliminar el try/catch repetido</h2>
+<p>Repetir <code>try/catch</code> en cada ruta es verboso. Crea un envoltorio que capture el error y lo pase a <code>next</code>:</p>
+<pre><code>// middlewares/asyncHandler.js
+export function asyncHandler(fn) {
+  // Devuelve un middleware que ejecuta fn y captura sus errores
+  return (req, res, next) =&gt; {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}</code></pre>
+<p>Y las rutas quedan limpias:</p>
+<pre><code>import { asyncHandler } from "../middlewares/asyncHandler.js";
+import { NotFoundError } from "../errors/appError.js";
+
+router.get("/:id", asyncHandler(async (req, res) =&gt; {
+  const usuario = await prisma.usuario.findUnique({ where: { id: req.params.id } });
+  if (!usuario) throw new NotFoundError("Usuario");
+  res.json({ data: usuario });
+}));</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En versiones recientes de Express también puedes usar controladores asíncronos directamente, pero el patrón <code>asyncHandler</code> sigue siendo el estándar y funciona en cualquier versión.
+</div>
+
+<h2>Middleware de errores en Express</h2>
+<p>Express reconoce un middleware de errores por tener <strong>cuatro argumentos</strong> (<code>err, req, res, next</code>). Va registrado <strong>después</strong> de todas las rutas y centraliza toda la respuesta de error:</p>
+<pre><code>// middlewares/errorHandler.js
+import { AppError } from "../errors/appError.js";
+import { ZodError } from "zod";
+
+export function errorHandler(err, req, res, next) {
+  // 1. Si es uno de nuestros errores controlados, usamos sus datos
+  if (err instanceof AppError) {
+    return res.status(err.status).json({
+      error: { message: err.message, code: err.code, details: null },
+    });
+  }
+
+  // 2. Si es un error de zod, lo traducimos a 400 con los detalles por campo
+  if (err instanceof ZodError) {
+    return res.status(400).json({
+      error: {
+        message: "Datos de entrada inválidos",
+        code: "VALIDATION_ERROR",
+        details: err.issues.map((issue) =&gt; ({
+          path: issue.path.join("."),
+          message: issue.message,
+        })),
+      },
+    });
+  }
+
+  // 3. Errores conocidos de la base de datos (Prisma)
+  if (err.name === "PrismaClientKnownRequestError") {
+    // P2002 = violación de campo único (duplicado)
+    if (err.code === "P2002") {
+      return res.status(409).json({
+        error: { message: "Ya existe un registro con ese valor único", code: "CONFLICT", details: err.meta?.target ?? null },
+      });
+    }
+    // P2025 = registro no encontrado
+    if (err.code === "P2025") {
+      return res.status(404).json({
+        error: { message: "Registro no encontrado", code: "NOT_FOUND", details: null },
+      });
+    }
+  }
+
+  // 4. Cualquier otro error inesperado: 500 genérico, sin filtrar detalles
+  console.error("Error no controlado:", err);
+  res.status(500).json({
+    error: { message: "Error interno del servidor", code: "INTERNAL_ERROR", details: null },
+  });
+}</code></pre>
+<p>Registro en el archivo principal:</p>
+<pre><code>// index.js
+import express from "express";
+import { errorHandler } from "./middlewares/errorHandler.js";
+import { notFoundHandler } from "./middlewares/notFound.js";
+import { rutasUsuarios } from "./routes/usuario.routes.js";
+
+const app = express();
+app.use(express.json());
+
+// Todas las rutas de la API
+app.use("/api/usuarios", rutasUsuarios);
+
+// Ruta 404 global: se ejecuta si ninguna ruta anterior respondió
+app.use(notFoundHandler);
+
+// Middleware de errores: SIEMPRE al final, con los 4 argumentos
+app.use(errorHandler);
+
+app.listen(3000, () =&gt; console.log("API en el puerto 3000"));</code></pre>
+
+<h2>404 global</h2>
+<p>Cualquier ruta que no exista debe responder un 404 consistente, no el HTML por defecto de Express:</p>
+<pre><code>// middlewares/notFound.js
+export function notFoundHandler(req, res) {
+  res.status(404).json({
+    error: { message: "Ruta no encontrada", code: "NOT_FOUND", details: null },
+  });
+}</code></pre>
+
+<h2>Manejo de errores de zod</h2>
+<p>Cuando validas con zod y usas <code>parse</code> (que lanza excepción), el middleware anterior la captura y la convierte en un 400 con el detalle de cada campo. También puedes capturarla en el validador mismo para responder de forma específica:</p>
+<pre><code>import { ZodError } from "zod";
+
+try {
+  const datos = crearUsuarioSchema.parse(req.body);
+  req.body = datos;
+  next();
+} catch (error) {
+  if (error instanceof ZodError) {
+    // Respondemos 400 con los mensajes por campo
+    return res.status(400).json({
+      error: {
+        message: "Revisa los campos marcados",
+        code: "VALIDATION_ERROR",
+        details: error.issues.map((i) =&gt; ({ campo: i.path.join("."), mensaje: i.message })),
+      },
+    });
+  }
+  next(error);
+}</code></pre>
+
+<h2>No filtrar datos internos al cliente</h2>
+<table>
+<tr><th>Nunca envíes al cliente</th><th>Qué sí está bien enviar</th></tr>
+<tr><td>Stack traces y rutas de archivos</td><td>Mensaje legible y código de error</td></tr>
+<tr><td>Mensajes internos de la BD</td><td>Traducción al idioma del producto</td></tr>
+<tr><td>Credenciales, tokens, queries SQL</td><td>Solo datos que el usuario necesita</td></tr>
+<tr><td>Detalles de infraestructura (puertos, IPs)</td><td>Referencia de error para soporte</td></tr>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Existe un solo middleware de errores que centraliza el formato de respuesta.</li>
+<li>Cada capa lanza errores de dominio (NotFoundError, ConflictError) en vez de devolver <code>null</code> ambiguo.</li>
+<li>Los errores de terceros (zod, Prisma, JWT) se mapean a códigos propios en un solo lugar.</li>
+<li>Los errores no controlados se loguean con stack completo en el servidor y se envía un 500 genérico al cliente.</li>
+<li>Herramientas como Sentry capturan el error real para monitoreo mientras el usuario ve solo el mensaje genérico.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Devolver el stack trace</strong> en producción: fuga de información grave.</li>
+<li><strong>try/catch en cada ruta</strong> repetido: usa asyncHandler.</li>
+<li><strong>Middleware de errores mal colocado</strong> (antes de las rutas o sin los 4 argumentos): nunca se ejecuta.</li>
+<li><strong>Responder errores con HTML</strong> por defecto en rutas desconocidas: usa el 404 global JSON.</li>
+<li><strong>Errores sin código ni status</strong>: el frontend no sabe cómo reaccionar.</li>
+<li><strong>Ocultarlo todo</strong>: un 500 genérico para un error que era controlable (como un 409 de duplicado) confunde al usuario.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea <code>errors/appError.js</code> con <code>AppError</code> y las clases <code>NotFoundError</code>, <code>ValidationError</code> y <code>UnauthorizedError</code>.</li>
+<li>Crea <code>middlewares/asyncHandler.js</code> y <code>middlewares/errorHandler.js</code> tal como se mostró arriba.</li>
+<li>En una ruta <code>GET /api/usuarios/:id</code>, lanza <code>NotFoundError</code> cuando el usuario no exista.</li>
+<li>Registra el middleware de errores al final de la app y prueba con Postman que un id inexistente devuelve 404 con <code>error: { message, code }</code>.</li>
+<li>Agrega el 404 global y verifica que una ruta inventada (<code>/api/no-existe</code>) responde JSON con <code>NOT_FOUND</code>.</li>
+<li>Provoca un error no controlado (p. ej. una variable indefinida) y comprueba que el cliente recibe un 500 genérico sin stack trace.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

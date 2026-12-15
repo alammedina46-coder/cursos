@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headers de seguridad - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 3 · XSS y CSRF</span>
+</header>
+<main class="lesson-content">
+<h1>Headers de seguridad</h1>
+<p class="lead">Los headers de seguridad son las instrucciones que el servidor le da al navegador sobre cómo comportarse con la respuesta: no adivinar el tipo de contenido, no usar la página en HTTP, restringir de dónde se envía el Referrer y limitar qué funciones del navegador puede usar la página. Son baratos de implementar, se revisan en segundos y aparecen en todos los checklist del trabajo real.</p>
+
+<blockquote>
+Un header no arregla un bug de código, pero le quita herramientas al atacante. HSTS elimina la bajada de HTTPS a HTTP, X-Content-Type-Options evita que un archivo subido se interprete como HTML, Referrer-Policy cuida la privacidad de las URLs y Permissions-Policy apaga funciones que la página no necesita. Juntos son la "postura defensiva" que se evalúa con una sola mirada.
+</blockquote>
+
+<h2>El conjunto mínimo de headers</h2>
+<p>Hay cinco headers que forman la base de cualquier auditoría de seguridad de headers. Cada uno resuelve un problema específico del navegador:</p>
+<table>
+<thead>
+<tr><th>Header</th><th>Qué protege</th><th>Valor recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Strict-Transport-Security</code></td><td>Que la conexión baje a HTTP</td><td><code>max-age=31536000; includeSubDomains</code></td></tr>
+<tr><td><code>X-Content-Type-Options</code></td><td>Que el navegador adivine el tipo de archivo</td><td><code>nosniff</code></td></tr>
+<tr><td><code>Referrer-Policy</code></td><td>Qué parte de la URL viaja como Referrer</td><td><code>strict-origin-when-cross-origin</code></td></tr>
+<tr><td><code>Permissions-Policy</code></td><td>Qué APIs del navegador puede usar la página</td><td><code>geolocation=(), camera=(), microphone=()</code></td></tr>
+<tr><td><code>X-Frame-Options</code></td><td>Que otros sitios la enmarquen</td><td><code>SAMEORIGIN</code></td></tr>
+</tbody>
+</table>
+
+<h3>HSTS: forzar HTTPS de una vez</h3>
+<p>El <code>Strict-Transport-Security</code> le dice al navegador que, durante el período indicado, el sitio solo se visita por HTTPS, y que cualquier intento en HTTP se sube solo. Cierra la puerta al downgrade y al MITM que intercepta la primera petición:</p>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code></pre>
+<p>El <code>preload</code> registra el dominio en una lista de navegadores para que la protección exista incluso antes del primer acceso. La regla de oro: HSTS solo se activa cuando el sitio ya funciona 100% en HTTPS, porque si un recurso depende de HTTP, deja de cargar.</p>
+
+<h3>X-Content-Type-Options: que no adivine el tipo</h3>
+<p>Históricamente el navegador "olía" el contenido: si un archivo servido como <code>text/plain</code> parecía HTML, lo renderizaba como HTML. Eso convierte a un archivo subido (una foto, un PDF) en un vector de XSS almacenado. El header <code>nosniff</code> elimina el olfateo: el navegador usa el <code>Content-Type</code> declarado y nada más:</p>
+<pre><code>X-Content-Type-Options: nosniff</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El header <code>X-XSS-Protection</code> que "filtra" XSS en navegadores viejos está deprecado y además es peligroso: en algunos casos el propio filtro abre vulnerabilidades nuevas. El navegador moderno lo ignora. No lo cuentes como defensa en un informe; la protección de XSS real es el escaping y la CSP, no un header deprecado.</div>
+
+<h2>Referrer-Policy y Permissions-Policy</h2>
+<p>Estos dos controlan qué le pasás a otros sitios y qué podés usar del navegador. El <code>Referrer</code> viaja en cada link: si la URL actual tiene datos sensibles (tokens en el query string), ese dato se filtra al sitio de destino. La política limita cuánto se envía:</p>
+<table>
+<thead>
+<tr><th>Valor</th><th>Qué envía como Referrer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>no-referrer</code></td><td>Nada</td></tr>
+<tr><td><code>origin</code></td><td>Solo el origen (sin la ruta ni el query)</td></tr>
+<tr><td><code>strict-origin-when-cross-origin</code></td><td>La URL completa mismo origen; solo el origen si cruza sitio y va por HTTPS</td></tr>
+</tbody>
+</table>
+<p>El <code>strict-origin-when-cross-origin</code> es el default moderno y la recomendación: envía el detalle útil al mismo sitio y le esconde el query string a los terceros.</p>
+
+<h3>Permissions-Policy: apagar lo que no se usa</h3>
+<p>El <code>Permissions-Policy</code> (antes Feature-Policy) declara qué APIs sensibles puede invocar la página y sus iframes: geolocalización, cámara, micrófono, notificaciones, almacenamiento. Una página que no geolocaliza no tiene por qué poder llamar a la geolocalización:</p>
+<pre><code>Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()</code></pre>
+<p>Con los paréntesis vacíos la API queda apagada para la página y para cualquier iframe embebido. Si un atacante encontrara un XSS, encontraría también una superficie recortada: el navegador le niega APIs que la política no habilitó.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es poner los headers "de una vez" sin entender qué rompen y mandarlos en un solo commit gigante de producción. HSTS mal configurado deja el sitio inaccesible por un año (el max-age no se puede revocar), y Permissions-Policy que apaga APIs de un iframe de pagos rompe el checkout en silencio. La corrección: deploy por etapas. Los headers no destructivos (nosniff, Referrer-Policy, X-Frame-Options) van primero; HSTS con max-age corto subiendo gradualmente y Permissions-Policy se prueba en un entorno con los iframes reales antes de tocar producción.</div>
+
+<h2>Headers adicionales que cierran huecos</h2>
+<p>Además del conjunto mínimo, hay tres headers que aparecen en los checklist más serios y que resuelven problemas concretos de privacidad y de caché.</p>
+
+<h3>Cache-Control: que los datos sensibles no queden en caché</h3>
+<p>Una respuesta con datos personales no debería quedar guardada en la caché del navegador ni de un intermediario. El valor correcto para páginas que manejan sesión o datos sensibles es <code>no-store</code>:</p>
+<pre><code>Cache-Control: no-store</code></pre>
+<p>Una página que muestra datos del usuario sin <code>Cache-Control</code> puede terminar en la caché local y aparecer en el historial o en el autocompletado de otra sesión. En el trabajo real, "todo lo que muestra datos personales va con no-store" es una regla que se chequea en la revisión de código.</p>
+
+<h3>Clear-Site-Data y X-Permitted-Cross-Domain-Policies</h3>
+<p><code>Clear-Site-Data</code> le pide al navegador que borre cookies, caché y almacenamiento local al cargar la respuesta; se usa en el logout para garantizar que la sesión muera del lado del cliente. <code>X-Permitted-Cross-Domain-Policies</code> controla si otros dominios pueden leer el sitio con plugins viejos como Flash o PDF; el valor <code>none</code> cierra esa lectura.</p>
+<table>
+<thead>
+<tr><th>Header</th><th>Problema que resuelve</th><th>Valor recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Cache-Control</code></td><td>Datos sensibles en caché</td><td><code>no-store</code></td></tr>
+<tr><td><code>Clear-Site-Data</code></td><td>Sesión que muere en el logout</td><td><code>"cache", "cookies", "storage"</code></td></tr>
+<tr><td><code>X-Permitted-Cross-Domain-Policies</code></td><td>Lectura cross-domain por plugins</td><td><code>none</code></td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: cómo configurarlos y cómo auditarlos</h2>
+<p>La configuración completa en Nginx, lista para un sitio con HTTPS:</p>
+<pre><code>add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), camera=(), microphone=()" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Content-Security-Policy "default-src 'self'" always;</code></pre>
+<p>La auditoría se hace con una sola línea desde la terminal:</p>
+<pre><code>curl -sI http://127.0.0.1:8080 | findstr /i "strict-transport x-content referrer permissions x-frame content-security"</code></pre>
+<p>El resultado muestra qué headers faltan y cuáles están. Las herramientas online como el security header checker hacen lo mismo contra un dominio público; contra localhost se hace con curl, como acá. Un sitio bien configurado muestra los seis; cada ausencia es una línea para el informe.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En la auditoría</strong>: la revisión de headers es el primer check de cualquier pentest: se guardan las respuestas de cada página con curl o con Burp y se compara contra el checklist del OWASP.</li>
+<li><strong>En el desarrollo</strong>: los headers se centralizan en la configuración del servidor o en un middleware, nunca copiados a mano en cada controlador (así no se olvidan en un endpoint nuevo).</li>
+<li><strong>En el monitoreo</strong>: se corre un checker de headers en cada deploy para que un cambio de infraestructura no deje el sitio sin HSTS en silencio.</li>
+<li><strong>En la corrección</strong>: se implementa con deploy gradual, se documenta qué header rompería qué funcionalidad y se prioriza por riesgo: HSTS y nosniff primero, Permissions-Policy después.</li>
+<li><strong>En el informe</strong>: los headers faltantes se listan con el riesgo concreto de cada ausencia (downgrade HTTP, sniffing de archivos, fuga de Referrer) y se marca la severidad según la funcionalidad de la página.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA y Juice Shop y ejecutá el comando curl con <code>findstr</code> del ejemplo contra cada uno.</li>
+<li>Anotá en una tabla qué headers manda cada sitio y cuáles le faltan.</li>
+<li>En Juice Shop, verificá con el navegador en la pestaña Network la presencia de HSTS y de la CSP.</li>
+<li>Probá cargar una página de Juice Shop en HTTP (si la tenés configurada) y observá si HSTS la sube sola a HTTPS.</li>
+<li>Escribí un mini informe de tres líneas para cada sitio: qué headers faltan, qué riesgo implica cada ausencia y qué header pondrías primero.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés leer la postura defensiva de un sitio con una sola petición.</p>
+<p class="lesson-end">Siguiente lección: CORS y las reglas del navegador para compartir recursos entre orígenes.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

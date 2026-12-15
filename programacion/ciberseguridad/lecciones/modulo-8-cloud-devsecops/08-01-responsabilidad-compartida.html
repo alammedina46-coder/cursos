@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo de responsabilidad compartida - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>Modelo de responsabilidad compartida</h1>
+<p class="lead">Cuando una organización se muda a la nube, muchas veces asume que la seguridad se la "resuelve el proveedor". Eso es falso, y el documento que lo aclara es el modelo de responsabilidad compartida: un reparto explícito de qué asegura el proveedor y qué asegura el cliente. Esta lección te enseña a leer ese modelo, a ubicar la frontera exacta según el tipo de servicio y a explicar por qué la mayoría de las fugas en la nube son culpa del lado del cliente.</p>
+
+<blockquote>
+La nube no te vende seguridad, te vende la posibilidad de asegurar mejor. El proveedor protege el edificio, la electricidad y el hipervisor; vos protegés los datos, las identidades y cada puerta que abriste en la configuración. Leer el contrato no te exime: te organiza.
+</blockquote>
+
+<h2>Qué es y por qué existe</h2>
+<p>El <strong>modelo de responsabilidad compartida</strong> es el marco que reparte, entre proveedor y cliente, los controles de seguridad de cada servicio en la nube. Existe porque la nube es un entorno compartido: el proveedor no puede proteger lo que no controla (tus datos, tus usuarios) y vos no podés proteger lo que el proveedor no te deja tocar (el hipervisor, la red física). Cada proveedor publica su propia versión del modelo, con la misma estructura.</p>
+<table>
+<thead>
+<tr><th>Dimensión</th><th>Del proveedor</th><th>Del cliente</th></tr>
+</thead>
+<tbody>
+<tr><td>Física</td><td>Centros de datos, energía, red física</td><td>Nada, no hay acceso</td></tr>
+<tr><td>Virtualización</td><td>Hipervisor, aislamiento entre clientes</td><td>Configuración de las instancias</td></tr>
+<tr><td>Sistema operativo</td><td>Solo en servicios gestionados</td><td>En IaaS, todo el parcheo</td></tr>
+<tr><td>Datos</td><td>Cifrado en tránsito de su red</td><td>Todo: clasificación, cifrado, respaldo</td></tr>
+<tr><td>Identidades</td><td>La infraestructura de autenticación</td><td>Los usuarios, roles y permisos</td></tr>
+<tr><td>Configuración</td><td>Configuración de su plataforma</td><td>Configuración de los recursos contratados</td></tr>
+</tbody>
+</table>
+<p>La frase que resume todo el modelo: el proveedor es responsable de la seguridad <em>de</em> la nube, y el cliente de la seguridad <em>en</em> la nube. Lo primero es lo que el proveedor controla con su plataforma; lo segundo es todo lo que ocurre dentro de los recursos que el cliente crea y configura.</p>
+
+<h3>La frontera según el tipo de servicio</h3>
+<p>La línea del modelo se mueve según el modelo de servicio: en <strong>IaaS</strong> (máquinas virtuales, redes) el cliente gestiona casi todo, incluido el sistema operativo y el parcheo; en <strong>PaaS</strong> (bases de datos gestionadas, plataformas de aplicación) el proveedor se encarga del SO y el runtime, y el cliente queda con la aplicación y los datos; en <strong>SaaS</strong> (office, correo) el proveedor controla casi todo y el cliente administra sobre todo usuarios y políticas de acceso.</p>
+
+<h2>Los errores del lado del cliente que causan las fugas</h2>
+<p>Los incidentes de nube más sonados no fueron hackeos al proveedor: fueron decisiones del cliente. Buckets de almacenamiento abiertos, bases de datos expuestas a internet, claves de acceso pegadas en código público y permisos demasiado amplios. El proveedor publica su responsabilidad; el cliente es dueño de la configuración, y la configuración fue la que falló.</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El patrón del incidente es siempre el mismo: alguien abrió un recurso "para que un socio lo consultara", nadie lo volvió a cerrar y un escáner automático de buckets lo encontró. La corrección es estructural: bloqueo del acceso público por defecto, revisión de exposición en cada despliegue y monitoreo continuo de la postura con herramientas de Cloud Security Posture Management (CSPM).
+</div>
+<p>La lección operativa: la nube te da el poder de exponer algo al mundo con un comando. Ese poder debe estar gobernado por políticas, no por la memoria del administrador de turno.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+La delegación total de responsabilidad es el mayor error de la nube: contratar un bucket, una base o un cluster "porque el proveedor ya lo protege" sin leer qué parte de la configuración sigue siendo tuya. El resultado es que nadie revisa los permisos, nadie rota las claves y el primer hallazgo lo hace un atacante. La corrección es el modelo aplicado: leer la matriz del proveedor para el servicio contratado, poner los controles que son tuyos (identidades, cifrado, red, respaldo, monitoreo) y validar con escaneos de postura que el reparto se cumpla en la práctica, no solo en el papel.
+</div>
+
+<h3>Cifrado y respaldos: siempre del cliente</h3>
+<p>Aunque el proveedor ofrezca cifrado gestionado, la decisión de cifrar qué, con qué claves y quién las custodia es del cliente. Lo mismo con los respaldos: el proveedor protege su infraestructura, no recupera tu aplicación si borrás un bucket por error. La estrategia de backup y restauración se diseña y se prueba del lado del cliente, con regularidad.</p>
+
+<h2>El modelo aplicado a la respuesta a incidentes</h2>
+<p>Cuando ocurre un incidente en la nube, el reparto de responsabilidad define hasta dónde llega cada equipo. El proveedor protege su plataforma y puede ayudar a contener (aislar la cuenta, congelar recursos), pero la investigación interna de tus datos, tus logs y tus decisiones de configuración es tuya. Por eso la respuesta a incidentes en la nube se prepara antes: permisos de emergencia definidos, logs de auditoría activados y un runbook que diga qué hacer en los primeros minutos.</p>
+<table>
+<thead>
+<tr><th>Pregunta ante el incidente</th><th>Respuesta del modelo</th></tr>
+</thead>
+<tbody>
+<tr><td>¿A quién le aviso primero?</td><td>Al equipo interno y, si el tipo de incidente lo exige, al proveedor</td></tr>
+<tr><td>¿Quién recopila evidencia?</td><td>El cliente, con los logs de auditoría de su cuenta</td></tr>
+<tr><td>¿El proveedor me devuelve los datos?</td><td>Depende del servicio y del contrato: se decide por adelantado</td></tr>
+<tr><td>¿Quién repara la causa raíz?</td><td>El cliente, si es config (la mayoría de los casos)</td></tr>
+</tbody>
+</table>
+<p>La lección práctica: el contrato de servicio y las cláusulas de forense se leen antes, no en medio del incidente. Saber quién retiene evidencia, quién puede congelar la cuenta y qué logs se conservan es parte de la preparación del equipo de respuesta.</p>
+<p>Las herramientas de detección de secretos y de postura se integran al mismo ciclo: un bucket abierto, una clave filtrada o una regla de red nueva aparecen como hallazgo en el escaneo continuo, con la misma severidad que una vulnerabilidad de código. En la nube, la configuración es código, y se audita como tal.</p>
+
+<h2>La postura de seguridad continua (CSPM)</h2>
+<p>La configuración de la nube no se revisa una vez: cambia en cada deploy. Las herramientas de <strong>CSPM</strong> (Cloud Security Posture Management) escanean la configuración de forma continua contra benchmarks como <strong>CIS</strong> y marcan desvíos con severidad: buckets abiertos, cifrado desactivado, usuarios sin MFA, puertos expuestos. Los principales proveedores y vendedores de seguridad ofrecen su versión, y corren como parte del pipeline.</p>
+<table>
+<thead>
+<tr><th>Check típico de CSPM</th><th>Riesgo que detecta</th><th>Benchmark</th></tr>
+</thead>
+<tbody>
+<tr><td>Bucket con acceso público</td><td>Fuga de datos</td><td>CIS AWS Foundations</td></tr>
+<tr><td>Cuenta raíz sin MFA</td><td>Compromiso total de la cuenta</td><td>CIS AWS Foundations</td></tr>
+<tr><td>Disco sin cifrado</td><td>Exposición de datos en reposo</td><td>CIS GCP/Azure</td></tr>
+<tr><td>Security group con 0.0.0.0/0</td><td>Superficie expuesta a internet</td><td>CIS AWS Foundations</td></tr>
+</tbody>
+</table>
+<p>El resultado del escaneo alimenta el mismo ciclo del SDLC seguro: hallazgos con severidad, dueño y fecha, y remediación que termina convertida en política de infraestructura como código para que el error no se repita.</p>
+
+<h2>Ejemplo completo: auditar tu propia postura</h2>
+<p>Un flujo real de revisión sobre una cuenta propia, con la línea de comandos de AWS. La secuencia verifica qué identidad sos, qué buckets tenés y si alguno admite lectura anónima. Todo esto corre contra tu cuenta y tus recursos, y es legítimo hacerlo.</p>
+<pre><code># 1. ¿Qué identidad está usando la CLI?
+aws sts get-caller-identity
+
+# 2. ¿Qué buckets existen?
+aws s3 ls
+
+# 3. ¿Alguno admite lectura pública?
+aws s3 ls s3://nombre-de-tu-bucket --no-sign-request
+
+# 4. Revisar la política de acceso de un recurso
+aws s3api get-bucket-policy --bucket nombre-de-tu-bucket</code></pre>
+<p>El comando 3 es la prueba de la verdad: si lista objetos sin credenciales, el bucket es de lectura pública. El ciclo se completa con la revisión de la política (comando 4) para entender <em>por qué</em> está abierto y corregir la causa, no el síntoma. Este mismo patrón de "listar, probar, revisar, corregir" es el que hacen los equipos de seguridad en las cuentas de sus empresas todos los días.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los tres proveedores ofrecen capas gratuitas y entornos de prueba: AWS Free Tier, el crédito inicial de Azure y los USD 300 de prueba de GCP. Son el campo de entrenamiento ideal: creá un bucket, abrilo a propósito, escanealo con la CLI y corregilo. Aprender a equivocarte en tu propia cuenta es exactamente lo que te va a evitar equivocarte en la de tu futuro empleador.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se mapea el inventario</strong>: la primera tarea es saber qué cuentas, recursos y servicios existen, porque no se puede asegurar lo que no se conoce.</li>
+<li><strong>Se aplica la matriz del proveedor</strong>: para cada servicio contratado se revisa la responsabilidad compartida publicada y se asigna dueño a cada control del lado del cliente.</li>
+<li><strong>Se escanea la postura continuamente</strong>: una herramienta de CSPM corre en cada deploy y reporta desvíos de los benchmarks CIS, con severidad y responsable.</li>
+<li><strong>Se corrige con infraestructura como código</strong>: la remediación se escribe como política versionada (Terraform o CloudFormation), con revisión, en lugar de tocar la consola a mano.</li>
+<li><strong>Se entrena el reflejo de la frontera</strong>: cada persona del equipo sabe qué es del proveedor y qué es del cliente, y las decisiones de despliegue pasan por esa pregunta antes de aprobarse.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una cuenta en el free tier de AWS (o el crédito de Azure o GCP) y configurá la línea de comandos con una identidad de permisos mínimos.</li>
+<li>Creá un bucket de S3 con un archivo de texto ficticio y probá listarlo con <code>--no-sign-request</code>; anotá qué devuelve.</li>
+<li>Configuralo como público, repetí el comando y documentá la diferencia exacta de comportamiento.</li>
+<li>Corregilo con el bloqueo de acceso público por defecto y verificá que el comando de nuevo falle.</li>
+<li>Escribí en un párrafo la respuesta que le darías a un colega que dice "la nube la protege AWS" respecto a una base de datos expuesta a internet.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya leíste el modelo con ojos de profesional: sabés qué es del proveedor, qué es tuyo y cómo verificarlo en tu propia cuenta.</p>
+<p class="lesson-end">Siguiente lección: Seguridad en AWS, Azure y GCP.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

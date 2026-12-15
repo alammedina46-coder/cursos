@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roles, autorización y middlewares - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>Roles, autorización y middlewares</h1>
+<p class="lead">Saber quién es el usuario (autenticación) no alcanza: hay que decidir qué puede hacer (autorización). En esta lección implementás roles, middlewares requireAuth y requireRole, y control de acceso a recursos propios. Es el corazón de cualquier sistema con usuarios y admins.</p>
+
+<h2>Autenticación vs autorización</h2>
+<p>Son dos conceptos que se confunden todo el tiempo, incluso en el trabajo:</p>
+<blockquote>La autenticación responde "¿quién sos?". La autorización responde "¿qué te dejo hacer?". Primero se autentica (login), después se autoriza (permisos).</blockquote>
+<table>
+<tr><th>Pregunta</th><th>Concepto</th><th>Ejemplo</th></tr>
+<tr><td>¿Quién sos?</td><td>Autenticación</td><td>Login con email + contraseña</td></tr>
+<tr><td>¿Podés ver esto?</td><td>Autorización</td><td>Solo admins ven el panel</td></tr>
+<tr><td>¿Podés editar TU dato?</td><td>Autorización</td><td>Cada usuario edita solo su perfil</td></tr>
+</table>
+<p>En código, la autenticación produce <code>req.usuario</code> (quién sos). La autorización usa <code>req.usuario</code> para decidir (qué podés hacer).</p>
+
+<h2>Modelar roles en la base de datos</h2>
+<p>Los roles se pueden guardar como un texto en la tabla de usuarios, o en una tabla aparte. Para la mayoría de las apps, un campo con el rol es suficiente y simple:</p>
+<pre><code>CREATE TYPE rol AS ENUM ('user', 'admin');
+
+CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  rol rol NOT NULL DEFAULT 'user',
+  creado_en TIMESTAMPTZ DEFAULT NOW()
+);</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Empezá simple: un campo rol en la tabla. Cuando el sistema crezca (permisos por módulo, roles por empresa), migrás a una tabla de roles + tabla de permisos. En proyectos pequeños, el campo texto es lo que usan los equipos reales.
+</div>
+
+<h2>El rol va en el token</h2>
+<p>Con JWT, el rol viaja en el payload para no consultar la base en cada request (lección 04-03):</p>
+<pre><code>const access = jwt.sign(
+  { sub: usuario.id, role: usuario.rol },
+  ACCESS_SECRET,
+  { expiresIn: "15m" }
+);</code></pre>
+<p>Y el middleware requireAuth ya lo carga en <code>req.usuario</code>:</p>
+<pre><code>function requireAuth(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "No autenticado" });
+  }
+
+  try {
+    const payload = jwt.verify(header.slice(7), ACCESS_SECRET);
+    req.usuario = { id: payload.sub, role: payload.role };
+    next();
+  } catch {
+    return res.status(401).json({ error: "Token inválido o expirado" });
+  }
+}</code></pre>
+
+<h2>Middleware requireRole</h2>
+<p>Un middleware de autorización recibe qué roles están permitidos y decide:</p>
+<pre><code>function requireRole(...roles) {
+  return (req, res, next) =&gt; {
+    if (!req.usuario) {
+      return res.status(401).json({ error: "No autenticado" });
+    }
+    if (!roles.includes(req.usuario.role)) {
+      return res.status(403).json({ error: "Sin permisos" });
+    }
+    next();
+  };
+}</code></pre>
+<p>El orden importa: primero requireAuth (¿quién sos?), después requireRole (¿qué podés hacer?).</p>
+<pre><code>// Cualquier usuario autenticado
+app.get("/perfil", requireAuth, (req, res) =&gt; {
+  res.json({ usuario: req.usuario });
+});
+
+// Solo admins
+app.get("/admin/usuarios", requireAuth, requireRole("admin"), async (req, res) =&gt; {
+  const resultado = await pool.query("SELECT id, email, rol FROM usuarios");
+  res.json(resultado.rows);
+});</code></pre>
+
+<h2>401 vs 403: códigos que dicen mucho</h2>
+<table>
+<tr><th>Código</th><th>Significado</th><th>Cuándo</th></tr>
+<tr><td>401 Unauthorized</td><td>No estás autenticado (o el token es inválido)</td><td>Sin token, token vencido</td></tr>
+<tr><td>403 Forbidden</td><td>Estás autenticado pero NO tenés permiso</td><td>Usuario normal pide algo de admin</td></tr>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El nombre "401 Unauthorized" es confuso: en realidad significa "no autenticado". El 403 es el que significa "sin autorización". Usarlos bien le da claridad a tu API y a los clientes que la consumen.
+</div>
+
+<h2>Control de acceso a recursos propios</h2>
+<p>No basta con roles: un usuario normal no debe poder editar el perfil de OTRO usuario. Esto se llama control de acceso por dueño (ownership).</p>
+<p>Patrón: comparar el id del recurso con <code>req.usuario.id</code>.</p>
+<pre><code>// Actualizar PERFIL propio: solo el dueño
+app.put("/usuarios/:id", requireAuth, async (req, res) =&gt; {
+  const id = Number(req.params.id);
+
+  // ¿El recurso es de quien pide?
+  if (req.usuario.id !== id) {
+    return res.status(403).json({ error: "Solo podés editar tu propio perfil" });
+  }
+
+  const { nombre } = req.body;
+  await pool.query("UPDATE usuarios SET nombre = $1 WHERE id = $2", [nombre, id]);
+  res.json({ ok: true });
+});</code></pre>
+<p>¿Y si el admin debe poder editar a cualquiera? Se combinan ambas reglas: el dueño o un admin:</p>
+<pre><code>function esPropioORol(usuario, recursoId, rol = "admin") {
+  return usuario.id === recursoId || usuario.role === rol;
+}
+
+app.put("/usuarios/:id", requireAuth, (req, res) =&gt; {
+  const id = Number(req.params.id);
+  if (!esPropioORol(req.usuario, id)) {
+    return res.status(403).json({ error: "Sin permisos" });
+  }
+  // ...continuar con la actualización
+});</code></pre>
+
+<h2>Regla de oro: nunca confíes en lo que viene del cliente</h2>
+<p>Este es el error de seguridad más importante de la lección:</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+NUNCA definas el rol (o el id de usuario) desde el body, query o headers del request. Un atacante puede mandar <code>{"rol": "admin"}</code> en el cuerpo. El rol sale de la sesión o del token verificado, jamás de la entrada del cliente. Todo lo que necesitás saber del usuario está en req.usuario, que viene del token firmado.
+</div>
+<pre><code>// MAL: el cliente decide su rol
+app.post("/registro", async (req, res) =&gt; {
+  const { email, password, rol } = req.body;   // rol viene del cliente
+  await crearUsuario(email, hash(password), rol);  // peligro
+});
+
+// BIEN: el rol se asigna en el servidor
+app.post("/registro", async (req, res) =&gt; {
+  const { email, password } = req.body;
+  const rol = "user";   // el servidor decide
+  await crearUsuario(email, hash(password), rol);
+});</code></pre>
+
+<h2>Permisos más allá de roles</h2>
+<p>Los roles simples ("user", "admin") alcanzan para la mayoría. Cuando la app crece, los equipos pasan a <strong>permisos individuales</strong>: en vez de preguntar "¿es admin?", preguntan "¿tiene el permiso 'borrar_usuarios'?".</p>
+<pre><code>// Modelo: tabla de permisos
+CREATE TABLE roles (
+  id SERIAL PRIMARY KEY,
+  nombre TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE permisos (
+  id SERIAL PRIMARY KEY,
+  nombre TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE rol_permisos (
+  rol_id INTEGER REFERENCES roles(id),
+  permiso_id INTEGER REFERENCES permisos(id),
+  PRIMARY KEY (rol_id, permiso_id)
+);</code></pre>
+<pre><code>// Verificar un permiso concreto
+function requirePermiso(nombre) {
+  return (req, res, next) =&gt; {
+    if (!req.usuario) return res.status(401).json({ error: "No autenticado" });
+    if (!req.usuario.permisos || !req.usuario.permisos.includes(nombre)) {
+      return res.status(403).json({ error: "Permiso insuficiente" });
+    }
+    next();
+  };
+}
+
+app.delete("/usuarios/:id", requireAuth, requirePermiso("borrar_usuarios"), ...);</code></pre>
+<p>El patrón de middlewares se mantiene igual: creás middlewares que comprueban una cosa cada uno y los encadenás.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real: el middleware requireAuth se define una sola vez y se reutiliza; los permisos se escriben con arrays de roles o funciones de permiso; las pruebas de autorización son obligatorias (testear que un user normal NO pueda tocar recursos de admin); y hay un flujo específico para crear el primer admin (un script con variables de entorno, nunca un endpoint abierto que te deje elegir el rol).</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Confundir 401 con 403.</li>
+<li>Dejar que el cliente elija el rol al registrarse.</li>
+<li>Validar solo en el frontend: el rol se verifica SIEMPRE en el backend.</li>
+<li>Olvidar el check de dueño y que un usuario edite a otros.</li>
+<li>Poner requireRole antes que requireAuth y reventar con req.usuario indefinido.</li>
+<li>No testear las rutas protegidas con un usuario sin permisos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agrega el campo rol (ENUM user/admin) a tu tabla de usuarios.</li>
+<li>Crea el middleware requireAuth (si no lo tenés de la lección anterior) y requireRole.</li>
+<li>Crea una ruta /admin/usuarios que requiera requireAuth + requireRole("admin").</li>
+<li>Crea una ruta /usuarios/:id de edición que verifique que el usuario sea el dueño.</li>
+<li>Prueba en Postman: token de user contra la ruta admin (debe dar 403).</li>
+<li>Prueba editar un perfil ajeno con tu token (debe dar 403).</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

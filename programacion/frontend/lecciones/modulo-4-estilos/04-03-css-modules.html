@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Modules y styled-components - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 4 · Estilos modernos</span>
+</header>
+<main class="lesson-content">
+<h1>CSS Modules y styled-components</h1>
+<p class="lead">El CSS global tiene un problema serio en React: todas las clases conviven y pueden pisarse. Hoy conoces tres formas de aislar estilos por componente: <strong>CSS Modules</strong> (CSS clásico con alcance), <strong>styled-components</strong> (CSS dentro de JavaScript) y, comparando, dónde encaja Tailwind en tu caja de herramientas.</p>
+
+<blockquote>
+El objetivo no es escribir "menos CSS", sino escribir CSS con <strong>alcance</strong>: que los estilos de un componente no puedan romper a otros. El alcance es la diferencia entre un proyecto que crece ordenado y uno que se vuelve un campo de batalla de especificidades.
+</blockquote>
+
+<h2>El problema del CSS global en React</h2>
+<p>Si importas un CSS global, una clase <code>.boton</code> puede afectar a todos los botones de la app sin que lo esperes. Con decenas de componentes, las colisiones de nombres y la especificidad se vuelven un dolor constante:</p>
+<pre><code>/* boton.css global: afecta a TODOS los .boton */
+.boton { background: red; }
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El orden de importación de los CSS globales también importa: si dos archivos definen <code>.boton</code>, gana el que se importó después. Resultado: estilos que cambian solo porque moviste un import. El alcance por componente elimina este problema de raíz.
+</div>
+
+<h3>Síntomas de un CSS global fuera de control</h3>
+<ul>
+<li>Cambias una clase y otra parte de la app cambia "de repente".</li>
+<li>Usas prefijos largos (<code>.card--producto__titulo</code>) solo para evitar choques.</li>
+<li>El orden de los <code>@import</code> o <code>&lt;link&gt;</code> altera el resultado final.</li>
+</ul>
+
+<h2>CSS Modules: archivo .module.css + import styles</h2>
+<p>Un archivo <code>Tarjeta.module.css</code> genera nombres únicos por componente. Importas el objeto y usas las propiedades:</p>
+<pre><code>/* Tarjeta.module.css */
+.tarjeta {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.titulo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+</code></pre>
+<pre><code>// Tarjeta.jsx
+import styles from "./Tarjeta.module.css";
+
+function Tarjeta() {
+  return (
+    &lt;div className={styles.tarjeta}&gt;
+      &lt;h3 className={styles.titulo}&gt;Producto&lt;/h3&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>React/Vite transforma <code>styles.tarjeta</code> en algo como <code>Tarjeta_tarjeta__a1b2c3</code>: único en toda la app.</p>
+
+<h3>Qué pasa por dentro</h3>
+<p>El build reescribe el CSS y el JSX en paralelo: en el CSS, la clase pasa a llamarse <code>Tarjeta_tarjeta__a1b2c3</code>; en el JS, <code>styles.tarjeta</code> vale exactamente esa cadena. Por eso dos componentes pueden tener la clase <code>.titulo</code> sin pisarse: cada archivo module es su propio espacio de nombres.</p>
+
+<h2>Combinar con otras clases y condiciones</h2>
+<p>Si necesitas una clase global además de la module, las concatenas. Y para condiciones, usa plantillas:</p>
+<pre><code>function Boton({ activo }) {
+  return (
+    &lt;button
+      className={`${styles.boton} ${activo ? styles.activo : ""}`}
+    &gt;
+      Guardar
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+
+<h3>Uso global dentro de un module</h3>
+<p>Si una clase debe aplicarse globalmente (por ejemplo, para estilizar un markup que llega desde el servidor), la envuelves con <code>:global</code>:</p>
+<pre><code>/* solo este bloque escapa del alcance */
+:global(.reset) {
+  margin: 0;
+}
+</code></pre>
+
+<h2>styled-components: CSS-in-JS</h2>
+<p><code>styled-components</code> crea componentes con estilos dentro de <strong>template literals</strong> de JavaScript. Instalación y ejemplo:</p>
+<pre><code>npm install styled-components
+</code></pre>
+<pre><code>import styled from "styled-components";
+
+const Boton = styled.button`
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+
+  &amp;:hover {
+    background: #1e40af;
+  }
+`;
+
+function App() {
+  return &lt;Boton&gt;Guardar cambios&lt;/Boton&gt;;
+}
+</code></pre>
+<p>Puedes hacer componentes que reciban props y las usen en el estilo:</p>
+<pre><code>const Etiqueta = styled.span`
+  color: ${(props) =&gt; (props.peligro ? "#dc2626" : "#2563eb")};
+`;
+</code></pre>
+
+<h3>Estilos dinámicos con props</h3>
+<p>La gran ventaja del CSS-in-JS es que el estilo "respira" con el componente: lees las props, aplicas condiciones y hasta usas el estado. En CSS puro o Modules necesitarías clases condicionales manuales; aquí la lógica de estilo vive en la misma sintaxis del template literal.</p>
+
+<h3>Cómo combinar CSS-in-JS con props y clases base</h3>
+<pre><code>const Tarjeta = styled.div`
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  background: ${(props) =&gt; (props.destacada ? "#eff6ff" : "#ffffff")};
+`;
+</code></pre>
+
+<h2>Comparación de los tres enfoques</h2>
+<table>
+<thead>
+<tr><th>Enfoque</th><th>Cómo se escribe</th><th>Cuándo encaja</th><th>Riesgo principal</th></tr>
+</thead>
+<tbody>
+<tr><td>CSS global</td><td>Archivo .css compartido</td><td>Proyectos chicos, reset, tokens</td><td>Colisiones y orden de import</td></tr>
+<tr><td>CSS Modules</td><td>Archivo .module.css por componente</td><td>CSS clásico con alcance, curva nula</td><td>Un archivo extra por componente</td></tr>
+<tr><td>styled-components</td><td>CSS dentro de template literals</td><td>Estilos que dependen de props</td><td>CSS mezclado con JS y bundle</td></tr>
+<tr><td>Tailwind</td><td>Utilidades en el className</td><td>Velocidad y consistencia</td><td>HTML verboso</td></tr>
+</tbody>
+</table>
+
+<h3>Resumen en una frase por enfoque</h3>
+<ul>
+<li><strong>CSS global</strong>: simple para proyectos chicos, pero colisiona y no escala.</li>
+<li><strong>CSS Modules</strong>: CSS puro con alcance, curvas de aprendizaje nula, ideal para componentes con estilos complejos.</li>
+<li><strong>styled-components</strong>: estilos vivos en JS, puedes usar props y lógica, pero el CSS queda mezclado con el componente.</li>
+<li><strong>Tailwind</strong> (lección anterior): utilidades en el HTML, sin archivos CSS propios; veloz pero verboso.</li>
+</ul>
+<p>No hay "el mejor": muchos proyectos laborales combinan Tailwind para lo cotidiano y CSS Modules para piezas puntuales.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Piensa en el equipo antes que en la tecnología: CSS Modules es la opción más cercana al CSS que ya conoces y la más fácil de migrar. styled-components brilla cuando los estilos dependen de props y del estado del componente.
+</div>
+
+<h2>Ejemplo completo: panel de perfil con CSS Modules</h2>
+<p>Un componente con alcance que muestra un usuario, combina clases condicionales y usa el CSS module del componente:</p>
+<pre><code>/* Perfil.module.css */
+.tarjeta {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 320px;
+}
+
+.nombre {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.rol {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.boton {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #e2e8f0;
+  color: #0f172a;
+  transition: background 0.2s ease;
+}
+
+.boton.activo {
+  background: #2563eb;
+  color: white;
+}
+</code></pre>
+<pre><code>// Perfil.jsx
+import styles from "./Perfil.module.css";
+import { useState } from "react";
+
+function Perfil({ nombre, rol }) {
+  const [sigue, setSigue] = useState(false);
+
+  return (
+    &lt;div className={styles.tarjeta}&gt;
+      &lt;h3 className={styles.nombre}&gt;{nombre}&lt;/h3&gt;
+      &lt;p className={styles.rol}&gt;{rol}&lt;/p&gt;
+      &lt;button
+        className={`${styles.boton} ${sigue ? styles.activo : ""}`}
+        onClick={() =&gt; setSigue(!sigue)}
+      &gt;
+        {sigue ? "Siguiendo" : "Seguir"}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Perfil;
+</code></pre>
+<p>El <code>.boton</code> y el <code>.activo</code> viven aislados en el module: ningún otro componente de la app tiene clases que puedan chocar.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error típico al mezclar estilos: <strong>usar nombres de clase crudos de un CSS module</strong>. Si escribes <code>className="tarjeta"</code> en lugar de <code>styles.tarjeta</code>, la clase del module nunca se aplica (el nombre real es <code>Perfil_tarjeta__hash</code>) y el componente aparece sin estilos, o peor, "hereda" estilos globales con el mismo nombre. La corrección: consume siempre el objeto <code>styles</code> importado y usa plantillas para combinar clases condicionales.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En el mundo laboral rara vez hay una sola tecnología de estilos en un proyecto grande. Lo común es ver <strong>Tailwind para el 80%</strong> (layout, utilidades), <strong>CSS Modules para componentes complejos</strong> con estados y variantes (tablas, formularios), y <strong>styled-components o Emotion</strong> en equipos que abrazan el CSS-in-JS para temas dinámicos. Los design systems corporativos suelen exportar tokens y una librería de componentes (Storybook) donde cada pieza documenta sus props y variantes. Elegir estilos es tanto una decisión técnica como de cultura de equipo: lo que importa es que los nombres no colisionen y que el CSS que no se usa no llegue al build.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear un componente <code>Tarjeta</code> con su archivo <code>Tarjeta.module.css</code> y aplicarle <code>styles.tarjeta</code>.</li>
+<li>Agregar una clase condicional <code>activo</code> que cambie el color del borde.</li>
+<li>Instalar <code>styled-components</code> y crear un botón estilizado con hover.</li>
+<li>Hacer que el botón cambie de color según una prop <code>peligro</code>.</li>
+<li>Comparar en un párrafo qué usarías para un componente de tabla y por qué.</li>
+<li>Construir el <code>Perfil</code> del ejemplo completo y verificar en DevTools que la clase generada es única.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

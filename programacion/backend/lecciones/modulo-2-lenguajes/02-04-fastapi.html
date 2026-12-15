@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastAPI con Python - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>FastAPI con Python</h1>
+<p class="lead">JavaScript no es el único idioma del backend. Python es una de las opciones más populares, y FastAPI se convirtió en el framework favorito para APIs modernas: rápido, con validación automática y documentación generada sola. Aquí vas a construir tu primera API en Python.</p>
+
+<h2>¿Por qué Python en backend?</h2>
+<p>Python tiene ventajas claras que explican su presencia masiva en el backend:</p>
+<ul>
+<li><strong>Legibilidad:</strong> código casi en lenguaje natural, fácil de mantener en equipos grandes.</li>
+<li><strong>Ecosistema enorme:</strong> desde data science hasta machine learning, pasando por web.</li>
+<li><strong>Rapidez de desarrollo:</strong> menos "plomería" que otros lenguajes.</li>
+<li><strong>Comunidad:</strong> soluciones para casi cualquier problema.</li>
+</ul>
+<p>Sus límites también existen: es más lento que Go o Rust en CPU pura, y el tipado es opcional (aunque FastAPI aprovecha los type hints de forma brillante). Para APIs de gestión de datos, es una elección excelente.</p>
+
+<h2>Instalar FastAPI y uvicorn</h2>
+<p>FastAPI es la librería para definir la API; <strong>uvicorn</strong> es el servidor ASGI que la ejecuta. Es recomendable usar un entorno virtual:</p>
+<pre><code>python -m venv venv
+# Activar en Windows:
+venv\Scripts\activate
+# Activar en macOS/Linux:
+# source venv/bin/activate
+
+pip install fastapi uvicorn
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Un entorno virtual aísla las dependencias de tu proyecto del resto del sistema. Es la forma estándar de trabajar: nunca instales dependencias de un proyecto directamente en el Python global.</div>
+
+<h2>Tu primera API en FastAPI</h2>
+<p>Crea <code>main.py</code>:</p>
+<pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def hola():
+    return {"mensaje": "Hola desde FastAPI"}
+</code></pre>
+
+<p>Ejecuta con:</p>
+<pre><code>uvicorn main:app --reload
+</code></pre>
+
+<p>Y abre estas dos URLs:</p>
+<ul>
+<li><code>http://localhost:8000/</code> — tu endpoint.</li>
+<li><code>http://localhost:8000/docs</code> — documentación interactiva automática.</li>
+</ul>
+
+<p>Desglosemos:</p>
+<ul>
+<li><code>app = FastAPI()</code>: crea la aplicación.</li>
+<li><code>@app.get("/")</code>: un <strong>decorador</strong> que registra la ruta. FastAPI tiene decoradores para cada método: <code>@app.post</code>, <code>@app.put</code>, <code>@app.patch</code>, <code>@app.delete</code>.</li>
+<li>La función define qué responder. El valor de retorno se convierte automáticamente a JSON.</li>
+<li><code>uvicorn main:app --reload</code>: "corre la app del archivo main, con recarga automática ante cambios".</li>
+</ul>
+
+<blockquote>
+<p>En Python, un decorador es una función que "envuelve" a otra. <code>@app.get("/")</code> le dice a FastAPI: "cada vez que llegue un GET a /, ejecuta esta función".</p>
+</blockquote>
+
+<h2>Parámetros de ruta</h2>
+<p>Los valores variables en la URL se escriben entre llaves y se reciben como argumentos de la función:</p>
+<pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/usuarios/{usuario_id}")
+def obtener_usuario(usuario_id: int):
+    return {"usuario_id": usuario_id, "nombre": f"Usuario {usuario_id}"}
+</code></pre>
+
+<p>Prueba <code>http://localhost:8000/usuarios/42</code>.</p>
+
+<p>Fíjate en <code>usuario_id: int</code>: FastAPI lee ese <strong>type hint</strong> y valida la entrada automáticamente. Si visitas <code>/usuarios/abc</code>, FastAPI responde un 422 con un mensaje claro en lugar de reventar tu código.</p>
+
+<h2>Parámetros de query</h2>
+<p>Los query params son argumentos de la función con un valor por defecto:</p>
+<pre><code>from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/productos")
+def listar_productos(
+    categoria: str | None = None,
+    precio_maximo: float | None = None,
+    limite: int = 10
+):
+    filtros = []
+    if categoria:
+        filtros.append(f"categoria={categoria}")
+    if precio_maximo is not None:
+        filtros.append(f"precio_max={precio_maximo}")
+    return {
+        "filtros": filtros,
+        "limite": limite,
+        "resultados": []
+    }
+</code></pre>
+
+<p>Prueba <code>http://localhost:8000/productos?categoria=libros&amp;limite=5</code>. Los parámetros con valor por defecto son opcionales; los que no tienen default son obligatorios.</p>
+
+<h2>Pydantic: modelos y validación automática</h2>
+<p>Para el cuerpo de las peticiones, FastAPI usa <strong>Pydantic</strong>. Defines un <strong>modelo</strong> (una clase que describe los datos) y FastAPI se encarga de validarlo, convertirlo y darte errores automáticos.</p>
+
+<pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Usuario(BaseModel):
+    nombre: str
+    email: str
+    edad: int = 0
+    activo: bool = True
+
+@app.post("/usuarios")
+def crear_usuario(usuario: Usuario):
+    return {"mensaje": "Usuario recibido", "usuario": usuario}
+</code></pre>
+
+<p>Prueba con curl:</p>
+<pre><code>curl -X POST http://localhost:8000/usuarios ^
+  -H "Content-Type: application/json" ^
+  -d "{\"nombre\":\"Ana\",\"email\":\"ana@correo.com\"}"
+</code></pre>
+
+<p>Lo que obtienes "gratis":</p>
+<ul>
+<li><strong>Validación:</strong> si falta <code>nombre</code>, FastAPI responde 422 detallado.</li>
+<li><strong>Tipos:</strong> si mandas <code>edad: "treinta"</code>, responde 422.</li>
+<li><strong>Defaults:</strong> <code>edad</code> y <code>activo</code> se completan con sus valores por defecto.</li>
+<li><strong>Serialización:</strong> el objeto <code>usuario</code> se devuelve como JSON.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Si envías campos que NO están en el modelo, Pydantic los ignora por defecto. Si quieres rechazar campos extra, configura el modelo con <code>model_config = {"extra": "forbid"}</code>. En APIs públicas, es una buena decisión de diseño decidirlo explícitamente.</div>
+
+<h3>Validaciones con más poder</h3>
+<pre><code>from pydantic import BaseModel, EmailStr, Field
+
+class Registro(BaseModel):
+    nombre: str = Field(min_length=2, max_length=50)
+    email: EmailStr
+    password: str = Field(min_length=8)
+
+@app.post("/registro")
+def registrar(datos: Registro):
+    return {"creado": datos.nombre}
+</code></pre>
+
+<p><code>EmailStr</code> requiere la extensión: <code>pip install email-validator</code>.</p>
+
+<h2>Respuestas JSON y códigos de estado</h2>
+<p>FastAPI convierte tu retorno en JSON automáticamente. Para controlar el código de estado:</p>
+
+<pre><code>from fastapi import FastAPI, status
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Tarea(BaseModel):
+    titulo: str
+    completada: bool = False
+
+# "Base de datos" en memoria
+tareas = []
+siguiente_id = 1
+
+@app.get("/tareas")
+def listar():
+    return tareas
+
+@app.post("/tareas", status_code=status.HTTP_201_CREATED)
+def crear(tarea: Tarea):
+    global siguiente_id
+    nueva = {"id": siguiente_id, **tarea.model_dump()}
+    siguiente_id += 1
+    tareas.append(nueva)
+    return nueva
+</code></pre>
+
+<p><code>status_code=status.HTTP_201_CREATED</code> fija la respuesta de éxito. Para respuestas de error, lanzamos excepciones de HTTP:</p>
+
+<pre><code>from fastapi import FastAPI, HTTPException
+
+app = FastAPI()
+
+@app.get("/tareas/{tarea_id}")
+def obtener(tarea_id: int):
+    for tarea in tareas:
+        if tarea["id"] == tarea_id:
+            return tarea
+    raise HTTPException(
+        status_code=404,
+        detail={"error": "tarea_no_encontrada", "mensaje": f"No existe la tarea {tarea_id}"}
+    )
+</code></pre>
+
+<p>Al lanzar <code>HTTPException</code>, FastAPI genera la respuesta de error correcta sin que tengas que escribir la respuesta a mano.</p>
+
+<h2>La documentación automática: /docs</h2>
+<p>Una de las joyas de FastAPI. En <code>/docs</code> obtienes una interfaz interactiva (Swagger UI) que:</p>
+<ul>
+<li>Lista todos tus endpoints con sus métodos y rutas.</li>
+<li>Muestra los modelos de entrada y los ejemplos de respuesta.</li>
+<li>Te deja probar cada endpoint desde el navegador.</li>
+<li>Se genera SOLA a partir de tu código y tus type hints.</li>
+</ul>
+<p>También hay una versión alternativa en <code>/redoc</code> con otro estilo. En el trabajo, esa documentación automática es oro para los equipos de frontend y QA.</p>
+
+<h2>async en Python</h2>
+<p>Como en Node, Python soporta operaciones asíncronas. En FastAPI puedes declarar rutas con <code>async def</code> para peticiones que hacen operaciones de entrada/salida:</p>
+
+<pre><code>from fastapi import FastAPI
+import asyncio
+
+app = FastAPI()
+
+async def consultar_servicio_externo():
+    await asyncio.sleep(1)  # simula esperar a otro servidor
+    return {"precio": 100}
+
+@app.get("/precio")
+async def obtener_precio():
+    resultado = await consultar_servicio_externo()
+    return resultado
+</code></pre>
+
+<p>La regla práctica:</p>
+<ul>
+<li>Si tu ruta espera I/O (base de datos, otra API, archivos), usa <code>async def</code> con <code>await</code>.</li>
+<li>Si es CPU pura (cálculos), un <code>def</code> normal es suficiente y más seguro.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Dentro de una función <code>async def</code> NO debes hacer operaciones bloqueantes síncronas (como una consulta SQL síncrona), porque bloquearían el event loop. Para eso existe <code>def</code> normal: FastAPI la ejecuta en un thread pool para no bloquear nada.</div>
+
+<h2>Ejemplo completo: una mini API de libros</h2>
+<pre><code># main.py
+from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+
+class Libro(BaseModel):
+    titulo: str = Field(min_length=1)
+    autor: str
+    anio: int = Field(ge=1900, le=2100)
+
+libros = []
+siguiente_id = 1
+
+@app.get("/libros")
+def listar_libros():
+    return libros
+
+@app.get("/libros/{libro_id}")
+def obtener_libro(libro_id: int):
+    for libro in libros:
+        if libro["id"] == libro_id:
+            return libro
+    raise HTTPException(status_code=404, detail="libro_no_encontrado")
+
+@app.post("/libros", status_code=status.HTTP_201_CREATED)
+def crear_libro(libro: Libro):
+    global siguiente_id
+    nuevo = {"id": siguiente_id, **libro.model_dump()}
+    siguiente_id += 1
+    libros.append(nuevo)
+    return nuevo
+
+@app.delete("/libros/{libro_id}", status_code=status.HTTP_204_NO_CONTENT)
+def eliminar_libro(libro_id: int):
+    for i, libro in enumerate(libros):
+        if libro["id"] == libro_id:
+            libros.pop(i)
+            return
+    raise HTTPException(status_code=404, detail="libro_no_encontrado")
+</code></pre>
+
+<p>Prueba todo desde <code>http://localhost:8000/docs</code>: crea libros, lista, obtén uno por id y elimina. Todo documentado y funcionando.</p>
+
+<h2>FastAPI vs Express</h2>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>FastAPI (Python)</th><th>Express (Node)</th></tr>
+</thead>
+<tbody>
+<tr><td>Validación de datos</td><td>Automática con Pydantic y type hints</td><td>A mano (o con librerías como Zod/Joi)</td></tr>
+<tr><td>Documentación</td><td>Autogenerada en /docs</td><td>Requiere configuración (Swagger UI a mano)</td></tr>
+<tr><td>Modelo de concurrencia</td><td>ASGI asíncrono, con soporte de threads para CPU</td><td>Event loop de un solo hilo</td></tr>
+<tr><td>Middlewares</td><td>Dependencies y decoradores</td><td>Funciones next() en cadena</td></tr>
+<tr><td>Curva de aprendizaje</td><td>Baja si ya sabes Python</td><td>Baja si ya sabes JS</td></tr>
+<tr><td>Tipado</td><td>Type hints nativos aprovechados al máximo</td><td>TypeScript para tipado fuerte</td></tr>
+</tbody>
+</table>
+
+<p>La elección depende del equipo y del contexto. Como backend developer, saber leer y escribir en ambos es una ventaja enorme: muchos equipos tienen APIs en los dos.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Olvidar activar el entorno virtual:</strong> <code>uvicorn</code> no aparece, o se instala en el Python equivocado.</li>
+<li><strong>Ejecutar <code>python main.py</code> en vez de <code>uvicorn main:app</code>:</strong> el primer comando no levanta el servidor HTTP; solo define la app.</li>
+<li><strong>No usar type hints:</strong> sin ellos, Pydantic no valida nada y pierdes la magia de FastAPI.</li>
+<li><strong>Mezclar <code>async def</code> con operaciones síncronas bloqueantes:</strong> ralentiza todo el servidor.</li>
+<li><strong>Olvidar el puerto:</strong> por defecto uvicorn usa el 8000; si otro proceso lo ocupa, verás un error de bind.</li>
+<li><strong>Campos extra ignorados:</strong> creer que el cliente "está mal" cuando Pydantic está siendo tolerante. Decide la política de campos extra explícitamente.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Construye tu propia API en Python con FastAPI:</p>
+<ol>
+<li>Crea el entorno virtual, actívalo e instala <code>fastapi</code> y <code>uvicorn</code>.</li>
+<li>Crea <code>main.py</code> con una API de "contactos": nombre, email y teléfono (modelo Pydantic con validación: email con <code>EmailStr</code> y teléfono con al menos 7 caracteres).</li>
+<li>Implementa los endpoints CRUD completos: listar, obtener por id, crear, actualizar (PATCH) y eliminar. Usa un arreglo en memoria.</li>
+<li>Usa los status codes correctos: <code>201</code> al crear, <code>204</code> al eliminar, <code>404</code> si no existe, <code>422</code> automático al validar mal.</li>
+<li>Verifica en <code>http://localhost:8000/docs</code> que tu API aparece documentada con todos los endpoints y ejemplos.</li>
+<li>Prueba cada endpoint desde la documentación interactiva y también con curl. Anota qué status code obtienes en un caso de éxito y en un caso de error.</li>
+</ol>
+<p>Cuando termines, habrás descubierto por qué FastAPI enamora: escribiste validación, documentación y una API completa con muy poco código.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

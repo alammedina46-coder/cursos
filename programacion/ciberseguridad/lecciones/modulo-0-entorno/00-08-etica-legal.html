@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética, legalidad y autorización - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Ética, legalidad y autorización</h1>
+<p class="lead">Toda la técnica que estás aprendiendo vale cero si se usa sin autorización: la línea entre un profesional de seguridad y un delincuente es exactamente el permiso. En esta lección, la última del módulo, vas a entender los marcos legales, los programas de bug bounty, el concepto de alcance (scope) y los principios éticos que guían la profesión. Esto no es burocracia: es lo que te permite trabajar años sin problemas.</p>
+
+<blockquote>
+La autorización es el cimiento de todo el oficio. Las herramientas son las mismas para el pentester y para el atacante; lo que cambia es el contrato, el alcance y la intención documentada. Un profesional que pierde de vista esto, pierde su carrera y puede perder su libertad.
+</blockquote>
+
+<h2>La base ética de la ciberseguridad</h2>
+<p>La ciberseguridad nació como una disciplina de doble uso: las mismas técnicas sirven para proteger y para atacar. Por eso la profesión tiene códigos de conducta claros. El principio central es simple: <strong>no dañar</strong>. Eso incluye no dañar sistemas, datos, personas ni reputaciones, y abstenerse de toda actividad que no esté explícitamente autorizada, aunque el resultado "parezca inofensivo".</p>
+<ul>
+<li><strong>Consentimiento informado</strong>: nunca se analiza un sistema sin permiso escrito y claro de su dueño.</li>
+<li><strong>Alcance respetado</strong>: se trabaja solo dentro de lo pactado, no "un poquito más allá".</li>
+<li><strong>Confidencialidad</strong>: lo que se ve durante un análisis no se divulga ni se usa en beneficio propio.</li>
+<li><strong>Transparencia</strong>: los hallazgos se reportan al dueño del sistema, no se explotan ni se venden.</li>
+<li><strong>Competencia</strong>: se aceptan trabajos que se pueden hacer con responsabilidad, sin exceder las propias habilidades.</li>
+</ul>
+<p>Estos principios no son opcionales: son la diferencia entre una carrera sostenible y una cadena de errores con consecuencias graves. Las certificaciones de la industria (como las de SANS o Offensive Security) los incluyen en su código de ética, y las empresas los exigen en sus políticas de contratación.</p>
+
+<h3>Por qué "solo mirar" también puede ser un delito</h3>
+<p>Muchos principiantes piensan que "no hacer daño" los exime. Pero en la mayoría de los marcos legales, el acceso no autorizado es un delito en sí mismo, sin importar si se causó daño: escanear una red ajena, probar una contraseña en una cuenta de otra persona o entrar a un sistema "para ver" ya es una conducta sancionable. El permiso no se presume: se otorga.</p>
+
+<h2>El alcance (scope) y el contrato</h2>
+<p>En el trabajo profesional, todo análisis empieza con un documento que define el <strong>alcance</strong>: qué sistemas, qué direcciones IP, qué dominios, qué técnicas, en qué horarios y durante qué período se va a trabajar. Ese documento puede ser un contrato de servicio, una autorización firmada o los términos de un programa de bug bounty. Fuera de ese alcance, cualquier acción es no autorizada.</p>
+<table>
+<thead>
+<tr><th>Elemento del alcance</th><th>Qué define</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Sistemas</td><td>Qué activos se pueden tocar</td><td>Solo el rango 10.0.1.0/24 del cliente</td></tr>
+<tr><td>Técnicas</td><td>Qué pruebas están permitidas</td><td>Escaneo y explotación, sin ingeniería social</td></tr>
+<tr><td>Tiempo</td><td>Cuándo se puede trabajar</td><td>De 20:00 a 02:00, por 3 semanas</td></tr>
+<tr><td>Horario de impacto</td><td>Qué interrupciones se permiten</td><td>Sin derribar servicios en horario productivo</td></tr>
+<tr><td>Responsabilidad</td><td>Quién responde ante daños</td><td>Cláusulas de seguro y límites de responsabilidad</td></tr>
+</tbody>
+</table>
+<p>Un buen profesional revisa el alcance con lupa y, si algo no está claro, pregunta antes de actuar. "No sabía que no estaba incluido" no es una defensa: el alcance es un documento que se lee, se entiende y se respeta.</p>
+
+<h3>El reporte de autorización y la evidencia</h3>
+<p>Además del contrato, en un trabajo serio se lleva registro de qué se hizo y contra qué: cada comando, cada captura, cada hallazgo con fecha y hora. Esa evidencia protege al profesional (demuestra que trabajó dentro del alcance) y protege al cliente (le permite validar y remediar). Sin evidencia, un hallazgo de seguridad es solo una anécdota.</p>
+
+<h2>Programas de bug bounty y divulgación responsable</h2>
+<p>Los <strong>programas de bug bounty</strong> son la forma más accesible de practicar y ganar reconocimiento de forma legal: las empresas publican reglas, definen qué sistemas están en alcance y qué recompensas pagan, y te invitan a reportar vulnerabilidades. Al aceptar las reglas, tenés autorización explícita y limitada. Es el mejor laboratorio real para principiantes que ya tienen base.</p>
+<table>
+<thead>
+<tr><th>Concepto</th><th>Qué significa</th><th>Ejemplo práctico</th></tr>
+</thead>
+<tbody>
+<tr><td>In-scope</td><td>Sistemas autorizados para probar</td><td>app.ejemplo.com, api.ejemplo.com</td></tr>
+<tr><td>Out-of-scope</td><td>Sistemas prohibidos aunque sean del mismo dueño</td><td>Bases de datos, sistemas de terceros</td></tr>
+<tr><td>Reglas de impacto</td><td>Qué está prohibido hacer</td><td>No derribar servicios, no robar datos masivos</td></tr>
+<tr><td>Divulgación responsable</td><td>Cómo se comunica el hallazgo</td><td>Reportar primero a la empresa, dar tiempo a corregir</td></tr>
+</tbody>
+</table>
+<p>La <strong>divulgación responsable</strong> es el proceso de informar una vulnerabilidad al dueño del sistema con tiempo y detalles para que pueda corregirla, en lugar de publicarla o explotarla. Publicar una falla sin avisar primero (full disclosure agresivo) puede dañar a usuarios reales y exponerte legalmente. La regla de oro: avisá primero, con detalle y con discreción.</p>
+
+<h3>Plataformas de bug bounty</h3>
+<p>Existen plataformas (como HackerOne, Bugcrowd y los programas de divulgación de empresas) que conectan investigadores con programas públicos. Son la puerta de entrada a un ingreso real por hallazgos y a un historial que vale mucho en el CV. Pero también son exigentes: se premia la calidad del reporte, no la cantidad, y un reporte mal hecho o fuera de alcance puede terminar en la prohibición de participar.</p>
+
+<h2>Marcos legales y cumplimiento</h2>
+<p>El marco legal varía según el país, pero hay patrones comunes: la mayoría de los códigos penales sanciona el acceso no autorizado a sistemas, la interceptación de comunicaciones, el daño informático y el robo de datos. Además, las leyes de protección de datos (como el GDPR en Europa y las leyes locales de datos personales) obligan a las organizaciones a proteger la información y a notificar fugas. El profesional de seguridad trabaja para ayudar a cumplir esas normas, no para vulnerarlas.</p>
+<ul>
+<li><strong>Acceso no autorizado</strong>: entrar a un sistema sin permiso es delito en casi todos los ordenamientos.</li>
+<li><strong>Interceptación</strong>: leer tráfico o comunicaciones ajenas sin autorización también lo es.</li>
+<li><strong>Daño informático</strong>: afectar la disponibilidad o integridad de sistemas tiene sanciones.</li>
+<li><strong>Protección de datos</strong>: manejar datos personales sin base legal o sin medidas de seguridad genera multas.</li>
+<li><strong>Propiedad intelectual</strong>: reproducir o distribuir código o contenido ajeno sin permiso es ilícito.</li>
+</ul>
+<p>En el trabajo real, el equipo de seguridad coordina con el área legal: las autorizaciones, los alcances y las notificaciones de incidentes se manejan junto a abogados. El profesional técnico no actúa solo; actúa dentro de un marco corporativo y legal definido.</p>
+
+<h3>Ejemplo de marco: qué dice en líneas generales</h3>
+<p>En Argentina, por ejemplo, el Código Penal sanciona el acceso ilegítimo a sistemas y el daño informático; en España, el Código Penal tiene artículos específicos sobre descubrimiento y revelación de secretos y daños informáticos; en la región y en el mundo el patrón es el mismo. Lo importante acá no es memorizar artículos, sino entender el principio: <strong>sin autorización, no hay práctica legítima</strong>. Cuando trabajes, tu empresa te va a indicar los marcos aplicables según su país e industria.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Antes de cada actividad, respondete tres preguntas en voz alta: "¿Tengo autorización escrita para esto?", "¿Estoy dentro del alcance definido?" y "¿Mi reporte va a llegar al dueño del sistema?". Si alguna respuesta es "no", parás y consultás. Esa triple verificación te ahorra años de problemas.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+El permiso verbal no es suficiente. Un jefe que dice "andá y probá eso" sin documentación no te protege legalmente, y en un incidente la palabra no sirve como evidencia. Todo análisis serio se respalda con un documento firmado: contrato, orden de trabajo o reglas de un programa de bug bounty. Si no está escrito, no existe.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón del principiante: descubrir una vulnerabilidad en un sitio real (o en el sistema de la empresa donde trabaja) y "solucionarla" directamente, o ir a probar técnicas "solo por curiosidad" en sistemas ajenos. Ejemplo clásico: un estudiante encuentra una base expuesta y la toca para "ver qué hay adentro". Eso es un delito incluso con buena intención. La corrección: no tocar nada, documentar lo observado sin acceder, y reportar de inmediato al dueño del sistema o al equipo de seguridad mediante el canal oficial (o un programa de bug bounty). El profesional protege y reporta; nunca investiga por fuera de la autorización.
+</div>
+
+<h2>Ejemplo completo: un flujo de divulgación responsable</h2>
+<p>Vamos a ver el proceso completo de un hallazgo bien manejado, de principio a fin. Es el flujo que vas a seguir cuando encuentres algo real en un programa autorizado.</p>
+<pre><code># 1. Contexto del hallazgo (dentro de un programa de bug bounty autorizado)
+# objetivo: api.ejemplo.com (in-scope segun las reglas del programa)
+
+# 2. Pasos reproducibles (evidencia)
+curl -s https://api.ejemplo.com/usuarios/1
+# respuesta: {"id":1,"nombre":"juan","email":"juan@ejemplo.com"}
+# el endpoint filtra datos de otro usuario al cambiar el ID (IDOR)
+
+# 3. Registro del hallazgo sin explotar mas de lo necesario
+# - no descargar mas datos de los minimos para demostrar
+# - no modificar ni borrar nada
+# - guardar fecha, hora y capturas
+
+# 4. Reporte al programa con estructura
+# titulo: IDOR en GET /usuarios/{id} permite leer perfiles ajenos
+# impacto: exposicion de datos personales de otros usuarios
+# pasos: curl... (los de arriba)
+# evidencia: captura de pantalla con la respuesta
+# recomendacion: validar autorizacion del recurso en el servidor
+
+# 5. Esperar respuesta, dar tiempo de remediacion y NO publicar nada
+# hasta que la empresa confirme la correccion o libere el hallazgo</code></pre>
+<p>Fijate que el hallazgo se demostró con el mínimo necesario: una petición, una respuesta, un reporte claro. Nada de descargar miles de registros "para probar el impacto". Ese equilibrio —demostrar sin dañar, reportar sin explotar— es la marca del profesional.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las autorizaciones se revisan y se firman antes de empezar</strong>: el alcance se negocia con el cliente y con legal, y se vuelve parte del contrato.</li>
+<li><strong>Todo hallazgo se documenta con evidencia reproducible</strong>: el reporte incluye pasos, capturas y contexto, y se entrega al dueño del sistema.</li>
+<li><strong>Se coordina con el área legal</strong>: notificaciones, incidentes y datos personales se manejan junto a abogados para cumplir la normativa.</li>
+<li><strong>Se practica la divulgación responsable</strong>: se avisa al dueño primero, con discreción, y se respeta el tiempo de corrección antes de cualquier comunicación pública.</li>
+<li><strong>El respeto al alcance es innegociable</strong>: salirse del scope, aunque sea "para ayudar", se considera una falta profesional grave.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Buscá un programa de bug bounty público de una empresa conocida y leé sus reglas: anotá qué sistemas están in-scope y cuáles out-of-scope.</li>
+<li>Elegí un sistema in-scope de ese programa y describí, en un párrafo, qué técnica legal podrías aplicar y bajo qué límites.</li>
+<li>Redactá una plantilla de autorización de 10 líneas que incluya: sistemas, técnicas, tiempo y responsable.</li>
+<li>Armá la estructura de un reporte de vulnerabilidad con los campos: título, impacto, pasos, evidencia y recomendación.</li>
+<li>Escribí tus propios principios éticos de trabajo en 5 puntos, y comparalos con los de la lección para ajustarlos.</li>
+</ol>
+<p>Si completaste los 5 pasos, cerrás el módulo con las bases éticas y legales que te van a acompañar toda la carrera: autorización, alcance, reporte y divulgación responsable.</p>
+<p class="lesson-end">Completaste el Módulo 0. Próximo: Módulo 1 · Redes y protocolos para seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

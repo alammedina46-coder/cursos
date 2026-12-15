@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leer y escribir datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Leer y escribir datos</h1>
+<p class="lead">En un trabajo real los datos casi nunca los escribís a mano: te llegan en un CSV de un sistema de ventas, en un Excel de finanzas o en un JSON de una API. pandas (que se instala con <code>pip install pandas</code>) trae lectores para todos ellos. Esta lección enseña a cargar y guardar archivos sin perder información en el camino.</p>
+
+<blockquote>
+Leer un archivo es el 90% de los problemas iniciales de un analista: encoding, separadores, encabezados. Una vez que entendés esos tres conceptos, cualquier archivo se abre en una línea de código.
+</blockquote>
+
+<h2>Cómo funciona la lectura de archivos</h2>
+<p>pandas lee archivos y los convierte directo en un DataFrame. La idea es siempre la misma: llamás a la función de lectura, le pasás la ruta del archivo y, si hace falta, algunos parámetros para explicarle cómo está formateado el archivo. El resultado se guarda en una variable:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("datos/ventas.csv")
+print(df.head())</code></pre>
+<p>El primer paso de cualquier análisis después de leer es confirmar que el archivo cargó bien. Nunca avances con <code>shape</code> y <code>head()</code> sin mirar:</p>
+<pre><code>print(df.shape)          # cuántas filas y columnas esperabas
+print(df.columns)        # los nombres de las columnas
+print(df.dtypes)         # si algún tipo quedó raro, revisá la lectura</code></pre>
+
+<h2>read_csv y sus parámetros más usados</h2>
+<p>El CSV (valores separados por comas) es el formato más común. Los problemas típicos se resuelven con tres parámetros: <code>sep</code> (el separador), <code>encoding</code> (la codificación de caracteres) y <code>header</code> (en qué fila está el encabezado):</p>
+<pre><code>df = pd.read_csv("datos/ventas.csv")                       # caso estándar
+df = pd.read_csv("datos/datos.txt", sep=";")               # separador punto y coma
+df = pd.read_csv("datos/ventas.csv", sep=",", encoding="utf-8")
+df = pd.read_csv("datos/legacy.csv", encoding="latin-1")   # archivos viejos en español
+
+# archivo sin encabezado: le decís qué fila es el título
+df = pd.read_csv("datos/sin_titulo.csv", header=0)
+df = pd.read_csv("datos/solo_datos.csv", names=["a", "b", "c"], header=None)</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Si <code>read_csv</code> devuelve una sola columna llena de una columna enorme, el problema es el separador: el archivo no usa comas sino punto y coma, tabuladores o algo similar. Revisá el archivo con un editor de texto plano y fijate qué carácter separa los valores, luego pasáselo a <code>sep</code>.
+</div>
+<p>Los tabuladores son tan comunes en exportaciones que pandas tiene un atajo directo:</p>
+<pre><code>df = pd.read_csv("datos/tabular.tsv", sep="\t")</code></pre>
+
+<h3>Diagnóstico rápido: un síntoma, un parámetro</h3>
+<p>No hace falta memorizar todos los parámetros de la documentación: basta con asociar cada síntoma con su causa probable. Cuando un archivo no se lee bien, mirá el resultado y elegí el parámetro correcto:</p>
+<table>
+<thead>
+<tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td>Una sola columna gigante</td><td>Separador equivocado</td><td><code>sep=";"</code>, <code>sep="\t"</code></td></tr>
+<tr><td>Caracteres raros (cafÃ©)</td><td>Encoding equivocado</td><td><code>encoding="latin-1"</code></td></tr>
+<tr><td>La primera fila de datos figura como título</td><td>Fila de encabezado desfasada</td><td><code>header=0</code> o <code>skiprows=1</code></td></tr>
+<tr><td>Columna numérica llega como texto</td><td>Formato local de números</td><td><code>thousands="."</code> o limpiar después</td></tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+<tr><th>Formato</th><th>Función</th><th>Parámetros que suelen hacer falta</th></tr>
+</thead>
+<tbody>
+<tr><td>CSV / texto</td><td><code>pd.read_csv</code></td><td><code>sep</code>, <code>encoding</code>, <code>header</code></td></tr>
+<tr><td>Excel</td><td><code>pd.read_excel</code></td><td><code>sheet_name</code>, <code>engine</code></td></tr>
+<tr><td>JSON</td><td><code>pd.read_json</code></td><td><code>pd.json_normalize</code> si está anidado</td></tr>
+<tr><td>Parquet / otros</td><td><code>pd.read_parquet</code></td><td>ruta o URL del archivo</td></tr>
+</tbody>
+</table>
+<p>La clave es no memorizar todo: los parámetros de lectura se consultan en la documentación cuando hace falta. Lo que sí se entrena es diagnosticar rápido qué parámetro resuelve cada síntoma: texto raro es encoding, una sola columna gigante es sep, fila de más es header.</p>
+
+<h2>Encoding: el error de caracteres más famoso</h2>
+<p>Si un texto se ve así: <code>cafÃ©</code>, <code>caf</code> con un símbolo raro o sale <code>UnicodeDecodeError</code>, es un problema de encoding: el archivo está guardado en una codificación y pandas asume otra. En Windows y en archivos viejos, lo más común es <code>latin-1</code> (también llamado <code>iso-8859-1</code>); en todo lo moderno, <code>utf-8</code>:</p>
+<pre><code>try:
+    df = pd.read_csv("datos/viejo.csv", encoding="utf-8")
+except UnicodeDecodeError:
+    df = pd.read_csv("datos/viejo.csv", encoding="latin-1")</code></pre>
+<p>La buena noticia: este error no rompe nada, solo hay que probar con la codificación correcta. La regla práctica es probar <code>utf-8</code> primero y <code>latin-1</code> después.</p>
+
+<h2>No cargar todo: nrows y usecols</h2>
+<p>A veces el archivo es enorme (millones de filas) y no necesitás todo. Dos parámetros te ahorran memoria y tiempo de carga: <code>nrows</code> lee solo las primeras N filas (ideal para probar la lectura) y <code>usecols</code> carga solo las columnas que vas a usar:</p>
+<pre><code>df_probar = pd.read_csv("datos/grande.csv", nrows=100)      # prueba rápida
+df_final = pd.read_csv("datos/grande.csv", usecols=["fecha", "monto"])
+df_final = pd.read_csv("datos/grande.csv", usecols=[0, 3])  # también por posición</code></pre>
+<p>Este patrón es muy usado durante el desarrollo: se carga con <code>nrows=100</code> para escribir y probar el análisis, y solo al final se corre contra el archivo completo. Así no esperás minutos en cada prueba.</p>
+
+<h2>Formato de números que rompen la carga</h2>
+<p>Los archivos exportados desde Excel suelen usar <code>1.200,50</code> (punto para miles y coma para decimales) en vez de <code>1200.50</code>. Si los leés tal cual, quedan como texto o como números gigantes. La solución pasa por leer como texto y limpiar, o por los parámetros que reconocen el formato local:</p>
+<pre><code># con el punto como separador de miles (formato de varios países)
+df = pd.read_csv("datos/numeros.csv", thousands=".")
+
+# o leer todo como texto y limpiar la columna después
+df = pd.read_csv("datos/numeros.csv", dtype=str)
+df["monto"] = df["monto"].str.replace(".", "").str.replace(",", ".")
+df["monto"] = pd.to_numeric(df["monto"], errors="coerce")</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cuando un número te da un valor absurdo (una venta de 1200000000 en vez de 1200), casi siempre es el formato de miles y decimales. Mirá una fila real del archivo antes de escribir cualquier hipótesis de limpieza.
+</div>
+
+<h2>Leer Excel y JSON</h2>
+<p>Excel y JSON son comunes cuando los datos vienen de áreas administrativas o de APIs. Para Excel necesitás la librería <code>openpyxl</code> (se instala con <code>pip install openpyxl</code>); el parámetro clave es <code>sheet_name</code>:</p>
+<pre><code>df = pd.read_excel("datos/presupuesto.xlsx", sheet_name="2026")
+df = pd.read_excel("datos/archivo.xlsx")   # toma la primera hoja</code></pre>
+<p>El JSON es el formato de las APIs y tiene dos lecturas típicas: un JSON con estructura de tabla (listas de objetos) o anidado:</p>
+<pre><code>df = pd.read_json("datos/usuarios.json")
+
+# si está anidado, mirá la estructura con un editor y elegí qué guardar
+df2 = pd.json_normalize(df["datos"])</code></pre>
+
+<h2>Guardar datos: to_csv y to_excel</h2>
+<p>Escribir es el espejo de leer: pandas convierte el DataFrame de vuelta a archivo. Los parámetros más útiles son <code>index</code> (guardar o no el índice como columna extra) y <code>encoding</code> para que otros puedan abrir el archivo sin problemas:</p>
+<pre><code>df.to_csv("datos/procesado.csv", index=False)
+df.to_csv("datos/procesado.csv", index=False, encoding="utf-8")
+df.to_excel("datos/procesado.xlsx", index=False, sheet_name="ventas")</code></pre>
+<p>Excel permite varias hojas en el mismo archivo con <code>ExcelWriter</code>, útil cuando entregás un reporte completo:</p>
+<pre><code>with pd.ExcelWriter("datos/reporte.xlsx") as writer:
+    df.to_excel(writer, sheet_name="ventas", index=False)
+    df_resumen.to_excel(writer, sheet_name="resumen", index=False)</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si no pasás <code>index=False</code>, el archivo va a tener una columna de más con el índice (0, 1, 2...). Al releerlo, esa columna puede parecer datos reales. Guardá siempre con <code>index=False</code> salvo que el índice sea información que quieras conservar.
+</div>
+
+<h3>Qué formato elegir para guardar</h3>
+<p>La elección del formato no es técnica: es de comunicación. Antes de guardar, preguntate quién va a abrir ese archivo: para otros scripts, <code>CSV</code> o <code>Parquet</code> (rápido y comprimido); para gente de negocio, <code>Excel</code> con sus hojas; para APIs y programas, <code>JSON</code>.</p>
+
+<h2>Rutas relativas: cómo referenciar archivos</h2>
+<p>Las rutas se escriben relativas a dónde estás corriendo el código, no a donde guardaste el archivo. La regla simple: guardá los datos en una subcarpeta <code>datos/</code> junto a tus scripts y referencialos así:</p>
+<pre><code>df = pd.read_csv("datos/ventas.csv")            # subcarpeta
+df = pd.read_csv("datos/entrada/raw.csv")       # anidado
+df.to_csv("datos/salida/limpio.csv", index=False)</code></pre>
+<p>En Windows, las rutas con barra invertida dentro de un string de Python hay que escribirlas con doble barra (<code>datos\\ventas.csv</code>) o, mejor, usar barra normal <code>datos/ventas.csv</code>, que pandas entiende igual en Windows y en Linux. Así tu código funciona en cualquier máquina.</p>
+
+<h2>Ejemplo completo: leer, ajustar y guardar</h2>
+<p>Flujo real: leer el archivo, revisar que cargó bien, hacer un ajuste mínimo y guardar una versión limpia en otra carpeta.</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("datos/ventas.csv", encoding="utf-8")
+print(df.shape)                     # (1200, 5)
+print(df.head())                    # mirar las primeras filas
+print(df.dtypes)                    # confirmar tipos
+
+# agrego una columna derivada simple para demostrar el guardado
+df["monto_total"] = df["cantidad"] * df["precio_unitario"]
+
+df.to_csv("datos/salida/ventas_con_total.csv", index=False)
+print("Archivo guardado en datos/salida/ventas_con_total.csv")</code></pre>
+<p>El flujo completo de la lección está ahí: leer con encoding, validar con shape/head/dtypes, transformar con una columna nueva y guardar con <code>index=False</code>.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al levantar datos de un cliente</strong>: lo primero es inspeccionar el archivo en un editor de texto plano antes de usar pandas, para ver separador y encoding sin adivinar.</li>
+<li><strong>Los datos crudos no se tocan</strong>: se guardan en <code>datos/entrada/</code> y cada paso de procesamiento escribe en <code>datos/salida/</code> con nombres que indican el estado (<code>raw</code>, <code>limpio</code>, <code>final</code>).</li>
+<li><strong>Al compartir con gente de negocio</strong>: se exporta a Excel con <code>index=False</code> y el nombre de hoja adecuado, porque muchos abren solo Excel.</li>
+<li><strong>La carga se valida</strong>: después de cada <code>read_csv</code> se compara el <code>shape</code> esperado con el real. Un analista que confía ciegamente en la primera lectura, tarde o temprano analiza un archivo vacío.</li>
+</ul>
+<p>Leer y escribir archivos es la puerta de entrada a todo análisis: dominar los parámetros de lectura te ahorra horas de frustración y es la primera habilidad que se nota en un trabajo de datos.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una carpeta <code>datos</code> y dentro un archivo <code>ventas.csv</code> con encabezado y al menos 5 filas (podés crearlo con el Bloc de notas).</li>
+<li>Leelo con <code>pd.read_csv</code> y mostrá <code>shape</code>, <code>head()</code> y <code>dtypes</code>.</li>
+<li>Guardalo de nuevo con otro nombre usando <code>to_csv</code> y <code>index=False</code>, con encoding <code>utf-8</code>.</li>
+<li>Probá leerlo con <code>sep=";"</code> a propósito y mirá qué resultado raro sale: entendé por qué el separador importa.</li>
+<li>Si tenés un archivo Excel a mano, leelo con <code>read_excel</code>; si no, convertí tu CSV a Excel con <code>to_excel</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés cargar y guardar datos en los tres formatos más comunes del trabajo diario.</p>
+<p class="lesson-end">Siguiente lección: limpiar datos con valores faltantes, duplicados y tipos incorrectos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

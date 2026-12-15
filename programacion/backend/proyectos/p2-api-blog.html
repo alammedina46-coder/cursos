@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 2 · API de blog con JWT - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 2 · API de blog con autenticación JWT</h1>
+<p class="lead">En este proyecto elevas el nivel: un blog con usuarios reales, contraseñas encriptadas, tokens JWT y permisos por rol. Es la API que más te van a pedir replicar en entrevistas, porque combina base de datos relacional con ORM, autenticación y autorización.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir la API de un blog donde los usuarios pueden registrarse, iniciar sesión y publicar artículos. Cada publicación pertenece a su autor, y solo el autor (o un administrador) puede editarla o eliminarla. El proyecto demuestra que dominas:</p>
+<ul>
+<li><strong>PostgreSQL</strong> como base de datos relacional en contenedor Docker.</li>
+<li><strong>Prisma</strong> como ORM: modelos, relaciones, migraciones y seed.</li>
+<li><strong>zod</strong> para validar entrada de forma declarativa.</li>
+<li><strong>bcryptjs</strong> para encriptar contraseñas.</li>
+<li><strong>JWT</strong> para autenticación sin estado (stateless).</li>
+<li><strong>Roles</strong> (usuario y admin) con autorización por ruta.</li>
+<li><strong>Pruebas básicas</strong> con <code>node:test</code> y <code>supertest</code>.</li>
+</ul>
+
+<blockquote>
+<p>Autenticación responde a "quién eres" (tu token). Autorización responde a "qué puedes hacer" (tu rol y la propiedad del recurso). Son dos preguntas distintas y se resuelven en dos momentos distintos.</p>
+</blockquote>
+
+<h2>Requisitos funcionales</h2>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Acceso</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/registro</code></td><td>Público</td><td>Crea una cuenta y devuelve token + usuario</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>Público</td><td>Inicia sesión y devuelve token + usuario</td></tr>
+<tr><td>GET</td><td><code>/api/posts</code></td><td>Público</td><td>Lista posts publicados (con paginación)</td></tr>
+<tr><td>GET</td><td><code>/api/posts/:id</code></td><td>Público</td><td>Obtiene un post con su autor</td></tr>
+<tr><td>POST</td><td><code>/api/posts</code></td><td>Autenticado</td><td>Crea un post como el usuario actual</td></tr>
+<tr><td>PATCH</td><td><code>/api/posts/:id</code></td><td>Autor o admin</td><td>Actualiza el post</td></tr>
+<tr><td>DELETE</td><td><code>/api/posts/:id</code></td><td>Autor o admin</td><td>Elimina el post</td></tr>
+<tr><td>DELETE</td><td><code>/api/admin/usuarios/:id</code></td><td>Solo admin</td><td>Elimina un usuario y sus posts</td></tr>
+</tbody>
+</table>
+
+<p>Reglas de negocio:</p>
+<ul>
+<li>La contraseña se guarda <strong>nunca</strong> en texto plano: se encripta con bcrypt (10 rondas).</li>
+<li>El email debe ser único y tener formato válido.</li>
+<li>Un post puede guardarse como borrador (<code>publicado: false</code>) y no aparece en la lista pública.</li>
+<li>Respuestas de error siempre en JSON, con código HTTP correcto (400, 401, 403, 404, 409).</li>
+</ul>
+
+<h2>Stack y estructura de carpetas</h2>
+<h3>Stack</h3>
+<ul>
+<li>Node.js + Express</li>
+<li>PostgreSQL 16 (en Docker)</li>
+<li>Prisma ORM</li>
+<li>zod, jsonwebtoken, bcryptjs, dotenv</li>
+<li>supertest + node:test (testing)</li>
+</ul>
+
+<h3>Estructura de carpetas</h3>
+<pre><code>api-blog/
+├── prisma/
+│   ├── schema.prisma
+│   └── seed.js
+├── src/
+│   ├── index.js
+│   ├── app.js
+│   ├── config/
+│   │   └── env.js                # valida variables con zod
+│   ├── lib/
+│   │   └── prisma.js             # instancia única de PrismaClient
+│   ├── middlewares/
+│   │   ├── auth.js               # verifica el JWT
+│   │   ├── autorizarRol.js       # restringe por rol
+│   │   ├── validar.js            # middleware con zod
+│   │   ├── notFound.js
+│   │   └── errorHandler.js
+│   ├── modules/
+│   │   ├── auth/
+│   │   │   ├── auth.routes.js
+│   │   │   ├── auth.controller.js
+│   │   │   ├── auth.service.js
+│   │   │   └── auth.schema.js
+│   │   └── posts/
+│   │       ├── posts.routes.js
+│   │       ├── posts.controller.js
+│   │       ├── posts.service.js
+│   │       └── posts.schema.js
+│   └── utils/
+│       └── AppError.js
+├── test/
+│   └── api.test.js
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Organizar el código por <em>módulos</em> (auth, posts) en lugar de solo por capas hace que el proyecto escale bien. Cada módulo contiene sus rutas, controlador, servicio y esquemas. Es el patrón que usan las empresas.</div>
+
+<h2>Paso a paso</h2>
+
+<h3>1. Levanta PostgreSQL con Docker</h3>
+<p>Si no tienes Docker instalado, revisa la lección de Docker del módulo 0. Levanta la base:</p>
+<pre><code>docker run --name api-blog-db \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=api_blog \
+  -p 5432:5432 \
+  -d postgres:16
+</code></pre>
+<p>Verifica que esté corriendo:</p>
+<pre><code>docker ps
+</code></pre>
+
+<h3>2. Inicializa el proyecto e instala dependencias</h3>
+<pre><code>mkdir api-blog
+cd api-blog
+npm init -y
+npm install express @prisma/client zod jsonwebtoken bcryptjs cors dotenv
+npm install -D prisma supertest
+</code></pre>
+
+<h3>3. Variables de entorno con validación</h3>
+<p>Crea <code>.env.example</code>:</p>
+<pre><code>DATABASE_URL="postgresql://postgres:postgres@localhost:5432/api_blog?schema=public"
+JWT_SECRET="cambia-esta-clave-por-una-larga-y-secreta"
+JWT_EXPIRA_EN="7d"
+BCRYPT_ROUNDS=10
+PORT=3000
+</code></pre>
+<p>Cópialo a <code>.env</code>. El <code>JWT_SECRET</code> es un secreto: nunca se sube al repositorio. Puedes generarlo con <code>openssl rand -hex 32</code> o <code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>.</p>
+
+<p>Crea <code>src/config/env.js</code>, que valida las variables con zod y detiene el proceso si faltan:</p>
+<pre><code>const { z } = require("zod");
+
+const esquema = z.object({
+  PORT: z.coerce.number().int().positive().default(3000),
+  DATABASE_URL: z.string().min(1, "DATABASE_URL es obligatoria."),
+  JWT_SECRET: z.string().min(16, "JWT_SECRET debe tener al menos 16 caracteres."),
+  JWT_EXPIRA_EN: z.string().default("7d"),
+  BCRYPT_ROUNDS: z.coerce.number().int().min(4).default(10)
+});
+
+const resultado = esquema.safeParse(process.env);
+
+if (!resultado.success) {
+  console.error("Variables de entorno inválidas:", resultado.error.flatten().fieldErrors);
+  process.exit(1);
+}
+
+module.exports = resultado.data;
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Validar las variables de entorno al arrancar evita que el servidor inicie "feliz" y falle después de forma confusa. Si falta <code>JWT_SECRET</code>, mejor morir con un mensaje claro que firmar tokens con una clave vacía.</div>
+
+<h3>4. El esquema de Prisma</h3>
+<p>Crea <code>prisma/schema.prisma</code>:</p>
+<pre><code>generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  USUARIO
+  ADMIN
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  nombre    String
+  password  String
+  rol       Rol      @default(USUARIO)
+  posts     Post[]
+  creadoEn  DateTime @default(now())
+  editadoEn DateTime @updatedAt
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  contenido String
+  publicado Boolean  @default(false)
+  autor     Usuario  @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  autorId   Int
+  creadoEn  DateTime @default(now())
+  editadoEn DateTime @updatedAt
+}
+</code></pre>
+
+<blockquote>
+<p><code>onDelete: Cascade</code> significa que si se borra un usuario, Prisma borra automáticamente sus posts. En una entrevista te pueden preguntar la diferencia entre <code>onDelete: Cascade</code>, <code>Restrict</code> y <code>SetNull</code>.</p>
+</blockquote>
+
+<h3>5. Aplica la primera migración</h3>
+<pre><code>npx prisma migrate dev --name init
+</code></pre>
+<p>Este comando crea la tabla en PostgreSQL y genera el cliente de Prisma. Si lo editas después, vuelve a ejecutarlo con un nombre nuevo.</p>
+
+<h3>6. Instancia de Prisma</h3>
+<p>Crea <code>src/lib/prisma.js</code>:</p>
+<pre><code>const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+module.exports = prisma;
+</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Un solo PrismaClient compartido evita abrir cientos de conexiones a la base. En producción se combina con <code>PrismaClient</code> en modo "acceleration" o un pool adecuado.</div>
+
+<h3>7. Error propio</h3>
+<p>Crea <code>src/utils/AppError.js</code>:</p>
+<pre><code>class AppError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+    this.name = "AppError";
+  }
+}
+
+module.exports = AppError;
+</code></pre>
+
+<h3>8. Esquemas de validación con zod</h3>
+<p>Crea <code>src/modules/auth/auth.schema.js</code>:</p>
+<pre><code>const { z } = require("zod");
+
+const registrarEsquema = z.object({
+  email: z.string().email("El email no es válido."),
+  nombre: z.string().min(2, "El nombre debe tener al menos 2 caracteres.").max(80),
+  password: z
+    .string()
+    .min(8, "La contraseña debe tener al menos 8 caracteres.")
+    .max(100)
+});
+
+const loginEsquema = z.object({
+  email: z.string().email("El email no es válido."),
+  password: z.string().min(1, "La contraseña es obligatoria.")
+});
+
+module.exports = { registrarEsquema, loginEsquema };
+</code></pre>
+
+<p>Crea <code>src/modules/posts/posts.schema.js</code>:</p>
+<pre><code>const { z } = require("zod");
+
+const crearPostEsquema = z.object({
+  titulo: z.string().min(3, "El título debe tener al menos 3 caracteres.").max(200),
+  contenido: z.string().min(10, "El contenido debe tener al menos 10 caracteres."),
+  publicado: z.boolean().optional().default(false)
+});
+
+const actualizarPostEsquema = crearPostEsquema.partial();
+
+const idParamsEsquema = z.object({
+  id: z.coerce.number().int().positive("El id debe ser un entero positivo.")
+});
+
+module.exports = { crearPostEsquema, actualizarPostEsquema, idParamsEsquema };
+</code></pre>
+
+<h3>9. Middleware de validación genérico</h3>
+<p>Crea <code>src/middlewares/validar.js</code>:</p>
+<pre><code>const AppError = require("../utils/AppError");
+
+function validar(esquema, origen = "body") {
+  return (req, res, next) =&gt; {
+    const resultado = esquema.safeParse(req[origen]);
+    if (!resultado.success) {
+      const errores = resultado.error.issues
+        .map((i) =&gt; `${i.path.join(".")}: ${i.message}`)
+        .join(" | ");
+      return next(new AppError(400, errores));
+    }
+    req[origen] = resultado.data;
+    next();
+  };
+}
+
+module.exports = validar;
+</code></pre>
+
+<h3>10. Middleware de autenticación</h3>
+<p>Crea <code>src/middlewares/auth.js</code>:</p>
+<pre><code>const jwt = require("jsonwebtoken");
+const prisma = require("../lib/prisma");
+const env = require("../config/env");
+const AppError = require("../utils/AppError");
+
+async function autenticar(req, res, next) {
+  const header = req.headers.authorization;
+
+  if (!header || !header.startsWith("Bearer ")) {
+    return next(new AppError(401, "Token no proporcionado."));
+  }
+
+  const token = header.split(" ")[1];
+
+  try {
+    const payload = jwt.verify(token, env.JWT_SECRET);
+
+    const usuario = await prisma.usuario.findUnique({
+      where: { id: payload.sub }
+    });
+
+    if (!usuario) {
+      return next(new AppError(401, "El usuario ya no existe."));
+    }
+
+    req.usuario = { id: usuario.id, email: usuario.email, rol: usuario.rol };
+    next();
+  } catch (error) {
+    next(new AppError(401, "Token inválido o expirado."));
+  }
+}
+
+module.exports = autenticar;
+</code></pre>
+
+<p>Crea <code>src/middlewares/autorizarRol.js</code>:</p>
+<pre><code>const AppError = require("../utils/AppError");
+
+function autorizarRol(...roles) {
+  return (req, res, next) =&gt; {
+    if (!roles.includes(req.usuario.rol)) {
+      return next(new AppError(403, "No tienes permisos para realizar esta acción."));
+    }
+    next();
+  };
+}
+
+module.exports = autorizarRol;
+</code></pre>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca guardes el token JWT en el <code>localStorage</code> de una app web en producción si puedes evitarlo: está expuesto a scripts maliciosos (XSS). Para el proyecto usa Postman, y en una app real considera cookies <code>httpOnly</code>.</div>
+
+<h3>11. Servicio de autenticación</h3>
+<p>Crea <code>src/modules/auth/auth.service.js</code>:</p>
+<pre><code>const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const prisma = require("../../lib/prisma");
+const env = require("../../config/env");
+const AppError = require("../../utils/AppError");
+
+function crearRespuesta(usuario) {
+  const token = jwt.sign(
+    { sub: usuario.id, email: usuario.email, rol: usuario.rol },
+    env.JWT_SECRET,
+    { expiresIn: env.JWT_EXPIRA_EN }
+  );
+
+  return {
+    token,
+    usuario: {
+      id: usuario.id,
+      email: usuario.email,
+      nombre: usuario.nombre,
+      rol: usuario.rol
+    }
+  };
+}
+
+async function registrar(datos) {
+  const existente = await prisma.usuario.findUnique({
+    where: { email: datos.email }
+  });
+
+  if (existente) {
+    throw new AppError(409, "Ya existe un usuario con ese email.");
+  }
+
+  const passwordEncriptada = await bcrypt.hash(datos.password, env.BCRYPT_ROUNDS);
+
+  const usuario = await prisma.usuario.create({
+    data: {
+      email: datos.email,
+      nombre: datos.nombre,
+      password: passwordEncriptada
+    }
+  });
+
+  return crearRespuesta(usuario);
+}
+
+async function iniciarSesion(datos) {
+  const usuario = await prisma.usuario.findUnique({
+    where: { email: datos.email }
+  });
+
+  if (!usuario) {
+    throw new AppError(401, "Credenciales inválidas.");
+  }
+
+  const coincide = await bcrypt.compare(datos.password, usuario.password);
+
+  if (!coincide) {
+    throw new AppError(401, "Credenciales inválidas.");
+  }
+
+  return crearRespuesta(usuario);
+}
+
+module.exports = { registrar, iniciarSesion };
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Devolver siempre <code>401 "Credenciales inválidas"</code> (y no "el usuario no existe") evita que un atacante descubra qué emails están registrados. Es una práctica de seguridad importante.</div>
+
+<h3>12. Controlador y rutas de auth</h3>
+<p>Crea <code>src/modules/auth/auth.controller.js</code>:</p>
+<pre><code>const servicio = require("./auth.service");
+
+async function registrar(req, res, next) {
+  try {
+    const resultado = await servicio.registrar(req.body);
+    res.status(201).json(resultado);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function iniciarSesion(req, res, next) {
+  try {
+    const resultado = await servicio.iniciarSesion(req.body);
+    res.json(resultado);
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { registrar, iniciarSesion };
+</code></pre>
+
+<p>Crea <code>src/modules/auth/auth.routes.js</code>:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./auth.controller");
+const validar = require("../../middlewares/validar");
+const { registrarEsquema, loginEsquema } = require("./auth.schema");
+
+const router = Router();
+
+router.post("/registro", validar(registrarEsquema), controlador.registrar);
+router.post("/login", validar(loginEsquema), controlador.iniciarSesion);
+
+module.exports = router;
+</code></pre>
+
+<h3>13. Servicio de posts con autorización</h3>
+<p>Crea <code>src/modules/posts/posts.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+function incluirAutor() {
+  return {
+    autor: { select: { id: true, nombre: true, email: true } }
+  };
+}
+
+async function listar({ publicado = true, autorId, pagina = 1, limite = 10 }) {
+  const where = {};
+
+  if (publicado !== undefined) where.publicado = Boolean(publicado);
+  if (autorId) where.autorId = Number(autorId);
+
+  const skip = (pagina - 1) * limite;
+
+  const [posts, total] = await Promise.all([
+    prisma.post.findMany({
+      where,
+      skip,
+      take: limite,
+      orderBy: { creadoEn: "desc" },
+      include: incluirAutor()
+    }),
+    prisma.post.count({ where })
+  ]);
+
+  return {
+    posts,
+    total,
+    pagina,
+    limite,
+    totalPaginas: Math.ceil(total / limite)
+  };
+}
+
+async function buscarPorId(id) {
+  const post = await prisma.post.findUnique({
+    where: { id },
+    include: incluirAutor()
+  });
+
+  if (!post) {
+    throw new AppError(404, `No existe el post con id ${id}.`);
+  }
+
+  return post;
+}
+
+async function crear(datos, usuarioId) {
+  return prisma.post.create({
+    data: { ...datos, autorId: usuarioId },
+    include: incluirAutor()
+  });
+}
+
+async function actualizar(id, datos, usuario) {
+  const post = await buscarPorId(id);
+
+  if (post.autorId !== usuario.id &amp;&amp; usuario.rol !== "ADMIN") {
+    throw new AppError(403, "Solo el autor o un administrador pueden editar este post.");
+  }
+
+  return prisma.post.update({
+    where: { id },
+    data: datos,
+    include: incluirAutor()
+  });
+}
+
+async function eliminar(id, usuario) {
+  const post = await buscarPorId(id);
+
+  if (post.autorId !== usuario.id &amp;&amp; usuario.rol !== "ADMIN") {
+    throw new AppError(403, "Solo el autor o un administrador pueden eliminar este post.");
+  }
+
+  await prisma.post.delete({ where: { id } });
+}
+
+module.exports = { listar, buscarPorId, crear, actualizar, eliminar };
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Fíjate en la verificación <code>post.autorId !== usuario.id</code>. Esto se llama "ownership check": la autorización no depende solo del rol, sino de si el recurso te pertenece. Es un punto que los entrevistadores evalúan.</div>
+
+<h3>14. Controlador y rutas de posts</h3>
+<p>Crea <code>src/modules/posts/posts.controller.js</code>:</p>
+<pre><code>const servicio = require("./posts.service");
+
+async function listar(req, res, next) {
+  try {
+    const resultado = await servicio.listar(req.query);
+    res.json(resultado);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function obtenerUno(req, res, next) {
+  try {
+    res.json(await servicio.buscarPorId(req.params.id));
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function crear(req, res, next) {
+  try {
+    const post = await servicio.crear(req.body, req.usuario.id);
+    res.status(201).json(post);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function actualizar(req, res, next) {
+  try {
+    const post = await servicio.actualizar(req.params.id, req.body, req.usuario);
+    res.json(post);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function eliminar(req, res, next) {
+  try {
+    await servicio.eliminar(req.params.id, req.usuario);
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { listar, obtenerUno, crear, actualizar, eliminar };
+</code></pre>
+
+<p>Crea <code>src/modules/posts/posts.routes.js</code>:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./posts.controller");
+const autenticar = require("../../middlewares/auth");
+const autorizarRol = require("../../middlewares/autorizarRol");
+const validar = require("../../middlewares/validar");
+const {
+  crearPostEsquema,
+  actualizarPostEsquema,
+  idParamsEsquema
+} = require("./posts.schema");
+
+const router = Router();
+
+router.get("/", controlador.listar);
+router.get("/:id", validar(idParamsEsquema, "params"), controlador.obtenerUno);
+
+router.post(
+  "/",
+  autenticar,
+  validar(crearPostEsquema),
+  controlador.crear
+);
+
+router.patch(
+  "/:id",
+  autenticar,
+  validar(idParamsEsquema, "params"),
+  validar(actualizarPostEsquema),
+  controlador.actualizar
+);
+
+router.delete(
+  "/:id",
+  autenticar,
+  validar(idParamsEsquema, "params"),
+  controlador.eliminar
+);
+
+module.exports = router;
+</code></pre>
+
+<h3>15. Ruta de administrador</h3>
+<p>Crea <code>src/modules/admin/admin.routes.js</code>:</p>
+<pre><code>const { Router } = require("express");
+const prisma = require("../../lib/prisma");
+const autenticar = require("../../middlewares/auth");
+const autorizarRol = require("../../middlewares/autorizarRol");
+const AppError = require("../../utils/AppError");
+
+const router = Router();
+
+router.delete(
+  "/usuarios/:id",
+  autenticar,
+  autorizarRol("ADMIN"),
+  async (req, res, next) =&gt; {
+    try {
+      const id = Number(req.params.id);
+      const usuario = await prisma.usuario.findUnique({ where: { id } });
+      if (!usuario) {
+        throw new AppError(404, `No existe el usuario con id ${id}.`);
+      }
+      await prisma.usuario.delete({ where: { id } });
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+module.exports = router;
+</code></pre>
+
+<h3>16. App, middlewares de error y entrada</h3>
+<p>Crea <code>src/middlewares/notFound.js</code>:</p>
+<pre><code>function notFound(req, res) {
+  res.status(404).json({
+    error: "Ruta no encontrada.",
+    metodo: req.method,
+    ruta: req.originalUrl
+  });
+}
+
+module.exports = notFound;
+</code></pre>
+
+<p>Crea <code>src/middlewares/errorHandler.js</code>:</p>
+<pre><code>const { Prisma } = require("@prisma/client");
+const AppError = require("../utils/AppError");
+
+function errorHandler(error, req, res, next) {
+  if (error instanceof AppError) {
+    return res.status(error.status).json({ error: error.message });
+  }
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2002") {
+      return res.status(409).json({ error: "Ya existe un registro con esos datos únicos." });
+    }
+  }
+
+  console.error(error);
+  res.status(500).json({ error: "Error interno del servidor." });
+}
+
+module.exports = errorHandler;
+</code></pre>
+
+<p>Crea <code>src/app.js</code>:</p>
+<pre><code>const express = require("express");
+const cors = require("cors");
+const rutasAuth = require("./modules/auth/auth.routes");
+const rutasPosts = require("./modules/posts/posts.routes");
+const rutasAdmin = require("./modules/admin/admin.routes");
+const notFound = require("./middlewares/notFound");
+const errorHandler = require("./middlewares/errorHandler");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/health", (req, res) =&gt; {
+  res.json({ estado: "ok" });
+});
+
+app.use("/api/auth", rutasAuth);
+app.use("/api/posts", rutasPosts);
+app.use("/api/admin", rutasAdmin);
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
+</code></pre>
+
+<p>Crea <code>src/index.js</code>:</p>
+<pre><code>require("dotenv").config();
+const app = require("./app");
+const env = require("./config/env");
+
+app.listen(env.PORT, () =&gt; {
+  console.log(`API de blog escuchando en http://localhost:${env.PORT}`);
+});
+</code></pre>
+
+<h3>17. Seed de datos</h3>
+<p>Crea <code>prisma/seed.js</code> para dejar un usuario admin y posts de ejemplo:</p>
+<pre><code>const bcrypt = require("bcryptjs");
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const passwordAdmin = await bcrypt.hash("admin123", 10);
+
+  const admin = await prisma.usuario.upsert({
+    where: { email: "admin@blog.com" },
+    update: {},
+    create: {
+      email: "admin@blog.com",
+      nombre: "Administradora",
+      password: passwordAdmin,
+      rol: "ADMIN"
+    }
+  });
+
+  await prisma.post.createMany({
+    data: [
+      {
+        titulo: "Mi primer post",
+        contenido: "Este es el primer post de ejemplo del blog.",
+        publicado: true,
+        autorId: admin.id
+      },
+      {
+        titulo: "Borrador de ideas",
+        contenido: "Anotaciones sueltas para un post futuro.",
+        publicado: false,
+        autorId: admin.id
+      }
+    ]
+  });
+
+  console.log("Seed completado.");
+}
+
+main()
+  .catch((e) =&gt; {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(() =&gt; prisma.$disconnect());
+</code></pre>
+
+<p>Registra el seed en <code>package.json</code>:</p>
+<pre><code>{
+  "prisma": { "seed": "node prisma/seed.js" }
+}
+</code></pre>
+<p>Y ejecútalo:</p>
+<pre><code>npx prisma db seed
+</code></pre>
+
+<h3>18. Scripts finales en package.json</h3>
+<pre><code>{
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node prisma/seed.js",
+    "test": "node --test test/"
+  }
+}
+</code></pre>
+
+<h3>19. Pruebas con node:test y supertest</h3>
+<p>Crea <code>test/api.test.js</code>:</p>
+<pre><code>const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const request = require("supertest");
+const app = require("../src/app");
+
+let servidor;
+let token;
+let autorId;
+
+before(async () =&gt; {
+  servidor = app.listen(0);
+
+  const res = await request(app)
+    .post("/api/auth/registro")
+    .send({
+      email: "autor@test.com",
+      nombre: "Autor de prueba",
+      password: "password123"
+    });
+
+  token = res.body.token;
+  autorId = res.body.usuario.id;
+});
+
+after(() =&gt; {
+  servidor.close();
+});
+
+test("registro devuelve 201 y token", async () =&gt; {
+  const res = await request(app)
+    .post("/api/auth/registro")
+    .send({
+      email: "otro@test.com",
+      nombre: "Otra persona",
+      password: "password456"
+    });
+
+  assert.equal(res.status, 201);
+  assert.ok(res.body.token);
+  assert.equal(res.body.usuario.email, "otro@test.com");
+});
+
+test("registro con email duplicado devuelve 409", async () =&gt; {
+  const res = await request(app)
+    .post("/api/auth/registro")
+    .send({
+      email: "autor@test.com",
+      nombre: "Repetido",
+      password: "password123"
+    });
+
+  assert.equal(res.status, 409);
+});
+
+test("login con contraseña incorrecta devuelve 401", async () =&gt; {
+  const res = await request(app)
+    .post("/api/auth/login")
+    .send({ email: "autor@test.com", password: "incorrecta" });
+
+  assert.equal(res.status, 401);
+});
+
+test("crear un post sin token devuelve 401", async () =&gt; {
+  const res = await request(app)
+    .post("/api/posts")
+    .send({ titulo: "Sin token", contenido: "No deberia pasar" });
+
+  assert.equal(res.status, 401);
+});
+
+test("crear un post con token devuelve 201", async () =&gt; {
+  const res = await request(app)
+    .post("/api/posts")
+    .set("Authorization", `Bearer ${token}`)
+    .send({
+      titulo: "Mi post de prueba",
+      contenido: "Contenido del post de prueba para la API.",
+      publicado: true
+    });
+
+  assert.equal(res.status, 201);
+  assert.equal(res.body.autorId, autorId);
+});
+
+test("otro usuario no puede editar un post ajeno (403)", async () =&gt; {
+  const otro = await request(app)
+    .post("/api/auth/registro")
+    .send({
+      email: "intruso@test.com",
+      nombre: "Intruso",
+      password: "password789"
+    });
+
+  const post = await request(app)
+    .post("/api/posts")
+    .set("Authorization", `Bearer ${token}`)
+    .send({ titulo: "Post protegido", contenido: "Contenido protegido por autor." });
+
+  const res = await request(app)
+    .patch(`/api/posts/${post.body.id}`)
+    .set("Authorization", `Bearer ${otro.body.token}`)
+    .send({ titulo: "Intento de edicion" });
+
+  assert.equal(res.status, 403);
+});
+</code></pre>
+
+<p>Ejecuta las pruebas:</p>
+<pre><code>npm test
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los tests usan la misma base de datos que tu desarrollo. Para un proyecto serio usa una base de pruebas separada (por ejemplo <code>api_blog_test</code>) y limpia los datos entre corridas.</div>
+
+<h3>20. .gitignore</h3>
+<pre><code>node_modules/
+.env
+</code></pre>
+
+<h2>Prueba la API</h2>
+<p>Arranca el servidor con <code>npm run dev</code> y prueba con curl o Postman.</p>
+
+<p><strong>Registro:</strong></p>
+<pre><code>curl -X POST http://localhost:3000/api/auth/registro \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"ana@blog.com\", \"nombre\": \"Ana\", \"password\": \"miPassword123\"}"
+</code></pre>
+
+<p><strong>Login:</strong></p>
+<pre><code>curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"ana@blog.com\", \"password\": \"miPassword123\"}"
+</code></pre>
+
+<p>Guarda el <code>token</code> que te devuelve. Úsalo en las peticiones protegidas:</p>
+<pre><code>curl -X POST http://localhost:3000/api/posts \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN_AQUI" \
+  -d "{\"titulo\": \"Mi primera publicacion\", \"contenido\": \"Este es el contenido de mi articulo\", \"publicado\": true}"
+</code></pre>
+
+<p><strong>Listar posts públicos:</strong></p>
+<pre><code>curl "http://localhost:3000/api/posts?pagina=1&limite=5"
+</code></pre>
+
+<p><strong>Intentar editar sin ser autor (debe devolver 403):</strong> crea un segundo usuario, toma su token y trata de editar un post del primero:</p>
+<pre><code>curl -X PATCH http://localhost:3000/api/posts/1 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN_DEL_SEGUNDO_USUARIO" \
+  -d "{\"titulo\": \"Robo de post\"}"
+</code></pre>
+
+<p><strong>Probar validación:</strong></p>
+<pre><code>curl -X POST http://localhost:3000/api/posts \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN_AQUI" \
+  -d "{\"titulo\": \"X\"}"
+# 400: titulo debe tener al menos 3 caracteres
+</code></pre>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Refresh tokens:</strong> entregar un token de acceso corto (15 min) y un refresh token para renovarlo sin reenviar la contraseña.</li>
+<li><strong>Comentarios:</strong> modelo <code>Comentario</code> con relación a <code>Post</code> y <code>Usuario</code>.</li>
+<li><strong>Búsqueda full-text</strong> en PostgreSQL con <code>LIKE</code> o <code>tsvector</code>.</li>
+<li><strong>Swagger/OpenAPI</strong> documentando todos los endpoints (lo verás en el proyecto 3).</li>
+<li><strong>Rate limiting</strong> en <code>/api/auth/login</code> para frenar ataques de fuerza bruta.</li>
+<li><strong>Filtro de campos sensibles:</strong> nunca devolver <code>password</code> en ninguna respuesta (usa <code>select</code> de Prisma).</li>
+<li><strong>CI en GitHub Actions:</strong> correr <code>npm test</code> en cada pull request.</li>
+<li><strong>Lint con ESLint</strong> y formateo con Prettier configurado en el repo.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> README.md con descripción, stack, endpoints con ejemplos y credenciales del seed.</li>
+<li><input type="checkbox" checked> Migraciones de Prisma versionadas en <code>prisma/migrations/</code>.</li>
+<li><input type="checkbox" checked> Seed funcional que crea un admin.</li>
+<li><input type="checkbox" checked> Contraseñas encriptadas con bcrypt (verifícalo en la base).</li>
+<li><input type="checkbox" checked> Token JWT con expiración y verificación en rutas protegidas.</li>
+<li><input type="checkbox" checked> Autorización por rol (admin) y por propiedad (autor).</li>
+<li><input type="checkbox" checked> Pruebas automatizadas que corren con <code>npm test</code>.</li>
+<li><input type="checkbox" checked> <code>.env.example</code> y <code>.gitignore</code>.</li>
+<li><input type="checkbox" checked> Repositorio en GitHub con commits claros (p.ej. "feat: autenticacion JWT", "feat: CRUD de posts").</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en Render o Railway con base PostgreSQL gestionada.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Este proyecto es el "caballito de batalla" de tu portafolio. Asegúrate de poder explicar en 3 minutos cómo funciona un JWT: qué hay dentro del payload, cómo se firma y por qué el servidor no guarda sesiones.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

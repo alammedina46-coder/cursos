@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procesos en producción y SSE - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Procesos en producción y Server-Sent Events</h1>
+<p class="lead">Que tu API funcione en local no es lo mismo que funcionar en producción: ahí tu proceso debe sobrevivir caídas, reiniciarse solo, apagarse con elegancia cuando el servidor se actualiza, y manejar varios núcleos. Además verás SSE, la alternativa simple a WebSockets para notificaciones en tiempo real.</p>
+
+<h2>1 · PM2: el gestor de procesos de Node</h2>
+<p>Cuando despliegas en un VPS, tu app Node muere cuando el terminal se cierra. <strong>PM2</strong> mantiene tu proceso vivo, lo reinicia si crashea y lo agrega como servicio del sistema:</p>
+<pre><code>npm install -g pm2
+
+pm2 start src/index.js --name mi-api        # arrancar
+pm2 status                                   # estado
+pm2 logs mi-api                              # ver logs en vivo
+pm2 restart mi-api                           # reiniciar
+pm2 reload mi-api                            # reinicio sin downtime
+pm2 save                                     # guardar la lista
+pm2 startup                                  # arrancar solo al iniciar el sistema
+pm2 monit                                    # CPU / memoria</code></pre>
+
+<h2>Cluster mode: usar todos los núcleos</h2>
+<p>Node usa un solo hilo. Para aprovechar varios núcleos de CPU, PM2 levanta varios procesos y reparte el tráfico (es un load balancer interno):</p>
+<pre><code>pm2 start src/index.js --name mi-api -i max     # tantos procesos como núcleos
+pm2 scale mi-api 4                              # ajustar manualmente</code></pre>
+<p>En las plataformas PaaS (Railway, Render) el gestor de procesos ya está incluido: no necesitas PM2 ahí.</p>
+
+<h2>2 · Graceful shutdown (apagado elegante)</h2>
+<p>Cuando tu servidor recibe la señal de apagado (actualización, reinicio), no debes morir con las peticiones a medias. Captura la señal, deja de aceptar conexiones nuevas, termina las en curso y cierra la BD:</p>
+<pre><code>// src/index.js
+const server = app.listen(PORT, () =&gt; console.log(`API en :${PORT}`));
+
+async function apagar(señal) {
+  console.log(`Recibido ${señal}, apagando con elegancia...`);
+  server.close(async () =&gt; {
+    await prisma.$disconnect();
+    process.exit(0);
+  });
+  // Si después de 10s no termina, forzamos
+  setTimeout(() =&gt; process.exit(1), 10_000).unref();
+}
+
+process.on("SIGTERM", () =&gt; apagar("SIGTERM"));   // lo envía PM2/Docker
+process.on("SIGINT", () =&gt; apagar("SIGINT"));     // Ctrl+C</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En Docker, el contenedor envía <code>SIGTERM</code> al detenerse. Si tu app lo ignora y no cierra conexiones, los datos a medias (pedidos, pagos) se pierden. El graceful shutdown es de las primeras cosas que mira un senior en tu código.
+</div>
+
+<h2>3 · Manejo de errores no capturados</h2>
+<pre><code>process.on("unhandledRejection", (razon) =&gt; {
+  console.error("Promesa sin manejar:", razon);
+  // opcional: apagar y reiniciar con PM2 para no quedar en estado corrupto
+});
+
+process.on("uncaughtException", (error) =&gt; {
+  console.error("Excepción no capturada:", error);
+  process.exit(1);   // deja que PM2 lo reinicie limpio
+});</code></pre>
+
+<h2>4 · Server-Sent Events (SSE)</h2>
+<p>SSE permite que el <strong>servidor empuje</strong> datos al navegador por una conexión HTTP larga. Es más simple que WebSockets: solo sirve de servidor → cliente, pero es perfecto para notificaciones, feeds en vivo y progresos de tareas.</p>
+<table>
+<tr><th></th><th>SSE</th><th>WebSockets</th></tr>
+<tr><td>Dirección</td><td>Servidor → cliente</td><td>Bidireccional</td></tr>
+<tr><td>Transporte</td><td>HTTP normal</td><td>Protocolo propio (ws)</td></tr>
+<tr><td>Complejidad</td><td>Mínima</td><td>Mayor</td></tr>
+<tr><td>Reconexión automática</td><td>Sí (nativo del navegador)</td><td>Hay que implementarla</td></tr>
+<tr><td>Uso típico</td><td>Notificaciones, precios, feeds</td><td>Chat, juegos, edición colaborativa</td></tr>
+</table>
+
+<h2>Implementar un endpoint SSE</h2>
+<pre><code>// GET /api/eventos/stream
+app.get("/api/eventos/stream", (req, res) =&gt; {
+  res.writeHead(200, {
+    "Content-Type": "text/event-stream",
+    "Cache-Control": "no-cache",
+    Connection: "keep-alive"
+  });
+
+  // formato: "data: ..." seguido de doble salto de línea
+  res.write("data: conectado\n\n");
+
+  const id = setInterval(() =&gt; {
+    res.write(`data: ${JSON.stringify({ hora: new Date().toISOString() })}\n\n`);
+  }, 5000);
+
+  req.on("close", () =&gt; clearInterval(id));   // limpiar al desconectar
+});</code></pre>
+<pre><code>// HTML de prueba que recibe los eventos
+&lt;script&gt;
+  const eventos = new EventSource("/api/eventos/stream");
+  eventos.onmessage = (e) =&gt; {
+    console.log("Recibido:", e.data);
+    document.body.insertAdjacentHTML("beforeend", "&lt;p&gt;" + e.data + "&lt;/p&gt;");
+  };
+&lt;/script&gt;</code></pre>
+<p>Si quieres notificar a TODOS los clientes conectados (por ejemplo "nuevo pedido"), guarda las respuestas en memoria y escribe en cada una:</p>
+<pre><code>const clientes = new Set();
+
+app.get("/api/eventos/stream", (req, res) =&gt; {
+  res.writeHead(200, { "Content-Type": "text/event-stream", Connection: "keep-alive" });
+  res.write("data: conectado\n\n");
+  clientes.add(res);
+  req.on("close", () =&gt; clientes.delete(res));
+});
+
+app.post("/api/pedidos", requireAuth, async (req, res) =&gt; {
+  const pedido = await crearPedido(...);
+  const aviso = `data: ${JSON.stringify({ tipo: "nuevo-pedido", pedidoId: pedido.id })}\n\n`;
+  for (const cliente of clientes) cliente.write(aviso);   // push a todos
+  res.status(201).json(pedido);
+});</code></pre>
+
+<h2>Consideraciones de producción</h2>
+<ul>
+<li>En un proxy reverso, las conexiones SSE largas necesitan <code>proxy_read_timeout</code> alto y buffering desactivado.</li>
+<li>Las plataformas serverless (funciones que se apagan) NO sirven para SSE ni WebSockets: necesitas un servidor persistente.</li>
+<li>Si escalas a varios servidores, el "set en memoria" no comparte clientes entre procesos: se usa Redis pub/sub para reenviar eventos.</li>
+<li>PM2 + cluster: los eventos en memoria viven por proceso; considera Redis pub/sub cuando tengas varios procesos (ver 08-01 y 08-04).</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agrega graceful shutdown a tu proyecto del chat (Proyecto 5) y verifica que al enviar Ctrl+C se cierran las conexiones.</li>
+<li>Arranca tu API con PM2 en modo cluster (<code>-i max</code>) y mira el uso de CPU con <code>pm2 monit</code>.</li>
+<li>Crea un endpoint SSE de "notificaciones" que emita un evento cada 5 segundos.</li>
+<li>Ábrelo en dos pestañas con <code>EventSource</code> y confirma que ambas reciben eventos.</li>
+<li>Implementa un "nuevo pedido" que notifique a todos los clientes conectados.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

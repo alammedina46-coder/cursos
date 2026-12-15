@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seaborn: gráficos estadísticos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 4 · Visualización</span>
+</header>
+<main class="lesson-content">
+<h1>Seaborn: gráficos estadísticos</h1>
+<p class="lead">Seaborn es la librería de gráficos estadísticos construida sobre Matplotlib: te da gráficos bellos con una sola línea y, más importante, gráficos que hacen análisis por vos (regresiones, distribuciones, correlaciones). Si Matplotlib te da los ladrillos, Seaborn te da la casa amueblada.</p>
+
+<blockquote>
+La diferencia clave es el nivel de abstracción. Con Matplotlib dibujás primitivas (puntos, líneas, rectángulos). Con Seaborn describís qué querés entender (distribución, relación, categorías) y la librería decide el detalle. Además, Seaborn trabaja directo con DataFrames de pandas, pasándole los nombres de columnas.
+</blockquote>
+
+<h2>Por qué Seaborn sobre Matplotlib</h2>
+<p>Tres razones concretas para elegir Seaborn en análisis exploratorio:</p>
+<ul>
+<li><strong>Estética por defecto</strong>: los colores y temas se ven profesionales sin configurar nada.</li>
+<li><strong>Funciones estadísticas</strong>: dibuja densidades, ajustes de regresión, bandas de confianza, que en Matplotlib hay que programar a mano.</li>
+<li><strong>Integración con pandas</strong>: pasás el DataFrame y los nombres de columnas; no hay que extraer arrays manualmente.</li>
+</ul>
+<pre><code>import seaborn as sns
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({
+    "horas": [2, 3, 4, 5, 6, 7, 8],
+    "nota":  [4, 5, 6, 6, 8, 8, 9],
+    "turno": ["M", "M", "T", "T", "T", "N", "N"]
+})
+
+sns.relplot(data=df, x="horas", y="nota", hue="turno")
+plt.show()</code></pre>
+<p>Con <code>data=</code>, <code>x=</code> e <code>y=</code> pasás los nombres de columnas directo. <code>hue="turno"</code> colorea los puntos según una categoría y agrega la leyenda automáticamente.</p>
+
+<h3>La sintaxis común a todas las funciones</h3>
+<p>Hay un patrón que se repite en cada función de Seaborn: <code>sns.tipo(data=df, x="columna", y="columna", hue="categoría")</code>. Aprender ese esqueleto una vez te da acceso a todas las funciones. El argumento <code>hue</code> (y a veces <code>size</code> o <code>style</code>) agrega una dimensión extra de comparación, y la leyenda se genera sola. Esta tabla resume los argumentos compartidos:</p>
+<table>
+<thead>
+<tr><th>Argumento</th><th>Qué hace</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>data=</code></td><td>El DataFrame que se grafica</td><td><code>data=df</code></td></tr>
+<tr><td><code>x=</code>, <code>y=</code></td><td>Columnas para los ejes</td><td><code>x="horas", y="nota"</code></td></tr>
+<tr><td><code>hue=</code></td><td>Colorea por categoría</td><td><code>hue="turno"</code></td></tr>
+<tr><td><code>size=</code></td><td>Tamaño según una variable numérica</td><td><code>size="horas"</code></td></tr>
+<tr><td><code>style=</code></td><td>Forma de los puntos por categoría</td><td><code>style="turno"</code></td></tr>
+</tbody>
+</table>
+
+<h2>Relaciones: relplot y scatterplot</h2>
+<p><code>sns.relplot</code> dibuja gráficos de relación (scatter por defecto) y <code>sns.scatterplot</code> es la versión de un solo gráfico. Ambos aceptan <code>hue</code> (color por categoría) y <code>size</code> (tamaño por una variable numérica):</p>
+<pre><code>sns.scatterplot(data=df, x="horas", y="nota", hue="turno", size="horas")
+plt.show()</code></pre>
+<p>Cuando tenés pocos datos, estos gráficos se leen solos. Con muchos datos, <code>sns.scatterplot</code> sigue siendo útil porque el ojo detecta nubes de puntos y tendencias.</p>
+
+<h3>regplot: la relación con su recta</h3>
+<p><code>sns.regplot</code> es el scatter con un ajuste lineal encima y su banda de confianza. Es la forma más rápida de ver no solo si dos variables se relacionan, sino cómo de fuerte es la tendencia:</p>
+<pre><code>sns.regplot(data=df, x="horas", y="nota")
+plt.show()</code></pre>
+<p>La recta resume la dirección general y la banda sombreada (el intervalo de confianza del ajuste) te dice qué tan segura es esa pendiente. Es el gráfico estándar para presentar "hay una relación positiva" a negocio.</p>
+
+<h2>Distribuciones: histplot y displot</h2>
+<p><code>sns.histplot</code> dibuja un histograma con estimación de densidad opcional (<code>kde=True</code> agrega una curva suave). Es el reemplazo moderno del <code>ax.hist</code> de Matplotlib:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(1)
+df["ingreso"] = rng.normal(2500, 600, len(df))
+
+sns.histplot(data=df, x="ingreso", kde=True, bins=15)
+plt.show()</code></pre>
+<p>Con <code>hue=</code> podés comparar distribuciones por categoría: <code>sns.histplot(data=df, x="ingreso", hue="turno")</code> superpone las distribuciones de cada turno. La curva <code>kde</code> es una estimación de densidad, útil para ver la forma sin depender de la cantidad de bins.</p>
+
+<h3>La curva de densidad (kde)</h3>
+<p>El <code>kde</code> suaviza el histograma en una curva continua: el área bajo la curva suma 1 y su altura indica qué tan probable es cada zona de valores. Es particularmente útil para comparar dos grupos superpuestos: donde una curva queda arriba de la otra, hay más datos de ese grupo. Con pocos datos, el kde puede inventar picos; con miles, refleja bien la forma real de la distribución.</p>
+
+<h2>Comparar categorías: boxplot y violinplot</h2>
+<p><code>sns.boxplot</code> compara la distribución de una variable numérica entre categorías. <code>sns.violinplot</code> agrega la forma completa de la distribución (más ancha donde hay más datos):</p>
+<pre><code>sns.boxplot(data=df, x="turno", y="nota")
+plt.show()</code></pre>
+<pre><code>sns.violinplot(data=df, x="turno", y="ingreso")
+plt.show()</code></pre>
+<p>El boxplot es ideal para detectar atípicos (los puntos fuera de los bigotes). El violinplot te muestra si hay picos, como bimodalidad, que el boxplot esconde.</p>
+
+<h2>Facetas con catplot</h2>
+<p><code>sns.catplot</code> combina gráficos categóricos con facetas: un gráfico por categoría. <code>kind="box"</code>, <code>kind="violin"</code> o <code>kind="bar"</code> eligen el tipo:</p>
+<pre><code>sns.catplot(data=df, x="turno", y="ingreso", kind="box", col="turno")
+plt.show()</code></pre>
+<p>El parámetro <code>col=</code> (y <code>row=</code>) crea una grilla de facetas, una por valor de la columna. Sirve para comparar subgrupos sin que un solo gráfico se llene de líneas.</p>
+
+<h2>Todo contra todo: pairplot</h2>
+<p><code>sns.pairplot</code> dibuja scatter de cada par de columnas numéricas, con histogramas en la diagonal. Es el primer gráfico que dibujás cuando recibís un DataFrame nuevo:</p>
+<pre><code>df_extra = df.copy()
+df_extra["gasto"] = rng.normal(1200, 300, len(df))
+
+sns.pairplot(df_extra)
+plt.show()</code></pre>
+<p>Con <code>hue=</code> coloreas según una categoría y ves cómo se separan los grupos: <code>sns.pairplot(df_extra, hue="turno")</code>. En una sola figura revisás todas las relaciones de dos en dos.</p>
+
+<h2>Correlaciones: heatmap</h2>
+<p><code>sns.heatmap</code> pinta una matriz de valores. La combinación típica es matriz de correlación de pandas + heatmap:</p>
+<pre><code>corr = df_extra[["horas", "nota", "ingreso", "gasto"]].corr()
+
+sns.heatmap(corr, annot=True, cmap="coolwarm", fmt=".2f")
+plt.show()</code></pre>
+<p><code>annot=True</code> escribe el número en cada celda y <code>fmt=".2f"</code> lo formatea con dos decimales. Rojo un valor alto, azul bajo: la correlación de una variable consigo misma es siempre 1 (la diagonal).</p>
+
+<h2>Temas y paletas</h2>
+<p>Seaborn trae temas <code>darkgrid</code>, <code>whitegrid</code>, <code>dark</code>, <code>white</code> y <code>ticks</code>, y paletas de colores como <code>husl</code>, <code>Set2</code> y <code>viridis</code>:</p>
+<pre><code>sns.set_theme(style="whitegrid", palette="husl")
+
+sns.scatterplot(data=df, x="horas", y="nota", hue="turno")
+plt.show()</code></pre>
+<p><code>sns.set_theme</code> configura todo el cuaderno: estilo de fondo, colores y tamaño de fuente. Elegí uno al principio del análisis y mantenelo, para que todos los gráficos del informe se vean de la misma familia.</p>
+
+<h2>Más funciones útiles: barplot y countplot</h2>
+<p>Para completar el repertorio, dos funciones que usás casi a diario. <code>sns.barplot</code> resume una variable numérica por categoría (con su banda de error) y <code>sns.countplot</code> cuenta cuántas filas hay por categoría:</p>
+<pre><code>sns.barplot(data=df, x="turno", y="ingreso", estimator="median")
+plt.show()</code></pre>
+<pre><code>sns.countplot(data=df, x="zona")
+plt.show()</code></pre>
+<p><code>estimator="median"</code> cambia el resumen que dibuja la barra (por defecto usa la media). El countplot responde "¿hay suficientes datos por categoría?", una pregunta de calidad que se hace antes de sacar conclusiones: si una categoría tiene 3 filas y otra 300, comparar sus promedios no es justo.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: pasar arrays sueltos en vez del DataFrame y olvidar el <code>data=</code>. Si escribís <code>sns.boxplot(x=df["turno"], y=df["ingreso"])</code> funciona, pero perdés la integración con pandas: la leyenda, el hue por otra columna y el resto de la sintaxis se complican. La corrección: siempre <code>sns.boxplot(data=df, x="turno", y="ingreso")</code>. Con el DataFrame, Seaborn respeta el orden, los tipos y te deja pivotar a otra dimensión con un solo argumento más.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Análisis visual de un DataFrame de clientes: distribución, comparación por categoría y correlaciones:</p>
+<pre><code>import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(42)
+df = pd.DataFrame({
+    "edad": rng.normal(38, 9, 300),
+    "membresia": rng.integers(1, 5, 300),
+    "gasto": rng.normal(800, 250, 300),
+    "zona": rng.choice(["Norte", "Sur", "Centro"], 300)
+})
+
+sns.set_theme(style="whitegrid")
+sns.histplot(data=df, x="gasto", kde=True)
+plt.show()
+
+sns.boxplot(data=df, x="zona", y="gasto")
+plt.show()
+
+sns.heatmap(df[["edad", "membresia", "gasto"]].corr(), annot=True, fmt=".2f")
+plt.show()</code></pre>
+<p>Con estas tres figuras ya respondiste: cómo se reparte el gasto, si difiere por zona y si alguna variable se relaciona con el gasto.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al recibir datos nuevos</strong>: lo primero es un <code>pairplot</code> con hue de la variable objetivo, para ver qué columnas prometen.</li>
+<li><strong>En la construcción de un modelo</strong>: heatmap de correlaciones para descartar variables redundantes antes de entrenar.</li>
+<li><strong>En un informe a negocio</strong>: gráficos de caja por segmento y scatter con bandas de confianza, que explican solos.</li>
+<li><strong>En comunicaciones</strong>: mantenés una sola paleta y el mismo tema en todos los gráficos; la marca visual del equipo se reconoce al instante.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá el dataset de ejemplo <code>sns.load_dataset("tips")</code>.</li>
+<li>Dibujá un <code>scatterplot</code> de <code>total_bill</code> contra <code>tip</code> con <code>hue="day"</code>.</li>
+<li>Dibujá un <code>histplot</code> de <code>total_bill</code> con <code>kde=True</code>.</li>
+<li>Dibujá un <code>boxplot</code> de <code>tip</code> por <code>time</code> (lunch vs dinner).</li>
+<li>Calculá <code>df.corr()</code> y mostralo con <code>sns.heatmap(annot=True)</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés hacer el análisis visual estándar que se espera en cualquier equipo de datos.</p>
+<p class="lesson-end">El paso natural ahora es sistematizar ese análisis visual en un proceso ordenado: el EDA visual.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de criptografía - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 2 · Criptografía y PKI</span>
+</header>
+<main class="lesson-content">
+<h1>Fundamentos de criptografía</h1>
+<p class="lead">La criptografía es el mecanismo que convierte la tríada CIA en algo operable: cifra para confidencialidad, firma para autenticación y hashea para integridad. No necesitás ser matemático para trabajar en seguridad, pero sí necesitás entender qué garantiza cada primitiva y, sobre todo, qué no. Esta lección te da el mapa conceptual: simétrico, asimétrico, hash, firmas y los errores clásicos que producen vulnerabilidades reales.</p>
+
+<blockquote>
+El analista no evalúa algoritmos en abstracto: evalúa el uso que se hace de ellos. Una contraseña hasheada con MD5 y sin sal es una contraseña en riesgo, y un cifrado AES mal implementado no salva a nadie. La criptografía importa en cómo se usa.
+</blockquote>
+
+<h2>Qué resuelve cada primitiva criptográfica</h2>
+<p>Cada objetivo de la tríada CIA tiene su herramienta. La <strong>confidencialidad</strong> se logra con <strong>cifrado</strong>. La <strong>integridad</strong> se verifica con <strong>hashing</strong> o códigos de autenticación (MAC). La <strong>autenticación</strong> y el <strong>no repudio</strong> se logran con <strong>firmas digitales</strong>. Confundirlos (por ejemplo, creer que un hash "cifra" o que cifrar "autentica") es el error conceptual más común entre principiantes.</p>
+<table>
+<thead>
+<tr><th>Objetivo</th><th>Primitiva</th><th>Ejemplo real</th></tr>
+</thead>
+<tbody>
+<tr><td>Confidencialidad</td><td>Cifrado</td><td>AES para datos en reposo y en tránsito</td></tr>
+<tr><td>Integridad</td><td>Hash / MAC</td><td>SHA-256 para verificar descargas</td></tr>
+<tr><td>Autenticación</td><td>Firma digital / MAC</td><td>Firma RSA de un software</td></tr>
+<tr><td>No repudio</td><td>Firma digital</td><td>Firma de documentos y certificados</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué no se inventa criptografía</h3>
+<p>La regla de oro del diseño criptográfico es que jamás se diseña un algoritmo "en casa": los algoritmos que usamos son públicos, están estandarizados y fueron atacados por miles de especialistas durante años sin caer. La fuerza de AES no está en que sea secreto, sino en que todo el mundo lo atacó y sigue en pie. Cuando un sistema usa "un cifrado propio", lo primero que hace un auditor es tratarlo como una vulnerabilidad, porque el historial de la criptografía casera es un desastre.</p>
+
+<h3>El principio de Kerckhoffs</h3>
+<p>El diseño criptográfico moderno sigue una regla: la seguridad no depende de que el algoritmo sea secreto, sino de que la <strong>clave</strong> lo sea. Los algoritmos son públicos y se auditan abiertamente (por eso AES y ChaCha20 se consideran seguros); lo único que se custodia es la clave. Cualquier sistema cuya seguridad dependa de esconder el algoritmo es sospechoso por definición.</p>
+
+<h3>La entropía: de dónde sale la fortaleza de una clave</h3>
+<p>La <strong>entropía</strong> mide la imprevisibilidad de una clave. Una clave de 256 bits con alta entropía (generada aleatoriamente) tiene 2^256 combinaciones posibles, un espacio que ningún computador actual puede recorrer. En cambio, una "clave" que es una contraseña como "123456" tiene pocas combinaciones reales: el atacante no prueba todas las de 256 bits, prueba las millones de contraseñas típicas. Por eso en criptografía se insiste en claves generadas con generadores aleatorios seguros, no inventadas a mano.</p>
+<pre><code># Generar una clave aleatoria segura de 32 bytes (256 bits) con openssl
+openssl rand -base64 32
+
+# Comparar con la "entropía" de una contraseña típica: predecible y corta
+# La diferencia no está en el tamaño del archivo, sino en la aleatoriedad real</code></pre>
+<p>El comando <code>openssl rand</code> es el que se usa para generar secretos en el trabajo real: claves, tokens, IVs. Jamás se genera una clave escribiéndola "de la cabeza": eso es fabricar entropía, y la entropía no se fabrica.</p>
+
+<h2>Cifrado simétrico vs asimétrico</h2>
+<p>Hay dos familias de cifrado. El <strong>simétrico</strong> usa una única clave para cifrar y descifrar: es rápido pero exige compartir esa clave de forma segura. El <strong>asimétrico</strong> usa un par: una clave <strong>pública</strong> (para cifrar o verificar) y una <strong>privada</strong> (para descifrar o firmar). Es más lento pero resuelve el problema de compartir claves. En la práctica se combinan: lo asimétrico intercambia una clave de sesión y lo simétrico cifra el grueso de los datos.</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Simétrico</th><th>Asimétrico</th></tr>
+</thead>
+<tbody>
+<tr><td>Claves</td><td>Una sola</td><td>Pública y privada</td></tr>
+<tr><td>Velocidad</td><td>Muy rápida</td><td>Lenta</td></tr>
+<tr><td>Uso típico</td><td>Cifrar el tráfico y datos en reposo</td><td>Intercambio de claves y firmas</td></tr>
+<tr><td>Algoritmos</td><td>AES, ChaCha20</td><td>RSA, ECC (ECDH, ECDSA)</td></tr>
+</tbody>
+</table>
+
+<h3>Cifrado en tránsito vs cifrado en reposo</h3>
+<p>El analista separa la confidencialidad por dónde viven los datos. El <strong>cifrado en tránsito</strong> protege los datos mientras viajan (TLS en HTTPS, VPN en la red) y se rompe en el momento en que los datos llegan a destino. El <strong>cifrado en reposo</strong> protege los datos guardados (disco completo, base de datos, backups) y se rompe cuando el sistema está encendido y el servicio los usa. Una política de seguridad seria exige ambos: un atacante roba igual un backup sin cifrar que un correo en claro.</p>
+<table>
+<thead>
+<tr><th>Estado de los datos</th><th>Tecnología</th><th>Pregunta de auditoría</th></tr>
+</thead>
+<tbody>
+<tr><td>En tránsito</td><td>TLS, IPsec, VPN</td><td>¿Está cifrado el canal hacia este servicio?</td></tr>
+<tr><td>En reposo</td><td>BitLocker, LUKS, cifrado de BBDD</td><td>¿Está cifrado el disco y el backup?</td></tr>
+<tr><td>En uso</td><td>Enclaves, HSMs, cifrado de memoria</td><td>¿Está la clave fuera de la memoria del proceso?</td></tr>
+</tbody>
+</table>
+<p>Un hallazgo clásico: una aplicación perfectamente cifrada en tránsito que guarda las contraseñas en texto plano en una base de datos. El cifrado en reposo no es opcional: es lo que convierte un robo de datos en un incidente menor en vez de en una fuga masiva.</p>
+
+<h2>Integridad, autenticación y firma</h2>
+<p>Un <strong>hash</strong> es una huella de tamaño fijo: cualquier cambio en la entrada cambia la salida por completo. Eso verifica integridad, pero no autentica el origen: cualquiera puede calcular un hash. Para probar que los datos vienen de quien dice venir, se usa la <strong>firma digital</strong>: se firma el hash de los datos con la clave privada y se verifica con la pública. Ese mecanismo es la base de certificados, actualizaciones firmadas y correo seguro.</p>
+<pre><code># Verificar que una descarga no fue alterada (integridad)
+sha256sum archivo-descargado.iso
+# Comparar el resultado contra el hash oficial publicado</code></pre>
+
+<h3>Qué significa "romper" un algoritmo</h3>
+<p>Cuando se dice que un algoritmo está "roto", no significa que desaparezca: significa que existe un ataque matemáticamente viable, aunque requiera recursos enormes. MD5 y SHA-1 tienen ataques de colisión demostrados, así que no se usan para firmas ni integridad. En el extremo opuesto, RSA de 1024 bits ya se factorizó, y por eso el mínimo aceptado es 2048. El analista que conoce el "estado del arte" de los algoritmos sabe cuándo un hallazgo de versión es solo deuda técnica y cuándo es una vulnerabilidad real.</p>
+<table>
+<thead>
+<tr><th>Algoritmo</th><th>Estado</th><th>Dónde lo ves</th></tr>
+</thead>
+<tbody>
+<tr><td>MD5 / SHA-1</td><td>Roto para firmas e integridad</td><td>Sistemas legados y configuraciones viejas</td></tr>
+<tr><td>RSA 1024</td><td>Roto (factorizable)</td><td>Certificados antiguos</td></tr>
+<tr><td>TLS 1.0 / 1.1</td><td>Obsoleto, deshabilitado</td><td>Servidores sin actualizar</td></tr>
+<tr><td>AES-256 / SHA-256</td><td>Seguro</td><td>Configuraciones modernas</td></tr>
+</tbody>
+</table>
+<p>Esa tabla es la respuesta rápida a la pregunta "¿es esto un problema?" en una auditoría. El resto de la lección del Módulo 2 profundiza en cada una de estas tecnologías.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Antes de instalar cualquier software descargado, verificá su hash contra el valor oficial. Es un hábito de dos minutos que previene malware en la cadena de distribución, y es exactamente lo que hacen los equipos de seguridad al auditar binarios.
+</div>
+
+<h2>Errores que rompen la criptografía</h2>
+<p>La criptografía falla casi siempre por mal uso, no por el algoritmo. Usar <strong>claves débiles</strong> (cortas, predecibles o reutilizadas), <strong>modos de operación inseguros</strong>, <strong>hashes sin sal</strong> para contraseñas o <strong>protocolos obsoletos</strong> (SSL, TLS 1.0) convierte sistemas "cifrados" en sistemas rotos. El analista revisa esto en cada configuración y en cada captura.</p>
+
+<h3>Confusión y difusión: los dos pilares de un buen cifrado</h3>
+<p>Todo cifrado sólido se apoya en dos propiedades que Claude Shannon definió hace décadas. La <strong>confusión</strong> busca que la relación entre la clave y el texto cifrado sea tan compleja que no se pueda deducir una de la otra. La <strong>difusión</strong> busca que cada bit de texto plano influya sobre muchos bits del texto cifrado, de modo que un cambio mínimo en la entrada produzca un cambio enorme en la salida. Cuando un algoritmo falla en esto, aparecen patrones en el cifrado, y los patrones son lo que rompe la confidencialidad. Por eso se prueban los cifrados con textos repetidos: para verificar que la salida no deje rastros.</p>
+<pre><code># Difusión en acción: un solo bit de cambio, salida totalmente distinta
+echo -n "Hola" | openssl enc -aes-256-cbc -pbkdf2 -a -pass pass:clave
+# vs con un carácter distinto:
+echo -n "Hola." | openssl enc -aes-256-cbc -pbkdf2 -a -pass pass:clave</code></pre>
+<p>Compará las dos salidas: aunque el texto cambió en una sola letra, el cifrado no se parece en nada. Esa propiedad, más la aleatoriedad de la clave, es lo que hace que un cifrado bien usado no filtre información.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+"Está cifrado" no es un estado binario: hay cifrado bueno y cifrado de museo. Una conexión que negocia TLS 1.0 con RC4 está técnicamente cifrada y a la vez es trivial de romper. Por eso el analista verifica versiones y suites, no el cartel de candadito.
+</div>
+
+<h2>Ejemplo completo: primitivas con openssl y python</h2>
+<p>Este flujo ejercita las cuatro primitivas con herramientas reales, todo local y sin red. Observá la diferencia entre cifrar, hashear y firmar.</p>
+<pre><code># 1. Hash de integridad (no se puede revertir)
+echo -n "Hola curso" | sha256sum
+
+# 2. Cifrado simétrico AES-256 en modo CBC
+echo -n "mensaje secreto" | openssl enc -aes-256-cbc -pbkdf2 \
+  -pass pass:MiClaveSegura123 -a
+
+# 3. Generar un par de claves asimétricas RSA de 2048 bits
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out clave.pem
+
+# 4. Firmar un archivo con la clave privada y verificar con la pública
+openssl pkey -in clave.pem -pubout -out clave.pub
+echo "datos importantes" &gt; documento.txt
+openssl dgst -sha256 -sign clave.pem -out firma.bin documento.txt
+openssl dgst -sha256 -verify clave.pub -signature firma.bin documento.txt</code></pre>
+<p>El hash te da una huella fija. El cifrado simétrico te da confidencialidad con una clave. El par asimétrico te permite firmar: verificar la firma con la pública confirma que la privada firmó esos datos, sin haberlos compartido.</p>
+
+<h3>Dónde se usa cada primitiva en un sistema real</h3>
+<p>Un ejemplo concreto une todo: cuando entrás a un sitio HTTPS, el navegador verifica la firma del certificado (asimétrica), negocia una clave de sesión (intercambio asimétrico) y cifra el tráfico con AES (simétrico), mientras el navegador verifica la integridad con hashes. La misma combinación aparece en el correo firmado, en las actualizaciones de software y en el disco cifrado. Entender ese encadenamiento es entender la criptografía aplicada.</p>
+<table>
+<thead>
+<tr><th>Escenario real</th><th>Primitiva principal</th><th>Qué protege</th></tr>
+</thead>
+<tbody>
+<tr><td>Conexión HTTPS</td><td>AES (simétrico) + RSA/ECC (intercambio)</td><td>Tráfico en tránsito</td></tr>
+<tr><td>Firma de un binario</td><td>Firma asimétrica (RSA-PSS / ECDSA)</td><td>Origen e integridad del software</td></tr>
+<tr><td>Contraseña en una base</td><td>KDF (bcrypt, Argon2)</td><td>Credenciales en reposo</td></tr>
+<tr><td>Checksum de una descarga</td><td>SHA-256</td><td>Integridad del archivo</td></tr>
+<tr><td>Correo firmado (DKIM)</td><td>Firma asimétrica</td><td>Autenticidad del remitente</td></tr>
+</tbody>
+</table>
+<p>Cuando un analista lee esa tabla en una arquitectura, lo primero que busca no es "si hay cifrado": es si cada dato tiene la primitiva correcta para el estado en que vive. Esa lectura es exactamente la que vas a practicar en las próximas lecciones del módulo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se verifica el protocolo antes que el contenido</strong>: en auditorías se confirma qué versión de TLS y qué cifrados negocia cada servicio, porque ahí está la mayoría de las fallas criptográficas explotables.</li>
+<li><strong>Se audita el almacenamiento de claves</strong>: las claves privadas se custodian en módulos HSM o cofres, jamás en el repositorio de código ni en archivos sin permisos.</li>
+<li><strong>Se revisa cómo se guardan las contraseñas</strong>: hashes con sal y KDF (PBKDF2, bcrypt, Argon2), nunca hashes rápidos ni texto plano.</li>
+<li><strong>Se valida el cifrado en reposo</strong>: bases de datos, backups y discos cifrados con claves rotadas y control de acceso documentado.</li>
+<li><strong>Se reporta con evidencia</strong>: cada hallazgo criptográfico se acompaña del comando que lo confirmó (por ejemplo la salida de openssl s_client) para que sea reproducible.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es inventar su propio algoritmo o su propia combinación "para que sea imposible de romper". La criptografía casera es, con abrumadora probabilidad, criptografía rota: los algoritmos seguros existen porque cientos de criptógrafos los atacaron y no pudieron. La corrección: usá siempre algoritmos estándar auditados (AES, ChaCha20, RSA con padding seguro, ECDSA), bibliotecas mantenidas y parámetros recomendados, y nunca escribas tu propio cifrado, ni siquiera "por diversión".
+</div>
+
+<h2>El ciclo de vida de una clave</h2>
+<p>Una clave no se genera y se olvida: tiene un ciclo de vida que el analista debe conocer. Se <strong>genera</strong> con un generador aleatorio seguro, se <strong>distribuye</strong> por canales protegidos, se <strong>usa</strong> durante un período definido, se <strong>rota</strong> con calendario o ante sospecha de compromiso, y se <strong>destruye</strong> de forma que no quede recuperable. Cada etapa de ese ciclo es un punto donde la seguridad se gana o se pierde.</p>
+<table>
+<thead>
+<tr><th>Etapa</th><th>Qué ocurre</th><th>Error típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Generación</td><td>Clave aleatoria con openssl o HSM</td><td>Usar una contraseña como clave</td></tr>
+<tr><td>Distribución</td><td>Se comparte por un canal cifrado</td><td>Enviar la clave por correo en claro</td></tr>
+<tr><td>Uso</td><td>Se aplica en el cifrado</td><td>Reutilizar la misma clave por años</td></tr>
+<tr><td>Rotación</td><td>Se reemplaza por una nueva</td><td>No tener calendario de rotación</td></tr>
+<tr><td>Destrucción</td><td>Se elimina sin rastro</td><td>Dejar backups de la clave vencida</td></tr>
+</tbody>
+</table>
+<p>La pregunta de auditoría no es solo "¿qué cifrado usan?", sino "¿quién tiene las claves y qué pasa cuando se comprometen?". Las organizaciones maduras tienen un documento de gestión de claves; las que no, descubren el problema cuando es tarde.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Para memorizar el mapa de la criptografía, usá la tríada CIA como ancla: confidencialidad es cifrar, integridad es hashear, autenticación es firmar. Cuando dudes de qué herramienta corresponde, volvé a esa tabla: cada objetivo de seguridad tiene exactamente una familia de primitivas asignada, y mezclarlas es la fuente de casi todos los errores conceptuales del área.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Calculá el <code>sha256sum</code> de un archivo tuyo y modificá un byte del archivo; verificá cómo cambia el hash.</li>
+<li>Cifrá un texto con <code>openssl enc -aes-256-cbc -pbkdf2</code> y descifralo con la misma clave; probá qué pasa si la clave es distinta.</li>
+<li>Generá un par de claves RSA y firmá un archivo; luego modificá el archivo y verificá la firma para ver el fallo.</li>
+<li>En un script de Python con <code>hashlib</code>, compará el tiempo de calcular SHA-256 una vez versus miles de veces, y pensá por qué las contraseñas necesitan un KDF.</li>
+<li>Escribí un párrafo explicando con tus palabras la diferencia entre confidencialidad, integridad y autenticación, con un ejemplo real de cada una.</li>
+</ol>
+<p>Si completaste los 5 pasos, tenés el mapa mental de la criptografía: ahora profundizamos en cada primitiva.</p>
+<p class="lesson-end">Siguiente lección: Cifrado simétrico: AES y cifrado en bloque.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

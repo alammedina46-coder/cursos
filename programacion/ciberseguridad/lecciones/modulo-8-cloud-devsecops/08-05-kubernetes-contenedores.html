@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kubernetes y contenedores seguros - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>Kubernetes y contenedores seguros</h1>
+<p class="lead">Kubernetes se convirtió en el sistema operativo de la nube: miles de empresas corren sus aplicaciones en clusters que orquestan contenedores. Pero la misma flexibilidad que lo hizo popular crea un nuevo mapa de riesgo: imágenes, pods, redes, permisos y secretos distribuidos en cientos de objetos. Esta lección te muestra la anatomía de la seguridad en Kubernetes, de la imagen al cluster, y los patrones que usan los equipos para no dejarse una puerta abierta.</p>
+
+<blockquote>
+Un cluster de Kubernetes es como un edificio donde cada contenedor es un departamento: la seguridad no es un candado en la entrada, son decisiones en cada piso. Quién entra, qué puede ver cada inquilino y qué hace si una de las puertas se rompe. Y acá el portero es un archivo YAML.
+</blockquote>
+
+<h2>Las capas de la seguridad en Kubernetes</h2>
+<p>La seguridad de un cluster se piensa en capas, de adentro hacia afuera: la <strong>imagen</strong> (qué hay dentro del contenedor), el <strong>pod</strong> (cómo corre), la <strong>red</strong> (con quién habla), el <strong>acceso</strong> (quién puede operar el cluster) y el <strong>control plane</strong> (el cerebro del sistema). Un ataque exitoso suele encadenar fallas en varias capas, así que cada una aporta una barrera.</p>
+<table>
+<thead>
+<tr><th>Capa</th><th>Riesgo</th><th>Control principal</th></tr>
+</thead>
+<tbody>
+<tr><td>Imagen</td><td>CVEs, secretos embebidos</td><td>Escaneo (Trivy) y bases seguras</td></tr>
+<tr><td>Pod</td><td>Correr como root, privilegios</td><td>Security Context, seccomp</td></tr>
+<tr><td>Red</td><td>Lateral movement libre</td><td>Network policies, mTLS</td></tr>
+<tr><td>Acceso</td><td>kubectl con permisos de más</td><td>RBAC con mínimo privilegio</td></tr>
+<tr><td>Secretos</td><td>Secretos en el repo o en etcd</td><td>Vault o proveedor de nube</td></tr>
+</tbody>
+</table>
+<p>La buena noticia es que casi todo se declara en configuración, igual que el resto de la infraestructura: la seguridad de Kubernetes es código que se revisa, se versiona y se escanea como cualquier otro componente.</p>
+
+<h3>Los contenedores se comparten, el kernel no se comparte</h3>
+<p>A diferencia de las máquinas virtuales, los contenedores comparten el kernel del host. Un proceso con privilegios que escapa del contenedor puede llegar al host, y de ahí al resto del cluster. Por eso las protecciones del pod (no correr como root, no pedir capabilities, restringir syscalls) no son sugerencias: son la línea que separa "un fallo de la app" de "cluster comprometido".</p>
+
+<h2>RBAC: el control de acceso del cluster</h2>
+<p>El acceso a Kubernetes se maneja con <strong>RBAC</strong> (Role-Based Access Control): roles que definen permisos sobre recursos del cluster, y bindings que se los asignan a usuarios o a cuentas de servicio. El mismo principio de mínimo privilegio de IAM aplica acá: un desarrollador puede ver y desplegar en su namespace, pero no tocar secretos de producción ni borrar nodos.</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El anti-patrón de acceso en Kubernetes es el rol <code>cluster-admin</code> otorgado "porque después lo recorto": el 90% de las veces no se recorta nunca. Una cuenta de servicio con cluster-admin comprometida es el fin del juego: puede leer secretos, crear pods maliciosos y borrar todo. La corrección es RBAC granular por namespace, roles predefinidos por función (view, edit, deploy) y revisión periódica de los bindings con herramientas que detectan permisos amplios.
+</div>
+<p>Las cuentas de servicio son la identidad de las aplicaciones dentro del cluster: cada pod corre con una, y esa cuenta debe tener solo los permisos que la app necesita. Los secretos del cluster, además, no se guardan en variables ni en imágenes: se montan desde el gestor externo (Vault, el del proveedor) cuando el pod arranca.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Correr el pod como root, sin límites de recursos, con la imagen <code>latest</code> sin escanear y con permisos de cluster-admin es el compendio de todos los anti-patrones de Kubernetes en un solo objeto. Cada una de esas decisiones es una puerta: root permite escalar, sin límites permite agotar el nodo, la imagen sin escanear trae CVEs y el acceso amplio permite leer todo. La corrección es la plantilla segura: imagen escaneada y fijada por digest, <code>securityContext</code> con <code>runAsNonRoot: true</code> y capabilities mínimas, límites de CPU y memoria, network policies con default-deny y RBAC por namespace con revisión periódica.
+</div>
+
+<h2>Redes y aislamiento entre pods</h2>
+<p>Por defecto, cualquier pod puede hablar con cualquier otro pod del cluster. Eso es cómodo para el desarrollo y peligroso en producción: si un atacante compromete un pod, tiene camino libre hacia todos los demás. Las <strong>network policies</strong> definen quién puede hablar con quién por namespace, label y puerto: la base del aislamiento y de la detención del movimiento lateral.</p>
+<table>
+<thead>
+<tr><th>Decisión</th><th>Seguro</th><th>Inseguro</th></tr>
+</thead>
+<tbody>
+<tr><td>Tráfico entre pods</td><td>Solo lo que la app necesita</td><td>Todo permitido por defecto</td></tr>
+<tr><td>Servicios internos</td><td>Sin IP pública, ClusterIP</td><td>Exponer todo por LoadBalancer</td></tr>
+<tr><td>mTLS</td><td>Con malla de servicios</td><td>Tráfico interno sin cifrar</td></tr>
+<tr><td>Ingress</td><td>Con WAF y TLS gestionado</td><td>HTTP plano directo al pod</td></tr>
+</tbody>
+</table>
+<p>El patrón <strong>default-deny</strong> para la red es la versión Kubernetes del principio de mínimo privilegio: ninguna conexión se permite salvo que una policy la autorice explícitamente. Se implementa con network policies y se complementa con una malla de servicios (como Istio) que cifra el tráfico interno con mTLS y hace cumplir la identidad de servicio.</p>
+
+<h3>Secretos en Kubernetes: dónde viven</h3>
+<p>Kubernetes tiene un tipo de objeto llamado Secret, pero el nombre engaña: por defecto se guarda en etcd sin cifrar y se puede leer con los permisos correctos. La práctica profesional es tratar los Secrets de Kubernetes como configuración protegida y no como el lugar final de las claves: el secreto real vive en el gestor externo y el cluster lo monta en el pod en el arranque, sin que la clave viaje por el repo ni por las imágenes.</p>
+
+<h2>Admission control y monitoreo en runtime</h2>
+<p>La forma más efectiva de aplicar el estándar seguro es rechazar lo que no lo cumple antes de que se cree. Los <strong>admission controllers</strong> son el guardián del API server: interceptan cada petición de creación y la validan contra políticas. Herramientas como <strong>OPA Gatekeeper</strong> o <strong>Kyverno</strong> permiten declarar reglas: "ningún pod corre como root", "ninguna imagen sin escanear", "ningún hostPath montado". Si el pod no cumple, no se crea.</p>
+<table>
+<thead>
+<tr><th>Política típica</th><th>Qué bloquea</th><th>Razón</th></tr>
+</thead>
+<tbody>
+<tr><td>runAsNonRoot: true</td><td>Pods que corren como root</td><td>Escalamiento a host</td></tr>
+<tr><td>Capabilities restringidas</td><td>Pods con privilegios</td><td>Syscalls peligrosas</td></tr>
+<tr><td>Imagen desde registro aprobado</td><td>Imágenes de cualquier origen</td><td>Malware en registros ajenos</td></tr>
+<tr><td>Sin hostPath ni hostNetwork</td><td>Acceso directo al host</td><td>Ruptura del aislamiento</td></tr>
+</tbody>
+</table>
+<p>El admission controller convierte el estándar en un hecho: no depende de que cada desarrollador recuerde el securityContext, la plataforma lo exige. Es el mismo principio de las políticas de red: la seguridad por defecto, aplicada en el punto de creación, es la que sobrevive al día a día.</p>
+<p>Una vez que el pod corre, la seguridad no termina: se observa. El runtime de los contenedores genera evidencia de comportamientos anómalos: procesos que no deberían, conexiones a destinos desconocidos, archivos modificados. Herramientas de runtime security (Falco es la referencia open source) detectan estas desviaciones en tiempo real y alimentan el SIEM o el SOC con alertas.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La pregunta que guía el monitoreo es "¿cuál es el comportamiento normal de esta app?". Un pod de un API REST no debería ejecutar shells ni conectarse a destinos fuera de su red de trabajo. Las reglas de detección definen ese normal y alertan ante lo que se sale: así un atacante que comprometió el pod deja huellas que el SOC puede ver.
+</div>
+<p>El ciclo completo de la seguridad en Kubernetes queda así: imagen escaneada, pod restringido por política, red aislada por defecto, acceso limitado por RBAC y runtime observado. Ninguna capa es infalible, pero la cadena entera obliga al atacante a fallar en todas.</p>
+<p>Para el SOC, el cluster es una fuente más de eventos: los logs de auditoría del API server, las alertas de runtime y los cambios de configuración se centralizan en el SIEM. El incidente típico en Kubernetes se detecta por el runtime (un proceso raro) y se investiga con los logs del API server (quién creó el pod malicioso). Las dos piezas juntas cierran el caso.</p>
+
+<h2>Ejemplo completo: RBAC y revisión del cluster con kubectl</h2>
+<p>Primero, un recurso RBAC que da permisos de lectura y despliegue limitados a un namespace de desarrollo, aplicado con kubectl. Después, los comandos que cualquier administrador usa para auditar el estado del cluster: quién tiene permisos, qué corre y con qué imagen.</p>
+<pre><code># 1. RBAC: rol de desarrollo limitado a un namespace
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { namespace: desarrollo, name: dev-pods }
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update"]
+  - apiGroups: [""]
+    resources: ["pods", "services"]
+    verbs: ["get", "list", "watch"]
+
+# 2. Auditar el cluster con kubectl
+kubectl get clusterrolebindings --all-namespaces
+kubectl auth can-i --list --as=dev-maria
+kubectl get pods --all-namespaces -o wide
+kubectl get deploy -n desarrollo -o jsonpath='{.items[*].spec.template.spec.containers[*].image}'</code></pre>
+<p>El objeto <code>Role</code> limita los permisos al namespace <code>desarrollo</code>: los verbos permiten operar pods y deployments de ese namespace, pero no tocar secretos, nodos ni otros namespaces. Los comandos de auditoría son el reflejo diario del administrador: listar los bindings para detectar cluster-admin de más, verificar qué puede hacer una identidad y revisar qué imágenes están corriendo en cada namespace.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para practicar sin riesgos, instalá <code>kind</code> o <code>minikube</code> en tu máquina y levantá un cluster local: aplicá roles, network policies y un deployment multi-stage de tu pipeline, y auditalo con kubectl. Es el mismo kubectl que usás en producción, corriendo contra un entorno tuyo, sin costo ni autorización que pedir.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se escanea el pipeline completo</strong>: las imágenes se escanean con Trivy en el build y las versiones se fijan por digest, para que el artefacto desplegado sea exactamente el verificado.</li>
+<li><strong>Se aplican las políticas con admission controllers</strong>: el cluster rechaza pods que no cumplen el estándar (no root, sin privilegios) antes de crearlos, con herramientas como OPA Gatekeeper o Kyverno.</li>
+<li><strong>Se revisa RBAC con calendario</strong>: los bindings se auditan periódicamente y los permisos amplios se detectan con herramientas de postura del cluster.</li>
+<li><strong>Se aísla con network policies</strong>: default-deny por namespace y policies explícitas por app, con la malla de servicios para el cifrado interno.</li>
+<li><strong>Se protege el acceso al cluster</strong>: kubectl con SSO, MFA y permisos por función, y el control plane queda dentro de la red privada del proveedor.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá minikube o kind y levantá un cluster local en tu máquina.</li>
+<li>Creá un deployment con una imagen de prueba y aplicá un <code>securityContext</code> con <code>runAsNonRoot</code> y <code>readOnlyRootFilesystem</code>.</li>
+<li>Creá un Role y un RoleBinding de desarrollo en un namespace propio y verificá con <code>kubectl auth can-i</code> qué podés y qué no.</li>
+<li>Aplicá una network policy default-deny y verificá que un pod no puede hablar con otro sin la policy que lo autorice.</li>
+<li>Escaneá la imagen de tu deployment con Trivy y escribí un párrafo sobre qué harías si aparece un CVE crítico en producción.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya operaste un cluster real con los controles de seguridad que se piden en el trabajo: RBAC, contexto seguro de pods, aislamiento de red y escaneo de imágenes.</p>
+<p class="lesson-end">Completaste los Módulos 7 y 8. Próximo: Módulo 9 · GRC y trabajo real.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System design y entrevistas técnicas - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>System design y entrevistas técnicas</h1>
+<p class="lead">Cuando el entrevistador te dice "diseña un sistema de URLs cortas" o "¿cómo construirías el feed de una red social?", está midiendo lo que este curso te dio: HTTP, bases de datos, caché, colas, seguridad y arquitectura, todos juntos. Esta lección te da el método para resolver esas preguntas.</p>
+
+<h2>Qué mide una entrevista de system design</h2>
+<ul>
+<li><strong>Qué preguntas haces</strong> antes de escribir código (requisitos, escala).</li>
+<li><strong>Cómo estructuras la solución</strong>: componentes, flujos, datos.</li>
+<li><strong>Decisiones con fundamento</strong>: por qué SQL vs NoSQL, por qué caché, por qué una cola.</li>
+<li><strong>Trade-offs</strong>: qué ganas y qué sacrificas en cada decisión.</li>
+<li><strong>Comunicación</strong>: explicas mientras piensas, no en silencio.</li>
+</ul>
+
+<h2>El método de 6 pasos (úsalo en CADA entrevista)</h2>
+<h3>1 · Requisitos y preguntas (5 min)</h3>
+<p>No diseñes sin preguntar. Antes de todo:</p>
+<pre><code>- ¿Qué funcionalidades son imprescindibles?
+- ¿Cuántos usuarios? ¿Lecturas o escrituras por día?
+- ¿Tolerancia a fallos? ¿Cuánta latencia se acepta?
+- ¿Es global o regional? ¿Disponibilidad 99.9%?
+- ¿Pagos/dinero? (eso exige consistencia fuerte)
+</code></pre>
+<h3>2 · Estimaciones (5 min)</h3>
+<p>Haz números redondos para saber qué arquitectura necesitas. Ejemplo: 1M usuarios, 10M lecturas/día.</p>
+<pre><code>QPS de lectura  = 10M / 86.400s ≈ 115 qps en promedio
+                 (con picos de 3-5x)
+Almacenamiento  = 10M eventos/día × 1 KB ≈ 10 GB/día
+                 ≈ 3.6 TB/año
+</code></pre>
+<p>Con esos números sabes si un solo servidor basta (no) o si necesitas caché, réplicas y particionado.</p>
+<h3>3 · Diseño de alto nivel (15 min)</h3>
+<p>Dibuja los componentes y el flujo de una petición:</p>
+<pre><code>[Cliente] → [Load balancer] → [API servers]
+                                   ├─→ [Caché Redis]
+                                   └─→ [BD principal]
+                                          └─→ [Réplica de lectura]
+             [Workers] ← cola ← eventos (emails, feeds, procesos)
+</code></pre>
+<p>Identifica: dónde va la caché, dónde una cola, qué BD usar.</p>
+<h3>4 · Base de datos y esquema (10 min)</h3>
+<p>Define tablas/colecciones clave y elige el tipo de BD justificando:</p>
+<pre><code>SQL (PostgreSQL):        datos relacionales, dinero, transacciones
+NoSQL documental:        datos flexibles, catálogos, alta escritura
+Redis:                   caché, sesiones, contadores, colas
+</code></pre>
+<h3>5 · Escalabilidad (10 min)</h3>
+<p>Qué haces cuando crece:</p>
+<pre><code>- Escala vertical (más RAM/CPU) → escala horizontal (más servidores)
+- Caché para lecturas calientes (cache aside)
+- Réplicas de lectura para quitar carga a la BD principal
+- Colas para trabajos pesados y picos de escritura
+- Particionado/sharding cuando una BD no alcanza
+- CDN para archivos estáticos
+</code></pre>
+<h3>6 · Errores, seguridad y cierre (5 min)</h3>
+<p>Menciona fallos y cómo mitigarlos, seguridad (auth, rate limiting, HTTPS) y resume con los trade-offs. Cerrar con "las 2 decisiones más importantes y por qué" deja mejor impresión que dibujar mucho.</p>
+
+<h2>Ejemplo guiado: diseñar un acortador de URLs</h2>
+<h3>Requisitos</h3>
+<p>Preguntas que harías: ¿quién puede crear URLs? ¿redirección instantánea? ¿estadísticas? ¿expiración?</p>
+<h3>Estimaciones</h3>
+<pre><code>100M URLs nuevas/mes, 1B lecturas/mes
+Lecturas:  1B / 86.400s ≈ 11.5K qps
+Escrituras: 100M / 2.6M s ≈ 38 qps
+Ratio lectura/escritura ≈ 300:1  → optimizar para LECTURAS
+</code></pre>
+<h3>Diseño</h3>
+<pre><code>[Cliente] → [Load balancer] → [API + redirección]
+                                   ├─→ Redis (caché: shortUrl → longUrl)
+                                   └─→ PostgreSQL
+                                        ├─ urls (short, long, creadoEn, expiraEn)
+                                        └─ clicks (urlId, ts, ip, pais)
+</code></pre>
+<h3>Piezas clave</h3>
+<ul>
+<li><strong>Generación del código corto:</strong> Base62 del id (o <code>crypto.randomUUID</code> cortado). Fácil de explicar: convertir id numérico a base62 da 6-7 caracteres.</li>
+<li><strong>Lectura ultra rápida:</strong> <code>GET /:codigo</code> busca en Redis primero; si no está, en PostgreSQL y rellena caché (cache aside, lección 08-01).</li>
+<li><strong>Colas:</strong> el registro de clics se envía a una cola y un worker los inserta en lote, sin frenar la redirección (lección 08-02).</li>
+<li><strong>Por qué SQL:</strong> hay relación url→clics y se necesitan consultas de estadísticas; SQL lo resuelve bien.</li>
+<li><strong>Escala:</strong> réplica de lectura para las estadísticas, caché para las redirecciones, particionado por id cuando crezca.</li>
+</ul>
+
+<h2>Preguntas frecuentes y cómo responder</h2>
+<table>
+<tr><th>Pregunta</th><th>Enfoque de respuesta</th></tr>
+<tr><td>¿SQL o NoSQL?</td><td>No hay uno "mejor": depende de relaciones, consistencia, escala. Da el criterio, no la respuesta a ciegas.</td></tr>
+<tr><td>¿Cómo escalas?</td><td>Vertical primero, luego horizontal + caché + réplicas + colas. Justifica cada paso.</td></tr>
+<tr><td>¿Qué pasa si la BD se cae?</td><td>Réplicas, reintentos, degradación (sirve de caché), cola que retiene escrituras.</td></tr>
+<tr><td>¿Cómo garantizas disponibilidad?</td><td>Múltiples instancias, health checks, autoescalado, sin punto único de fallo.</td></tr>
+<tr><td>¿Y la consistencia?</td><td>Consistencia fuerte para dinero; eventual para feeds/contadores. Explica la diferencia.</td></tr>
+</table>
+
+<h2>Errores que hunden a los candidatos</h2>
+<ul>
+<li><strong>Empezar a dibujar sin preguntar requisitos</strong>: parece improvisado, no diseñado.</li>
+<li><strong>Mencionar tecnología sin justificar</strong>: "uso Kafka porque es popular" es una bandera roja.</li>
+<li><strong>Ignorar las lecturas vs escrituras</strong>: el ratio define la arquitectura.</li>
+<li><strong>No mencionar la caché</strong> en un sistema con lecturas dominantes.</li>
+<li><strong>Quedarse callado</strong>: el entrevistador quiere oír tu razonamiento en voz alta.</li>
+</ul>
+
+<h2>Práctica: diseña estos sistemas</h2>
+<ol>
+<li>Feed de una red social (reusa lo del Proyecto 4: N a N, cursor, caché, fanout).</li>
+<li>API de reservas de hoteles con control de disponibilidad (transacciones y locks).</li>
+<li>Sistema de notificaciones push (colas + WebSockets/SSE + Redis).</li>
+<li>Carrito y checkout de e-commerce (transacciones, stock, idempotencia).</li>
+<li>Panel de métricas en tiempo real (escrituras altas, agregaciones, streaming).</li>
+</ol>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elige un sistema (el acortador de URLs o el feed).</li>
+<li>Ponte un temporizador de 30 minutos y resuélvelo con el método de 6 pasos.</li>
+<li>Grábate explicándolo en voz alta: escucharás dónde te atascas.</li>
+<li>Repite con otro sistema al día siguiente. La repetición con método es lo que gana.</li>
+<li>Finalmente, conéctalo con tu portafolio: el e-commerce y la red social son ejemplos reales de system design que ya construiste.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

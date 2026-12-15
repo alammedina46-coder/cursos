@@ -1,0 +1,149 @@
+# FastAPI
+
+**ID del curso:** SWE-BAC-003
+**Facultad:** SWE — Ingeniería de Software
+**Departamento:** SWE-BAC — Desarrollo Backend
+**Nivel académico:** L1-L2
+**Versión:** 1.0.0
+**Estado:** Borrador (draft)
+**Duración estimada:** 3-4 semanas
+**URL del curso:** cursos-l0/swe-bac-003/index.html
+**Ficha académica:** docs/COURSE_SWE_BAC-003.md
+**Fecha de creación:** 7 de diciembre de 2026
+**Última actualización:** 7 de diciembre de 2026
+
+---
+
+## 1. Descripción del curso
+
+FastAPI, Python, creación de APIs REST rápidas, validación de datos con Pydantic, documentación automática (Swagger), manejo de dependencias, pruebas.
+
+---
+
+## 2. Prerrequisitos
+
+    - CSC-PRO-003 (obligatorio)
+
+---
+
+## 3. Objetivos de aprendizaje
+
+    - Crear APIs con FastAPI
+    - Validar datos con Pydantic
+    - Documentar automáticamente
+    - Probar endpoints
+
+---
+
+## 4. Competencias
+
+    - Desarrollar APIs rápidas y tipadas en Python
+    - Documentar APIs automáticamente
+    - Hacer pruebas de endpoints
+
+---
+
+## 5. Audiencia objetivo
+
+- Estudiantes sin conocimientos previos en fastapi
+- Personas interesadas en fastapi
+- Estudiantes de nivel L1-L2 de la Facultad de Ingeniería de Software
+
+---
+
+## 6. Duración estimada
+
+3-4 semanas
+
+---
+
+## 7. Módulos y lecciones
+
+    - **Módulo 1: Introducción a FastAPI**
+        - **Lección 01-01** [Qué es FastAPI] (L001.html) — ID: SWE-BAC-003-M01-L01
+        - **Lección 01-02** [Instalación y entorno] (L002.html) — ID: SWE-BAC-003-M01-L02
+        - **Lección 01-03** [Tu primera API] (L003.html) — ID: SWE-BAC-003-M01-L03
+        - **Lección 01-04** [Servidor de desarrollo] (L004.html) — ID: SWE-BAC-003-M01-L04
+        - **Lección 01-05** [Evaluación módulo 1] (L005.html) — ID: SWE-BAC-003-M01-L05
+    - **Módulo 2: Rutas y métodos**
+        - **Lección 02-01** [Rutas con path parameters] (L006.html) — ID: SWE-BAC-003-M02-L01
+        - **Lección 02-02** [Métodos HTTP] (L007.html) — ID: SWE-BAC-003-M02-L02
+        - **Lección 02-03** [Query parameters] (L008.html) — ID: SWE-BAC-003-M02-L03
+        - **Lección 02-04** [Evaluación módulo 2] (L009.html) — ID: SWE-BAC-003-M02-L04
+    - **Módulo 3: Validación con Pydantic**
+        - **Lección 03-01** [Modelos Pydantic] (L010.html) — ID: SWE-BAC-003-M03-L01
+        - **Lección 03-02** [Validación de datos] (L011.html) — ID: SWE-BAC-003-M03-L02
+        - **Lección 03-03** [Campos opcionales y por defecto] (L012.html) — ID: SWE-BAC-003-M03-L03
+        - **Lección 03-04** [Evaluación módulo 3] (L013.html) — ID: SWE-BAC-003-M03-L04
+    - **Módulo 4: Documentación automática**
+        - **Lección 04-01** [Swagger UI] (L014.html) — ID: SWE-BAC-003-M04-L01
+        - **Lección 04-02** [ReDoc] (L015.html) — ID: SWE-BAC-003-M04-L02
+        - **Lección 04-03** [Personalización de docs] (L016.html) — ID: SWE-BAC-003-M04-L03
+        - **Lección 04-04** [Evaluación módulo 4] (L017.html) — ID: SWE-BAC-003-M04-L04
+    - **Módulo 5: Dependencias y pruebas**
+        - **Lección 05-01** [Inyección de dependencias] (L018.html) — ID: SWE-BAC-003-M05-L01
+        - **Lección 05-02** [Pruebas de endpoints] (L019.html) — ID: SWE-BAC-003-M05-L02
+        - **Lección 05-03** [Proyecto: API de libros con FastAPI] (L020.html) — ID: SWE-BAC-003-M05-L03
+
+---
+
+## 8. Proyecto final
+
+**Título:** API de libros con FastAPI — API REST con validación y documentación automática
+**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
+
+---
+
+## 9. Bibliografía
+
+    - Kluyver (2021) FastAPI: Build Python Web Applications
+    - Ramalho (2022) FastAPI Essentials
+
+---
+
+## 10. Tipos de evaluación (5 tipos)
+
+    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
+    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
+    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
+    - **Integrativa**: Evaluación que integra varios módulos del curso.
+    - **Final**: Evaluación final de certificación del curso.
+
+---
+
+## 11. Estados de progreso del estudiante
+
+- **not_started**: No iniciado
+- **in_progress**: En progreso
+- **practiced**: Practicado
+- **mastered**: Dominado
+
+---
+
+## 12. Checklist de publicación (13 ítems)
+
+    - [ ] Tiene objetivos de aprendizaje medibles.
+    - [ ] Tiene prerrequisitos correctamente definidos.
+    - [ ] La secuencia pedagógica es coherente.
+    - [ ] No presupone conocimientos no enseñados.
+    - [ ] Las explicaciones son completas y correctas.
+    - [ ] Los ejemplos están verificados.
+    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
+    - [ ] Las evaluaciones miden los objetivos del curso.
+    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
+    - [ ] Tiene fuentes bibliográficas verificables.
+    - [ ] Tiene revisión de actualidad cuando corresponde.
+    - [ ] Tiene revisión de accesibilidad y legibilidad.
+    - [ ] Tiene versión y responsable de revisión.
+
+---
+
+## 13. Control de versiones
+
+| Versión | Fecha | Cambios | Autor |
+|---------|-------|---------|-------|
+| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
+
+---
+
+*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardening de Windows - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Hardening de Windows</h1>
+<p class="lead">Windows es el sistema operativo más común en estaciones de trabajo corporativas y cada vez más en servidores, y su seguridad depende menos de la edición instalada y más de cómo se configura. El hardening de Windows cubre las mismas metas que el de Linux, pero con herramientas propias: políticas de seguridad locales, GPO, Windows Defender, actualizaciones, control de cuentas de usuario y monitoreo con Sysmon. En esta lección vas a aprender a endurecer Windows Server y estaciones Windows con los mecanismos que usan las organizaciones todos los días.</p>
+
+<blockquote>
+En Windows, la mayoría de los compromisos corporativos no empiezan con un exploit: empiezan con una cuenta de usuario sin MFA, un administrador local con la misma contraseña en mil equipos o PowerShell sin restricciones. El hardening de Windows es, sobre todo, el arte de controlar el cambio: saber qué se ejecuta, quién tiene permisos y qué se registra en los logs. Sin esas tres cosas, cualquier antivirus del mercado te da una falsa sensación de seguridad.
+</blockquote>
+
+<h2>Línea base: actualizaciones y cuentas</h2>
+<p>El primer paso del hardening en Windows es igual que en Linux: sistema al día y cuentas bajo control. Windows Update administra los parches, y en entornos corporativos el proceso se centraliza con WSUS o con la nube (Windows Update for Business). En paralelo se auditan las cuentas: eliminar cuentas de invitado, renombrar o desactivar la cuenta de administrador local, exigir contraseñas fuertes y bloquear cuentas inactivas.</p>
+<table>
+<thead>
+<tr><th>Control</th><th>Herramienta</th><th>Qué evita</th></tr>
+</thead>
+<tbody>
+<tr><td>Parches y actualizaciones</td><td>Windows Update / WSUS</td><td>Explotación de vulnerabilidades conocidas</td></tr>
+<tr><td>Cuenta de invitado</td><td>Grupo Usuarios del sistema</td><td>Acceso anónimo a recursos</td></tr>
+<tr><td>Cuenta administrador local</td><td>gpedit / política local</td><td>Misma contraseña de admin en todo el parque</td></tr>
+<tr><td>Bloqueo de cuenta</td><td>Política de bloqueo de cuenta</td><td>Fuerza bruta y robo de credenciales</td></tr>
+</tbody>
+</table>
+<p>Uno de los problemas más comunes en entornos Windows es el uso de la cuenta <code>Administrator</code> local con la misma contraseña en muchas máquinas. Si un atacante obtiene una, obtiene todas. La corrección es usar cuentas individuales, un directorio activo centralizado o LAPS para que cada equipo tenga una contraseña de administrador local distinta y rotada.</p>
+
+<h3>Configurar el bloqueo de cuenta por política</h3>
+<p>La política de bloqueo de cuenta limita cuántos intentos de contraseña fallidos tolera el sistema antes de bloquear la cuenta por un tiempo. Esto hace que los ataques de fuerza bruta en línea (sobre una red, no contra hashes robados) se vuelvan imprácticos. Se configura en la política de seguridad local, bajo "Cuentas y políticas de bloqueo".</p>
+
+<h2>Windows Defender y control de aplicaciones</h2>
+<p>Windows Defender (Microsoft Defender Antivirus) viene activado por defecto en Windows 10 y 11, y en Windows Server se puede habilitar. Además del antivirus, Windows incluye protección contra ransomware, control de acceso a carpetas y una capa de aplicación llamada Windows Defender Application Control (WDAC) o AppLocker que decide qué ejecutables pueden correr. En un entorno endurecido, no alcanza con tener antivirus: hay que controlar qué se puede ejecutar.</p>
+<pre><code># PowerShell como administrador
+# Ver estado del antivirus
+Get-MpComputerStatus
+# Definir exclusiones prohibidas (anti-patrón: exclusiones amplias)
+# Forzar actualizaciones de firmas
+Update-MpSignature
+# Activar la protección contra ransomware y acceso controlado a carpetas
+Set-MpPreference -EnableControlledFolderAccess Enabled
+# Ver las protecciones de explotación del sistema
+Get-ProcessMitigation -System</code></pre>
+<p>El control de aplicaciones con AppLocker o WDAC es lo que realmente cambia el juego contra malware: aunque el atacante logre escribir un ejecutable, si no está en la lista de permitidos no se ejecuta. La implementación corporativa típica es en modo auditoría primero (solo registra lo que bloquearía) y recién después en modo aplicado, para no romper aplicaciones legítimas.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Poner exclusiones amplias del antivirus "para que no frene la app" es un anti-patrón muy frecuente: exclusiones sobre carpetas enteras o sobre directorios donde se descargan archivos dejan pasar malware sin aviso. La corrección: exclusiones mínimas y justificadas, por extensión y ruta específica, auditadas con regularidad y registradas en un documento de excepciones.
+</div>
+
+<h2>UAC, PowerShell y mitigaciones de explotación</h2>
+<p>El Control de Cuentas de Usuario (UAC) pide confirmación antes de ejecutar tareas administrativas, y es una capa importante aunque muchos la desactiven. PowerShell, por su parte, es la herramienta favorita de los atacantes post-compromiso porque permite ejecutar scripts en memoria. El hardening de PowerShell limita la ejecución de scripts, registra la actividad y activa la protección antimalware en tiempo real. Además, Windows trae mitigaciones de explotación por proceso que se gestionan con EMET heredado o con las protecciones modernas de sistema.</p>
+<pre><code># PowerShell: política de ejecución y logging de scripts
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
+# Logging completo de bloques de script
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" `
+  -Name EnableScriptBlockLogging -Value 1
+# Protecciones de explotación del sistema activadas
+Set-ProcessMitigation -System -Enable ForceRelocateImages
+Get-ProcessMitigation -System</code></pre>
+<p>El logging de bloques de script de PowerShell registra el contenido de los scripts que se ejecutan, incluso si se ofuscan, y es una de las fuentes de evidencia más valiosas en una investigación de incidentes en Windows. En un entorno serio, todo lo que hace un script se puede reconstruir a partir del log.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Antes de aplicar cualquier política de bloqueo o de control de aplicaciones en toda la organización, activala en modo auditoría o en un piloto de un grupo de equipos: registrá qué bloquearía sin bloquearlo todavía, revisá los reportes por una o dos semanas y recién después aplicá. Así evitás el escenario más temido del hardening: romperle la computadora a medio equipo y tener que revertir con el personal enojado.
+</div>
+
+<h2>Sysmon y monitoreo de eventos</h2>
+<p>Windows registra eventos en el Visor de eventos, pero los registros nativos tienen un problema: registran demasiado de algunas cosas y demasiado poco de las que importan. Sysmon (parte de Sysinternals) es un driver de Microsoft que registra con detalle eventos críticos de seguridad: creación de procesos, conexiones de red, creación de archivos, inyección de código y cambios de registro. Es la base de la detección en la mayoría de los SOC corporativos sobre Windows.</p>
+<table>
+<thead>
+<tr><th>Evento de Sysmon</th><th>Qué registra</th><th>Por qué importa</th></tr>
+</thead>
+<tbody>
+<tr><td>Evento 1</td><td>Creación de proceso</td><td>Ver comandos y ejecutables lanzados</td></tr>
+<tr><td>Evento 3</td><td>Conexión de red</td><td>Detectar comunicaciones a IP maliciosas</td></tr>
+<tr><td>Evento 11</td><td>Creación de archivo</td><td>Ver caídas de payloads o ejecutables nuevos</td></tr>
+<tr><td>Evento 13</td><td>Cambio de valor de registro</td><td>Persistencia típica de malware</td></tr>
+</tbody>
+</table>
+<p>Sysmon se instala con una configuración XML que define qué registrar, y es esa configuración la que termina siendo el "hardening" real: sin ella, el driver registra todo y se pierde información; con ella, se enfoca en las acciones que importan para detectar y responder.</p>
+
+<h3>Las configuraciones de Sysmon recomendadas</h3>
+<p>Las configuraciones de Sysmon de la comunidad (como las de SwiftOnSecurity o la de Microsoft) son el punto de partida estándar: definen qué eventos registrar, cuáles priorizar y qué excluir para no saturar el SIEM. Se cargan con <code>sysmon -c config.xml</code>, se revisan tras cada versión nueva del sistema y se afinan con las alertas que generan: si una regla produce ruido, se excluye lo que sea claramente benigno; si falta cubrir una técnica nueva, se agrega un evento.</p>
+
+<h2>Ejemplo completo: endurecer Windows Server con políticas y Defender</h2>
+<p>La secuencia completa para un servidor Windows nuevo o una estación corporativa, con PowerShell:</p>
+<pre><code># 1. Actualizaciones al día
+Install-Module PSWindowsUpdate
+Get-WUInstall -MicrosoftUpdate -AcceptAll
+# 2. Cuentas: desactivar invitado y forzar política de bloqueo
+Disable-LocalUser -Name "Invitado"
+Set-LocalUser -Name "Administrador" -PasswordNeverExpires $false
+# 3. Política de contraseñas y bloqueo (secpol)
+net accounts /maxpwage:90 /minpwlen:12
+# 4. Defender con protección de ransomware
+Set-MpPreference -EnableControlledFolderAccess Enabled
+# 5. PowerShell endurecido
+Set-ExecutionPolicy RemoteSigned
+# 6. Sysmon instalado con config de alto valor
+sysmon64 -accepteula -i sysmon-config.xml
+# 7. Validar
+Get-MpComputerStatus
+Get-EventLog -LogName "Microsoft-Windows-Sysmon/Operational" -Newest 20</code></pre>
+<p>La validación deja ver si la protección de ransomware está activa, si las firmas están al día y si Sysmon está registrando. Sin validación, el hardening es solo una intención.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Desactivar UAC, deshabilitar Windows Defender y no configurar Sysmon "porque el antivirus ya me protege" es el anti-patrón que convierte a una flota de Windows en un campo de minas: cualquier malware de PowerShell o de macros corre sin que nadie lo registre. La corrección: UAC siempre activo, Defender con exclusiones mínimas, WDAC/AppLocker en modo aplicado y Sysmon alimentando el SIEM.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>GPO y políticas basadas en benchmarks</strong>: se aplica el CIS Benchmark de Windows o las Microsoft Security Baselines mediante directivas de grupo, y las excepciones se documentan una por una.</li>
+<li><strong>Automatización con DSC o scripts</strong>: la línea base se define en Desired State Configuration o en scripts de PowerShell que se ejecutan en el aprovisionamiento, para que ningún equipo se configure a mano.</li>
+<li><strong>Correlación en el SIEM</strong>: Sysmon y los eventos de seguridad se envían al SIEM, donde se correlacionan para detectar movimientos laterales y ejecución de herramientas de administración abusada.</li>
+<li><strong>Pruebas de detección</strong>: se ejecutan simulaciones (por ejemplo con Atomic Red Team) para confirmar que el monitoreo detecta las técnicas que la línea base dice mitigar.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En una VM de Windows Server (o Windows 10/11) revisá con <code>Get-MpComputerStatus</code> el estado de Defender: firmas, protección en tiempo real y ransomware.</li>
+<li>Ejecutá <code>Get-LocalUser</code> y verificá qué cuentas existen; desactivá las que no usás en la VM.</li>
+<li>Activá la protección de acceso controlado a carpetas con <code>Set-MpPreference -EnableControlledFolderAccess Enabled</code>.</li>
+<li>Instalá Sysmon en la VM con una configuración básica y generá un evento (ejecutá <code>notepad.exe</code>): buscá el evento 1 en el Visor de eventos.</li>
+<li>Redactá un checklist de 10 ítems de hardening de Windows y marcá cuáles aplicaste en los pasos anteriores.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés endurecer Windows y dejarlo listo para alimentar un SOC, que es lo que se espera de vos en un trabajo de blue team o administración de sistemas.</p>
+<p class="lesson-end">Siguiente lección: cómo se gestionan las identidades y los accesos en la organización, la base de cualquier control de seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

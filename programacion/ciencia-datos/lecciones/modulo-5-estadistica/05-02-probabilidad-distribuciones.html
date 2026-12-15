@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probabilidad y distribuciones - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 5 · Estadística y probabilidad</span>
+</header>
+<main class="lesson-content">
+<h1>Probabilidad y distribuciones</h1>
+<p class="lead">La probabilidad es el idioma con el que se habla de incertidumbre: "hay un 20% de que el cliente se vaya", "esperamos 3 reclamos por semana". Los modelos de ciencia de datos no predicen certezas, predicen probabilidades. Esta lección te da las reglas básicas de probabilidad, las variables aleatorias y las dos distribuciones discretas que aparecen en todos los análisis de negocio.</p>
+
+<blockquote>
+Una probabilidad es un número entre 0 y 1 que mide qué tan creíble es un evento. Cero: imposible. Uno: seguro. Todo lo demás vive entre ambos. Las distribuciones de probabilidad son el catálogo de "formas" que pueden tener los datos, y cada problema real elige la que mejor los describe.
+</blockquote>
+
+<h2>Probabilidad básica: eventos y reglas</h2>
+<p>Un <strong>evento</strong> es un resultado que nos interesa (sacar cara, que un cliente compre). La probabilidad de un evento es la frecuencia relativa: cuántos casos favorables sobre cuántos casos posibles. Dos reglas gobiernan casi todo:</p>
+<ul>
+<li><strong>Regla de la suma</strong> (eventos que no pueden pasar juntos): <code>P(A o B) = P(A) + P(B)</code>. Sacar un 2 o un 4 en un dado: 1/6 + 1/6.</li>
+<li><strong>Regla del producto</strong> (eventos independientes): <code>P(A y B) = P(A) * P(B)</code>. Cara en dos monedas: 1/2 * 1/2 = 1/4.</li>
+</ul>
+<pre><code># Probabilidad de sacar 2 o 4 en un dado
+p_dos = 1 / 6
+p_cuatro = 1 / 6
+p_2_o_4 = p_dos + p_cuatro
+print("P(2 o 4):", round(p_2_o_4, 4))
+
+# Probabilidad de cara en dos monedas
+p_cara = 1 / 2
+p_dos_caras = p_cara * p_cara
+print("P(dos caras):", p_dos_caras)</code></pre>
+<p>La regla del producto solo vale si los eventos son independientes: el resultado de una moneda no cambia la otra. Cuando no lo son, se complica (probabilidad condicional), y es justo el tipo de cosa que se le pregunta a un candidato en una entrevista.</p>
+
+<h3>El complemento: la regla del 1</h3>
+<p>Como toda probabilidad suma 1 entre todos los resultados posibles, la probabilidad de que un evento NO ocurra es <code>1 - P(A)</code>. Parece trivial, pero es el atajo más usado del cálculo: "¿cuál es la probabilidad de que al menos una de 10 personas compre?" es mucho más fácil de calcular como <code>1 - P(nadie compra)</code> que sumando diez casos. Siempre que veas "al menos uno", pensá en el complemento.</p>
+
+<h2>Variables aleatorias</h2>
+<p>Una <strong>variable aleatoria</strong> es una variable cuyo valor es el resultado de un proceso con incertidumbre. Puede ser <strong>discreta</strong> (cuenta valores contables: cantidad de reclamos, de compras) o <strong>continua</strong> (mide en una escala: tiempo, peso, precio). Cada una se describe con su distribución:</p>
+<pre><code>import numpy as np
+
+# Discreta: simular 100 lanzamientos de un dado
+lanzamientos = np.random.default_rng(1).integers(1, 7, 100)
+print(np.unique(lanzamientos, return_counts=True))
+
+# Continua: simular 100 tiempos de espera exponenciales
+tiempos = np.random.default_rng(2).exponential(3, 100)
+print("Promedio de espera:", round(tiempos.mean(), 2))</code></pre>
+<p>La simulación con <code>numpy.random</code> genera muestras de variables aleatorias: en vez de imaginar la distribución, la producís y la mirás. Es una técnica que se usa todo el tiempo para probar ideas antes de gastar dinero real.</p>
+
+<h2>Distribución binomial</h2>
+<p>La binomial modela la cantidad de éxitos en un número fijo de intentos independientes, cada uno con la misma probabilidad de éxito. Es el modelo del embudo de ventas: "de 100 prospectos, cuántos compran si cada uno compra con probabilidad 0.15".</p>
+<pre><code>from scipy.stats import binom
+
+# Probabilidad de que 15 de 100 prospectos compren, con p=0.15
+p_exacto = binom.pmf(15, n=100, p=0.15)
+print("P(exactamente 15 compren):", round(p_exacto, 4))
+
+# Probabilidad de que 15 o menos compren (función acumulada)
+p_acumulado = binom.cdf(15, n=100, p=0.15)
+print("P(15 o menos):", round(p_acumulado, 4))
+
+# El valor esperado: n * p
+print("Esperados:", 100 * 0.15)</code></pre>
+<table>
+<thead>
+<tr><th>Función de scipy.stats</th><th>Qué calcula</th></tr>
+</thead>
+<tbody>
+<tr><td><code>binom.pmf(k, n, p)</code></td><td>Probabilidad de exactamente k éxitos</td></tr>
+<tr><td><code>binom.cdf(k, n, p)</code></td><td>Probabilidad de k o menos éxitos</td></tr>
+<tr><td><code>binom.rvs(n, p, size=)</code></td><td>Simula experimentos binomiales</td></tr>
+</tbody>
+</table>
+<p>La expectativa de la binomial es simple: <code>n * p</code>. Si hablás con 100 prospectos con tasa de cierre 15%, esperás 15 ventas; la distribución te dice además qué tan probable es caer lejos de ese número.</p>
+
+<h3>pmf, cdf y rvs: la trinidad de scipy</h3>
+<p>Todas las distribuciones de scipy comparten tres funciones que conviene memorizar de una vez: <code>pmf</code> (o <code>pdf</code> en continuas) da la probabilidad de un valor puntual, <code>cdf</code> acumula hasta un valor (responde "o menos"), y <code>rvs</code> simula muestras. Con estos tres movimientos resolvés casi cualquier pregunta de probabilidad: cuánto vale un caso exacto, cuánto un rango, y cómo se ve en la práctica.</p>
+
+<h2>Distribución de Poisson</h2>
+<p>Poisson modela cuántos eventos ocurren en un intervalo fijo (tiempo o espacio) cuando ocurren a una tasa constante: reclamos por mes, autos que pasan por hora, clics por minuto. Se define con un solo parámetro, <code>mu</code>, la tasa esperada:</p>
+<pre><code>from scipy.stats import poisson
+
+# Reclamos por semana con tasa de 2 por semana
+p_3_reclamos = poisson.pmf(3, mu=2)
+print("P(3 reclamos en una semana):", round(p_3_reclamos, 4))
+
+p_menos_de_2 = poisson.cdf(1, mu=2)
+print("P(0 o 1 reclamo):", round(p_menos_de_2, 4))
+
+# Simular 30 semanas de reclamos
+reclamos = poisson.rvs(mu=2, size=30, random_state=7)
+print("Promedio simulado:", round(reclamos.mean(), 2))</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Binomial y Poisson se distinguen por la pregunta: la binomial tiene un tope (n intentos fijos), Poisson no tiene tope (eventos en un intervalo). "De 200 encuestados, cuántos eligen A" es binomial. "Cuántos autos pasan por hora" es Poisson.
+</div>
+
+<h3>Cuándo elegir cada distribución discreta</h3>
+<p>El criterio de elección no es matemático, es de diseño del problema. Mirá la pregunta que se hace el negocio:</p>
+<table>
+<thead>
+<tr><th>Pregunta del negocio</th><th>Distribución</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>De 1000 correos, ¿cuántos abren?</td><td>Binomial</td><td>Intentos fijos, resultado sí/no</td></tr>
+<tr><td>¿Cuántos reclamos llegan por día?</td><td>Poisson</td><td>Eventos en un intervalo sin tope</td></tr>
+<tr><td>¿Cuántos defectos hay por lote de 50?</td><td>Binomial</td><td>Lote con tamaño fijo</td></tr>
+<tr><td>¿Cuántos clientes llegan por hora al local?</td><td>Poisson</td><td>Llegadas en tiempo continuo</td></tr>
+</tbody>
+</table>
+
+<h2>Visualizar una distribución para entenderla</h2>
+<p>Nada reemplaza mirar la forma de una distribución. Con seaborn se compara la binomial y la Poisson simuladas:</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(3)
+binom_sim = rng.binomial(n=100, p=0.15, size=5000)
+poisson_sim = rng.poisson(lam=15, size=5000)
+
+fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+sns.histplot(binom_sim, bins=25, ax=ax[0])
+ax[0].set_title("Binomial: 100 intentos, p=0.15")
+sns.histplot(poisson_sim, bins=25, ax=ax[1])
+ax[1].set_title("Poisson: tasa 15")
+plt.show()</code></pre>
+<p>Con 5000 simulaciones, la forma de la distribución se vuelve visible y las dos se parecen: cuando la binomial tiene p chico y n grande, converge a Poisson con tasa <code>n*p</code>. Esa es una de esas conexiones que aparecen en entrevistas técnicas.</p>
+
+<h2>Probabilidad condicional</h2>
+<p>Cuando los eventos no son independientes, la probabilidad de uno cambia según lo que sepas del otro. La probabilidad condicional se escribe <code>P(A | B)</code> y se lee "probabilidad de A dado B":</p>
+<pre><code># El 40% de los clientes hizo una segunda compra (B)
+# De esos que volvieron, el 70% había recibido el cupon (A)
+# P(cupon | volvio) = 0.70
+p_cupon_dado_volvio = 0.70
+
+# Sin esa informacion, solo el 35% recibio cupon (P(A))
+p_cupon = 0.35
+print("Saber que volvio cambia la chance:", p_cupon_dado_volvio &gt; p_cupon)</code></pre>
+<p>Esa comparación es la base del concepto más importante del marketing moderno: si <code>P(A | B)</code> es distinto de <code>P(A)</code>, entonces B y A no son independientes. Es exactamente lo que miden los modelos de probabilidad en el trabajo de datos.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: confundir <code>P(A | B)</code> con <code>P(B | A)</code>. "La probabilidad de que el test dé positivo dado que estás enfermo" no es lo mismo que "la probabilidad de estar enfermo dado que el test dio positivo". La primera puede ser 99% y la segunda 1% si la enfermedad es rara. Es la falacia del fiscal, y es un error que lleva gente presa y decisiones de negocio al piso. Siempre preguntate: ¿qué es el dato que ya tengo y qué es lo que quiero saber?
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Planificar capacidad de un call center con distribuciones:</p>
+<pre><code>from scipy.stats import poisson, binom
+import numpy as np
+
+# Llamadas por hora: Poisson con tasa 40
+p_60_o_mas = 1 - poisson.cdf(59, mu=40)
+print("P(60 o mas llamadas/hora):", round(p_60_o_mas, 3))
+
+# De 80 operadores entrenados, cada uno responde bien con p=0.9
+p_al_menos_70 = 1 - binom.cdf(69, n=80, p=0.9)
+print("P(al menos 70 respondan bien):", round(p_al_menos_70, 3))
+
+# Simulacion de 1000 horas para estimar pico
+rng = np.random.default_rng(5)
+llamadas = rng.poisson(40, 1000)
+print("Percentil 99 de llamadas/hora:", int(np.percentile(llamadas, 99)))</code></pre>
+<p>Con tres líneas de scipy y numpy pasaste de "no sé cuántos operadores necesito" a "para cubrir el percentil 99 necesito personal para X llamadas". Eso es estadística aplicada a decisiones de negocio.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En modelos de riesgo</strong>: la probabilidad de que un crédito caiga en default se estima con distribuciones de la cartera y se comunica como porcentaje.</li>
+<li><strong>En marketing</strong>: la tasa de conversión se modela con binomial; los clics y visitas por hora, con Poisson.</li>
+<li><strong>En operaciones</strong>: el pico de demanda se planifica con el percentil 95 o 99 de la distribución, no con el promedio.</li>
+<li><strong>En A/B testing</strong>: cada rama del experimento es una binomial (conversión o no) y la diferencia entre tasas se evalúa con las herramientas de la próxima lección.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Calculá con la regla del producto la probabilidad de sacar tres veces cara en tres monedas.</li>
+<li>Usá <code>binom.pmf</code> para la probabilidad de 5 éxitos en 20 intentos con p=0.25.</li>
+<li>Usá <code>poisson.cdf</code> para la probabilidad de 3 o menos eventos con tasa 5.</li>
+<li>Simulá 1000 valores de Poisson con <code>mu=5</code> y calculá su promedio.</li>
+<li>Compará en un histograma la binomial y la Poisson simuladas.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya podés hablar de incertidumbre con números en vez de con adjetivos.</p>
+<p class="lesson-end">La normal, la distribución más famosa de todas, te espera en la próxima lección.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

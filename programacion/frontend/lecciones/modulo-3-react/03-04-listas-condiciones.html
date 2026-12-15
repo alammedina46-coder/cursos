@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renderizado de listas, condiciones y keys - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Renderizado de listas, condiciones y keys</h1>
+<p class="lead">Mostrar datos es la esencia de una app: listas de productos, mensajes, usuarios. Hoy aprendes a <strong>transformar arrays en JSX con map</strong>, a mostrar u ocultar contenido con <strong>condicionales</strong> y a usar <strong>keys</strong> correctamente para que React funcione sin errores.</p>
+
+<blockquote>
+Regla mental: dentro de JSX <code>map</code> es tu bucle y los operadores <code>&amp;&amp;</code> y <code>?</code> son tus <code>if</code>. JSX no acepta sentencias, solo expresiones. Todo lo que dibujas es, en el fondo, una expresión que evalúa a un árbol de elementos.
+</blockquote>
+
+<h2>Renderizar listas con map</h2>
+<p><code>map</code> recorre un array y devuelve un array nuevo de elementos JSX. Es la forma estándar de pintar una lista:</p>
+<pre><code>const productos = [
+  { id: 1, nombre: "Teclado" },
+  { id: 2, nombre: "Mouse" },
+  { id: 3, nombre: "Monitor" },
+];
+
+function Lista() {
+  return (
+    &lt;ul&gt;
+      {productos.map((p) =&gt; (
+        &lt;li key={p.id}&gt;{p.nombre}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p>Cada elemento necesita una <code>key</code>. React la usa para identificar cada item de forma estable entre renders.</p>
+
+<h3>map devuelve un array nuevo</h3>
+<p><code>map</code> no modifica el array original: crea uno nuevo con el resultado de la función. Puedes encadenarlo con <code>filter</code> para combinar condiciones y transformaciones en una sola expresión, sin mutar los datos de origen.</p>
+
+<h3>filtros antes de mapear</h3>
+<pre><code>const disponibles = productos.filter((p) =&gt; p.stock &gt; 0);
+
+// luego:
+{disponibles.map((p) =&gt; (
+  &lt;li key={p.id}&gt;{p.nombre}&lt;/li&gt;
+))}
+</code></pre>
+
+<h2>Key única: el warning de keys duplicadas</h2>
+<p>Si dos elementos comparten la misma key, React muestra en consola: <strong>"Encountered two children with the same key"</strong>. Las listas pueden renderizarse mal (estados mezclados, elementos duplicados). La key debe ser:</p>
+<ul>
+<li><strong>Única</strong> dentro de la lista.</li>
+<li><strong>Estable</strong>: no debe cambiar entre renders.</li>
+<li>Preferiblemente un <code>id</code> del dato, no el índice.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Usar <code>key={p.id}</code> con ids repetidos genera el warning anterior. Y usar <code>key={indice}</code> al reordenar o borrar elementos provoca bugs sutiles: React puede reutilizar el estado equivocado del item eliminado.
+</div>
+
+<h3>Por qué el índice rompe las animaciones y el estado</h3>
+<p>React reutiliza un elemento cuyo <code>key</code> no cambió. Si usas índices y mueves un item, el elemento "Teclado" puede seguir asociado al estado que antes pertenecía a "Mouse". En listas con inputs o animaciones de entrada/salida, el resultado es visible: textos que se arrastran a otro lugar o estados que quedan pegados al item equivocado.</p>
+
+<h2>Condicionales con &amp;&amp; y ternarios</h2>
+<p>Dentro de JSX no puedes escribir <code>if</code>, pero sí operadores. Para mostrar algo solo si se cumple una condición, usa <code>&amp;&amp;</code>:</p>
+<pre><code>function Usuario({ nombre }) {
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Hola, {nombre}&lt;/p&gt;
+      {nombre === "admin" &amp;&amp; &lt;p&gt;Tienes permisos de administrador.&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>Si <code>nombre</code> no es "admin", el operador corta y no renderiza nada. Para dos alternativas usa el <strong>ternario</strong>:</p>
+<pre><code>function EstadoPedido({ enviado }) {
+  return (
+    &lt;p&gt;
+      {enviado ? "Tu pedido está en camino" : "Tu pedido está pendiente"}
+    &lt;/p&gt;
+  );
+}
+</code></pre>
+
+<h3>La trampa del 0 con &amp;&amp;</h3>
+<p>Con <code>cantidad &amp;&amp; ...</code>, si <code>cantidad</code> es <code>0</code>, React renderiza un <code>0</code> literal en pantalla, porque <code>0</code> es un valor falsy pero no <code>false</code> ni <code>null</code>. Corrección clásica: compara de forma explícita, por ejemplo <code>cantidad &gt; 0 &amp;&amp; ...</code>.</p>
+
+<h2>Renderizado nulo</h2>
+<p>A veces no quieres pintar nada. Puedes devolver <code>null</code> directamente:</p>
+<pre><code>function Stock({ cantidad }) {
+  if (cantidad === 0) return null;
+  return &lt;p&gt;Quedan {cantidad} unidades.&lt;/p&gt;;
+}
+</code></pre>
+
+<h3>Cuando devolver null y cuando no renderizar el componente</h3>
+<p><code>null</code> es útil para contenido condicional pequeño. Si el componente entero no tiene sentido (por ejemplo, una página sin datos de usuario), la decisión suele subir al padre: <code>usuario &amp;&amp; &lt;Perfil /&gt;</code> ni siquiera monta el hijo, lo que evita ejecutar sus hooks.</p>
+
+<h2>Listas anidadas</h2>
+<p>Los arrays pueden contener objetos que a su vez tengan listas. Mapea dos niveles: cada categoría y, dentro, sus items:</p>
+<pre><code>const categorias = [
+  { id: 1, nombre: "Teclados", modelos: ["Mecánico", "De membrana"] },
+  { id: 2, nombre: "Mouses", modelos: ["Alámbrico", "Bluetooth"] },
+];
+
+function Catalogo() {
+  return (
+    &lt;div&gt;
+      {categorias.map((c) =&gt; (
+        &lt;div key={c.id}&gt;
+          &lt;h3&gt;{c.nombre}&lt;/h3&gt;
+          &lt;ul&gt;
+            {c.modelos.map((m, i) =&gt; (
+              &lt;li key={i}&gt;{m}&lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>Aquí el índice como key interna es aceptable porque la sublista es estática y no se reordena. Aun así, si los modelos vinieran de una API con id, úsalo.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Extrae cada item a un componente propio (<code>&lt;Producto /&gt;</code>, <code>&lt;Categoria /&gt;</code>) cuando la lista se vuelva compleja. Así el <code>map</code> queda corto y cada pieza se testea y reutiliza por separado.
+</div>
+
+<h2>Estrategias de render condicional</h2>
+<table>
+<thead>
+<tr><th>Estrategia</th><th>Cuándo usarla</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>&amp;&amp;</code></td><td>Mostrar u ocultar una pieza</td><td><code>{error &amp;&amp; &lt;p&gt;Hubo un error&lt;/p&gt;}</code></td></tr>
+<tr><td>Ternario</td><td>Elegir entre dos alternativas</td><td><code>{logueado ? &lt;Perfil /&gt; : &lt;Login /&gt;}</code></td></tr>
+<tr><td><code>if</code> + <code>return</code></td><td>Decisiones tempranas de todo el componente</td><td><code>if (cargando) return &lt;Spinner /&gt;</code></td></tr>
+<tr><td><code>null</code></td><td>No pintar nada</td><td><code>if (!stock) return null</code></td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: lista de tareas con filtros</h2>
+<p>Juntamos map, filter, condiciones y keys en una app funcional:</p>
+<pre><code>const tareas = [
+  { id: 1, texto: "Configurar Vite", completada: true },
+  { id: 2, texto: "Crear componentes", completada: false },
+  { id: 3, texto: "Leer la documentación", completada: false },
+];
+
+function ListaTareas({ soloPendientes }) {
+  const visibles = soloPendientes
+    ? tareas.filter((t) =&gt; !t.completada)
+    : tareas;
+
+  return (
+    &lt;ul&gt;
+      {visibles.length === 0 ? (
+        &lt;li&gt;No hay tareas para mostrar&lt;/li&gt;
+      ) : (
+        visibles.map((t) =&gt; (
+          &lt;li key={t.id}&gt;
+            {t.texto}
+            {t.completada ? " completada" : " · pendiente"}
+          &lt;/li&gt;
+        ))
+      )}
+    &lt;/ul&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;Mis tareas&lt;/h2&gt;
+      &lt;ListaTareas soloPendientes={true} /&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>Fíjate en la doble condición: un ternario decide entre el mensaje "vacío" y la lista, y dentro de cada item otro ternario cambia el sufijo según <code>completada</code>. Eso es lo típico en producción: varias capas de condiciones anidadas, cada una pequeña.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: <strong>usar el índice del array como key en listas dinámicas</strong>. Si borras el primer elemento de una lista con keys por índice, todos los items cambian de posición, React asocia el estado al elemento equivocado y verás inputs con valores "saltados" o filas que se animan mal. La corrección: usa siempre un identificador estable del dato (<code>key={item.id}</code>). Si tu API no manda ids, genera uno al recibir los datos, pero nunca dependas del índice en listas que mutan.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En proyectos reales las listas vienen de una API y pasan por un estado global o TanStack Query. El componente suele renderizar tres estados: <strong>cargando</strong>, <strong>error</strong> y <strong>con datos</strong>, usando un <code>if (cargando) return ...</code> al inicio. Además se usa <strong>paginación o infinite scroll</strong> cuando las listas crecen: nunca se pintan miles de filas de golpe. Para listas con formularios (cada fila tiene inputs), las keys correctas son críticas, porque React asocia el estado interno de cada input a su key. Es la razón por la que en code reviews se revisa el uso de <code>key</code> con lupa.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear un array de 4 tareas con <code>id</code> y <code>texto</code>, y renderizarlas con <code>map</code> en una lista.</li>
+<li>Agregar la prop <code>key</code> con el <code>id</code> de cada tarea.</li>
+<li>Mostrar con <code>&amp;&amp;</code> un mensaje "Tarea completada" solo para las tareas con <code>completada: true</code>.</li>
+<li>Cambiar el ternario para alternar entre "Pendiente" y "Completada".</li>
+<li>Duplicar una key a propósito y leer el warning que React muestra en la consola.</li>
+<li>Agregar el filtro <code>soloPendientes</code> del ejemplo completo y comprobar el mensaje de lista vacía.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

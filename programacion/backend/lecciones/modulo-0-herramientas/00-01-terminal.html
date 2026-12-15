@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El terminal de comandos - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>El terminal de comandos</h1>
+<p class="lead">El terminal (o consola) es la herramienta más importante de un backend developer. Ahí instalas paquetes, corres tu servidor, usas Git, Docker y conectas bases de datos. Este módulo es práctico: abre tu terminal y ejecuta cada comando.</p>
+
+<h2>Qué es el terminal</h2>
+<p>El terminal es una interfaz de texto para darle órdenes al sistema operativo. En vez de hacer clic en ventanas, escribes comandos. Un comando es un programa con argumentos:</p>
+<pre><code>comando --opcion argumento</code></pre>
+
+<p>En Windows tienes varias opciones:</p>
+<ul>
+<li><strong>PowerShell</strong>: el terminal moderno de Windows (viene instalado). Úsalo como principal.</li>
+<li><strong>cmd</strong>: el terminal antiguo. Evítalo salvo que no haya otra opción.</li>
+<li><strong>Git Bash</strong>: emula la consola de Linux. Muy usado junto a Git.</li>
+<li><strong>WSL (Windows Subsystem for Linux)</strong>: una terminal Linux real dentro de Windows. Es lo que usan la mayoría de los equipos de backend en producción (los servidores son Linux).</li>
+</ul>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cuando veas código en tutoriales, si estás en Windows prefiero que lo pruebes primero en PowerShell. Si un comando es de Linux (por ejemplo, para un servidor), necesitarás WSL o Git Bash.
+</div>
+
+<h2>Navegar entre carpetas</h2>
+<p>Todo el tiempo trabajas "dentro" de una carpeta (directorio) y te mueves entre ellas.</p>
+<pre><code>pwd                     # muestra la carpeta actual
+Get-ChildItem           # lista archivos y carpetas (PowerShell)
+ls                      # lo mismo pero más corto
+cd ..                   # sube a la carpeta padre
+cd ..\..                # sube dos niveles
+cd "nombre con espacios"  # entrar a una carpeta (usa comillas)
+cd \                    # ir a la raíz del disco</code></pre>
+<p>En PowerShell, <code>Get-ChildItem</code> tiene atajos útiles:</p>
+<pre><code>ls -Force          # incluye archivos ocultos (.git, .env)
+Get-ChildItem -Recurse   # lista todo el árbol de carpetas
+Clear-Host         # o "cls": limpia la pantalla
+Ctrl+C             # cancela el comando en ejecución
+Flecha arriba      # repite el último comando (¡lo usas todo el tiempo!)
+Tab                # autocompleta nombres de archivos/carpetas</code></pre>
+
+<h2>Crear, copiar, mover y borrar archivos</h2>
+<pre><code>New-Item -ItemType Directory -Path mi-carpeta   # crear carpeta (md mi-carpeta)
+New-Item -ItemType File -Path hola.txt          # crear archivo
+Set-Content hola.txt "Hola mundo"               # escribir contenido
+Get-Content hola.txt                            # leer contenido
+Copy-Item hola.txt copia.txt                    # copiar
+Move-Item hola.txt ..\                          # mover
+Rename-Item copia.txt nuevo.txt                 # renombrar
+Remove-Item hola.txt                            # borrar (no hay papelera)</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+<code>Remove-Item</code> borra para siempre, no va a la papelera. Revisa siempre dos veces antes de borrar algo importante.
+</div>
+
+<h2>Redireccionar y encadenar</h2>
+<p>Puedes enviar la salida de un comando a un archivo o a otro comando:</p>
+<pre><code>Get-Content hola.txt | Select-String "mundo"   # buscar dentro de la salida
+Get-ChildItem > lista.txt                       # guardar la lista en un archivo
+node app.js 2>&amp;1                                # unir errores y salida normal</code></pre>
+
+<h2>Comandos útiles para backend</h2>
+<pre><code>node -v                  # versión de Node instalada
+npm -v                   # versión de npm
+python --version         # versión de Python
+git --version            # versión de Git
+docker --version         # versión de Docker
+ping google.com          # ¿hay conexión a internet?
+ipconfig                 # tu IP y configuración de red
+netstat -ano | Select-String "8080"   # ¿qué proceso usa el puerto 8080?</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip para debugging</strong>
+El error más común del backend: "el puerto ya está en uso". Cuando tu servidor no arranca con <code>EADDRINUSE</code>, encuentra el proceso con <code>netstat</code> y ciérralo con <code>Stop-Process</code>:
+<pre><code>netstat -ano | Select-String "3000"
+Stop-Process -Id 1234 -Force</code></pre>
+</div>
+
+<h2>Buenas prácticas del día a día</h2>
+<ul>
+<li><strong>No cierres el terminal a medias</strong>: si tu servidor quedó corriendo y cierras la ventana, el proceso puede seguir ocupando el puerto.</li>
+<li><strong>Aprende 10 comandos</strong> y el resto búscalo. Nadie memoriza todos los comandos; todos buscan la sintaxis cuando la olvidan.</li>
+<li><strong>Usa el autocompletado con Tab</strong> siempre: escribe menos y evitas errores.</li>
+<li><strong>Dos terminales</strong> es normal en backend: una para el servidor y otra para comandos de Git/DB.</li>
+<li><strong>Nunca pegues comandos que no entiendas</strong> de internet, sobre todo si empiezan con <code>sudo</code> o <code>rm</code>. Analízalos primero.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>cursos\programacion\backend\practica-terminal</code> desde el terminal.</li>
+<li>Entra en ella y crea un archivo <code>servidor.js</code>.</li>
+<li>Escribe en él el texto <code>console.log("hola");</code> usando <code>Set-Content</code>.</li>
+<li>Lee el archivo con <code>Get-Content</code> y verifica el texto.</li>
+<li>Renómbralo a <code>main.js</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes navegar y manipular archivos como backend developer.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deploy en Railway, Render y Vercel - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 7 · Deploy y producción</span>
+</header>
+<main class="lesson-content">
+<h1>Deploy en Railway, Render y Vercel</h1>
+<p class="lead">Puedes preparar tu app para producción todo lo que quieras, pero si no tienes dónde ponerla, nada de eso importa. En esta lección vas a publicar una API Express en plataformas como servicio (PaaS) reales, conectarla a una base de datos en la nube y aprender a hacer deploys automáticos desde GitHub.</p>
+
+<h2>¿Qué es una PaaS?</h2>
+<p>Una <strong>Plataforma como Servicio</strong> (PaaS, del inglés <em>Platform as a Service</em>) es un servicio que se encarga de la infraestructura por ti: te da un servidor, un puerto, gestión de procesos, logs y dominios gratuitos, y tú solo subes tu código. No tienes que administrar un sistema operativo, instalar Node ni configurar Nginx.</p>
+<blockquote>
+  <p><strong>PaaS</strong> es un modelo de computación en la nube en el que el proveedor entrega una plataforma lista para ejecutar tu aplicación, liberándote de administrar el hardware y el sistema operativo subyacente.</p>
+</blockquote>
+<p>En el lado opuesto está un <strong>VPS</strong> (servidor virtual privado): te dan una máquina vacía con un sistema operativo y tú instalas y administras absolutamente todo. Las PaaS son ideales para aprender y para proyectos pequeños/medianos; los VPS dan más control, pero más responsabilidad.</p>
+
+<h2>Comparativa: Railway, Render y Vercel</h2>
+<table>
+  <tr>
+    <th>Plataforma</th>
+    <th>Mejor para</th>
+    <th>Free tier</th>
+    <th>Notas</th>
+  </tr>
+  <tr>
+    <td>Railway</td>
+    <td>APIs, backends con BD propia, apps con Docker</td>
+    <td>Créditos mensuales limitados</td>
+    <td>Muy simple, deploys desde GitHub, bases de datos integradas</td>
+  </tr>
+  <tr>
+    <td>Render</td>
+    <td>APIs Express, sitios estáticos, workers</td>
+    <td>Sí (servicios se duermen tras inactividad)</td>
+    <td>Free tier lento al despertar (~50 s), muy popular en cursos</td>
+  </tr>
+  <tr>
+    <td>Vercel</td>
+    <td>Frontends y funciones serverless</td>
+    <td>Sí, muy generoso</td>
+    <td>Diseñado para Next.js/React; para Express largo te conviene serverless</td>
+  </tr>
+</table>
+<div class="callout warn"><strong class="tag">Cuidado</strong> En el free tier de Render, tu servicio se "duerme" después de unos minutos sin tráfico. La primera petición tras el sueño tarda entre 30 y 50 segundos. No es un bug: es la política del plan gratuito. Para demos está bien; para producción real contrata el plan de pago.</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real, el deploy suele ser automático: haces un <em>push</em> a la rama <code>main</code> en GitHub y, en minutos, la plataforma compila y publica la nueva versión. Los pasos conceptuales son siempre los mismos:</p>
+<ol>
+  <li>El código vive en un repositorio de GitHub.</li>
+  <li>La plataforma está conectada a ese repositorio (Webhook).</li>
+  <li>Al hacer push, la plataforma ejecuta <code>build</code> y luego <code>start</code>.</li>
+  <li>Las variables de entorno se definen en el panel, no en el código.</li>
+  <li>Si algo falla, puedes hacer rollback a una versión anterior.</li>
+</ol>
+
+<h2>Deploy de una API Express en Render (paso a paso)</h2>
+<h3>Requisitos previos</h3>
+<ul>
+  <li>Repositorio en GitHub con tu API Express y su <code>package.json</code>.</li>
+  <li>El script <code>start</code> definido y el puerto leído de <code>process.env.PORT</code> (lección anterior).</li>
+  <li>Cuenta en render.com (puedes entrar con tu cuenta de GitHub).</li>
+</ul>
+<h3>Pasos en la web</h3>
+<ol>
+  <li>En Render, entra en <em>New</em> → <em>Web Service</em>.</li>
+  <li>Conecta tu repositorio de GitHub y selecciona el proyecto.</li>
+  <li>Render detecta el lenguaje. Verifica que <em>Build Command</em> sea tu script de build y <em>Start Command</em> sea <code>npm start</code>.</li>
+  <li>En el panel de <em>Environment</em>, agrega las variables: <code>NODE_ENV=production</code>, <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, etc.</li>
+  <li>Elige el plan gratuito y crea el servicio.</li>
+  <li>Render te da un dominio tipo <code>https://tu-api.onrender.com</code>.</li>
+</ol>
+<pre><code># Render lee esto de tu package.json automáticamente
+{
+  "scripts": {
+    "build": "echo \"build no necesario\" && exit 0",
+    "start": "node server.js"
+  }
+}</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Si tu app se duerme en Render y quieres probarla rápido, haz clic en "Awake" en el dashboard, o visita el dominio y espera los segundos de arranque. Para tu mini ejercicio, ten paciencia la primera vez.</div>
+
+<h2>Deploy en Railway</h2>
+<p>Railway es aún más simple porque detecta el proyecto con <em>Deploy from GitHub repo</em> y suele configurar todo solo:</p>
+<ol>
+  <li>Entra a railway.app y crea un proyecto nuevo.</li>
+  <li>Elige <em>Deploy from GitHub repo</em> y conecta tu repositorio.</li>
+  <li>Railway detecta que es un proyecto Node y usa <code>npm start</code>.</li>
+  <li>Ve a la pestaña <em>Variables</em> de tu servicio y agrega <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, etc.</li>
+  <li>Railway te asigna un dominio tipo <code>tu-app.up.railway.app</code>.</li>
+</ol>
+<div class="callout danger"><strong class="tag">Alerta</strong> Si tu API no arranca en Railway, revisa primero los logs del servicio: el error más común es "Port not set" o "EADDRINUSE". Confirma que tu código use <code>process.env.PORT</code> y no un puerto fijo, y que el start command sea el correcto.</div>
+
+<h2>Vercel: ¿y mi Express?</h2>
+<p>Vercel brilla para frontends (React, Next.js) y funciones serverless. Para una API Express clásica puedes usar su capa serverless definiendo un archivo <code>api/index.js</code>:</p>
+<pre><code>// api/index.js
+// Vercel convierte cada archivo en /api en una función serverless
+const app = require("../server");
+
+module.exports = app;</code></pre>
+<pre><code>// vercel.json
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/index.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "api/index.js" }
+  ]
+}</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Vercel cobra por tiempo de ejecución de las funciones serverless y cada petición puede arrancar una instancia nueva. Las conexiones de base de datos se abren y cierran constantemente. No es la plataforma ideal para una API Express tradicional con conexiones persistentes; para eso prefiere Render o Railway.</div>
+
+<h2>Configurar variables de entorno en la plataforma</h2>
+<p>Las variables se definen en el panel de la plataforma, nunca en el código. En Render están en <em>Environment</em>, en Railway en la pestaña <em>Variables</em> del servicio. Todo lo que pongas ahí estará disponible en <code>process.env</code> dentro de tu app.</p>
+<pre><code># Ejemplo de variables para una API en producción
+NODE_ENV=production
+PORT=(lo asigna la plataforma, no lo pongas tú)
+DATABASE_URL=postgresql://usuario:contrasena@host:puerto/bd
+JWT_SECRET=un-secreto-largo-y-aleatorio
+CLIENT_ORIGIN=https://mifrontend.com</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Genera secretos seguros con el comando <code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code>. No reutilices contraseñas ni escribas secretos en el chat del equipo.</div>
+
+<h2>Base de datos en la nube</h2>
+<p>Tu app en producción necesita una base de datos a la que pueda acceder desde el servidor. Puedes crearla en la misma plataforma (Railway ofrece PostgreSQL y MySQL con un clic) o en un proveedor externo. La URL de conexión se la pasas a tu app como <code>DATABASE_URL</code>.</p>
+<pre><code>// db.js
+const { Pool } = require("pg");
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false } // común en DBs de la nube
+});
+
+module.exports = pool;</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> La URL de tu base de datos contiene la contraseña. Si alguna vez la pegas en un log o en un commit, rota la contraseña de inmediato. Trata la <code>DATABASE_URL</code> como el secreto más delicado de tu proyecto.</div>
+
+<h2>Redeploys automáticos al hacer push</h2>
+<p>Cuando conectas GitHub, cada push a la rama principal dispara un nuevo deploy. Así, el flujo real de trabajo es:</p>
+<pre><code># Flujo típico de un día de trabajo
+git add .
+git commit -m "feat: agregar endpoint de perfil"
+git push origin main
+# → la plataforma detecta el push y publica la nueva versión sola</code></pre>
+<p>Esto se llama <strong>deploy continuo</strong> (CD). Puedes configurar que solo se despliegue al hacer push a <code>main</code> (y no a ramas de desarrollo), lo cual se llama <em>protected branch</em>.</p>
+
+<h2>Dominios gratuitos de la plataforma</h2>
+<p>Todas estas plataformas te dan un subdominio gratuito de su dominio principal:</p>
+<ul>
+  <li>Render: <code>https://tu-proyecto.onrender.com</code></li>
+  <li>Railway: <code>https://tu-proyecto.up.railway.app</code></li>
+  <li>Vercel: <code>https://tu-proyecto.vercel.app</code></li>
+</ul>
+<p>Estos dominios ya incluyen HTTPS, así que puedes usar tu app de inmediato. Cuando quieras tu propio dominio, la siguiente lección te enseña cómo conectarlo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Publica tu API Express en Render usando tu repositorio de GitHub (plan free).</li>
+  <li>Define en el panel las variables <code>NODE_ENV</code>, <code>DATABASE_URL</code> y <code>JWT_SECRET</code>.</li>
+  <li>Verifica que <code>https://tu-api.onrender.com/health</code> responde <code>{"status":"ok"}</code>.</li>
+  <li>Haz un pequeño cambio en tu código, haz <code>git push</code> y confirma que se redespliega automáticamente.</li>
+  <li>Crea una base de datos PostgreSQL gratuita en Railway y conecta tu API a ella con la <code>DATABASE_URL</code>.</li>
+  <li>Anota la diferencia de latencia entre el primer arranque y las respuestas siguientes en el free tier.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

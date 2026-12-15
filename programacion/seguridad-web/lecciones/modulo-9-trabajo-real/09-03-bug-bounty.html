@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug bounty y divulgación responsable - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 9 · Trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Bug bounty y divulgación responsable</h1>
+<p class="lead">El bug bounty es la versión legal y remunerada del pentesting: empresas con programas públicos invitan a investigadores a probar sus sistemas, pagando por vulnerabilidades verificadas dentro de reglas claras. Es el mejor laboratorio del mundo real para un principiante: hay alcance escrito, una plataforma que media y una recompensa que demuestra que encontraste algo verdadero. Esta lección te enseña a elegir programas, escribir reportes que se paguen y moverse dentro de los límites legales con disciplina.</p>
+
+<blockquote>
+En bug bounty no gana el que más sabe, gana el que mejor reporta. Una vulnerabilidad real mal explicada se cierra como "no reproducible"; una vulnerabilidad menor bien documentada se paga y se agradece. La herramienta más importante del hunter es el reporte.
+</blockquote>
+
+<h2>Plataformas y programas</h2>
+<p>Las tres plataformas de referencia concentran la mayoría de los programas públicos: <strong>HackerOne</strong>, <strong>Bugcrowd</strong> y <strong>Intigriti</strong>. En cada una, las empresas publican un <strong>programa</strong> que define el alcance (qué dominios y apps se pueden probar), lo que está fuera, las recompensas por severidad y las reglas de conducta. Leer el programa completo antes de probar nada no es recomendación: es obligación.</p>
+<table>
+<thead>
+<tr><th>Plataforma</th><th>Característica</th><th>Para quién</th></tr>
+</thead>
+<tbody>
+<tr><td>HackerOne</td><td>Programas de grandes empresas, mucho material educativo</td><td>Perfiles variados, desde novatos</td></tr>
+<tr><td>Bugcrowd</td><td>Programas públicos y privados, manejo de disclosure</td><td>Hunters que quieren alcances amplios</td></tr>
+<tr><td>Intigriti</td><td>Fuerte en Europa, retos mensuales de XSS</td><td>Comunidad europea y retos educativos</td></tr>
+</tbody>
+</table>
+<p>Para empezar se elige un programa con las características ideales del principiante: alcance acotado (una app, no toda la empresa), sin requisito de experiencia previa, recompensas declaradas por severidad y buena reputación de la plataforma con los investigadores. Los programas "invitation only" o sin límites de alcance no son para empezar.</p>
+
+<h3>Qué define un buen programa para empezar</h3>
+<p>El programa perfecto para un primer reporte tiene cuatro señales: un alcance que se lee y se entiende en minutos (por ejemplo "solo el dominio app.ejemplo.com"), una política de divulgación clara, ejemplos de lo que se considera fuera de alcance (a menudo ataques de disponibilidad o ingeniería social) y recompensas publicadas que permitan saber qué vale cada severidad. Si el programa no publica el alcance, no se participa.</p>
+
+<h2>Cómo escribir un reporte que se pague</h2>
+<p>Un reporte de bug bounty tiene una estructura que la plataforma y el triager reconocen al instante: <strong>título, tipo de vulnerabilidad, severidad, pasos de reproducción, impacto y prueba de concepto</strong>. La prueba de concepto (PoC) es la estrella: pasos exactos con la petición y la respuesta, que un desarrollador pueda seguir en cinco minutos. Sin PoC, un hallazgo real se cierra como inválido por falta de reproducibilidad.</p>
+<pre><code># Reporte de ejemplo (resumido)
+# Titulo: Acceso a datos de otros usuarios por manipulacion de ID
+# Tipo: Insecure Direct Object Reference (IDOR)
+# Severidad: Alta
+# Pasos:
+# 1. Iniciar sesion en https://app.ejemplo.test con cuenta A
+# 2. GET https://app.ejemplo.test/api/perfil/42
+# 3. Cambiar el ID a 43: GET https://app.ejemplo.test/api/perfil/43
+# 4. La respuesta 200 devuelve el perfil del usuario 43
+# Impacto: lectura de datos personales de cualquier usuario
+# PoC adjunta: captura de la respuesta con datos del usuario 43</code></pre>
+<p>Fijate qué hace bien este reporte: el título dice qué pasa y dónde, la severidad está declarada y justificable, los pasos son reproducibles con la cuenta propia y el impacto se explica en términos de datos. Ese formato es el que paga. Un reporte con "hay un bug en la API" y sin pasos es una pregunta, no un reporte.</p>
+<table>
+<thead>
+<tr><th>Campo del reporte</th><th>Bien hecho</th><th>Mal hecho</th></tr>
+</thead>
+<tbody>
+<tr><td>Título</td><td>"IDOR en descarga de facturas"</td><td>"Bug en la web"</td></tr>
+<tr><td>Severidad</td><td>Alta, justificada por datos expuestos</td><td>Sin severidad o inflada sin razón</td></tr>
+<tr><td>Pasos</td><td>Números, cuenta propia, peticiones</td><td>"Hacé esto y se rompe"</td></tr>
+<tr><td>Impacto</td><td>"Cualquier usuario lee datos ajenos"</td><td>"Es un problema de seguridad"</td></tr>
+</tbody>
+</table>
+<p>La tabla resume la diferencia entre un reporte que el triager confirma en minutos y uno que se cierra como duplicado o no reproducible. Cada campo cumple una función: el título orienta, la severidad ordena la cola de trabajo, los pasos permiten validar y el impacto decide si vale la recompensa.</p>
+
+<h3>Errores que invaliden un reporte</h3>
+<p>Los reportes se rechazan por motivos repetidos: probar en dominio fuera del alcance, usar ataques destructivos o de disponibilidad prohibidos, probar con cuentas de otros usuarios sin autorización, y no documentar la reproducción. El más común del principiante es el alcance: encontrar algo en un subdominio que el programa no listó. Por eso el primer paso de todo es copiar el alcance a un archivo y trabajar solo ahí.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón que termina en problemas legales es el "hunter entusiasta": probar una técnica en el sitio de una empresa que no tiene programa, o probar fuera del alcance de un programa que sí lo tiene, "para ayudar". Aunque el hallazgo sea real y la intención buena, sin autorización escrita es intrusión informática, y la empresa puede denunciarlo. La corrección es estricta y no negociable: solo se prueba en el alcance publicado de un programa, se respetan las reglas de conducta al pie de la letra y, si no hay programa, se usa el canal oficial de divulgación responsable de la empresa (su security.txt o página de seguridad) para reportar de forma escrita, sin explotar nada más allá de lo necesario para demostrarlo.
+</div>
+
+<h2>Límites legales y divulgación responsable</h2>
+<p>La <strong>divulgación coordinada</strong> es el proceso de reportar una vulnerabilidad al dueño del sistema antes de hacerla pública: el investigador avisa de forma privada, da tiempo para corregir y acuerda cuándo (y si) se publica. La divulgación responsable es lo contrario a "publicar el exploit y pedir perdón": protege a los usuarios y mantiene la puerta abierta a la colaboración. El estándar para encontrar el canal es el archivo <code>security.txt</code>, que muchas empresas publican en <code>/.well-known/security.txt</code> indicando el contacto para reportes de seguridad.</p>
+<pre><code># Ejemplo del contenido de un security.txt real
+Contact: https://ejemplo.com/security-report
+Encryption: https://ejemplo.com/pgp-key.txt
+Policy: https://ejemplo.com/disclosure-policy
+Preferred-Languages: es, en</code></pre>
+<p>El <code>security.txt</code> es el anuncio formal de que la empresa recibe reportes y por qué canal. Reportar por ese canal es legítimo y respetuoso; explotar una vulnerabilidad más allá de lo estrictamente necesario para demostrarla no lo es. La línea entre demostrar y abusar se define en cada caso y se debe conservar la mínima explotación posible.</p>
+
+<h3>Las reglas que nunca se negocian</h3>
+<p>Hay conductas que invalidan cualquier buena fe: robar, modificar o borrar datos; acceder a cuentas de terceros reales; usar ataques de disponibilidad sobre servicios en producción; y hacer públicas las vulnerabilidades sin acuerdo. El investigador profesional ve el bug bounty como un trabajo con reglas, no como una cacería sin límites.</p>
+
+<h2>Ejemplo completo: del hallazgo al pago</h2>
+<p>Un flujo real y completo de un reporte en una plataforma: se elige el programa, se prueba dentro del alcance, se confirma el hallazgo en una cuenta de prueba y se envía con todos los campos. El recorrido entero se resume en el orden de las acciones, de la lectura a la confirmación.</p>
+<pre><code># 1. Leer el programa (alcance, reglas, recompensas)
+#    - Solo app.ejemplo.test (fuera de alcance: la API interna)
+# 2. Probar con cuentas de prueba propias
+# 3. Confirmar el IDOR dos veces y guardar evidencia
+# 4. Escribir el reporte con pasos y PoC
+# 5. Enviar y responder los pedidos del triager (validacion)
+# 6. Confirmado: la empresa corrige y se asigna la recompensa</code></pre>
+<p>Cada paso tiene su obstáculo típico: en el 1, la tentación de probar lo que quedó fuera; en el 3, la falta de evidencia; en el 4, un reporte sin pasos; en el 5, no responder al triager que pide detalles. El investigador que respeta los seis pasos construye reputación: cada reporte válido suma para los programas privados, que son donde están las recompensas mayores.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se empieza por programas pequeños</strong>: los primeros reportes se buscan en programas con alcance chico y recompensa modesta, para aprender el proceso sin presión; la reputación se construye con consistencia, no con un hallazgo gigante.</li>
+<li><strong>Se documenta en el momento</strong>: cada request se guarda con su respuesta mientras se prueba; reconstruir un PoC después es el error que más reportes invalida.</li>
+<li><strong>Se responde al triager</strong>: el triager es el que valida tu reporte; responder rápido a sus preguntas duplica las chances de que el reporte se confirme.</li>
+<li><strong>Se separan las cuentas</strong>: las pruebas se hacen con cuentas propias de prueba, nunca con cuentas personales reales ni con datos reales de terceros.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Entrá a una plataforma de bug bounty, abrí un programa público y copiá su alcance y sus reglas a un archivo.</li>
+<li>Señalá en ese programa dos dominios o funciones que estén fuera de alcance y explicá por qué no se prueban.</li>
+<li>Escribí un reporte de ejemplo completo (título, tipo, severidad, pasos, impacto) para el IDOR del ejemplo de la lección.</li>
+<li>Buscá el archivo <code>security.txt</code> de tres sitios que conozcas y anotá qué canal de contacto ofrece cada uno.</li>
+<li>Redactá en un párrafo tu criterio para decidir si una empresa sin programa merece un reporte por divulgación responsable, y cómo lo harías.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés la lógica profesional del bug bounty: reglas claras, reportes reproducibles y divulgación que respeta al dueño del sistema.</p>
+<p class="lesson-end">Siguiente lección: cumplimiento con ASVS, PCI-DSS y normativa, donde la seguridad se vuelve requisito legal.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

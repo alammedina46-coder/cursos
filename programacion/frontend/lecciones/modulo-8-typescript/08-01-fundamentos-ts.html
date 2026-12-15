@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de TypeScript - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 8 · TypeScript en React</span>
+</header>
+<main class="lesson-content">
+<h1>Fundamentos de TypeScript</h1>
+<p class="lead">Hasta ahora escribiste React en JavaScript. TypeScript no es un lenguaje nuevo: es JavaScript con tipos encima. En esta lección vas a aprender los conceptos básicos para empezar a tipar tu código y por qué eso atrapa errores antes de que la app corra.</p>
+
+<blockquote>Regla de oro: TypeScript no cambia cómo piensas tu app, cambia cuándo te enteras de los errores. El mismo React que ya sabes escribir funciona igual; solo que ahora una capa de seguridad te avisa antes de que el problema llegue al navegador.</blockquote>
+
+<h2>Qué es TypeScript</h2>
+<p>TypeScript es un superset de JavaScript. Todo código JavaScript válido es también TypeScript válido, pero TypeScript agrega un sistema de tipos que se comprueba en tiempo de compilación.</p>
+<p>El navegador no ejecuta TypeScript. Un compilador lo transforma a JavaScript puro y, en el proceso, valida que tus tipos sean coherentes. Los errores aparecen al escribir, no al abrir la app en el navegador.</p>
+
+<h3>Por qué nació</h3>
+<p>JavaScript creció mucho más de lo que se imaginó en sus inicios. Un script que antes ocupaba unas pocas líneas hoy son proyectos con miles de archivos, y en ese tamaño los errores por datos con forma equivocada se volvieron difíciles de rastrear. Microsoft creó TypeScript como una respuesta: conservar todo lo que JavaScript ya era, pero con herramientas que acompañen a quien escribe el código a gran escala.</p>
+
+<h3>El flujo de trabajo: escribir, compilar, ejecutar</h3>
+<p>Cuando ejecutas el compilador de TypeScript, tu código tipado se transforma en JavaScript puro que cualquier navegador entiende. Ese JavaScript compilado es exactamente lo que se sube a producción. El navegador jamás ve un tipo: ve el resultado de la compilación.</p>
+<pre><code># Compilar un archivo
+npx tsc index.ts
+# Genera index.js listo para ejecutarse</code></pre>
+
+<h2>Tipos básicos</h2>
+<p>Con anotaciones le dices a TypeScript qué tipo espera cada variable.</p>
+<pre><code>const nombre: string = "Ana";
+const edad: number = 28;
+const activo: boolean = true;
+const intereses: string[] = ["react", "typescript"];
+const puntajes: number[] = [90, 85, 95];</code></pre>
+<p>Los tipos fundamentales son string, number, boolean, arrays con tipo (string[]) y objetos con su forma definida.</p>
+
+<h3>El resto del vocabulario</h3>
+<p>Además de los primitivos, TypeScript aporta tipos que en JavaScript no existían: <code>any</code> (desactiva la comprobación), <code>unknown</code> (un valor que todavía no conoces y que hay que comprobar antes de usar) y <code>void</code> (una función que no devuelve nada). <code>unknown</code> y <code>void</code> se usan a diario; <code>any</code> es casi siempre una señal de alerta.</p>
+
+<table>
+<thead>
+<tr><th>Tipo</th><th>Qué guarda</th><th>Ejemplo de uso</th></tr>
+</thead>
+<tbody>
+<tr><td><code>string</code></td><td>Texto</td><td>Nombre, email, título de un producto</td></tr>
+<tr><td><code>number</code></td><td>Números</td><td>Precio, cantidad, edad</td></tr>
+<tr><td><code>boolean</code></td><td>Verdadero o falso</td><td>Activo, disponible, admin</td></tr>
+<tr><td><code>string[]</code></td><td>Lista de textos</td><td>Categorías, etiquetas</td></tr>
+<tr><td><code>null | undefined</code></td><td>Ausencia de valor</td><td>Stock, dato aún no cargado</td></tr>
+<tr><td><code>void</code></td><td>Sin retorno</td><td>Funciones de evento y callbacks</td></tr>
+</tbody>
+</table>
+
+<h2>Inferencia vs anotaciones</h2>
+<p>TypeScript infiere el tipo automáticamente en la mayoría de los casos. Solo hace falta anotar cuando la inferencia no es posible o cuando quieres ser explícito.</p>
+<pre><code>// Inferencia: TypeScript sabe que esto es un string
+const nombre = "Ana";
+
+// Inferencia de objetos: TS deduce la forma del objeto
+const usuario = {
+  nombre: "Ana",
+  edad: 28,
+};
+
+// Anotación explícita: necesaria en parámetros y valores ambiguos
+function saludar(nombre: string): string {
+  return `Hola, ${nombre}`;
+}</code></pre>
+
+<h3>Cuándo anotar y cuándo dejar que infiera</h3>
+<p>La regla práctica: deja que la inferencia trabaje en las variables locales y en los datos que creas sobre la marcha. Anota siempre los límites de tu código: parámetros de funciones, props de componentes y valores de retorno de servicios. Esos puntos son las puertas por donde entran los datos, y ahí quieres que el compilador esté atento.</p>
+
+<h2>interface y type</h2>
+<p>Para describir la forma de un objeto se usan interface y type. Ambos cumplen funciones parecidas; la interfaz es la opción más común en React.</p>
+<pre><code>interface Usuario {
+  id: number;
+  nombre: string;
+  email: string;
+  admin?: boolean;
+}
+
+type Configuracion = {
+  tema: "claro" | "oscuro";
+  idioma: string;
+};</code></pre>
+<p>El signo de interrogación marca una propiedad opcional: puede existir o no. type también sirve para crear alias de tipos simples, algo que interface no hace.</p>
+
+<h3>Extender y combinar</h3>
+<p>Las interfaces se extienden con <code>extends</code> para sumar propiedades sin repetirlas. Los type se combinan con <code>&amp;</code>, la intersección. Ambos caminos llegan a resultados parecidos, pero en React la convención dominante es interface para las props y los estados.</p>
+<pre><code>interface UsuarioBasico {
+  id: number;
+  email: string;
+}
+
+interface UsuarioAdmin extends UsuarioBasico {
+  permisos: string[];
+}</code></pre>
+
+<h2>Union types</h2>
+<p>Una unión de tipos indica que un valor puede ser de varios tipos. Es una de las herramientas más poderosas del lenguaje.</p>
+<pre><code>type Estado = "pendiente" | "enviado" | "entregado";
+type Id = number | string;
+
+function buscarPorId(id: Id) {
+  // id puede ser un número o un string
+  console.log(id);
+}</code></pre>
+<p>Con las uniones puedes restringir opciones a una lista concreta (como el estado de un pedido) o aceptar varias formas para un mismo dato.</p>
+
+<h3>El poder de los literales</h3>
+<p>Cuando escribes strings literales en una unión, TypeScript se convierte en un corrector del propio dominio de tu app: escribir <code>"pendiente "</code> con un espacio o <code>"Pendiente"</code> con mayúscula es un error que el compilador marca antes de correr. Ese tipo de bug era imposible de detectar en JavaScript sin pruebas.</p>
+
+<h3>Narrowing: convertir una unión en algo seguro</h3>
+<p>Cuando un valor es una unión, TypeScript reduce el tipo según la comprobación que hagas. A ese mecanismo se lo llama narrowing.</p>
+<pre><code>function imprimirId(id: Id) {
+  if (typeof id === "string") {
+    // Aquí id es string
+    return id.toUpperCase();
+  }
+  // Aquí id es number
+  return id.toFixed(0);
+}</code></pre>
+
+<h2>Por qué atrapa errores antes de correr</h2>
+<p>El compilador revisa tu código y marca incoherencias sin necesidad de ejecutar nada. Errores clásicos que TypeScript detecta:</p>
+<ul>
+<li>Usar una propiedad que no existe en el objeto.</li>
+<li>Pasar un string donde se espera un número.</li>
+<li>Llamar a una función que puede ser undefined.</li>
+<li>Cambiar la forma de un objeto entre funciones sin avisar.</li>
+</ul>
+<p>Esto es especialmente valioso en equipos: si alguien cambia la forma de un objeto, el compilador señala todos los lugares que hay que actualizar.</p>
+
+<h3>El costo de enterarse tarde</h3>
+<p>Un error de tipos en JavaScript muchas veces se descubre recién en la pantalla de un usuario real: pasó por el editor, por una revisión de código y por el deploy sin que nadie lo viera. Con TypeScript, el mismo problema se detecta en el primer segundo de escritura. Eso ahorra tiempo de todo el equipo y evita que el error llegue a producción.</p>
+
+<h2>Ejemplo completo: tipar una ficha de producto</h2>
+<p>Vamos a juntar lo aprendido en un caso pequeño pero real: describir un producto, calcular su precio con IVA y guardar el resultado.</p>
+<pre><code>interface Producto {
+  id: number;
+  titulo: string;
+  precio: number;
+  categoria: "ropa" | "electronica" | "libros";
+  stock?: number;
+}
+
+function precioConIva(producto: Producto, iva = 21): number {
+  return producto.precio * (1 + iva / 100);
+}
+
+const camiseta: Producto = {
+  id: 1,
+  titulo: "Camiseta de algodón",
+  precio: 19.9,
+  categoria: "ropa",
+};
+
+console.log(precioConIva(camiseta)); // 24.079</code></pre>
+<p>Todo está tipado: la categoría no puede ser un valor inventado, el stock puede faltar y la función solo acepta un Producto real. El compilador acompaña cada decisión y te avisa si te equivocas al instante.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En una empresa el tipado no es una tarea aparte: es parte de escribir código. Los equipos mantienen archivos de tipos de dominio, por ejemplo <code>types/productos.ts</code>, que comparten todos los componentes y servicios. Cuando el backend cambia un campo, se ajusta ese archivo y el compilador recorre solo toda la app mostrando cada lugar afectado. Ese flujo, imposible en JavaScript puro, es el día a día del frontend con TypeScript.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> En este curso aprendiste React en JavaScript. TypeScript es una capa que se suma encima: los componentes, hooks y JSX que ya sabes escribir funcionan igual, solo que ahora con tipos declarados.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> TypeScript no evita todos los errores: los tipos no existen en el navegador y no protegen contra errores en tiempo de ejecución. Es una herramienta de revisión, no una garantía absoluta.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón más común al empezar es tipar todo como <code>any</code> para "no pelear con el compilador". Eso apaga la comprobación justo donde más valor tiene. Ejemplo: una función <code>buscar(id: any)</code> acepta cualquier cosa y el error de tipos vuelve a ser un error silencioso de JavaScript. La corrección es reemplazar <code>any</code> por el tipo concreto (<code>string | number</code>) o por <code>unknown</code> si todavía no sabes qué llega.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Declara variables tipadas para nombre, edad y una lista de productos.</li>
+<li>Crea una interfaz Producto con id, titulo, precio y una propiedad opcional.</li>
+<li>Define una unión de tipos para el estado de un pedido.</li>
+<li>Escribe una función tipada que reciba un Producto y devuelva su precio con IVA.</li>
+<li>Prueba pasarle un valor incorrecto y observa el error del compilador.</li>
+</ol>
+<p class="lesson-end">Con los tipos básicos dominados, ya puedes tipar tus primeros componentes React.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

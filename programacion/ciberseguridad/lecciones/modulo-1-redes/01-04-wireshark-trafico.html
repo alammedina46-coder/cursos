@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis de tráfico con Wireshark - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>Análisis de tráfico con Wireshark</h1>
+<p class="lead">Wireshark es la herramienta que convierte el tráfico invisible de una red en datos que podés leer y entender. Un analista pasa horas mirando capturas: buscando una conexión rara, confirmando un ataque o reconstruyendo qué pasó en un incidente. Esta lección te enseña a capturar con criterio, a filtrar con precisión y a leer una conversación como quien lee un expediente.</p>
+
+<blockquote>
+La diferencia entre un principiante y un analista no está en abrir Wireshark, sino en qué pregunta hace antes de capturar. Sin filtros y sin hipótesis, una captura es solo ruido.
+</blockquote>
+
+<h2>Capturar con cabeza: interfaz, filtros y límites</h2>
+<p>Lo primero es elegir bien la <strong>interfaz</strong> a capturar: la red correcta, no todas. Después hay que distinguir dos tipos de filtros que parecen iguales pero son distintos. El <strong>filtro de captura</strong> se aplica antes de capturar y descarta lo que no querés guardar. El <strong>filtro de visualización</strong> se aplica sobre la captura ya hecha y solo oculta paquetes, sin borrarlos. Confundirlos es uno de los errores más comunes.</p>
+<table>
+<thead>
+<tr><th>Tipo de filtro</th><th>Cuándo se aplica</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Captura</td><td>Antes de capturar</td><td><code>tcp port 80</code></td></tr>
+<tr><td>Visualización</td><td>Después, sobre la captura</td><td><code>tcp.port == 80</code></td></tr>
+<tr><td>Visualización</td><td>Sobre la captura</td><td><code>http.request.method == "POST"</code></td></tr>
+</tbody>
+</table>
+
+<h3>Filtros de visualización que usás todos los días</h3>
+<p>La sintaxis de los filtros de visualización se basa en campos de protocolo con operadores. Con unos pocos patrones resolvés la mayoría de las consultas de un SOC.</p>
+<table>
+<thead>
+<tr><th>Filtro</th><th>Qué muestra</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ip.addr == 192.168.1.10</code></td><td>Tráfico hacia o desde esa IP</td></tr>
+<tr><td><code>tcp.port == 443</code></td><td>Tráfico TCP en el puerto 443</td></tr>
+<tr><td><code>dns.qry.name contains "malicioso"</code></td><td>Consultas DNS con esa cadena</td></tr>
+<tr><td><code>http.request</code></td><td>Todos los requests HTTP</td></tr>
+<tr><td><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code></td><td>SYNs sin ACK: posible escaneo</td></tr>
+</tbody>
+</table>
+
+<h3>Operadores y combinaciones útiles</h3>
+<p>Los filtros se combinan con <code>and</code>, <code>or</code> y <code>not</code>, y se agrupan con paréntesis. Un filtro bien armado puede responder en un segundo una pregunta que a ojo tomaría horas: por ejemplo, aislar el tráfico de un equipo hacia un puerto concreto durante un rango de tiempo.</p>
+<pre><code># Combinar IP y puerto
+ip.addr == 10.0.0.5 and tcp.port == 3389
+
+# Excluir el tráfico propio de la captura
+tcp.port == 443 and not ip.src == 192.168.1.10
+
+# Buscar una conversación completa entre dos IPs
+ip.addr == 10.0.0.5 and ip.addr == 10.0.0.200
+
+# Ver solo respuestas del servidor HTTP (código 500)
+http.response.code == 500</code></pre>
+<p>El detalle técnico que marca la diferencia: en Wireshark, un filtro de visualización es la mejor herramienta para pivotar. Si ves un paquete interesante, usás "Apply as Filter" para seguir solo ese flujo, después "Follow Stream" para ver la conversación, y así vas del detalle al contexto sin perderte.</p>
+
+<h3>Wireshark en la terminal: tshark</h3>
+<p>En servidores sin interfaz gráfica se usa <strong>tshark</strong>, la versión de línea de comandos de Wireshark. Aplica los mismos filtros y sirve para automatizar análisis: leer una captura, extraer estadísticas y filtrar sin abrir una ventana. Un analista de SOC automatiza rutinas con tshark para procesar decenas de pcap sin esfuerzo manual.</p>
+<pre><code># Ver los paquetes de una captura con filtro
+tshark -r captura.pcap -Y "tcp.port == 8080"
+
+# Listar las conversaciones principales de una captura
+tshark -r captura.pcap -z conv,tcp
+
+# Resumen de protocolos presentes
+tshark -r captura.pcap -z io,phs
+
+# Exportar objetos HTTP de una captura
+tshark -r captura.pcap --export-objects http,salida/</code></pre>
+<p>El <code>-z conv,tcp</code> responde "quién habla con quién" y el <code>io,phs</code> da la jerarquía de protocolos: son los mismos reportes del menú de estadísticas pero en texto, listos para pegar en un informe o procesar en un script.</p>
+
+<h2>Seguir la conversación y reconstruir el contenido</h2>
+<p>Wireshark arma las conversaciones entre dos direcciones (IP y puerto de origen y destino). La vista <strong>Follow TCP Stream</strong> junta todos los paquetes de una conversación y te muestra el diálogo completo en orden, como si leyeras el chat entre dos máquinas. Es la forma más rápida de ver qué se intercambió realmente, por ejemplo un login HTTP en claro.</p>
+<pre><code># Lo que ves al seguir un stream TCP de un login HTTP en claro
+GET /login HTTP/1.1
+Host: 127.0.0.1:8080
+User-Agent: Mozilla/5.0
+
+username=admin&amp;password=secreto123</code></pre>
+<p>Ese stream es evidencia directa: en una captura de una red comprometida, ver credenciales viajando en claro es un hallazgo crítico para el informe.</p>
+
+<h3>Conversaciones, estadísticas y endpoints</h3>
+<p>El menú de estadísticas de Wireshark te da una visión macro sin leer paquete por paquete: <strong>Conversations</strong> muestra quién habla más con quién, <strong>Endpoints</strong> lista todas las direcciones IP/MAC presentes, y <strong>Protocol Hierarchy</strong> muestra el peso de cada protocolo en la captura. Cuando recibís una captura de varios gigas, arrancás por ahí, no por el primer paquete.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Ante una captura enorme, el orden profesional es: primero Protocol Hierarchy (¿qué protocolos hay?), después Endpoints (¿quiénes participan?), después Conversations (¿quién habla con quién y cuánto?) y recién ahí los filtros puntuales. Ese descarte de lo general a lo particular evita perderse.
+</div>
+
+<h2>Leer señales de ataque en una captura</h2>
+<p>Con los filtros correctos, una captura deja de ser ruido y se vuelve un expediente. Un volumen alto de <code>SYN</code> sin completar es candidato a SYN flood. Una ráfaga de consultas <code>DNS</code> a un mismo dominio recién registrado sugiere C2 o exfiltración. Peticiones <code>GET</code> con parámetros de SQL o scripts pueden indicar inyección. El filtro es tu lupa: sabés lo que buscás y lo encontrás en segundos.</p>
+<table>
+<thead>
+<tr><th>Señal en la captura</th><th>Filtro sugerido</th><th>Qué sugiere</th></tr>
+</thead>
+<tbody>
+<tr><td>Ráfaga de SYN sin respuesta</td><td><code>tcp.flags.syn == 1 and tcp.flags.ack == 0</code></td><td>Escaneo o SYN flood</td></tr>
+<tr><td>Muchas consultas a un dominio</td><td><code>dns.qry.name contains "sospechoso"</code></td><td>Posible C2 o tunneling</td></tr>
+<tr><td>Login HTTP en claro</td><td><code>http.request.method == "POST"</code></td><td>Credenciales expuestas</td></tr>
+<tr><td>Paquetes de tamaño raro y sostenido</td><td><code>frame.len &gt; 1000</code></td><td>Transferencia de archivos o exfiltración</td></tr>
+<tr><td>Tráfico a puertos no habituales</td><td><code>tcp.port &gt; 49152</code></td><td>Backdoor o shell reverso</td></tr>
+</tbody>
+</table>
+<p>La clave está en la correlación: un solo SYN no es un ataque, y una consulta DNS rara puede ser un falso positivo. Los analistas juntan varias señales antes de llamar la atención de un incidente, y siempre cierran la cadena con el contenido del stream.</p>
+
+<h3>Exportar objetos y guardar evidencia</h3>
+<p>Wireshark permite <strong>exportar objetos HTTP</strong> (File &gt; Export Objects &gt; HTTP): extrae los archivos que viajaron en la captura (imágenes, scripts, binarios) sin tocar la red. Es una de las funciones más usadas en análisis de malware: una captura de una página comprometida deja a la vista el script malicioso que se descargó. Después, esos objetos se hashean y se cruzan con bases de malware.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Wireshark con privilegios captura tráfico de toda la red, incluidas conversaciones que no son tuyas: correos, logins, mensajes de otros usuarios. Capturar en una red que no autorizás es ilegal y, en una empresa, causa de despido. La regla es simple: capturás solo donde tenés permiso (tu propio equipo, tu laboratorio, o con autorización explícita del dueño de la red).
+</div>
+
+<h2>Ejemplo completo: captura y análisis de un login local</h2>
+<p>Este flujo levanta una captura local, genera tráfico HTTP contra un servicio propio y después lo analiza. Todo corre en 127.0.0.1 o en tu laboratorio aislado.</p>
+<pre><code># 1. Capturar solo HTTP local durante 15 segundos y guardarla
+sudo tcpdump -i lo -w login.pcap "tcp port 8080" -c 100
+
+# 2. Mientras captura, generar tráfico contra tu servicio local
+curl -s -X POST http://127.0.0.1:8080/login \
+  -d "username=admin&amp;password=prueba123" -o /dev/null
+
+# 3. Abrir la captura en Wireshark (modo gráfico)
+wireshark login.pcap
+
+# 4. Ver la conversación y leer el stream
+# Filtro: tcp.port == 8080
+# Click derecho en un paquete HTTP -&gt; Follow TCP Stream
+
+# 5. Confirmar si hay credenciales en claro (deberían estar visibles)
+grep -a "password" login.pcap</code></pre>
+<p>El paso 5 es la prueba de fuego: si las credenciales aparecen en un <code>grep</code> sobre el archivo pcap, cualquier persona en la red podría haberlas leído igual que vos.</p>
+
+<h3>Colores y decodificación: los detalles que no se ven</h3>
+<p>Wireshark colorea los paquetes según su tipo: rojo para problemas (como retransmisiones o RST), gris para TCP normal y verde para HTTP en claro. Los colores no son decorativos: una captura con mucho rojo está llena de errores o de actividad anómala. Otro detalle clave es la <strong>decodificación</strong>: si un servicio corre en un puerto no estándar, Wireshark no sabe qué protocolo es y lo muestra como "Data". Con <strong>Decode As</strong> podés decirle "todo lo que venga por el puerto 8080, decodificalo como HTTP" y el tráfico vuelve a ser legible. Esa técnica resuelve muchos análisis de servicios en puertos raros.</p>
+<pre><code># Decodificar en tshark (equivalente a Decode As de la interfaz)
+# Tratar el puerto 8443 como SSL/TLS
+tshark -r captura.pcap -d tcp.port==8443,ssl -Y "ssl"
+
+# Tratar el puerto 8080 como HTTP
+tshark -r captura.pcap -d tcp.port==8080,http -Y "http"</code></pre>
+<p>La regla práctica: nunca asumas que un puerto define el protocolo. Decodificá y verificá el contenido; muchas veces el servicio "raro" de una captura es un protocolo conocido en un puerto inesperado.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se captura con un objetivo y un límite</strong>: nunca se deja Wireshark capturando toda la noche sin filtros; se define qué interfaz, qué tráfico y por cuánto tiempo, para acotar el ruido y el espacio.</li>
+<li><strong>Se usan filtros antes que el ojo</strong>: las consultas de un SOC se resuelven con filtros de visualización, no recorriendo paquetes de a uno.</li>
+<li><strong>Se reconstruyen los streams</strong>: seguir la conversación completa de un login, un descarga o una sesión sospechosa es el estándar para entender qué pasó.</li>
+<li><strong>Se preserva la evidencia</strong>: el pcap se guarda con su hash y su línea de tiempo porque puede ser evidencia legal en un incidente.</li>
+<li><strong>Se validan los hallazgos</strong>: una alerta se confirma con la captura; sin pcap, una sospecha no llega al reporte.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es capturar "todo por las dudas" y después no saber qué hacer con el archivo, o peor, capturar en una red ajena para practicar. La corrección: capturá siempre acotado (interfaz, filtro y tiempo), definí la pregunta antes de arrancar y practicá exclusivamente sobre tu propio tráfico o tu laboratorio aislado. Una captura mal hecha no sirve de evidencia y un pcap de otra red es un delito.
+</div>
+
+<h2>El flujo de análisis de un incidente con pcap</h2>
+<p>Cuando llega un aviso de actividad sospechosa y el único material es una captura, el analista sigue un orden fijo que esta lección te dio pieza por pieza: primero se abre la captura y se mira la <strong>jerarquía de protocolos</strong> para saber qué hay; después los <strong>endpoints</strong> y las <strong>conversaciones</strong> para identificar a los actores; y recién entonces se aplican filtros puntuales sobre la IP o el puerto sospechoso y se <strong>sigue el stream</strong> para leer el contenido. Cada fase descarta ruido y deja más visible lo que importa.</p>
+<pre><code># Rutina de análisis en tshark (mismo orden que en la interfaz gráfica)
+# 1. ¿Qué protocolos hay?
+tshark -r captura.pcap -z io,phs -q
+
+# 2. ¿Quiénes participan?
+tshark -r captura.pcap -z endpoints,ip -q
+
+# 3. ¿Quién habla con quién?
+tshark -r captura.pcap -z conv,tcp -q
+
+# 4. Filtrar el tráfico sospechoso
+tshark -r captura.pcap -Y "ip.addr == 192.168.1.50"</code></pre>
+<p>Ese orden de cuatro pasos es el mismo que aparece en los reportes de incidentes bien hechos: se describe qué había, quién hablaba, y después la evidencia puntual. Memoralo como el <strong>flujo de la pirámide</strong>: de lo general a lo particular, siempre.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Capturá con tcpdump o Wireshark una conexión a tu propio servidor local y guardala en un archivo pcap.</li>
+<li>En Wireshark, aplicá <code>tcp.port == 8080</code> y describí cuántos paquetes quedan visibles y cuáles son los de la conversación.</li>
+<li>Seguí el stream TCP del login y anotá si las credenciales viajan en claro o cifradas.</li>
+<li>Generá tráfico a un sitio HTTPS y capturalo; confirmá que el contenido del stream ya no es legible.</li>
+<li>Usá Protocol Hierarchy y Conversations para resumir, en dos o tres líneas, qué contiene tu captura.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya leés una captura como expediente: la habilidad que define al analista de tráfico de red.</p>
+<p class="lesson-end">Siguiente lección: Firewalls y segmentación de red.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

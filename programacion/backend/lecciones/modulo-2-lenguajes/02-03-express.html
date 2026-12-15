@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Express: routing y middlewares - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>Express: routing y middlewares</h1>
+<p class="lead">Express es el framework de Node.js más usado de la historia. Todo lo que hiciste a mano en la lección anterior —parsear JSON, leer params, enrutar— Express lo resuelve con una línea. Pero su verdadera fuerza está en los middlewares: la idea que estructura toda API profesional.</p>
+
+<h2>Instalar Express</h2>
+<p>Primero inicializamos un proyecto y agregamos la dependencia:</p>
+<pre><code>npm init -y
+npm install express
+</code></pre>
+<p>Esto crea <code>package.json</code> (la "ficha" del proyecto) e instala Express en <code>node_modules</code>.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El comando <code>npm install</code> crea un archivo <code>package-lock.json</code> que fija las versiones exactas. Sube ese archivo al repositorio: garantiza que todos los desarrolladores usen las mismas versiones.</div>
+
+<h2>Tu primera app de Express</h2>
+<pre><code>// index.js
+const express = require("express");
+
+const app = express();
+const PUERTO = 3000;
+
+app.get("/", (req, res) =&gt; {
+  res.send("Hola desde Express");
+});
+
+app.listen(PUERTO, () =&gt; {
+  console.log(`API escuchando en http://localhost:${PUERTO}`);
+});
+</code></pre>
+
+<p>Ejecuta con <code>node index.js</code> y abre <code>http://localhost:3000</code>.</p>
+
+<p>Lo esencial:</p>
+<ul>
+<li><code>app</code> es la aplicación. Registramos rutas y middlewares sobre ella.</li>
+<li><code>app.get("/", callback)</code>: si llega un GET a <code>/</code>, se ejecuta el callback.</li>
+<li><code>res.send(...)</code>: envía la respuesta (texto, HTML o JSON).</li>
+<li><code>app.listen(PUERTO, cb)</code>: levanta el servidor.</li>
+</ul>
+
+<h2>Los métodos de ruta</h2>
+<p>Express tiene un método por cada verbo HTTP:</p>
+<pre><code>app.get("/tareas", (req, res) =&gt; { /* listar */ });
+app.post("/tareas", (req, res) =&gt; { /* crear */ });
+app.put("/tareas/:id", (req, res) =&gt; { /* reemplazar */ });
+app.patch("/tareas/:id", (req, res) =&gt; { /* actualizar parcial */ });
+app.delete("/tareas/:id", (req, res) =&gt; { /* eliminar */ });
+</code></pre>
+
+<p>Cada ruta recibe el objeto <code>req</code> (petición) y <code>res</code> (respuesta), y hace su trabajo.</p>
+
+<h2>req.params, req.query y req.body</h2>
+<p>Los tres lugares donde el cliente puede enviar datos:</p>
+
+<pre><code>// PARAMS: valores de la ruta → /tareas/7
+app.get("/tareas/:id", (req, res) =&gt; {
+  const id = Number(req.params.id);
+  res.json({ recibido: id });
+});
+
+// QUERY: parámetros después de ? → /tareas?estado=pendiente
+app.get("/tareas", (req, res) =&gt; {
+  const estado = req.query.estado;
+  res.json({ filtro: estado || "todos" });
+});
+
+// BODY: el cuerpo de la petición (requiere express.json())
+app.post("/tareas", (req, res) =&gt; {
+  res.json({ datos_recibidos: req.body });
+});
+</code></pre>
+
+<p>Observa:</p>
+<ul>
+<li><code>req.params</code> siempre son <strong>strings</strong>; conviene convertirlos con <code>Number()</code>.</li>
+<li><code>req.query</code> son strings (o arreglos si repetís el parámetro).</li>
+<li><code>req.body</code> es el JSON ya parseado, gracias al middleware <code>express.json()</code>.</li>
+</ul>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El cuerpo <code>req.body</code> NO existe por defecto. Si no agregas <code>app.use(express.json())</code>, <code>req.body</code> será <code>undefined</code> y tu código fallará. Es el clásico "me llega todo vacío" de los principiantes.</div>
+
+<h2>Middleware: la columna vertebral de Express</h2>
+<blockquote>
+<p>Un middleware es una función que se ejecuta en medio del camino de la petición: puede leerla, modificarla, dejarla pasar o responder directamente. Express es, literalmente, una cinta transportadora de middlewares.</p>
+</blockquote>
+
+<p>La firma de un middleware:</p>
+<pre><code>function miMiddleware(req, res, next) {
+  // hacer algo con req o res
+  next(); // pasar al siguiente middleware/ruta
+}
+</code></pre>
+
+<p>Los tres caminos posibles:</p>
+<ul>
+<li><code>next()</code>: continuar con el siguiente middleware o ruta.</li>
+<li><code>next(error)</code>: saltar directo al manejador de errores.</li>
+<li>responder (<code>res.json</code>, <code>res.send</code>...): detener el flujo.</li>
+</ul>
+
+<h3>Ejemplo: un logger casero</h3>
+<pre><code>function logger(req, res, next) {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  next(); // deja pasar a lo que sigue
+}
+
+app.use(logger); // se aplica a TODAS las peticiones
+</code></pre>
+
+<h3>El orden de los middlewares importa</h3>
+<p>Express ejecuta los middlewares <strong>en el orden en que los registras</strong>:</p>
+<pre><code>app.use(express.json());   // 1. parsear el cuerpo
+app.use(logger);           // 2. loguear
+app.use(autenticar);       // 3. validar token
+app.get("/tareas", listarTareas); // 4. recién aquí la ruta
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Si registras el middleware de autenticación después de las rutas, las rutas no quedan protegidas. Y si <code>express.json()</code> va después de una ruta POST, esa ruta ve <code>req.body</code> como <code>undefined</code>.</div>
+
+<h3>Middleware de autenticación</h3>
+<p>Un ejemplo realista y sencillo (sin librerías, solo para entender la idea):</p>
+<pre><code>function autenticar(req, res, next) {
+  const autorizacion = req.headers.authorization;
+
+  if (!autorizacion || !autorizacion.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "token_faltante" });
+  }
+
+  const token = autorizacion.slice("Bearer ".length);
+
+  if (token !== "secreto-demo") {
+    return res.status(401).json({ error: "token_invalido" });
+  }
+
+  req.usuario = { id: 42, nombre: "Ana" }; // datos del usuario autenticado
+  next();
+}
+
+// Proteger solo ciertas rutas:
+app.get("/tareas", autenticar, (req, res) =&gt; {
+  res.json({ usuario: req.usuario, tareas: [] });
+});
+</code></pre>
+
+<p>Mira cómo el middleware <strong>agrega datos a <code>req</code></strong> (<code>req.usuario</code>) para que la ruta los use. Eso es un patrón fundamental: los middlewares preparan el terreno.</p>
+
+<h2>Middleware de errores</h2>
+<p>El middleware de errores tiene <strong>cuatro parámetros</strong> (sí, cuatro: Express lo distingue por la firma):</p>
+
+<pre><code>app.use((error, req, res, next) =&gt; {
+  console.error("Error:", error.message);
+
+  res.status(500).json({
+    error: "error_interno",
+    mensaje: "Algo salió mal en el servidor"
+  });
+});
+</code></pre>
+
+<p>Debe registrarse <strong>al final</strong>, después de todas las rutas. Si una ruta hace <code>next(error)</code>, Express salta todas las rutas y llega acá:</p>
+
+<pre><code>app.get("/tareas/:id", async (req, res, next) =&gt; {
+  try {
+    const tarea = await buscarTarea(req.params.id);
+    if (!tarea) {
+      return res.status(404).json({ error: "tarea_no_encontrada" });
+    }
+    res.json(tarea);
+  } catch (error) {
+    next(error); // va al manejador de errores
+  }
+});
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Ese patrón try/catch + <code>next(error)</code> se repite en cada ruta asíncrona. En el trabajo real verás utilidades que lo envuelven automáticamente. Por ahora, escribirlo explícito te enseña el mecanismo.</div>
+
+<h2>Rutas 404: las que no existen</h2>
+<p>Después de todas tus rutas, agregas el "atrapa todo":</p>
+<pre><code>// Después de TODAS las rutas válidas
+app.use((req, res) =&gt; {
+  res.status(404).json({
+    error: "ruta_no_encontrada",
+    mensaje: `No existe ${req.method} ${req.url}`
+  });
+});
+</code></pre>
+
+<p>Como Express recorre los middlewares en orden, si ninguna ruta respondió, esta función captura la petición y responde el 404.</p>
+
+<h2>Ejemplo completo: una mini API de tareas</h2>
+<p>Pongamos todo junto. Vamos a construir una API de tareas con un arreglo en memoria (sin base de datos todavía):</p>
+
+<pre><code>// app.js
+const express = require("express");
+
+const app = express();
+app.use(express.json());
+
+// "Base de datos" en memoria
+let tareas = [
+  { id: 1, titulo: "Aprender Express", completada: false },
+  { id: 2, titulo: "Practicar middlewares", completada: true }
+];
+let siguienteId = 3;
+
+// GET /tareas — listar (con filtro opcional por estado)
+app.get("/tareas", (req, res) =&gt; {
+  const { completada } = req.query;
+  if (completada !== undefined) {
+    const filtro = completada === "true";
+    return res.json(tareas.filter((t) =&gt; t.completada === filtro));
+  }
+  res.json(tareas);
+});
+
+// GET /tareas/:id — obtener una
+app.get("/tareas/:id", (req, res) =&gt; {
+  const tarea = tareas.find((t) =&gt; t.id === Number(req.params.id));
+  if (!tarea) {
+    return res.status(404).json({ error: "tarea_no_encontrada" });
+  }
+  res.json(tarea);
+});
+
+// POST /tareas — crear
+app.post("/tareas", (req, res) =&gt; {
+  const { titulo } = req.body;
+  if (!titulo || typeof titulo !== "string") {
+    return res.status(422).json({ error: "titulo_invalido" });
+  }
+  const nueva = { id: siguienteId++, titulo, completada: false };
+  tareas.push(nueva);
+  res.status(201).json(nueva);
+});
+
+// PATCH /tareas/:id — actualizar parcial
+app.patch("/tareas/:id", (req, res) =&gt; {
+  const tarea = tareas.find((t) =&gt; t.id === Number(req.params.id));
+  if (!tarea) {
+    return res.status(404).json({ error: "tarea_no_encontrada" });
+  }
+  if (req.body.titulo !== undefined) tarea.titulo = req.body.titulo;
+  if (req.body.completada !== undefined) tarea.completada = req.body.completada;
+  res.json(tarea);
+});
+
+// DELETE /tareas/:id — eliminar
+app.delete("/tareas/:id", (req, res) =&gt; {
+  const antes = tareas.length;
+  tareas = tareas.filter((t) =&gt; t.id !== Number(req.params.id));
+  if (tareas.length === antes) {
+    return res.status(404).json({ error: "tarea_no_encontrada" });
+  }
+  res.status(204).end();
+});
+
+// 404 global
+app.use((req, res) =&gt; {
+  res.status(404).json({ error: "ruta_no_encontrada" });
+});
+
+// Manejo de errores
+app.use((error, req, res, next) =&gt; {
+  console.error(error);
+  res.status(500).json({ error: "error_interno" });
+});
+
+app.listen(3000, () =&gt; {
+  console.log("API de tareas en http://localhost:3000");
+});
+</code></pre>
+
+<p>Prueba la API completa:</p>
+<pre><code>curl http://localhost:3000/tareas
+curl http://localhost:3000/tareas/1
+curl -X POST http://localhost:3000/tareas ^
+  -H "Content-Type: application/json" ^
+  -d "{\"titulo\":\"Subir a producción\"}"
+curl -X PATCH http://localhost:3000/tareas/2 ^
+  -H "Content-Type: application/json" ^
+  -d "{\"completada\":false}"
+curl -X DELETE http://localhost:3000/tareas/3
+</code></pre>
+
+<p>Fíjate en las buenas prácticas aplicadas:</p>
+<ul>
+<li>Validamos la entrada (<code>titulo_invalido</code> → 422).</li>
+<li>Devolvemos <code>201</code> al crear y <code>204</code> al borrar.</li>
+<li>Los recursos inexistentes dan <code>404</code>.</li>
+<li>Existe 404 global y manejador de errores al final.</li>
+</ul>
+
+<h2>Buenas prácticas de Express</h2>
+<ul>
+<li><strong>No pongas todo en index.js:</strong> separa rutas, controladores, middlewares y servicios (lo veremos a fondo en la próxima lección).</li>
+<li><strong>Validar siempre el cuerpo y los params:</strong> nunca confíes en la entrada del cliente.</li>
+<li><strong>Usar los status codes correctos:</strong> 201 para crear, 204 para borrar, 422 para validación, 404 para inexistentes.</li>
+<li><strong>Responder siempre JSON con un formato coherente:</strong> incluyendo los errores.</li>
+<li><strong>Mantener los controladores delgados:</strong> que deleguen la lógica a servicios.</li>
+<li><strong>Proteger las rutas sensibles con middlewares:</strong> y registrar el middleware antes de las rutas.</li>
+</ul>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Olvidar <code>express.json()</code>:</strong> <code>req.body</code> queda <code>undefined</code>.</li>
+<li><strong>Middleware de errores mal registrado:</strong> debe tener 4 parámetros y estar al final.</li>
+<li><strong>Usar <code>app.get</code> con cuerpo:</strong> los GET no deberían tener cuerpo; los datos van en query params.</li>
+<li><strong>Comparar <code>req.params.id</code> (string) con ids numéricos:</strong> usa <code>Number()</code>.</li>
+<li><strong>Responder dos veces en una ruta:</strong> el <code>return</code> evita el error "headers already sent".</li>
+<li><strong>No manejar errores async:</strong> en Express 4, un error en un <code>async</code> sin <code>next(error)</code> puede quedar colgado.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Amplía la API de tareas que construimos en esta lección:</p>
+<ol>
+<li>Crea un proyecto con <code>npm init -y</code> e instala Express.</li>
+<li>Reconstruye la API de tareas completa (los 5 endpoints) tal como está en la lección y verifica que funcione con curl.</li>
+<li>Agrega un middleware <code>logger</code> que registre método, URL y el tiempo que tardó cada petición.</li>
+<li>Agrega un campo <code>prioridad</code> (1-5) a las tareas: al crearlas y al listarlas, y usa el filtro <code>?prioridad=</code> para filtrar.</li>
+<li>Agrega validación: si creas una tarea sin título o con prioridad fuera de 1-5, responde <code>422</code> con un mensaje claro.</li>
+<li>Mueve el arreglo de tareas y las operaciones a una variable fuera del archivo principal (un módulo separado) y exporta funciones como <code>listarTareas</code>, <code>crearTarea</code>, etc. Adapta las rutas para usarlas.</li>
+</ol>
+<p>Cuando termines, tendrás una mini API limpia, validada y con separación de responsabilidades: el siguiente paso natural es el tema de la próxima lección.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

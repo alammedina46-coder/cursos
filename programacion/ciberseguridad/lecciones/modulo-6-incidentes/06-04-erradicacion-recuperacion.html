@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erradicación y recuperación - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 6 · Respuesta a incidentes y forense</span>
+</header>
+<main class="lesson-content">
+<h1>Erradicación y recuperación</h1>
+<p class="lead">Contener frenó el daño, pero el incidente no termina ahí: la erradicación elimina la causa de raíz y la recuperación devuelve los servicios a producción de forma segura. En esta lección vas a aprender cuándo un sistema se puede limpiar, cuándo se reconstruye y cómo validar que la recuperación sea de verdad.</p>
+<blockquote>La pregunta incómoda de la erradicación: "¿estás seguro de que no queda nada?". La respuesta profesional casi nunca es "limpié todo a mano", sino "reconstruí desde una imagen confiable y roté todas las credenciales".</blockquote>
+
+<h2>Erradicación: limpiar vs reconstruir</h2>
+<p>La erradicación elimina el malware, cierra la puerta de entrada y elimina el acceso persistente del atacante. Hay dos caminos: limpiar el sistema existente o reconstruirlo desde cero. La decisión depende del riesgo y del costo.</p>
+<p>El error más común es tratar la erradicación como un paso técnico más, cuando en realidad es una decisión de riesgo: limpiar es más barato pero menos garantizable, reconstruir es más caro pero deja el sistema en un estado conocido.</p>
+
+<h3>Limpiar vs reconstruir</h3>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Limpiar</th><th>Reconstruir</th></tr>
+</thead>
+<tbody>
+<tr><td>Velocidad</td><td>Rápida si se conoce el alcance</td><td>Depende de los respaldos</td></tr>
+<tr><td>Garantía</td><td>Baja: algo puede quedar oculto</td><td>Alta si la imagen es confiable</td></tr>
+<tr><td>Costo</td><td>Bajo</td><td>Alto (tiempo y trabajo)</td></tr>
+<tr><td>Uso típico</td><td>Hosts poco sensibles, alcance mínimo</td><td>Servidores críticos, C2, malware persistente</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: si el atacante tuvo acceso de administrador o hubo malware persistente, se reconstruye. Si solo fue una página web inyectada en un host sin más acceso, limpiar puede alcanzar.</p>
+
+<h2>Pasos de la erradicación</h2>
+<p>La erradicación nunca es "borrar el archivo malicioso". Requiere cerrar todas las puertas que el atacante usó y verificar que no haya puertas traseras:</p>
+<ul>
+<li><strong>Eliminar el malware</strong>: borrar archivos, procesos y tareas programadas maliciosas.</li>
+<li><strong>Cerrar el vector</strong>: parchear la vulnerabilidad o la configuración que permitió la entrada.</li>
+<li><strong>Eliminar persistencia</strong>: revisar registry run keys, cron, servicios y scripts de inicio.</li>
+<li><strong>Rotar credenciales</strong>: cambiar contraseñas y tokens de todas las cuentas comprometidas y las que estuvieron en contacto.</li>
+<li><strong>Revisar cuentas nuevas</strong>: eliminar usuarios, accesos o reglas de firewall creados por el atacante.</li>
+</ul>
+
+<h3>Firmas de reentrada</h3>
+<p>El atacante que invirtió en persistencia deja pistas: reglas de firewall nuevas, claves de autorización extra, cuentas de servicio recién creadas, programas de inicio con nombres parecidos a los legítimos. La búsqueda de estas firmas se hace antes de dar por erradicado el sistema.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Después de erradicar, buscá "firmas de reentrada": reglas de firewall nuevas, claves de autorización extra y cuentas de servicio recién creadas. El atacante que invirtió en persistir va a intentar volver, y esa persistencia se elimina antes de recuperar el servicio.</div>
+
+<h2>Recuperación: volver a operar con seguridad</h2>
+<p>La recuperación restaura el servicio a los usuarios. No es solo "prender el sistema": es restaurar desde respaldos limpios, validar que funcionen y confirmar que el malware no esté en los datos restaurados.</p>
+<p>Antes de restaurar desde un respaldo hay que verificar que el respaldo no esté contaminado: si el ransomware cifró los datos, un respaldo posterior al cifrado sirve de poco. Por eso los respaldos de emergencia se validan con hash y se prueban en un entorno aislado.</p>
+<p>También se define el punto de restauración: se elige el último respaldo confiable anterior a la intrusión, no el más reciente. Si no sabés cuándo empezó el incidente, se restaura al más antiguo que el negocio pueda aceptar.</p>
+
+<h3>Validaciones antes de volver a producción</h3>
+<p>Un sistema recuperado no se suelta a producción sin controles: pasa antivirus/EDR limpio, se verifica que no queden tareas programadas raras, se confirma la rotación de credenciales y se arma el monitoreo intensivo. La lista se firma como un checklist antes del corte.</p>
+<table>
+<thead>
+<tr><th>Validación</th><th>Criterio de aprobación</th></tr>
+</thead>
+<tbody>
+<tr><td>Escaneo de malware</td><td>Sin hallazgos críticos</td></tr>
+<tr><td>Credenciales rotadas</td><td>Ninguna credencial antigua activa</td></tr>
+<tr><td>Persistencia eliminada</td><td>Sin tareas o servicios maliciosos</td></tr>
+<tr><td>Respaldo verificado</td><td>Hash del respaldo coincide</td></tr>
+<tr><td>Monitoreo activo</td><td>Alertas configuradas en el sistema restaurado</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Restaurar el respaldo dentro de la misma red comprometida puede reintroducir el malware en horas. La restauración se hace en una red aislada o con el malware neutralizado, y el host se mantiene en cuarentena hasta que pasa las validaciones.</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Recuperar el servicio "porque ya no vemos la pantalla del ransomware" sin validar nada: sin verificar respaldos, sin rotar credenciales y sin monitoreo posterior. El servicio vuelve, pero con el backdoor del atacante intacto.
+<strong class="tag">Corrección</strong>
+La recuperación tiene una lista de validación: respaldo limpio restaurado y probado, credenciales rotadas, acceso del atacante revocado, y monitoreo intensivo del sistema y sus vecinos durante 48 horas después de volver a producción.
+</div>
+
+<h3>Respaldos: la regla 3-2-1</h3>
+<p>La regla 3-2-1 resume la buena práctica de respaldo: 3 copias de los datos, en 2 medios distintos, con 1 copia fuera de sitio. Contra ransomware, la copia fuera de sitio es la que salva la empresa: si el malware cifra los respaldos conectados, la copia externa sigue intacta.</p>
+<p>La recuperación se prueba con restauraciones periódicas, porque un respaldo que nunca se restauró puede estar corrupto sin que nadie lo sepa. La prueba de restauración es parte del calendario de operaciones, no un lujo.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Runbook de erradicación y recuperación de un host Linux comprometido:</p>
+<pre><code>1. VERIFICAR ALCANCE (del análisis previo)
+   - Listar cuentas creadas recientemente: awk -F: '$3 &gt;= 1000' /etc/passwd
+   - Buscar tareas programadas: ls -la /etc/cron* /var/spool/cron
+
+2. ELIMINAR PERSISTENCIA
+   - Borrar archivos maliciosos y sus binarios asociados.
+   - Eliminar servicios: systemctl disable servicio-malicioso
+   - Parchear la aplicacion vulnerable o restringir el acceso.
+
+3. ROTAR CREDENCIALES
+   - Contraseñas de todas las cuentas locales y de dominio.
+   - Tokens, API keys y claves SSH en hosts cercanos.
+
+4. RESTAURAR DESDE RESPALDO LIMPIO
+   - Verificar integridad: sha256sum respaldo.img
+   - Restaurar en red aislada y validar servicios.
+
+5. VALIDAR Y VOLVER A PRODUCCION
+   - Ejecutar antivirus/EDR sobre el sistema restaurado.
+   - Monitoreo intensivo durante 48 horas.</code></pre>
+
+<h3>Métricas de la recuperación</h3>
+<p>La recuperación se mide con números: RTO (tiempo objetivo de recuperación, cuánto tarda en volver el servicio) y RPO (punto objetivo de recuperación, cuántos datos se pierden). Estos objetivos se definen antes del incidente, por sistema, y guían las decisiones de restauración.</p>
+<p>Si el RTO es de 4 horas y tu restauración tarda 12, el objetivo no se cumplió y hay que revisar la estrategia. Las métricas de recuperación se revisan después de cada incidente y de cada prueba de restauración, como parte del ciclo de mejora.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La erradicación se valida con el equipo, no solo con un escaneo</strong>: el analista de malware y el de respuesta revisan que no queden artefactos conocidos.</li>
+<li><strong>Los respaldos se prueban periódicamente</strong>: un respaldo que no se restaura nunca no es un respaldo, es una esperanza; las restauraciones de prueba son parte del calendario.</li>
+<li><strong>La rotación de credenciales es masiva y sistemática</strong>: se rotan las comprometidas y las que el atacante pudo haber visto, por más que no tengan evidencia directa.</li>
+<li><strong>Se define un punto de restauración</strong>: se restaura al último respaldo confiable anterior a la intrusión, no al más reciente.</li>
+<li><strong>La vuelta a producción es un cambio controlado</strong>: con ventana, responsables y plan de rollback, como cualquier cambio de alta criticidad.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definí 3 criterios para decidir entre limpiar y reconstruir un servidor comprometido.</li>
+<li>Listá 5 pasos de erradicación para un host Windows comprometido.</li>
+<li>Explicá por qué un respaldo posterior al cifrado no sirve para recuperarse de ransomware.</li>
+<li>Armá un checklist de 5 validaciones antes de devolver un servicio a producción.</li>
+<li>Escribí la "validación de reentrada" que harías 24 horas después de recuperar el servicio.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Forensia digital básica.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

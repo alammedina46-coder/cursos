@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM avanzado y manejo de eventos - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 2 · JavaScript moderno en el navegador</span>
+</header>
+<main class="lesson-content">
+  <h1>DOM avanzado y manejo de eventos</h1>
+  <p class="lead">Crear elementos dinámicamente y manejar eventos de forma eficiente son habilidades clave de cualquier app frontend. Esta lección profundiza en la creación de nodos, la delegación de eventos y técnicas de rendimiento.</p>
+
+  <blockquote>La clave del DOM avanzado es entender una cosa: los eventos viajan. Cuando haces clic en un elemento, el evento sube por todos sus ancestros (burbujeo). Ese viaje es lo que hace posible la delegación, la técnica que convierte un problema de "mil listeners" en uno solo.</blockquote>
+
+  <h2>Crear elementos con createElement</h2>
+  <p>Puedes crear nodos en memoria y añadirlos al DOM con <code>append</code>:</p>
+  <pre><code>const item = document.createElement("li");
+item.textContent = "Nuevo elemento";
+document.querySelector("#lista").append(item);</code></pre>
+
+  <h3>El nodo no existe hasta que lo añades</h3>
+  <p><code>createElement</code> construye el nodo en memoria, fuera de la página: no se ve hasta que lo conectas al DOM con <code>append</code> o un método similar. Eso te permite prepararlo completo (clases, texto, hijos) antes de insertarlo. Es la base de toda interfaz que crea contenido en respuesta a una acción: listas de tareas, comentarios, resultados de búsqueda.</p>
+
+  <h2>Añadir con append y appendChild</h2>
+  <p><code>append</code> es más flexible: acepta varios nodos y también texto. <code>appendChild</code> solo acepta un nodo.</p>
+  <pre><code>const contenedor = document.querySelector("#app");
+const parrafo = document.createElement("p");
+parrafo.textContent = "Hola";
+contenedor.append(parrafo, " texto adicional");</code></pre>
+
+  <h3>Cuál usar hoy</h3>
+  <p><code>append</code> es el método moderno: añade varios argumentos de golpe (nodos y texto mezclados) y devuelve <code>undefined</code>. <code>appendChild</code> es el método clásico: un solo nodo y devuelve ese nodo añadido. En código nuevo verás casi siempre <code>append</code>. Ambos insertan al final del contenedor; para otras posiciones se usa <code>prepend</code> (al principio) o <code>insertBefore</code>.</p>
+
+  <h2>Guardar datos con dataset</h2>
+  <p>Los atributos <code>data-*</code> guardan información en el elemento y se leen con <code>dataset</code>:</p>
+  <pre><code>&lt;button data-id="42" data-estado="activo"&gt;Editar&lt;/button&gt;
+
+const boton = document.querySelector("button");
+console.log(boton.dataset.id);
+console.log(boton.dataset.estado);</code></pre>
+
+  <h3>El id que viaja con el elemento</h3>
+  <p>Cuando creas una lista de elementos dinámicos, cada uno necesita saber a qué registro pertenece. En lugar de buscar con "el texto del botón", guardas el id en un atributo <code>data-*</code> y lo recuperas con <code>dataset</code>. Los guiones se convierten en camelCase: <code>data-user-id</code> se lee como <code>dataset.userId</code>. Es la forma limpia de pasar datos de la lista al evento, sin variables globales ni closures por elemento.</p>
+
+  <h2>Delegación de eventos</h2>
+  <p>En lugar de escuchar a cada elemento, escucha al contenedor y filtra con <code>closest</code>. Funciona incluso para elementos creados después:</p>
+  <pre><code>document.querySelector("#lista").addEventListener("click", (event) =&gt; {
+  const item = event.target.closest("li");
+  if (!item) return;
+  console.log("Clic en:", item.textContent);
+});</code></pre>
+
+  <h3>Por qué funciona con elementos futuros</h3>
+  <p>El listener se pone en el contenedor, que ya existe. Cuando creas un <code>li</code> nuevo y haces clic, el evento burbujea desde ese li hasta el contenedor, que lo recibe. Por eso los elementos creados después de registrar el listener funcionan igual: no es que tengan listener propio, es que el contenedor los escucha a todos. <code>event.target</code> es el elemento pulsado y <code>closest("li")</code> sube hasta el <code>li</code> más cercano, protegiéndote de clics en espacios vacíos de la lista.</p>
+
+  <h3>Comparación rápida: listener por elemento vs delegación</h3>
+  <table>
+    <thead>
+      <tr><th>Enfoque</th><th>Cómo se hace</th><th>Ventaja</th><th>Problema</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Listener por elemento</td><td>Un addEventListener en cada item al crearlo</td><td>Lógica aislada por item</td><td>Muchos listeners y falla con elementos nuevos</td></tr>
+      <tr><td>Delegación</td><td>Un solo listener en el contenedor + closest</td><td>Un solo listener, funciona con futuros elementos</td><td>Hay que filtrar bien el target</td></tr>
+    </tbody>
+  </table>
+  <p>Con cien elementos, la delegación pone un solo listener en lugar de cien. Y no hay que volver a engancharlos cuando el listado se regenera, algo que pasa constantemente al recargar datos de una API.</p>
+
+  <h2>Event bubbling</h2>
+  <p>Cuando haces clic en un elemento, el evento sube (burbujea) por sus ancestros hasta el documento. Por eso puedes capturar un clic desde un contenedor padre. Para detener ese viaje usa <code>stopPropagation</code>:</p>
+  <pre><code>boton.addEventListener("click", (event) =&gt; {
+  event.stopPropagation();
+  console.log("Solo este botón");
+});</code></pre>
+
+  <h3>La fase de captura y la de burbuja</h3>
+  <p>El viaje del evento tiene dos fases: <strong>captura</strong> (baja del documento hasta el elemento) y <strong>burbuja</strong> (sube del elemento al documento). Los listeners por defecto se ejecutan en la fase de burbuja. Casi siempre te basta con eso. <code>stopPropagation</code> corta el viaje para que el padre no reaccione, por ejemplo cuando un botón dentro de una tarjeta clicable debe hacer otra cosa. Úsalo con moderación: detener la propagación también puede impedir que otros componentes se enteren.</p>
+
+  <h2>Quitar listeners con removeEventListener</h2>
+  <p>Si añades un listener y quieres dejarlo de escuchar, guarda la función en una variable y elimínala. La función debe ser la misma referencia:</p>
+  <pre><code>const alHacerClic = () =&gt; console.log("Click");
+
+boton.addEventListener("click", alHacerClic);
+boton.removeEventListener("click", alHacerClic);</code></pre>
+
+  <h3>Por qué no funciona con una función anónima nueva</h3>
+  <p>Para quitar un listener necesitas la <strong>misma referencia</strong> de función que añadiste. Si escribes <code>boton.removeEventListener("click", () =&gt; ...)</code>, estás creando una función distinta, y el navegador no la encuentra. Por eso se guarda la función en una constante. Se usa cuando un elemento deja de ser relevante (una modal que se cierra, un botón deshabilitado) o para evitar dobles escuchas al re-registrar lógica.</p>
+
+  <h2>El valor de this en handlers</h2>
+  <p>En una función clásica dentro de un listener, <code>this</code> apunta al elemento que recibe el evento. En una arrow function, <code>this</code> hereda el contexto de fuera. Usa <code>event.currentTarget</code> para no depender de ese detalle:</p>
+  <pre><code>boton.addEventListener("click", function () {
+  console.log(this); // el botón
+});</code></pre>
+
+  <h3>currentTarget vs target</h3>
+  <p>Con delegación hay dos elementos en juego: <code>event.target</code> es el elemento que realmente se pulsó (puede ser un hijo), y <code>event.currentTarget</code> es el elemento donde está registrado el listener (el contenedor). No confundirlos: si quieres saber "dónde hice clic", usa target; si quieres el elemento de la lista en cuestión, sube con <code>closest</code> desde el target.</p>
+
+  <h2>documentFragment para rendimiento</h2>
+  <p>Cuando añadas muchos nodos, construye un fragmento fuera del DOM y añádelo de una vez. El navegador solo repinta una vez:</p>
+  <pre><code>const fragmento = document.createDocumentFragment();
+for (let i = 0; i &lt; 100; i++) {
+  const li = document.createElement("li");
+  li.textContent = `Item ${i}`;
+  fragmento.append(li);
+}
+document.querySelector("#lista").append(fragmento);</code></pre>
+
+  <h3>Por qué repintar una vez y no cien</h3>
+  <p>Cada vez que añades un nodo al DOM, el navegador puede recalcular el layout y repintar. Con 100 li insertados uno a uno, hay hasta 100 recálculos. Un <code>documentFragment</code> es un contenedor en memoria: construyes todo ahí y lo insertas de una sola vez al final, con un único repintado. La misma técnica se aplica al volcar listas grandes de datos: primero se arma el HTML o los nodos, y después se insertan.</p>
+
+  <h3>Ejemplo completo: lista de tareas con delegación y dataset</h3>
+  <p>Junta createElement, dataset, delegación y fragmento en una lista donde cada tarea se puede marcar o borrar, incluso las creadas en caliente:</p>
+  <pre><code>&lt;form id="nuevaTarea"&gt;
+  &lt;input type="text" id="texto" placeholder="Nueva tarea"&gt;
+  &lt;button type="submit"&gt;Añadir&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="lista"&gt;&lt;/ul&gt;
+&lt;p id="estado"&gt;&lt;/p&gt;
+
+const formulario = document.querySelector("#nuevaTarea");
+const lista = document.querySelector("#lista");
+const estado = document.querySelector("#estado");
+let siguienteId = 1;
+
+formulario.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  const campo = document.querySelector("#texto");
+  const texto = campo.value.trim();
+  if (!texto) return;
+
+  const li = document.createElement("li");
+  li.textContent = texto;
+  li.dataset.id = siguienteId++;
+  lista.append(li);
+  campo.value = "";
+});
+
+lista.addEventListener("click", (event) =&gt; {
+  const li = event.target.closest("li");
+  if (!li) return;
+  li.classList.toggle("hecha");
+  estado.textContent = `Tarea ${li.dataset.id} actualizada`;
+});</code></pre>
+  <p>Un solo listener en la lista maneja el clic de todas las tareas, pasadas y futuras. Cada elemento guarda su id en <code>dataset</code>, y el toggle de la clase hace el efecto visual sin tocar estilos desde JavaScript.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo rara vez escribes <code>createElement</code> a mano para cada pieza: los frameworks (React, Vue) abstraen esa creación, pero la delegación y el dataset siguen vivos en código vanilla, en librerías de componentes y en todo el trabajo con tablas y listas. Los hábitos que verás exigidos en los pull requests son: no añadir listeners por elemento en bucles (delegación), no insertar nodo a nodo en bucles grandes (fragmento), y guardar la referencia de las funciones para poder limpiar listeners cuando el componente se destruye. Esas son exactamente las técnicas de esta lección.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: dentro de un bucle que crea 100 elementos, añadir a cada uno un listener anónimo: <code>items.forEach(item =&gt; item.addEventListener("click", () =&gt; ...))</code>. Resultado: 100 funciones nuevas en memoria, cada clic gestionado por separado y la imposibilidad de eliminar esos listeners después. Corrección: un solo listener en el contenedor con delegación y <code>closest</code>, o un fragmento de listener si el contenido es estático.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Usa delegación de eventos siempre que tengas listas o tablas con muchos elementos. Con un solo listener manejas todos los clics, presentes y futuros.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Si añades listeners con arrow functions dentro de un bucle, cada iteración crea una función nueva. Si luego intentas eliminarla con <code>removeEventListener</code>, no la encontrarás.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una lista vacía y un formulario con un campo de texto.</li>
+    <li>Al enviar, crea un <code>&lt;li&gt;</code> con <code>createElement</code> y añádelo con <code>append</code>.</li>
+    <li>Guarda un id único en cada elemento con <code>dataset</code>.</li>
+    <li>Con delegación, borra el elemento al hacer clic en él.</li>
+    <li>Muestra en un <code>&lt;p&gt;</code> el id de la tarea que acabas de borrar, leído desde <code>dataset</code>.</li>
+    <li>Usa un <code>documentFragment</code> para cargar diez elementos de una vez al iniciar.</li>
+  </ol>
+  <p>Ya construyes interfaces dinámicas. En la próxima lección traerás datos reales con Fetch.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

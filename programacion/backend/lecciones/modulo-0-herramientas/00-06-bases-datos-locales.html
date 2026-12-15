@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de datos locales - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Bases de datos locales</h1>
+<p class="lead">En tu portafolio y en tu trabajo vas a conectarte a bases de datos todo el día. Aquí aprenderás a tener las más comunes corriendo en tu PC, a conectarte con clientes visuales y a ejecutar consultas. El Módulo 3 profundiza en cada una.</p>
+
+<h2>La forma más rápida: Docker</h2>
+<p>Como viste en la lección 00-05, con Docker puedes levantar PostgreSQL, MySQL o MongoDB en segundos sin instalarlos. Esta es la forma que recomiendo y que se usa en equipos modernos:</p>
+<pre><code># PostgreSQL
+docker run -d --name pg -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=secreto -e POSTGRES_DB=mi_db -p 5432:5432 postgres:16
+
+# MongoDB
+docker run -d --name mongo -p 27017:27017 mongo:7
+
+# MySQL
+docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=secreto -p 3306:3306 mysql:8</code></pre>
+
+<h2>Clientes visuales (GUI)</h2>
+<p>Escribir SQL a mano en un terminal es posible, pero verás que un cliente visual te vuelve 10 veces más rápido:</p>
+<ul>
+<li><strong>DBeaver</strong> (gratis y open source): se conecta a PostgreSQL, MySQL, SQLite y más. Muy usado.</li>
+<li><strong>TablePlus</strong>: bonito y rápido, pagado (trial gratis).</li>
+<li><strong>MongoDB Compass</strong>: oficial para MongoDB.</li>
+<li><strong>psql</strong>: el cliente de terminal de PostgreSQL (útil en servidores).</li>
+</ul>
+
+<h2>Conectarte y explorar (con DBeaver)</h2>
+<ol>
+<li>Instala DBeaver.</li>
+<li>Crea una conexión PostgreSQL: host <code>localhost</code>, puerto <code>5432</code>, usuario <code>admin</code>, contraseña <code>secreto</code>.</li>
+<li>Haz clic en la base <code>mi_db</code> y ábrela en la pestaña SQL.</li>
+</ol>
+<p>Ejecuta tu primer SQL:</p>
+<pre><code>CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  creado_en TIMESTAMPTZ DEFAULT now()
+);
+
+INSERT INTO usuarios (nombre, email) VALUES ('Ana', 'ana@correo.com');
+
+SELECT * FROM usuarios;</code></pre>
+
+<h2>psql: la alternativa de terminal</h2>
+<pre><code>docker exec -it pg psql -U admin -d mi_db</code></pre>
+<p>Dentro de psql:</p>
+<pre><code>\dt        # listar tablas
+\d usuarios   # ver la estructura de una tabla
+SELECT * FROM usuarios;
+\q         # salir</code></pre>
+
+<h2>SQLite: la BD más simple</h2>
+<p>SQLite guarda todo en un archivo: no necesita servidor ni instalación. Ideal para prototipos y pruebas.</p>
+<pre><code>npm install better-sqlite3   # acceder desde Node
+sqlite3 mi.db                # desde el terminal</code></pre>
+
+<h2>Cómo elegir base de datos</h2>
+<table>
+<tr><th>Base</th><th>Tipo</th><th>Cuándo se usa</th></tr>
+<tr><td>PostgreSQL</td><td>Relacional (SQL)</td><td>La más recomendada para casi todo: finanzas, usuarios, pedidos.</td></tr>
+<tr><td>MySQL</td><td>Relacional (SQL)</td><td>Muy presente en empresas legacy y WordPress.</td></tr>
+<tr><td>MongoDB</td><td>NoSQL (documentos)</td><td>Datos flexibles, logs, catálogos, prototipos rápidos.</td></tr>
+<tr><td>SQLite</td><td>Relacional embebida</td><td>Pruebas locales y apps pequeñas.</td></tr>
+<tr><td>Redis</td><td>Clave-valor en memoria</td><td>Caché y colas (se ve en Módulo 8).</td></tr>
+</table>
+
+<h2>Buenas prácticas</h2>
+<ul>
+<li>Los datos de conexión (host, usuario, contraseña) van en variables de entorno, NUNCA escritos en el código.</li>
+<li>Haz una copia de seguridad antes de borrar o modificar datos reales.</li>
+<li>Para desarrollo usa datos falsos con herramientas de <em>seed</em> (Módulo 3).</li>
+<li>Cuando pruebas tu API local, asegúrate de que el puerto de la BD coincide con el de tu conexión.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levanta PostgreSQL y MongoDB con Docker.</li>
+<li>En PostgreSQL crea una tabla <code>productos</code> (id, nombre, precio) e inserta 3 registros.</li>
+<li>Conecta MongoDB Compass a <code>localhost:27017</code> y crea una colección <code>productos</code> con un documento.</li>
+<li>Anota en qué se diferencian la tabla (filas/columnas) y la colección (documentos).</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

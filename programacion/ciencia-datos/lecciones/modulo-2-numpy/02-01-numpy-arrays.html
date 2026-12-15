@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a NumPy: arrays - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 2 · NumPy</span>
+</header>
+<main class="lesson-content">
+<h1>Introducción a NumPy: arrays</h1>
+<p class="lead">Todas las librerías de ciencia de datos que vas a usar (pandas, scikit-learn, Matplotlib) se construyen sobre NumPy. Aprender sus arrays es aprender el motor de todo: operar con millones de números a la velocidad del lenguaje C, sin un solo <code>for</code>. Esta lección es la entrada a ese motor.</p>
+
+<blockquote>
+Un array de NumPy no es "una lista más rápida": es un bloque contiguo de memoria con un tipo único, diseñado para que las operaciones se ejecuten en C, no en Python. Por eso una suma de un millón de elementos tarda milisegundos, no segundos.
+</blockquote>
+
+<h2>Qué es NumPy y por qué es la base</h2>
+<p>NumPy (Numerical Python) agrega el tipo <code>ndarray</code>: un arreglo multidimensional homogéneo. Homogéneo significa que todos sus elementos comparten el mismo tipo (<code>float64</code>, <code>int64</code>, etc.), lo que permite a las operaciones recorrerlo como un bloque de memoria. Por eso pandas guarda sus columnas como arrays de NumPy, y scikit-learn espera arrays o matrices como entrada:</p>
+<ul>
+<li><strong>pandas</strong>: cada columna de un DataFrame es un array NumPy por debajo.</li>
+<li><strong>scikit-learn</strong>: los modelos reciben matrices de features (arrays 2D).</li>
+<li><strong>Matplotlib</strong>: grafica arrays directamente.</li>
+</ul>
+<p>La instalación es un comando: <code>pip install numpy</code>. Se importa por convención universal como <code>np</code>.</p>
+
+<h2>Crear arrays</h2>
+<p>La vía directa es <code>np.array()</code> desde una lista. Para datos simulados, NumPy trae funciones generadoras que se usan todo el tiempo:</p>
+<pre><code>import numpy as np
+
+a = np.array([1, 2, 3, 4])          # desde una lista
+print(a)                            # [1 2 3 4]
+
+b = np.arange(0, 10, 2)             # 0, 2, 4, 6, 8
+print(b)                            # [0 2 4 6 8]
+
+c = np.zeros(3)                     # [0. 0. 0.]
+d = np.ones(4)                      # [1. 1. 1. 1.]
+
+e = np.linspace(0, 1, 5)            # 5 valores entre 0 y 1 inclusive
+print(e)                            # [0.   0.25 0.5  0.75 1.  ]</code></pre>
+<p><code>np.arange</code> genera una secuencia con paso fijo y <code>np.linspace</code> genera N valores equiespaciados entre dos extremos. La diferencia práctica: con <code>linspace</code> sabés cuántos valores obtenés exactamente; con <code>arange</code> sabés el paso.</p>
+
+<h3>Arrays bidimensionales</h3>
+<p>Un array de dos dimensiones es la matriz, y en datos representa la tabla: filas = registros, columnas = variables:</p>
+<pre><code>datos = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+])
+
+print(datos.shape)   # (3, 3)  → 3 filas, 3 columnas
+print(datos[0, 1])   # 2       → fila 0, columna 1
+print(datos[1])      # [4 5 6] → la fila 1 completa</code></pre>
+
+<h3>Redimensionar con reshape y ravel</h3>
+<p><code>reshape</code> cambia la forma de un array sin tocar los datos ni copiarlos, siempre que el número total de elementos no cambie. <code>ravel</code> aplana a 1D:</p>
+<pre><code>a = np.arange(12)
+print(a.reshape(3, 4).shape)    # (3, 4)
+print(a.reshape(2, 6).shape)    # (2, 6)
+print(a.reshape(-1, 3).shape)   # (4, 3)  → el -1 "deduce" la dimensión
+
+plano = np.arange(6).reshape(2, 3)
+print(plano.ravel())            # [0 1 2 3 4 5]</code></pre>
+<p>El <code>-1</code> le dice a NumPy "deducí esta dimensión a partir del total y de las demás", una forma de evitar calcular el shape a mano.</p>
+
+<h2>shape, dtype y ndim</h2>
+<p>Tres atributos que vas a consultar a diario, sobre todo cuando llega un dato con un formato inesperado:</p>
+<table>
+<thead>
+<tr><th>Atributo</th><th>Qué dice</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>.shape</code></td><td>Dimensiones de la estructura</td><td><code>(200, 5)</code> = 200 filas, 5 columnas</td></tr>
+<tr><td><code>.dtype</code></td><td>Tipo de los elementos</td><td><code>float64</code>, <code>int64</code>, <code>bool</code></td></tr>
+<tr><td><code>.ndim</code></td><td>Cantidad de dimensiones</td><td>1 (vector), 2 (matriz), 3+ (tensor)</td></tr>
+</tbody>
+</table>
+<pre><code>a = np.array([1, 2, 3])
+print(a.ndim, a.shape, a.dtype)    # 1 (3,) int64
+
+b = np.array([[1.5, 2.5]])
+print(b.ndim, b.shape, b.dtype)    # 2 (1, 2) float64</code></pre>
+<p>Un error frecuente: crear un array con un paréntesis de más o un elemento desparejo. <code>np.array([[1, 2], [3]])</code> no arma una matriz: crea un array de objetos (dtype <code>object</code>) o lanza error. Si <code>dtype</code> te dice <code>object</code>, la estructura no es la que creés.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+La homogeneidad es innegociable. <code>np.array([1, 2, "tres"])</code> convierte todo a texto (<code>&lt;U</code> como dtype) y después las operaciones numéricas fallan sin sentido. Cuando cargues datos con tipos mezclados, NumPy elige el tipo más "ancho" y puede que no sea el que esperabas: revisá <code>dtype</code> siempre que algo se comporte raro.
+</div>
+
+<h2>Tamaño en memoria: array vs. lista</h2>
+<p>La lista guarda punteros a objetos repartidos por la memoria; el array guarda los números contiguos. Medilo vos mismo:</p>
+<pre><code>import sys
+
+lista = list(range(10000))
+arr = np.array(lista)
+
+print(sys.getsizeof(lista))     # 87624 bytes
+print(arr.nbytes)               # 80000 bytes (int64)
+print(arr.itemsize)             # 8 bytes por elemento</code></pre>
+<p>Con números chicos la diferencia no parece enorme, pero el array es un bloque contiguo: las operaciones sobre él se vectorizan (se ejecutan en C), y eso es lo que produce las aceleraciones de 10 a 100 veces que vas a ver en la lección 02-02. En datos con millones de filas, esa diferencia separa un análisis de minutos de uno de horas.</p>
+
+<h2>Tipos de datos (dtype)</h2>
+<p>Podés pedir el tipo exacto al crear el array. En datos reales vas a usar casi siempre <code>float64</code> y <code>int64</code>:</p>
+<pre><code>a = np.array([1, 2, 3], dtype=np.float64)
+print(a)            # [1. 2. 3.]
+
+b = np.array([1.9, 2.9], dtype=np.int32)
+print(b)            # [1 2]  (trunca, no redondea)
+
+c = np.array([True, False, True])
+print(c.dtype)      # bool</code></pre>
+<p>Convertir a <code>int</code> trunca los decimales: <code>np.array([1.9]).astype(int)</code> da 1, no 2. Si necesitás redondear, primero <code>np.round()</code> y después convertí. El redondeo en datos se hace explícito y con intención, nunca por accidente de conversión.</p>
+
+<h2>Más funciones de creación</h2>
+<p>Las que viste al inicio cubren los casos más comunes, pero hay tres más que aparecen seguido en código de datos:</p>
+<pre><code>print(np.full(4, 7))            # [7 7 7 7]  (repite un valor)
+
+print(np.eye(3))                # matriz identidad 3x3
+# [[1. 0. 0.]
+#  [0. 1. 0.]
+#  [0. 0. 1.]]
+
+print(np.empty(3))              # valores sin inicializar (no lo uses)
+
+repetido = np.repeat([1, 2], 3)
+print(repetido)                 # [1 1 1 2 2 2]
+
+secuencia = np.arange(12).reshape(3, 4)
+print(secuencia.shape)          # (3, 4)</code></pre>
+<p><code>np.full</code> llena con un valor fijo, <code>np.eye</code> arma la matriz identidad (clave en álgebra lineal, lección 02-03) y <code>reshape</code> reorganiza los datos en otra forma sin copiarlos. El último combo <code>arange + reshape</code> es la forma canónica de crear matrices de prueba.</p>
+
+<h3>Concatenar y apilar</h3>
+<p>Para unir datos de varias fuentes se usan <code>np.concatenate</code> (sobre un eje existente) y <code>np.stack</code> (agrega dimensión). En datos, lo más común es pegar columnas o filas:</p>
+<pre><code>a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(np.concatenate([a, b], axis=0))   # une filas → 4x2
+# [[1 2]
+#  [3 4]
+#  [5 6]
+#  [7 8]]
+print(np.concatenate([a, b], axis=1))   # une columnas → 2x4
+# [[1 2 5 6]
+#  [3 4 7 8]]</code></pre>
+<p><code>axis=0</code> apila hacia abajo (más filas) y <code>axis=1</code> apila a la derecha (más columnas): lo que necesitás al juntar features de dos orígenes distintos.</p>
+
+<table>
+<thead>
+<tr><th>Función</th><th>Qué crea</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>np.array(lista)</code></td><td>Array desde datos existentes</td><td>Convertir datos a NumPy</td></tr>
+<tr><td><code>np.arange(ini, fin, paso)</code></td><td>Secuencia con paso fijo</td><td>Índices, secuencias de prueba</td></tr>
+<tr><td><code>np.zeros / np.ones</code></td><td>Relleno con 0 o 1</td><td>Inicializar resultados</td></tr>
+<tr><td><code>np.linspace(a, b, n)</code></td><td>n valores equiespaciados</td><td>Rangos para ejes y pruebas</td></tr>
+<tr><td><code>np.random.*</code></td><td>Datos aleatorios</td><td>Simulación y testing</td></tr>
+<tr><td><code>np.full / np.eye</code></td><td>Valor constante / identidad</td><td>Pruebas y álgebra lineal</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Crear datos simulados con estas funciones es la base del testing en equipos de datos: no esperás datos reales para probar tu código. Un array de prueba con <code>np.arange(...).reshape(...)</code> y un <code>dtype</code> conocido es suficiente para verificar que tu función se comporta.
+</div>
+
+<h2>Ejemplo completo: simular datos de ventas</h2>
+<p>Un caso real: simular las ventas de 7 días para 4 productos y sacar un primer resumen. Sin bucles, todo con NumPy:</p>
+<pre><code>import numpy as np
+
+np.random.seed(42)   # resultados reproducibles
+
+ventas = np.random.randint(50, 200, size=(7, 4))
+print(ventas.shape)   # (7, 4)
+
+print("Ventas por día (suma por fila):")
+print(ventas.sum(axis=1))     # [suma de cada día]
+
+print("Total general:", ventas.sum())
+print("Día con más ventas:", ventas.sum(axis=1).argmax() + 1)
+print("Ventas del día 3, producto 2:", ventas[2, 1])</code></pre>
+<p>Fijate el poder del enfoque: un problema que pediría bucles anidados en Python puro se resuelve con dos operaciones sobre el array (<code>sum</code> y <code>argmax</code>) y cero loops. Ese es el cambio de mentalidad que trae NumPy.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Los arrays son la moneda de cambio entre las etapas de un pipeline de datos:</p>
+<ul>
+<li><strong>Al recibir datos</strong>: el primer paso de cualquier carga es revisar <code>shape</code> y <code>dtype</code>: cuántas filas y columnas hay, y si los tipos son los esperados.</li>
+<li><strong>En simulación</strong>: para probar un modelo antes de tener datos reales, se generan matrices con <code>np.random</code> con una semilla fija para que todo el equipo reproduzca el mismo experimento.</li>
+<li><strong>En el borde con ML</strong>: scikit-learn no entiende listas mezcladas; espera un array 2D. El momento en que convertís tu tabla en <code>X</code> (features) y <code>y</code> (objetivo) es literalmente crear arrays NumPy.</li>
+<li><strong>En memoria</strong>: cuando un DataFrame de pandas pesa demasiado, se trabaja con sus arrays NumPy para operar sin el costo extra de las columnas pandas.</li>
+</ul>
+<p>En el día a día no escribís el array a mano: lo cargás desde un CSV o lo armás al transformar un DataFrame. Pero cada vez que ves <code>df.values</code> o una columna NumPy, sabés que estás tocando el motor que corre debajo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un array con <code>np.arange(0, 50, 5)</code> e imprimí su <code>shape</code> y <code>dtype</code>.</li>
+<li>Generá un array 3x4 de ceros con <code>np.zeros((3, 4))</code> y cambiá el valor de la posición (1, 2) a 99.</li>
+<li>Creá <code>np.linspace(0, 10, 11)</code> y verificá que el primer valor es 0, el último 10 y hay 11 elementos.</li>
+<li>Creá una matriz 2D de un millón de elementos con <code>np.ones((1000, 1000))</code> y mostrá su tamaño con <code>.nbytes</code>.</li>
+<li>Convertí la lista <code>[1.7, 2.9]</code> a array de enteros y verificá cómo trunca los decimales.</li>
+</ol>
+<p>Si completaste los 5 pasos, creás arrays de una y dos dimensiones y conocés los atributos que los describen: la base para indexar y vectorizar en la próxima lección.</p>
+<p class="lesson-end">Los arrays son el lenguaje nativo de los datos en Python. Con shape, dtype y los generadores bajo el brazo, ya podés dar el salto a las operaciones que los hacen brillar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

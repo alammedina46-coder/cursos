@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests E2E con Playwright - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+  <h1>Tests E2E con Playwright</h1>
+  <p class="lead">Los tests E2E (end-to-end) abren un navegador real, recorren tu app de principio a fin y verifican que todo funciona junto: frontend, backend y red. Son la prueba más cercana al usuario real.</p>
+
+  <blockquote>La diferencia entre un test E2E y uno de componente es el nivel de integración: el E2E no monta una pieza aislada, ejecuta la aplicación completa contra el mundo real y comprueba que el usuario puede lograr su objetivo de verdad.</blockquote>
+
+  <h2>Qué es un test E2E</h2>
+  <p>Mientras un test unitario prueba una función y un test de componente prueba una pieza de la UI, el E2E lanza la aplicación completa en un navegador y la usa como lo haría una persona.</p>
+  <h3>Qué valida que nadie más valida</h3>
+  <ul>
+    <li>Confirma que los componentes se integran entre sí.</li>
+    <li>Verifica el flujo contra el backend real (en local o en staging).</li>
+    <li>Detecta errores que solo aparecen en el navegador real.</li>
+  </ul>
+  <h3>Su lugar en la pirámide</h3>
+  <p>El E2E es la capa más lenta y frágil de la pirámide de testing, por eso se usa con menos cantidad pero con la mayor importancia: pocos tests E2E, cada uno cubriendo un flujo crítico completo (login, compra, reserva). Nunca reemplaza a los tests rápidos: los complementa.</p>
+
+  <h2>Instalar Playwright</h2>
+  <p>Se instala como dependencia de desarrollo y luego se descargan los navegadores.</p>
+  <pre><code>npm init playwright@latest
+// o manual:
+npm install -D @playwright/test
+npx playwright install</code></pre>
+  <h3>Navegadores y proyectos</h3>
+  <p>Playwright descarga Chromium, Firefox y WebKit. En el archivo <code>playwright.config.js</code> defines en qué navegadores corre cada test; lo típico es Chromium para el flujo rápido y los tres para la suite completa antes de cada entrega.</p>
+
+  <h2>Test básico de navegación</h2>
+  <p>Un test E2E abre una página, espera contenido y hace una afirmación. Aquí comprobamos que el inicio carga y muestra su título.</p>
+  <pre><code>import { test, expect } from '@playwright/test';
+
+test('la pagina de inicio carga correctamente', async ({ page }) =&gt; {
+  await page.goto('http://localhost:5173/');
+  await expect(page).toHaveTitle('Mi Tienda');
+  await expect(page.getByRole('heading', { name: 'Bienvenido' })).toBeVisible();
+});</code></pre>
+  <h3>Web Server automático</h3>
+  <p>Playwright puede arrancar la app por ti antes de correr los tests. En la configuración se declara el comando y la URL de espera, y Playwright se encarga de que esté lista antes de ejecutar.</p>
+  <pre><code>webServer: {
+  command: 'npm run dev',
+  url: 'http://localhost:5173',
+  reuseExistingServer: true,
+}</code></pre>
+
+  <h2>Localizar elementos</h2>
+  <p>Playwright ofrece las mismas queries accesibles que la testing library: por rol, por etiqueta y por texto. Estas sobreviven a los cambios de CSS.</p>
+  <pre><code>page.getByRole('button', { name: 'Guardar' });
+page.getByLabel('Email');
+page.getByPlaceholder('Escribe aqui');
+page.getByText('Producto añadido');</code></pre>
+  <h3>Encadenar y filtrar locators</h3>
+  <p>Los locators se encadenan para bajar en la estructura: <code>page.locator('ul').getByText('Verde')</code> o <code>page.getByRole('listitem').filter({ hasText: 'Verde' })</code>. Así los tests leen como una oración y son fáciles de mantener.</p>
+
+  <h2>Esperas automáticas y explícitas</h2>
+  <p>Playwright espera de forma automática a que los elementos sean estables. Si necesitas control manual, usa <code>waitFor</code> con condiciones específicas en lugar de sleeps fijos.</p>
+  <pre><code>await expect(page.getByText('Cargando...')).toBeVisible();
+await page.getByText('Cargando...').waitFor({ state: 'hidden' });
+await expect(page.getByText('Pedido confirmado')).toBeVisible();</code></pre>
+  <h3>Por qué los sleeps fijos son una trampa</h3>
+  <p>Una espera fija de dos segundos pasa hoy en tu máquina y falla mañana en CI, donde todo es más lento. Playwright espera por el estado real del elemento: visible, hidden, adjuntado o con texto específico. Esa es la forma correcta de sincronizar.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Nunca uses <code>await page.waitForTimeout(2000)</code> para esperar datos: es frágil. Espera por el estado del elemento que te interesa, por ejemplo que el botón de envío quede habilitado.</div>
+
+  <h2>Flujo de login completo</h2>
+  <p>El ejemplo típico: llenar el formulario de login contra el backend JWT de <code>http://localhost:3000</code>, esperar la redirección y verificar el contenido privado.</p>
+  <pre><code>test('un usuario puede iniciar sesion', async ({ page }) =&gt; {
+  await page.goto('http://localhost:5173/login');
+  await page.getByLabel('Email').fill('ana@correo.com');
+  await page.getByLabel('Password').fill('secreta');
+  await page.getByRole('button', { name: 'Entrar' }).click();
+
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByText('Hola, Ana')).toBeVisible();
+});</code></pre>
+  <h3>Reutilizar el estado de sesión</h3>
+  <p>Repetir el login en cada test es lento. Playwright guarda el estado de sesión con <code>storageState</code>: haces login una vez, guardas cookies y tokens, y los tests siguientes arrancan ya con sesión. Acelera muchísimo las suites grandes.</p>
+
+  <h2>Ejecutar en CI con GitHub Actions</h2>
+  <p>En CI los tests corren en máquinas limpias: hay que instalar navegadores y arrancar la app y el backend antes de ejecutar. GitHub Actions lo resuelve con pasos.</p>
+  <pre><code># .github/workflows/e2e.yml
+name: E2E
+on: [push]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run dev &amp; npx playwright test</code></pre>
+  <h3>Reportes y trazabilidad</h3>
+  <p>Cuando un test E2E falla, Playwright genera captura de pantalla, video y un trace con la secuencia de eventos. En CI eso se sube como artefacto: el equipo revisa exactamente dónde se rompió sin reproducir nada a mano.</p>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Un test E2E que depende del backend compartido puede fallar por datos de otros desarrolladores. Usa un backend de prueba o datos únicos (correos con marca de tiempo) para que el flujo sea repetible.</div>
+
+  <h2>Comandos de uso frecuente</h2>
+  <table>
+    <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>npx playwright test</td><td>Ejecuta toda la suite en los proyectos configurados</td></tr>
+      <tr><td>npx playwright test login.spec.js</td><td>Ejecuta un archivo específico</td></tr>
+      <tr><td>npx playwright test --headed</td><td>Corre con navegador visible para depurar</td></tr>
+      <tr><td>npx playwright test --ui</td><td>Abre el panel visual de Playwright</td></tr>
+      <tr><td>npx playwright codegen</td><td>Genera tests escribiendo tú los pasos en el navegador</td></tr>
+      <tr><td>npx playwright show-report</td><td>Abre el reporte HTML de la última corrida</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Ejemplo completo: flujo de compra</h2>
+  <p>El flujo que todo e-commerce protege con E2E: agregar un producto, verificar el carrito y completar el pedido.</p>
+  <pre><code>import { test, expect } from '@playwright/test';
+
+test('el usuario puede completar una compra', async ({ page }) =&gt; {
+  await page.goto('http://localhost:5173/');
+
+  await page.getByRole('button', { name: 'Agregar al carrito' }).first().click();
+  await expect(page.getByText('Producto añadido')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Ver carrito' }).click();
+  await expect(page.getByText('Resumen de la compra')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Finalizar compra' }).click();
+  await expect(page.getByText('Pedido confirmado')).toBeVisible();
+});</code></pre>
+  <p>Fíjate en el patrón completo: navegar, interactuar con roles accesibles, afirmar con expectativas que esperan estados reales y cerrar con el resultado visible. Sin sleeps, sin selectores CSS frágiles.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>Los equipos profesionales corren los E2E en CI contra un entorno de staging con datos de prueba controlados. Los flujos críticos (login, pago, registro) tienen prioridad, y se ejecutan en paralelo sobre tres navegadores. Cuando un flujo falla, el trace se adjunta al ticket y el equipo de frontend lo revisa antes de tocar código. Algunos equipos los corren también en cada merge a la rama principal como último filtro antes de producción.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón de los E2E es la redundancia con los tests rápidos: tener una suite E2E enorme que verifica cada validación de formulario o cada formato de precio, cuando eso ya lo cubre Testing Library en segundos. Como los E2E son lentos y frágiles, esa duplicación vuelve el CI lento y el equipo empieza a ignorar fallos. Usa E2E solo para los flujos completos y deja el detalle fino en las capas rápidas.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Instala Playwright en tu proyecto y escribe un test de navegación al inicio.</li>
+    <li>Crea un test E2E que haga login contra <code>http://localhost:3000</code> y llegue al dashboard.</li>
+    <li>Añade un flujo de compra completo y ejecuta los tests con <code>npx playwright test</code>.</li>
+  </ol>
+  <p>Con E2E tienes la confianza de que tu app completa funciona de punta a punta.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

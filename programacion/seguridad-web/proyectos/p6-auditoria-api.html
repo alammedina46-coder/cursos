@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 6 · Auditoría de una API REST - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 6 · Auditoría de una API REST</h1>
+<p class="lead">Las APIs son el esqueleto de las aplicaciones modernas y su superficie de ataque más grande: endpoints sin autenticación, objetos a los que se accede por el ID de otro usuario (IDOR), y sin límites de peticiones. En este proyecto vas a auditar una API local contra el OWASP API Security Top 10 y a documentar cada hallazgo en un reporte de API.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una auditoría de API REST completa: mapeo de endpoints con métodos y autenticación, pruebas de acceso sin token, verificación de IDOR, prueba de rate limiting y un reporte de API con severidad, evidencia y remediación por hallazgo.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>auditar una API REST local</strong>: podés usar la API del curso de backend (si la tenés) o levantar una FastAPI mínima en localhost con unos pocos endpoints de ejemplo. Vas a probar si los endpoints funcionan sin autenticación, si se puede acceder a recursos de otros usuarios cambiando un ID, y si la API limita la cantidad de peticiones. El entregable es el reporte de auditoría de API.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que documentás una API antes de probarla: endpoints, métodos y autenticación.</li>
+<li>Que probás si los endpoints requieren token o funcionan sin él.</li>
+<li>Que detectás IDOR al cambiar IDs de objetos entre usuarios.</li>
+<li>Que verificás rate limiting con una ráfaga de peticiones controlada.</li>
+<li>Que escribís un reporte de API contra el OWASP API Security Top 10.</li>
+</ul>
+<p>La auditoría se organiza contra las categorías del OWASP API Security Top 10, que es el estándar de la industria para este tipo de pruebas. Las que vas a tocar en este proyecto:</p>
+<table>
+<thead>
+<tr><th>ID OWASP</th><th>Categoría</th><th>Qué probás acá</th></tr>
+</thead>
+<tbody>
+<tr><td>API1</td><td>Broken Object Level Authorization</td><td>IDOR entre tus dos cuentas locales</td></tr>
+<tr><td>API2</td><td>Broken Authentication</td><td>Endpoints que aceptan peticiones sin token</td></tr>
+<tr><td>API4</td><td>Unrestricted Resource Consumption</td><td>Ausencia de rate limiting</td></tr>
+<tr><td>API8</td><td>Security Misconfiguration</td><td>Errores que filtran stack traces</td></tr>
+</tbody>
+</table>
+
+<h2>Qué necesitás</h2>
+<p>Una API local para auditar. La forma más rápida es crear una FastAPI mínima con tres endpoints y correrla en <code>127.0.0.1:8000</code>. Vas a usar <code>curl</code> para las peticiones y <code>jq</code> (si lo tenés) para leer JSON. El alcance queda escrito antes de empezar, igual que en el Proyecto 1.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. API local y mapeo de endpoints</h3>
+<p>Levantá la API con un endpoint público, uno que debería estar protegido y uno de recurso con ID. Este ejemplo con FastAPI simula una API de tareas con usuarios:</p>
+<pre><code>from fastapi import FastAPI, Depends
+
+app = FastAPI()
+
+# endpoint publico de estado
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+# endpoint que DEBERIA pedir autenticacion
+@app.get("/api/tareas")
+def listar_tareas():
+    return [{"id": 1, "titulo": "tarea admin"}]
+
+# endpoint de recurso por ID (candidato a IDOR)
+@app.get("/api/tareas/{tarea_id}")
+def ver_tarea(tarea_id: int):
+    return {"id": tarea_id, "titulo": f"tarea {tarea_id}", "propietario": 1}</code></pre>
+<p>Primero documentá la API en una tabla de inventario. Sin ese inventario no sabés qué probar:</p>
+<table>
+<thead>
+<tr><th>Endpoint</th><th>Método</th><th>Requiere auth</th><th>Parámetro</th></tr>
+</thead>
+<tbody>
+<tr><td>/health</td><td>GET</td><td>No</td><td>-</td></tr>
+<tr><td>/api/tareas</td><td>GET</td><td>Debería</td><td>-</td></tr>
+<tr><td>/api/tareas/{id}</td><td>GET</td><td>Debería</td><td>id del recurso</td></tr>
+</tbody>
+</table>
+
+<h3>2. Probar endpoints sin autenticación</h3>
+<p>El primer test es el más simple: llamar cada endpoint sin token y ver qué responde. La regla: los endpoints de datos deben devolver 401 o 403 sin credenciales.</p>
+<pre><code>curl -i http://127.0.0.1:8000/health
+# esperado: 200 (publico, correcto)
+
+curl -i http://127.0.0.1:8000/api/tareas
+# correcto: 401 Unauthorized
+# hallazgo: 200 con los datos, sin token
+
+curl -i http://127.0.0.1:8000/api/tareas/1
+# correcto: 401 Unauthorized</code></pre>
+<p>Si <code>/api/tareas</code> devuelve los datos sin token, es el hallazgo estrella de una auditoría de API: Broken Object Level Authorization o broken authentication, según el caso. Anotá el código de estado exacto y la respuesta como evidencia.</p>
+
+<h3>3. IDOR: acceder a recursos de otros usuarios</h3>
+<p>El IDOR ocurre cuando el acceso se decide por el ID que manda el cliente y no por quién es el usuario. Con dos cuentas en la API (o simulando el cambio de ID en la respuesta), probá:</p>
+<pre><code># cuenta del usuario A
+TOKEN_A=$(login de la cuenta A)
+
+# el recurso del usuario A responde
+curl -H "Authorization: Bearer $TOKEN_A" \
+     http://127.0.0.1:8000/api/tareas/1
+
+# si cambio el id y sigue respondiendo con datos de otro
+curl -H "Authorization: Bearer $TOKEN_A" \
+     http://127.0.0.1:8000/api/tareas/999</code></pre>
+<p>Si la respuesta depende solo del ID y no del propietario, hay IDOR: cualquier usuario logueado puede leer (o modificar) recursos de los demás. Es el fallo #1 del OWASP API Security Top 10 y el hallazgo más buscado en auditorías de APIs reales.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común en la prueba de IDOR es hacerlo en un entorno compartido con datos reales: cambiar IDs para ver datos de otros usuarios vivos en un sistema productivo es un ataque real, no una práctica. La prueba de IDOR se hace SIEMPRE con cuentas y datos que vos creaste en tu API local (usuario A y usuario B de tu propia base), y la evidencia se documenta con tus propios recursos, nunca con los de terceros.
+</div>
+
+<h3>4. Rate limiting</h3>
+<p>El rate limiting limita cuántas peticiones acepta la API por usuario o por IP. Sin él, cualquiera puede bombardear el login o los endpoints. Verificá si existe con una ráfaga controlada:</p>
+<pre><code># 60 peticiones rapidas al endpoint publico
+for i in $(seq 1 60); do
+  curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/health
+done</code></pre>
+<p>Contá cuántos códigos <code>200</code> y cuántos <code>429</code> (Too Many Requests) salen:</p>
+<table>
+<thead>
+<tr><th>Resultado</th><th>Qué significa</th><th>Severidad</th></tr>
+</thead>
+<tbody>
+<tr><td>60 respuestas 200</td><td>No hay rate limiting</td><td>Media</td></tr>
+<tr><td>200 al inicio, luego 429</td><td>Hay rate limiting configurado</td><td>OK</td></tr>
+<tr><td>Mezcla aleatoria de 200 y 500</td><td>La API no lo soporta bien</td><td>Media</td></tr>
+</tbody>
+</table>
+<p>Si todos responden 200, la API no limita peticiones: documentalo como hallazgo y explicá qué permite (fuerza bruta, abuso de recursos). Si aparece 429, ya verificaste una buena práctica y lo anotás como tal.</p>
+
+<h3>5. Errores que filtran información</h3>
+<p>Pedí recursos inexistentes o con IDs inválidos y mirá qué devuelve el cuerpo del error. Un buen error es genérico; un error malo revela stack traces, rutas del servidor o SQL:</p>
+<pre><code>curl -i http://127.0.0.1:8000/api/tareas/999999
+curl -i http://127.0.0.1:8000/api/tareas/abc
+
+# mirar si el cuerpo dice: File "app/main.py", line 25, in ver_tarea
+# o detalles de la base de datos en el texto del error</code></pre>
+<p>Un stack trace en la respuesta es un hallazgo medio: le da al atacante el mapa interno de la aplicación. La corrección es un manejador global de errores que devuelva siempre un mensaje genérico con un ID de referencia.</p>
+
+<h3>6. Reporte de auditoría de API</h3>
+<p>Escribí el reporte contra el OWASP API Security Top 10, con la tabla de hallazgos primero:</p>
+<pre><code>## Reporte de auditoria de API
+
+| Endpoint          | Hallazgo              | Top10 API | Severidad |
+|-------------------|-----------------------|-----------|-----------|
+| /api/tareas       | Acceso sin autenticacion | API2  | Alta    |
+| /api/tareas/{id}  | IDOR                  | API1      | Alta     |
+| /health           | Sin rate limiting     | API4      | Media    |
+| /api/tareas/abc   | Error filtra stack    | API8      | Media    |
+
+### Detalle: IDOR en /api/tareas/{id}
+Evidencia: con el token de usuario A se accedio a tareas de otros IDs.
+Impacto: lectura de recursos ajenos; escalable a escritura.
+Remediacion: autorizar contra el propietario del recurso en el servidor.</code></pre>
+<p>El reporte cierra con la sección de buenas prácticas verificadas: anotá los controles que la API sí cumple (por ejemplo, si devuelve 401 correctamente en el endpoint protegido o si el login no devuelve enumeración). Un reporte que solo lista fallas sin reconocer lo que funciona pierde credibilidad: la gerencia necesita saber qué está bien para no re-hacer lo que ya es seguro.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Llamá los tres endpoints de la API sin token y anotá qué devuelve cada uno.</li>
+<li>Creá dos usuarios y probá si el IDOR permite leer los recursos del otro.</li>
+<li>Corré la ráfaga de 60 peticiones y contá cuántas responden 200 y cuántas 429.</li>
+<li>Pedí un recurso inexistente y verificá si el error filtra información interna.</li>
+<li>Escribí el hallazgo del endpoint sin autenticación con su severidad y remediación.</li>
+</ol>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La API se documenta antes de probar</strong>: el auditor arma el inventario de endpoints desde la documentación (Swagger/OpenAPI) y desde el tráfico. Probar sin inventario es caótico y deja superficie sin cubrir.</li>
+<li><strong>Se usan dos cuentas para probar autorización</strong>: el IDOR se confirma con la cuenta A accediendo a datos de la cuenta B. Un solo usuario nunca alcanza para probar autorización entre objetos.</li>
+<li><strong>Los hallazgos se referencian al estándar</strong>: cada fallo se mapea al OWASP API Security Top 10 (API1 autorización, API2 autenticación, API4 rate limiting, API8 logging/errores). Ese mapeo le da credibilidad al reporte.</li>
+<li><strong>Se respetan los límites de las pruebas</strong>: una ráfaga para probar rate limiting se corre en la API local o de staging con el alcance aprobado, no en producción. La prueba del límite no debe tumbar el servicio.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El inventario de endpoints tiene método, autenticación esperada y resultado real.</li>
+<li>Los endpoints de datos devuelven 401 sin token (o tenés el hallazgo documentado si no).</li>
+<li>La prueba de IDOR se hizo entre tus dos cuentas locales y está registrada.</li>
+<li>Sabés si existe rate limiting y lo demostrás con el conteo de 429.</li>
+<li>El reporte tiene la tabla de hallazgos mapeada al API Security Top 10 y el detalle por hallazgo.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>El reporte de auditoría de API con inventario, hallazgos y remediación.</li>
+<li>El código de la API local de ejemplo (o la referencia a la del curso de backend).</li>
+<li>Los comandos curl usados con su respuesta como evidencia.</li>
+<li>La tabla mapeada al OWASP API Security Top 10.</li>
+<li>El link del repo en tu portafolio.</li>
+</ul>
+
+<p class="lesson-end">Ya auditaste la capa de datos de punta a punta. Ahora llega el cierre: unir los seis reportes en un informe final profesional y presentar el portafolio, que es el Proyecto 7.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

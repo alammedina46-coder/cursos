@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broadcasting y rendimiento - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 2 · NumPy</span>
+</header>
+<main class="lesson-content">
+<h1>Broadcasting y rendimiento</h1>
+<p class="lead">Una de las operaciones más comunes en datos es combinar arrays de tamaños distintos: sumar el promedio a una columna, dividir toda una matriz por un vector, restar la media de cada columna. El broadcasting hace que eso funcione sin duplicar datos y sin bucles, y es, junto con la vectorización, la razón por la que NumPy es tan rápido. Esta lección te enseña sus reglas y cómo medir que de verdad estás yendo rápido.</p>
+
+<blockquote>
+Broadcasting es la capacidad de NumPy de operar arrays con formas diferentes, estirando "virtualmente" el más chico para que coincida con el más grande. No copia datos en memoria: calcula como si los hubiera estirado. Por eso es rápido y por eso entenderlo te ahorra bugs raros de dimensiones.
+</blockquote>
+
+<h2>La operación array-escalar</h2>
+<p>El caso más simple de broadcasting: un array y un único número. El escalar se "propaga" a todos los elementos:</p>
+<pre><code>import numpy as np
+
+precios = np.array([100, 200, 150, 120])
+print(precios * 1.21)      # [121. 242. 181.5 145.2]
+print(precios + 10)        # [110 210 160 130]
+print(np.power(precios, 2))  # [10000 40000 22500 14400]</code></pre>
+<p>Ese es el fundamento: el escalar se comporta como un array del tamaño del otro, pero sin ocupar memoria extra. Todo lo que sigue es la generalización a dos arrays de formas distintas.</p>
+
+<h2>Las reglas del broadcasting</h2>
+<p>Para operar dos arrays, NumPy compara sus dimensiones de derecha a izquierda. Dos dimensiones son compatibles si son iguales o si una de ellas es 1:</p>
+<pre><code>a = np.array([[1], [2], [3]])       # forma (3, 1)
+b = np.array([10, 20, 30])          # forma (3,)
+resultado = a + b
+print(resultado)
+# [[11 21 31]
+#  [12 22 32]
+#  [13 23 33]]
+print(resultado.shape)              # (3, 3)</code></pre>
+<p>Acá pasa esto: <code>(3,)</code> se estira a <code>(1, 3)</code>, luego ambas se estiran a <code>(3, 3)</code>. El vector columna se combina con el vector fila y se produce la tabla completa de sumas. Ese es el ejemplo estrella de broadcasting.</p>
+
+<table>
+<thead>
+<tr><th>Forma A</th><th>Forma B</th><th>Resultado</th><th>¿Compatible?</th></tr>
+</thead>
+<tbody>
+<tr><td>(3,)</td><td>escalar</td><td>(3,)</td><td>Sí</td></tr>
+<tr><td>(3, 1)</td><td>(3,)</td><td>(3, 3)</td><td>Sí</td></tr>
+<tr><td>(4, 3)</td><td>(3,)</td><td>(4, 3)</td><td>Sí</td></tr>
+<tr><td>(4, 3)</td><td>(4,)</td><td>—</td><td>No: ValueError</td></tr>
+<tr><td>(2, 3)</td><td>(3, 4)</td><td>—</td><td>No: ValueError</td></tr>
+</tbody>
+</table>
+<p>Cuando no son compatibles, NumPy lanza un error que ahora vas a poder leer:</p>
+<pre><code>try:
+    np.array([[1, 2, 3], [4, 5, 6]]) + np.array([1, 2])
+except ValueError as e:
+    print("Operands could not be broadcast together...")   # así se ve en la vida real</code></pre>
+<p>El mensaje del error te dice las dos formas que no coinciden. La solución casi siempre es ajustar la dimensión con <code>reshape</code> o <code>newaxis</code>.</p>
+
+<h2>reshape y newaxis</h2>
+<p><code>reshape</code> cambia la forma sin tocar los datos; <code>np.newaxis</code> (o <code>None</code>) agrega una dimensión de tamaño 1 en la posición que elijas:</p>
+<pre><code>v = np.array([1, 2, 3])
+
+print(v.reshape(3, 1))     # columna
+# [[1]
+#  [2]
+#  [3]]
+
+print(v[:, None])          # columna (idéntico)
+print(v[None, :])          # fila: [[1 2 3]]
+
+m = np.arange(12).reshape(3, 4)
+print(m.shape)             # (3, 4)</code></pre>
+<p>El truco <code>[:, None]</code> convierte un vector en columna en una fracción de segundo y es lo que necesitás para que el broadcasting funcione como querés. Es de las sintaxis más usadas en código de datos.</p>
+
+<h2>Normalizar una columna: el caso clásico</h2>
+<p>Normalizar (o estandarizar) es restar la media y dividir por el desvío de cada columna. Con broadcasting se hace en tres líneas sin bucles:</p>
+<pre><code>datos = np.array([
+    [1.0, 200.0],
+    [2.0, 240.0],
+    [3.0, 220.0],
+    [4.0, 260.0],
+])
+
+media = datos.mean(axis=0)      # [2.5 230.0]
+desvio = datos.std(axis=0)      # [1.11803399 22.36067978]
+
+normalizado = (datos - media) / desvio
+print(np.round(normalizado, 2))
+# [[-1.34 -1.34]
+#  [-0.45  0.45]
+#  [ 0.45 -0.45]
+#  [ 1.34  1.34]]</code></pre>
+<p>Acá el broadcasting trabaja doble: la resta <code>datos - media</code> propaga el vector fila a cada fila de la matriz, y lo mismo la división. El resultado: cada columna queda con media 0 y desvío 1, que es la preparación estándar antes de entrenar casi cualquier modelo.</p>
+
+<h3>Casos frecuentes: ratios y diferencias entre filas</h3>
+<p>El broadcasting se usa todo el tiempo para comparar cada fila con una referencia: la fila base, el promedio, un día previo:</p>
+<pre><code>precios = np.array([
+    [100, 120],
+    [110, 130],
+    [90, 125],
+])
+base = precios[0]                    # [100 120]  la fila de referencia
+print(precios / base)                # ratio contra el primer día
+# [[1.         1.        ]
+#  [1.1        1.08333333]
+#  [0.9        1.04166667]]
+
+print(precios - base)                # diferencia absoluta
+print(np.round((precios - base) / base * 100, 1))   # variación %</code></pre>
+<p>Un vector fila (<code>base</code>) se combina con cada fila de la matriz: la forma <code>(2,)</code> se estira a <code>(3, 2)</code> y se restan todas las filas a la vez. Así se construyen tablas de crecimiento sin un solo bucle.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La normalización (a escala 0-1 o media 0 y desvío 1) es requisito de muchos algoritmos de machine learning: los que miden distancias, como KNN o regresión con regularización, dominan según las escalas. Este patrón de tres líneas es el que va a usar scikit-learn en su <code>StandardScaler</code>.
+</div>
+
+<h3>Depurar el ValueError de broadcasting</h3>
+<p>Cuando las formas no son compatibles, NumPy te muestra las dos formas en el error. El reflejo profesional es imprimir <code>.shape</code> de cada operando antes de adivinar:</p>
+<pre><code>a = np.arange(6).reshape(2, 3)     # (2, 3)
+b = np.array([1, 2])               # (2,)
+# a + b  → ValueError: operands could not be broadcast together
+
+print("Forma de a:", a.shape)      # (2, 3)
+print("Forma de b:", b.shape)      # (2,)
+b_ok = b.reshape(2, 1)             # (2, 1): ahora sí compatible
+print(a + b_ok)
+# [[1 2 3]    (0+1, 1+1, 2+1)
+#  [5 6 7]]   (3+2, 4+2, 5+2)</code></pre>
+<p>La regla se aplica de derecha a izquierda y en el ejemplo <code>(2, 3)</code> vs <code>(2,)</code> choca en la última dimensión (3 contra 2). Alinear con <code>reshape</code> o <code>[:, None]</code> suele ser la solución; imprimir las formas antes de operar evita adivinar.</p>
+
+<h2>Medir tiempos con %timeit</h2>
+<p>La forma correcta de comparar rendimiento es medir, no intuir. <code>%timeit</code> es un "magic" de Jupyter que ejecuta muchas veces y reporta el mejor tiempo:</p>
+<pre><code>import numpy as np
+
+datos = np.random.default_rng(0).random((1000, 500))
+
+# en Jupyter:
+# %timeit datos.mean(axis=0)          # microsegundos
+# %timeit datos + 1                   # microsegundos
+# %timeit np.dot(datos, datos.T)      # unos pocos milisegundos</code></pre>
+<p>En un script normal, la misma idea con el módulo <code>time</code>:</p>
+<pre><code>import time
+inicio = time.perf_counter()
+resultado = datos * 2 + 1
+print(f"tardó {time.perf_counter() - inicio:.6f}s")</code></pre>
+<p>La regla: medí antes de optimizar. El 99% de las veces, la versión vectorizada ya es la más rápida, y saber medir te evita optimizar código que no es el cuello de botella.</p>
+
+<h2>Cuándo vectorizar y cuándo no</h2>
+<p>Vectorizar no es siempre la respuesta automática:</p>
+<table>
+<thead>
+<tr><th>Situación</th><th>Recomendación</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Datos grandes (más de ~100k elementos)</td><td>Vectorizar</td><td>La aceleración es enorme</td></tr>
+<tr><td>Colecciones chicas (menos de ~10k)</td><td>Da casi igual</td><td>La sobrecarga de crear arrays domina</td></tr>
+<tr><td>Lógica condicional compleja por fila</td><td><code>np.where</code> o bucle</td><td>Vectorizar exige pensarlo como operación</td></tr>
+<tr><td>Transformaciones puras de números</td><td>Vectorizar siempre</td><td>Es el caso natural de NumPy</td></tr>
+</tbody>
+</table>
+<p>En datos de verdad (millones de filas), vectorizar es la diferencia entre un job de minutos y uno de horas. Pero no te obsesiones con micro-optimizar lo chico: la legibilidad también es parte del rendimiento del equipo.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: "estirar" arrays a mano con <code>np.tile</code> o <code>np.repeat</code> para imitar lo que el broadcasting hace solo. Además de más código, duplica memoria innecesariamente y, cuando las formas cambian, se rompe donde menos lo esperás. La corrección: dejar que el broadcasting trabaje y solo ajustar dimensiones con <code>reshape</code> o <code>[:, None]</code>. Si un colega te pregunta "¿por qué el tile?", la respuesta casi siempre es "no hacía falta".
+</div>
+
+<h2>Ejemplo completo: estandarizar un dataset y medir el tiempo</h2>
+<p>Flujo completo: cargar una matriz, estandarizarla por columna con broadcasting y medir cuánto tardó:</p>
+<pre><code>import numpy as np
+import time
+
+rng = np.random.default_rng(42)
+datos = rng.normal(50, 15, size=(10000, 8))   # 10 mil registros, 8 variables
+
+inicio = time.perf_counter()
+media = datos.mean(axis=0)
+desvio = datos.std(axis=0)
+estandarizado = (datos - media) / desvio
+tiempo = time.perf_counter() - inicio
+
+print(f"Tiempo de estandarización: {tiempo:.5f}s")
+print("Media resultante por columna (debe ser ~0):")
+print(np.round(estandarizado.mean(axis=0), 6))
+print("Desvío resultante por columna (debe ser ~1):")
+print(np.round(estandarizado.std(axis=0), 6))</code></pre>
+<p>80.000 valores estandarizados en unos milisegundos. La versión con bucles tardaría una fracción de segundo o más, y el código sería 10 veces más largo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>El broadcasting y la medición de tiempo son parte del oficio de todo ingeniero o analista de datos:</p>
+<ul>
+<li><strong>En preprocesamiento</strong>: escalar columnas, restar medias, calcular ratios entre columnas y filas se hace con broadcasting sobre la matriz completa.</li>
+<li><strong>En entrenamiento</strong>: antes de meter datos a un modelo, todo el equipo aplica el mismo patrón de estandarización; por eso scikit-learn envuelve esta operación en un transformador reutilizable.</li>
+<li><strong>En performance reviews</strong>: un pipeline que tarda 40 minutos se audita midiendo cada paso con <code>%timeit</code> o profiling; los cuellos de botella casi siempre se resuelven vectorizando una operación.</li>
+<li><strong>En revisión de código</strong>: "este bucle se puede vectorizar" es el comentario de rendimiento más frecuente en los PR de datos. Saber defenderte o ceder educadamente depende de que entiendas los tiempos reales.</li>
+</ul>
+<p>En resumen: entender broadcasting no es una curiosidad teórica. Es lo que te permite escribir preprocesamiento correcto (con las dimensiones bien alineadas), rápido (sin bucles) y corto (en tres líneas).</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Sumá el vector <code>np.array([1, 2, 3])</code> a la matriz <code>np.ones((2, 3))</code> y verificá el resultado.</li>
+<li>Convertí el vector <code>np.array([4, 5, 6])</code> en columna con <code>[:, None]</code> y mostrá su forma.</li>
+<li>Multiplicá cada columna de <code>np.arange(12).reshape(3, 4)</code> por un vector de 4 pesos usando broadcasting.</li>
+<li>Estandarizá <code>np.array([[1, 2], [3, 4], [5, 6]])</code> por columna y verificá que cada columna tiene media 0.</li>
+<li>Medí con <code>time.perf_counter()</code> cuánto tarda <code>datos * 2 + 1</code> sobre un array de un millón de elementos.</li>
+</ol>
+<p>Si completaste los 5 pasos, operás arrays de formas distintas con confianza y medís tu propio rendimiento.</p>
+<p class="lesson-end">El broadcasting es lo que hace que las operaciones se sientan "gratis" en NumPy: sin copias, sin bucles y sin errores de dimensión. Con esto ya podés manejar matrices grandes; la próxima lección cierra el módulo con la carga de datos desde archivos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

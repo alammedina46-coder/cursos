@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series y DataFrames - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Series y DataFrames</h1>
+<p class="lead">pandas es la librería con la que vas a tocar casi todos los datos de tu trabajo: una tabla, una planilla de Excel, un log de ventas. Se instala con <code>pip install pandas</code> y su corazón son dos estructuras: la <strong>Series</strong> (una columna) y el <strong>DataFrame</strong> (una tabla completa). Esta lección es pura práctica: abrí un cuaderno o tu editor y corré cada línea.</p>
+
+<blockquote>
+Un DataFrame es una tabla con filas y columnas con nombre, como una hoja de Excel pero en código. Casi todo lo que hagas en ciencia de datos empieza con un DataFrame en la mano y termina con otro DataFrame en la mano.
+</blockquote>
+
+<h2>La diferencia con las listas de Python</h2>
+<p>Python ya trae listas, que son muy útiles pero limitadas para datos: no tienen nombre de columna, no distinguen tipos por columna, y trabajar con varias listas a la vez es incómodo. Las Series y los DataFrames agregan estructura y herramientas de análisis sobre esos datos:</p>
+<table>
+<thead>
+<tr><th>Característica</th><th>Lista de Python</th><th>Series / DataFrame</th></tr>
+</thead>
+<tbody>
+<tr><td>Columna con nombre</td><td>No</td><td>Sí</td></tr>
+<tr><td>Tipos por columna</td><td>No (todo mezclado)</td><td>Sí (dtypes)</td></tr>
+<tr><td>Índice etiquetado</td><td>Solo posiciones 0, 1, 2...</td><td>Etiquetas propias</td></tr>
+<tr><td>Métodos de análisis</td><td>Casi ninguno</td><td>describe, groupby, merge...</td></tr>
+<tr><td>Filtros</td><td>Con bucles manuales</td><td>Con operadores directos</td></tr>
+</tbody>
+</table>
+<p>La regla mental: si tenés una columna de datos, es una <strong>Series</strong>; si tenés varias columnas relacionadas entre sí, es un <strong>DataFrame</strong>. En la práctica trabajás casi siempre con DataFrames y las Series aparecen cuando seleccionás una columna. Todo lo que aprendas hoy sobre estas dos estructuras es la base de los módulos 4, 5 y 6: cada gráfico y cada modelo se alimenta de un DataFrame.</p>
+
+<h2>Crear una Series desde una lista o un diccionario</h2>
+<p>Una Series es una columna con un índice. Se crea desde una lista (el índice queda por posición) o desde un diccionario (las claves se vuelven el índice):</p>
+<pre><code>import pandas as pd
+
+ventas = pd.Series([120, 350, 80, 210])
+print(ventas)
+# 0    120
+# 1    350
+# 2     80
+# 3    210
+# dtype: int64
+
+precios = pd.Series({"manzana": 12, "pera": 15, "uva": 40})
+print(precios["pera"])      # 15
+print(precios.index)        # Index(['manzana', 'pera', 'uva'], dtype='object')</code></pre>
+<p>Fijate que cada valor tiene una <strong>etiqueta</strong> a la izquierda (el índice) y un tipo a la derecha (<code>dtype</code>). Las operaciones se propagan a toda la columna, algo imposible con una lista común:</p>
+<pre><code>print(precios * 2)          # multiplica todos los valores
+print(ventas.sum())         # 760
+print(ventas.mean())        # 190.0</code></pre>
+
+<h3>El índice: la columna invisible</h3>
+<p>El índice es lo que distingue a pandas de una lista: cada fila tiene una etiqueta, y esa etiqueta es lo que usás para ubicar datos. No tiene que ser 0, 1, 2...: puede ser un código de cliente, una fecha o un producto. Cuando el índice tiene significado (por ejemplo, fechas), pandas desbloquea herramientas como <code>resample</code> y <code>rolling</code> que vas a ver en la lección 03-05.</p>
+<p>Por ahora, el índice por defecto te alcanza. Lo importante es que sepas que existe: cuando veas una columna rara a la izquierda de tus datos, no son datos: es el índice.</p>
+
+<h2>Crear un DataFrame desde listas y diccionarios</h2>
+<p>El DataFrame es la tabla. La forma más común en lecciones de crear uno a mano es con un diccionario, donde cada clave es una columna y el valor es la lista de datos:</p>
+<pre><code>import pandas as pd
+
+data = {
+    "producto": ["manzana", "pera", "uva", "naranja"],
+    "precio": [12, 15, 40, 9],
+    "stock": [100, 80, 20, 150],
+}
+df = pd.DataFrame(data)
+print(df)
+#    producto  precio  stock
+# 0   manzana      12    100
+# 1      pera      15     80
+# 2       uva      40     20
+# 3  naranja       9     150</code></pre>
+<p>También podés crearlo desde una lista de listas pasando el nombre de las columnas aparte, útil cuando los datos ya vienen así de un archivo:</p>
+<pre><code>filas = [["manzana", 12], ["pera", 15], ["uva", 40]]
+df2 = pd.DataFrame(filas, columns=["producto", "precio"])
+print(df2)</code></pre>
+
+<h3>Diccionario o lista de listas: cuándo usar cada uno</h3>
+<p>El diccionario es el más legible: la estructura del código refleja la estructura de la tabla. La lista de listas es lo que vas a usar cuando los datos lleguen como filas (por ejemplo, desde un archivo o una base de datos). La regla práctica: diccionario para datos que escribís vos, lista de listas para datos que trae una máquina. En el trabajo real casi nunca armás un DataFrame a mano: lo creás con <code>pd.read_csv</code> (lección 03-02), pero entender cómo se arma por dentro te hace mucho más fácil predecir qué hace cada función.</p>
+
+<h2>Conocer tu tabla: shape, dtypes, head, tail, info y describe</h2>
+<p>El primer reflejo al recibir una tabla es ver de qué se trata. Estos métodos son el "hola" de cualquier análisis y los vas a correr en cada script:</p>
+<pre><code>print(df.shape)        # (4, 3): 4 filas, 3 columnas
+print(df.dtypes)       # tipo de cada columna
+# producto    object
+# precio       int64
+# stock        int64
+
+print(df.head(2))      # primeras 2 filas
+print(df.tail(2))      # últimas 2 filas
+
+df.info()              # resumen: filas, columnas y tipos
+print(df.describe())   # estadística básica de las columnas numéricas</code></pre>
+<p><code>describe()</code> te da count, mean, std, min, cuartiles y max de cada columna numérica en una sola llamada. Es el resumen rápido que mirás antes de escribir cualquier hipótesis.</p>
+
+<h3>Los dtypes: por qué importa el tipo de cada columna</h3>
+<p>pandas es exigente con los tipos porque cada operación depende de ellos: no podés sumar números que quedaron como texto, ni agrupar por fechas que quedaron como strings. Los <code>dtype</code> más comunes que vas a ver son <code>int64</code> (enteros), <code>float64</code> (decimales), <code>object</code> (texto) y <code>datetime64</code> (fechas, en la lección 03-05). Cuando una columna que esperabas numérica aparece como <code>object</code>, es la señal de que hay que limpiar: los números con puntos, comas o signos de moneda se cargan como texto y hay que corregirlos (lección 03-03).</p>
+<table>
+<thead>
+<tr><th>dtype</th><th>Significa</th><th>Problema típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>int64</code></td><td>Enteros</td><td>Ninguno: listo para sumar y agrupar</td></tr>
+<tr><td><code>float64</code></td><td>Decimales</td><td>Aparecen cuando hay NaN (lección 03-03)</td></tr>
+<tr><td><code>object</code></td><td>Texto</td><td>Números que quedaron como texto</td></tr>
+<tr><td><code>datetime64</code></td><td>Fechas</td><td>Fechas que quedaron como texto</td></tr>
+</tbody>
+</table>
+
+<h2>Seleccionar columnas</h2>
+<p>Seleccionar una columna devuelve una <strong>Series</strong>; seleccionar varias devuelve un <strong>DataFrame</strong>. La diferencia importa para saber qué métodos tenés disponibles:</p>
+<pre><code>precios_col = df["precio"]        # Series
+tabla = df[["producto", "precio"]]  # DataFrame con dos columnas
+
+print(df["precio"].mean())        # 19.0
+print(tabla.shape)                # (4, 2)</code></pre>
+
+<h2>Seleccionar filas con loc e iloc</h2>
+<p>Para filas tenés dos accesos: <code>loc</code> usa etiquetas del índice y <code>iloc</code> usa posiciones numéricas. Ambos aceptan rangos con el mismo formato de slicing de Python, pero son excluyentes entre sí:</p>
+<pre><code>print(df.loc[1])           # fila con índice 1 (por etiqueta)
+print(df.iloc[0])          # primera fila (por posición)
+
+print(df.loc[0:2])         # filas 0, 1 y 2 (loc incluye el final)
+print(df.iloc[0:2])        # filas 0 y 1 (iloc excluye el final)
+
+print(df.iloc[:, 1])       # toda la columna en posición 1
+print(df.loc[:, "precio"]) # toda la columna "precio"</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La trampa clásica: <code>loc[0:2]</code> incluye la fila 2 porque trabaja con etiquetas, mientras que <code>iloc[0:2]</code> la excluye porque trabaja con posiciones. Si ves una fila de más o de menos en tus resultados, es casi siempre esta diferencia.
+</div>
+
+<h2>Unir filas y columnas en una sola selección</h2>
+<p>Combinando lo anterior podés recortar la tabla a lo que necesitás en una línea, sin tocar los datos originales:</p>
+<pre><code>recorte = df.loc[1:3, ["producto", "stock"]]
+print(recorte)
+#   producto  stock
+# 1     pera     80
+# 2      uva     20
+# 3  naranja    150</code></pre>
+<p>Esta idea de "seleccionar sin modificar" es la base de pandas: las selecciones devuelven copias y el DataFrame original queda intacto, así podés explorar sin miedo.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: encadenar selecciones como <code>df["precio"][0]</code> o <code>df[df["monto"] &gt; 900]["monto"]</code>. Cada corchete devuelve una copia, y cuando además intentás asignar con ese patrón (<code>df["monto"][df["monto"] &gt; 900] = 0</code>) pandas lanza <code>SettingWithCopyWarning</code>: no sabés si estás editando el original o una copia, y el resultado depende de la versión. La corrección es una sola selección con <code>loc</code>: <code>df.loc[df["monto"] &gt; 900, "monto"] = 0</code>. Una sola operación, un solo lugar, sin ambigüedad.
+</div>
+
+<h2>Ejemplo completo: de una tabla a un informe de ventas</h2>
+<p>Juntemos todo: crear una tabla, explorarla y hacer un par de cálculos de negocio en un flujo único.</p>
+<pre><code>import pandas as pd
+
+ventas = pd.DataFrame({
+    "vendedor": ["Ana", "Luis", "Ana", "Luis", "Ana"],
+    "sucursal": ["Norte", "Sur", "Norte", "Sur", "Norte"],
+    "monto": [1000, 800, 1500, 600, 1200],
+})
+
+print(ventas.shape)                  # (5, 3)
+print(ventas["monto"].sum())         # 5100
+print(ventas.describe())
+print(ventas.loc[ventas["monto"] &gt; 900])
+#   vendedor sucursal  monto
+# 0      Ana    Norte   1000
+# 2      Ana    Norte   1500
+# 4      Ana    Norte   1200
+print(ventas["vendedor"].value_counts())
+# Ana     3
+# Luis    2</code></pre>
+<p>El flujo se lee como una historia: primero se crea la tabla, después se mira su tamaño y sus estadísticas, luego se filtra por condición con <code>loc</code> y por último se cuenta cuántas ventas hay por vendedor. Cada línea responde una pregunta, y la combinación de <code>shape</code>, <code>describe</code>, <code>loc</code> y <code>value_counts</code> es el protocolo estándar de cualquier análisis.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al recibir una tabla nueva</strong>: lo primero que se corre en el equipo es <code>df.info()</code> y <code>df.head()</code> para saber qué hay, cuántas filas y qué tipos. Es el protocolo de bienvenida a cualquier dataset.</li>
+<li><strong>Antes de filtrar</strong>: usás <code>describe()</code> para ver rangos y cuartiles y detectar si hay números raros (valores negativos, montos de miles de millones) antes de que contaminen el análisis.</li>
+<li><strong>Al entregar resultados</strong>: guardás en variables con nombres claros los recortes que usaste (<code>ventas_norte</code>, <code>clientes_activos</code>) para que el código se lea solo.</li>
+<li><strong>En revisión</strong>: tus colegas van a preguntar por el <code>shape</code> de cada paso ("cuántas filas quedaron tras el filtro"), así que acostumbrate a mostrarlo.</li>
+</ul>
+<p>En definitiva, Series y DataFrames son las herramientas con las que vas a saludar a cada conjunto de datos que te cruces en tu carrera: dominar cómo se crean y cómo se exploran es invertir en todo lo que viene después.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una Series con los días de la semana y tres valores de ventas para lunes, martes y miércoles usando un diccionario.</li>
+<li>Crea un DataFrame llamado <code>clientes</code> con las columnas <code>nombre</code>, <code>edad</code> y <code>ciudad</code> para al menos 4 personas.</li>
+<li>Mostrá con <code>info()</code> y <code>describe()</code> qué hay en la tabla.</li>
+<li>Seleccioná la columna <code>edad</code> con corchetes y calculá su promedio.</li>
+<li>Con <code>loc</code> y <code>iloc</code>, obtené las dos primeras filas y solo las columnas de nombre y edad.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés crear estructuras de datos con pandas, explorarlas y seleccionar con precisión: la base de las próximas lecciones.</p>
+<p class="lesson-end">Siguiente lección: leer y escribir datos desde archivos reales.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

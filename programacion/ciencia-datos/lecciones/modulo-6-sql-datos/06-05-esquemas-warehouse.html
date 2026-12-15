@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelado de datos y data warehouse - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 6 · SQL y bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>Modelado de datos y data warehouse</h1>
+<p class="lead">Antes de escribir una consulta, alguien decidió cómo se guardan los datos: qué es un producto, qué es una venta y cómo se relacionan. Ese trabajo se llama modelado de datos, y de él depende que tus consultas sean simples o un calvario. Esta lección te muestra las piezas y el esquema que domina el mundo analítico.</p>
+
+<blockquote>
+Un buen modelo hace que las preguntas del negocio se respondan con consultas cortas. Un mal modelo hace que cada pregunta requiera joins enredados, datos duplicados y resúmenes manuales.
+</blockquote>
+
+<h2>El modelo entidad-relación</h2>
+<p>El modelo entidad-relación describe el mundo real como <strong>entidades</strong> (cosas: clientes, productos, pedidos) y <strong>relaciones</strong> entre ellas (un cliente hace muchos pedidos). De ese modelo se derivan las tablas:</p>
+<table>
+<thead>
+<tr><th>Entidad</th><th>Se vuelve una tabla</th><th>Columnas clave</th></tr>
+</thead>
+<tbody>
+<tr><td>Cliente</td><td>clientes</td><td>cliente_id, nombre, ciudad</td></tr>
+<tr><td>Producto</td><td>productos</td><td>producto_id, nombre, precio</td></tr>
+<tr><td>Venta</td><td>ventas</td><td>venta_id, cliente_id, fecha, monto</td></tr>
+</tbody>
+</table>
+<p>Cada fila es una ocurrencia de la entidad y cada columna un atributo. Las relaciones entre tablas se expresan con claves, que son la siguiente pieza.</p>
+
+<h2>Claves primarias y foráneas</h2>
+<p>La <strong>clave primaria</strong> identifica de forma única cada fila de una tabla. La <strong>clave foránea</strong> es una columna que apunta a la clave primaria de otra tabla y materializa la relación:</p>
+<pre><code>CREATE TABLE clientes (
+    cliente_id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    ciudad TEXT
+);
+
+CREATE TABLE ventas (
+    venta_id INTEGER PRIMARY KEY,
+    cliente_id INTEGER NOT NULL REFERENCES clientes(cliente_id),
+    producto_id INTEGER NOT NULL REFERENCES productos(producto_id),
+    fecha DATE NOT NULL,
+    monto NUMERIC NOT NULL
+);</code></pre>
+<p><code>REFERENCES</code> le avisa a la base que <code>ventas.cliente_id</code> solo puede tomar valores que existan en <code>clientes</code>. Así la base misma evita ventas huérfanas: esa garantía se llama <strong>integridad referencial</strong>.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+La convención de nombres que vas a ver en toda empresa: clave primaria llamada <code>&lt;tabla&gt;_id</code> (ej. <code>venta_id</code>) y foráneas que repiten el nombre de la tabla referenciada. Ese patrón hace que los joins se lean solos: <code>ON ventas.cliente_id = clientes.cliente_id</code>.
+</div>
+
+<h2>Normalización básica</h2>
+<p>Normalizar es eliminar datos repetidos dividiendo tablas. La idea central: cada dato se guarda en un solo lugar. Un error típico es guardar el nombre del cliente dentro de cada venta:</p>
+<table>
+<thead>
+<tr><th>ventas (mal modelada)</th></tr>
+</thead>
+<tbody>
+<tr><td>venta_id | cliente | producto | monto</td></tr>
+<tr><td>1 | Ana | Teclado | 1500</td></tr>
+<tr><td>2 | Ana | Mouse | 800</td></tr>
+</tbody>
+</table>
+<p>Si Ana cambia de nombre, hay que actualizar dos filas. Separando el cliente en su propia tabla, el cambio se hace una sola vez y las ventas solo guardan el <code>cliente_id</code>. Eso es la normalización en acción: eliminar redundancia, a costa de más tablas y más joins.</p>
+
+<h3>Las formas normales sin matemática</h3>
+<p>La normalización tiene reglas formales, pero en la práctica se resume en tres principios: cada celda guarda un solo valor (<strong>1FN</strong>), cada fila depende de toda su clave y no de una parte (<strong>2FN</strong>), y los datos que no dependen de la clave van a otra tabla (<strong>3FN</strong>). No hace falta memorizar los nombres: cuando un dato aparece repetido en varias filas, hay una tabla nueva pidiendo nacer.</p>
+<table>
+<thead>
+<tr><th>Forma</th><th>Regla en una frase</th></tr>
+</thead>
+<tbody>
+<tr><td>1FN</td><td>Cada celda tiene un valor atómico, no listas</td></tr>
+<tr><td>2FN</td><td>Cada columna depende de toda la clave</td></tr>
+<tr><td>3FN</td><td>Los datos no relacionados con la clave van a otra tabla</td></tr>
+</tbody>
+</table>
+
+<h2>Esquema estrella: el estándar analítico</h2>
+<p>Para analizar, el modelo más usado es el <strong>esquema estrella</strong>: una tabla central de <strong>hechos</strong> rodeada de tablas de <strong>dimensiones</strong>.</p>
+<table>
+<thead>
+<tr><th>Tabla</th><th>Qué contiene</th><th>Ejemplos</th></tr>
+</thead>
+<tbody>
+<tr><td>Hechos</td><td>Medidas numéricas y claves de dimensiones</td><td>ventas: cantidad, monto, producto_id, cliente_id, fecha_id</td></tr>
+<tr><td>Dimensiones</td><td>Atributos descriptivos que dan contexto</td><td>productos, clientes, fechas, sucursales</td></tr>
+</tbody>
+</table>
+<p>La tabla de hechos es el centro (las ventas) y las dimensiones son los rayos de la estrella: cada una describe una manera de cortar los datos. Las consultas de reporte son joins simples de la estrella, y por eso el esquema se popularizó: es fácil de entender y rápido de consultar.</p>
+
+<pre><code>SELECT f.fecha, c.ciudad, SUM(f.monto) AS total
+FROM hechos_ventas AS f
+JOIN dim_clientes  AS c ON f.cliente_id = c.cliente_id
+JOIN dim_fechas    AS d ON f.fecha_id = d.fecha_id
+WHERE d.mes = 6
+GROUP BY f.fecha, c.ciudad;</code></pre>
+<p>La <strong>dimensión de fechas</strong> merece atención: en vez de guardar la fecha como texto, se guarda una clave a una tabla con mes, trimestre y año. Eso hace que "ventas del segundo trimestre" sea un filtro trivial y consistente.</p>
+<p>Una variante que vas a ver es el <strong>esquema copo de nieve</strong>: las dimensiones se normalizan todavía más (la dimensión de productos apunta a una tabla de categorías). Ahorra espacio de almacenamiento pero agrega joins, así que la mayoría de los equipos se queda con la estrella: el análisis prioriza la velocidad de lectura por sobre el espacio.</p>
+
+<h3>Hechos que crecen, dimensiones que no</h3>
+<p>La forma más fácil de distinguir los dos tipos de tabla es por su tamaño en el tiempo. La tabla de hechos crece con cada venta, cada evento, cada transacción: es larga y angosta. Las dimensiones cambian poco y describen el "quién, qué, dónde y cuándo": son bajas y anchas. Por eso los hechos guardan claves (el número de la dimensión) y las dimensiones guardan el texto legible.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: guardar la fecha como texto libre dentro de la tabla de hechos en lugar de una clave a la dimensión de fechas. Los filtros terminan en <code>WHERE fecha LIKE '%2026-06%'</code>, que son lentos y frágiles: un mismo mes aparece como "06/2026", "2026-06-03" o "junio" según quién haya cargado el dato, y el corte por trimestre se vuelve una pesadilla. La corrección es referenciar <code>dim_fechas</code> con un <code>fecha_id</code> y filtrar siempre por las columnas tipadas (mes, anio, trimestre).
+</div>
+
+<h2>Data warehouse vs bases transaccionales</h2>
+<p>El almacén de datos (data warehouse) no es un capricho: responde a otra clase de problema. Las bases transaccionales (OLTP) sirven a la operación diaria; el almacén (OLAP) sirve al análisis:</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>OLTP (operación)</th><th>OLAP (análisis)</th></tr>
+</thead>
+<tbody>
+<tr><td>Objetivo</td><td>Registrar operaciones en tiempo real</td><td>Responder preguntas y tendencias</td></tr>
+<tr><td>Patrón</td><td>Muchas escrituras cortas</td><td>Lecturas masivas y agregaciones</td></tr>
+<tr><td>Modelo</td><td>Normalizado (pocas redundancias)</td><td>Esquema estrella, listo para consultar</td></tr>
+<tr><td>Ejemplos</td><td>Un pago, un pedido</td><td>"Ventas por ciudad y por mes"</td></tr>
+</tbody>
+</table>
+<p>El proceso que copia los datos de las bases operativas al warehouse, en forma limpia y modelada, se llama <strong>ETL</strong> (extraer, transformar, cargar) y lo vas a ver en el módulo de pipelines. A vos te toca el lado de consumo: consultar el warehouse con SQL.</p>
+
+<h2>Cómo se ve un esquema de ventas</h2>
+<p>El esquema de ventas típico que vas a encontrar en el trabajo, dibujado como estrella:</p>
+<pre><code>dim_clientes (cliente_id, nombre, ciudad, nivel)
+dim_productos (producto_id, nombre, categoria, precio)
+dim_fechas (fecha_id, fecha, anio, mes, dia, trimestre)
+
+hechos_ventas (venta_id, fecha_id, cliente_id,
+               producto_id, sucursal_id, cantidad, monto)</code></pre>
+<p>Con solo tres dimensiones y una tabla de hechos resolvés casi cualquier informe comercial: ventas por producto, por ciudad, por mes, por categoría. Las columnas numéricas (<code>cantidad</code>, <code>monto</code>) viven en la tabla de hechos; los descriptivos, en las dimensiones. Esa separación es la esencia del modelado analítico.</p>
+
+<h2>Ejemplo completo: dimensión de fechas</h2>
+<p>Armar la dimensión de fechas es un clásico. En SQLite, una CTE que genera un año de fechas:</p>
+<pre><code>CREATE TABLE dim_fechas AS
+WITH RECURSIVE serie(dia) AS (
+    SELECT date('2026-01-01')
+    UNION ALL
+    SELECT date(dia, '+1 day') FROM serie WHERE dia &lt; date('2026-12-31')
+)
+SELECT dia AS fecha,
+       strftime('%Y', dia) AS anio,
+       strftime('%m', dia) AS mes,
+       strftime('%d', dia) AS dia,
+       strftime('%Y-%m', dia) AS mes_anio
+FROM serie;</code></pre>
+<p>La consulta genera los 365 días del año y les agrega las columnas de anio, mes y mes_anio con <code>strftime</code>. Cuando una venta entra al warehouse, su <code>fecha_id</code> apunta a esta tabla y cualquier corte temporal se hace con un filtro.</p>
+<p>Para validarlo de punta a punta, el mismo año de fechas generado y consultado desde Python:</p>
+<pre><code>import sqlite3
+import pandas as pd
+
+con = sqlite3.connect("warehouse.db")
+con.execute("""
+    CREATE TABLE IF NOT EXISTS dim_fechas AS
+    WITH RECURSIVE serie(dia) AS (
+        SELECT date('2026-01-01')
+        UNION ALL
+        SELECT date(dia, '+1 day') FROM serie WHERE dia &lt; date('2026-12-31')
+    )
+    SELECT dia AS fecha,
+           strftime('%Y', dia) AS anio,
+           strftime('%m', dia) AS mes,
+           strftime('%Y-%m', dia) AS mes_anio
+    FROM serie
+""")
+df = pd.read_sql("SELECT * FROM dim_fechas WHERE mes = '06'", con)
+con.close()
+print(df.head())</code></pre>
+<p>El <code>CREATE TABLE</code> corre dentro de SQLite (con <code>IF NOT EXISTS</code> para que sea repetible), y la lectura con pandas confirma que el corte "mes de junio" es un filtro trivial sobre una columna ya calculada.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Consultás dimensiones, no textos</strong>: en el warehouse, las columnas de fechas y categorías suelen ser claves que se resuelven con join. Acostumbrate a leer el modelo antes de escribir SQL.</li>
+<li><strong>Pedís el diccionario de datos</strong>: antes de tocar una tabla nueva, el equipo pide la documentación que explica cada columna y sus valores posibles.</li>
+<li><strong>Validás contra la fuente</strong>: los totales de una consulta se comparan contra los informes oficiales; si no dan, el problema suele estar en el modelo, no en tu query.</li>
+<li><strong>Proponés mejoras al modelo</strong>: cuando una consulta se repite con joins largos, el analista propone agregar una dimensión o una tabla de resumen al esquema.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Dibujá con texto el modelo entidad-relación de un negocio de ventas (clientes, productos, ventas).</li>
+<li>Definí con una frase qué es una clave primaria y qué es una clave foránea.</li>
+<li>Explicá en una línea por qué duplicar el nombre del cliente en cada venta es mal modelado.</li>
+<li>Escribí con texto la estructura del esquema estrella de ventas (1 tabla de hechos y 3 dimensiones).</li>
+<li>Completá la tabla: si la pregunta es "ventas por ciudad este mes", indicá qué dimensión filtrás y sobre qué hecho agregás.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés leer un modelo de datos y entender por qué el warehouse está diseñado para el análisis: el cierre del módulo de bases de datos.</p>
+<p class="lesson-end">Con esto cerrás el módulo de SQL y bases de datos. Felicitaciones.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

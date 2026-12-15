@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevistas técnicas y system design de frontend - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Entrevistas técnicas y system design de frontend</h1>
+<p class="lead">Esta es la lección que te lleva al trabajo: saber qué preguntan, cómo se responde y cómo presentar los proyectos que construiste en este curso para que brillen en una entrevista.</p>
+
+<blockquote>Una entrevista técnica no mide cuánto memorizaste: mide cómo piensas frente a un problema nuevo. El entrevistador quiere ver tu proceso, tus preguntas y tu honestidad, no una respuesta perfecta de memoria.</blockquote>
+
+<h2>Qué preguntan en una entrevista de frontend</h2>
+<p>La mayoría de las entrevistas combinan cuatro áreas. La clave es responder con ejemplos propios y no solo con definiciones.</p>
+<ul>
+<li><strong>Fundamentos web:</strong> cómo funciona el navegador, HTTP, DOM, eventos, flexbox y grid.</li>
+<li><strong>JavaScript:</strong> asincronía, closures, this, arrays y objetos, y el modelo de eventos.</li>
+<li><strong>React:</strong> componentes, props, estado, ciclo de vida, hooks, re-renders y memoización.</li>
+<li><strong>Arquitectura:</strong> organización de carpetas, patrones de componentes y rendimiento.</li>
+</ul>
+
+<h3>Cómo responder cada área</h3>
+<table>
+<thead>
+<tr><th>Área</th><th>Pregunta típica</th><th>Respuesta que se valora</th></tr>
+</thead>
+<tbody>
+<tr><td>Fundamentos web</td><td>¿Qué pasa al escribir una URL?</td><td>DNS, HTTP, servidor, HTML, render</td></tr>
+<tr><td>JavaScript</td><td>¿Qué es una closure?</td><td>Definición + ejemplo concreto</td></tr>
+<tr><td>React</td><td>¿Cuándo se re-renderiza un componente?</td><td>Props, estado, contexto + ejemplo real</td></tr>
+<tr><td>Arquitectura</td><td>¿Cómo ordenarías una app grande?</td><td>Features, capas y criterios de decisión</td></tr>
+</tbody>
+</table>
+<p>El patrón ganador es: definición breve, ejemplo de tu código y por qué elegiste esa solución. "En mi proyecto del curso usé X para resolver Y" vale más que cualquier definición de manual.</p>
+
+<h2>Preguntas típicas de system design frontend</h2>
+<p>En las entrevistas de system design te piden diseñar una aplicación completa en voz alta. Dos ejemplos clásicos:</p>
+<ul>
+<li><strong>Diseña una app de chat:</strong> lista de conversaciones, envío de mensajes, notificaciones y estados de conexión.</li>
+<li><strong>Diseña una tienda:</strong> catálogo, detalle de producto, carrito, checkout y búsqueda.</li>
+</ul>
+<p>No hay una sola respuesta correcta. Lo que se evalúa es tu proceso de pensamiento y tu criterio de priorización.</p>
+
+<h3>Qué evalúa el entrevistador</h3>
+<p>No busca que diseñes la solución perfecta: busca que organices el problema, que hagas preguntas antes de diseñar y que expliques por qué tomas cada decisión. Priorizar también se evalúa: "el checkout es lo más crítico, la búsqueda puede llegar después" demuestra más criterio que enumerar diez features sin orden.</p>
+
+<h2>Cómo estructurar la respuesta</h2>
+<p>Un buen diseño sigue un orden fijo. Usa esta estructura en cualquier ejercicio y nunca te quedarás sin saber qué decir.</p>
+<ol>
+<li><strong>Requisitos:</strong> aclara qué necesita la app. Pregunta y resume antes de diseñar.</li>
+<li><strong>Arquitectura:</strong> decide si es SPA, el router y las páginas principales.</li>
+<li><strong>Componentes:</strong> divide la UI en componentes y jerarquía.</li>
+<li><strong>Estado:</strong> qué estado es local, global y cuál se guarda en el servidor.</li>
+<li><strong>APIs:</strong> qué endpoints necesita y qué forma tienen los datos.</li>
+<li><strong>Rendimiento:</strong> lazy loading, memoización y optimización de imágenes.</li>
+</ol>
+
+<h3>La estructura te da seguridad</h3>
+<p>El orden de los seis pasos es tu red de seguridad: aunque la app te tome por sorpresa, siempre sabes por dónde arrancar. Empezar con preguntas (¿quiénes son los usuarios? ¿es mobile?) compra tiempo y muestra criterio. El entrevistador casi siempre tiene respuestas preparadas para esas preguntas, así que el diálogo se vuelve natural.</p>
+
+<h2>Ejemplo: diseñar una tienda en seis pasos</h2>
+<ol>
+<li><strong>Requisitos:</strong> listar productos, ver detalle, agregar al carrito y completar la compra.</li>
+<li><strong>Arquitectura:</strong> SPA con rutas para portada, detalle, carrito y checkout.</li>
+<li><strong>Componentes:</strong> ProductoCard, ListaProductos, CarritoView y formulario de pago.</li>
+<li><strong>Estado:</strong> catálogo viene de la API; el carrito es estado global compartido.</li>
+<li><strong>APIs:</strong> GET /productos, GET /productos/:id, POST /pedidos.</li>
+<li><strong>Rendimiento:</strong> lazy loading de checkout y detalle, imágenes con srcset.</li>
+</ol>
+<p>Hablar de los seis pasos ordenados demuestra criterio de arquitecto, no solo conocimiento de React.</p>
+
+<h3>Justificar cada decisión</h3>
+<p>Cada paso es una oportunidad de mostrar por qué: por qué el carrito es estado global (lo necesitan varias rutas), por qué el catálogo no se guarda en memoria (viene de la API), por qué el checkout carga con lazy (se usa poco y pesa). No basta con decir qué: el valor está en el porqué.</p>
+
+<h2>Cómo presentar tus proyectos del curso</h2>
+<p>Tus proyectos son la mejor prueba de que sabes. Elige dos o tres y prepáralos con una historia clara.</p>
+<ul>
+<li><strong>El problema:</strong> qué hacía la app y para quién.</li>
+<li><strong>Las decisiones:</strong> por qué elegiste esa arquitectura, esos componentes y ese manejo de estado.</li>
+<li><strong>Los retos:</strong> un bug difícil o una optimización que lograste.</li>
+<li><strong>El resultado:</strong> la URL publicada en Vercel o Netlify, con código en GitHub.</li>
+</ul>
+<p>Cuando te pregunten por un proyecto, responde con la estructura anterior: qué era, qué decidiste y qué aprendiste.</p>
+
+<h3>Prepara tu historia antes de la entrevista</h3>
+<p>Escribir la historia una sola vez te prepara para todas las preguntas que la rodean. Si sabes por qué elegiste el estado local del carrito, la pregunta "¿y si dos pestañas comparten el carrito?" la contestas con la misma historia. Los proyectos del curso son honestos y reales: no necesitas inventar experiencia, necesitas saber contar lo que hiciste.</p>
+
+<h2>Ejemplo completo: simulación de entrevista</h2>
+<p>Así suena una buena conversación de system design, del lado correcto.</p>
+<p><strong>Entrevistador:</strong> "Diseña una app de notas en línea".</p>
+<p><strong>Candidata:</strong> "Antes de diseñar, dos preguntas: ¿las notas son privadas por usuario o compartidas? ¿Hay edición en tiempo real o es guardado manual?"</p>
+<p><strong>Entrevistador:</strong> "Privadas, y el guardado es manual con botón."</p>
+<p><strong>Candidata:</strong> "Perfecto. Entonces es una SPA con dos rutas: lista de notas y editor de una nota. Componentes: NotaCard, ListaNotas y EditorNotas. Estado local para el texto del editor, global para la lista, y el servidor guarda las notas. API: GET /notas, POST /notas, PUT /notas/:id. Rendimiento: lazy loading del editor, que es el más pesado."</p>
+<p><strong>Entrevistador:</strong> "¿Qué pasa si el usuario cierra la pestaña sin guardar?"</p>
+<p><strong>Candidata:</strong> "Buen punto. Podría marcar el editor como 'sin guardar' y usar beforeunload para avisar. En mi proyecto del curso resolví algo parecido con un estado de suciedad en el formulario."</p>
+<p>Esa respuesta une estructura, preguntas, decisiones y un ejemplo real. Eso es lo que una entrevista de frontend premia.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Las entrevistas de frontend varían: algunas son live coding en una pestaña compartida, otras son pair programming sobre un proyecto y otras piden presentar uno de tus repos. En todas se repite lo mismo: comunicación, proceso y honestidad. Decir "esto no lo sé, pero lo resolvería así" vale más que improvisar una respuesta falsa. Los equipos contratan a quien piensa con claridad, no a quien memorizó mejor.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Practica diseñando tu propia app del curso en voz alta con la estructura de seis pasos. Grabarte y escucharte corrige el ritmo y los titubeos.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No memorices respuestas. Las entrevistas avanzan con preguntas de seguimiento: si respondiste de memoria, el siguiente "por qué" te delata. Entiende cada concepto antes de intentar mostrarlo.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error fatal en una entrevista es inventar proyectos o experiencia. Un solo "¿y cómo hiciste eso?" sobre algo que no existe hunde la conversación entera y se corre la voz en el mercado. La corrección es lo que este curso te dio: proyectos reales publicados en Vercel o Netlify, con código en GitHub y una historia honesta de cada decisión. Eso no se puede inventar, pero tampoco hace falta: ya lo tenés.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elige uno de tus proyectos y resume su problema y sus decisiones en cinco frases.</li>
+<li>Diseña la app de chat completa con la estructura de seis pasos.</li>
+<li>Responde en voz alta: cómo manejarías el estado global de un carrito.</li>
+<li>Explica cómo harías lazy loading en una tienda con varias rutas.</li>
+<li>Graba tu presentación del proyecto y ajústala hasta que quede clara.</li>
+</ol>
+<p class="lesson-end">Con este curso completo y tus proyectos publicados, ya tienes lo necesario para entrar al mundo laboral del frontend.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

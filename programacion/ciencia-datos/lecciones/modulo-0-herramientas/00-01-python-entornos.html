@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python y entornos virtuales - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Python y entornos virtuales</h1>
+<p class="lead">Ciencia de datos se escribe casi siempre en Python. Antes de analizar un solo número necesitas tener Python instalado y, sobre todo, aislar cada proyecto en su propio entorno virtual. Este módulo es práctico: abre tu terminal y ejecuta cada comando.</p>
+
+<blockquote>
+Un entorno virtual es una copia aislada de Python por proyecto: instalar librerías ahí no afecta al resto de tu sistema ni a tus otros proyectos. Sin esta separación, cualquier proyecto que toques puede romper a los demás.
+</blockquote>
+
+<h2>Por qué Python en ciencia de datos</h2>
+<p>Python es el idioma de la ciencia de datos por tres razones concretas: la <strong>comunidad</strong> publica librerías de análisis antes que nadie, es <strong>legible</strong> (tu código expresa la operación, no la mecánica) y se <strong>integra</strong> con las herramientas de producción. Cuando un equipo de datos dice "el modelo está en Python", casi siempre habla de esta pila:</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Para qué sirve</th><th>Dónde la vas a ver</th></tr>
+</thead>
+<tbody>
+<tr><td><code>NumPy</code></td><td>Arrays y operaciones numéricas (la base de todo)</td><td>Módulo 2</td></tr>
+<tr><td><code>pandas</code></td><td>Tablas de datos: el Excel que vive en código</td><td>Módulos 3 y 4</td></tr>
+<tr><td><code>Matplotlib / Seaborn</code></td><td>Gráficos de exploración y de informe</td><td>Módulo 5</td></tr>
+<tr><td><code>scikit-learn</code></td><td>Modelos de machine learning</td><td>Módulos 6 y 7</td></tr>
+<tr><td><code>Jupyter</code></td><td>Cuadernos para explorar y presentar</td><td>Lección 00-04</td></tr>
+</tbody>
+</table>
+<p>La ventaja de Python frente a Excel es de escala: Excel aguanta miles de filas con paciencia; pandas maneja millones. Todo lo que aprendas sobre instalación y entornos rinde para todas las demás librerías del curso.</p>
+
+<h2>Instalar Python en Windows</h2>
+<p>Descarga el instalador desde <code>python.org</code> (el botón grande de descarga). En la primera pantalla del instalador, marca la casilla <strong>"Add Python to PATH"</strong> antes de continuar: sin eso, el sistema no encontrará el comando <code>python</code> desde el terminal. Luego verifica la instalación:</p>
+<pre><code>python --version    # muestra la versión instalada
+python --version
+py --version        # el lanzador de Windows, alternativa a python</code></pre>
+<p>En Windows, el comando puede ser <code>python</code> o <code>py</code> según cómo quedó configurado el PATH. Si <code>python</code> no responde, prueba con <code>py</code>: ambos hacen lo mismo y son intercambiables en el resto del curso.</p>
+
+<h3>Elegir la versión de Python</h3>
+<p>No todas las versiones son iguales para datos. La regla práctica: elegí la más reciente <em>estable</em> (3.12 o 3.13 hoy), porque las librerías de datos tardan un tiempo en soportar cada versión nueva: una librería instalada no implica que funcione si la versión de Python no es compatible. Evita las versiones beta (3.14): las librerías todavía no están compiladas para ellas.</p>
+
+<h3>Alternativa moderna: instalar con winget</h3>
+<p>Si prefieres el terminal desde el inicio, Windows 10/11 trae <code>winget</code>, el instalador de paquetes del sistema:</p>
+<pre><code>winget install Python.Python.3.12</code></pre>
+<p>Este método instala Python y configura el PATH automáticamente. Después de instalar, cierra y abre el terminal para que reconozca el nuevo comando.</p>
+
+<h2>El problema que resuelven los entornos virtuales</h2>
+<p>Imagina dos proyectos: uno de análisis de ventas usa <code>pandas 1.5</code> y otro, más nuevo, necesita <code>pandas 2.2</code>. Si instalas ambas versiones en el mismo Python global, la segunda sobrescribe a la primera y el proyecto viejo se rompe. Es un conflicto de dependencias:</p>
+<table>
+<thead>
+<tr><th>Proyecto</th><th>Necesita</th><th>Riesgo si comparten Python</th></tr>
+</thead>
+<tbody>
+<tr><td>Análisis de ventas</td><td>pandas 1.5</td><td>Se rompe si instalan 2.2</td></tr>
+<tr><td>Dashboard nuevo</td><td>pandas 2.2</td><td>Funciona, pero rompe al anterior</td></tr>
+</tbody>
+</table>
+<p>El <strong>entorno virtual</strong> resuelve esto: cada proyecto tiene su propio Python con sus propias librerías, y activarlo es solo un comando. Es la práctica estándar en toda empresa: nunca instales librerías directamente en el Python del sistema.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: instalar librerías en el Python global con <code>pip install</code> sin entorno. A las dos semanas no sabes qué paquete rompió qué proyecto, y reinstalar tu sistema no te devuelve la configuración. La regla es simple: cada proyecto, su entorno; y el Python global queda casi limpio.
+</div>
+
+<h2>venv: el entorno virtual estándar</h2>
+<p>Python trae <code>venv</code> incorporado: no hay que instalar nada. Se crea con un comando y se activa con otro:</p>
+<pre><code>python -m venv .venv           # crea el entorno en la carpeta .venv
+.venv\Scripts\activate          # lo activa (Windows)
+deactivate                      # lo desactiva</code></pre>
+<p>La convención es llamarlo <code>.venv</code> (con punto adelante para que quede oculto). Al activarlo, el terminal muestra el nombre del entorno entre paréntesis: <code>(.venv) C:\proyectos\ventas&gt;</code>. Mientras esté activo, <code>pip install</code> instala dentro del entorno, nunca en el sistema.</p>
+
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>python -m venv .venv</code></td><td>Crea el entorno</td></tr>
+<tr><td><code>.venv\Scripts\activate</code></td><td>Lo activa (Windows)</td></tr>
+<tr><td><code>deactivate</code></td><td>Sale del entorno</td></tr>
+<tr><td><code>pip list</code></td><td>Muestra los paquetes del entorno activo</td></tr>
+<tr><td><code>pip install pandas</code></td><td>Instala pandas dentro del entorno</td></tr>
+</tbody>
+</table>
+
+<h3>El comando para instalar paquetes: pip</h3>
+<p><code>pip</code> es el gestor de paquetes de Python: descarga e instala librerías desde el índice oficial. Siempre se usa con el entorno activo, porque activar el entorno cambia cuál <code>python</code> y cuál <code>pip</code> usa el terminal: si no activas, el paquete queda en el Python global y el import falla.</p>
+<pre><code>pip install numpy pandas matplotlib   # instala varias librerías a la vez
+pip install jupyter                   # cuadernos de análisis
+pip install scikit-learn              # modelos de machine learning
+pip freeze                            # lista versiones exactas (para el requirements)</code></pre>
+<p>Fíjate en <code>pip freeze</code>: lista cada paquete con su versión exacta. Ese es el contenido que luego va al <code>requirements.txt</code> (lo verás en la lección 00-06).</p>
+
+<h2>Ejemplo completo: primer entorno con pandas</h2>
+<p>Vamos a armar todo lo aprendido en un flujo que funciona de punta a punta: crear un proyecto, su entorno, instalar una librería, escribir un análisis mínimo y congelar las dependencias. Primero los comandos de terminal:</p>
+<pre><code>mkdir mi-analisis
+cd mi-analisis
+python -m venv .venv
+.venv\Scripts\activate
+pip install pandas
+python -c "import pandas as pd; print(pd.__version__)"</code></pre>
+<p>El último comando importa pandas y muestra su versión. Si ves un número sin errores, tu entorno funciona. Ahora crea un archivo <code>analisis.py</code> en la misma carpeta:</p>
+<pre><code>import pandas as pd
+
+ventas = pd.DataFrame({
+    "dia": ["lun", "mar", "mie"],
+    "monto": [120, 150, 130],
+})
+print(ventas.head())
+print("Promedio:", ventas["monto"].mean())</code></pre>
+<p>Y ejecútalo dentro del entorno activo:</p>
+<pre><code>python analisis.py
+pip freeze &gt; requirements.txt</code></pre>
+<p>El script corre con el pandas del entorno, y <code>pip freeze</code> guarda las versiones exactas en <code>requirements.txt</code> para que cualquiera lo reproduzca: <strong>entorno creado, dependencia instalada, análisis corrido, versión documentada</strong>.</p>
+
+<h2>Buenas prácticas del día a día</h2>
+<ul>
+<li><strong>Un entorno por proyecto</strong>, siempre. Si dudas, crea uno nuevo.</li>
+<li><strong>El entorno no se sube a Git</strong>: la carpeta <code>.venv</code> va al <code>.gitignore</code> (se regenera con <code>python -m venv</code> y el <code>requirements.txt</code>).</li>
+<li><strong>Activar y desactivar</strong> es parte de la rutina: activa al empezar, desactiva cuando cambias de proyecto.</li>
+<li><strong>Documenta las versiones</strong>: exporta <code>pip freeze &gt; requirements.txt</code> antes de cerrar un proyecto para que otro equipo lo pueda reproducir.</li>
+<li><strong>Nunca uses <code>sudo pip install</code></strong> (en Linux) ni instales globalmente sin motivo: rompe tu sistema sin aviso.</li>
+</ul>
+
+<h3>Qué pasa si un comando falla</h3>
+<p>Los errores de instalación tienen casi siempre una de estas tres causas, y cada una tiene su lectura. Y si el comando <code>python</code> no existe pero sí <code>py</code>, el problema no es Python: es el PATH.</p>
+<table>
+<thead>
+<tr><th>Error</th><th>Causa</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td><code>'python' is not recognized</code></td><td>Python no está en el PATH</td><td>Reinstala marcando "Add to PATH" o usa <code>py</code></td></tr>
+<tr><td><code>No module named pandas</code></td><td>El entorno activo no tiene la librería</td><td><code>pip install</code> con el entorno activo</td></tr>
+<tr><td><code>Permission denied</code></td><td>Instalaste sin entorno activo</td><td>Activa el entorno y repite</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, los entornos son parte del flujo diario:</p>
+<ul>
+<li><strong>Al tomar un proyecto</strong>: clonas el repo y corres <code>python -m venv .venv</code> + <code>pip install -r requirements.txt</code>. En dos comandos reproduces el entorno exacto de producción.</li>
+<li><strong>Al agregar una librería</strong>: la instalas en tu entorno, la pruebas, y actualizas <code>requirements.txt</code> para que el resto del equipo la tenga.</li>
+<li><strong>En servidores</strong>: el código se despliega con su entorno ya preparado (contenedores, que verás más adelante), nunca con el Python del servidor.</li>
+<li><strong>En revisión de código</strong>: si alguien usa una librería sin declararla en <code>requirements.txt</code>, es un comentario seguro en la review: "no se reproduce en un entorno limpio".</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>practica-entornos</code> y entra en ella.</li>
+<li>Crea un entorno virtual <code>.venv</code> y actívalo.</li>
+<li>Instala <code>numpy</code> y verifica la versión con <code>python -c "import numpy; print(numpy.__version__)"</code>.</li>
+<li>Desactiva el entorno y prueba instalar <code>pandas</code>: si no está activo, no debes ensuciar tu sistema; vuelve a activarlo y repite.</li>
+<li>Cierra con <code>pip freeze</code> para ver los paquetes instalados en el entorno.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes crear y gestionar entornos virtuales, la base de todo trabajo de datos. El mismo hábito te va a acompañar en cada lección del curso.</p>
+<p class="lesson-end">Python no se aprende instalándolo: se aprende entendiendo dónde vive cada librería. Con un entorno por proyecto, tus análisis siempre arrancan limpios y reproducibles.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

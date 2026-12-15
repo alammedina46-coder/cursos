@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 3 · Hardening de un servidor Linux - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 3 · Hardening de un servidor Linux</h1>
+<p class="lead">Después de analizar tráfico y conocer la superficie de ataque, viene el lado defensivo práctico: endurecer un servidor. En este proyecto vas a tomar una máquina Linux con configuración débil (la de tu laboratorio) y aplicarle un hardening profesional: SSH seguro, firewall por defecto, usuarios y privilegios ordenados, y verificación de que los cambios realmente surtieron efecto.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un servidor Linux endurecido en tu laboratorio, con un script de hardening reproducible, un antes y un después verificable con escaneos, y un README que documenta cada decisión y su razón. Es el proyecto que más se parece al trabajo de un administrador de seguridad en el día uno.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Aplicar hardening de SSH: sin root, sin contraseña, con clave.</li>
+<li>Configurar un firewall (ufw) por defecto denegatorio con lo mínimo abierto.</li>
+<li>Revisar usuarios, permisos y actualizaciones de seguridad.</li>
+<li>Verificar el antes y el después con escaneos y comandos.</li>
+<li>Entregar un script reproducible y documentado.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>Trabajás sobre una máquina virtual del laboratorio (una Ubuntu o Debian fresca, o una que instalaste en el Proyecto 1). Antes de tocar nada, guardá un snapshot de la VM: así podés volver atrás si algo sale mal y comparar estados. Todo el hardening se prueba en esa VM propia.</p>
+<div class="callout danger">
+<strong class="tag">Seguridad</strong>
+Aplicá las técnicas de este proyecto solo en servidores que te pertenecen o sobre los que tenés autorización escrita. Endurecer un servidor ajeno, aunque sea "para ayudar", es modificar sistemas sin permiso y puede romper servicios productivos. Tu VM es el único campo de práctica válido de este curso.
+</div>
+
+<h2>Etapa 1 · Línea base: qué hay antes de endurecer</h2>
+<p>Antes de cambiar nada, registrás el estado inicial. Ese "antes" es lo que hace verificable el proyecto: sin línea base, no podés demostrar el efecto del hardening.</p>
+<pre><code># Estado inicial (guardar salida en escaneos/antes.txt)
+whoami && sudo -l                 # usuarios y privilegios
+grep -E "PermitRootLogin|PasswordAuthentication" /etc/ssh/sshd_config
+sudo ufw status                   # estado del firewall
+ss -tulpn | grep LISTEN           # servicios escuchando
+apt list --upgradable 2>/dev/null | head   # actualizaciones pendientes</code></pre>
+<table>
+<thead>
+<tr><th>Parámetro</th><th>Antes</th><th>Después (objetivo)</th></tr>
+</thead>
+<tbody>
+<tr><td>Root por SSH</td><td>Permitido</td><td>Prohibido</td></tr>
+<tr><td>Autenticación SSH</td><td>Contraseña</td><td>Solo clave pública</td></tr>
+<tr><td>Firewall</td><td>Inactivo</td><td>Denegar todo salvo 22, 80, 443</td></tr>
+<tr><td>Paquetes</td><td>Desactualizados</td><td>Actualizados</td></tr>
+</tbody>
+</table>
+
+<h2>Etapa 2 · Hardening de SSH</h2>
+<p>SSH es la puerta de entrada al servidor, así que es el primer objetivo. Los tres cambios que importan: prohibir el acceso root, prohibir la autenticación por contraseña (usar claves) y limitar quién puede conectarse.</p>
+<pre><code># Generar clave en tu máquina analista (no en el servidor)
+ssh-keygen -t ed25519 -f ~/.ssh/lab_servidor
+
+# Copiar la clave pública al servidor
+ssh-copy-id -i ~/.ssh/lab_servidor.pub usuario@servidor
+
+# En el servidor, editar /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+
+# Aplicar los cambios
+sudo systemctl reload sshd</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No cierres la sesión SSH actual hasta probar que la clave funciona en otra terminal. Un bloqueo por "PermitRootLogin no" o por "PasswordAuthentication no" mal aplicado te deja afuera de tu propio servidor. Probar antes de reiniciar el servicio es la diferencia entre un cambio profesional y un incidente de uno mismo.
+</div>
+
+<h2>Etapa 3 · Firewall por defecto denegatorio</h2>
+<p>Con <code>ufw</code> el firewall se configura en pocas líneas. La estrategia correcta es denegar todo por defecto y abrir solo lo necesario: así cualquier servicio olvidado queda bloqueado aunque esté corriendo.</p>
+<pre><code># En el servidor
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose</code></pre>
+<h3>Verificar sin perder acceso</h3>
+<p>Después de habilitar el firewall, comprobá desde otra máquina (tu Kali) que el SSH sigue funcionando y que un puerto no autorizado está cerrado. Si algo se rompe, el snapshot de la etapa 1 te deja volver al estado inicial.</p>
+
+<h2>Etapa 4 · Usuarios, actualizaciones y verificación final</h2>
+<p>El hardening no termina en SSH y firewall: revisá usuarios con privilegios, aplicá actualizaciones de seguridad y dejá el sistema ordenado. Después, el "después" del cuadro:</p>
+<pre><code># Revisar usuarios con shell y su privilegio sudo
+grep -E "/bin/(ba|z)?sh" /etc/passwd
+getent group sudo
+
+# Aplicar actualizaciones de seguridad
+sudo apt update && sudo apt upgrade -y
+
+# Estado final (guardar en escaneos/despues.txt)
+sudo ufw status verbose
+ss -tulpn | grep LISTEN
+sudo journalctl -u ssh --no-pager | tail -5</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Todo cambio de hardening responde una pregunta de negocio: "¿este servicio tiene que estar expuesto?". Si nadie lo usa por red, no se abre en el firewall. La regla de superficie mínima (menos puertos, menos usuarios, menos paquetes) es el corazón de cualquier hardening profesional.
+</div>
+
+<h2>Etapa 5 · Script reproducible y README</h2>
+<p>Lo que separa a un técnico de un profesional es que su trabajo se puede reproducir. Convertí todos los cambios en un script que otra persona pueda correr en una VM limpia:</p>
+<pre><code># configuracion/hardening.sh
+#!/bin/bash
+set -euo pipefail
+
+sed -i 's/^#*PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+systemctl reload sshd
+
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp
+ufw --force enable
+
+apt update && apt upgrade -y</code></pre>
+<p>En el README documentá cada decisión: qué cambiaste, por qué y cómo se verifica. Un reclutador que lee tu README tiene que poder explicar tu lógica sin abrir el script.</p>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>Repositorio <code>hardening-linux</code> con script, escaneos y README.</li>
+<li><code>escaneos/antes.txt</code> y <code>escaneos/despues.txt</code> comparables.</li>
+<li>El script <code>configuracion/hardening.sh</code> con <code>set -euo pipefail</code>.</li>
+<li>README con decisiones y razones de cada cambio.</li>
+<li>Capturas de <code>ufw status</code> y de la conexión SSH por clave.</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>La pregunta "¿cómo endurecerías un servidor Linux?" se responde con este proyecto de memoria: empezá por la línea base, seguí por SSH (sin root, sin contraseña), después firewall denegatorio, después actualizaciones, y cerrá con verificación. Si te preguntan el orden, la respuesta clave es "primero pruebo que no me quedo afuera y después cierro". El detalle del snapshot y de probar la clave antes de aplicar los cambios demuestra experiencia real.</p>
+
+<h3>Criterios de aceptación</h3>
+<p>El proyecto se da por terminado cuando cada control del cuadro de línea base pasó de "antes" a "después":</p>
+<table>
+<thead>
+<tr><th>Control</th><th>Antes</th><th>Después requerido</th></tr>
+</thead>
+<tbody>
+<tr><td>Root por SSH</td><td>Permitido</td><td>Prohibido (<code>PermitRootLogin no</code>)</td></tr>
+<tr><td>Autenticación SSH</td><td>Contraseña</td><td>Solo clave pública</td></tr>
+<tr><td>Firewall</td><td>Inactivo</td><td>Denegatorio con solo 22/80/443</td></tr>
+<tr><td>Actualizaciones</td><td>Pendientes</td><td>Aplicadas y verificadas</td></tr>
+</tbody>
+</table>
+
+<h2>Verificación</h2>
+<pre><code># Desde tu máquina analista, contra el servidor endurecido
+nmap -sT servidor          # solo quedan 22/80/443 abiertos
+ssh -i ~/.ssh/lab_servidor usuario@servidor   # entra con clave, no contraseña
+
+# En el servidor
+sudo ufw status verbose    # default deny incoming activo
+grep PermitRootLogin /etc/ssh/sshd_config     # debe decir "no"
+grep PasswordAuthentication /etc/ssh/sshd_config  # debe decir "no"
+diff escaneos/antes.txt escaneos/despues.txt  # mostrar el cambio</code></pre>
+<ul>
+<li>El escaneo muestra menos puertos abiertos que la línea base.</li>
+<li>SSH entra solo con clave pública y el root está bloqueado.</li>
+<li>El firewall deniega todo lo no autorizado por defecto.</li>
+<li>El script corre de punta a punta en una VM limpia.</li>
+</ul>
+
+<p class="lesson-end">Siguiente proyecto: Análisis de malware en sandbox.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

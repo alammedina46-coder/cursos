@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditorías de seguridad - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 9 · GRC y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Auditorías de seguridad</h1>
+<p class="lead">La auditoría es el momento en que la documentación se pone a prueba: alguien externo o interno revisa si lo que decís tener en tus políticas es real en tus sistemas. En esta lección vas a aprender los tipos de auditoría, las fases del proceso, cómo preparar evidencia y cómo actuar cuando una auditoría encuentra hallazgos (porque siempre encuentra algunos, y eso está bien).</p>
+
+<blockquote>
+Auditar no es buscar culpables: es verificar. La auditoría responde "¿lo que está documentado se cumple, los controles funcionan y la evidencia existe?". Un buen auditado agradece los hallazgos: son la lista priorizada de qué mejorar, con la presión de una fecha de corrección.
+</blockquote>
+
+<h2>Tipos de auditoría</h2>
+<p>Hay muchas formas de auditar, y conviene distinguirlas porque cada una tiene objetivos, públicos y profundidad distintos. La clasificación más útil para un analista es por origen y por objetivo:</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Quién la hace</th><th>Objetivo principal</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Interna</td><td>Equipo propio</td><td>Mejorar procesos antes de que un externo vea problemas</td><td>Revisión anual de acceso a sistemas</td></tr>
+<tr><td>Externa (certificación)</td><td>Organismo acreditado</td><td>Otorgar o renovar una certificación</td><td>Auditoría de ISO 27001</td></tr>
+<tr><td>Del cliente</td><td>Cliente o proveedor</td><td>Verificar que el socio cumple estándares</td><td>Cuestionario de seguridad de un cliente</td></tr>
+<tr><td>Regulatoria</td><td>Autoridad</td><td>Verificar cumplimiento de ley</td><td>Inspección de protección de datos</td></tr>
+<tr><td>Técnica (pentest)</td><td>Especialista</td><td>Probar controles explotando vulnerabilidades</td><td>Prueba de intrusión anual</td></tr>
+</tbody>
+</table>
+<p>La auditoría de cumplimiento (la que hace GRC) revisa procesos y evidencia; el pentest prueba la parte técnica con ataques controlados. En la práctica, se complementan: la auditoría de ISO 27001 puede pedir que exista una prueba de intrusión, pero el pentest en sí lo ejecuta otro equipo, en otro momento y con otra autorización.</p>
+
+<h2>Las fases de una auditoría</h2>
+<p>Una auditoría profesional sigue siempre el mismo esqueleto, esté auditando una pyme o una multinacional. Conocer las fases te saca el miedo: saber qué viene después te permite preparar cada etapa con tiempo.</p>
+<ol>
+<li><strong>Alcance y planificación</strong>: se define qué se audita, contra qué criterio y con qué recursos. Sin alcance claro no hay auditoría.</li>
+<li><strong>Recopilación de información</strong>: se piden documentos (políticas, procedimientos, registros) y se revisan los controles relevantes.</li>
+<li><strong>Trabajo de campo</strong>: entrevistas con responsables, pruebas de los controles y revisión de evidencia real (capturas, logs, firmas).</li>
+<li><strong>Informe y hallazgos</strong>: se documentan las observaciones, clasificadas por severidad, con evidencia y recomendación.</li>
+<li><strong>Seguimiento</strong>: se verifican las correcciones comprometidas en los plazos acordados. Sin seguimiento, la auditoría no cierra.</li>
+</ol>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La evidencia es la moneda de la auditoría. Una política firmada, un log de acceso, una captura de un control activado, un registro de capacitación: todo lo que se pueda mostrar y fechar vale más que mil explicaciones. Prepará una carpeta de evidencia por control antes de que llegue el auditor.
+</div>
+
+<h2>El informe de auditoría</h2>
+<p>El entregable final es el informe, y su corazón son los <strong>hallazgos</strong>. Cada hallazgo tiene el mismo formato estándar: qué se revisó, qué se esperaba encontrar (criterio), qué se encontró (hallazgo), por qué importa (riesgo) y qué se recomienda hacer (recomendación). Los hallazgos se clasifican por severidad, y esa clasificación es la que ordena los plazos de corrección.</p>
+<table>
+<thead>
+<tr><th>Severidad</th><th>Significado</th><th>Plazo típico de corrección</th></tr>
+</thead>
+<tbody>
+<tr><td>Crítica</td><td>Riesgo inmediato y alto: hay que corregir ya</td><td>Inmediato o menos de 30 días</td></tr>
+<tr><td>Alta</td><td>Control importante ausente o fallando</td><td>30-90 días</td></tr>
+<tr><td>Media</td><td>Desviación que conviene corregir</td><td>90-180 días</td></tr>
+<tr><td>Baja</td><td>Mejora o recomendación menor</td><td>Próximo ciclo</td></tr>
+</tbody>
+</table>
+<p>Un hallazgo sin severidad, sin responsable y sin fecha de corrección no es un hallazgo: es un comentario. El informe profesional cierra con un <strong>plan de acción</strong> que asigna a cada observación un dueño y una fecha.</p>
+
+<h3>Hallazgo, observación y oportunidad</h3>
+<p>No todo lo que sale en una auditoría es un problema. Los equipos de auditoría distinguen: un <strong>hallazgo</strong> es un incumplimiento verificado (falta algo o no funciona); una <strong>observación</strong> es una desviación menor que todavía no incumple; y una <strong>oportunidad de mejora</strong> es una recomendación sin incumplimiento. Saber la diferencia te ayuda a responder con la seriedad correcta en cada caso.</p>
+
+<h2>Cómo prepararse para una auditoría</h2>
+<p>La preparación no empieza la semana anterior: empieza cuando se escriben las políticas. La regla de oro es <strong>"si no está documentado, no existe; si no se cumple, no cuenta"</strong>. En la práctica, la preparación se organiza en tres frentes:</p>
+<ul>
+<li><strong>Documental</strong>: políticas vigentes, con versiones, aprobaciones y fechas de revisión al día.</li>
+<li><strong>De evidencia</strong>: registros de capacitación, logs de acceso, planes de contingencia probados, copias de seguridad restauradas.</li>
+<li><strong>De equipos</strong>: las personas responsables de cada proceso saben qué van a preguntarles y tienen la evidencia a mano.</li>
+</ul>
+<p>Muchos equipos hacen una <strong>pre-auditoría</strong> interna antes de la externa: corren los mismos criterios, encuentran los problemas y los corrigen antes de que el auditor los vea. Es una de las tareas más frecuentes del analista de GRC.</p>
+
+<h3>Qué hace el auditor en el campo</h3>
+<p>Durante el trabajo de campo, el auditor no confía en explicaciones: pide pruebas. Si le decís que los accesos se revisan mensualmente, quiere ver el registro de la última revisión. Si decís que hay backups, quiere ver una restauración probada o su log. Esa conducta no es desconfianza: es el método. Como auditado, tu trabajo es tener la evidencia lista y responder con calma.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No inventes evidencia ni muestres documentación vieja como si fuera vigente. Un auditor que descubre una inconsistencia (fecha de firma anterior al documento, versión distinta a la aprobada) pierde la confianza en todo el resto y la auditoría se endurece. Es mejor reconocer un faltante que ocultarlo: los faltantes se corrigen, la confianza no.
+</div>
+
+<h2>Cuando la auditoría encuentra problemas</h2>
+<p>Una auditoría que termina con cero hallazgos es sospechosa: o el alcance fue mínimo o no se miró lo suficiente. Encontrar desvíos es normal y hasta esperado. Lo profesional es cómo se responde: se analiza el hallazgo, se define una corrección realista, se asigna un responsable y se comunica el plazo. Después viene el seguimiento, que suele ser una <strong>auditoría de verificación</strong>: se vuelve a mirar solo los hallazgos previos para confirmar que se corrigieron.</p>
+<p>La peor reacción es la defensiva ("el auditor no entiende nuestro contexto") o el parche cosmético ("tengo la política, aunque nadie la siga"). Ambas generan hallazgos nuevos. La mejor es la de mejora continua: cada hallazgo es una entrada al ciclo de gestión de riesgos de la primera lección.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Ocultar o maquillar evidencia ante un auditor no solo es un problema ético: en certificaciones y obligaciones legales puede constituir fraude. Si la organización no cumple un control, el camino profesional es declararlo, planear la corrección y aceptar el hallazgo. Un hallazgo honesto se corrige; un encubrimiento se paga caro.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Una planilla de hallazgos típica de una auditoría interna de acceso y backups, con el formato estándar que se usa en los informes:</p>
+<pre><code>PLANILLA DE HALLAZGOS - AUDITORÍA INTERNA #2026-01
+| ID | Control auditado | Criterio             | Hallazgo                       | Sev. | Acción propuesta         | Dueño | Fecha |
+|----|------------------|----------------------|--------------------------------|------|--------------------------|-------|-------|
+| 1  | Accesos          | Política v1.0        | 3 cuentas activas de ex empleados| Alta | Revisar y deshabilitar    | Soporte| 28/02 |
+| 2  | Backups          | Política de copias   | Restauración probada hace 14 meses| Alta | Plan de prueba trimestral| Sysad | 30/03 |
+| 3  | MFA              | Estándar de acceso   | Sin MFA en VPN de gerencia     | Media| Habilitar MFA en 90 días  | Seguridad| 30/04 |
+| 4  | Capacitación     | Programa de awareness| 20% del área ventas sin curso   | Media| Reforzar con RRHH         | GRC  | 15/03 |
+
+Conclusiones:
+- El control de accesos tiene brechas reales: los hallazgos 1 y 2 se consideran alta.
+- La organización acepta el riesgo del hallazgo 3 solo hasta el 30/04.
+- Verificación de corrección programada para el 15/05.</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La auditoría es un calendario, no un susto</strong>: hay fechas fijas (anual de ISO, trimestral interna, por demanda de clientes) y el equipo las prepara con semanas de anticipación.</li>
+<li><strong>El analista de GRC es el nexo</strong>: coordina la agenda del auditor, junta la evidencia de cada área y traduce el lenguaje técnico al del informe.</li>
+<li><strong>Se audita con listas de verificación</strong>: los criterios se bajan a checklists (uno por control) que marcan estado, evidencia y observaciones.</li>
+<li><strong>Los hallazgos entran al registro de riesgos</strong>: cada hallazgo es un riesgo o la causa de uno, y por eso se trata con la metodología de la lección 1.</li>
+<li><strong>Se aprende de cada ciclo</strong>: los hallazgos recurrentes del año anterior definen el plan de seguridad del año siguiente.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definí el alcance de una auditoría interna para una pyme (qué se audita y contra qué criterio).</li>
+<li>Armá una checklist de 8 controles para esa auditoría.</li>
+<li>Escribí un hallazgo completo con el formato criterio-hallazgo-riesgo-recomendación.</li>
+<li>Clasificá tres hallazgos ficticios en severidad y asignáles plazos.</li>
+<li>Redactá el plan de acción con dueño y fecha para cada uno.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Entrevistas técnicas de ciberseguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

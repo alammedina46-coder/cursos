@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 3 · API de e-commerce - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 3 · API de e-commerce</h1>
+<p class="lead">Un e-commerce es el proyecto de backend más completo que puedes hacer solo: combina catálogo de productos, relaciones entre tablas, lógica de negocio sensible (stock, dinero, transacciones), roles y documentación de API. Es el tipo de sistema que construyes todos los días en una empresa real.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir la API de una tienda en línea con <strong>productos y categorías</strong>, un <strong>carrito de compras</strong> y <strong>pedidos</strong> con estados. El proyecto demuestra que dominas:</p>
+<ul>
+<li>Modelado de datos relacional: productos, categorías, ítems de carrito y pedidos con relaciones.</li>
+<li><strong>Transacciones de base de datos</strong> con Prisma para que el descuento de stock y la creación del pedido sean atómicos.</li>
+<li>Números con precisión decimal (dinero) con el tipo <code>Decimal</code> de PostgreSQL.</li>
+<li>Endpoints públicos y protegidos, paginación y filtros.</li>
+<li>Documentación de la API con <strong>Swagger/OpenAPI</strong>.</li>
+<li>Semillas (seeds) de datos para demo.</li>
+</ul>
+
+<blockquote>
+<p>Cuando compras en una tienda real, el sistema debe garantizar una cosa: el stock se descuenta solo si el pedido se crea, y nunca a medias. Eso se llama <em>atomicidad</em> y se implementa con transacciones.</p>
+</blockquote>
+
+<h2>Requisitos funcionales</h2>
+<h3>Catálogo (público)</h3>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/categorias</code></td><td>Lista categorías</td></tr>
+<tr><td>GET</td><td><code>/api/productos</code></td><td>Lista productos con paginación y filtros</td></tr>
+<tr><td>GET</td><td><code>/api/productos/:id</code></td><td>Detalle de un producto</td></tr>
+</tbody>
+</table>
+<h3>Autenticación</h3>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/registro</code></td><td>Registro de usuario</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>Login con JWT</td></tr>
+</tbody>
+</table>
+<h3>Carrito (autenticado)</h3>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/carrito</code></td><td>Ver carrito y total</td></tr>
+<tr><td>POST</td><td><code>/api/carrito/items</code></td><td>Agregar producto</td></tr>
+<tr><td>PATCH</td><td><code>/api/carrito/items/:id</code></td><td>Cambiar cantidad</td></tr>
+<tr><td>DELETE</td><td><code>/api/carrito/items/:id</code></td><td>Quitar producto</td></tr>
+</tbody>
+</table>
+<h3>Pedidos (autenticado)</h3>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/pedidos</code></td><td>Crea un pedido desde el carrito y vacía el carrito</td></tr>
+<tr><td>GET</td><td><code>/api/pedidos</code></td><td>Mis pedidos</td></tr>
+<tr><td>GET</td><td><code>/api/pedidos/:id</code></td><td>Detalle de un pedido propio</td></tr>
+<tr><td>PATCH</td><td><code>/api/pedidos/:id/cancelar</code></td><td>Cancelar un pedido propio pendiente (devuelve stock)</td></tr>
+<tr><td>PATCH</td><td><code>/api/admin/pedidos/:id</code></td><td>Solo admin: cambiar estado del pedido</td></tr>
+</tbody>
+</table>
+
+<h3>Reglas de negocio</h3>
+<ul>
+<li>El stock nunca puede quedar negativo.</li>
+<li>No se puede agregar al carrito más unidades de las disponibles.</li>
+<li>Al crear un pedido se descuenta stock y se "congela" el precio de cada producto en ese momento.</li>
+<li>Transiciones de estado válidas: <code>PENDIENTE → PAGADO → ENVIADO → ENTREGADO</code>, o <code>PENDIENTE → CANCELADO</code>.</li>
+<li>Un usuario solo puede ver y gestionar sus propios pedidos; el admin gestiona todos.</li>
+</ul>
+
+<h2>Stack y estructura de carpetas</h2>
+<h3>Stack</h3>
+<ul>
+<li>Node.js + Express</li>
+<li>PostgreSQL + Prisma ORM</li>
+<li>zod, jsonwebtoken, bcryptjs</li>
+<li>swagger-ui-express + swagger-jsdoc (documentación)</li>
+</ul>
+
+<h3>Estructura de carpetas</h3>
+<pre><code>api-ecommerce/
+├── prisma/
+│   ├── schema.prisma
+│   └── seed.js
+├── docs/
+│   └── openapi.js               # definición Swagger
+├── src/
+│   ├── index.js
+│   ├── app.js
+│   ├── config/
+│   │   └── env.js
+│   ├── lib/
+│   │   └── prisma.js
+│   ├── middlewares/
+│   │   ├── auth.js
+│   │   ├── validar.js
+│   │   ├── notFound.js
+│   │   └── errorHandler.js
+│   ├── modules/
+│   │   ├── auth/          (rutas, controlador, servicio, esquema)
+│   │   ├── productos/     (categorias + productos)
+│   │   ├── carrito/
+│   │   └── pedidos/
+│   └── utils/
+│       └── AppError.js
+├── test/
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+</code></pre>
+
+<h2>Paso a paso</h2>
+
+<h3>1. Levanta PostgreSQL y crea el proyecto</h3>
+<pre><code>docker run --name api-ecommerce-db \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=api_ecommerce \
+  -p 5432:5432 \
+  -d postgres:16
+
+mkdir api-ecommerce
+cd api-ecommerce
+npm init -y
+npm install express @prisma/client zod jsonwebtoken bcryptjs cors dotenv \
+  swagger-ui-express swagger-jsdoc
+npm install -D prisma
+</code></pre>
+
+<h3>2. Variables de entorno</h3>
+<p>Crea <code>.env.example</code> y luego cópialo a <code>.env</code>:</p>
+<pre><code>DATABASE_URL="postgresql://postgres:postgres@localhost:5432/api_ecommerce?schema=public"
+JWT_SECRET="clave-secreta-larga-para-firmar-tokens"
+JWT_EXPIRA_EN="2h"
+BCRYPT_ROUNDS=10
+PORT=3000
+</code></pre>
+
+<h3>3. Esquema de Prisma</h3>
+<p>Crea <code>prisma/schema.prisma</code>:</p>
+<pre><code>generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  USUARIO
+  ADMIN
+}
+
+enum EstadoPedido {
+  PENDIENTE
+  PAGADO
+  ENVIADO
+  ENTREGADO
+  CANCELADO
+}
+
+model Usuario {
+  id         Int           @id @default(autoincrement())
+  email      String        @unique
+  nombre     String
+  password   String
+  rol        Rol           @default(USUARIO)
+  carrito    CarritoItem[]
+  pedidos    Pedido[]
+  creadoEn   DateTime      @default(now())
+}
+
+model Categoria {
+  id          Int         @id @default(autoincrement())
+  nombre      String      @unique
+  descripcion String?
+  productos   Producto[]
+}
+
+model Producto {
+  id          Int           @id @default(autoincrement())
+  nombre      String
+  descripcion String
+  precio      Decimal       @db.Decimal(10, 2)
+  stock       Int           @default(0)
+  activo      Boolean       @default(true)
+  categoriaId Int
+  categoria   Categoria     @relation(fields: [categoriaId], references: [id])
+  carrito     CarritoItem[]
+  pedidoItems PedidoItem[]
+  creadoEn    DateTime      @default(now())
+}
+
+model CarritoItem {
+  id         Int      @id @default(autoincrement())
+  cantidad   Int      @default(1)
+  usuarioId  Int
+  productoId Int
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  producto   Producto @relation(fields: [productoId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, productoId])
+}
+
+model Pedido {
+  id        Int          @id @default(autoincrement())
+  usuarioId Int
+  usuario   Usuario      @relation(fields: [usuarioId], references: [id])
+  estado    EstadoPedido @default(PENDIENTE)
+  total     Decimal      @db.Decimal(10, 2)
+  items     PedidoItem[]
+  creadoEn  DateTime     @default(now())
+}
+
+model PedidoItem {
+  id            Int      @id @default(autoincrement())
+  pedidoId      Int
+  productoId    Int
+  cantidad      Int
+  precioUnitario Decimal @db.Decimal(10, 2)
+  pedido        Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  producto      Producto @relation(fields: [productoId], references: [id])
+}
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El precio se guarda como <code>Decimal</code>, no como float. Los números flotantes (JavaScript <code>number</code>) causan errores de redondeo con dinero: <code>0.1 + 0.2 === 0.30000000000000004</code>. Por eso las bases de datos y APIs serias usan Decimal.</div>
+
+<p>Aplica la migración:</p>
+<pre><code>npx prisma migrate dev --name init
+</code></pre>
+
+<h3>4. Configuración base</h3>
+<p>Crea <code>src/config/env.js</code> (igual que en el proyecto 2) y <code>src/lib/prisma.js</code>:</p>
+<pre><code>const { z } = require("zod");
+
+const esquema = z.object({
+  PORT: z.coerce.number().int().positive().default(3000),
+  DATABASE_URL: z.string().min(1),
+  JWT_SECRET: z.string().min(16),
+  JWT_EXPIRA_EN: z.string().default("2h"),
+  BCRYPT_ROUNDS: z.coerce.number().int().min(4).default(10)
+});
+
+const resultado = esquema.safeParse(process.env);
+
+if (!resultado.success) {
+  console.error("Variables de entorno inválidas:", resultado.error.flatten().fieldErrors);
+  process.exit(1);
+}
+
+module.exports = resultado.data;
+</code></pre>
+
+<pre><code>const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+module.exports = prisma;
+</code></pre>
+
+<p>Reutiliza también el <code>AppError</code> del proyecto anterior y los middlewares <code>auth.js</code>, <code>validar.js</code>, <code>notFound.js</code> y <code>errorHandler.js</code> (ajusta el manejo de P2002 si lo necesitas).</p>
+
+<h3>5. Módulo de autenticación</h3>
+<p>Crea <code>src/modules/auth/auth.service.js</code> con registro y login (misma lógica que el proyecto 2). Luego crea el controlador y las rutas:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./auth.controller");
+const validar = require("../../middlewares/validar");
+const { registrarEsquema, loginEsquema } = require("./auth.schema");
+
+const router = Router();
+
+router.post("/registro", validar(registrarEsquema), controlador.registrar);
+router.post("/login", validar(loginEsquema), controlador.iniciarSesion);
+
+module.exports = router;
+</code></pre>
+
+<h3>6. Módulo de productos y categorías</h3>
+<p>Crea <code>src/modules/productos/productos.service.js</code> con paginación y filtros:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+async function listarCategorias() {
+  return prisma.categoria.findMany({
+    orderBy: { nombre: "asc" },
+    include: { _count: { select: { productos: true } } }
+  });
+}
+
+async function listarProductos({
+  pagina = 1,
+  limite = 10,
+  categoria,
+  texto,
+  minimo,
+  maximo
+}) {
+  const where = { activo: true };
+
+  if (categoria) {
+    where.categoria = { nombre: { contains: categoria, mode: "insensitive" } };
+  }
+  if (texto) {
+    where.OR = [
+      { nombre: { contains: texto, mode: "insensitive" } },
+      { descripcion: { contains: texto, mode: "insensitive" } }
+    ];
+  }
+  if (minimo !== undefined) {
+    where.precio = { ...(where.precio || {}), gte: Number(minimo) };
+  }
+  if (maximo !== undefined) {
+    where.precio = { ...(where.precio || {}), lte: Number(maximo) };
+  }
+
+  const skip = (Number(pagina) - 1) * Number(limite);
+
+  const [productos, total] = await Promise.all([
+    prisma.producto.findMany({
+      where,
+      skip,
+      take: Number(limite),
+      orderBy: { creadoEn: "desc" },
+      include: { categoria: { select: { nombre: true } } }
+    }),
+    prisma.producto.count({ where })
+  ]);
+
+  return {
+    productos,
+    total,
+    pagina: Number(pagina),
+    limite: Number(limite),
+    totalPaginas: Math.ceil(total / Number(limite))
+  };
+}
+
+async function buscarProducto(id) {
+  const producto = await prisma.producto.findUnique({
+    where: { id },
+    include: { categoria: true }
+  });
+
+  if (!producto || !producto.activo) {
+    throw new AppError(404, "Producto no encontrado.");
+  }
+
+  return producto;
+}
+
+module.exports = { listarCategorias, listarProductos, buscarProducto };
+</code></pre>
+
+<p>Los endpoints de creación/edición de productos serán solo admin (mira el paso 9). Crea el controlador y las rutas:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./productos.controller");
+const autenticar = require("../../middlewares/auth");
+const autorizarRol = require("../../middlewares/autorizarRol");
+const validar = require("../../middlewares/validar");
+const { crearProductoEsquema } = require("./productos.schema");
+
+const router = Router();
+
+router.get("/categorias", controlador.listarCategorias);
+router.get("/productos", controlador.listarProductos);
+router.get("/productos/:id", controlador.buscarProducto);
+
+router.post(
+  "/admin/productos",
+  autenticar,
+  autorizarRol("ADMIN"),
+  validar(crearProductoEsquema),
+  controlador.crearProducto
+);
+
+module.exports = router;
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Un catálogo de productos suele estar cacheado en Redis en producción, porque se lee muchísimo y cambia poco. Cuando lo mencionas en una entrevista, demuestras que piensas en rendimiento.</div>
+
+<h3>7. Carrito de compras</h3>
+<p>Crea <code>src/modules/carrito/carrito.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+function incluirProducto() {
+  return {
+    producto: {
+      select: {
+        id: true,
+        nombre: true,
+        precio: true,
+        stock: true,
+        activo: true
+      }
+    }
+  };
+}
+
+async function obtener(usuarioId) {
+  const items = await prisma.carritoItem.findMany({
+    where: { usuarioId },
+    include: incluirProducto()
+  });
+
+  const total = items.reduce(
+    (suma, item) =&gt; suma + Number(item.producto.precio) * item.cantidad,
+    0
+  );
+
+  return { items, total };
+}
+
+async function agregar(usuarioId, { productoId, cantidad }) {
+  const producto = await prisma.producto.findUnique({ where: { id: productoId } });
+
+  if (!producto || !producto.activo) {
+    throw new AppError(404, "Producto no encontrado.");
+  }
+  if (cantidad &gt; producto.stock) {
+    throw new AppError(400, `Solo hay ${producto.stock} unidades disponibles.`);
+  }
+
+  const existente = await prisma.carritoItem.findUnique({
+    where: {
+      usuarioId_productoId: { usuarioId, productoId }
+    }
+  });
+
+  if (existente) {
+    const nuevaCantidad = existente.cantidad + cantidad;
+    if (nuevaCantidad &gt; producto.stock) {
+      throw new AppError(400, `No hay suficiente stock para agregar ${cantidad} más.`);
+    }
+    await prisma.carritoItem.update({
+      where: { id: existente.id },
+      data: { cantidad: nuevaCantidad }
+    });
+  } else {
+    await prisma.carritoItem.create({
+      data: { usuarioId, productoId, cantidad }
+    });
+  }
+
+  return obtener(usuarioId);
+}
+
+async function actualizarCantidad(usuarioId, itemId, cantidad) {
+  const item = await prisma.carritoItem.findFirst({
+    where: { id: itemId, usuarioId }
+  });
+
+  if (!item) {
+    throw new AppError(404, "Ese ítem no está en tu carrito.");
+  }
+
+  const producto = await prisma.producto.findUnique({
+    where: { id: item.productoId }
+  });
+
+  if (cantidad &gt; producto.stock) {
+    throw new AppError(400, "La cantidad supera el stock disponible.");
+  }
+
+  await prisma.carritoItem.update({ where: { id: itemId }, data: { cantidad } });
+  return obtener(usuarioId);
+}
+
+async function eliminarItem(usuarioId, itemId) {
+  const item = await prisma.carritoItem.findFirst({
+    where: { id: itemId, usuarioId }
+  });
+
+  if (!item) {
+    throw new AppError(404, "Ese ítem no está en tu carrito.");
+  }
+
+  await prisma.carritoItem.delete({ where: { id: itemId } });
+  return obtener(usuarioId);
+}
+
+async function vaciar(usuarioId) {
+  await prisma.carritoItem.deleteMany({ where: { usuarioId } });
+}
+
+module.exports = { obtener, agregar, actualizarCantidad, eliminarItem, vaciar };
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> El carrito es de cada usuario, así que <code>findFirst({ where: { id: itemId, usuarioId } })</code> verifica la propiedad. Si solo buscaras por <code>id</code>, un usuario podría modificar el carrito de otro.</div>
+
+<h3>8. Pedidos con transacción</h3>
+<p>Crea <code>src/modules/pedidos/pedidos.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+const ESTADOS_VALIDOS = ["PENDIENTE", "PAGADO", "ENVIADO", "ENTREGADO", "CANCELADO"];
+
+const TRANSICIONES = {
+  PENDIENTE: ["PAGADO", "CANCELADO"],
+  PAGADO: ["ENVIADO"],
+  ENVIADO: ["ENTREGADO"],
+  ENTREGADO: [],
+  CANCELADO: []
+};
+
+function incluirDetalle() {
+  return {
+    items: {
+      include: { producto: { select: { id: true, nombre: true } } }
+    }
+  };
+}
+
+async function crear(usuarioId) {
+  const items = await prisma.carritoItem.findMany({
+    where: { usuarioId },
+    include: { producto: true }
+  });
+
+  if (items.length === 0) {
+    throw new AppError(400, "Tu carrito está vacío.");
+  }
+
+  const pedido = await prisma.$transaction(async (tx) =&gt; {
+    let total = 0;
+
+    for (const item of items) {
+      if (item.cantidad &gt; item.producto.stock) {
+        throw new AppError(
+          400,
+          `Stock insuficiente para "${item.producto.nombre}".`
+        );
+      }
+
+      await tx.producto.update({
+        where: { id: item.producto.id },
+        data: { stock: { decrement: item.cantidad } }
+      });
+
+      total += Number(item.producto.precio) * item.cantidad;
+    }
+
+    const nuevo = await tx.pedido.create({
+      data: {
+        usuarioId,
+        total,
+        items: {
+          create: items.map((item) =&gt; ({
+            productoId: item.productoId,
+            cantidad: item.cantidad,
+            precioUnitario: item.producto.precio
+          }))
+        }
+      },
+      include: incluirDetalle()
+    });
+
+    await tx.carritoItem.deleteMany({ where: { usuarioId } });
+
+    return nuevo;
+  });
+
+  return pedido;
+}
+
+async function listarPropios(usuarioId) {
+  return prisma.pedido.findMany({
+    where: { usuarioId },
+    orderBy: { creadoEn: "desc" },
+    include: incluirDetalle()
+  });
+}
+
+async function buscarPropio(usuarioId, id) {
+  const pedido = await prisma.pedido.findFirst({
+    where: { id, usuarioId },
+    include: incluirDetalle()
+  });
+
+  if (!pedido) {
+    throw new AppError(404, "Pedido no encontrado.");
+  }
+
+  return pedido;
+}
+
+async function cancelar(usuarioId, id) {
+  const pedido = await buscarPropio(usuarioId, id);
+
+  if (pedido.estado !== "PENDIENTE") {
+    throw new AppError(400, "Solo puedes cancelar pedidos pendientes.");
+  }
+
+  await prisma.$transaction(async (tx) =&gt; {
+    for (const item of pedido.items) {
+      await tx.producto.update({
+        where: { id: item.productoId },
+        data: { stock: { increment: item.cantidad } }
+      });
+    }
+
+    await tx.pedido.update({
+      where: { id },
+      data: { estado: "CANCELADO" }
+    });
+  });
+
+  return buscarPropio(usuarioId, id);
+}
+
+async function cambiarEstado(id, estado) {
+  if (!ESTADOS_VALIDOS.includes(estado)) {
+    throw new AppError(400, "Estado inválido.");
+  }
+
+  const pedido = await prisma.pedido.findUnique({ where: { id } });
+
+  if (!pedido) {
+    throw new AppError(404, "Pedido no encontrado.");
+  }
+
+  if (!TRANSICIONES[pedido.estado].includes(estado)) {
+    throw new AppError(
+      400,
+      `No se puede pasar de ${pedido.estado} a ${estado}.`
+    );
+  }
+
+  return prisma.pedido.update({
+    where: { id },
+    data: { estado },
+    include: incluirDetalle()
+  });
+}
+
+module.exports = {
+  crear,
+  listarPropios,
+  buscarPropio,
+  cancelar,
+  cambiarEstado
+};
+</code></pre>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Si el pedido se crea pero el descuento de stock falla (o al revés), quedarías con datos inconsistentes: vendiste sin stock o perdiste stock sin vender. La transacción <code>$transaction</code> garantiza que todo se confirma o todo se revierte.</div>
+
+<p>Cancelar un pedido devuelve el stock (<code>increment</code>), otra regla de negocio que impresiona en entrevistas.</p>
+
+<h3>9. Rutas de admin</h3>
+<p>Crea las rutas administrativas para crear productos y cambiar estados de pedidos:</p>
+<pre><code>const { Router } = require("express");
+const autenticar = require("../middlewares/auth");
+const autorizarRol = require("../middlewares/autorizarRol");
+
+const router = Router();
+
+// Solo los endpoints que ya definiste en cada módulo...
+// Asegúrate de marcar estas rutas con ADMIN:
+//
+//   POST   /api/admin/productos        (crear producto)
+//   POST   /api/admin/categorias       (crear categoría)
+//   PATCH  /api/admin/pedidos/:id      (cambiar estado)
+//
+// Ejemplo con el módulo de pedidos:
+
+const controladorPedidos = require("../modules/pedidos/pedidos.controller");
+
+router.patch(
+  "/pedidos/:id",
+  autenticar,
+  autorizarRol("ADMIN"),
+  controladorPedidos.cambiarEstado
+);
+
+module.exports = router;
+</code></pre>
+
+<h3>10. Documentación con Swagger</h3>
+<p>Instala los paquetes y crea <code>docs/openapi.js</code>:</p>
+<pre><code>const swaggerJsdoc = require("swagger-jsdoc");
+
+const opciones = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "API de E-commerce",
+      version: "1.0.0",
+      description: "API de tienda en línea: catálogo, carrito y pedidos."
+    },
+    servers: [{ url: "http://localhost:3000" }],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT"
+        }
+      }
+    },
+    security: [{ bearerAuth: [] }]
+  },
+  apis: ["./docs/rutas/*.js"]
+};
+
+module.exports = swaggerJsdoc(opciones);
+</code></pre>
+
+<p>Documenta un endpoint con comentarios JSDoc en <code>docs/rutas/productos.js</code>:</p>
+<pre><code>/**
+ * @swagger
+ * /api/productos:
+ *   get:
+ *     summary: Lista productos con paginación y filtros
+ *     tags: [Productos]
+ *     parameters:
+ *       - in: query
+ *         name: pagina
+ *         schema: { type: integer }
+ *       - in: query
+ *         name: limite
+ *         schema: { type: integer }
+ *       - in: query
+ *         name: categoria
+ *         schema: { type: string }
+ *       - in: query
+ *         name: texto
+ *         schema: { type: string }
+ *     responses:
+ *       '200':
+ *         description: Lista de productos
+ */
+</code></pre>
+
+<p>Conecta Swagger en <code>src/app.js</code>:</p>
+<pre><code>const swaggerUi = require("swagger-ui-express");
+const especificacion = require("../docs/openapi");
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(especificacion));
+</code></pre>
+
+<p>Ahora abre <code>http://localhost:3000/api-docs</code> y verás la documentación interactiva. Swagger te deja probar los endpoints desde el navegador, incluido el botón "Authorize" para el JWT.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Una API documentada con OpenAPI es un diferenciador enorme en una entrevista. Cuando el entrevistador pregunta "¿cómo documentarías tu API?", responde: con OpenAPI/Swagger, porque genera documentación navegable y contratos reutilizables.</div>
+
+<h3>11. Seed de productos</h3>
+<p>Crea <code>prisma/seed.js</code>:</p>
+<pre><code>const bcrypt = require("bcryptjs");
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const admin = await prisma.usuario.upsert({
+    where: { email: "admin@tienda.com" },
+    update: {},
+    create: {
+      email: "admin@tienda.com",
+      nombre: "Admin",
+      password: await bcrypt.hash("admin123", 10),
+      rol: "ADMIN"
+    }
+  });
+
+  const tecnolog = await prisma.categoria.upsert({
+    where: { nombre: "Tecnología" },
+    update: {},
+    create: { nombre: "Tecnología", descripcion: "Dispositivos y accesorios" }
+  });
+
+  const libros = await prisma.categoria.upsert({
+    where: { nombre: "Libros" },
+    update: {},
+    create: { nombre: "Libros", descripcion: "Lectura y estudio" }
+  });
+
+  await prisma.producto.createMany({
+    data: [
+      { nombre: "Teclado mecánico", descripcion: "Teclado RGB con switches red", precio: 89.99, stock: 25, categoriaId: tecnolog.id },
+      { nombre: "Monitor 27 pulgadas", descripcion: "Monitor 4K con panel IPS", precio: 329.5, stock: 10, categoriaId: tecnolog.id },
+      { nombre: "Libro de Node.js", descripcion: "Aprende backend con Node", precio: 24.9, stock: 40, categoriaId: libros.id },
+      { nombre: "Curso de SQL", descripcion: "Fundamentos de bases de datos", precio: 15.0, stock: 3, categoriaId: libros.id }
+    ]
+  });
+
+  console.log("Seed completado. Admin:", admin.email, "clave: admin123");
+}
+
+main()
+  .catch((e) =&gt; { console.error(e); process.exit(1); })
+  .finally(() =&gt; prisma.$disconnect());
+</code></pre>
+
+<p>Registra el seed y ejecútalo:</p>
+<pre><code>npx prisma db seed
+</code></pre>
+
+<h3>12. Scripts y .gitignore</h3>
+<pre><code>node_modules/
+.env
+</code></pre>
+
+<pre><code>{
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node prisma/seed.js",
+    "test": "node --test test/"
+  },
+  "prisma": { "seed": "node prisma/seed.js" }
+}
+</code></pre>
+
+<h2>Prueba la API</h2>
+<p>Arranca con <code>npm run dev</code>. Empieza con el catálogo público:</p>
+
+<pre><code>curl "http://localhost:3000/api/productos?pagina=1&limite=2&categoria=tecnolog"
+curl http://localhost:3000/api/categorias
+curl http://localhost:3000/api/productos/1
+</code></pre>
+
+<p>Regístrate y guarda el token:</p>
+<pre><code>curl -X POST http://localhost:3000/api/auth/registro \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"compra@test.com\", \"nombre\": \"Compradora\", \"password\": \"claveSegura123\"}"
+</code></pre>
+
+<p>Agrega productos al carrito:</p>
+<pre><code>curl -X POST http://localhost:3000/api/carrito/items \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -d "{\"productoId\": 1, \"cantidad\": 2}"
+
+curl -X POST http://localhost:3000/api/carrito/items \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -d "{\"productoId\": 3, \"cantidad\": 1}"
+</code></pre>
+
+<p>Revisa el carrito:</p>
+<pre><code>curl http://localhost:3000/api/carrito \
+  -H "Authorization: Bearer TU_TOKEN"
+</code></pre>
+
+<p>Crea el pedido y comprueba que el carrito queda vacío:</p>
+<pre><code>curl -X POST http://localhost:3000/api/pedidos \
+  -H "Authorization: Bearer TU_TOKEN"
+</code></pre>
+
+<p>Verifica que el stock bajó:</p>
+<pre><code>curl http://localhost:3000/api/productos/1
+</code></pre>
+
+<p>Como admin (usuario del seed), cambia el estado del pedido:</p>
+<pre><code>curl -X PATCH http://localhost:3000/api/admin/pedidos/1 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN_DEL_ADMIN" \
+  -d "{\"estado\": \"PAGADO\"}"
+</code></pre>
+
+<p>Revisa la documentación navegable en <code>http://localhost:3000/api-docs</code>.</p>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Prueba los casos límite: intentar comprar más stock del disponible (debe dar 400), crear un pedido con carrito vacío (400), cambiar de <code>PENDIENTE</code> directo a <code>ENTREGADO</code> (400, transición no permitida) y pedir un pedido de otro usuario (404).</div>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Pasarela de pago simulada:</strong> en vez de PAGADO manual, integra Stripe en modo test o simula el flujo con un webhook.</li>
+<li><strong>Redis para el catálogo:</strong> cachear la lista de productos y invalidarla al modificar uno.</li>
+<li><strong>Búsqueda full-text</strong> con <code>tsvector</code> de PostgreSQL.</li>
+<li><strong>Cola de correos:</strong> enviar un "pedido confirmado" con <code>nodemailer</code> o una cola como BullMQ.</li>
+<li><strong>Inventario con versionado</strong> (optimistic locking) para evitar ventas simultáneas del último producto.</li>
+<li><strong>Tests de la transacción:</strong> probar que si el stock falla, no queda pedido creado.</li>
+<li><strong>Factura o resumen en PDF</strong> generado con un endpoint extra.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> README.md con descripción, diagrama de la base de datos (texto o imagen) y endpoints.</li>
+<li><input type="checkbox" checked> Modelo relacional completo: Usuario, Categoria, Producto, CarritoItem, Pedido, PedidoItem.</li>
+<li><input type="checkbox" checked> Transacción en la creación y cancelación de pedidos.</li>
+<li><input type="checkbox" checked> Precios en Decimal, nunca floats.</li>
+<li><input type="checkbox" checked> Validación con zod y manejo central de errores.</li>
+<li><input type="checkbox" checked> Documentación Swagger en <code>/api-docs</code>.</li>
+<li><input type="checkbox" checked> Seed con categorías, productos y admin.</li>
+<li><input type="checkbox" checked> Paginación y filtros en el catálogo.</li>
+<li><input type="checkbox" checked> Pruebas automatizadas (<code>npm test</code>).</li>
+<li><input type="checkbox" checked> <code>.env.example</code>, <code>.gitignore</code> y commits claros.</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en Render con PostgreSQL en la nube.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Este proyecto demuestra que sabes modelar dominio real (dinero, stock, estados). Guárdate un video corto de 30 segundos probando el flujo completo: registro, carrito, pedido y cambio de estado. Lo usarás en tu presentación.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

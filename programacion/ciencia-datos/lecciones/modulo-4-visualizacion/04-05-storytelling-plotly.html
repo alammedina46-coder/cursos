@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storytelling con datos y Plotly - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 4 · Visualización</span>
+</header>
+<main class="lesson-content">
+<h1>Storytelling con datos y Plotly</h1>
+<p class="lead">Hacer un gráfico correcto no alcanza: hay que contar la historia que los datos cuentan. Plotly Express te da gráficos interactivos (hover, zoom) en una línea de código, y el storytelling te da el criterio para elegir qué mostrar y cómo titularlo. Esta lección junta la herramienta moderna con el oficio de comunicar.</p>
+
+<blockquote>
+Un buen gráfico de datos se lee como un titular de noticia: en dos segundos sabés la conclusión. El gráfico estático pregunta, el gráfico interactivo responde: Plotly deja que tu audiencia explore los detalles después de que el título le contó el mensaje principal.
+</blockquote>
+
+<h2>Plotly Express: interactividad en una línea</h2>
+<p>Plotly Express (<code>px</code>) genera gráficos interactivos con la misma sintaxis simple de Seaborn: DataFrame + nombres de columnas. La diferencia es que cada gráfico sale con tooltips, zoom y pan activados por defecto:</p>
+<pre><code>import pandas as pd
+import plotly.express as px
+
+df = pd.DataFrame({
+    "mes": ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+    "ventas": [120, 145, 130, 170, 190, 210]
+})
+
+fig = px.line(df, x="mes", y="ventas", title="Ventas semestrales")
+fig.show()</code></pre>
+<p>La función devuelve un objeto <code>fig</code>. <code>fig.show()</code> lo muestra en el notebook o en una pestaña del navegador. El gráfico resultante ya permite pasar el mouse sobre cada punto para ver el valor exacto.</p>
+
+<h3>El objeto fig y su ciclo de vida</h3>
+<p>Toda figura de Plotly es un objeto <code>fig</code> con tres momentos: se crea con una función <code>px.*</code>, se refina con <code>fig.update_layout()</code> (títulos, ejes, fuentes) y se muestra con <code>fig.show()</code>. Como es un objeto, también podés modificar sus datos después de crearlo o combinarlo en dashboards. El ciclo figura-configuración-muestra es el mismo patrón orientado a objetos que viste en Matplotlib, aplicado a la web.</p>
+
+<table>
+<thead>
+<tr><th>Función</th><th>Tipo de gráfico</th><th>Pregunta que responde</th></tr>
+</thead>
+<tbody>
+<tr><td><code>px.line</code></td><td>Líneas</td><td>¿Cómo evoluciona en el tiempo?</td></tr>
+<tr><td><code>px.bar</code></td><td>Barras</td><td>¿Cuál categoría es mayor?</td></tr>
+<tr><td><code>px.scatter</code></td><td>Scatter</td><td>¿Se relacionan dos variables?</td></tr>
+<tr><td><code>px.histogram</code></td><td>Histograma</td><td>¿Cómo se distribuye un valor?</td></tr>
+<tr><td><code>px.box</code></td><td>Boxplot</td><td>¿Hay atípicos por grupo?</td></tr>
+</tbody>
+</table>
+
+<h2>Los tres pilares de Express: px.line, px.bar, px.scatter</h2>
+<p>Los tres tipos más usados, con la misma estructura de argumentos:</p>
+<pre><code># Línea: evolución temporal
+fig = px.line(df, x="mes", y="ventas", markers=True)
+
+# Barras: comparar categorías
+fig = px.bar(df, x="mes", y="ventas")
+
+# Scatter: relación entre dos variables
+fig = px.scatter(df, x="mes", y="ventas")</code></pre>
+<p>La versión interactiva suma <code>hover_data=</code> para incluir columnas extra en el tooltip, y <code>color=</code> para colorear por categoría:</p>
+<pre><code>fig = px.scatter(df, x="mes", y="ventas", color="mes",
+                 hover_data=["ventas"])
+fig.show()</code></pre>
+
+<h2>Interactividad que sirve: hover, zoom, selección</h2>
+<p>La interactividad no es decoración: permite preguntas que el gráfico estático no soporta. En la barra de herramientas de cada figura tenés zoom (lupa), pan, y selección de regiones. Para resaltar el valor al pasar el mouse, usá <code>hover_name</code>:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(3)
+data = pd.DataFrame({
+    "producto": rng.choice(["A", "B", "C"], 200),
+    "ventas": rng.normal(150, 40, 200),
+    "margen": rng.normal(25, 8, 200),
+    "fecha": pd.date_range("2025-01-01", periods=200, freq="D")
+})
+
+fig = px.scatter(data, x="ventas", y="margen", color="producto",
+                 hover_name="fecha")
+fig.show()</code></pre>
+<p>Ahora cada punto, al pasar el mouse, muestra la fecha exacta. La audiencia puede acercarse con zoom a la zona que le interesa sin que cambies el código.</p>
+
+<h3>Cuándo la interactividad NO aporta</h3>
+<p>La interactividad tiene costo: exige un navegador, distrae y puede esconder el mensaje detrás de los controles. Para un PDF, un slide o un correo, un gráfico estático bien hecho comunica igual o mejor. La regla práctica: si la historia se entiende en dos segundos sin tocar nada, la interactividad es un extra; si la audiencia necesita explorar, ahí Plotly brilla. No uses interactividad solo porque podés.</p>
+
+<h2>Dashboards sencillos: subplots y faceting</h2>
+<p>Plotly Express arma grillas con <code>facet_col</code> (facetas por columna) y <code>facet_row</code>, y puedes combinar figuras en un dashboard con <code>make_subplots</code>:</p>
+<pre><code>fig = px.histogram(data, x="ventas", color="producto",
+                   facet_col="producto", facet_col_wrap=3)
+fig.show()</code></pre>
+<pre><code>from plotly.subplots import make_subplots
+
+fig = make_subplots(rows=1, cols=2,
+                    subplot_titles=["Ventas", "Margen"])
+fig.add_trace(px.histogram(data, x="ventas").data[0],
+              row=1, col=1)
+fig.add_trace(px.histogram(data, x="margen").data[0],
+              row=1, col=2)
+fig.update_layout(title="Distribuciones del catálogo")
+fig.show()</code></pre>
+<p>Fijate el patrón de <code>make_subplots</code>: se crea la grilla, se agregan trazas con <code>add_trace</code> indicando fila y columna, y se configura el título general con <code>update_layout</code>. Es la base de cualquier dashboard en Plotly.</p>
+
+<h2>Elegir qué mostrar para una audiencia</h2>
+<p>El storytelling empieza antes de graficar: la audiencia decide el gráfico. Tres preguntas para filtrar:</p>
+<ul>
+<li><strong>¿Qué decide esta audiencia?</strong> Si no hay decisión que tomar, quizás no hace falta el gráfico.</li>
+<li><strong>¿Cuánto tiempo tiene?</strong> Ejecutivo: un mensaje, un número. Analista: contexto y detalles.</li>
+<li><strong>¿Qué comparación importa?</strong> El gráfico debe hacer esa comparación obvia, no obligar a buscarla.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Cargar un gráfico de quince series es la forma más rápida de perder a la audiencia. Si la historia es "el canal web crece", mostrá esa serie destacada y las demás en gris o directamente fuera. Menos es más.
+</div>
+
+<h2>Títulos que comunican la conclusión</h2>
+<p>El título de un gráfico de datos no describe el gráfico, cuenta el hallazgo. Compará:</p>
+<pre><code># Mal: describe el procedimiento
+fig = px.line(df, x="mes", y="ventas",
+              title="Ventas por mes, 2025")
+
+# Bien: comunica la conclusión
+fig = px.line(df, x="mes", y="ventas",
+              title="Las ventas crecieron 75% entre enero y junio")
+fig.show()</code></pre>
+<p>El segundo título ya hizo el trabajo de análisis por la audiencia. El gráfico queda como evidencia que respalda el titular. Aplicá la misma regla a <code>update_layout</code> para notas al pie y ejes.</p>
+
+<h3>La estructura de una historia con datos</h3>
+<p>Un informe de datos bien armado sigue tres actos: contexto (dónde estábamos), giro (qué cambió) y decisión (qué hacemos). A cada acto le tocan uno o dos gráficos, nunca más. El contexto usa barras o líneas históricas; el giro destaca un cambio con color o anotación; la decisión termina con el gráfico que justifica la acción. Si armás la secuencia así, la audiencia no tiene que adivinar la historia: la recibe armada.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: usar el gráfico interactivo como reemplazo del análisis. Si le pedís a tu audiencia que haga zoom para "descubrir" el hallazgo, estás escondiendo tu trabajo en vez de contarlo. La corrección: el título ya entrega la conclusión y la interactividad queda para profundizar en el detalle, no para encontrarlo. Plotly agrega valor cuando el mensaje está primero y la exploración es opcional.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Un dashboard de una línea de negocio completo, con título que concluye:</p>
+<pre><code>import pandas as pd
+import numpy as np
+import plotly.express as px
+
+rng = np.random.default_rng(9)
+ventas = pd.DataFrame({
+    "fecha": pd.date_range("2025-01-01", periods=180, freq="W"),
+    "web": rng.integers(80, 200, 180),
+    "tienda": rng.integers(60, 150, 180)
+})
+ventas["total"] = ventas["web"] + ventas["tienda"]
+
+fig = px.line(ventas, x="fecha", y=["web", "tienda", "total"],
+              labels={"value": "Unidades", "variable": "Canal"},
+              title="El total semanal creció y la web superó a la tienda")
+fig.update_layout(legend_title_text="Canal")
+fig.show()
+
+fig_bar = px.bar(ventas.groupby(ventas.fecha.dt.month)["total"].sum(),
+                 title="El tercer trimestre concentra el 40% de las ventas")
+fig_bar.show()</code></pre>
+<p>El primer gráfico cuenta la evolución y la superación del canal web; el segundo redondea con el pico trimestral. Dos figuras, dos mensajes, listas para un informe ejecutivo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En un informe ejecutivo</strong>: se eligen 3 o 4 gráficos como máximo, cada uno con título-conclusión y un hallazgo debajo.</li>
+<li><strong>En un dashboard vivo</strong>: Plotly se conecta a una base que se actualiza; los gráficos interactivos se revisan en el navegador sin regenerar informes.</li>
+<li><strong>En presentaciones</strong>: se saca una captura del gráfico con su mejor zoom y se pega en el slide, con el titular del hallazgo encima.</li>
+<li><strong>En revisiones de diseño</strong>: el equipo pregunta "¿qué decisión habilita este gráfico?". Si nadie sabe responder, se recorta.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>sns.load_dataset("tips")</code> (Seaborn y Plotly conviven en el mismo proyecto).</li>
+<li>Dibujá un <code>px.scatter</code> de <code>total_bill</code> contra <code>tip</code> coloreado por <code>day</code>.</li>
+<li>Agregá <code>hover_name="time"</code> y mostrá la interactividad.</li>
+<li>Cambiá el título a uno que comunique una conclusión que veas en los datos.</li>
+<li>Hacé un <code>px.bar</code> del total de propinas por día con su propio título-conclusión.</li>
+</ol>
+<p>Si tus dos títulos cuentan algo distinto de "gráfico de X contra Y", ya empezaste a pensar como storyteller de datos.</p>
+<p class="lesson-end">Con la visualización completa, toca lo que le da sustento estadístico a tus conclusiones: la estadística y la probabilidad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

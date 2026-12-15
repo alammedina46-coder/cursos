@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrones de componentes y arquitectura frontend - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Patrones de componentes y arquitectura frontend</h1>
+<p class="lead">Una app que crece se desordena si no hay criterio. En esta lección vas a aprender a organizar carpetas y a aplicar patrones de componentes que mantienen el proyecto limpio, predecible y fácil de mantener.</p>
+
+<blockquote>La arquitectura no se nota cuando funciona: se nota cuando hay que cambiar algo y el cambio toma cinco minutos en vez de cinco días. Cada patrón de esta lección existe para hacerte más barato el futuro.</blockquote>
+
+<h2>Organización de carpetas</h2>
+<p>Una estructura basada en funciones (features) separa cada área de negocio y agrupa su lógica.</p>
+<pre><code>src/
+  features/
+    productos/
+      ProductoCard.jsx
+      useProductos.js
+      productosService.js
+    carrito/
+      CarritoView.jsx
+      carritoService.js
+  components/
+    Button.jsx
+    Modal.jsx
+  hooks/
+    useFetch.js
+    useFormulario.js
+  utils/
+    formatearPrecio.js
+  services/
+    api.js</code></pre>
+<ul>
+<li><strong>features:</strong> cada funcionalidad del producto con sus componentes, hooks y servicios.</li>
+<li><strong>components:</strong> componentes genéricos y reutilizables entre funciones.</li>
+<li><strong>hooks:</strong> lógica con estado reutilizable.</li>
+<li><strong>utils:</strong> funciones puras sin estado, como formatos.</li>
+<li><strong>services:</strong> comunicación con APIs.</li>
+</ul>
+
+<h3>La regla de oro: todo lo de una feature junto</h3>
+<p>El punto central de la estructura por features es que el código de una funcionalidad vive en un solo lugar. Si mañana cambia el carrito, entras a <code>features/carrito</code> y no recorres diez carpetas. Lo que es común a toda la app (botones, modales, formato de precios) sube a las carpetas globales. Cuando un componente genérico crece demasiado, se mueve a su propia feature.</p>
+
+<table>
+<thead>
+<tr><th>Capa</th><th>Qué vive ahí</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>features</td><td>Funcionalidad completa</td><td>productos, carrito, usuario</td></tr>
+<tr><td>components</td><td>UI genérica reutilizable</td><td>Button, Modal, Badge</td></tr>
+<tr><td>hooks</td><td>Lógica con estado</td><td>useFetch, useFormulario</td></tr>
+<tr><td>utils</td><td>Funciones puras</td><td>formatearPrecio, validarEmail</td></tr>
+<tr><td>services</td><td>Comunicación con APIs</td><td>api.js, auth.js</td></tr>
+</tbody>
+</table>
+
+<h2>Componentes presentacionales vs contenedores</h2>
+<p>Separar la presentación de la lógica mantiene los componentes simples.</p>
+<ul>
+<li><strong>Presentacionales:</strong> reciben props y pintan. No piden datos ni manejan estado global. Fáciles de reutilizar y probar.</li>
+<li><strong>Contenedores:</strong> manejan estado, llaman a servicios y pasan datos a los presentacionales.</li>
+</ul>
+<pre><code>// Presentacional: solo pinta lo que recibe
+function Boton({ children, onClick, variante }) {
+  return &lt;button className={variante} onClick={onClick}&gt;{children}&lt;/button&gt;;
+}
+
+// Contenedor: obtiene datos y los pasa
+function ListaProductos() {
+  const { productos } = useProductos();
+  return (
+    &lt;ul&gt;
+      {productos.map((p) =&gt; (
+        &lt;ProductoCard key={p.id} producto={p} /&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+<h3>La prueba del presentacional</h3>
+<p>Un presentacional bien hecho se puede dibujar en un papel con sus props: "recibe título, precio y un botón de compra". Si para explicarlo necesitas hablar de la API o del estado global, es un contenedor. Esta separación hace que la UI sea probable y reutilizable, y que la lógica sea fácil de seguir.</p>
+
+<h2>Compound components</h2>
+<p>El patrón compound agrupa componentes que funcionan juntos y comparten estado implícito, como un acordeón o un select.</p>
+<pre><code>function Acordeon({ children }) {
+  const [abierto, setAbierto] = useState(null);
+  return &lt;div&gt;{children}&lt;/div&gt;;
+}
+
+Acordeon.Item = Item;
+Acordeon.Titulo = Titulo;</code></pre>
+<p>Quien lo usa escribe &lt;Acordeon&gt; con Acordeon.Titulo y Acordeon.Panel adentro, sin pasar estado a mano. El contexto de React se encarga de compartirlo.</p>
+
+<h3>Estado compartido sin prop drilling</h3>
+<p>La magia del patrón compound es que los componentes hijos se comunican con el padre a través de contexto, no de props que viajan de mano en mano. El usuario del componente escribe una estructura parecida al HTML, y el estado de "qué panel está abierto" queda escondido dentro. Es la base de librerías de UI como las pestañas o los acordeones modernos.</p>
+
+<h2>Render props</h2>
+<p>Render props permite que un componente de lógica le dé control total de la presentación a quien lo usa.</p>
+<pre><code>function DetectorClick({ render }) {
+  const [posicion, setPosicion] = useState({ x: 0, y: 0 });
+  return (
+    &lt;div
+      onClick={(e) =&gt; setPosicion({ x: e.clientX, y: e.clientY })}
+      style={{ width: "100%", height: "200px" }}
+    &gt;
+      {render(posicion)}
+    &lt;/div&gt;
+  );
+}
+
+// Uso
+&lt;DetectorClick render={({ x, y }) =&gt; &lt;p&gt;X: {x} - Y: {y}&lt;/p&gt;} /&gt;</code></pre>
+
+<h3>Cuándo usar render props hoy</h3>
+<p>El patrón fue muy popular antes de los hooks; hoy los custom hooks lo reemplazan en la mayoría de los casos. Se mantiene útil en librerías y en casos muy específicos donde el componente necesita controlar el ciclo de la lógica. En tus proyectos, prefiere hooks: son más simples de leer y de componer.</p>
+
+<h2>Custom hooks para lógica reutilizable</h2>
+<p>Cuando la misma lógica con estado se repite, se extrae a un hook propio.</p>
+<pre><code>function useContador(inicial = 0) {
+  const [valor, setValor] = useState(inicial);
+  const incrementar = () =&gt; setValor((v) =&gt; v + 1);
+  const decrementar = () =&gt; setValor((v) =&gt; v - 1);
+  return { valor, incrementar, decrementar };
+}</code></pre>
+<p>Un hook que empieza con use y devuelve valores y funciones puede compartirse entre componentes sin duplicar código.</p>
+
+<h3>La regla de los nombres</h3>
+<p>Un hook debe empezar con <code>use</code>, porque React usa esa convención para aplicar las reglas de los hooks y para que el editor entienda su comportamiento. El nombre además comunica su contrato: <code>useProductos</code> devuelve datos de productos, <code>useFormulario</code> maneja un formulario. Un buen nombre de hook ya es media documentación.</p>
+
+<h2>Separación de responsabilidades</h2>
+<p>La regla de fondo: cada archivo hace una sola cosa.</p>
+<ul>
+<li>Un componente pinta y gestiona su estado local.</li>
+<li>Un hook encapsula lógica reutilizable.</li>
+<li>Un servicio habla con la API y traduce los datos.</li>
+<li>Una utilidad transforma datos sin efectos secundarios.</li>
+</ul>
+
+<h3>Señales de que hay que separar</h3>
+<p>Tres señales claras: un componente pasa de ~200 líneas, una misma función se repite en varios archivos o un archivo mezcla UI con lógica de datos. Cuando aparece cualquiera de las tres, es momento de extraer: la lógica repetida a un hook, los datos a un servicio y los formatos a una utilidad. La regla de oro es aplicar patrones cuando duelen, no antes.</p>
+
+<h2>Ejemplo completo: arquitectura de un formulario</h2>
+<p>Armemos una feature completa con los patrones de la lección: presentacionales, hook y servicio separados.</p>
+<pre><code>// features/productos/useFormularioProducto.js
+function useFormularioProducto() {
+  const [valores, setValores] = useState({ titulo: "", precio: 0 });
+  const [errores, setErrores] = useState({});
+
+  function actualizarCampo(campo, valor) {
+    setValores((anterior) =&gt; ({ ...anterior, [campo]: valor }));
+  }
+
+  function validar() {
+    const nuevosErrores = {};
+    if (valores.titulo.trim() === "") nuevosErrores.titulo = "Obligatorio";
+    if (valores.precio &lt;= 0) nuevosErrores.precio = "Debe ser mayor a cero";
+    setErrores(nuevosErrores);
+    return Object.keys(nuevosErrores).length === 0;
+  }
+
+  return { valores, errores, actualizarCampo, validar };
+}
+
+// features/productos/productosService.js
+export async function crearProducto(datos) {
+  const res = await fetch("/api/productos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+  if (!res.ok) throw new Error("No se pudo crear el producto");
+  return res.json();
+}
+
+// features/productos/AltaProducto.jsx
+function AltaProducto() {
+  const { valores, errores, actualizarCampo, validar } = useFormularioProducto();
+
+  async function manejarEnvio(e) {
+    e.preventDefault();
+    if (!validar()) return;
+    await crearProducto(valores);
+  }
+
+  return (
+    &lt;form onSubmit={manejarEnvio}&gt;
+      &lt;CampoTitulo valor={valores.titulo} error={errores.titulo} onChange={actualizarCampo} /&gt;
+      &lt;button type="submit"&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+<p>El hook tiene la lógica, el servicio habla con la API y el componente solo conecta ambas cosas con la pantalla. Cada pieza es chica, legible y reutilizable por separado.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En los equipos, la arquitectura no se decide de una vez: se discute en el código. Las convenciones se escriben en un documento de estilo del repo y los patrones se aplican según el problema. Un senior propone "esto es un compound component" cuando el código lo pide, y el equipo aprende mirando los pull requests. La estructura por features es la más común en proyectos de React, pero ninguna es obligatoria: lo que todos respetan es la regla de fondo de cada archivo hace una sola cosa.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> No apliques patrones por aplicar. Empieza simple y extrae un patrón cuando el código se repite o el componente se vuelve ilegible.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Abusar de las capas (componentes, hooks, servicios para todo) puede hacer un proyecto ilegible. El patrón correcto es el que tu equipo puede explicar en voz alta.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón más común en proyectos que crecen es el "componente Dios": un archivo de 800 líneas que pinta, maneja estado, llama a la API y formatea datos todo junto. Es imposible de probar, de revisar y de reutilizar. La corrección es dividirlo con las reglas de esta lección: extraer la UI a presentacionales, la lógica a un hook y la comunicación a un servicio. No hace falta reescribirlo de golpe: se extrae una parte, se revisa, y se sigue hasta que el archivo vuelve a ser legible.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Reorganiza la carpeta src de tu proyecto del curso siguiendo features y components.</li>
+<li>Separa un componente contenedor de uno presentacional.</li>
+<li>Extrae la lógica de un formulario a un custom hook.</li>
+<li>Convierte una lógica repetida en una utilidad pura.</li>
+<li>Explica en voz alta la estructura final a alguien o a ti mismo.</li>
+</ol>
+<p class="lesson-end">Una arquitectura clara es lo que más se valora cuando tu código lo lee otra persona.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

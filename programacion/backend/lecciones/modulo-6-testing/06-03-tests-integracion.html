@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests de integración y de API - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+<h1>Tests de integración y de API</h1>
+<p class="lead">Los tests unitarios verifican funciones aisladas; los tests de integración verifican que las piezas funcionan juntas: tu servidor HTTP, las rutas, la base de datos, los middlewares. En esta lección probarás endpoints reales con <code>supertest</code> contra una base de datos descartable, igual que se hace en los trabajos.</p>
+
+<h2>Qué es un test de integración</h2>
+<p>Mientras un test unitario aísla una función con mocks, un test de integración:</p>
+<ul>
+<li>Levanta la aplicación <strong>de verdad</strong> (sin escuchar en un puerto real).</li>
+<li>Ejecuta el flujo completo: HTTP → ruta → middleware → base de datos → respuesta.</li>
+<li>Verifica contratos de extremo a extremo: qué recibe el cliente y en qué formato.</li>
+<li>Usa una <strong>base de datos real pero descartable</strong> (SQLite o una BD efímera).</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — Test de integración: prueba que verifica la interacción entre varios componentes del sistema (servidor, rutas, base de datos) como un todo, sin mocks de esas piezas.
+</blockquote>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Un test de integración no reemplaza al unitario. El unitario te dice <em>qué</em> función está rota; el de integración te dice que el sistema completo falla. Un buen proyecto tiene ambos.
+</div>
+
+<h2>Probar endpoints de verdad con supertest</h2>
+<p><code>supertest</code> te permite "llamar" a tu app Express directamente por HTTP, sin abrir un puerto:</p>
+<pre><code>npm install -D supertest</code></pre>
+<p>Para esto, tu app debe exportar la instancia de Express separada del <code>app.listen</code>:</p>
+<pre><code>// src/app.js — la app, sin escuchar
+import express from "express";
+import { rutasUsuarios } from "./routes/usuario.routes.js";
+
+export function crearApp() {
+  const app = express();
+  app.use(express.json());
+  app.use("/api/usuarios", rutasUsuarios);
+  return app;
+}</code></pre>
+<pre><code>// src/index.js — el arranque real de producción
+import { crearApp } from "./app.js";
+import logger from "./logger.js";
+
+const app = crearApp();
+app.listen(3000, () =&gt; logger.info("API en el puerto 3000"));</code></pre>
+<p>Así, el test importa <code>crearApp()</code> sin que el servidor esté "encendido" escuchando:</p>
+<pre><code>// tests/api.usuarios.test.js
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import request from "supertest";
+import { crearApp } from "../src/app.js";
+
+describe("GET /api/usuarios", () =&gt; {
+  it("responde 200 con un arreglo de usuarios", async () =&gt; {
+    const app = crearApp();
+
+    const respuesta = await request(app)
+      .get("/api/usuarios")
+      .expect(200); // supertest también valida status
+
+    expect(Array.isArray(respuesta.body.data)).toBe(true);
+  });
+
+  it("respuesta 404 para una ruta inexistente", async () =&gt; {
+    const app = crearApp();
+    await request(app).get("/api/no-existe").expect(404);
+  });
+});</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+<code>request(app)</code> levanta la app en memoria: es rápido, no ocupa un puerto real y puedes ejecutar miles de peticiones en paralelo sin conflictos de puerto.
+</div>
+
+<h2>Levantar la app en test con base de datos de prueba</h2>
+<p>Para que el test sea reproducible, no uses tu base de datos de desarrollo: usa una <strong>descartable</strong>. Con Prisma y SQLite:</p>
+<pre><code>// .env.test — base de datos de prueba en un archivo temporal
+DATABASE_URL="file:./test.db"</code></pre>
+<p>En el test, configuramos el entorno antes de crear la app y limpiamos entre pruebas:</p>
+<pre><code>// tests/config.test.js
+import { PrismaClient } from "@prisma/client";
+
+// Una instancia por suite de tests
+export const prisma = new PrismaClient();
+
+// Vacía las tablas antes de cada test para empezar limpio
+export async function limpiarBase() {
+  await prisma.usuario.deleteMany();
+}
+
+export async function cerrarBase() {
+  await prisma.$disconnect();
+}</code></pre>
+<pre><code>// tests/api.usuarios.test.js
+import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import request from "supertest";
+import { crearApp } from "../src/app.js";
+import { prisma, limpiarBase, cerrarBase } from "./config.test.js";
+
+describe("CRUD de usuarios (integración)", () =&gt; {
+  let app;
+
+  beforeEach(async () =&gt; {
+    app = crearApp();
+    await limpiarBase(); // cada test empieza con la BD vacía
+  });
+
+  afterAll(async () =&gt; {
+    await cerrarBase();
+  });
+
+  it("crea un usuario y responde 201", async () =&gt; {
+    const respuesta = await request(app)
+      .post("/api/usuarios")
+      .send({ nombre: "Ana", email: "ana@correo.com", password: "secreto123" })
+      .expect(201);
+
+    expect(respuesta.body.data.email).toBe("ana@correo.com");
+  });
+
+  it("rechaza un email inválido con 400", async () =&gt; {
+    const respuesta = await request(app)
+      .post("/api/usuarios")
+      .send({ nombre: "Ana", email: "esto-no-es-correo", password: "secreto123" })
+      .expect(400);
+
+    expect(respuesta.body.error.code).toBe("VALIDATION_ERROR");
+  });
+
+  it("no permite duplicar emails (409)", async () =&gt; {
+    const datos = { nombre: "Ana", email: "ana@correo.com", password: "secreto123" };
+    await request(app).post("/api/usuarios").send(datos).expect(201);
+    await request(app).post("/api/usuarios").send(datos).expect(409);
+  });
+});</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Nunca apuntes los tests a tu base de datos de producción o desarrollo: un <code>deleteMany()</code> de limpieza borraría tus datos reales. Usa siempre una base dedicada (SQLite en memoria o un contenedor efímero).
+</div>
+
+<h2>Test de flujo completo</h2>
+<p>El test más valioso es el que replica el recorrido real del usuario: registrarse, iniciar sesión, crear un recurso autenticado y listarlo. Veamos el flujo "registro → login → crear recurso → listar":</p>
+<pre><code>// tests/flujo-completo.test.js
+import { describe, it, expect, beforeEach, afterAll } from "vitest";
+import request from "supertest";
+import { crearApp } from "../src/app.js";
+import { prisma, limpiarBase, cerrarBase } from "./config.test.js";
+
+describe("Flujo completo de la API", () =&gt; {
+  let app;
+  let token;
+
+  beforeEach(async () =&gt; {
+    app = crearApp();
+    await limpiarBase();
+  });
+
+  afterAll(async () =&gt; {
+    await cerrarBase();
+  });
+
+  it("registro, login, crear y listar productos", async () =&gt; {
+    // 1. Registro del usuario
+    const registro = await request(app)
+      .post("/api/registro")
+      .send({ nombre: "Luis", email: "luis@correo.com", password: "secreto123" })
+      .expect(201);
+
+    // 2. Login: obtiene el token
+    const login = await request(app)
+      .post("/api/login")
+      .send({ email: "luis@correo.com", password: "secreto123" })
+      .expect(200);
+
+    token = login.body.data.token;
+    expect(token).toBeTruthy();
+
+    // 3. Crear un producto con el token en el header
+    const crearProducto = await request(app)
+      .post("/api/productos")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ nombre: "Teclado mecánico", precio: 1200, stock: 10 })
+      .expect(201);
+
+    expect(crearProducto.body.data.nombre).toBe("Teclado mecánico");
+
+    // 4. Listar productos autenticado: debe incluir el creado
+    const listar = await request(app)
+      .get("/api/productos")
+      .set("Authorization", `Bearer ${token}`)
+      .expect(200);
+
+    expect(listar.body.data).toHaveLength(1);
+    expect(listar.body.data[0].precio).toBe(1200);
+  });
+
+  it("rechaza crear un producto sin token (401)", async () =&gt; {
+    await request(app)
+      .post("/api/productos")
+      .send({ nombre: "Mouse", precio: 300, stock: 5 })
+      .expect(401);
+  });
+});</code></pre>
+<p>Este test verifica encadenamiento real: los datos creados en un paso son consumidos en el siguiente, igual que en producción.</p>
+
+<h2>Configurar el test en package.json</h2>
+<pre><code>// package.json
+"scripts": {
+  "test": "vitest run",
+  "test:integration": "vitest run tests/api.usuarios.test.js tests/flujo-completo.test.js",
+  "test:watch": "vitest"
+},</code></pre>
+<p>También puedes configurar el entorno de prueba en <code>vitest.config.js</code>:</p>
+<pre><code>// vitest.config.js
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    env: {
+      DATABASE_URL: "file:./test.db", // BD de prueba por defecto
+      NODE_ENV: "test",
+    },
+  },
+});</code></pre>
+
+<h2>Cómo se ven en un trabajo real</h2>
+<ul>
+<li>Cada flujo de negocio importante tiene su test de integración: auth, CRUD principal, pagos, suscripciones.</li>
+<li>Se usa una base de datos dedicada para tests (SQLite, PostgreSQL en un contenedor Docker efímero, o <code>testcontainers</code>).</li>
+<li>Los tests corren en CI en cada push y pull request; si uno falla, no se hace merge.</li>
+<li>Los ambientes de staging ejecutan los mismos tests contra una réplica de la base real.</li>
+<li>El objetivo es cubrir los contratos de la API, no la sintaxis de cada línea.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Tests que se pisan entre sí</strong>: sin limpieza entre pruebas, un test ve los datos del anterior.</li>
+<li><strong>Usar la base de datos de desarrollo</strong>: borras datos reales o quedas dependiendo de su estado.</li>
+<li><strong>Exponer la app como <code>listen</code> en un puerto fijo</strong>: tests en paralelo chocan por el puerto; usa <code>crearApp()</code> sin listen.</li>
+<li><strong>Tests que dependen del orden</strong>: deben poder correr de forma aislada.</li>
+<li><strong>Verificar solo el status</strong>: comprueba también el cuerpo y el formato de la respuesta.</li>
+<li><strong>Hardcodear el token</strong>: obténlo con el flujo real de login, como lo haría el frontend.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Separa tu app en <code>src/app.js</code> (exporta <code>crearApp()</code>) y <code>src/index.js</code> (hace <code>app.listen</code>).</li>
+<li>Instala <code>supertest</code> y configura una base de prueba con SQLite (o una BD descartable).</li>
+<li>Escribe un test de integración que cree un usuario y verifique el 201 y el email en la respuesta.</li>
+<li>Agrega un test de validación: un email inválido debe responder 400 con <code>error.code === "VALIDATION_ERROR"</code>.</li>
+<li>Escribe el flujo completo "registro → login → crear producto → listar productos" con el token en el header.</li>
+<li>Agrega el script <code>test:integration</code> en <code>package.json</code> y ejecuta toda la suite hasta que pase en verde.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

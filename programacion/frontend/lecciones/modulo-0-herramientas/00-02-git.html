@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git y GitHub - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Git y GitHub</h1>
+<p class="lead">Git es el sistema de control de versiones que usan todos los equipos de frontend del mundo. GitHub es la plataforma donde vive el código y donde te vas a postular a trabajos: tu perfil de GitHub es tu currículum técnico. Aprender el flujo real de trabajo desde el principio vale oro.</p>
+
+<blockquote>
+Git no guarda "versiones": guarda instantáneas del estado de tus archivos, y eso te da superpoderes para experimentar sin miedo porque cada cambio se puede revertir.
+</blockquote>
+
+<h2>Conceptos que debes dominar</h2>
+<ul>
+<li><strong>Repositorio (repo)</strong>: la carpeta de tu proyecto + el historial de cambios guardado por Git.</li>
+<li><strong>Commit</strong>: un punto de guardado con mensaje ("agregué el header responsive").</li>
+<li><strong>Branch (rama)</strong>: una línea de trabajo paralela. La principal se llama <code>main</code>.</li>
+<li><strong>Merge</strong>: unir los cambios de una rama con otra.</li>
+<li><strong>Pull request (PR)</strong>: propuesta de cambios para que un compañero la revise antes de unirla.</li>
+<li><strong>Remote</strong>: la copia del repo en la nube (en GitHub).</li>
+</ul>
+
+<h3>El flujo de tres estados</h3>
+<p>Para entender Git hay que ver cómo se mueven tus archivos. Hay tres zonas:</p>
+<ul>
+<li><strong>Working directory</strong>: los archivos tal como están en tu disco, con tus cambios aún sin registrar.</li>
+<li><strong>Staging area</strong>: los cambios que "preparaste" con <code>git add</code>. Aquí decides qué entra en el próximo commit.</li>
+<li><strong>Historial (repository)</strong>: los commits guardados. Aquí ya no se puede perder nada.</li>
+</ul>
+<p>El truco mental: primero trabajás (<em>working</em>), después preparás (<em>staging</em>), después guardás (<em>commit</em>). Si salteás el <code>git add</code>, el commit no incluye tus cambios.</p>
+
+<table>
+<thead>
+<tr><th>Concepto</th><th>Qué es</th><th>Comando relacionado</th></tr>
+</thead>
+<tbody>
+<tr><td>Repo</td><td>Proyecto + historial</td><td><code>git init</code></td></tr>
+<tr><td>Commit</td><td>Punto de guardado</td><td><code>git commit</code></td></tr>
+<tr><td>Rama</td><td>Línea de trabajo</td><td><code>git branch</code></td></tr>
+<tr><td>Merge</td><td>Unir ramas</td><td><code>git merge</code></td></tr>
+<tr><td>PR</td><td>Revisión de cambios</td><td>GitHub (pull request)</td></tr>
+<tr><td>Remote</td><td>Repo en la nube</td><td><code>git remote</code></td></tr>
+</tbody>
+</table>
+
+<h2>Tu primer commit</h2>
+<p>Configura tu identidad una sola vez (esto aparece en tu historial):</p>
+<pre><code>git config --global user.name "Tu Nombre"
+git config --global user.email "tu@email.com"</code></pre>
+<p>Luego inicializa un proyecto y guarda tu primer cambio:</p>
+<pre><code>cd mi-proyecto
+git init                    # convierte la carpeta en un repo
+git status                  # ¿qué archivos hay sin guardar?
+git add .                   # prepara todos los archivos
+git commit -m "primer commit"   # los guarda con un mensaje</code></pre>
+
+<h3>Para qué sirve revisar git status</h3>
+<p><code>git status</code> es el comando que más se ejecuta en el día. Te dice tres cosas: qué archivos son nuevos, cuáles fueron modificados y cuáles ya están preparados para el commit. Antes de cualquier operación peligrosa, el primer reflejo es correr <code>git status</code>. Una salida limpia significa que tu historial está al día.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Nunca subas archivos con secretos. Antes de hacer <code>git add .</code>, verifica que tu <code>.env</code> esté en <code>.gitignore</code>. En frontend, las claves públicas pueden exponerse, pero las privadas (tokens, contraseñas de base de datos) jamás.
+</div>
+
+<h2>.gitignore</h2>
+<p>El archivo <code>.gitignore</code> le dice a Git qué no debe guardar. Un proyecto con Vite siempre lo crea. Mínimo indispensable para frontend:</p>
+<pre><code>node_modules/
+dist/
+.env
+.env.local
+.DS_Store</code></pre>
+<p>No subir <code>node_modules</code> ni <code>dist</code> es una regla de oro: son carpetas regenerables con <code>npm install</code> y <code>npm run build</code>.</p>
+
+<h3>Qué pasa si no usás .gitignore</h3>
+<p>Imaginá que commiteas <code>node_modules</code> por error: cada instalación de dependencias modifica miles de archivos, tu repo se vuelve pesadísimo y cualquier compañero que lo clone recibe basura. Lo mismo con los secretos: una vez que una clave queda en el historial, está comprometida para siempre aunque la borres después.</p>
+
+<h2>El flujo diario (lo que usas en un trabajo)</h2>
+<pre><code>git status                  # 1. ¿qué cambió?
+git diff                    # 2. revisa los cambios con calma
+git add .                   # 3. prepara
+git commit -m "fix: validar email en el formulario"   # 4. guarda con mensaje claro
+git pull                    # 5. trae los cambios del equipo
+git push                    # 6. sube los tuyos a GitHub</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Mensajes de commit claros y en presente: "fix:", "feat:", "docs:", "refactor:". Ejemplo: <code>feat: agregar dark mode</code>. Así el historial se lee solo. No escribas "cambios" o "cosas".
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: "no commiteé nada hoy, mejor no commiteo" y al final de la semana querés deshacer un error con <code>git reset --hard</code> o <code>git checkout .</code>. Resultado: perdés horas de trabajo que nunca fueron guardadas. La corrección: commits pequeños y frecuentes (una tarea = un commit). Un commit no tiene que ser código terminado; puede ser "wip: header a medio hacer". Así, cualquier <code>reset</code> solo te devuelve minutos, no días.
+</div>
+
+<h3>La importancia de git pull antes de push</h3>
+<p>GitHub es un trabajo de equipo: mientras vos codeabas, otro compañero subió cambios. <code>git pull</code> trae esa historia a tu repo local y recién ahí <code>git push</code> sube la tuya. Si hacés push sin pull, Git te rechaza o crea conflictos. La regla mental: <strong>pull antes de push</strong>, siempre.</p>
+
+<h2>Subir tu proyecto a GitHub (GitHub Pages)</h2>
+<ol>
+<li>Crea un repo nuevo en github.com (no marques "Add a README" si ya tienes código).</li>
+<li>Conecta tu repo local y sube:</li>
+</ol>
+<pre><code>git remote add origin https://github.com/tu-usuario/mi-proyecto.git
+git branch -M main
+git push -u origin main</code></pre>
+<p>Con <strong>GitHub Pages</strong> puedes publicar sitios estáticos (tu página personal, un portafolio) gratis, con URL <code>https://tu-usuario.github.io/mi-proyecto</code>. En el repo: Settings → Pages → elegir rama <code>main</code> y carpeta <code>/</code>.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Para GitHub Pages, ajusta el <code>base</code> de tu proyecto Vite si la app vive en un subdirectorio (ej. <code>base: "/mi-repo/"</code> en <code>vite.config.js</code>). Si está en la raíz (<code>tu-usuario.github.io</code>), no hace falta.
+</div>
+
+<h2>Ejemplo completo: publicar tu portafolio</h2>
+<p>Vamos a armar el flujo de punta a punta: crear una página, commitearla y publicarla gratis con GitHub Pages.</p>
+<pre><code>mkdir portafolio
+cd portafolio
+echo "&lt;h1&gt;Mi portafolio&lt;/h1&gt;" &gt; index.html
+git init
+git add .
+git commit -m "feat: página inicial del portafolio"
+git remote add origin https://github.com/tu-usuario/portafolio.git
+git branch -M main
+git push -u origin main</code></pre>
+<p>Después, en GitHub: Settings → Pages → Source → <code>main</code> → Save. En unos segundos tu sitio queda publicado. Ese mismo flujo es el que repetís decenas de veces por semana cuando trabajás en equipo, solo que en ramas y con pull requests.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo el flujo es más estricto que "commitar y pushear a main":</p>
+<ul>
+<li><strong>Trabajás en una rama</strong>: <code>git checkout -b feat/nuevo-boton</code>. Cada tarea del tablero tiene su rama.</li>
+<li><strong>Abris un pull request</strong>: subís la rama a GitHub y creás el PR con una descripción de lo que cambiaste.</li>
+<li><strong>Un compañero revisa</strong>: comenta el código, pide ajustes y al final aprueba el PR.</li>
+<li><strong>Se hace merge</strong>: tus cambios pasan a <code>main</code>, y el equipo los descarga con <code>git pull</code>.</li>
+</ul>
+<p>El mensaje de commit describe el "qué", el PR describe el "por qué". En la entrevista, tu perfil de GitHub muestra ramas limpias, mensajes claros y proyectos variados: eso habla de vos antes de que abras la boca. Mantené el historial ordenado desde el día uno.</p>
+
+<h2>Buenas prácticas en equipo</h2>
+<ul>
+<li><strong>Commits pequeños y frecuentes</strong>: una tarea = un commit. Es más fácil revertir un error.</li>
+<li><strong>No hagas push directo a <code>main</code></strong> en proyectos compartidos: trabaja en una rama (<code>git checkout -b feat/header</code>) y abre un pull request.</li>
+<li><strong>Revisa el diff antes de commitear</strong>: a veces se cuelan archivos basura.</li>
+<li><strong>Lee los mensajes de otros PRs</strong> en GitHub: ahí aprendes los estándares del equipo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>mi-portafolio</code> y conviértela en un repo con <code>git init</code>.</li>
+<li>Crea un <code>index.html</code> con tu nombre y guárdalo con <code>git add</code> + <code>git commit</code>.</li>
+<li>Crea un <code>.gitignore</code> con <code>node_modules/</code> y <code>dist/</code> y haz otro commit.</li>
+<li>Crea un repo en GitHub, conéctalo con <code>remote add origin</code> y haz <code>git push -u origin main</code>.</li>
+<li>Abre tu repo en el navegador y verifica que el código esté ahí.</li>
+</ol>
+<p>Si tu código aparece en GitHub, ya dominás el ciclo completo: trabajar, commitear y compartir.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

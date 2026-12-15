@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threat hunting y análisis de logs - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 5 · Blue team y SOC</span>
+</header>
+<main class="lesson-content">
+<h1>Threat hunting y análisis de logs</h1>
+<p class="lead">El threat hunting es la caza proactiva de amenazas: en vez de esperar a que el SIEM alerte, el analista genera hipótesis sobre posibles intrusos y las valida con los logs. En esta lección vas a aprender el método, las técnicas de análisis de logs y los comandos de Linux que usás para investigar un host.</p>
+<blockquote>El hunting parte de una idea: "¿y si un atacante ya está adentro y nuestras firmas no lo vieron?". La respuesta no es una alerta, es un proceso de investigación que deja documentación y nuevas reglas de detección.</blockquote>
+
+<h2>Por qué hacer threat hunting</h2>
+<p>La detección basada en firmas falla contra lo desconocido: variantes nuevas, living off the land, o atacantes que usan herramientas legítimas. El hunting cubre ese hueco: busca las señales que las reglas automáticas todavía no capturan.</p>
+<p>No es magia ni intuición: es un proceso con hipótesis, datos, análisis y conclusión. Un buen hunt termina con una de dos cosas: se descarta la hipótesis con evidencia, o se descubre algo que obliga a una investigación más profunda.</p>
+<p>También hay una función secundaria igual de valiosa: el hunting te enseña tu propio entorno. Cuanto más cazás, mejor entendés qué es normal en tu red, y eso se nota en la calidad del resto de las detecciones y en la forma en que leés una alerta nueva.</p>
+
+<h3>Hipótesis y orígenes de datos</h3>
+<table>
+<thead>
+<tr><th>Origen de hipótesis</th><th>Ejemplo</th><th>Logs a analizar</th></tr>
+</thead>
+<tbody>
+<tr><td>Inteligencia de amenazas</td><td>"Campaña de BazarLoader contra LATAM"</td><td>Proxy, DNS, ejecución de procesos</td></tr>
+<tr><td>Análisis de incidentes previos</td><td>"Reutilizan la misma técnica de exfiltración"</td><td>Firewall, transferencias de archivos</td></tr>
+<tr><td>Descubrimiento por análisis</td><td>"Algo ejecuta PowerShell a las 3 AM"</td><td>Sysmon Event 1, Event 4688</td></tr>
+<tr><td>Entorno nuevo</td><td>"Migramos a cloud, cambió la superficie"</td><td>CloudTrail, logs de S3, IAM</td></tr>
+</tbody>
+</table>
+<p>Las hipótesis no salen de la nada: salen de inteligencia, de incidentes pasados y del conocimiento del entorno. Un cazador que no tiene fuentes de hipótesis termina mirando dashboards sin rumbo, que es lo contrario de cazar.</p>
+
+<h2>Técnicas de análisis de logs</h2>
+<p>El análisis de logs tiene tres movimientos básicos que vas a repetir miles de veces: filtrar, agrupar y enlazar. Filtrás para sacar el ruido, agrupás para ver patrones, y enlazás para unir eventos separados en una misma historia.</p>
+<ul>
+<li><strong>Filtrar por tiempo y fuente</strong>: acotar a la ventana del incidente y al host sospechoso.</li>
+<li><strong>Agrupar por campo</strong>: contar eventos por usuario, IP o proceso para detectar anomalías.</li>
+<li><strong>Buscar outliers</strong>: horarios raros, tamaños de transferencia inusuales, comandos poco usados.</li>
+<li><strong>Correlacionar fuentes</strong>: unir los logs de Sysmon con los de DNS o proxy para reconstruir el recorrido.</li>
+</ul>
+<p>El análisis empieza siempre por el dato más confiable y deja las hipótesis para el final: primero se establece qué pasó, después se especula por qué. Esa disciplina evita confirmar lo que uno quiere creer.</p>
+
+<h3>Señales de bajo perfil que hay que mirar</h3>
+<p>Las detecciones automáticas miran los gritos; el hunting mira los susurros. Algunas señales clásicas: tareas programadas que aparecen y desaparecen, cuentas que hacen login a horarios que nunca antes, binarios en carpetas temporales, y comandos de administración que solo se ven desde un host que no es el de administración.</p>
+<table>
+<thead>
+<tr><th>Señal</th><th>Qué puede indicar</th></tr>
+</thead>
+<tbody>
+<tr><td>Tarea programada nueva en /etc/cron*</td><td>Persistencia</td></tr>
+<tr><td>Login de una cuenta a horas inusuales</td><td>Cuenta comprometida</td></tr>
+<tr><td>Binario en /tmp con permisos de ejecución</td><td>Malware descargado</td></tr>
+<tr><td>Consulta DNS a dominio recién registrado</td><td>C2 o exfiltración</td></tr>
+<tr><td>Comando de administración desde un host no administrativo</td><td>Movimiento lateral</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Una de las señales más subestimadas es el DNS: todo malware necesita resolver nombres. Analizá los logs de DNS en busca de dominios de baja entropía, subdominios largos y consultas repetidas a dominios recién registrados.
+</div>
+
+<h2>Herramientas del cazador</h2>
+<p>El hunting se hace con las mismas herramientas del SOC, pero con otra actitud: búsquedas proactivas en el SIEM, análisis de correlación de eventos, y herramientas de línea de comandos para mirar un host en detalle.</p>
+<pre><code>grep -iE "failed|invalid|authentication" /var/log/auth.log | tail -50
+grep -i "Accepted" /var/log/auth.log | awk '{print $9}' | sort | uniq -c | sort -rn
+journalctl --since "2026-07-01 00:00" --until "2026-07-01 23:59" -u sshd | grep -i "Accepted"</code></pre>
+<p>Con <code>awk</code> podés extraer columnas específicas de un log y agruparlas, lo que convierte un archivo plano en una tabla accionable.</p>
+
+<h3>El pipeline grep + awk + sort</h3>
+<p>El patrón clásico del análisis de logs en Linux combina tres herramientas: <code>grep</code> filtra las líneas de interés, <code>awk</code> extrae los campos que importan y <code>sort</code>/<code>uniq</code> cuenta y ordena. Es el "Excel de los logs" y sigue vigente en cualquier trabajo real de respuesta a incidentes, incluso cuando hay SIEM.</p>
+
+<h3>Fuentes de inteligencia de amenazas</h3>
+<p>La inteligencia de amenazas llega de fuentes gratuitas y comerciales: feeds de dominios e IPs maliciosas, informes de campañas de grupos y plataformas como AlienVault OTX o MITRE ATT&CK. La inteligencia no reemplaza al análisis, lo guía: saber qué busca un grupo te dice qué mirar primero.</p>
+<p>Hay un límite importante: la inteligencia caduca rápido. Una IP maliciosa de hace tres meses puede ser hoy un servicio legítimo. Por eso los feeds se marcan con fecha y se cruzan con el contexto de tu red antes de tomar decisiones.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los logs se borran y se rotan. Si no tenés retención ni respaldo centralizado, un incidente de hace una semana ya no se puede investigar. El hunting en producción depende de que la política de retención exista y se cumpla.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Abrir el log de un servidor de producción y correr búsquedas pesadas de <code>grep</code> sobre toda la historia durante el horario pico, entorpeciendo la operación. O peor: descargar logs a una máquina personal sin autorización.
+<strong class="tag">Corrección</strong>
+Trabajá siempre sobre réplicas o sobre el SIEM, nunca en producción directa sin acordar una ventana. Si necesitás logs locales, copialos a tu entorno de laboratorio autorizado y borralos al terminar el análisis.
+</div>
+
+<h3>Baselines: qué es "normal"</h3>
+<p>La caza necesita saber qué es normal antes de encontrar lo raro. Las baselines se construyen con datos históricos: qué volumen de DNS resuelve cada host, a qué horas entran los usuarios, qué comandos usa cada equipo. Una vez que tenés la baseline, los desvíos saltan solos.</p>
+<p>Las baselines se recalculan periódicamente porque el entorno cambia: un servicio nuevo cambia el tráfico, una campaña de marketing cambia los horarios de acceso. Una baseline vieja genera más falsos positivos que detecciones reales.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Una cacería típica: ¿hay ejecución de herramientas de administración remota en horarios inusuales? Con Sysmon en los hosts, la búsqueda en Splunk sería:</p>
+<pre><code>index=windows EventCode=1 (Image=*\\powershell.exe OR Image=*\\cmd.exe)
+| eval hora=strftime(_time, "%H")
+| where hora &gt; 21 OR hora &lt; 6
+| stats count by ComputerName, Image, User
+| sort - count</code></pre>
+<p>Con el host identificado, el cazador baja al detalle local:</p>
+<pre><code>journalctl --since today -u cron --no-pager
+last -a | head -30
+find /home -name "*.sh" -newer /etc/hostname -exec ls -la {} \;</code></pre>
+<p>El hunt concluye con un informe: hipótesis, fuentes revisadas, hallazgos y, si corresponde, una nueva regla de detección que automatice ese hallazgo. Ese informe se guarda en el repositorio del equipo para que el próximo cazador arranque desde donde terminaste vos.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los hunts se planifican como proyectos</strong>: hipótesis, alcance, fuentes y tiempo definidos antes de empezar, y el resultado se presenta al equipo.</li>
+<li><strong>Se documenta cada paso</strong>: las búsquedas, los hallazgos y las conclusiones quedan en un repositorio reutilizable, con el detalle necesario para reproducirlos.</li>
+<li><strong>Se cruza con inteligencia de amenazas</strong>: los TTPs (tácticas, técnicas y procedimientos) de grupos conocidos guían la hipótesis y las búsquedas.</li>
+<li><strong>Se validan con el equipo</strong>: un hallazgo de hunting se discute con los analistas del SOC antes de escalar, para evitar falsas alarmas.</li>
+<li><strong>Se termina en reglas</strong>: el objetivo no es solo encontrar, es convertir el hallazgo en una detección automática que cubra el caso para siempre.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá tráfico de prueba en tu VM y analizá <code>/var/log/auth.log</code> con <code>grep</code>, <code>awk</code> y <code>journalctl</code>.</li>
+<li>Escribí una hipótesis de caza para "exfiltración de datos por la noche" con su justificación.</li>
+<li>Definí qué logs y qué campos necesitarías para validarla o descartarla.</li>
+<li>Corré un análisis de DNS en busca de nombres de dominio con patrones inusuales.</li>
+<li>Redactá el informe de la cacería con conclusión y una regla de detección propuesta.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Caza de incidentes con MITRE ATT&CK.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inferencia: intervalos de confianza y p-values - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 5 · Estadística y probabilidad</span>
+</header>
+<main class="lesson-content">
+<h1>Inferencia: intervalos de confianza y p-values</h1>
+<p class="lead">Nadie mide a todos los clientes: se mide una muestra y se sacan conclusiones sobre la población. Eso es inferir, y tiene dos herramientas estrellas: los intervalos de confianza (cuánto me equivoco) y los p-values (si un efecto es real o es azar). Esta lección te enseña a calcularlos, interpretarlos y, sobre todo, a no sobreinterpretarlos.</p>
+
+<blockquote>
+Inferir es pasar de la muestra a la población con una cuenta de riesgo. Un intervalo de confianza del 95% dice: si repitiera este muestreo muchísimas veces, el 95% de los intervalos así construidos cubrirían la media real de la población. No dice "la media está acá con 95% de certeza". La diferencia es sutil y profesional.
+</blockquote>
+
+<h2>Qué es inferir de una muestra</h2>
+<p>Toda inferencia arranca igual: medís una muestra, calculás una estadística (media, proporción) y la usás para estimar el parámetro de la población. La incertidumbre de esa estimación se mide con el error estándar, que viste en la lección anterior:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(6)
+poblacion_edades = rng.normal(40, 10, 200000)
+
+muestra = rng.choice(poblacion_edades, size=200)
+media_muestral = muestra.mean()
+error_estandar = muestra.std(ddof=1) / np.sqrt(200)
+
+print("Media de la poblacion:", round(poblacion_edades.mean(), 2))
+print("Media de la muestra:", round(media_muestral, 2))
+print("Error estandar:", round(error_estandar, 2))</code></pre>
+<p>La media muestral no es exacta: es la media real más un error de muestreo que se encoge con la raíz del tamaño de la muestra. El intervalo de confianza formaliza cuánto puede apartarse.</p>
+
+<h3>Parámetro vs estadístico</h3>
+<p>Un <strong>parámetro</strong> es un número fijo de la población (la media real de todos tus clientes, que nunca vas a conocer del todo). Un <strong>estadístico</strong> es lo que calculás con tu muestra (la media de los 200 que mediste). La inferencia es el puente entre ambos: usás el estadístico para decir algo sobre el parámetro, con una medida explícita de cuánto te podés equivocar. Confundir los dos niveles es la fuente de casi todos los errores de interpretación.</p>
+
+<h2>Intervalos de confianza</h2>
+<p>Para construir un intervalo del 95% se usa el punto crítico <code>1.96</code> (el z-score que deja 2.5% de cada cola de la normal):</p>
+<pre><code>from scipy import stats
+
+z = stats.norm.ppf(0.975)   # 1.96
+print("Punto critico:", round(z, 3))
+
+ic_inferior = media_muestral - z * error_estandar
+ic_superior = media_muestral + z * error_estandar
+print("IC 95%:", round(ic_inferior, 2), "a", round(ic_superior, 2))
+
+# Version directa con scipy
+ic_scipy = stats.t.interval(0.95, df=199,
+                            loc=media_muestral,
+                            scale=error_estandar)
+print("IC con t:", tuple(round(v, 2) for v in ic_scipy))</code></pre>
+<p>Con muestra grande, la t de Student y la normal son casi idénticas; con muestras chicas, la t da intervalos más anchos (más honestos). El intervalo captura la media real si el muestreo no se lió, y el ancho te dice cuánto poder tenés: más datos, intervalo más angosto.</p>
+
+<h3>La interpretación correcta del intervalo</h3>
+<p>El intervalo de confianza se malinterpreta más de lo que se usa bien. Lo correcto: en el largo plazo, el 95% de los intervalos construidos así cubren el valor real. Lo incorrecto: "hay 95% de probabilidad de que la media esté dentro de ESTE intervalo". Para un intervalo particular, la media real está dentro o no está, no hay probabilidad que dependa del número. La probabilidad vive en el procedimiento de muestreo, no en la muestra concreta. Es una distinción sutil, pero es la que separa a quien sabe de quien repite.</p>
+
+<h2>Test de hipótesis: H0 y H1</h2>
+<p>El test de hipótesis arranca con dos afirmaciones rivales. La <strong>hipótesis nula (H0)</strong> dice "no hay efecto" (la versión aburrida, la que querés refutar). La <strong>hipótesis alternativa (H1)</strong> dice "sí hay efecto". El test mide si los datos son tan raros bajo H0 que conviene creer en H1:</p>
+<pre><code># Queremos saber si la nueva interfaz mejora la conversion.
+# H0: la conversion promedio es la misma (igual a 0.12)
+# H1: la conversion es distinta
+
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(10)
+vieja = rng.binomial(1, 0.12, 500)
+nueva = rng.binomial(1, 0.16, 500)
+
+t_stat, p_value = stats.ttest_ind(vieja, nueva)
+print("Estadistico t:", round(t_stat, 3))
+print("p-value:", round(p_value, 4))</code></pre>
+<p>El estadístico <code>t</code> mide cuán lejos están las medias en unidades de error estándar; el p-value mide la probabilidad de ver un <code>t</code> así de extremo si H0 fuera verdad. <code>ttest_ind</code> compara dos muestras independientes.</p>
+
+<h3>Los cinco pasos de un test</h3>
+<p>Todo test de hipótesis sigue la misma coreografía, aunque cambie la función de scipy:</p>
+<table>
+<thead>
+<tr><th>Paso</th><th>Qué hacés</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Plantear H0 y H1</td><td>Definís qué sería "no efecto" y qué "efecto"</td><td>H0: misma conversión</td></tr>
+<tr><td>2. Elegir el test</td><td>Según el diseño (independiente, apareado, una muestra)</td><td><code>ttest_ind</code></td></tr>
+<tr><td>3. Fijar alpha</td><td>El riesgo de falso positivo que tolerás</td><td><code>alpha=0.05</code></td></tr>
+<tr><td>4. Correr el test</td><td>Calcular el estadístico y el p-value</td><td><code>t, p</code></td></tr>
+<tr><td>5. Decidir</td><td>Si <code>p &lt; alpha</code>, rechazar H0</td><td>p=0.03: rechazo</td></tr>
+</tbody>
+</table>
+<p>El paso 3 suena burocrático, pero es clave: decidís el umbral ANTES de ver el p-value, no después. Decidir después se llama mover el arco y es p-hacking.</p>
+
+<h2>Qué significa (y qué NO) el p-value</h2>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El p-value es la probabilidad de tus datos bajo la hipótesis nula, NO la probabilidad de que la nula sea cierta. Un p-value de 0.03 no dice "hay 97% de chance de que haya efecto". Dice: "si no hubiera efecto, ver algo así de extremo pasaría 3 de cada 100 veces". Con un umbral de 0.05, eso es raro, y se rechaza H0.
+</div>
+<p>La confusión entre "probabilidad de los datos" y "probabilidad de la hipótesis" es el error estadístico más común del planeta, incluso en papers publicados. Memorizá la versión correcta:</p>
+<ul>
+<li><strong>Correcto</strong>: "Si H0 fuera verdad, la probabilidad de observar estos datos es 0.03."</li>
+<li><strong>Incorrecto</strong>: "Hay 97% de probabilidad de que H0 sea falsa."</li>
+<li><strong>Incorrecto</strong>: "Hay 3% de probabilidad de que no haya efecto."</li>
+</ul>
+
+<h2>Errores tipo I y tipo II</h2>
+<p>Al decidir entre H0 y H1 podés equivocarte de dos maneras, y son distintas:</p>
+<table>
+<thead>
+<tr><th></th><th>La verdad: no hay efecto</th><th>La verdad: sí hay efecto</th></tr>
+</thead>
+<tbody>
+<tr><td>Concluyo: no hay efecto</td><td>Correcto</td><td>Error tipo II</td></tr>
+<tr><td>Concluyo: hay efecto</td><td>Error tipo I</td><td>Correcto</td></tr>
+</tbody>
+</table>
+<p>El <strong>error tipo I</strong> (falso positivo) es creer en un efecto que no existe. El <strong>error tipo II</strong> (falso negativo) es no detectar un efecto real. El umbral <code>alpha=0.05</code> que usamos es el límite que toleramos para el tipo I. Bajar el umbral reduce falsos positivos pero aumenta falsos negativos: es un equilibrio, no un valor sagrado.</p>
+
+<h2>scipy.stats.ttest en detalle</h2>
+<p>SciPy trae variantes del test t según el diseño del experimento:</p>
+<pre><code>from scipy import stats
+
+# Dos muestras independientes (grupos distintos)
+t, p = stats.ttest_ind(vieja, nueva, equal_var=False)
+print("Independiente:", round(t, 3), round(p, 4))
+
+# Muestras apareadas (mismos sujetos, antes/despues)
+antes = np.array([50, 52, 48, 55, 51])
+despues = np.array([58, 55, 60, 62, 57])
+t, p = stats.ttest_rel(antes, despues)
+print("Apareado:", round(t, 3), round(p, 4))
+
+# Comparar una muestra contra un valor de referencia
+t, p = stats.ttest_1samp(antes, 50)
+print("Una muestra:", round(t, 3), round(p, 4))</code></pre>
+<p>La decisión de cuál usar es de diseño del experimento: grupos distintos van con <code>ttest_ind</code>, mediciones del mismo sujeto con <code>ttest_rel</code>, y una muestra contra un valor conocido con <code>ttest_1samp</code>. Elegir mal invalida la conclusión.</p>
+
+<h3>Cuándo elegir cada variante del t</h3>
+<p>La elección del test NO es técnica: es una pregunta sobre cómo se juntaron tus datos. Si mediste a dos grupos distintos (grupo control vs grupo tratamiento), cada persona aparece una sola vez y va <code>ttest_ind</code>. Si mediste a las mismas personas antes y después, cada persona aparece dos veces y va <code>ttest_rel</code>, que aprovecha ese emparejamiento para quitar ruido. Usar el apareado donde corresponde te da p-values más sensibles; usarlo donde no corresponde, invalida todo.</p>
+
+<h2>Advertencias sobre p-values</h2>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El p-value no mide el tamaño del efecto: con muestras enormes, cualquier diferencia mínima da p-value chico. Y buscar p-values chicos probando 20 variables es p-hacking: si probás lo suficiente, algo "significativo" aparece por puro azar. Reportá siempre el tamaño del efecto y el intervalo, no solo el p-value.
+</div>
+<p>Un resultado significativo con una diferencia de 0.1% en conversión puede ser real pero irrelevante para el negocio. La significancia estadística no es significancia práctica.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Evaluar si una campaña de email cambió el gasto promedio:</p>
+<pre><code>import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(15)
+grupo_control = rng.normal(120, 30, 800)
+grupo_campana = rng.normal(132, 32, 800)
+
+t_stat, p_value = stats.ttest_ind(grupo_control, grupo_campana)
+print("Diferencia de medias:", round(grupo_campana.mean() - grupo_control.mean(), 2))
+print("t:", round(t_stat, 3), "p:", round(p_value, 5))
+
+se = np.sqrt(grupo_control.std(ddof=1)**2 / 800 +
+             grupo_campana.std(ddof=1)**2 / 800)
+z = stats.norm.ppf(0.975)
+diff = grupo_campana.mean() - grupo_control.mean()
+print("IC 95% de la diferencia:",
+      round(diff - z * se, 2), "a", round(diff + z * se, 2))</code></pre>
+<p>Si el p-value es bajo y el intervalo de confianza de la diferencia no cruza el cero, tenés evidencia fuerte: la campaña subió el gasto entre X y Y pesos. Así se presenta un resultado a negocio: con el efecto y su intervalo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En A/B testing</strong>: el equipo decide lanzar la nueva versión solo si el p-value es bajo Y el tamaño del efecto justifica el costo.</li>
+<li><strong>En informes</strong>: se reporta "la diferencia es de 8 puntos (IC 95%: 4 a 12, p=0.001)". El intervalo importa tanto como el p-value.</li>
+<li><strong>En reviews</strong>: se pregunta si el test usado coincide con el diseño (independiente vs apareado) y si se ajustaron por múltiples comparaciones.</li>
+<li><strong>En decisiones</strong>: un resultado significativo se implementa si el intervalo de la diferencia es favorable, no por el p-value solo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá dos grupos de 100 datos con <code>rng.normal(50, 10)</code> y <code>rng.normal(53, 10)</code>.</li>
+<li>Corré <code>stats.ttest_ind</code> y leé el p-value.</li>
+<li>Construí el IC 95% de la diferencia de medias.</li>
+<li>Escribí la frase correcta que describe tu p-value (la versión "si H0 fuera verdad...").</li>
+<li>Repetí el test con una diferencia de 0.1: ¿qué cambió en el p-value?</li>
+</ol>
+<p>Si completaste los 5 pasos, ya podés leer y defender una conclusión inferencial con precisión.</p>
+<p class="lesson-end">Cierre del módulo: la correlación, la herramienta más usada (y más malinterpretada) del análisis exploratorio.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

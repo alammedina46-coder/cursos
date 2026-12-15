@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWT y OAuth 2.0 - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 4 · Autenticación y sesiones</span>
+</header>
+<main class="lesson-content">
+<h1>JWT y OAuth 2.0</h1>
+<p class="lead">Los JWT son el formato de token más popular de las APIs modernas, y OAuth 2.0 es el estándar con el que delegás la autenticación a Google, GitHub o tu propio servidor de autorización. Son tecnologías potentes y malentendidas a partes iguales: esta lección separa la teoría de la firma, los errores de implementación que se explotan en el mundo real y el flujo de authorization code con refresh tokens.</p>
+
+<blockquote>
+Un JWT no es "más seguro" que una cookie de sesión: es una forma distinta de llevar estado. La cookie vive en el servidor, el JWT viaja firmado en el cliente y el servidor confía en la firma. La seguridad del JWT depende al 100% de qué algoritmo se usó, de cómo se guarda la clave de firma y de si el token puede invalidarse cuando se roba.
+</blockquote>
+
+<h2>La estructura de un JWT</h2>
+<p>Un JWT son tres segmentos separados por puntos, cada uno codificado en Base64Url: el <strong>header</strong>, el <strong>payload</strong> y la <strong>signature</strong>. El header declara el algoritmo (<code>alg</code>) y el tipo; el payload lleva las declaraciones (<code>claims</code>) como el sujeto, el emisor y la expiración; la firma es el HMAC o la firma RSA/ECDSA de los dos primeros segmentos con una clave secreta o privada.</p>
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.
+eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6Im1hcmlhIiwiaWF0IjoxNzUwMDAwMDAwfQ.
+gV2l5xQbP...</code></pre>
+<p>El primer segmento decodificado dice <code>{"alg":"HS256","typ":"JWT"}</code>, el segundo contiene los claims. Cualquiera puede leer un JWT: no está cifrado, solo firmado. Por eso jamás se guardan datos sensibles en el payload sin cifrado adicional. La firma es lo único que demuestra que el token no fue alterado por un tercero.</p>
+<table>
+<thead>
+<tr><th>Segmento</th><th>Contenido</th><th>Protección</th></tr>
+</thead>
+<tbody>
+<tr><td>Header</td><td>Algoritmo y tipo</td><td>Firmado, no cifrado</td></tr>
+<tr><td>Payload</td><td>Claims del usuario y de expiración</td><td>Solo Base64, legible</td></tr>
+<tr><td>Signature</td><td>Hash del header+payload con la clave</td><td>Verifica autenticidad</td></tr>
+</tbody>
+</table>
+<p>Los claims estándar son <code>sub</code> (sujeto), <code>iss</code> (emisor), <code>aud</code> (audiencia), <code>iat</code> (emitido en) y <code>exp</code> (expiración). En una API real, el <code>sub</code> identifica al usuario y <code>exp</code> limita la vida del token. Las bibliotecas de verificación validan la firma y revisan <code>iss</code>, <code>aud</code> y <code>exp</code>, pero solo si el código lo pide explícitamente.</p>
+
+<h3>HS256 vs RS256: secreto compartido vs claves asimétricas</h3>
+<p><strong>HS256</strong> firma con una clave simétrica compartida entre emisor y validador; si la clave se filtra, cualquiera puede fabricar tokens. <strong>RS256</strong> firma con la clave privada del emisor y valida con la pública; el validador puede ser cualquiera sin exponer capacidad de firma. En federación, donde el validador no es de confianza plena, RS256 o ES256 es la norma; HS256 queda para servicios internos con clave bien guardada.</p>
+
+<h2>Las vulnerabilidades clásicas de JWT</h2>
+<p>La más famosa es el ataque <code>alg: none</code>: el atacante cambia el header a <code>{"alg":"none"}</code>, borra la firma y si el servidor acepta tokens sin firma, se autentica como el usuario que quiera. También es frecuente el <strong>confusion de algoritmo</strong>: si el servidor espera RS256 pero acepta HS256, el atacante firma con la clave pública del servidor como si fuera la secreta, porque conoce esa pública. La mitigación es forzar el algoritmo permitido en la configuración, nunca confiar en el del header.</p>
+<table>
+<thead>
+<tr><th>Ataque</th><th>Cómo funciona</th><th>Corrección</th></tr>
+</thead>
+<tbody>
+<tr><td><code>alg: none</code></td><td>Token sin firma</td><td>Rechazar tokens sin firma válida</td></tr>
+<tr><td>Confusión de algoritmo</td><td>HS256 con clave pública</td><td>Fijar la lista de algoritmos permitidos</td></tr>
+<tr><td>Firma débil</td><td>Fuerza bruta con diccionarios</td><td>Clave larga y aleatoria, no adivinable</td></tr>
+<tr><td>Token sin exp</td><td>Válido para siempre</td><td>Validar <code>exp</code> y <code>iat</code> siempre</td></tr>
+</tbody>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Usar el JWT como única sesión sin poder revocarlo es un anti-patrón común: si el token se filtra o el usuario cambia la contraseña, el token viejo sigue siendo válido hasta que expire. La corrección: mantener una lista de revocación (denylist) de tokens en la base o en caché, acortar la vida útil de los access tokens y usar refresh tokens con rotación para renovar sesiones, de modo que un robo de access token quede sin efecto en minutos.
+</div>
+
+<h2>El flujo de OAuth 2.0</h2>
+<p>OAuth 2.0 no autentica personas, delega autorización: la aplicación (cliente) pide permiso al usuario para acceder a recursos que viven en otro servidor (el de recursos). Los roles son el <strong>resource owner</strong> (el usuario), el <strong>client</strong> (tu app), el <strong>authorization server</strong> y el <strong>resource server</strong>. El flujo más seguro para apps web es el <strong>authorization code</strong>, porque el token nunca toca el navegador del usuario: viaja solo entre tu backend y el servidor de autorización.</p>
+<pre><code># 1. Redirigir al usuario al servidor de autorización
+GET /oauth/authorize?client_id=app-123
+   &amp;redirect_uri=http://127.0.0.1:5000/callback
+   &amp;response_type=code&amp;scope=read
+# 2. El usuario se autentica y consiente, recibe un code
+# 3. Tu backend intercambia el code por un access token
+POST /oauth/token
+Content-Type: application/x-www-form-urlencoded
+code=...
+&amp;client_id=app-123
+&amp;client_secret=secret-abc
+&amp;redirect_uri=http://127.0.0.1:5000/callback
+&amp;grant_type=authorization_code</code></pre>
+<p>El <code>code</code> es de un solo uso y tiene vida corta. <code>redirect_uri</code> debe validarse exacta contra la registrada: una validación laxa es el clásico vector de robo de códigos. El <code>client_secret</code> se guarda solo en el backend, nunca en JavaScript del navegador; por eso el flujo de authorization code se combina con PKCE (proof key for code exchange) incluso en apps de servidor.</p>
+
+<h3>Refresh tokens: la sesión renovable</h3>
+<p>El access token vive poco (minutos u horas) para limitar el daño de un robo. El <strong>refresh token</strong> es el que renueva esos access tokens sin pedir de nuevo la contraseña: tiene vida larga y se guarda en el servidor con la sesión. Cuando el access token expira, el cliente presenta el refresh token y recibe uno nuevo. Con <strong>rotación de refresh tokens</strong>, cada renovación entrega uno nuevo e invalida el anterior, de modo que un refresh token robado se detecta al primer reuso.</p>
+
+<h2>PKCE: el blindaje del flujo de código</h2>
+<p>PKCE (Proof Key for Code Exchange, RFC 7636) agrega una prueba de que quien pidió el código es quien lo canjea, y nació para apps móviles y SPAs que no pueden guardar un <code>client_secret</code>. La app genera un <code>verifier</code> aleatorio, envía su hash (el <code>challenge</code>) en la petición de authorize, y presenta el <code>verifier</code> original al canjear el código. El servidor hashea el verifier y lo compara con el challenge: si no coinciden, rechaza el canje.</p>
+<h3>Qué protege PKCE</h3>
+<p>Sin PKCE, un atacante que intercepta el <code>code</code> (por un <code>redirect_uri</code> mal validado o una red comprometida) puede canjearlo por un token antes que la app legítima. Con PKCE, ese robo se vuelve inútil porque el atacante no tiene el verifier. Hoy la recomendación es usar PKCE en todos los clientes, incluso los de servidor, como capa adicional al <code>client_secret</code>.</p>
+<pre><code>import hashlib
+import secrets
+import base64
+
+verifier = secrets.token_urlsafe(64)
+challenge = base64.urlsafe_b64encode(
+    hashlib.sha256(verifier.encode("utf-8")).digest()
+).rstrip(b"=")
+
+# El challenge viaja en /authorize; el verifier en /token</code></pre>
+
+<h2>Ejemplo completo: JWT con PyJWT de punta a punta</h2>
+<p>Emitir y verificar un access token con la biblioteca <code>PyJWT</code>, como en un microservicio:</p>
+<pre><code>import jwt
+import datetime
+
+SECRETO = "clave-larga-aleatoria-no-comprometer"
+algoritmos = ["HS256"]
+
+def emitir_token(usuario_id):
+    payload = {
+        "sub": str(usuario_id),
+        "iss": "auth.local",
+        "aud": "api.local",
+        "iat": datetime.datetime.utcnow(),
+        "exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=15),
+    }
+    return jwt.encode(payload, SECRETO, algorithm="HS256")
+
+def verificar_token(token):
+    return jwt.decode(token, SECRETO, algorithms=algoritmos,
+                      issuer="auth.local", audience="api.local")</code></pre>
+<p>Fijate en <code>algorithms=algoritmos</code> con la lista fija: sin esa restricción, PyJWT acepta lo que diga el header. Y <code>issuer</code> y <code>audience</code> verifican emisor y audiencia, cerrando los claims que muchos olvidan. El secreto en un sistema real vive en un vault o variable de entorno, nunca en el código.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Bibliotecas mantenidas</strong>: se usa <code>PyJWT</code>, <code>authlib</code>, <code>passport-jwt</code> o el equivalente del framework, nunca una implementación casera de firma HMAC.</li>
+<li><strong>Access token corto, refresh con rotación</strong>: access de 5-15 minutos, refresh de días encriptado en servidor, con rotación y denylist al cambiar la contraseña.</li>
+<li><strong>Verificación estricta</strong>: algoritmo fijo, expiración validada, <code>iss</code> y <code>aud</code> comprobados; el parser de configuración del servidor de autorización valida <code>redirect_uri</code> exacta.</li>
+<li><strong>Logging de auditoría</strong>: cada emisión, renovación y rechazo de token se registra, porque el robo de tokens solo se detecta mirando el patrón de uso.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá <code>pyjwt</code> y emití un token HS256 para un usuario ficticio con expiración de 5 minutos.</li>
+<li>Verificá el token con <code>jwt.decode</code> sin pasar <code>issuer</code> y <code>audience</code>, y después pasándolos: observá qué claims validó cada vez.</li>
+<li>Cambiá un carácter del token en el medio y verificá qué excepción lanza <code>decode</code>.</li>
+<li>Generá un token con <code>algorithm="none"</code> intentando burlar el guardado, y comprobá que con la lista fija de algoritmos se rechaza.</li>
+<li>Simulá en el navegador (en <code>jwt.io</code> local o decodificando a mano) qué campos de un token podrían exponer datos sensibles a un tercero.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés la estructura del JWT y las decisiones de configuración que separan un token seguro de un vector de intrusión.</p>
+<p class="lesson-end">Siguiente lección: cómo OIDC convierte a OAuth 2.0 en un sistema de login con SSO y federación.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

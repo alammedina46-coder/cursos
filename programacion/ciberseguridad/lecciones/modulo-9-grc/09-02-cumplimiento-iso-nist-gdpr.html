@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumplimiento: ISO 27001, NIST y GDPR - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 9 · GRC y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cumplimiento: ISO 27001, NIST y GDPR</h1>
+<p class="lead">El cumplimiento es la parte de GRC que responde "¿qué reglas tengo que cumplir y cómo demuestro que las cumplo?". En esta lección vas a conocer los tres marcos que más vas a escuchar en cualquier puesto de seguridad: ISO 27001 (certificación internacional), los estándares NIST (referencia técnica de Estados Unidos) y el GDPR (protección de datos personales europeo). No se memorizan: se saben diferenciar, comparar y aplicar.</p>
+
+<blockquote>
+Los tres marcos persiguen lo mismo con enfoques distintos: ISO 27001 certifica que un sistema de gestión funciona, NIST te da el catálogo técnico de controles y GDPR protege los datos personales de las personas. Saber cuál usar en cada contexto es lo que diferencia a un técnico de un profesional de GRC.
+</blockquote>
+
+<h2>Qué es el cumplimiento y por qué importa</h2>
+<p><strong>Cumplimiento (compliance)</strong> es el proceso de asegurar que la organización respeta las leyes, regulaciones y estándares que le aplican, y de demostrarlo con evidencia. Importa por tres motivos concretos: las multas pueden ser enormes (GDPR permite hasta el 4% de la facturación global), la confianza de clientes y socios depende de certificaciones y auditorías, y el cumplimiento obliga a ordenar procesos que igual conviene tener (políticas, inventarios, controles).</p>
+<p>Ninguna organización cumple "todo": cada una identifica qué le aplica según su país, su sector (salud, finanzas, pagos) y el tipo de datos que maneja. Ese análisis de aplicabilidad es la primera tarea real del analista de cumplimiento.</p>
+<table>
+<thead>
+<tr><th>Marco</th><th>Origen</th><th>Qué ofrece</th><th>Se certifica</th></tr>
+</thead>
+<tbody>
+<tr><td>ISO 27001</td><td>Internacional (ISO/IEC)</td><td>Sistema de gestión de seguridad (SGSI)</td><td>Sí, por un organismo acreditado</td></tr>
+<tr><td>NIST (CSF y SP 800)</td><td>Estados Unidos (NIST)</td><td>Marcos y catálogos de controles técnicos</td><td>No, es referencia voluntaria</td></tr>
+<tr><td>GDPR</td><td>Unión Europea</td><td>Protección de datos personales y derechos</td><td>No, es ley con multas</td></tr>
+</tbody>
+</table>
+
+<h2>ISO 27001: el sistema de gestión</h2>
+<p>ISO 27001 es un estándar internacional que define cómo construir un <strong>Sistema de Gestión de Seguridad de la Información (SGSI)</strong>: un conjunto de políticas, procesos y controles gestionado de forma continua. La palabra clave es <strong>gestionado</strong>: la certificación no valida que estés "seguro", sino que tenés un sistema que identifica riesgos, define controles, los opera y los mejora.</p>
+<p>La estructura central gira alrededor de tres elementos que conviene conocer por nombre:</p>
+<ul>
+<li>La <strong>declaración de aplicabilidad (SoA)</strong>: la lista de los controles del Anexo A que la organización aplica y por qué (o por qué no).</li>
+<li>El <strong>Anexo A</strong>: 93 controles agrupados en dominios (organización, recursos humanos, control de acceso, criptografía, etc.).</li>
+<li>La <strong>mejora continua</strong> (ciclo Plan-Do-Check-Act): se revisa, se audita y se mejora todo el tiempo, no solo al certificarse.</li>
+</ul>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+ISO 27001 y gestión de riesgos son inseparables: el estándar pide que los controles del Anexo A se elijan según los riesgos identificados en la evaluación. Si una empresa tiene la certificación pero no hizo análisis de riesgo, está cumpliendo el papel pero no el espíritu del estándar.
+</div>
+
+<h3>El ciclo de certificación</h3>
+<p>La certificación no es un trámite único: es un ciclo. Primero hay una <strong>auditoría inicial</strong> en dos etapas (revisión de la documentación y del funcionamiento real). Después se otorga la certificación con vigencia típica de tres años, y durante ese período hay <strong>auditorías de seguimiento</strong> anuales y una <strong>recertificación</strong> al final. Todo el tiempo el sistema se está monitoreando y mejorando.</p>
+
+<h2>NIST: el catálogo técnico</h2>
+<p>NIST (National Institute of Standards and Technology) publica estándares que son la referencia técnica más usada en el mundo, incluso fuera de Estados Unidos. Los dos documentos que tenés que conocer:</p>
+<ul>
+<li><strong>NIST Cybersecurity Framework (CSF)</strong>: organiza la ciberseguridad en cinco funciones: <em>Identify</em>, <em>Protect</em>, <em>Detect</em>, <em>Respond</em> y <em>Recover</em>. Es ideal para comunicar el estado de la seguridad a la dirección.</li>
+<li><strong>NIST SP 800-53</strong>: el catálogo de controles de seguridad y privacidad, usado por agencias federales y por muchas empresas privadas como lista de verificación.</li>
+<li><strong>NIST SP 800-61</strong>: guía de respuesta a incidentes, el estándar de facto para definir cómo manejar incidentes.</li>
+</ul>
+<p>La gran ventaja de NIST es su detalle técnico: mientras ISO te dice "hay que gestionar el acceso", NIST te dice exactamente qué controles implementar y cómo. Por eso es común ver empresas que usan ISO 27001 como marco de gestión y NIST como catálogo de controles.</p>
+<pre><code>Fases del NIST Cybersecurity Framework (CSF 2.0)
+
+Identify  -> Inventariar activos y riesgos
+Protect   -> Aplicar controles (acceso, cifrado, copias)
+Detect    -> Monitorear y alertar (SIEM, IDS)
+Respond   -> Contener y analizar incidentes
+Recover   -> Restaurar y aprender de lo ocurrido</code></pre>
+
+<h2>GDPR: protección de datos personales</h2>
+<p>El <strong>Reglamento General de Protección de Datos (GDPR)</strong> es una ley de la Unión Europea que regula cómo se tratan los datos personales de las personas. Aplica a cualquier organización que ofrezca bienes o servicios a europeos o que monitorice su comportamiento, esté donde esté: una empresa argentina con clientes europeos también cae dentro. Sus principios centrales:</p>
+<ul>
+<li><strong>Minimización</strong>: recopilar solo los datos estrictamente necesarios para la finalidad.</li>
+<li><strong>Licitud y consentimiento</strong>: todo tratamiento necesita una base legal (consentimiento, contrato, obligación legal, interés legítimo).</li>
+<li><strong>Derechos de las personas</strong>: acceso, rectificación, supresión ("derecho al olvido"), portabilidad y otros.</li>
+<li><strong>Notificación de brechas</strong>: un incidente con datos personales debe notificarse a la autoridad en un plazo máximo de 72 horas si hay riesgo para las personas.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Una confusión frecuente es creer que GDPR y ciberseguridad son lo mismo. La ciberseguridad protege la información; GDPR protege a las personas y sus datos personales, con foco en derechos, transparencia y finalidad. Una empresa puede estar "muy segura" técnicamente y aun así violar GDPR por recolectar datos de más sin consentimiento.
+</div>
+
+<h3>GDPR vs. leyes locales</h3>
+<p>Si trabajás en América Latina, es probable que tu país tenga su propia ley de protección de datos (por ejemplo, la Ley 25.326 en Argentina). Estas leyes suelen inspirarse en GDPR y a veces son directamente compatibles con él. En el trabajo real, la tarea es identificar cuál o cuáles leyes aplican a la organización según dónde opera y dónde están sus clientes, y cumplir la más estricta cuando hay conflicto.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+No trates el cumplimiento como un casillero que se tilda: las multas y las auditorías se basan en evidencia y en comportamiento real, no en papeles. Declarar que se cumple GDPR cuando los formularios siguen pidiendo datos de más sin consentimiento es un incumplimiento con la firma puesta. El cumplimiento se demuestra con registros verificables, no con promesas.
+</div>
+
+<h2>Comparación práctica</h2>
+<p>Cuando te pregunten en una entrevista "¿qué diferencia hay entre ISO, NIST y GDPR?", la respuesta no es memorizar siglas sino explicar el ángulo de cada uno:</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>ISO 27001</th><th>NIST</th><th>GDPR</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Es obligatorio?</td><td>Voluntario (los clientes lo piden)</td><td>Voluntario, salvo contratos</td><td>Ley: obligatorio si aplica</td></tr>
+<tr><td>¿Qué regula?</td><td>El sistema de gestión</td><td>Los controles técnicos</td><td>Los datos personales</td></tr>
+<tr><td>¿Cómo se demuestra?</td><td>Certificación por terceros</td><td>Implementación y evidencia propia</td><td>Registro de actividades y DPIA</td></tr>
+<tr><td>Sanción por no cumplir</td><td>Perder la certificación</td><td>Sin sanción directa</td><td>Multas hasta el 4% de la facturación</td></tr>
+</tbody>
+</table>
+<p>En la práctica, las tres conviven: una empresa se certifica en ISO 27001, usa NIST SP 800-53 para elegir los controles y cumple GDPR para el tratamiento de datos personales. Entenderlas como complementarias es la respuesta madura.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un cuadro de aplicabilidad (parte del proceso de cumplimiento) que muestra qué le aplica a una pyme de e-commerce que vende a Europa:</p>
+<pre><code>| Marco  | ¿Aplica? | Por qué                                      | Primera acción requerida             |
+|--------|----------|----------------------------------------------|--------------------------------------|
+| ISO    | Sí (meta)| Los socios comerciales lo piden              | Iniciar SGSI + SoA con 30 controles  |
+| NIST   | Sí       | Referencia de controles y roadmap técnico    | Adoptar CSF para priorizar            |
+| GDPR   | Sí (ley) | Vende a clientes de la UE                    | Registrar tratamientos + consentimiento|
+
+Prioridad de implementación (6 meses):
+1. GDPR primero: minimizar datos y habilitar derechos (obligatorio, con multa).
+2. NIST CSF para ordenar controles de protección y detección.
+3. ISO 27001 como proyecto de 12-18 meses si el negocio lo justifica.</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte de la aplicabilidad</strong>: el analista de cumplimiento arma la lista de leyes y estándares que aplican y por qué. Ese documento es la base de todo lo demás.</li>
+<li><strong>Se mantiene evidencia</strong>: no alcanza con hacer: hay que poder demostrar. Políticas firmadas, registros de capacitación, capturas de controles. Sin evidencia, un auditor dice "no existe".</li>
+<li><strong>Se trabaja con todas las áreas</strong>: cumplimiento no vive en seguridad: requiere a recursos humanos (capacitación), a legales (contratos) y a desarrollo (datos en el código).</li>
+<li><strong>Se responden cuestionarios de clientes</strong>: gran parte del día a día es llenar "cuestionarios de seguridad" de clientes y proveedores basados en ISO, NIST o SOC 2.</li>
+<li><strong>Los incidentes cambian todo</strong>: cada incidente se revisa contra los marcos: ¿qué control falló, qué hay que notificar, qué mejora la auditoría?</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí una pyme ficticia y decidí cuáles de los tres marcos le aplican y por qué.</li>
+<li>Armá la declaración de aplicabilidad: elegí cinco controles del Anexo A y justificá cada uno.</li>
+<li>Mapeá las cinco funciones del NIST CSF a controles concretos de la pyme.</li>
+<li>Escribí la cláusula de notificación de brecha de 72 horas con tus palabras.</li>
+<li>Compará en una tabla qué diferencia hay entre certificación ISO, referencia NIST y ley GDPR.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Políticas, procedimientos y awareness.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

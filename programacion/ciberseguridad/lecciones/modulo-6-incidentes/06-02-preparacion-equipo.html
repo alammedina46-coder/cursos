@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparación y equipo de respuesta - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 6 · Respuesta a incidentes y forense</span>
+</header>
+<main class="lesson-content">
+<h1>Preparación y equipo de respuesta</h1>
+<p class="lead">La preparación es la fase que decide cómo va a salir el incidente antes de que ocurra: el equipo, los roles, los canales y los documentos que se usan en plena emergencia. En esta lección vas a aprender cómo se arma un CSIRT (Computer Security Incident Response Team) y qué incluye un kit de respuesta listo para usar.</p>
+<blockquote>En un incidente no hay tiempo para aprender: hay tiempo para ejecutar. Todo lo que no definiste antes (roles, canales, playbooks) se improvisa mal durante el ataque.</blockquote>
+
+<h2>Qué es un CSIRT y quién lo integra</h2>
+<p>El CSIRT es el equipo formal encargado de responder incidentes. Su tamaño depende de la organización: desde una persona en una pyme hasta docenas de especialistas en una empresa grande. Lo importante no es la cantidad, sino que los roles estén asignados y el equipo sepa quién decide qué.</p>
+<p>Una regla que se repite en todos los manuales: cada rol tiene una sola persona asignada y cada persona tiene un solo rol principal. En un incidente no puede haber dos personas creyendo que lideran, ni nadie con dos responsabilidades que compiten entre sí.</p>
+
+<h3>Roles típicos del equipo</h3>
+<table>
+<thead>
+<tr><th>Rol</th><th>Responsabilidad en el incidente</th></tr>
+</thead>
+<tbody>
+<tr><td>Incident Commander</td><td>Dirige la respuesta, toma decisiones y es la única voz autorizada para escalar.</td></tr>
+<tr><td>Analista de respuesta</td><td>Investiga, analiza logs y reconstruye el timeline.</td></tr>
+<tr><td>Especialista de sistemas</td><td>Opera los sistemas: aísla hosts, revoca accesos, reconstruye.</td></tr>
+<tr><td>Comunicaciones</td><td>Informa a gerencia, empleados y clientes; maneja prensa y legal.</td></tr>
+<tr><td>Legal y compliance</td><td>Guía sobre obligaciones legales y preservación de evidencia.</td></tr>
+<tr><td>Gerencia / patrocinador</td><td>Aprueba presupuesto y decisiones de alto impacto.</td></tr>
+</tbody>
+</table>
+<p>En equipos chicos una persona cubre varios roles, pero hay una excepción que se respeta siempre: el que investiga no comunica a gerencia, y el que comunica no investiga. Separar investigación de comunicación evita que un detalle técnico se filtre por error.</p>
+
+<h2>El kit de respuesta a incidentes</h2>
+<p>Un kit de respuesta es el "maletín" con lo que el equipo necesita en las primeras horas: hardware forense, herramientas, documentación y accesos. Tenerlo armado y verificado de antemano evita perder tiempo buscando cables o credenciales cuando ya hay un servicio caído.</p>
+<ul>
+<li><strong>Hardware</strong>: máquina forense con write blocker, discos de respaldo, cables de red.</li>
+<li><strong>Software</strong>: herramientas de captura (dd, dc3dd), análisis (strings, Autopsy, Volatility) y SIEM con acceso de emergencia.</li>
+<li><strong>Documentación</strong>: playbooks, plan de comunicación, contactos internos y externos.</li>
+<li><strong>Accesos</strong>: credenciales de emergencia al firewall, DNS y sistema de gestión de identidad.</li>
+<li><strong>Evidencia</strong>: formularios de cadena de custodia listos para imprimir.</li>
+</ul>
+
+<h3>Checklist trimestral del kit</h3>
+<p>El kit se mantiene con un checklist de revisión: ¿siguen vigentes las credenciales de emergencia?, ¿las herramientas corren en los sistemas actuales?, ¿los formularios están a mano?, ¿los contactos están al día? Es una tarea corta que se agenda y se audita, como el mantenimiento de un extintor.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El kit se revisa como un extintor: con fecha de vencimiento. Las herramientas quedan obsoletas, las credenciales de emergencia caducan y los contactos cambian de teléfono. Un checklist trimestral del kit es parte del trabajo del equipo.
+</div>
+
+<h2>Playbooks y runbooks</h2>
+<p>Los playbooks describen el flujo de respuesta por tipo de incidente: quién hace qué, en qué orden y cuándo se escala. Los runbooks son el detalle técnico por tarea, por ejemplo "cómo aislar un host con el firewall" o "cómo rotar una credencial comprometida".</p>
+<p>La diferencia importa en la práctica: el playbook lo lee el Incident Commander para coordinar, el runbook lo ejecuta el especialista en la consola. Ambos se mantienen actualizados y se versionan.</p>
+
+<h3>Estructura de un playbook</h3>
+<table>
+<thead>
+<tr><th>Sección</th><th>Contenido</th></tr>
+</thead>
+<tbody>
+<tr><td>Objetivo y alcance</td><td>Qué incidentes cubre y qué sistemas abarca.</td></tr>
+<tr><td>Roles</td><td>Quién lidera, quién ejecuta, quién comunica.</td></tr>
+<tr><td>Detección</td><td>Cómo se confirma el incidente y con qué datos.</td></tr>
+<tr><td>Contención</td><td>Pasos para frenar el daño.</td></tr>
+<tr><td>Erradicación y recuperación</td><td>Cómo limpiar y volver a operar.</td></tr>
+<tr><td>Escalamiento</td><td>Cuándo y a quién se sube el nivel de decisión.</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un playbook que nunca se probó puede ser peor que ninguno: da una falsa sensación de preparación. El equipo se entrena siguiendo el playbook en simulacros; si en el simulacro se rompe, se corrige el documento, no el simulacro.
+</div>
+
+<h3>Simulacros y tabletop exercises</h3>
+<p>El tabletop exercise es una mesa de simulación: se presenta un escenario de ataque progresivo y el equipo va decidiendo, paso a paso, qué haría. No hay máquinas de por medio: el objetivo es probar las decisiones, los roles y la comunicación.</p>
+<p>Un simulacro con técnicos (red team sobre un entorno de test) prueba además que los comandos y herramientas del runbook funcionen. Los dos se complementan: primero se decide sobre papel, después se ejecuta de verdad.</p>
+<p>Un buen ejercicio deja dos salidas: una lista de acciones correctivas (lo que falló y se corrige) y una actualización de los playbooks. Si el simulacro no produce cambios, fue una reunión larga con disfraz de ejercicio.</p>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Hacer un simulacro de respuesta solo con la gente de seguridad y sin invitar a sistemas, legal y gerencia. El día del incidente real, esas personas no saben qué se espera de ellas y la cadena de decisión se traba.
+<strong class="tag">Corrección</strong>
+Los simulacros se hacen con todos los roles del playbook: sistemas, comunicación, legal y gerencia incluidos. Parte del valor es justamente descubrir, con el escenario en la mesa, qué área no estaba preparada.
+</div>
+
+<h3>La jerarquía de documentos</h3>
+<p>Las organizaciones maduras organizan su documentación en niveles: la política de respuesta (el "qué" y el "por qué"), los playbooks (el "quién" y el "cuándo") y los runbooks (el "cómo" exacto). Mantener los tres niveles alineados evita que la documentación se vuelva inútil.</p>
+<p>La desalineación es el problema más común: la política dice "responder en 1 hora", el playbook dice "responder en 4" y el runbook no existe. Cuando eso pasa, cada integrante del equipo trabaja con una versión distinta de la realidad. La revisión periódica de documentos se agenda, como cualquier otra tarea.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Fragmento de un playbook de respuesta a ransomware, como el que tendrías que escribir en un trabajo real:</p>
+<pre><code>PLAYBOOK: RANSOMWARE
+
+1. CONFIRMACION
+   - Verificar pantalla de cifrado o extensiones de archivos.
+   - Registrar hora de deteccion y nombre del host.
+
+2. CONTENCION (primeros 30 minutos)
+   - Aislar el host de red (desconectar cable / regla de firewall).
+   - No apagar: preservar la evidencia volátil.
+   - Bloquear en el proxy los dominios conocidos de C2.
+
+3. ESCALAMIENTO
+   - Avistar al Incident Commander antes de 1 hora.
+   - Si hay datos personales: notificar a legal.
+
+4. ERADICACION Y RECUPERACION
+   - Reconstruir el host desde imagen limpia.
+   - Restaurar desde respaldo sin cifrar, verificado.
+   - Rotar todas las credenciales del host afectado.
+
+5. ACTIVIDAD POSTERIOR
+   - Informe final y lecciones aprendidas en 7 dias.</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los roles se eligen antes, no durante</strong>: en el primer minuto del incidente nadie pregunta quién manda, ya está definido y todos lo saben.</li>
+<li><strong>La cadena de escalamiento está escrita</strong>: cada nivel tiene un responsable y un plazo (1 hora, 4 horas, 24 horas), y nadie la saltea.</li>
+<li><strong>El equipo practica trimestralmente</strong>: tabletop cada 3 meses y simulacro técnico al menos una vez al año, con informe de resultados.</li>
+<li><strong>Los contactos externos están al día</strong>: ISP, proveedores de nube, antivirus, fuerzas de seguridad y seguros cibernéticos, con sus canales de emergencia.</li>
+<li><strong>Se mide la preparación</strong>: la cobertura de playbooks, la asistencia a simulacros y los tiempos de respuesta simulados se reportan a gerencia.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definí los roles del CSIRT de una empresa ficticia de 200 empleados, con nombre de rol y persona asignada.</li>
+<li>Escribí el índice de un playbook de respuesta a phishing con 5 secciones.</li>
+<li>Armá el checklist del kit de respuesta con 10 ítems y su frecuencia de revisión.</li>
+<li>Diseñá un escenario de tabletop de 5 pasos con preguntas para cada fase.</li>
+<li>Escribí la cadena de escalamiento con plazos para tu organización ficticia.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Detección, análisis y contención.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

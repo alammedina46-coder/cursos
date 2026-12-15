@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paginación, infinite scroll y optimistic updates - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 5 · Consumir APIs y autenticación</span>
+</header>
+<main class="lesson-content">
+  <h1>Paginación, infinite scroll y optimistic updates</h1>
+  <p class="lead">Cuando tu lista crece y tus usuarios interactúan, necesitas estrategias para cargar menos datos y para que la interfaz se sienta instantánea. Esta lección cubre las tres técnicas más usadas contra la API de productos del curso.</p>
+
+  <blockquote>Bajar 10.000 registros de golpe degrada la red y congela el navegador. La paginación decide cuántos datos traer por tanda; el infinite scroll decide cuándo traer la siguiente; y los optimistic updates deciden cuándo mostrar el resultado de una acción. Las tres son decisiones de experiencia de usuario, pero dependen del contrato que te dé tu backend.</blockquote>
+
+  <h2>El contrato de paginación del backend</h2>
+  <p>El endpoint es <code>GET /api/productos?pagina=1&amp;limite=10</code>. La respuesta trae la lista en la clave <code>productos</code> (no <code>items</code>) y la paginación en <code>total</code>, <code>pagina</code>, <code>limite</code> y <code>totalPaginas</code>.</p>
+  <pre><code>// GET http://localhost:3000/api/productos?pagina=1&amp;limite=10
+{
+  "productos": [
+    { "id": 1, "nombre": "Teclado mecánico", "precio": 25, "favorito": false }
+  ],
+  "total": 120,
+  "pagina": 1,
+  "limite": 10,
+  "totalPaginas": 12
+}</code></pre>
+
+  <h3>Parámetros y claves exactas</h3>
+  <ul>
+    <li>Los parámetros de consulta son <code>pagina</code> y <code>limite</code>, no <code>page</code> y <code>limit</code>.</li>
+    <li>La lista está en <code>productos</code>, no en <code>items</code> ni en <code>data</code>.</li>
+    <li><code>totalPaginas</code> te dice cuántas páginas existen; con él sabes cuándo parar.</li>
+    <li>Si usas otra clave, la lista nunca se renderiza y el error más típico es "no se ve nada" con una respuesta perfecta en consola.</li>
+  </ul>
+
+  <h2>Paginación con botones</h2>
+  <p>El frontend guarda la página actual y la envía en cada petición. Cuando cambia la página, el efecto recarga los datos.</p>
+  <pre><code>const [pagina, setPagina] = useState(1);
+const [productos, setProductos] = useState([]);
+const [totalPaginas, setTotalPaginas] = useState(1);
+
+async function cargar(paginaActual) {
+  const res = await api.get('/productos', {
+    params: { pagina: paginaActual, limite: 10 },
+  });
+  setProductos(res.data.productos);
+  setTotalPaginas(res.data.totalPaginas);
+}
+
+useEffect(() =&gt; {
+  cargar(pagina);
+}, [pagina]);</code></pre>
+
+  <h3>Botones anterior y siguiente</h3>
+  <p>Controles simples que se deshabilitan en los extremos del rango para que el usuario sepa que no hay más páginas.</p>
+  <pre><code>&lt;div className="paginacion"&gt;
+  &lt;button
+    disabled={pagina === 1}
+    onClick={() =&gt; setPagina((p) =&gt; p - 1)}
+  &gt;Anterior&lt;/button&gt;
+  &lt;span&gt;Página {pagina} de {totalPaginas}&lt;/span&gt;
+  &lt;button
+    disabled={pagina === totalPaginas}
+    onClick={() =&gt; setPagina((p) =&gt; p + 1)}
+  &gt;Siguiente&lt;/button&gt;
+&lt;/div&gt;;</code></pre>
+
+  <h2>Tabla de estrategias de carga</h2>
+  <table>
+    <thead>
+      <tr><th>Estrategia</th><th>Cómo se dispara</th><th>Cuándo usarla</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Paginación por páginas</td><td>Botones anterior/siguiente</td><td>Listas con contexto u orden (historial, búsquedas)</td></tr>
+      <tr><td>Infinite scroll</td><td>Llegar al final del scroll</td><td>Feeds y exploración continua</td></tr>
+      <tr><td>Botón "Cargar más"</td><td>Clic en un botón al final</td><td>Término medio accesible y con control del usuario</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Infinite scroll con IntersectionObserver</h2>
+  <p>En vez de botones, el infinite scroll carga más datos cuando el usuario llega al final. Un elemento <code>centinela</code> se observa con <code>IntersectionObserver</code> y dispara la siguiente carga cuando entra en pantalla.</p>
+  <pre><code>const centinelaRef = useRef(null);
+
+useEffect(() =&gt; {
+  const observer = new IntersectionObserver((entradas) =&gt; {
+    if (entradas[0].isIntersecting) cargarSiguiente();
+  });
+  if (centinelaRef.current) observer.observe(centinelaRef.current);
+  return () =&gt; observer.disconnect();
+}, [cargarSiguiente]);
+
+return (
+  &lt;&gt;
+    &lt;Lista productos={productos} /&gt;
+    &lt;div ref={centinelaRef} className="centinela" /&gt;
+  &lt;/&gt;
+);</code></pre>
+
+  <h3>Acumular resultados y saber cuándo parar</h3>
+  <p>En infinite scroll nunca reemplazas la lista: acumulas con el spread y usas <code>tieneMas</code> para dejar de observar cuando no queden páginas.</p>
+  <pre><code>async function cargarSiguiente() {
+  if (cargando || !tieneMas) return;
+  setCargando(true);
+  const res = await api.get('/productos', {
+    params: { pagina, limite: 10 },
+  });
+  setProductos((prev) =&gt; [...prev, ...res.data.productos]);
+  setTieneMas(pagina &lt; res.data.totalPaginas);
+  setPagina((p) =&gt; p + 1);
+  setCargando(false);
+}</code></pre>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> La bandera <code>tieneMas</code> evita el caso más tonto del infinite scroll: seguir pidiendo páginas cuando ya no existen. Compara siempre <code>pagina</code> contra <code>totalPaginas</code> de la respuesta.</div>
+
+  <h2>Carga de datos con TanStack Query</h2>
+  <p>TanStack Query (antes React Query) abstrae el ciclo de peticiones: maneja caché, estados y revalidación, y expone <code>isLoading</code>, <code>isError</code> y <code>isFetching</code> listos para usar. Recuerda la lección 4: los estados de UI ya no los escribes a mano.</p>
+  <pre><code>import { useQuery } from '@tanstack/react-query';
+
+const { data, isLoading, isError } = useQuery({
+  queryKey: ['productos', pagina],
+  queryFn: () =&gt;
+    api.get('/productos', {
+      params: { pagina, limite: 10 },
+    }).then((res) =&gt; res.data),
+});
+
+const productos = data?.productos ?? [];</code></pre>
+  <p>La <code>queryKey</code> incluye <code>pagina</code> para que cada página sea una entrada de caché distinta y navegar entre páginas no repita peticiones.</p>
+
+  <h2>Optimistic updates</h2>
+  <p>Con una actualización optimista, la UI cambia antes de que el servidor responda. Si la petición falla, se revierte. Así el usuario ve el resultado de inmediato, como cuando marcas "me gusta" en una red social.</p>
+  <pre><code>import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+function useToggleFavorito() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id) =&gt; api.post(`/productos/${id}/favorito`),
+    onMutate: async (id) =&gt; {
+      await qc.cancelQueries({ queryKey: ['productos'] });
+      const anterior = qc.getQueryData(['productos']);
+      qc.setQueryData(['productos'], (viejo) =&gt; ({
+        ...viejo,
+        productos: viejo.productos.map((p) =&gt;
+          p.id === id ? { ...p, favorito: !p.favorito } : p
+        ),
+      }));
+      return { anterior };
+    },
+    onError: (_err, _id, contexto) =&gt; {
+      if (contexto?.anterior) qc.setQueryData(['productos'], contexto.anterior);
+    },
+  });
+}</code></pre>
+  <p>Fíjate en que el optimismo trabaja sobre <code>viejo.productos</code>, la clave real del contrato. Si usaras <code>viejo.items</code>, nada cambiaría en pantalla.</p>
+
+  <h3>Cuándo NO usar optimistic updates</h3>
+  <ul>
+    <li>Operaciones con dinero (pagos, envíos de pedidos): un fallo silencioso sería grave.</li>
+    <li>Validaciones de formulario que el servidor puede rechazar.</li>
+    <li>Acciones no idempotentes, donde reintentar duplica el efecto.</li>
+  </ul>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> El optimistic update solo conviene en operaciones idempotentes y con riesgo bajo (marcar favorito, cambiar estado visible). No lo uses en pagos o envíos de formularios donde un fallo silencioso sería grave.</div>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> <strong>Optimistic update sin reversión.</strong> Si cambias la UI antes de que el servidor responda pero olvidas guardar la foto anterior en <code>onMutate</code> (con <code>return { anterior }</code>) y restaurarla en <code>onError</code>, la pantalla queda mintiendo: el usuario ve el cambio aplicado aunque el backend lo haya rechazado. <strong>Corrección:</strong> devuelve el estado previo en <code>onMutate</code>, cancela las consultas en vuelo con <code>cancelQueries</code> para que no te pisen los datos, y restaura <code>contexto.anterior</code> en <code>onError</code>.</div>
+
+  <h2>Ejemplo completo: tienda con infinite scroll</h2>
+  <p>Juntamos el contrato, los estados de la lección 4 y el infinite scroll en un solo componente funcional.</p>
+  <pre><code>import { useState, useEffect, useRef, useCallback } from 'react';
+import { api } from './api';
+
+export function Productos() {
+  const [productos, setProductos] = useState([]);
+  const [pagina, setPagina] = useState(1);
+  const [cargando, setCargando] = useState(false);
+  const [tieneMas, setTieneMas] = useState(true);
+  const centinelaRef = useRef(null);
+
+  const cargarSiguiente = useCallback(async () =&gt; {
+    if (cargando || !tieneMas) return;
+    setCargando(true);
+    try {
+      const res = await api.get('/productos', {
+        params: { pagina, limite: 10 },
+      });
+      setProductos((prev) =&gt; [...prev, ...res.data.productos]);
+      setTieneMas(pagina &lt; res.data.totalPaginas);
+      setPagina((p) =&gt; p + 1);
+    } finally {
+      setCargando(false);
+    }
+  }, [cargando, pagina, tieneMas]);
+
+  useEffect(() =&gt; {
+    const observer = new IntersectionObserver((entradas) =&gt; {
+      if (entradas[0].isIntersecting) cargarSiguiente();
+    });
+    if (centinelaRef.current) observer.observe(centinelaRef.current);
+    return () =&gt; observer.disconnect();
+  }, [cargarSiguiente]);
+
+  return (
+    &lt;&gt;
+      &lt;ul className="productos"&gt;
+        {productos.map((p) =&gt; (
+          &lt;li key={p.id}&gt;{p.nombre} - {p.precio}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;div ref={centinelaRef} className="centinela"&gt;
+        {cargando &amp;&amp; &lt;p&gt;Cargando más productos...&lt;/p&gt;}
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>Antes de escribir una línea, el equipo decide la estrategia según el dato: un catálogo grande suele usar infinite scroll o "cargar más"; un historial de pedidos, paginación con botones para no perder la posición. En producción el prefetch es clave: cuando estás en la página 3, la 4 ya se está descargando en segundo plano, y con TanStack Query basta con <code>prefetchQuery</code> para que el cambio de página sea instantáneo. Los optimistic updates pasan siempre por revisión de diseño porque cualquier error de reversión deja la UI mintiendo. Y todo se mide: el rendimiento de listas largas se vigila con las DevTools de red y Lighthouse, no a ojo.</p>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una lista paginada contra <code>/api/productos</code> con botones anterior y siguiente (parámetros <code>pagina</code> y <code>limite</code>).</li>
+    <li>Convierte esa lista a infinite scroll usando <code>IntersectionObserver</code> y acumulando con el spread.</li>
+    <li>Añade un botón "favorito" con actualización optimista y verifica que se revierte si apagas el backend.</li>
+  </ol>
+  <p>Ahora tus listas cargan bien y se sienten instantáneas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

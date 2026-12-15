@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS Code y extensiones para frontend - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>VS Code y extensiones para frontend</h1>
+<p class="lead">VS Code es el editor que usa casi todo el mundo en frontend. No es solo escribir código: con las extensiones correctas y algunos atajos, escribes más rápido, encuentras errores al instante y mantienes el formato del equipo sin pensarlo.</p>
+
+<blockquote>
+Un editor no se mide por cuántas funciones tiene, sino por cuánto te saca de encima: autocompletado, formato automático y errores visibles al instante.
+</blockquote>
+
+<h2>Instala primero estas extensiones</h2>
+<ul>
+<li><strong>ES7+ React/Redux/React-Native snippets</strong>: atajos para crear componentes de React (escribe <code>rafce</code> y te genera un componente completo con export).</li>
+<li><strong>ESLint</strong>: subraya errores y malas prácticas mientras escribes.</li>
+<li><strong>Prettier - Code formatter</strong>: formatea el código automáticamente al guardar.</li>
+<li><strong>Tailwind CSS IntelliSense</strong>: autocompleta clases de Tailwind (Módulo 4).</li>
+<li><strong>Auto Rename Tag</strong>: renombra etiquetas HTML de apertura y cierre a la vez.</li>
+<li><strong>Error Lens</strong>: muestra los errores justo en la línea, no al pasar el mouse.</li>
+</ul>
+
+<h3>La dupla ESLint + Prettier</h3>
+<p>ESLint y Prettier hacen cosas distintas y se complementan. <strong>ESLint</strong> detecta problemas de lógica y estilo de tu código (variables sin usar, imports que sobran, malas prácticas). <strong>Prettier</strong> solo se encarga del formato: comillas, sangría, saltos de línea. En un equipo, el formato lo decide Prettier (nadie discute si usar comillas simples o dobles) y la calidad la controla ESLint. Ambos trabajan juntos al guardar.</p>
+
+<table>
+<thead>
+<tr><th>Extensión</th><th>Qué resuelve</th><th>Para qué tipo de proyecto</th></tr>
+</thead>
+<tbody>
+<tr><td>ES7+ React snippets</td><td>Genera componentes con atajos</td><td>React</td></tr>
+<tr><td>ESLint</td><td>Errores y malas prácticas en vivo</td><td>Todo JS/TS</td></tr>
+<tr><td>Prettier</td><td>Formato automático</td><td>Todo el equipo</td></tr>
+<tr><td>Tailwind IntelliSense</td><td>Autocompleta clases</td><td>Tailwind (Módulo 4)</td></tr>
+<tr><td>Auto Rename Tag</td><td>Renombra apertura y cierre</td><td>HTML y JSX</td></tr>
+<tr><td>Error Lens</td><td>Errores visibles en la línea</td><td>Todo JS/TS</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Configura Prettier para que formatee al guardar: <code>Ctrl + Shift + P</code> → "Preferences: Open Settings (JSON)" → agrega <code>"editor.formatOnSave": true</code>. Así todo tu código queda ordenado solo.
+</div>
+
+<h2>Atajos que ahorran horas</h2>
+<pre><code>Ctrl + P            # buscar cualquier archivo por nombre
+Ctrl + Shift + P    # paleta de comandos (todo se hace desde aquí)
+Alt + Shift + F     # formatear documento (si Prettier no está en save)
+Alt + F12           # ir a la definición de una variable/función
+Ctrl + /            # comentar la línea
+Ctrl + D            # seleccionar la siguiente coincidencia (multi-cursor)
+Shift + Alt + Flecha ↓  # duplicar la línea hacia abajo
+Ctrl + B            # mostrar/ocultar el panel de explorador
+Ctrl + `            # abrir el terminal integrado</code></pre>
+
+<h3>Los dos atajos que más cambian tu velocidad</h3>
+<p>El primero es <strong>Ctrl + P</strong>: en vez de navegar por el explorador de archivos, escribís el nombre y saltás al instante. El segundo es <strong>Ctrl + D</strong>: seleccionás una palabra y con cada pulsación agregás la siguiente coincidencia, de modo que editás todas a la vez. Si alguna vez renombraste una clase en 20 líneas a mano, sabés por qué estos dos se vuelven reflejos.</p>
+
+<h2>Terminal integrado</h2>
+<p>Abre el terminal dentro de VS Code con <code>Ctrl + `</code> y trabaja sin salir del editor:</p>
+<pre><code>npm run dev         # servidor de desarrollo en una pestaña
+git status          # Git en otra pestaña</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El ícono "+" del terminal abre pestañas nuevas. Usa una para <code>npm run dev</code> y otra para Git. Así no matas el servidor cada vez que haces un commit.
+</div>
+
+<h3>Por qué el terminal integrado es mejor que uno aparte</h3>
+<p>El terminal integrado arranca en la carpeta de tu proyecto (no tenés que navegar con <code>cd</code>) y se posiciona en el archivo que estás editando. Y los errores que imprime se pueden clicar para saltar directo a la línea del código que los causa. Trabajar con editor y terminal en la misma ventana te evita cambiar de aplicación constantemente.</p>
+
+<h2>Multi-cursor y búsqueda global</h2>
+<ul>
+<li><strong>Multi-cursor</strong>: mantén <code>Alt</code> y haz clic en varios lugares para editar varios a la vez. Con <code>Ctrl+D</code> seleccionas la misma palabra en todo el archivo.</li>
+<li><strong>Búsqueda global</strong>: <code>Ctrl + Shift + F</code> busca en todo el proyecto. Imprescindible para encontrar dónde se usa una función o un texto.</li>
+</ul>
+
+<h3>Cuándo usar la búsqueda global</h3>
+<p>Cuando aparece un bug del tipo "esto cambió y algo dejó de funcionar", la búsqueda global es la primera parada: buscás el nombre de la función o la variable y ves todos los lugares donde se usa, incluidos los que olvidaste que existían. También es la forma de encontrar texto en páginas que no tienen dónde buscarlo: el archivo <code>.html</code> que nadie recuerda dónde quedó.</p>
+
+<h2>Emmet: escribir HTML en segundos</h2>
+<p>Emmet viene integrado: escribes una abreviatura y presionas <code>Tab</code> para expandirla.</p>
+<pre><code>div.container        →  &lt;div class="container"&gt;&lt;/div&gt;
+ul&gt;li*3              →  lista de 3 items
+button.btn-primary   →  &lt;button class="btn-primary"&gt;&lt;/button&gt;</code></pre>
+
+<h3>La sintaxis de Emmet en 30 segundos</h3>
+<p>Emmet se lee casi como una frase: <code>div&gt;ul&gt;li*3</code> significa "un div, que contiene una lista, que contiene tres items". El <code>&gt;</code> es "contiene", el <code>*</code> es "repetir", y el <code>.</code> agrega una clase. Con ese mini-vocabulario escribís estructuras HTML completas sin teclear una sola etiqueta. Es de las habilidades que más se notan en una prueba técnica de velocidad.</p>
+
+<h2>Ejemplo completo: tu recetario de setup profesional</h2>
+<p>Vamos a armar un proyecto de punta a punta que deja tu VS Code listo para frontend:</p>
+<pre><code>npm create vite@latest mi-proyecto
+cd mi-proyecto
+npm install</code></pre>
+<p>Luego, en VS Code abrís la carpeta (<code>File → Open Folder</code>) y creás el archivo <code>.vscode/settings.json</code> con la configuración del equipo:</p>
+<pre><code>{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}</code></pre>
+<p>Con eso, cada vez que guardás, Prettier formatea y ESLint corrige lo que puede. Después creás un componente con <code>rafce</code> + Tab, abrís el terminal con <code>Ctrl + `</code>, corrés <code>npm run dev</code> y ya estás desarrollando con el flujo de un equipo real.</p>
+
+<h2>Settings para un flujo profesional</h2>
+<pre><code>{
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "files.autoSave": "onFocusChange",
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"]
+}</code></pre>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: instalar extensiones de memoria sin mirar al autor ni las descargas. Hay extensiones que suben tu código a servidores ajenos o inyectan publicidad en tu editor. La corrección: antes de instalar, mirá el autor (debe ser una marca o el maintainer conocido del proyecto), la cantidad de descargas y la fecha de la última actualización. Una extensión abandonada hace años puede ser un agujero de seguridad. Y revisá con qué permisos le das acceso a tu proyecto.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No instales extensiones de memoria: revisa que tengan muchas descargas y buen soporte. Una extensión maliciosa puede leer tu código. Fíjate siempre en el autor (marca, oficiales de frameworks).
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, el editor no es una decisión personal: es parte del estándar. Las prácticas comunes son:</p>
+<ul>
+<li><strong>Configuración compartida</strong>: el archivo <code>.vscode/settings.json</code> se commitea al repo, así todos formatean igual aunque usen su propia copia de VS Code.</li>
+<li><strong>Extensiones recomendadas</strong>: el archivo <code>.vscode/extensions.json</code> le sugiere a cada dev nuevo las extensiones del equipo al abrir el proyecto.</li>
+<li><strong>El formato lo decide Prettier</strong>: nadie discute en un PR si las comillas van dobles o simples, porque el formato se aplica automáticamente.</li>
+<li><strong>Los atajos se comparten</strong>: en un entorno de pair programming, los dos devs usan los mismos atajos y el trabajo fluye más rápido.</li>
+</ul>
+<p>Cuando entrás a un proyecto nuevo, lo primero que hacés es dejar que las sugerencias de extensiones se instalen y correr el setup. Ese "entrar y estar listo en minutos" es exactamente lo que buscan los equipos.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala las extensiones recomendadas de la lista.</li>
+<li>Crea un archivo <code>Prueba.jsx</code>, escribe <code>rafce</code> y presiona <code>Tab</code> para generar un componente.</li>
+<li>Haz que Prettier formatee al guardar y nota la diferencia.</li>
+<li>Usa Emmet para crear una lista de 5 enlaces con un solo atajo.</li>
+<li>Abre el terminal integrado y ejecuta <code>npm run dev</code> en tu proyecto Vite.</li>
+</ol>
+<p>Si completaste los 5 pasos, tu entorno de trabajo ya parece el de un dev profesional.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

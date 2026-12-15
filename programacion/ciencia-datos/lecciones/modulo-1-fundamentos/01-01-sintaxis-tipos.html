@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sintaxis, tipos y variables - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>Sintaxis, tipos y variables</h1>
+<p class="lead">Antes de tocar NumPy, pandas o modelos, todo análisis empieza en las mismas tres piezas: variables que guardan datos, tipos que describen qué son esos datos y operadores que los combinan. Esta lección es el cimiento: si dominás los tipos básicos, el 90% de los errores raros que ves en trabajo de datos dejan de ser misterios.</p>
+
+<blockquote>
+Python es de tipado dinámico: la variable no tiene tipo fijo, lo tiene el valor que le asignás. Eso lo hace flexible, pero te obliga a leer los errores de tipo (TypeError, ValueError) con calma, porque ahí vive la mayoría de los bugs de un principiante.
+</blockquote>
+
+<h2>Variables y asignación</h2>
+<p>Una variable es un nombre que apunta a un valor en memoria. Se crea con el operador <code>=</code>, sin declarar nada antes. Los nombres van en <code>snake_case</code> (palabras en minúscula separadas por guión bajo), convención de la comunidad:</p>
+<pre><code>ventas_totales = 1250.50
+nombre_cliente = "Lucía"
+es_activo = True
+
+print(ventas_totales)
+print(type(ventas_totales))   # &lt;class 'float'&gt;
+print(type(nombre_cliente))   # &lt;class 'str'&gt;
+print(type(es_activo))        # &lt;class 'bool'&gt;</code></pre>
+<p>Podés reasignar una variable a un valor de otro tipo sin problema; Python no te lo impide. Eso es el tipado dinámico. En proyectos grandes se vuelve una trampa, por eso más adelante vas a ver <em>type hints</em> (lección 01-06) que documentan el tipo esperado sin quitar la flexibilidad.</p>
+
+<h2>Los tipos básicos</h2>
+<p>En ciencia de datos vas a convivir con cuatro tipos de base:</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Ejemplo</th><th>Uso típico en datos</th></tr>
+</thead>
+<tbody>
+<tr><td><code>int</code></td><td><code>42</code></td><td>Conteos, IDs, índices, edades</td></tr>
+<tr><td><code>float</code></td><td><code>3.14159</code></td><td>Precios, métricas, proporciones</td></tr>
+<tr><td><code>str</code></td><td><code>"ventas"</code></td><td>Nombres, categorías, fechas como texto</td></tr>
+<tr><td><code>bool</code></td><td><code>True</code></td><td>Flags, máscaras, condiciones</td></tr>
+</tbody>
+</table>
+<p>Una trampa frecuente: un número guardado como texto, por ejemplo <code>"1250"</code> en vez de <code>1250</code>. Al cargar un CSV, pandas lee columnas numéricas como texto cuando hay algún valor raro. Por eso saber convertir tipos es parte del oficio.</p>
+
+<h3>Los valores falsy y la trampa del booleano</h3>
+<p>Además de <code>True</code> y <code>False</code>, Python trata un grupo de valores como "falsos" en cualquier condición: <code>0</code>, <code>0.0</code>, <code>""</code> (texto vacío), <code>[]</code>, <code>{}</code> y <code>None</code>. Todo lo demás es verdadero. Esto habilita atajos que vas a leer en código real:</p>
+<pre><code>nombre = ""
+if not nombre:
+    print("Falta el nombre del cliente")   # se imprime: "" es falsy
+
+precio = 0
+if precio:
+    print("Precio válido")                 # no se imprime: 0 es falsy
+
+registros = []
+if registros:
+    print("Hay datos para analizar")       # no se imprime: lista vacía</code></pre>
+<p>Conocerlos evita sorpresas: un <code>if total:</code> que parece correcto no entra cuando <code>total</code> vale cero, y eso puede ser exactamente lo que querés o la fuente de un bug silencioso en una validación de negocio.</p>
+
+<h2>Conversiones entre tipos</h2>
+<p>Las funciones <code>int()</code>, <code>float()</code>, <code>str()</code> y <code>bool()</code> convierten un valor a otro tipo:</p>
+<pre><code>precio_texto = "199.99"
+precio = float(precio_texto)      # 199.99, ahora es número
+cantidad = int("3")               # 3
+total = precio * cantidad         # 599.97
+
+print(round(total, 2))            # 599.97
+print(str(total) + " pesos")      # "599.97 pesos"</code></pre>
+<p><code>round()</code> recorta decimales para mostrar, pero cuidado: redondea, no trunca. Para trabajar con dinero, el redondeo se hace al final del cálculo, nunca en cada paso, porque los errores de redondeo se acumulan.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Convertir texto que no es número falla con <code>ValueError: could not convert string to float: 'abc'</code>. Y mezclar texto y número con <code>+</code> da <code>TypeError: can only concatenate str (not "int") to str</code>. No es que el código "no funciona": es que los tipos no coinciden. Convertí explícitamente antes de operar.
+</div>
+
+<h2>Operadores</h2>
+<p>Los operadores aritméticos funcionan como esperás, con dos detalles: <code>//</code> es división entera y <code>pow()</code> es la función de potencia. Además del <code>+</code> aritmético, el mismo símbolo <em>concatena</em> strings:</p>
+<pre><code>a = 10
+b = 3
+print(a + b)     # 13
+print(a / b)     # 3.3333333333333335
+print(a // b)    # 3   (división entera)
+print(a % b)     # 1   (resto)
+print(pow(a, 2))               # 100 (potencia)
+
+print("datos" + "cience")          # "datoscience"
+print("churn-" * 2)                # "churn-churn-"
+print(5 &gt; 3)                       # True
+print(5 == 5)                      # True
+print(not (5 &gt; 3))                 # False</code></pre>
+<p>Fijate en <code>a / b</code>: da 3.3333333333333335, no 3.3333. Es la representación binaria de los floats. No es un bug, es cómo funcionan los números de punto flotante; por eso en datos se compara con tolerancia (<code>abs(x - y) &lt; 1e-9</code>) y nunca con <code>==</code> sobre floats.</p>
+<table>
+<thead>
+<tr><th>Operador</th><th>Significado</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>+</code></td><td>Suma o concatenación de texto</td><td><code>3 + 4</code> → 7, <code>"a" + "b"</code> → "ab"</td></tr>
+<tr><td><code>-</code></td><td>Resta</td><td><code>10 - 4</code> → 6</td></tr>
+<tr><td><code>*</code></td><td>Multiplicación o repetición de texto</td><td><code>4 * 3</code> → 12, <code>"x" * 3</code> → "xxx"</td></tr>
+<tr><td><code>/</code></td><td>División (siempre devuelve float)</td><td><code>7 / 2</code> → 3.5</td></tr>
+<tr><td><code>//</code></td><td>División entera</td><td><code>7 // 2</code> → 3</td></tr>
+<tr><td><code>%</code></td><td>Resto (módulo)</td><td><code>7 % 2</code> → 1</td></tr>
+<tr><td><code>pow(x, y)</code></td><td>Potencia</td><td><code>pow(2, 3)</code> → 8</td></tr>
+</tbody>
+</table>
+
+<h3>Comparar floats: por qué no confiar en ==</h3>
+<p>Los números con decimales se guardan en binario y no todos se representan de forma exacta. Por eso <code>0.1 + 0.2</code> no da exactamente <code>0.3</code>. No es un error de Python: es una propiedad de cualquier lenguaje con punto flotante. La salida profesional es comparar con tolerancia:</p>
+<pre><code>print(0.1 + 0.2)                          # 0.30000000000000004
+print(0.1 + 0.2 == 0.3)                   # False
+print(abs((0.1 + 0.2) - 0.3) &lt; 1e-9)      # True</code></pre>
+<p>En datos, la regla es: comparar con <code>abs(x - y) &lt; tolerancia</code> y nunca redondear en cada paso de un cálculo largo. Los errores de redondeo se acumulan: redondeá solo para presentar el resultado final.</p>
+
+<h2>Entrada del usuario: input()</h2>
+<p>Con <code>input()</code> pedís datos en consola. Importante: <strong>siempre</strong> devuelve texto. Si querés un número, convertilo:</p>
+<pre><code>nombre = input("¿Cómo te llamás? ")
+edad_texto = input("¿Cuántos años tenés? ")
+edad = int(edad_texto)
+
+print(f"Hola {nombre}, dentro de 10 años vas a tener {edad + 10}.")</code></pre>
+
+<h2>f-strings: texto con datos</h2>
+<p>Las <code>f-strings</code> (Python 3.6+) interpolar variables y expresiones directo en el texto. Es la forma estándar de armar mensajes y reportes:</p>
+<pre><code>mes = "enero"
+recaudacion = 1850.5
+print(f"En {mes} recaudamos {recaudacion:.2f} pesos")
+
+tabla = "churn"
+porcentaje = 0.186
+print(f"El {tabla} de este mes es {porcentaje:.1%}")   # El churn de este mes es 18.6%</code></pre>
+<p>Los formatos <code>:.2f</code> (dos decimales) y <code>:.1%</code> (porcentaje) son de los más usados al presentar métricas. Aprendelos de una vez: aparecen en todos los reportes del día a día.</p>
+
+<h2>Tipado dinámico vs. estático</h2>
+<p>Lenguajes como C o Java son estáticos: declarás <code>int precio</code> y no podés asignar un texto después. Python es dinámico: la misma variable puede tener cualquier tipo. La ganancia es velocidad para prototipar; el costo es que el error aparece en ejecución, no antes.</p>
+<table>
+<thead>
+<tr><th>Estilo</th><th>Ejemplo</th><th>Ventaja</th></tr>
+</thead>
+<tbody>
+<tr><td>Dinámico (Python)</td><td><code>dato = 5</code> luego <code>dato = "x"</code></td><td>Prototipado rápido, menos escritura</td></tr>
+<tr><td>Estático (Java, C)</td><td>El tipo se declara y no cambia</td><td>Errores se detectan antes de ejecutar</td></tr>
+</tbody>
+</table>
+<p>En la práctica, el equipo de datos compensa el tipado dinámico con buenas convenciones y type hints, que vas a ver en la lección 01-06. Mientras tanto: nombrá bien las variables y convertí tipos de forma explícita.</p>
+
+<h2>Ejemplo completo: limpieza de un precio de producto</h2>
+<p>Un flujo típico de entrada: el usuario escribe un precio con formato raro (con "pesos" o espacios), y tu código debe normalizarlo a un float usable:</p>
+<pre><code>entrada = input("Precio del producto (ej. 199,99 pesos): ")
+entrada_limpia = entrada.replace("pesos", "").replace(" ", "").replace(",", ".")
+precio = float(entrada_limpia)
+
+descuento = precio * 0.10
+precio_final = round(precio - descuento, 2)
+
+print(f"Precio original: {precio:.2f}")
+print(f"Descuento (10%): {descuento:.2f}")
+print(f"Precio final: {precio_final:.2f}")
+# Si entrás "199,99 pesos" → Precio final: 179.99</code></pre>
+<p>El truco es el encadenado de <code>replace()</code>: limpiamos texto no numérico y normalizamos la coma decimal antes de convertir. Con un float ya podemos multiplicar, descontar y formatear.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Los tipos y las conversiones son el pan de cada día de un analista de datos:</p>
+<ul>
+<li><strong>Al cargar un CSV</strong>: revisás qué tipos infirió pandas y corregís los que vinieron mal (una columna de números leída como texto rompe todos los cálculos).</li>
+<li><strong>Al construir dashboards</strong>: los valores que entran por un formulario o API siempre llegan como texto y hay que convertirlos antes de promediar o sumar.</li>
+<li><strong>En reportes</strong>: los f-strings con formatos como <code>:.2f</code> y <code>:.1%</code> dan consistencia a las métricas que ve la gerencia.</li>
+<li><strong>En revisión de código</strong>: un colega te va a marcar una variable reasignada con otro tipo ("acá pasó de int a str, confunde") porque si bien Python lo permite, ofusca el código.</li>
+</ul>
+<p>En resumen: en la oficina no se "aprende Python por aprender". Se lee un archivo, se corrige el tipo de una columna, se convierte un valor, se arma un mensaje con un f-string. Esa secuencia corta es la que vas a repetir miles de veces.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una variable <code>ventas</code> con valor <code>12500.75</code> y mostrá su tipo con <code>type()</code>.</li>
+<li>Pedí con <code>input()</code> el nombre de un cliente y una cantidad de productos como texto.</li>
+<li>Convertí la cantidad a <code>int</code> y calculá el total: <code>ventas * cantidad</code>.</li>
+<li>Armá un mensaje con f-string que diga "El cliente X compró N productos por $TOTAL" con dos decimales.</li>
+<li>Provocá un <code>TypeError</code> a propósito sumando un string y un int, leé el error y corregilo con una conversión.</li>
+</ol>
+<p>Si completaste los 5 pasos, manejás variables, tipos, conversiones y f-strings: el trampolín para las estructuras de datos de la próxima lección.</p>
+<p class="lesson-end">Python no premia al que escribe más código, sino al que entiende qué son sus datos. Con tipos claros y conversiones explícitas, ya estás lista o listo para estructuras más ricas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSRF y cookies SameSite - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 3 · XSS y CSRF</span>
+</header>
+<main class="lesson-content">
+<h1>CSRF y cookies SameSite</h1>
+<p class="lead">El CSRF (Cross-Site Request Forgery) es el ataque donde la víctima, sin querer, le ordena al servidor hacer algo: el navegador manda las cookies de la sesión automáticamente, y el servidor no distingue si la petición salió de un clic legítimo o de una página maliciosa. La defensa moderna tiene dos patas: tokens anti-CSRF y el atributo SameSite de las cookies.</p>
+
+<blockquote>
+El CSRF explota la confianza implícita: el servidor cree que la petición viene del usuario porque trae su cookie. Pero las cookies viajan solas, con cualquier petición, incluso las que inicia una página del atacante. Un <code>img</code> o un formulario oculto alcanzan para cambiar la contraseña, transferir dinero o borrar una cuenta, mientras la víctima tiene la sesión abierta.
+</blockquote>
+
+<h2>Qué es CSRF y por qué funciona</h2>
+<p>El navegador manda las cookies a su dominio de origen sin preguntar de dónde salió la petición. Si el usuario está logueado en <code>banco.com</code> y visita una página del atacante que contiene un formulario apuntando a <code>banco.com/transferir</code>, el navegador envía el formulario con las cookies de la sesión. El servidor no puede saber que el formulario lo armó el atacante:</p>
+<pre><code>&lt;!-- Página del atacante (evil.com) --&gt;
+&lt;form action="http://127.0.0.1:8080/transferir" method="POST"&gt;
+  &lt;input name="monto" value="1000"&gt;
+  &lt;input name="cuenta" value="atacante"&gt;
+  &lt;button&gt;Ver premio&lt;/button&gt;
+&lt;/form&gt;
+&lt;script&gt;document.forms[0].submit()&lt;/script&gt;</code></pre>
+<p>Si la víctima tiene la sesión activa, la transferencia se ejecuta. No hace falta que la víctima haga clic: el script envía el formulario solo. Por eso el CSRF se llama el "ataque de un clic equivocado": basta tener la pestaña abierta y una página maliciosa cargada.</p>
+
+<h3>Los requisitos para que funcione</h3>
+<table>
+<thead>
+<tr><th>Requisito</th><th>Qué significa</th><th>Si falta</th></tr>
+</thead>
+<tbody>
+<tr><td>Acción por cookies</td><td>La autenticación vive en cookies, no en tokens de header</td><td>El ataque no lleva la credencial</td></tr>
+<tr><td>Sesión activa</td><td>La víctima está logueada en el sitio objetivo</td><td>El servidor rechaza la petición</td></tr>
+<tr><td>Sin token anti-CSRF</td><td>La petición no lleva prueba de origen</td><td>El servidor rechaza la petición</td></tr>
+<tr><td>Sin SameSite</td><td>Las cookies viajan en peticiones cross-site</td><td>El navegador no envía la cookie</td></tr>
+</tbody>
+</table>
+
+<h2>Tokens anti-CSRF</h2>
+<p>El token anti-CSRF es un valor aleatorio que el servidor genera, guarda en la sesión y exige de vuelta en cada petición que cambia estado. La página legítima lo incluye en el formulario; la página del atacante no puede conocerlo (Same-Origin Policy lo impide), así que su petición llega sin token y se rechaza:</p>
+<pre><code># El servidor genera el token y lo guarda en la sesión
+token = secrets.token_urlsafe(32)
+session["csrf_token"] = token
+
+# El formulario legítimo lo incluye
+# &lt;input type="hidden" name="csrf" value="{{ token }}"&gt;
+
+# El servidor lo verifica en cada POST
+if request.form.get("csrf") != session.get("csrf_token"):
+    abort(403)</code></pre>
+<p>El flujo completo: el servidor emite el token al renderizar el formulario, el usuario lo envía de vuelta junto con el formulario, y el servidor compara. Como el atacante no puede leer el token de la sesión (mismo origen), su formulario malicioso siempre falla la comparación.</p>
+
+<h3>El doble envío (double submit)</h3>
+<p>Una variante sin estado de sesión: el token se manda como cookie y además en el cuerpo o en un header. El servidor solo verifica que ambos coincidan. Como la página del atacante no puede leer la cookie (Same-Origin Policy), tampoco puede poner el valor correcto en el cuerpo. Es un patrón de compromiso: menos seguro que el token de sesión, pero útil en arquitecturas sin estado:</p>
+<pre><code># Cookie: csrf_token=abc123
+# Body:   csrf=abc123
+# El servidor compara la cookie con el valor del body</code></pre>
+
+<h3>Verificar Origin y Referer: la defensa barata</h3>
+<p>Antes de aceptar una petición que cambia estado, el servidor puede comparar el header <code>Origin</code> (o el <code>Referer</code> como respaldo) contra su propia lista de orígenes legítimos. La página del atacante manda un Origin distinto, y la petición se rechaza sin necesidad de token. Es un complemento útil, sobre todo en APIs donde el token anti-CSRF no siempre es cómodo:</p>
+<pre><code>ORIGENES = {"https://banco.com", "https://app.banco.com"}
+
+if request.headers.get("Origin") not in ORIGENES:
+    abort(403, "origen no autorizado")</code></pre>
+<p>La limitación: los navegadores muy viejos no mandan Origin, y el Referer se puede perder con políticas de privacidad. Por eso se usa como segunda capa, nunca como única defensa, y siempre junto con tokens o SameSite.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los tokens anti-CSRF son inútiles si el sitio tiene un XSS: el script inyectado corre con el origen del sitio, lee el token del formulario y lo incluye en la petición falsa. Un XSS anula el CSRF-token y el SameSite. Por eso el orden de prioridades: primero se arregla el XSS y después se confía en los tokens. El token protege de peticiones cross-site, no de peticiones del propio origen comprometido.</div>
+
+<h2>Cookies SameSite</h2>
+<p>El atributo <code>SameSite</code> de la cookie le dice al navegador si la cookie debe acompañar peticiones que vienen de otro sitio (cross-site). Es la defensa moderna que el navegador aplica sin que el servidor haga nada, y por eso se considera la primera línea:</p>
+<table>
+<thead>
+<tr><th>Valor</th><th>Comportamiento</th><th>Uso recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Lax</code></td><td>Envía la cookie en navegación de top-level (GET) pero no en subrequests ni POST cross-site</td><td>Default para la mayoría de cookies de sesión</td></tr>
+<tr><td><code>Strict</code></td><td>No envía la cookie en ninguna petición cross-site</td><td>Cuando la sesión es sensible y no se necesita entrar por links externos</td></tr>
+<tr><td><code>None</code></td><td>Envía siempre, requiere <code>Secure</code></td><td>Solo para integraciones cross-site legítimas</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se configura en el servidor</h3>
+<pre><code># Python (Flask)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+
+# Node (Express + cookie-session)
+res.cookie("sid", token, { sameSite: "Lax", secure: true, httpOnly: true })</code></pre>
+<p>El navegador moderno usa <code>Lax</code> como default incluso si el servidor no lo manda, pero no hay que depender de eso: la política se declara explícitamente. Y hay un detalle: <code>SameSite=None</code> obliga a <code>Secure</code>, es decir, requiere HTTPS; en localhost con HTTP el navegador puede rechazarla.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es creer que "más checks" siempre suma y poner <code>SameSite=Strict</code> en todas las cookies sin pensar. Strict rompe la navegación por links externos (entrar desde Google a un sitio logueado y encontrarse la sesión "perdida") y termina tentando al equipo a bajarlo. La corrección es elegir por rol: <code>Lax</code> como default, <code>Strict</code> solo donde no haya navegación entrante legítima, y <code>None</code> únicamente en endpoints cross-site diseñados a propósito, siempre con <code>Secure</code>.</div>
+
+<h2>Ejemplo completo: transferencia con CSRF y su defensa</h2>
+<p>Un endpoint de transferencia en Flask. Primero, la versión sin ninguna defensa:</p>
+<pre><code>@app.route("/transferir", methods=["POST"])
+def transferir():
+    monto = request.form["monto"]
+    cuenta = request.form["cuenta"]
+    transferir_dinero(session["user_id"], cuenta, monto)
+    return "Transferencia realizada"</code></pre>
+<p>Cualquier formulario cross-site la ejecuta. La versión defendida combina token anti-CSRF y cookie SameSite:</p>
+<pre><code>@app.route("/transferir", methods=["POST"])
+def transferir():
+    if request.form.get("csrf") != session.get("csrf_token"):
+        abort(403, "token csrf invalido")
+    monto = request.form["monto"]
+    cuenta = request.form["cuenta"]
+    transferir_dinero(session["user_id"], cuenta, monto)
+    return "Transferencia realizada"
+
+# Al configurar la app
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = True</code></pre>
+<p>La petición del atacante falla por dos motivos: no lleva el token (que es de la sesión y no puede leer) y, si el navegador aplica <code>Lax</code>, el POST cross-site ni siquiera envía la cookie. Dos capas que se complementan: el token protege cuando SameSite no alcanza (como subdominios o browsers viejos), y SameSite protege incluso si un token se filtrara.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En el desarrollo</strong>: las acciones que cambian estado (POST, PUT, DELETE) siempre llevan token anti-CSRF; los GET se dejan solo para lectura, porque un GET con efectos colaterales es CSRF gratis.</li>
+<li><strong>En la auditoría</strong>: se revisa cada endpoint de escritura y se busca si exige token, si el token está atado a la sesión y si las cookies declaran SameSite.</li>
+<li><strong>Con frameworks</strong>: Django, Rails y Spring traen protección CSRF integrada y activada por defecto; el hallazgo aparece cuando se desactiva para "simplificar" una API.</li>
+<li><strong>En las APIs</strong>: para APIs con tokens Bearer en header (no cookies), el CSRF clásico no aplica, pero la misma protección de origen se debe mantener en endpoints que sí usan cookies.</li>
+<li><strong>En la revisión</strong>: se exige que toda acción que cambie estado documente su defensa CSRF; si un endpoint de escritura no tiene token ni check de origen ni SameSite, es un hallazgo directo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA y entrá a la sección CSRF en <code>http://127.0.0.1:8080</code>.</li>
+<li>Capturá con Burp la petición que cambia la contraseña y observá si envía algún token anti-CSRF.</li>
+<li>Armá una página HTML local con un formulario <code>POST</code> apuntando a esa misma URL y ejecutala en otra pestaña: anotá si el cambio se aplica.</li>
+<li>Activá en las herramientas de desarrollo la simulación de cookie <code>SameSite=Lax</code> para la sesión de DVWA y repetí el paso 3.</li>
+<li>Explicá con tus palabras cuál de las dos defensas (token o SameSite) habría detenido tu formulario en cada caso.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste el ataque de un clic equivocado en vivo y las dos capas que lo frenan.</p>
+<p class="lesson-end">Siguiente lección: clickjacking, el ataque que te hace clic a vos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

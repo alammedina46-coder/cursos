@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura limpia, SOLID y DI - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Arquitectura limpia, SOLID e inyección de dependencias</h1>
+<p class="lead">Saber hacer un CRUD funciona. Pero lo que separa a un desarrollador junior de uno mid/senior es saber organizar un sistema que crece sin romperse. En esta lección verás los principios SOLID aplicados a un backend real, la inyección de dependencias y cuándo vale la pena (y cuándo no) la arquitectura limpia.</p>
+
+<h2>Por qué importa la arquitectura</h2>
+<blockquote>La arquitectura no es para escribir código bonito: es para que un sistema pueda crecer por años con varios desarrolladores sin que cada cambio rompa todo. El costo de una mala arquitectura se paga en cada modificación futura.</blockquote>
+<p>En la lección 02-05 ya separaste rutas/controladores/servicios. La arquitectura limpia lleva esa idea más lejos: separa la <strong>lógica de negocio</strong> (el corazón de tu sistema) de los <strong>detalles</strong> (Express, Prisma, la BD, el HTTP).</p>
+
+<h2>La regla de dependencias</h2>
+<pre><code>    (interno / estable)          (externo / cambiante)
+  ┌──────────────┐
+  │   DOMINIO    │  reglas de negocio puras, sin frameworks
+  └──────┬───────┘
+  ┌──────▼───────┐
+  │ APLICACIÓN   │  casos de uso: orquesta el dominio
+  └──────┬───────┘
+  ┌──────▼───────┐
+  │   INFRA      │  Express, Prisma, Redis, correos
+  └──────────────┘
+
+  Las dependencias SIEMPRE apuntan hacia adentro:
+  el dominio no conoce Express ni Prisma.
+</code></pre>
+<p>La idea clave: el dominio no sabe qué framework usa ni qué base de datos. Si mañana cambias Prisma por otro ORM, o Express por Fastify, la lógica de negocio no se toca.</p>
+
+<h2>Los principios SOLID en backend</h2>
+<h3>S · Single Responsibility</h3>
+<p>Cada clase/módulo hace UNA cosa. Un controlador NO debe calcular precios ni validar reglas de negocio: solo traducir HTTP ↔ servicio.</p>
+<pre><code>// MAL: el controlador sabe de BD, descuentos y HTTP
+app.post("/api/pedidos", async (req, res) =&gt; {
+  const usuario = await prisma.usuario.findUnique({ where: { id: req.usuario.id } });
+  let total = 0;
+  for (const item of req.body.items) total += item.precio * item.cantidad;
+  if (usuario.vip) total *= 0.9;
+  await prisma.pedido.create({ data: { ... } });
+  res.status(201).json(...);
+});
+
+// BIEN: cada capa con su responsabilidad
+app.post("/api/pedidos", requireAuth, async (req, res) =&gt; {
+  const pedido = await crearPedido(req.usuario.id, req.body);
+  res.status(201).json(pedido);
+});</code></pre>
+<h3>O · Open/Closed</h3>
+<p>Extiende sin modificar. Los descuentos se agregan como estrategias nuevas, no editando la función principal:</p>
+<pre><code>// Estrategias de descuento: agregar una nueva = agregar una clase, no tocar la existente
+const estrategias = {
+  sinDescuento: (total) =&gt; total,
+  vip: (total) =&gt; total * 0.9,
+  cupon: (total) =&gt; total * 0.85
+};
+
+function aplicarDescuento(estrategia, total) {
+  return estrategias[estrategia](total);
+}</code></pre>
+<h3>L · Liskov Substitution</h3>
+<p>Si algo recibe la clase base, debe poder recibir cualquier subclase sin romperse. En la práctica: no llenes una "clase común" de métodos que solo usan algunas subclases.</p>
+<h3>I · Interface Segregation</h3>
+<p>Interfaces pequeñas y específicas. Un repositorio de usuarios no debería exponer <code>eliminarTodos()</code> si solo el admin lo usa en un caso concreto.</p>
+<h3>D · Dependency Inversion</h3>
+<p>Depende de abstracciones, no de implementaciones concretas. Es la base de la inyección de dependencias.</p>
+
+<h2>Inyección de dependencias (DI)</h2>
+<p>En vez de que tu servicio cree su propia conexión a la BD, la <strong>recibe por parámetro</strong>. Eso te permite cambiar la implementación sin tocar el servicio, y testear con datos falsos:</p>
+<pre><code>// src/domain/pedidos/crearPedido.js
+export async function crearPedido({ repoPedidos, repoUsuarios, aplicarDescuento }, usuarioId, items) {
+  const usuario = await repoUsuarios.porId(usuarioId);
+  const total = calcularTotal(items, usuario.vip);
+  return repoPedidos.crear({ usuarioId, items, total, aplicarDescuento });
+}</code></pre>
+<pre><code>// src/infra/index.js (el "cableado" / composition root)
+import { PrismaClient } from "@prisma/client";
+import { crearPedido } from "../domain/pedidos/crearPedido.js";
+
+const prisma = new PrismaClient();
+
+const repoUsuarios = { porId: (id) =&gt; prisma.usuario.findUnique({ where: { id } }) };
+const repoPedidos = { crear: (data) =&gt; prisma.pedido.create({ data }) };
+
+// El controlador recibe las dependencias ya armadas
+app.post("/api/pedidos", requireAuth, async (req, res) =&gt; {
+  const pedido = await crearPedido({ repoUsuarios, repoPedidos }, req.usuario.id, req.body);
+  res.status(201).json(pedido);
+});</code></pre>
+<p>El "composition root" es el único lugar donde se unen las piezas. Todo el resto recibe sus dependencias.</p>
+
+<h2>El beneficio más concreto: tests fáciles</h2>
+<p>Al inyectar dependencias, el test usa una versión falsa sin tocar la BD real:</p>
+<pre><code>import { test } from "vitest";
+import { crearPedido } from "../crearPedido.js";
+
+test("un usuario VIP recibe 10% de descuento", async () =&gt; {
+  const repoUsuarios = { porId: async () =&gt; ({ id: "1", vip: true }) };
+  const repoPedidos = { crear: async (d) =&gt; d };
+
+  const pedido = await crearPedido({ repoUsuarios, repoPedidos }, "1", [
+    { precio: 100, cantidad: 1 }
+  ]);
+
+  expect(pedido.total).toBe(90);
+});</code></pre>
+
+<h2>Patrones útiles en el día a día</h2>
+<ul>
+<li><strong>Repository</strong>: encapsula el acceso a datos. El dominio habla con un repositorio, no con Prisma.</li>
+<li><strong>Service / Caso de uso</strong>: una función que representa una acción de negocio (crear pedido, cancelar suscripción).</li>
+<li><strong>DTO</strong>: objetos que definen qué sale/entra por la API, sin exponer tu modelo interno.</li>
+<li><strong>Value objects</strong>: conceptos con reglas (Email, Dinero, Fecha), en vez de strings sueltas.</li>
+<li><strong>Factory / Composition root</strong>: un solo lugar que arma el grafo de dependencias.</li>
+</ul>
+
+<h2>Cuándo NO usar arquitectura limpia</h2>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La arquitectura limpia tiene costo: más archivos, más indirección. Para un CRUD pequeño o un MVP de 2 semanas, es sobre-ingeniería. La regla pragmática de los equipos reales: empieza con capas simples (rutas/controladores/servicios, lección 02-05) y <strong>refactoriza hacia patrones cuando el sistema crece</strong>. Nunca apliques una arquitectura porque "suena bien" en una entrevista sin necesidad real.
+</div>
+
+<h2>Cómo se hace en el trabajo</h2>
+<ul>
+<li>La mayoría de los equipos NO aplica "arquitectura limpia" estricta; aplica <strong>capas y separación de responsabilidades</strong> con sentido común.</li>
+<li>El patrón más extendido en Node: <strong>routes → controllers → services → repositories/models</strong> (tu lección 02-05).</li>
+<li>En entrevistas te pueden preguntar por SOLID y por cómo separarías una app que crece. Saber explicar el "por qué" vale más que memorizar diagramas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Toma una ruta de tu proyecto de e-commerce (Proyecto 3), p. ej. crear pedido.</li>
+<li>Separa el cálculo de total en el dominio (función pura, sin imports de Prisma).</li>
+<li>Inyecta los repositorios por parámetro en vez de importar Prisma dentro del servicio.</li>
+<li>Escribe un test unitario del cálculo con repositorios falsos.</li>
+<li>Reflexiona: ¿qué tuviste que cambiar en el servicio cuando moviste la BD? (respuesta: nada).</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

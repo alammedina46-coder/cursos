@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashing de contraseñas con bcrypt - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>Hashing de contraseñas con bcrypt</h1>
+<p class="lead">La primera regla de oro de la seguridad en backend: jamás se guardan contraseñas en texto plano. En esta lección aprendés qué es el hashing, por qué bcrypt es el estándar, cómo hashear y verificar en Node, y las buenas prácticas que esperan en un trabajo real.</p>
+
+<h2>Por qué NUNCA guardamos contraseñas en texto plano</h2>
+<p>Imaginá que un atacante roba la base de datos (pasa: con fuga de datos de empresas todos los años). Si las contraseñas están en texto plano:</p>
+<ul>
+<li>El atacante entra directo a todas las cuentas.</li>
+<li>Como la mayoría de la gente reusa contraseñas, también entra a sus bancos y mails.</li>
+</ul>
+<p>Guardar en texto plano no es un error de diseño: es negligencia. Es la primera cosa que se audita en cualquier revisión de seguridad.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Si alguna vez ves una tabla de usuarios con una columna password y los valores legibles ("123456", "clave123"), la base está rota. También es una señal de que la app NO encripta, sino que (peor aún) quizá usa reversibles sin protección. Las contraseñas van hasheadas con un algoritmo lento diseñado para esto.
+</div>
+
+<h2>Hash vs encriptación</h2>
+<p>La confusión más común del backend:</p>
+<blockquote>Un hash es una función de una sola vía: convierte un texto en una huella fija de longitud constante, pero no se puede "des-hashear". La encriptación es reversible: con la llave correcta recuperás el texto original.</blockquote>
+<table>
+<tr><th>Propiedad</th><th>Hash</th><th>Encriptación</th></tr>
+<tr><td>¿Es reversible?</td><td>No</td><td>Sí (con la llave)</td></tr>
+<tr><td>Sirve para contraseñas</td><td>Sí, es lo correcto</td><td>No: si roban la llave, roban todo</td></tr>
+<tr><td>Uso típico</td><td>Contraseñas, checksums, firmas</td><td>Datos que necesitás leer (tarjetas, tokens)</td></tr>
+</table>
+<p>En resumen: no encriptamos contraseñas, las <strong>hasheamos</strong>. La diferencia es fundamental para la seguridad.</p>
+
+<h2>Por qué no basta MD5 o SHA-256</h2>
+<p>MD5 y SHA-256 son hashes rápidos, diseñados para velocidad. Y ahí está el problema: la velocidad es su debilidad para contraseñas. Un atacante puede probar miles de millones de combinaciones por segundo. Además, sin saltos, dos usuarios con la misma contraseña tienen el mismo hash (lo que delata patrones).</p>
+<p>Para contraseñas se necesitan algoritmos <strong>lentos por diseño</strong>, que cuesten trabajo de calcular. Los estándares modernos son:</p>
+<ul>
+<li><strong>bcrypt</strong>: el más usado, con factor de costo ajustable.</li>
+<li><strong>argon2</strong>: ganador de competiciones, más moderno.</li>
+<li><strong>scrypt</strong>: resistente a ataques con hardware dedicado.</li>
+</ul>
+
+<h2>Cómo funciona bcrypt: el salt</h2>
+<p>bcrypt agrega una sal (salt): un valor aleatorio que se combina con la contraseña antes de hashear. Resultado: dos usuarios con la misma contraseña tienen hashes distintos, y las tablas rainbow (listas precomputadas de hashes) son inútiles.</p>
+<blockquote>El salt es un valor aleatorio único que se añade a cada contraseña antes del hash. Se guarda junto con el hash en el mismo string, así que al verificar solo se necesita la contraseña y el hash almacenado.</blockquote>
+<p>Un hash de bcrypt se ve así (tiene 4 partes separadas por $):</p>
+<pre><code>$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy</code></pre>
+<table>
+<tr><th>Parte</th><th>Valor</th><th>Significado</th></tr>
+<tr><td>Algoritmo</td><td>2b</td><td>Versión de bcrypt</td></tr>
+<tr><td>Cost</td><td>10</td><td>Factor de trabajo (cuántas iteraciones)</td></tr>
+<tr><td>Salt</td><td>N9qo8uLOickgx2ZMRZoMyeI</td><td>Sal aleatoria de 22 caracteres</td></tr>
+<tr><td>Hash</td><td>jZAgcfl7p92ldGxad68LJZdL17lhWy</td><td>La huella final</td></tr>
+</table>
+
+<h2>Hashear y comparar en Node</h2>
+<p>La librería estándar es <code>bcryptjs</code> (pura en JavaScript, fácil de instalar en Windows) o <code>bcrypt</code> (nativa, más rápida). Vamos con bcryptjs:</p>
+<pre><code>npm install bcryptjs</code></pre>
+<pre><code>const bcrypt = require("bcryptjs");
+
+const password = "miClaveSegura123";
+
+// Hashear con costo 10 (ajustable)
+const hash = await bcrypt.hash(password, 10);
+console.log(hash);   // $2b$10$...
+
+// Verificar: comparar contraseña con el hash guardado
+const esCorrecta = await bcrypt.compare(password, hash);
+console.log(esCorrecta);  // true
+
+const esFalsa = await bcrypt.compare("otraClave", hash);
+console.log(esFalsa);  // false</code></pre>
+<p>La verificación es un solo método: <code>compare</code> extrae el salt del hash guardado, recalcula y compara. Nunca guardas la contraseña en ninguna parte.</p>
+
+<h2>El factor de costo</h2>
+<p>El número 10 de <code>bcrypt.hash(password, 10)</code> es el factor de costo: cuánto trabajo cuesta el hash. Cuanto más alto, más lento para el atacante... y también para tu servidor.</p>
+<ul>
+<li>10: valor por defecto razonable para empezar.</li>
+<li>12-13: estándar en muchos equipos en 2026 (las máquinas son más rápidas cada año).</li>
+<li>15+: para datos muy sensibles, con servidores potentes.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un login con bcrypt costo 12 tarda unos 250-300 ms. Si tu API recibe 10 logins por segundo en la misma máquina, eso se nota. Por eso el costo se elige según tu hardware: buscá el número más alto que mantenga el login aceptable (entre 150 y 400 ms).
+</div>
+<p>Ojo con un detalle de mantenimiento: si subís el costo con el tiempo, los hashes viejos quedan con el costo antiguo. Un buen sistema verifica el costo al hacer login y rehashea con el nuevo si hace falta:</p>
+<pre><code>async function verificarPassword(password, usuario) {
+  const ok = await bcrypt.compare(password, usuario.passwordHash);
+  if (!ok) return false;
+
+  // Si el hash usa un costo viejo, actualizarlo
+  if (bcrypt.getRounds(usuario.passwordHash) &lt; 12) {
+    usuario.passwordHash = await bcrypt.hash(password, 12);
+    await usuario.save();
+  }
+  return true;
+}</code></pre>
+
+<h2>Buenas prácticas al guardar contraseñas</h2>
+<ul>
+<li>Longitud mínima: 8-12 caracteres como piso, y NUNCA limites el máximo (bcrypt ignora más allá de 72 bytes).</li>
+<li>No restrinjas caracteres: "una mayúscula, un número..." son reglas que invitan a contraseñas débiles predecibles. Mejor: larga y única.</li>
+<li>No guardes la contraseña en logs, ni en respuestas de API, ni en mensajes de error.</li>
+<li>Al crear cuenta, no confirmes el email con la contraseña en el correo.</li>
+<li>Nunca respondas el hash de un usuario por un endpoint.</li>
+</ul>
+
+<h2>No revelar qué campo falló en el login</h2>
+<p>Esta es una regla de seguridad de las buenas: en el login, el mensaje debe ser genérico.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Respuestas como "El usuario no existe" o "La contraseña es incorrecta" le dan al atacante información para enumerar usuarios existentes. El mensaje correcto es siempre el mismo: "Credenciales inválidas". Y para resistir ataques de temporización, el server debe hashear igual aunque el usuario no exista (comparar contra un hash fijo).
+</div>
+<pre><code>// Bien: mensaje único y genérico
+res.status(401).json({ error: "Credenciales inválidas" });
+
+// Mal: revela si el usuario existe
+res.status(401).json({ error: "Usuario no encontrado" });
+res.status(401).json({ error: "Contraseña incorrecta" });</code></pre>
+
+<h2>Cómo se ve en la base de datos</h2>
+<p>La tabla de usuarios real se ve así (fijate que nadie puede leer las contraseñas):</p>
+<pre><code>SELECT id, email, password_hash FROM usuarios;
+
+ id |       email       |                          password_hash
+----+-------------------+--------------------------------------------------------------
+  1 | ana@correo.com    | $2b$12$eImiTXuWVxfM37uY4JANjQ==$eG1B4Y5zK7O9vLpQ2wT0xN...
+  2 | carlos@correo.com | $2b$12$lQn5DfA7hG0sH8yU0uF5v==$A1xJ3mN6pR8sT9vW0zY2bC...</code></pre>
+<p>Los dos hash empiezan igual ($2b$12$ = bcrypt, costo 12) pero son completamente distintos, incluso si los usuarios usaron la misma contraseña. Eso es el salt trabajando.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En una empresa real el flujo es:</p>
+<ol>
+<li>El schema tiene una columna <code>password_hash TEXT NOT NULL</code>.</li>
+<li>Al registrarse, el backend hashea y guarda solo el hash.</li>
+<li>Al loguearse, el backend busca por email y usa <code>bcrypt.compare</code>.</li>
+<li>Se añade rate limiting al login (lección 04-05) contra fuerza bruta.</li>
+<li>A veces se usa argon2 en lugar de bcrypt en equipos modernos, con la misma lógica.</li>
+</ol>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Guardar contraseñas en texto plano o encriptadas (reversibles).</li>
+<li>Usar MD5/SHA-256 sin salt para contraseñas.</li>
+<li>Olvidar el await en bcrypt y comparar promesas.</li>
+<li>Responder mensajes distintos por campo en el login.</li>
+<li>Loguear la contraseña o el hash en los logs.</li>
+<li>Meter el hashing dentro de un request sin manejar el costo (bloquea el event loop con bcrypt nativo).</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala bcryptjs en un proyecto Node nuevo.</li>
+<li>Hashea la contraseña "curso-backend-2026" con costo 10 y guarda el hash en una variable.</li>
+<li>Verifica con bcrypt.compare una contraseña correcta y otra incorrecta.</li>
+<li>Hashea la MISMA contraseña dos veces y confirma que los hashes son distintos (por el salt).</li>
+<li>Prueba costos 8, 10 y 12, y mide con console.time cuánto tarda cada uno.</li>
+<li>Escribe una función login que devuelva siempre "Credenciales inválidas" ante cualquier error.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red teaming y reportes de auditoría - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>Red teaming y reportes de auditoría</h1>
+<p class="lead">El pentest busca vulnerabilidades; el red team busca quebrar a la organización entera. Y de nada sirve encontrar un fallo brillante si el reporte no convence al negocio de arreglarlo. Esta lección cierra el módulo con las dos habilidades más profesionales: diseñar un engagement de red team y escribir un reporte de auditoría que se lea, se entienda y se ejecute.</p>
+
+<blockquote>
+El reporte es el producto final del pentest, no un trámite. Un hallazgo sin severidad, evidencia y remediación clara es una opinión; con esos tres elementos es un pedido de trabajo accionable que el cliente puede darle a su equipo de desarrollo.
+</blockquote>
+
+<h2>Red team vs pentest</h2>
+<p>El pentest responde "¿qué puertas están abiertas?"; el red team responde "¿podemos entrar y cuánto tiempo tardamos en notarlo?". La diferencia no es de herramientas sino de objetivo, alcance y mentalidad:</p>
+<table>
+<thead>
+<tr><th>Dimensión</th><th>Pentest</th><th>Red team</th></tr>
+</thead>
+<tbody>
+<tr><td>Objetivo</td><td>Vulnerabilidades técnicas</td><td>Quiebre del objetivo completo (personas, procesos, sistemas)</td></tr>
+<tr><td>Alcance</td><td>Apps y hosts específicos</td><td>Toda la organización (incluye phishing, física, social)</td></tr>
+<tr><td>Conocimiento del equipo azul</td><td>Informado</td><td>Idealmente no informado (para medir detección)</td></tr>
+<tr><td>Entrega</td><td>Reporte de hallazgos</td><td>Reporte + medición de detección y respuesta</td></tr>
+</tbody>
+</table>
+<h3>Las fases de un engagement de red team</h3>
+<p>Un red team sigue la cadena del atacante real (kill chain), pero con reglas: <em>reconocimiento</em> (OSINT ampliado, físico y social), <em>acceso inicial</em> (phishing o explotación), <em>movimiento lateral</em> (dentro de la red, siempre en hosts del alcance), <em>privilege escalation</em> y <em>objetivo final</em> (por ejemplo llegar a la base de datos de producción). Cada fase tiene límites claros: horarios, hosts prohibidos y un canal de comunicación de emergencia con el equipo azul para no provocar daño real.</p>
+
+<h2>La estructura de un reporte de auditoría</h2>
+<p>El reporte profesional tiene una jerarquía que va de lo que el negocio necesita a lo que el técnico necesita. El <strong>resumen ejecutivo</strong> (una página: qué se encontró, riesgo total, estadísticas) va primero porque lo lee dirección; los <strong>hallazgos</strong> detallados van después porque los lee desarrollo. La estructura estándar:</p>
+<ol>
+<li><strong>Resumen ejecutivo</strong>: contexto, alcance, riesgo global, 3-5 hallazgos principales.</li>
+<li><strong>Alcance y metodología</strong>: qué se probó, con qué marco (WSTG) y qué se excluyó.</li>
+<li><strong>Hallazgos por severidad</strong>: cada uno con evidencia, impacto, y remediación.</li>
+<li><strong>Recomendaciones</strong>: plan de remediación priorizado.</li>
+<li><strong>Anexos</strong>: herramientas, IPs y evidencias completas.</li>
+</ol>
+<table>
+<thead>
+<tr><th>Sección</th><th>Audiencia</th><th>Contenido mínimo</th></tr>
+</thead>
+<tbody>
+<tr><td>Resumen ejecutivo</td><td>Dirección</td><td>Riesgo global, hallazgos top, dólar/riesgo</td></tr>
+<tr><td>Hallazgo individual</td><td>Desarrollo</td><td>Severidad, evidencia, impacto, remediación</td></tr>
+<tr><td>Alcance</td><td>Auditoría y legal</td><td>Objetivos probados y exclusiones</td></tr>
+<tr><td>Anexos</td><td>Equipo técnico</td><td>Comandos, capturas, requests completos</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se escribe un hallazgo individual</h3>
+<p>Cada hallazgo se describe en un bloque que cualquier desarrollador pueda ejecutar sin llamarte: nombre y severidad, descripción técnica de una o dos líneas, evidencia reproducible (request y respuesta), impacto (qué pasaría si se explota), y remediación concreta (código o configuración sugerida). El tono es neutral y técnico; no se escribe "el sistema es un desastre" sino "el endpoint /api/users no valida el ID del solicitante, lo que permite IDOR".</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico de reportes: un hallazgo que dice "SQL Injection en la app" sin evidencia, sin severidad, sin request reproducible. Resultado: desarrollo abre el ticket, no puede reproducirlo, lo cierra como "no reproducible" y la vulnerabilidad queda sin arreglar. La corrección es estricta: cada hallazgo lleva request completo, respuesta relevante, vector CVSS calculado y remediación. Si no se puede reproducir, no se reporta como confirmado.
+</div>
+
+<h3>El lenguaje del reporte para cada audiencia</h3>
+<p>El mismo hallazgo se escribe distinto según el lector. Para dirección, el impacto en términos de negocio: "un atacante puede leer los datos de los 40.000 clientes" y el costo estimado de no arreglarlo. Para desarrollo, la evidencia técnica exacta: el request, la respuesta y la línea de código afectada. Para el responsable de infraestructura, la configuración o el puerto que hay que tocar. Un reporte que usa el mismo registro para las tres audiencias se lee a medias por las tres; la separación de niveles es lo que garantiza que cada sección se lea de punta a punta.</p>
+
+<h2>Severidad y CVSS</h2>
+<p>La severidad se calcula con <strong>CVSS v3.1</strong>, el estándar de puntuación: se arma un vector con la métrica de ataque (AV, AC, PR, UI), el impacto (C, I, A) y el contexto (S), y la fórmula produce un número de 0 a 10 que se mapea a severidad. El vector se documenta junto a cada hallazgo porque el número solo no explica nada: "CVSS 7.5" sin vector no se puede auditar.</p>
+<table>
+<thead>
+<tr><th>Puntaje</th><th>Severidad</th><th>Acción esperada del cliente</th></tr>
+</thead>
+<tbody>
+<tr><td>9.0 - 10.0</td><td>Critical</td><td>Corregir de inmediato, ventana de horas</td></tr>
+<tr><td>7.0 - 8.9</td><td>High</td><td>Corregir en la próxima release</td></tr>
+<tr><td>4.0 - 6.9</td><td>Medium</td><td>Planificar en el backlog con dueño</td></tr>
+<tr><td>0.1 - 3.9</td><td>Low</td><td>Mejorar en mantenimiento</td></tr>
+</tbody>
+</table>
+<p>El CVSS es la puerta de entrada, no la palabra final: la explotabilidad real (¿está la app expuesta a internet?), el valor del dato afectado y la probabilidad de ataque ajustan la prioridad. Un CVSS 5 en una API de pagos vale más que un CVSS 7 en un endpoint interno.</p>
+<table>
+<thead>
+<tr><th>Dimensión</th><th>CVSS</th><th>Contexto del cliente</th></tr>
+</thead>
+<tbody>
+<tr><td>Puntaje</td><td>Número fijo calculado</td><td>Qué se puede explotar hoy</td></tr>
+<tr><td>Exposición</td><td>Fija (AV, AC)</td><td>¿Internet, VPN o solo red interna?</td></tr>
+<tr><td>Valor del dato</td><td>No lo mide</td><td>¿Datos de clientes, operativos o internos?</td></tr>
+<tr><td>Prioridad final</td><td>Ordena</td><td>Decide el negocio con contexto</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: escribir el hallazgo final del engagement</h2>
+<p>Del trabajo de las lecciones anteriores (enumeración, WSTG, DAST) sale el hallazgo estrella. El flujo completo del cierre, de la evidencia al reporte, paso a paso:</p>
+<pre><code># 1. Evidencia capturada durante el pentest
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/sqli/?id=1' OR '1'='1" \
+  -o evidencia_sqli.html
+
+# 2. Confirmación manual: la respuesta contiene la tabla de usuarios
+
+# 3. Vector CVSS v3.1 calculado
+#    AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H = 9.8 Critical
+
+# 4. Redacción del hallazgo en el reporte:
+#    TITULO: SQL Injection en el parametro id
+#    SEVERIDAD: Critical (CVSS 9.8)
+#    DESCRIPCION: el parametro id se concatena en la query
+#    EVIDENCIA: request y respuesta adjuntos
+#    IMPACTO: lectura y escritura total de la base
+#    REMEDIACION: parametrizar la consulta (ver leccion 02-05)
+
+# 5. Resumen ejecutivo: 1 SQLi critica, 2 altas, 5 medias
+#    Riesgo global: ALTO - se recomienda parametrizar todas
+#    las consultas y re-test en 30 dias</code></pre>
+<p>El mismo contenido, en dos formatos: el resumen ejecutivo para dirección (riesgo y plan) y el hallazgo detallado para desarrollo (evidencia y remediación). Esa separación de audiencias es lo que hace que un reporte se lea de verdad.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El reporte se va escribiendo durante el engagement</strong>, no al final de memoria. Cada hallazgo confirmado se redacta en el momento, con la evidencia fresca.</li>
+<li><strong>Revisión por un segundo par de ojos</strong>: antes de entregar, otro tester valida que cada hallazgo sea reproducible y que las severidades sean coherentes. Es el control de calidad del informe.</li>
+<li><strong>Resumen ejecutivo en un idioma no técnico</strong>: se evita "parámetro", "payload" y "endpoint"; se habla de "los atacantes pueden leer la base de clientes" con el dato de riesgo en dólares o en clientes afectados.</li>
+<li><strong>Re-test y cierre</strong>: después de la remediación se vuelve a probar solo lo corregido, se adjunta la verificación al informe y se emite la versión final con estado de cierre.</li>
+<li><strong>Confidencialidad</strong>: el reporte se entrega por un canal seguro y se acuerda quién lo recibe. Un informe de pentest en un mail no cifrado o en un Slack compartido es un hallazgo de seguridad en sí mismo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Buscá en la DVWA local un fallo (por ejemplo la SQLi del ejemplo) y capturá la evidencia con un request guardado en un archivo.</li>
+<li>Calculá el vector CVSS v3.1 de tu hallazgo con la calculadora oficial y anotá el puntaje y la severidad.</li>
+<li>Redactá el hallazgo completo en el formato de la lección: título, severidad, descripción, evidencia, impacto y remediación.</li>
+<li>Escribí un resumen ejecutivo de 5 líneas para dirección, sin palabras técnicas, con el riesgo global y el plan de acción.</li>
+<li>Armá la estructura final de carpetas de tu engagement (evidencias, reporte, anexos) y mové tus archivos a donde corresponde.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya cerraste un ciclo completo: del alcance firmado al reporte entregado, con evidencia reproducible y audiencias distintas. Ese cierre es el trabajo real de un analista de seguridad.</p>
+<p class="lesson-end">Siguiente lección: el módulo de APIs, donde el pentesting se aplica a la superficie que hoy concentra la mayoría de los ataques.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

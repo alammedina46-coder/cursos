@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Cursos</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="homeView" class="portal">
+  <header class="portal-header">
+    <h1>Mis Cursos</h1>
+    <p>Biblioteca personal de cursos con progreso guardado automáticamente en este navegador. Elige un curso y continúa donde lo dejaste.</p>
+    <div class="header-actions">
+      <button id="themeToggleBtn" class="theme-toggle" title="Cambiar tema">🌙 Modo oscuro</button>
+      <div class="view-toggle" id="viewToggle">
+        <button class="btn-view-toggle active" id="btnViewGrid" title="Vista en cuadrícula">⌂</button>
+        <button class="btn-view-toggle" id="btnViewList" title="Vista en lista">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mensaje de bienvenida (se muestra solo la primera vez) -->
+  <div id="welcomeMessage" class="welcome-message" style="display:none;">
+    <div class="welcome-content">
+      <span class="welcome-close" id="welcomeClose">✕</span>
+      <h2>🎓 Bienvenido a Open Knowledge</h2>
+      <p>Aquí encontrarás tus cursos organizados por facultad y nivel. Tu progreso se guarda automáticamente en este navegador.</p>
+      <div class="welcome-tips">
+        <p><strong>Tip:</strong> Usa los filtros para buscar por facultad, nivel o estado de publicación. Marca tus cursos favoritos con la estrella ☆.</p>
+        <p><strong>Certificados:</strong> cuando completes todas las lecciones de un curso, aparecerá un badge de 🏆 Certificado disponible en su tarjeta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="courseFilters" class="filters-container"></div>
+  <div id="globalProgress" class="global-progress"></div>
+  <div id="resultsCount" class="results-count"></div>
+  <div id="paginationContainer" class="pagination"></div>
+  <div id="coursesGrid" class="courses-grid"></div>
+  <footer style="padding:16px 32px 32px;color:#6b7690;font-size:0.8rem;">
+    <div class="quick-tips" style="margin-top:12px; border-top:1px solid var(--border); padding-top:12px; font-size:0.78rem; color:var(--text-faint); max-width:700px;">
+      <strong>💡 Recomendaciones de uso:</strong>
+      <ul style="margin:6px 0 0 0; padding-left:16px; line-height:1.5;">
+        <li>Funciona en celular y computadora sin instalar nada.</li>
+        <li>No necesitas cuenta: el progreso se guarda en este navegador.</li>
+        <li>Usa el buscador para encontrar cursos por título o descripción.</li>
+        <li>Marca cursos como favoritos con ☆ para encontrarlos rápido.</li>
+        <li>Si borras el caché del navegador, se perderá tu progreso guardado.</li>
+      </ul>
+    </div>
+    Sugerencia: para un funcionamiento 100% compatible, ejecuta <strong>iniciar.bat</strong> (abre un servidor local). También funciona abriendo este archivo con doble clic.
+  </footer>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<div id="courseView" class="course-view" style="display:none;">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <a href="#" id="backToHome" class="back">← Volver a mis cursos</a>
+      <h2 id="courseName"></h2>
+      <div class="course-progress">
+        <div class="progress-bar"><div class="progress-fill" id="sidebarProgressBar"></div></div>
+        <div id="sidebarProgressLabel" style="margin-top:6px;"></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarLessons"></div>
+  </aside>
+  <div class="main-area">
+    <div class="course-toolbar">
+      <span class="lesson-title" id="toolbarLessonTitle"></span>
+      <button id="markDoneBtn" class="btn-done">Marcar como completada</button>
+    </div>
+    <div class="lesson-frame-wrap">
+      <iframe id="lessonFrame" title="Lección"></iframe>
+      <div class="placeholder" id="lessonPlaceholder">
+        <p>Selecciona una lección en la barra lateral.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="courseDetailModal" class="modal" style="display:none;"></div>
+
+<script src="courses.js"></script>
+<script src="cursos-l0.js"></script>
+<script src="cursos-l1-l4.js"></script>
+<script src="assets/js/components/storage.js"></script>
+<script src="assets/js/components/course-data.js"></script>
+<script src="assets/js/components/course-card.js"></script>
+<script src="assets/js/components/course-grid.js"></script>
+<script src="assets/js/components/lesson-sidebar.js"></script>
+<script src="assets/js/components/progress-ui.js"></script>
+<script src="assets/js/components/lesson-player.js"></script>
+<script src="assets/js/components/course-filters.js"></script>
+<script src="assets/js/components/course-detail.js"></script>
+<script src="assets/js/components/app.js"></script>
+</body>
+</html>

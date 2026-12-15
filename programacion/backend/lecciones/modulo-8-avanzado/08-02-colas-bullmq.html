@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colas de trabajos con BullMQ - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Colas de trabajos con BullMQ</h1>
+<p class="lead">Enviar un email de confirmación, generar un PDF, procesar una imagen o recalcular un reporte son tareas que pueden tardar segundos. Si las haces dentro del request, tus usuarios esperan congelados en la pantalla y, peor, si el proceso muere, el trabajo se pierde. En esta lección vas a aprender el patrón de las colas de trabajos con BullMQ para mover todo lo pesado a segundo plano.</p>
+
+<h2>¿Qué son las colas de trabajo?</h2>
+<p>Una <strong>cola de trabajos</strong> (job queue) es un sistema donde tu API <em>encola</em> una tarea y un <em>worker</em> (proceso separado) la procesa cuando puede. El request responde al instante con "recibido", y el trabajo pesado ocurre en segundo plano.</p>
+<blockquote>
+  <p><strong>Job queue</strong>: patrón de arquitectura donde las tareas costosas o lentas se registran en una cola y son procesadas de forma asíncrona por uno o más workers, desacoplando la petición de su procesamiento.</p>
+</blockquote>
+<p>Casos reales:</p>
+<ul>
+  <li>Enviar emails (confirmación, reset de contraseña, newsletters).</li>
+  <li>Generar PDFs o imágenes.</li>
+  <li>Procesar pagos o facturas.</li>
+  <li>Recalcular agregaciones o sincronizar con APIs externas.</li>
+  <li>Enviar notificaciones push en masa.</li>
+</ul>
+
+<h2>Por qué no hacer tareas pesadas en el request</h2>
+<p>Node.js es de un solo hilo de eventos. Mientras tu handler ejecuta algo pesado (esperar a un servicio de email, escribir un PDF de 50 MB), ese hilo está bloqueado y <strong>todo el servidor</strong> deja de atender a otros usuarios.</p>
+<pre><code>// MAL: trabajo pesado dentro del request
+app.post("/registro", async (req, res) =&gt; {
+  const usuario = await crearUsuario(req.body);
+
+  // Esto tarda 5 segundos y BLOQUEA el servidor entero
+  await enviarEmailDeConfirmacion(usuario.email);
+
+  res.status(201).json({ ok: true });
+  // El usuario esperó 5 segundos congelado
+});</code></pre>
+<pre><code>// BIEN: encolamos y respondemos al instante
+app.post("/registro", async (req, res) =&gt; {
+  const usuario = await crearUsuario(req.body);
+
+  // Encolamos el trabajo: el request ya termina aquí
+  await emailQueue.add("enviarConfirmacion", {
+    email: usuario.email,
+    nombre: usuario.nombre
+  });
+
+  res.status(201).json({ ok: true, pendiente: true });
+  // El usuario recibe respuesta en milisegundos
+});</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Hacer tareas lentas dentro de un request no solo molesta al usuario: si el proceso del servidor se reinicia a mitad de la tarea (deploy, crash), la tarea se pierde y nadie se entera. Con una cola, el trabajo sobrevive y se reintenta.</div>
+
+<h2>BullMQ: colas construidas sobre Redis</h2>
+<p><strong>BullMQ</strong> es la librería de colas más usada en el ecosistema Node para producción. Usa Redis para almacenar los trabajos, y de ahí saca su poder: persistencia, reintentos, prioridades, retrasos programados y soporte para múltiples instancias.</p>
+<pre><code>npm install bullmq</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Necesitas Redis corriendo (lo viste en la lección de caché). BullMQ no es otra base de datos: es una capa de lógica sobre las estructuras de listas y sorted sets de Redis.</div>
+
+<h2>Crear un worker y encolar un job</h2>
+<p>El flujo completo tiene dos piezas: la <strong>cola</strong> (dónde se registran los trabajos) y el <strong>worker</strong> (quién los procesa). Suelen vivir en procesos o archivos separados.</p>
+<pre><code>// queues/emailQueue.js
+const { Queue } = require("bullmq");
+const redisConnection = {
+  connection: { host: "localhost", port: 6379 }
+};
+
+// La cola "email"
+const emailQueue = new Queue("email", redisConnection);
+
+module.exports = emailQueue;</code></pre>
+<pre><code>// workers/emailWorker.js
+// Proceso separado: se ejecuta con `node workers/emailWorker.js`
+const { Worker } = require("bullmq");
+const { enviarEmail } = require("../services/mailer");
+
+const worker = new Worker("email", async (job) =&gt; {
+  if (job.name === "enviarConfirmacion") {
+    const { email, nombre } = job.data;
+    console.log(`Enviando confirmación a ${email}`);
+    await enviarEmail({
+      to: email,
+      subject: "Bienvenido",
+      html: `Hola ${nombre}, confirma tu cuenta aquí...`
+    });
+  }
+}, {
+  connection: { host: "localhost", port: 6379 },
+  concurrency: 5   // procesa 5 trabajos a la vez
+});
+
+worker.on("completed", (job) =&gt;
+  console.log(`Trabajo ${job.id} completado`));
+worker.on("failed", (job, err) =&gt;
+  console.error(`Trabajo ${job.id} falló:`, err.message));
+
+console.log("Worker de email escuchando...");</code></pre>
+<pre><code>// En el handler, ahora encolamos:
+const emailQueue = require("../queues/emailQueue");
+
+app.post("/registro", async (req, res) =&gt; {
+  const usuario = await crearUsuario(req.body);
+
+  await emailQueue.add("enviarConfirmacion", {
+    email: usuario.email,
+    nombre: usuario.nombre
+  }, {
+    attempts: 3,               // reintentos si falla
+    backoff: { type: "exponential", delay: 2000 },
+    removeOnComplete: true
+  });
+
+  res.status(201).json({ ok: true });
+});</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> El worker debe correr en su propio proceso (o servicio). Si solo levantas la API, los trabajos se encolarán pero nadie los procesará. En una PaaS, crea un segundo servicio para el worker; con docker-compose, un segundo contenedor.</div>
+
+<h2>Reintentos y manejo de fallos</h2>
+<p>Los servicios externos fallan: el servidor de email está caído, la API de pagos tardó, la red se cortó. BullMQ reintenta automáticamente según la configuración del job:</p>
+<ul>
+  <li><code>attempts</code>: cuántas veces intenta el job antes de marcarlo como fallido.</li>
+  <li><code>backoff</code>: cuánto esperar entre intentos (fijo o exponencial).</li>
+  <li><code>job.data</code>: los datos que necesita el worker para procesar.</li>
+  <li>Un job fallido queda registrado y puedes re-encolarlo a mano.</li>
+</ul>
+<pre><code>// Opciones típicas para un job de email
+await emailQueue.add("enviarConfirmacion", data, {
+  attempts: 5,
+  backoff: { type: "exponential", delay: 3000 },
+  priority: 10          // menor número = mayor prioridad
+});
+
+// Si el job falla definitivamente, puedes escucharlo y avisar:
+worker.on("failed", async (job) =&gt; {
+  console.error(`Job ${job.id} falló definitivamente`);
+  // Registrar en un log o notificar al equipo
+});</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Si un job falla todos los intentos y nadie lo revisa, el fallo queda enterrado en Redis. En equipos serios se monitorea la cola (Bull Board o dashboards) y se alerta cuando hay trabajos fallidos o en "stalled" para no perder pedidos, pagos o confirmaciones.</div>
+
+<h2>Ejemplos reales completos</h2>
+<h3>1. Generar un PDF bajo demanda</h3>
+<pre><code>// queues/reportQueue.js
+const { Queue } = require("bullmq");
+const reportQueue = new Queue("reportes", {
+  connection: { host: "localhost", port: 6379 }
+});
+
+app.get("/reportes/factura/:id", async (req, res) =&gt; {
+  // Encolamos y respondemos con un ID de estado
+  const job = await reportQueue.add("generarFactura", {
+    facturaId: req.params.id,
+    userId: req.user.id
+  });
+
+  // El frontend consulta GET /reportes/estado/:jobId hasta que esté listo
+  res.json({ jobId: job.id, estado: "pendiente" });
+});</code></pre>
+<h3>2. Procesar imágenes subidas</h3>
+<pre><code>// workers/imageWorker.js
+const { Worker } = require("bullmq");
+const sharp = require("sharp");
+
+const worker = new Worker("imagenes", async (job) =&gt; {
+  const { rutaOriginal } = job.data;
+
+  await sharp(rutaOriginal)
+    .resize(400, 400, { fit: "cover" })
+    .toFile(rutaOriginal.replace("original", "thumb"));
+
+  console.log(`Miniatura lista para ${rutaOriginal}`);
+}, {
+  connection: { host: "localhost", port: 6379 }
+});</code></pre>
+
+<h2>Monitoring básico</h2>
+<p>BullMQ expone métodos para conocer el estado de la cola, que puedes usar en un endpoint o en un panel de administración:</p>
+<pre><code>// Un endpoint solo para administradores
+app.get("/admin/colas/estado", async (req, res) =&gt; {
+  const estado = {
+    waiting: await emailQueue.getWaitingCount(),
+    active: await emailQueue.getActiveCount(),
+    delayed: await emailQueue.getDelayedCount(),
+    completed: await emailQueue.getCompletedCount(),
+    failed: await emailQueue.getFailedCount()
+  };
+  res.json(estado);
+});</code></pre>
+<table>
+  <tr>
+    <th>Estado</th>
+    <th>Significado</th>
+  </tr>
+  <tr>
+    <td>waiting</td>
+    <td>Encolados, esperando un worker libre</td>
+  </tr>
+  <tr>
+    <td>active</td>
+    <td>Siendo procesados ahora mismo</td>
+  </tr>
+  <tr>
+    <td>delayed</td>
+    <td>Programados para el futuro (backoff o delay)</td>
+  </tr>
+  <tr>
+    <td>completed</td>
+    <td>Terminados correctamente</td>
+  </tr>
+  <tr>
+    <td>failed</td>
+    <td>Fallaron tras todos los intentos</td>
+  </tr>
+</table>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Instala <code>bullmq</code> y asegúrate de que Redis está corriendo.</li>
+  <li>Crea <code>queues/emailQueue.js</code> con una cola llamada <code>"email"</code>.</li>
+  <li>Crea <code>workers/emailWorker.js</code> que procese el job <code>enviarConfirmacion</code> y lo ejecutes en una terminal aparte.</li>
+  <li>Agrega el endpoint <code>POST /registro</code> que crea el usuario y encola el email.</li>
+  <li>Configura <code>attempts: 3</code> con backoff exponencial y haz que el worker falle una vez a propósito para ver el reintento.</li>
+  <li>Agrega un endpoint de estado que muestre los conteos de la cola y verifica que los trabajos completados crecen.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

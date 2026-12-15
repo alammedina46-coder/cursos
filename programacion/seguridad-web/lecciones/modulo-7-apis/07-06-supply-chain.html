@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply chain y dependencias - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>Supply chain y dependencias</h1>
+<p class="lead">Tu aplicación probablemente tiene más código de terceros que código propio. Cada librería de npm o PyPI es un eslabón de la cadena de suministro, y los ataques a esa cadena crecieron con el ecosistema de paquetes. Esta lección explica los ataques a dependencias (typosquatting, package hijacking), las defensas concretas (SBOM, firma de paquetes, lockfiles, verificación de integridad) y cómo auditar la cadena de tu proyecto.</p>
+
+<blockquote>
+Cuando instalás una librería, estás ejecutando el código de alguien más en tu pipeline. La cadena de suministro de software es el conjunto de decisiones que tomás sobre ese código: de quién lo bajás, cómo verificás que no fue manipulado, y cómo lo mantenés al día sin romper tu app.
+</blockquote>
+
+<h2>Los ataques a las dependencias</h2>
+<p>Tres familias de ataque dominan la escena. <strong>Typosquatting</strong>: publicar un paquete con un nombre casi idéntico al popular (<code>requests</code> vs <code>request-s</code>, <code>lodash</code> vs <code>lodashs</code>) para que un typo de tu equipo instale malware. <strong>Package hijacking</strong>: el autor de un paquete legítimo pierde su cuenta (o el paquete queda sin mantenimiento) y un atacante publica una versión maliciosa del mismo nombre. <strong>Dependencias transitivas envenenadas</strong>: el malware se mete en una librería secundaria que tu dependencia directa trae, así que no lo ves en tu lista principal.</p>
+<table>
+<thead>
+<tr><th>Ataque</th><th>Cómo entra</th><th>Señal típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Typosquatting</td><td>Nombre parecido al real</td><td>Paquete con muy pocas descargas y nombre sospechoso</td></tr>
+<tr><td>Package hijacking</td><td>Cuenta de autor comprometida</td><td>Versión nueva con cambios de golpe</td></tr>
+<tr><td>Transitiva envenenada</td><td>Librería secundaria</td><td>Malware en una dependencia de dependencia</td></tr>
+<tr><td>Dependency confusion</td><td>Version privada colisiona con publica</td><td>Resuelve a un paquete publico con mismo nombre</td></tr>
+</tbody>
+</table>
+
+<h3>Dependency confusion y el nombre que no es tuyo</h3>
+<p>El <strong>dependency confusion</strong> es elegante y silencioso: si tu app usa un paquete interno llamado <code>app-internal-utils</code> que solo existe en tu registro privado, un atacante publica <code>app-internal-utils</code> en el registro público. En la próxima instalación, tu gestor de paquetes puede resolver al público (que suele tener prioridad) y ejecutar el código del atacante en tu build. La defensa: fijar el registro y el nombre de cada paquete, y verificar que ningún nombre interno exista en el registro público.</p>
+
+<h2>SBOM: el inventario de la cadena</h2>
+<p>Un <strong>SBOM</strong> (Software Bill of Materials) es la lista completa de componentes, versiones y licencias que componen tu software, incluida la cadena transitiva. No es una defensa activa: es la base de todas las demás. Con el SBOM sabés qué tenés, y con qué actualizarlo cuando sale un CVE. Se genera con herramientas de tu ecosistema y se guarda junto al artefacto que construís:</p>
+<pre><code># Generar un SBOM de un proyecto Node
+npx @cyclonedx/cyclonedx-npm --output-file sbom.json
+
+# Generar un SBOM de un proyecto Python
+pip install cyclonedx-bom
+cyclonedx-py requirements.txt -o sbom.json
+
+# Auditar dependencias contra vulnerabilidades
+npm audit --json
+pip-audit
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un SBOM que se genera una vez y se olvida no sirve de nada. Su valor aparece cuando se integra al pipeline: se regenera en cada release, se compara contra el anterior para detectar cambios, y se consulta cuando un CVE nuevo toca una librería que usás. El SBOM es un documento vivo, no un archivo decorativo en una carpeta de docs.
+</div>
+
+<h3>El SBOM como respuesta rápida a un CVE</h3>
+<p>El momento donde el SBOM demuestra su valor es cuando sale un CVE crítico en una librería popular: el equipo pregunta "¿la usamos?" y la respuesta sale del SBOM en minutos. Se busca la librería en el SBOM del release, se ve la versión exacta y si la versión corregida ya existe en el registro; si la librería no está, se cierra la consulta sin drama. Sin SBOM, esa misma pregunta dispara una búsqueda manual en veinte repositorios y nadie duerme tranquilo. Por eso se exige en las auditorías y en la relación con proveedores: es el inventario que permite responder con datos, no con corazonadas.</p>
+
+<h2>Firma de paquetes y verificación de integridad</h2>
+<p>La verificación de integridad asegura que el paquete que descargaste es exactamente el que publicó el autor, sin manipulación en el camino. Se apoya en tres piezas: <strong>lockfiles</strong> (fijan versiones exactas y hashes de cada dependencia, para que el build sea reproducible), <strong>checksums</strong> (cada paquete trae su hash; el gestor lo verifica al instalar) y <strong>firmas</strong> (el autor firma el paquete con su clave, y el gestor la verifica contra la clave pública registrada). Los lockfiles en concreto:</p>
+<pre><code># package-lock.json (npm): fija version y hash por paquete
+# "node_modules/express": {
+#   "version": "4.18.2",
+#   "resolved": "https://registry.npmjs.org/express/-/express-4.18.2.tgz",
+#   "integrity": "sha512-...hash sha512..."
+# }
+
+# Verificar integridad al instalar
+npm ci        # instala exactamente lo del lockfile
+pip install --require-hashes -r requirements.txt
+</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: borrar el lockfile "porque da conflictos" o usar <code>npm install</code> en cada entorno en vez de <code>npm ci</code>. Resultado: cada máquina resuelve versiones distintas, los hashes no se verifican y una dependencia envenenada entra igual en producción. La corrección: el lockfile es un artefacto de seguridad, se commitea, se usa <code>npm ci</code> (o <code>pip install --require-hashes</code>) en los entornos, y las actualizaciones de dependencias pasan por revisión, no por un install a ciegas.
+</div>
+
+<h2>npm y pip: las buenas prácticas de cada ecosistema</h2>
+<p>En <strong>npm</strong>: lockfile commiteado, <code>npm audit</code> en el CI con umbral de severidad, nombre de paquete verificado contra el registro público (dependency confusion), y scope propio (<code>@tuorga/paquete</code>) para paquetes internos. En <strong>pip</strong>: <code>requirements.txt</code> con versiones exactas o un lockfile (pip-tools/uv), <code>pip-audit</code> en el CI, y para paquetes internos un índice privado exclusivo. En ambos: nunca instalar paquetes de fuentes ad-hoc (<code>pip install http://.../malo.whl</code>), y revisar el código de las dependencias críticas con poco mantenimiento.</p>
+<table>
+<thead>
+<tr><th>Control</th><th>npm</th><th>pip</th></tr>
+</thead>
+<tbody>
+<tr><td>Reproducibilidad</td><td>package-lock.json + npm ci</td><td>requirements.txt fijo / lockfile</td></tr>
+<tr><td>Auditoría</td><td>npm audit</td><td>pip-audit</td></tr>
+<tr><td>Integridad</td><td>integrity en el lockfile</td><td>--require-hashes</td></tr>
+<tr><td>Dependency confusion</td><td>Verificar nombre en registry</td><td>Índice privado exclusivo</td></tr>
+<tr><td>SBOM</td><td>@cyclonedx/cyclonedx-npm</td><td>cyclonedx-py</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: auditar y blindar la cadena de un proyecto Node</h2>
+<p>El flujo de punta a punta para auditar la cadena de suministro de un proyecto Node local y dejarlo con los controles de la lección:</p>
+<pre><code># 1. Inventario y verificación del lockfile
+test -f package-lock.json && echo "lockfile presente"
+npm ci          # instalar exactamente lo fijado
+
+# 2. Auditoría de vulnerabilidades con umbral
+npm audit --audit-level=high
+
+# 3. Detectar typosquatting/dependency confusion:
+#    comparar los nombres instalados contra el registry
+npm ls --all | grep -i "^npm@"   # ejemplo: verificar nombres
+
+# 4. Verificar que los paquetes internos no existan publicos
+curl -s https://registry.npmjs.org/tu-paquete-interno
+#    si responde 200 -> colision con nombre publico
+
+# 5. Generar el SBOM del build
+npx @cyclonedx/cyclonedx-npm --output-file sbom.json
+
+# 6. Fijar el CI: audit + sbom en cada release
+#    npm ci && npm audit --audit-level=high
+#    y regenerar sbom.json como artefacto</code></pre>
+<p>Con esos pasos, la cadena queda con tres capas: reproducibilidad (lockfile), conocimiento (SBOM) y verificación (audit + integridad). La auditoría periódica convierte el paso 2 y el 3 en rutina del pipeline.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El SBOM se exige y se consume</strong>: los equipos de seguridad piden el SBOM de cada release y lo usan para responder rápido cuando sale un CVE ("¿usamos esa librería?" se responde en minutos, no en días).</li>
+<li><strong>Actualizaciones incrementales con revisión</strong>: las dependencias se actualizan de a poco, con el diff revisado, no con un "update all" que puede meter un paquete envenenado entre 200 cambios.</li>
+<li><strong>Se vigila el mantenimiento</strong>: las librerías con un solo mantainer o sin releases en años son un riesgo de hijacking; se evalúa forkear, congelar con revisión o cambiar de dependencia.</li>
+<li><strong>El registro privado está aislado</strong>: los paquetes internos viven en un registro/índice exclusivo y el gestor no cae al público para esos nombres, cerrando el dependency confusion.</li>
+<li><strong>La cadena se audita como parte del pentest</strong>: en el engagement se revisan lockfiles, se corre el audit y se cruza el SBOM con la versión desplegada; una dependencia vulnerable en producción es un hallazgo con severidad real.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un proyecto Node mínimo con <code>npm init -y</code> e instalá una librería conocida con una versión vieja.</li>
+<li>Corré <code>npm audit</code> y registrá los hallazgos con su severidad y la versión corregida.</li>
+<li>Generá el lockfile con <code>npm install</code>, revisá el campo <code>integrity</code> de una dependencia y explicá qué verifica.</li>
+<li>Generá el SBOM de tu proyecto con <code>@cyclonedx/cyclonedx-npm</code> y anotá cuántos componentes lista.</li>
+<li>Simulá un dependency confusion: buscá en el registro público el nombre de un paquete interno que uses (o uno inventado) y registrá si existe y qué riesgo representa.</li>
+</ol>
+<p>Si completaste los 5 pasos, auditaste una cadena de suministro completa: audit, lockfile, integridad y SBOM, con criterio para distinguir el riesgo real del teórico.</p>
+<p class="lesson-end">Siguiente lección: el módulo de cloud y DevSecOps, donde la cadena de suministro se cruza con la infraestructura.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 1 · Página personal estática - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 1 · Página personal estática</h1>
+<p class="lead">Tu portafolio empieza con tu propia página. Con solo HTML, CSS y un poco de JavaScript vas a construir tu carta de presentación: hero con tu nombre, sobre mí, proyectos y contacto. Es el proyecto ideal para tener algo publicado y visible mientras el resto del curso avanza.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a crear una <strong>página personal estática</strong> de una sola página (single page) y publicarla en <strong>GitHub Pages</strong>. Este proyecto demuestra que dominas los fundamentos reales del frontend: HTML semántico, CSS con Flexbox y Grid, interacción con el DOM y diseño responsive mobile-first.</p>
+<p>Usa aquí las lecciones del Módulo 1: HTML semántico y accesibilidad, CSS (selectores, cascada y especificidad), Flexbox y Grid, JavaScript en el navegador, y Responsive design. También aplica Git y GitHub del Módulo 0.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Sección hero con tu nombre, un título corto y un llamado a la acción.</li>
+<li>Sección "Sobre mí" con un texto breve y tus intereses.</li>
+<li>Sección "Proyectos" con al menos tres tarjetas (una por proyecto del curso).</li>
+<li>Sección "Contacto" con tus redes y correo.</li>
+<li>Navegación fija en la parte superior con desplazamiento suave a cada sección.</li>
+<li>Diseño responsive: se ve bien en celular, tablet y escritorio.</li>
+<li>Un toque de JavaScript: menú móvil o año dinámico en el pie.</li>
+<li>Deploy publicado con GitHub Pages.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Crea la carpeta y los archivos base</h3>
+<p>Al ser un proyecto puro, puedes crearlo a mano: una carpeta <code>mi-portafolio</code> con tres archivos: <code>index.html</code>, <code>style.css</code> y <code>script.js</code>.</p>
+<div class="callout tip"><strong class="tag">Tip</strong> En el resto del curso usaremos Vite. Si quieres practicarlo desde ahora, crea la app con <code>npm create vite@latest mi-portafolio</code>, elige la plantilla Vanilla y JavaScript, y luego reemplaza los archivos de la raíz con los de este proyecto. Sin bundler tu página también funciona, pero Vite te da un servidor de desarrollo.</div>
+
+<h3>2. Estructura de <code>index.html</code></h3>
+<p>Crea la estructura semántica con <code>header</code>, <code>main</code>, <code>section</code> y <code>footer</code>:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Tu Nombre · Desarrolladora Frontend&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="navbar"&gt;
+    &lt;a href="#inicio"&gt;Inicio&lt;/a&gt;
+    &lt;a href="#sobre-mi"&gt;Sobre mí&lt;/a&gt;
+    &lt;a href="#proyectos"&gt;Proyectos&lt;/a&gt;
+    &lt;a href="#contacto"&gt;Contacto&lt;/a&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="inicio" class="hero"&gt;
+      &lt;h1&gt;Hola, soy Tu Nombre&lt;/h1&gt;
+      &lt;p&gt;Desarrolladora frontend que convierte ideas en interfaces claras y rápidas.&lt;/p&gt;
+      &lt;a class="boton" href="#proyectos"&gt;Ver mis proyectos&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section id="sobre-mi" class="seccion"&gt;
+      &lt;h2&gt;Sobre mí&lt;/h2&gt;
+      &lt;p&gt;Un párrafo breve sobre tu camino, tu stack favorito y lo que buscas.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="proyectos" class="seccion"&gt;
+      &lt;h2&gt;Proyectos&lt;/h2&gt;
+      &lt;div class="tarjetas"&gt;
+        &lt;article class="tarjeta"&gt;&lt;h3&gt;Página personal&lt;/h3&gt;&lt;p&gt;Este sitio, hecho con HTML, CSS y JS puro.&lt;/p&gt;&lt;/article&gt;
+        &lt;article class="tarjeta"&gt;&lt;h3&gt;App de tareas&lt;/h3&gt;&lt;p&gt;CRUD con React y localStorage.&lt;/p&gt;&lt;/article&gt;
+        &lt;article class="tarjeta"&gt;&lt;h3&gt;Landing page&lt;/h3&gt;&lt;p&gt;Responsive con Tailwind CSS.&lt;/p&gt;&lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contacto" class="seccion"&gt;
+      &lt;h2&gt;Contacto&lt;/h2&gt;
+      &lt;p&gt;Escríbeme a correo@ejemplo.com o búscame en LinkedIn.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p id="anio"&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>3. Estilos con <code>style.css</code></h3>
+<p>Usa variables CSS para los colores, Flexbox para el hero y Grid responsive para las tarjetas:</p>
+<pre><code>:root {
+  --color-primario: #2563eb;
+  --color-texto: #1e293b;
+  --color-fondo: #f8fafc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.seccion { max-width: 900px; margin: 0 auto; padding: 3rem 1rem; }
+
+.boton {
+  background: var(--color-primario);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .navbar { flex-direction: column; align-items: center; }
+}</code></pre>
+
+<h3>4. Interacción con <code>script.js</code></h3>
+<p>Agrega desplazamiento suave y el año dinámico del pie de página:</p>
+<pre><code>document.getElementById("anio").textContent =
+  "© " + new Date().getFullYear() + " Tu Nombre";
+
+document.querySelectorAll(".navbar a").forEach((enlace) =&gt; {
+  enlace.addEventListener("click", (evento) =&gt; {
+    const destino = document.querySelector(enlace.getAttribute("href"));
+    if (destino) {
+      evento.preventDefault();
+      destino.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});</code></pre>
+
+<h3>5. Deploy con GitHub Pages</h3>
+<p>Sube el proyecto a GitHub y activa Pages desde las opciones del repositorio:</p>
+<pre><code>git init
+git add .
+git commit -m "Página personal estática"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/mi-portafolio.git
+git push -u origin main</code></pre>
+<p>Luego, en GitHub: <strong>Settings → Pages → Source: Deploy from a branch → main → / (root) → Save</strong>. En unos segundos tu sitio estará en <code>https://TU_USUARIO.github.io/mi-portafolio</code>.</p>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Usa siempre rutas relativas (<code>style.css</code>, <code>script.js</code>) en los enlaces. Si usaras rutas absolutas como <code>/style.css</code>, tu página se romperá en GitHub Pages cuando el proyecto no esté en la raíz del dominio.</div>
+
+<h2>Verificación</h2>
+<ul>
+<li>La página se abre desde <code>index.html</code> sin errores en la consola.</li>
+<li>El hero, sobre mí, proyectos y contacto aparecen en pantalla.</li>
+<li>Al hacer clic en la navegación, la página se desplaza suavemente a cada sección.</li>
+<li>Al achicar la ventana, las tarjetas se reacomodan y la navegación cambia de disposición.</li>
+<li>El pie muestra el año actual automáticamente.</li>
+<li>La URL de GitHub Pages carga la página publicada.</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Modo oscuro con <code>prefers-color-scheme</code>.</li>
+<li>Animaciones al hacer scroll con IntersectionObserver.</li>
+<li>Formulario de contacto (aunque el envío real llegue en los proyectos con backend).</li>
+<li>Escribir un README.md para el repositorio desde el inicio.</li>
+<li>Añadir Open Graph para que la página se vea bien al compartirla.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>HTML semántico con <code>header</code>, <code>main</code>, <code>section</code> y <code>footer</code>.</li>
+<li>CSS con variables, Flexbox y Grid.</li>
+<li>Diseño responsive verificado en tres tamaños de pantalla.</li>
+<li>Al menos una interacción con JavaScript.</li>
+<li>Repositorio en GitHub con commits claros.</li>
+<li>Sitio publicado y visible en GitHub Pages.</li>
+<li>Link del sitio publicado en tu perfil y en la sección contacto.</li>
+</ol>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Este proyecto es el "roof" de tu portafolio: cada proyecto que termines en el curso debe enlazarse aquí. Mantenlo actualizado al terminar cada una de las próximas seis lecciones.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

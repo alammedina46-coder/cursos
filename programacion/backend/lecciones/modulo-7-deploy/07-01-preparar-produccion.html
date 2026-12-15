@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparar la app para producción - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 7 · Deploy y producción</span>
+</header>
+<main class="lesson-content">
+<h1>Preparar la app para producción</h1>
+<p class="lead">Hasta ahora tu aplicación funciona en tu computadora, con tu base de datos local y mirando la consola. Pero un backend real debe vivir en un servidor, correr 24/7, ser usado por cientos o miles de personas y no colapsar. En esta lección aprenderás a transformar un proyecto "que funciona en mi máquina" en una aplicación lista para producción.</p>
+
+<h2>¿Qué significa "estar en producción"?</h2>
+<p>Cuando desarrollas, ejecutas tu código con <code>npm run dev</code> y todo vive en tu computadora. Eso se llama <strong>entorno de desarrollo</strong> (o <em>dev</em>). Cuando tu aplicación queda disponible para usuarios reales, se dice que está en <strong>producción</strong> (o <em>prod</em>).</p>
+<blockquote>
+  <p><strong>Producción</strong> es el conjunto de condiciones bajo las cuales un software queda disponible para sus usuarios finales: servidores reales, datos reales, tráfico real y consecuencias reales de cada error.</p>
+</blockquote>
+<p>Las diferencias entre desarrollo y producción son grandes y no se reducen a "apagar los mensajes de debug":</p>
+<table>
+  <tr>
+    <th>Aspecto</th>
+    <th>Desarrollo</th>
+    <th>Producción</th>
+  </tr>
+  <tr>
+    <td>Datos</td>
+    <td>Base de datos local, datos de prueba</td>
+    <td>Base de datos en la nube con datos reales</td>
+  </tr>
+  <tr>
+    <td>Errores</td>
+    <td>Detalle completo en consola, stack traces</td>
+    <td>Respuestas genéricas, errores logueados con detalle</td>
+  </tr>
+  <tr>
+    <td>CORS</td>
+    <td>Suele estar abierto a todo</td>
+    <td>Restringido al dominio exacto de tu frontend</td>
+  </tr>
+  <tr>
+    <td>Secretos</td>
+    <td>En archivos .env locales</td>
+    <td>En variables de entorno del servidor</td>
+  </tr>
+  <tr>
+    <td>Puerto</td>
+    <td>Fijo (3000, 4000)</td>
+    <td>Asignado dinámicamente por la plataforma</td>
+  </tr>
+  <tr>
+    <td>Reinicios</td>
+    <td>Los haces tú a mano</td>
+    <td>Los maneja el orquestador / process manager</td>
+  </tr>
+</table>
+
+<h2>NODE_ENV: el interruptor más importante</h2>
+<p><code>NODE_ENV</code> es una variable de entorno que le dice a Node.js (y a muchas librerías) en qué modo corre la app. Los valores típicos son <code>development</code> y <code>production</code>. Muchas librerías cambian su comportamiento según este valor: Express activa el caché de plantillas, dotenv evita sobreescribir variables, las librerías de logging imprimen más o menos.</p>
+<pre><code>// En el servidor, la plataforma suele setearla automáticamente.
+// Localmente puedes hacerlo así en PowerShell:
+//   $env:NODE_ENV="production"; npm start
+// En bash/Linux sería:
+//   NODE_ENV=production npm start</code></pre>
+<p>En tu código debes leerla siempre a través de variables de entorno, nunca escribiendo a mano:</p>
+<pre><code>const NODE_ENV = process.env.NODE_ENV || "development";
+
+if (NODE_ENV === "production") {
+  console.log("Modo producción: logs compactos y respuestas genéricas");
+} else {
+  console.log("Modo desarrollo: aquí sí imprimimos todo");
+}</code></pre>
+
+<h3>Configuración centralizada</h3>
+<p>Un buen hábito es tener un solo archivo de configuración que todos los módulos usen, en lugar de leer <code>process.env</code> por todo el proyecto:</p>
+<pre><code>// config/index.js
+require("dotenv").config(); // carga el archivo .env en desarrollo
+
+const config = {
+  env: process.env.NODE_ENV || "development",
+  port: process.env.PORT || 3000,
+  dbUrl: process.env.DATABASE_URL,
+  jwtSecret: process.env.JWT_SECRET,
+  clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
+  isProduction: () =&gt; process.env.NODE_ENV === "production"
+};
+
+module.exports = config;
+
+// server.js
+const config = require("./config");
+app.listen(config.port, () =&gt; {
+  console.log(`API escuchando en el puerto ${config.port} [${config.env}]`);
+});</code></pre>
+
+<h2>El puerto: nunca lo fijes a mano en producción</h2>
+<p>En tu máquina usas <code>app.listen(3000)</code> y listo. Pero las plataformas de hosting (Render, Railway, Heroku, Vercel) asignan un puerto dinámico a tu app y te lo pasan con la variable de entorno <code>PORT</code>. Si tu código escucha en el 3000 fijo, la plataforma no podrá enrutar el tráfico y tu app no responderá.</p>
+<pre><code>// server.js
+const config = require("./config");
+
+app.listen(config.port, () =&gt; {
+  console.log(`Servidor listo en http://localhost:${config.port}`);
+});</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> La línea <code>const port = process.env.PORT || 3000</code> resuelve ambos mundos: en tu máquina usa 3000 (porque no existe la variable) y en el servidor usa el puerto que la plataforma le asigne.</div>
+
+<h2>Scripts de package.json para producción</h2>
+<p>En lugar de que la plataforma adivine cómo correr tu app, defines scripts claros en <code>package.json</code>. El script <code>start</code> es el que las plataformas ejecutan por defecto y debe ser el comando de producción, NO <code>dev</code>.</p>
+<pre><code>{
+  "name": "mi-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "build": "echo \"Sin build necesario\" && exit 0"
+  },
+  "engines": {
+    "node": "&gt;=20"
+  }
+}</code></pre>
+<ul>
+  <li><code>dev</code>: para tu máquina, con recarga automática.</li>
+  <li><code>start</code>: el comando de producción; ejecuta el código final sin watchers.</li>
+  <li><code>build</code>: muchas plataformas lo llaman antes de arrancar. Si tu app es JavaScript puro (sin TypeScript ni bundler), puede ser un no-op. Si usas TypeScript, aquí compilas a <code>dist/</code>.</li>
+  <li><code>engines.node</code>: le avisa a la plataforma qué versión de Node necesita.</li>
+</ul>
+
+<h3>Si usas TypeScript</h3>
+<pre><code>{
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js"
+  }
+}</code></pre>
+
+<h2>Logs: qué imprimir y qué no</h2>
+<p>En producción los logs son tu única ventana a lo que pasa en el servidor. Cuando algo falla a las 3 a.m., vas a leer los logs para entender por qué. Vale la pena hacerlo bien:</p>
+<ul>
+  <li>Loguea eventos importantes: arranque del servidor, conexión a la BD, errores no esperados.</li>
+  <li><strong>Nunca</strong> loguees contraseñas, tokens o datos personales.</li>
+  <li>En desarrollo puedes imprimir detalles; en producción deja logs concisos pero completos.</li>
+  <li>Los errores deben loguearse con el stack trace completo, guardados por la plataforma.</li>
+</ul>
+<pre><code>// middleware de manejo de errores (Express 4)
+app.use((err, req, res, next) =&gt; {
+  console.error(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+  console.error(err.stack);
+
+  const isProd = config.isProduction();
+  res.status(err.status || 500).json({
+    message: isProd ? "Ocurrió un error interno" : err.message
+  });
+});</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Enviar el mensaje real del error al cliente en producción filtra detalles internos (rutas de archivos, nombres de tablas, incluso secretos). En producción siempre responde un mensaje genérico y guarda el detalle en los logs del servidor.</div>
+
+<h2>CORS en producción</h2>
+<p>En desarrollo, tu frontend corre en <code>localhost:5173</code> y tu API en <code>localhost:3000</code>, y es común configurar CORS con <code>cors()</code> abierto a todo. Eso en producción es un riesgo de seguridad: cualquier sitio web podría hacer peticiones a tu API.</p>
+<pre><code>// config del CORS con la librería oficial "cors"
+const cors = require("cors");
+
+const corsOptions = {
+  // En producción solo permitimos el dominio real del frontend
+  origin: config.isProduction()
+    ? [config.clientOrigin]          // ej: "https://mi-app.com"
+    : true,                          // en dev: permitir todo
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  credentials: true,                 // si usas cookies
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Dejar CORS abierto (<code>origin: "*"</code>) en producción permite que cualquier página web, incluidas las maliciosas, haga peticiones a tu API desde el navegador del usuario. Siempre restringe el origen al dominio exacto de tu frontend.</div>
+
+<h2>Variables de entorno y secretos</h2>
+<p>Los secretos (contraseñas de BD, claves JWT, API keys) <strong>nunca</strong> deben estar en el código ni en el repositorio. En desarrollo los pones en un archivo <code>.env</code> (que debe estar en <code>.gitignore</code>); en producción los defines en el panel de la plataforma.</p>
+<pre><code># .env (desarrollo, NO se sube a git)
+PORT=3000
+DATABASE_URL=postgresql://user:pass@localhost:5432/midb
+JWT_SECRET=clave-super-secreta-local
+CLIENT_ORIGIN=http://localhost:5173
+NODE_ENV=development</code></pre>
+<pre><code># .gitignore
+node_modules/
+.env
+.env.*
+!.env.example
+dist/</code></pre>
+<p>Crea siempre un archivo <code>.env.example</code> en el repositorio para que cualquiera (o tú mismo en el futuro) sepa qué variables necesita:</p>
+<pre><code># .env.example (se sube a git, sin valores reales)
+DATABASE_URL=
+JWT_SECRET=
+CLIENT_ORIGIN=
+PORT=3000</code></pre>
+
+<h2>Un endpoint de salud (/health)</h2>
+<p>Las plataformas y los monitores necesitan una forma de saber si tu app está viva. El endpoint de salud es un GET que responde <code>200</code> cuando todo va bien. Idealmente verifica también la conexión a la base de datos.</p>
+<pre><code>// routes/health.js
+const { Router } = require("express");
+const { pool } = require("../db"); // tu pool de pg o prisma
+
+const router = Router();
+
+router.get("/", async (req, res) =&gt; {
+  try {
+    await pool.query("SELECT 1");
+    res.json({ status: "ok", uptime: process.uptime(), db: "ok" });
+  } catch (err) {
+    console.error("Fallo de salud:", err.message);
+    res.status(503).json({ status: "error", db: "down" });
+  }
+});
+
+module.exports = router;
+
+// server.js
+app.use("/health", require("./routes/health"));</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Muchas plataformas usan este endpoint para decidir si tu app está lista. También puedes conectarlo a monitores gratuitos como UptimeRobot, que te avisan por email si tu API deja de responder.</div>
+
+<h2>Checklist antes de publicar</h2>
+<ol>
+  <li>El <code>.env</code> no está en el repositorio y no hay secretos escritos en el código.</li>
+  <li>Existe un <code>.env.example</code> documentando todas las variables.</li>
+  <li><code>npm start</code> funciona y el puerto se lee de <code>process.env.PORT</code>.</li>
+  <li>El manejo de errores no filtra stack traces al cliente.</li>
+  <li>CORS restringido al dominio del frontend en producción.</li>
+  <li>El endpoint <code>/health</code> responde y verifica la BD.</li>
+  <li>Los errores tienen logs con fecha y contexto.</li>
+  <li>La versión de Node está declarada en <code>engines</code>.</li>
+  <li>Corriste las pruebas y la app arranca limpia sin advertencias.</li>
+</ol>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Crea un archivo <code>config/index.js</code> que centralice <code>NODE_ENV</code>, <code>PORT</code> y <code>CLIENT_ORIGIN</code> con valores por defecto.</li>
+  <li>Cambia <code>server.js</code> para que el puerto salga de la configuración, no esté fijo.</li>
+  <li>Configura CORS de modo que en producción solo acepte <code>https://tufrontend.com</code>.</li>
+  <li>Agrega un endpoint <code>GET /health</code> que consulte la base de datos con <code>SELECT 1</code>.</li>
+  <li>Ajusta el middleware de errores para que en producción responda mensajes genéricos.</li>
+  <li>Escribe tu <code>.gitignore</code> y tu <code>.env.example</code>, y ejecuta <code>npm start</code> con <code>NODE_ENV=production</code> para verificar que todo funciona.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

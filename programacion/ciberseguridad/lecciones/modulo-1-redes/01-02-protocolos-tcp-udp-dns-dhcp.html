@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolos: TCP, UDP, DNS y DHCP - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>Protocolos: TCP, UDP, DNS y DHCP</h1>
+<p class="lead">Cuatro protocolos sostienen casi toda la actividad de una red corporativa: TCP y UDP en el transporte, DNS para resolver nombres y DHCP para entregar configuración. El analista los conoce de memoria porque aparecen en cada captura, en cada log de firewall y en cada investigación de incidentes. Esta lección te enseña su funcionamiento interno y los ataques que los explotan.</p>
+
+<blockquote>
+La mitad de un análisis de tráfico es saber leer protocolos: reconocer un handshake TCP incompleto, una respuesta DNS maliciosa o una asignación DHCP ilegítima. No es teoría académica: es el día a día de un SOC.
+</blockquote>
+
+<h2>TCP: la conexión confiable</h2>
+<p><strong>TCP</strong> (Transmission Control Protocol) garantiza que los datos lleguen completos y en orden. Para eso establece una conexión con el famoso <strong>handshake de tres vías</strong>: el cliente envía un <code>SYN</code>, el servidor responde <code>SYN-ACK</code> y el cliente cierra con <code>ACK</code>. A partir de ahí ambos intercambian segmentos numerados y confirman la recepción; si algo se pierde, se reenvía.</p>
+<pre><code># Las tres señales del handshake que vas a ver en Wireshark
+Cliente  → Servidor:  SYN        seq=100
+Servidor → Cliente:   SYN-ACK    seq=300, ack=101
+Cliente  → Servidor:  ACK        seq=101, ack=301</code></pre>
+
+<h3>Por qué le importa a un analista de seguridad</h3>
+<p>El estado de la conexión revela intenciones. Un montón de <code>SYN</code> sin el <code>ACK</code> final es el patrón clásico de un <strong>SYN flood</strong>: el atacante satura la cola de conexiones del servidor sin completar el handshake. También explica por qué nmap tiene un escaneo <code>-sS</code> (SYN scan) que nunca completa la conexión: es más sigiloso y más rápido.</p>
+<table>
+<thead>
+<tr><th>Escaneo</th><th>Qué manda</th><th>Ventaja</th></tr>
+</thead>
+<tbody>
+<tr><td>Connect scan (-sT)</td><td>Handshake TCP completo</td><td>No necesita privilegios</td></tr>
+<tr><td>SYN scan (-sS)</td><td>Solo SYN; responde RST si cierra</td><td>Rápido y menos visible</td></tr>
+<tr><td>UDP scan (-sU)</td><td>Paquetes UDP a puertos</td><td>Detecta servicios UDP</td></tr>
+</tbody>
+</table>
+
+<h3>Los estados TCP y cómo leerlos</h3>
+<p>El ciclo de vida de una conexión tiene estados que vas a ver en <code>ss</code> y en los logs: <code>LISTEN</code> (el servicio espera conexiones), <code>SYN_SENT</code> (el cliente saluda), <code>ESTABLISHED</code> (conversación activa), <code>FIN_WAIT</code> y <code>CLOSE_WAIT</code> (cierre en curso). Un analista que ve una conexión <code>ESTABLISHED</code> hacia una IP desconocida tiene un hallazgo; uno que ve cientos de <code>SYN_RECV</code> tiene un ataque en curso.</p>
+<pre><code># Ver conexiones activas con su estado (Linux)
+ss -tunap
+
+# Filtrar solo las conexiones establecidas
+ss -tunap state established
+
+# Ver qué puertos tiene un servicio escuchando
+ss -tunlp</code></pre>
+<p>El comando <code>nc</code> (netcat) es la navaja suiza del análisis: sirve para probar puertos, enviar datos crudos y hasta escuchar. En el día a día lo usás para confirmar que un puerto responde antes de culpar al firewall.</p>
+<pre><code># Probar si un puerto TCP responde
+nc -vz 127.0.0.1 22
+
+# Probar un rango de puertos
+nc -vz 127.0.0.1 20-30
+
+# Escuchar en un puerto local (para pruebas de laboratorio)
+nc -l -p 9999</code></pre>
+
+<h2>UDP: rápido, sin ceremonia</h2>
+<p><strong>UDP</strong> (User Datagram Protocol) no establece conexión, no confirma recepción y no ordena los datos. Es el protocolo correcto para lo que necesita velocidad y tolera pérdidas: video, voz, juegos y consultas DNS. Pero esa misma ligereza lo hace difícil de filtrar: no hay "estado de conexión" que vigilar, así que el firewall solo puede mirar direcciones y puertos.</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>TCP</th><th>UDP</th></tr>
+</thead>
+<tbody>
+<tr><td>Conexión</td><td>Orientado a conexión</td><td>Sin conexión</td></tr>
+<tr><td>Entrega</td><td>Garantizada y ordenada</td><td>Sin garantía</td></tr>
+<tr><td>Usos</td><td>HTTP, SSH, SMTP, FTP</td><td>DNS, DHCP, TFTP, VoIP</td></tr>
+<tr><td>Riesgo típico</td><td>SYN flood, hijacking de sesión</td><td>Amplificación y spoofing (DNS, NTP)</td></tr>
+</tbody>
+</table>
+
+<h2>Puertos conocidos: la tabla que memorizás en el trabajo</h2>
+<p>Los <strong>puertos</strong> van del 0 al 65535 y se dividen en tres rangos: los <strong>well-known</strong> (0-1023) para servicios estándar, los <strong>registrados</strong> (1024-49151) para aplicaciones de software y los <strong>efímeros</strong> (49152-65535) que usan los clientes al abrir una conexión. En un reporte o en una captura, el puerto te dice qué servicio se esperaba, y una anomalía ahí es el primer indicio de algo raro.</p>
+<table>
+<thead>
+<tr><th>Puerto</th><th>Protocolo</th><th>Servicio</th><th>Riesgo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>22</td><td>TCP</td><td>SSH</td><td>Fuerza bruta si se expone</td></tr>
+<tr><td>25</td><td>TCP</td><td>SMTP</td><td>Open relay si está mal configurado</td></tr>
+<tr><td>53</td><td>TCP/UDP</td><td>DNS</td><td>Spoofing, tunneling, amplificación</td></tr>
+<tr><td>80</td><td>TCP</td><td>HTTP</td><td>Tráfico en claro; inyecciones</td></tr>
+<tr><td>443</td><td>TCP</td><td>HTTPS</td><td>Túneles de C2 escondidos</td></tr>
+<tr><td>3389</td><td>TCP</td><td>RDP</td><td>Blanco clásico de ransomware</td></tr>
+</tbody>
+</table>
+<p>Que un puerto sea "conocido" no garantiza que el servicio que corre ahí sea el esperado: un atacante puede levantar un shell sobre el 443 o un DNS tunneling sobre el 53. Por eso el escaneo y la correlación con el tráfico real son el estándar.</p>
+
+<h2>DNS: la agenda telefónica de internet</h2>
+<p><strong>DNS</strong> (Domain Name System) convierte nombres legibles en direcciones IP. Cuando escribís un dominio, tu equipo consulta al resolver, que recorre la jerarquía: raíz, TLD, y finalmente el servidor autoritativo del dominio. El analista usa <code>dig</code> y <code>nslookup</code> a diario para verificar qué IP responde un nombre, qué registros existen y detectar señales de compromiso.</p>
+<pre><code># Consultar el registro A de un dominio con dig
+dig ejemplo.com A
+
+# Consultar el registro MX (correo) y el autoritativo
+dig ejemplo.com MX
+dig ejemplo.com NS
+
+# Consulta directa a un servidor DNS específico
+nslookup ejemplo.com 8.8.8.8</code></pre>
+
+<h3>Los tipos de registro que usás en una investigación</h3>
+<p>No todos los registros DNS son iguales: cada tipo cumple una función y aparece en distintos momentos de una investigación. Saber cuál consultar te ahorra tiempo cuando tenés que confirmar si un dominio fue secuestrado o si el correo de una organización pasó por un proveedor sospechoso.</p>
+<table>
+<thead>
+<tr><th>Registro</th><th>Qué resuelve</th><th>Para qué se consulta</th></tr>
+</thead>
+<tbody>
+<tr><td>A / AAAA</td><td>Nombre a IPv4 / IPv6</td><td>Saber a qué IP apunta un dominio</td></tr>
+<tr><td>MX</td><td>Servidores de correo</td><td>Verificar si el correo fue desviado</td></tr>
+<tr><td>NS</td><td>Servidores autoritativos</td><td>Detectar transferencias de zona sospechosas</td></tr>
+<tr><td>TX</td><td>Texto arbitrario</td><td>SPF, DKIM, DMARC y exfiltración oculta</td></tr>
+<tr><td>CNAME</td><td>Alias de otro nombre</td><td>Seguir redirecciones maliciosas</td></tr>
+</tbody>
+</table>
+<p>En un incidente, el registro <code>TX</code> importa el doble: además de autenticar correo, es un canal clásico para esconder datos. Un dominio con un TXT gigante o con cambios recientes merece una revisión manual.</p>
+
+<h3>Los ataques que sufre el DNS</h3>
+<p>Como el DNS corre sobre UDP y no verifica la identidad del que responde, es el blanco de ataques clásicos. El <strong>DNS spoofing</strong> inyecta una respuesta falsa que envía al usuario a un servidor del atacante. El <strong>DNS tunneling</strong> envuelve datos de un canal no permitido dentro de consultas DNS para exfiltrarlos sin levantar sospechas. Por eso hoy se despliega <strong>DNSSEC</strong> (firma de registros) y se monitorea el volumen de consultas DNS.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El DNS es uno de los canales favoritos de exfiltración: un atacante que ya tiene una máquina comprometida puede empaquetar datos dentro de consultas DNS y sacarlos a un servidor que él controla. En un SOC, un pico anómalo de tráfico DNS saliente es señal de alerta y no se ignora.
+</div>
+
+<h2>DHCP: la configuración automática</h2>
+<p><strong>DHCP</strong> (Dynamic Host Configuration Protocol) entrega la configuración de red a un equipo cuando se conecta: IP, máscara, puerta de enlace y DNS. El flujo es <strong>DORA</strong>: Discover (el cliente busca), Offer (el servidor ofrece), Request (el cliente pide la oferta) y Ack (el servidor confirma). Todo eso ocurre en segundos y en la misma red local, vía broadcast.</p>
+<pre><code># El flujo DORA tal como lo ves en una captura
+Discover: "¿Hay algún servidor DHCP?"
+Offer:    "Te ofrezco 192.168.1.50 por 12 horas"
+Request:  "Acepto la 192.168.1.50"
+Ack:      "Confirmado, y tu DNS es 192.168.1.1"</code></pre>
+
+<h3>El DHCP rogue: un atacante con wifi</h3>
+<p>Cualquier equipo que conectes a una red puede ofrecerse a responder DHCP antes que el servidor legítimo. Un <strong>DHCP rogue</strong> asigna IPs, entrega una puerta de enlace falsa y un DNS del atacante: desde ahí redirige todo el tráfico. Las medidas reales son separar redes con 802.1X y port security, y habilitar DHCP snooping en los switches.</p>
+<table>
+<thead>
+<tr><th>Fase DORA</th><th>Quién habla</th><th>Qué mensaje</th></tr>
+</thead>
+<tbody>
+<tr><td>Discover</td><td>Cliente</td><td>Broadcast pidiendo un servidor</td></tr>
+<tr><td>Offer</td><td>Servidor</td><td>Ofrece una IP y configuración</td></tr>
+<tr><td>Request</td><td>Cliente</td><td>Acepta la oferta seleccionada</td></tr>
+<tr><td>Ack</td><td>Servidor</td><td>Confirma y fija el lease</td></tr>
+</tbody>
+</table>
+<p>La duración del <strong>lease</strong> (la concesión) también importa: cuando se vence, el equipo vuelve a pedir. Un lease muy largo facilita que un equipo robado siga dentro de la red; por eso las políticas corporativas usan leases cortos y registran cada concesión.</p>
+
+<h3>DNSSEC: firmar para no creer a cualquiera</h3>
+<p>El DNS en claro no verifica el origen de las respuestas: eso permite el spoofing. <strong>DNSSEC</strong> agrega firmas digitales a los registros para que un resolver pueda verificar que la respuesta viene del servidor autoritativo y que no fue modificada en el camino. No cifra las consultas (eso lo hace DNS-over-HTTPS), pero resuelve el problema de la autenticidad. Cuando audites un dominio, podés verificar si sus registros están firmados consultando la firma.</p>
+<pre><code># Verificar si un dominio usa DNSSEC (registro DS y cadenas)
+dig +short ejemplo.com DS
+# Si devuelve algo, el dominio publicó sus claves de firma en el padre
+
+# Ver la cadena de firma en la respuesta
+dig +dnssec ejemplo.com A</code></pre>
+<p>Un dominio sin DNSSEC no es "inseguro" en sí mismo: significa que nadie está verificando las respuestas, y que el spoofing es técnicamente posible. En infraestructura crítica, la ausencia de DNSSEC se reporta como una mejora recomendada.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Cuando investigues "¿por qué este equipo va a un sitio raro?", el orden es: primero <code>ipconfig /all</code> (o <code>ip addr</code>) para ver qué DNS y qué puerta de enlace recibió, y después <code>nslookup</code> contra ese DNS. Un DNS que no es el de la organización es la primera bandera roja de un DHCP o DNS comprometido.
+</div>
+
+<h2>Ejemplo completo: ver los protocolos en acción</h2>
+<p>Este flujo levanta una captura local y consultas de red propias para que veas el handshake TCP, las consultas DNS y el comportamiento de UDP, todo sobre la propia máquina o direcciones locales.</p>
+<pre><code># 1. Ver la configuración recibida (IP, gateway, DNS)
+ipconfig /all   # Windows
+ip addr show    # Linux
+
+# 2. Consultar DNS y ver la respuesta (recordá verificar hacia dónde vas)
+nslookup ejemplo.com
+dig +short ejemplo.com A
+
+# 3. Probar conectividad TCP a un servicio local (netcat)
+nc -vz 127.0.0.1 22
+
+# 4. Capturar el handshake de una conexión local (en otra terminal)
+sudo tcpdump -i lo tcp port 8080
+nc 127.0.0.1 8080   # desde otra terminal</code></pre>
+<p>La combinación de nslookup, dig, netcat y tcpdump cubre los cuatro protocolos de la lección: ver cómo se resuelve un nombre, cómo se abre un puerto TCP y cómo se ve la conversación en la captura.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se valida la resolución DNS antes que nada</strong>: en un incidente, lo primero que se comprueba es qué IP resolvió cada dominio sospechoso y con qué resolver, porque el DNS fue manipulado en muchísimos casos.</li>
+<li><strong>Se mira el estado TCP en las conexiones</strong>: <code>ss -tunap</code> en Linux muestra las conexiones activas; una conexión establecida hacia una IP desconocida es un hallazgo de compromiso.</li>
+<li><strong>Se monitorea el tráfico DNS como canal de salida</strong>: los equipos de blue team correlacionan consultas DNS con dominios conocidos de C2 (command and control) o con dominios recién registrados.</li>
+<li><strong>Se auditan las asignaciones DHCP</strong>: se revisan las concesiones activas y se investiga cualquier equipo no autorizado conectado a la red interna.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es practicar DNS spoofing o "levantar un DHCP rogue" en la red de la casa o del trabajo, sin autorización. Eso interrumpe el servicio de todos los que están en esa red y en muchos países es ilegal. La corrección: armá un laboratorio aislado (por ejemplo con máquinas virtuales en una red interna de Docker o VirtualBox) y practicá ahí, solo contra tus propios equipos.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Ejecutá <code>ipconfig /all</code> o <code>ip addr</code> y anotá tu IP, máscara, puerta de enlace y los servidores DNS que te asignó DHCP.</li>
+<li>Con <code>nslookup</code> resolvé un dominio conocido y anotá la IP que devuelve y qué servidor respondió.</li>
+<li>Usá <code>dig +short ejemplo.com A</code> y compará el resultado con el de nslookup; explicá por qué pueden diferir.</li>
+<li>Levantá un servicio local (por ejemplo <code>nc -l 127.0.0.1 8080</code>) y capturá con tcpdump la conexión; identificá el SYN, el SYN-ACK y el ACK.</li>
+<li>Escribí en un párrafo qué pasaría en una red si un atacante instalara un DHCP rogue y qué controles lo previenen.</li>
+</ol>
+<p>Si completaste los 5 pasos, leés los cuatro protocolos que dominan el tráfico corporativo: la base para el análisis de HTTP y TLS que sigue.</p>
+<p class="lesson-end">Siguiente lección: HTTP, HTTPS y TLS.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

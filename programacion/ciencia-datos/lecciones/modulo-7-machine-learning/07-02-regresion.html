@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regresión lineal y regularización - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Regresión lineal y regularización</h1>
+<p class="lead">El primer modelo de regresión es también el más usado para explicar negocios: con regresión lineal no solo predecís un número, sino que podés decir cuánto suma o resta cada feature al resultado. Es el modelo que vas a explicar frente a un gerente sin abrir una sola gráfica complicada.</p>
+
+<blockquote>
+La regresión lineal busca la recta (o el plano, con varias features) que mejor ajusta los datos: minimiza el error entre lo que predice y lo que realmente pasó. El coeficiente de cada feature te dice cuánto cambia la predicción si esa feature sube una unidad, con el resto fijo.
+</blockquote>
+
+<h2>La idea detrás de la línea recta</h2>
+<p>Con una sola feature, el modelo es una recta: <code>y = w1 * x + w0</code>. El <code>w1</code> es la pendiente (cuánto sube la predicción por cada unidad de <code>x</code>) y el <code>w0</code> es la intersección (lo que predice cuando <code>x</code> vale 0). El modelo "aprende" encontrando los <code>w</code> que hacen el error más chico posible sobre los datos de entrenamiento.</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+rng = np.random.default_rng(42)
+x = rng.uniform(0, 10, 80).reshape(-1, 1)
+y = 3 * x.ravel() + rng.normal(0, 1.5, 80)
+
+modelo = LinearRegression()
+modelo.fit(x, y)
+
+print("Pendiente:", modelo.coef_[0])
+print("Intersección:", modelo.intercept_)
+
+prediccion = modelo.predict([[7.0]])
+print("Predicción en x=7:", prediccion[0])</code></pre>
+
+<h3>Los residuos: qué es exactamente "el error"</h3>
+<p>El error entre lo predicho y lo real se llama <strong>residuo</strong>: para cada punto es <code>real - predicción</code>. La regresión lineal elige los pesos que minimizan la suma de los residuos al cuadrado: por eso el método se llama mínimos cuadrados. Al elevar al cuadrado, los errores grandes pesan mucho más que los chicos: la recta prefiere tener muchos errores pequeños antes que un error enorme. Esta decisión de diseño es la que después se refleja en métricas como el RMSE, que penaliza igual.</p>
+<pre><code>residuos = y - modelo.predict(x)
+print("Promedio de residuos:", round(residuos.mean(), 4))
+print("Suma de cuadrados:", round((residuos ** 2).sum(), 2))</code></pre>
+<p>La suma de cuadrados es lo que la recta minimiza. Si el promedio de residuos ronda el 0, el modelo no está sesgado: se equivoca parejo para arriba y para abajo.</p>
+
+<h2>Interpretación de coeficientes</h2>
+<p>Los coeficientes son la moneda de cambio del modelo. Si estás modelando el precio de una casa y el coeficiente de "metros cuadrados" es 1500, significa que, con todo lo demás igual, cada metro cuadrado extra agrega 1500 unidades de precio. Esa frase se la podés decir a cualquier persona de negocio y la entiende.</p>
+<ul>
+<li><strong>Coeficiente positivo</strong>: la feature empuja la predicción hacia arriba.</li>
+<li><strong>Coeficiente negativo</strong>: la feature empuja la predicción hacia abajo.</li>
+<li><strong>Magnitud grande</strong>: la feature tiene mucho peso en el resultado.</li>
+<li><strong>Cuidado</strong>: las magnitudes dependen de la escala de cada feature, por eso se escalan antes de comparar pesos.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+"Todo lo demás igual" es la trampa. Si dos features están muy correlacionadas (por ejemplo, metros cuadrados y cantidad de habitaciones), sus coeficientes se reparten el crédito y dejan de ser confiables individualmente. El modelo predice bien, pero la interpretación por coeficiente se vuelve frágil.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: comparar la magnitud de los coeficientes crudos para decidir "qué feature importa más". Si una columna se mide en metros y otra en centímetros, la segunda siempre sale con un coeficiente enorme solo por su unidad, no porque importe más. La corrección: se escalan las features (StandardScaler) antes de comparar coeficientes, o se usan medidas de importancia que no dependan de la escala.
+</div>
+
+<h2>Regresión múltiple</h2>
+<p>Con varias features la recta se convierte en un hiperplano, pero el código no cambia casi nada: pasás la matriz completa <code>X</code> en lugar de una sola columna. La ecuación pasa a ser <code>y = w1*x1 + w2*x2 + ... + wn*xn + w0</code> y cada <code>w</code> se interpreta igual que antes, uno por feature.</p>
+<pre><code>from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+datos = load_diabetes()
+X_train, X_test, y_train, y_test = train_test_split(
+    datos.data, datos.target, test_size=0.2, random_state=42
+)
+
+modelo = LinearRegression()
+modelo.fit(X_train, y_train)
+
+for nombre, coef in zip(datos.feature_names, modelo.coef_):
+    print(f"{nombre}: {coef:.2f}")</code></pre>
+<p>Fijate que cada feature tiene su coeficiente independiente: eso es lo que hace a la regresión lineal tan explicable. No hay "interacción mágica" entre columnas: cada una aporta su pedazo, y el modelo suma todos los pedazos.</p>
+
+<h3>Multicolinealidad: cuando las features se pisan</h3>
+<p>Cuando dos features miden casi lo mismo (metros cuadrados y cantidad de habitaciones en una casa), la regresión no sabe a cuál asignarle el crédito y reparte los pesos de forma inestable: cambiás un dato de entrenamiento y los coeficientes saltan. El modelo sigue prediciendo bien, pero los coeficientes dejan de contar la historia. En el trabajo real se detecta con correlación antes de entrenar y se elige una de las dos features redundantes, o se las combina en una sola.</p>
+<table>
+<thead>
+<tr><th>Señal</th><th>Qué puede estar pasando</th><th>Qué hacer</th></tr>
+</thead>
+<tbody>
+<tr><td>Coeficientes con signo "ilógico"</td><td>Multicolinealidad repartiendo el crédito</td><td>Revisar correlaciones entre features</td></tr>
+<tr><td>Coeficiente enorme en una columna</td><td>Escala muy distinta</td><td>Estandarizar antes de interpretar</td></tr>
+<tr><td>R2 alto pero predicción mala</td><td>Overfitting o target mal definido</td><td>Medir en test, nunca en train</td></tr>
+</tbody>
+</table>
+
+<h2>Métricas: MAE, RMSE y R2</h2>
+<p>Para saber si la regresión sirve hay que medir el error sobre el test, nunca sobre el train. Las tres métricas más comunes miran la diferencia entre lo predicho y lo real (el residuo):</p>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Qué mide</th><th>Interpretación</th></tr>
+</thead>
+<tbody>
+<tr><td>MAE</td><td>Promedio del error absoluto</td><td>En las mismas unidades que el target. Fácil de explicar.</td></tr>
+<tr><td>RMSE</td><td>Raíz del promedio del error al cuadrado</td><td>Penaliza errores grandes. Misma unidad, siempre mayor o igual que MAE.</td></tr>
+<tr><td>R2</td><td>Proporción de varianza explicada</td><td>1 es ajuste perfecto, 0 es "predecir la media".</td></tr>
+</tbody>
+</table>
+<pre><code>from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+predicciones = modelo.predict(X_test)
+
+print("MAE:", mean_absolute_error(y_test, predicciones))
+print("RMSE:", mean_squared_error(y_test, predicciones, squared=False))
+print("R2:", r2_score(y_test, predicciones))</code></pre>
+<p>El RMSE penaliza los errores grandes al elevar al cuadrado: dos errores de 5 duelen menos que un error de 10. Si en tu negocio un error grande es catastrófico (una factura mal calculada), preferís RMSE; si todos los errores duelen igual, MAE.</p>
+
+<h3>R2 no cuenta una historia causal</h3>
+<p>Un R2 de 0.8 no significa "el 80% de las causas son estas features": significa que el modelo explica el 80% de la variabilidad de los datos de muestra. Es una métrica de ajuste relativo, no de verdad absoluta. Además, R2 siempre sube cuando agregás features, aunque sean ruido: por eso no se usa para decidir "agrego o no esta columna", y por eso la regularización y la validación en test existen.</p>
+
+<h2>Regularización: Ridge y Lasso</h2>
+<p>Cuando tenés muchas features, la regresión lineal tiende a overfitting: encuentra coeficientes gigantes que ajustan el ruido de entrenamiento. La <strong>regularización</strong> agrega una penalidad a la fórmula: el modelo debe minimizar el error <em>y además</em> mantener los coeficientes chicos. Es un freno al memorizado.</p>
+<ul>
+<li><strong>Ridge</strong>: penaliza la suma de los coeficientes al cuadrado. Encoge todos los coeficientes sin llegar a cero.</li>
+<li><strong>Lasso</strong>: penaliza la suma de los coeficientes en valor absoluto. Puede llevar coeficientes a cero exacto, o sea, selecciona features.</li>
+<li><strong>Hiperparámetro alpha</strong>: controla la fuerza de la penalidad. Alpha grande, coeficientes más chicos.</li>
+</ul>
+<pre><code>from sklearn.linear_model import Ridge, Lasso
+
+ridge = Ridge(alpha=1.0)
+ridge.fit(X_train, y_train)
+print("Ridge R2:", r2_score(y_test, ridge.predict(X_test)))
+
+lasso = Lasso(alpha=0.1)
+lasso.fit(X_train, y_train)
+print("Lasso R2:", r2_score(y_test, lasso.predict(X_test)))
+print("Features que Lasso llevó a cero:",
+      sum(coef == 0 for coef in lasso.coef_))</code></pre>
+<p>Fijate que la regularización paga un costo: un poquito de R2 en train a cambio de generalizar mejor en datos nuevos. Por eso siempre se compara con la métrica en test, que es la que manda.</p>
+
+<h3>El papel de alpha</h3>
+<p><code>alpha</code> es el volumen del freno: alpha muy chico se parece a la regresión sin regularizar (casi nada de penalidad) y alpha enorme encoge tanto que el modelo predice casi una constante. No hay un valor universal: se prueba una grilla (0.01, 0.1, 1, 10, 100) y se elige el alpha que mejor R2 o MAE dé en test. En la lección 07-06 vas a automatizar esa búsqueda con <code>GridSearchCV</code>.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un flujo de regresión completo: generar datos con ruido, separar, comparar lineal vs regularizado y leer los resultados.</p>
+<pre><code>import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import mean_absolute_error
+
+rng = np.random.default_rng(42)
+X = rng.normal(0, 1, (300, 20))
+y = 2 * X[:, 0] - 1.5 * X[:, 1] + rng.normal(0, 1, 300)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+lineal = LinearRegression().fit(X_train, y_train)
+ridge = Ridge(alpha=5).fit(X_train, y_train)
+
+print("Linear MAE:", mean_absolute_error(y_test, lineal.predict(X_test)))
+print("Ridge MAE:", mean_absolute_error(y_test, ridge.predict(X_test)))</code></pre>
+<p>Con 20 features y solo 300 ejemplos, es esperable que Ridge empate o supere a la lineal: hay poco dato y mucho ruido, y la regularización es justo el remedio para ese caso.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Para explicar al negocio</strong>: la regresión lineal es la reina de la interpretabilidad. "Cada 100 m² extra, el precio sube tanto" es una frase que cierra decisiones de pricing o de compra.</li>
+<li><strong>Con muchas features</strong>: se prueba primero Lasso como filtro de features, porque los coeficientes en cero te dicen qué columnas no aportan y se pueden quitar del pipeline.</li>
+<li><strong>Siempre en test</strong>: nadie reporta el error en train. El equipo compara modelos con MAE o RMSE sobre la porción no vista y elige con esa tabla.</li>
+<li><strong>Cuando falla</strong>: si el R2 es muy bajo, el problema rara vez es el modelo: suele ser que las features no explican el target o que la relación no es lineal. Se revisan los datos antes de buscar otro modelo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>load_diabetes</code> y separá en train/test con el 20% para test.</li>
+<li>Entrená <code>LinearRegression</code> y reportá MAE y R2 sobre test.</li>
+<li>Entrená <code>Ridge</code> con <code>alpha=10</code> y compará ambas métricas contra la lineal.</li>
+<li>Mirá los coeficientes del modelo lineal: ¿qué feature parece tener más peso en la predicción?</li>
+<li>Probá <code>alpha</code> en 0.01, 1 y 100 y anotá cómo cambia el R2 en test. ¿Encontraste un punto donde conviene frenar?</li>
+</ol>
+<p>Si completaste los 5 pasos, sabés entrenar una regresión, leerla y aplicar el freno de la regularización cuando hace falta.</p>
+<p class="lesson-end">Siguiente lección: clasificación, cuando lo que querés predecir es una categoría.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

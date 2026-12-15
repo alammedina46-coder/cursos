@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 7 · Cómo presentar tu portafolio - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 7 · Cómo presentar tu portafolio</h1>
+<p class="lead">Tener seis proyectos terminados no basta: hay que saber contarlos. Un portafolio se evalúa en los primeros 30 segundos de un README, en las 2-3 líneas de tu LinkedIn y en cómo explicas cada proyecto en una entrevista. Esta lección convierte tu trabajo en una historia que se entiende y se recuerda.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a preparar la <strong>presentación comercial de tu portafolio</strong>: un README profesional para cada uno de los seis proyectos anteriores, una descripción corta para tu perfil de LinkedIn, el guion de qué decir en una entrevista (problema, solución y decisión técnica) y el orden recomendado para mostrar el trabajo. El proyecto demuestra que no solo sabes programar, sino comunicar el valor de lo que construiste.</p>
+<p>Retoma aquí las lecciones de Git y GitHub del Módulo 0, la de deploy del Módulo 9 y la de cómo se trabaja en un equipo real de frontend. Esta lección cierra el curso: convierte todo lo aprendido en oportunidades laborales.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Un README profesional por proyecto con secciones completas.</li>
+<li>Una descripción de 2-3 líneas lista para pegar en LinkedIn.</li>
+<li>Un guion de entrevista: problema, solución y decisión técnica para cada proyecto.</li>
+<li>Un orden recomendado para mostrar los seis proyectos.</li>
+<li>Capturas o enlaces de demo disponibles y verificables.</li>
+<li>Links cruzados entre tu página personal y cada repositorio.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Escribe el README de cada proyecto</h3>
+<p>Copia esta plantilla en la raíz de cada repositorio y reemplaza los datos. Es el primer documento que verá un reclutador o quien entrevista:</p>
+<pre><code># Nombre del proyecto
+
+Descripción breve: qué hace el proyecto y para quién es.
+
+## Demo
+https://tu-usuario.github.io/nombre-del-proyecto/
+
+## Captura
+![Captura del proyecto](captura.png)
+
+## Stack
+- React + Vite
+- Tailwind CSS
+- API REST del curso de backend (Express + PostgreSQL)
+
+## Cómo correrlo
+1. git clone https://github.com/tu-usuario/nombre-del-proyecto.git
+2. cd nombre-del-proyecto
+3. npm install
+4. npm run dev
+
+## Features
+- Lista funcionalidad principal
+- Otra funcionalidad destacada
+
+## Aprendizajes
+Una o dos líneas sobre lo que este proyecto demuestra.</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> El orden de un README importa: Demo y Captura antes que todo. Un reclutador decide en segundos si vale la pena abrir el código. Si el proyecto depende de un backend, indica exactamente cómo levantarlo y las credenciales de prueba; que se pueda probar es la diferencia entre "mira" y "compruébalo tú mismo".</div>
+
+<h3>2. Escribe tu descripción para LinkedIn</h3>
+<p>Redacta una descripción de 2-3 líneas que mezcle qué haces, con qué tecnologías y un proyecto concreto. Ejemplo listo para adaptar:</p>
+<pre><code>Desarrolladora frontend enfocada en React y Tailwind CSS.
+Construí una tienda que consume una API REST real con carrito y checkout,
+y un dashboard con autenticación JWT y rutas protegidas.
+Exploro mi portafolio completo en https://tu-usuario.github.io/mi-portafolio/</code></pre>
+<p>Escribe tres variantes y pide opinión: una general, una enfocada a productos, y una enfocada a ingeniería. La misma descripción sirve como título y resumen de tu perfil.</p>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Evita palabras vacías como "apasionada del aprendizaje" o "amante de la tecnología". Cada frase debe aportar información verificable: tecnologías, proyectos concretos y resultados. Si algo se puede comprobar en tu portafolio, mejor que esté en la descripción.</div>
+
+<h3>3. Prepara el guion de entrevista</h3>
+<p>Para cada proyecto prepara una respuesta de 45-60 segundos con esta estructura de tres partes. Ejemplo para la tienda conectada al backend:</p>
+<ul>
+<li><strong>Problema:</strong> "Una tienda necesita mostrar productos, dejar armar un carrito y crear pedidos sin recargar la página."</li>
+<li><strong>Solución:</strong> "Construí un frontend con React que consume la API de e-commerce del curso de backend: carga los productos con fetch, mantiene el carrito en estado y envía la orden al checkout."</li>
+<li><strong>Decisión técnica:</strong> "Separo los estados de carga, error y vacío para que la interfaz nunca muestre datos falsos; y en el carrito siempre trabajo con copias del estado para que React reaccione correctamente."</li>
+</ul>
+<p>Practica en voz alta con un cronómetro. Lo que suena natural al hablar suena natural en la entrevista; lo que solo está en tu cabeza, no.</p>
+
+<h3>4. Define el orden recomendado de presentación</h3>
+<p>No muestres los proyectos en orden cronológico: muéstralos en orden de impacto. Este orden funciona porque va de lo simple a lo impresionante:</p>
+<ol>
+<li><strong>Página personal</strong> como presentación general y vitrina del resto.</li>
+<li><strong>App de tareas</strong> como demostración de fundamentos de React (componentes y estado).</li>
+<li><strong>Landing page</strong> como demostración de diseño responsive y Tailwind.</li>
+<li><strong>Dashboard con autenticación</strong> como primera prueba de consumo de API real y seguridad.</li>
+<li><strong>Tienda conectada al backend</strong> como proyecto integral: API REST, estados y negocio.</li>
+<li><strong>Chat en tiempo real</strong> como el proyecto que deja la mejor impresión al final.</li>
+</ol>
+
+<h2>Verificación</h2>
+<ul>
+<li>Cada repositorio tiene un README con demo, captura, stack y pasos para correrlo.</li>
+<li>Los seis enlaces funcionan y la página personal los lista.</li>
+<li>Tu perfil de LinkedIn tiene una descripción de 2-3 líneas con un proyecto concreto.</li>
+<li>Puedes explicar cada proyecto en menos de 60 segundos con problema, solución y decisión.</li>
+<li>El orden de presentación va de lo simple a lo más impresionante.</li>
+<li>Alguien que abre tu repositorio puede probar el proyecto sin ayuda.</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Vídeo corto (30 segundos) de demo de la tienda y del chat en tiempo real.</li>
+<li>Capturas actualizadas de cada proyecto y una portada para el perfil.</li>
+<li>README con una sección "Futuras mejoras" que muestre criterio técnico.</li>
+<li>Publicar un post en LinkedIn contando el proceso de un proyecto.</li>
+<li>Página personal con cada proyecto enlazado y una breve descripción.</li>
+<li>Simular una entrevista grabándote y repasando tus respuestas.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>Seis README profesionales con demo, captura, stack y pasos de instalación.</li>
+<li>Descripción de 2-3 líneas publicada en LinkedIn.</li>
+<li>Guion de entrevista (problema, solución, decisión) escrito para cada proyecto.</li>
+<li>Orden de presentación definido y practicado en voz alta.</li>
+<li>Enlaces cruzados entre página personal, repositorios y demo.</li>
+<li>Capturas o vídeos cortos de cada proyecto verificados.</li>
+<li>Portafolio completo listo para enviar en candidaturas.</li>
+</ol>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Cuando cuentes un proyecto en una entrevista, termina siempre con una frase que invite a la conversación: "¿Quieres que te muestre cómo manejo la reconexión del chat?" Así el entrevistador sigue tu línea y tú controlas la historia.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

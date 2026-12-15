@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDS, IPS y detección de intrusos - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 5 · Blue team y SOC</span>
+</header>
+<main class="lesson-content">
+<h1>IDS, IPS y detección de intrusos</h1>
+<p class="lead">Los sistemas de detección de intrusos (IDS) y prevención de intrusos (IPS) son los ojos que miran el tráfico de red en busca de ataques conocidos. En esta lección vas a aprender la diferencia entre ellos, cómo se escriben las reglas en herramientas como Snort y Suricata, y cómo conviven con el SIEM.</p>
+<blockquote>La pregunta que define la arquitectura: "¿la regla solo avisa o también bloquea?". Avisar es IDS, bloquear es IPS. La mayoría de las organizaciones corren primero en modo IDS y recién activan el bloqueo cuando confían en la regla.</blockquote>
+
+<h2>IDS, IPS y sus tipos</h2>
+<p>Un IDS observa el tráfico y genera alertas; no interviene. Un IPS hace lo mismo pero además puede bloquear el tráfico malicioso en tiempo real. La diferencia es de acción, no de tecnología: la misma regla de Suricata puede correr en modo detección o en modo bloqueo.</p>
+<p>En términos de red, el IDS suele estar fuera de la ruta del tráfico (mirror de puerto, tap), mientras que el IPS está en línea: todo el tráfico pasa por él. Estar en línea le da la capacidad de bloquear, pero también lo convierte en un punto de falla que hay que diseñar con cuidado.</p>
+<p>Un detalle importante: el IDS no reemplaza al firewall. El firewall decide qué tráfico pasa por política (puertos, IPs, aplicaciones), y el IDS/IPS mira el contenido que ya está pasando. Son capas distintas que se complementan y se configuran por separado.</p>
+
+<h3>Clasificación por ubicación</h3>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Dónde mira</th><th>Ventaja</th><th>Limitación</th></tr>
+</thead>
+<tbody>
+<tr><td>NIDS (de red)</td><td>Tráfico de red completo</td><td>Ve todo el flujo, independiente del host</td><td>No ve tráfico cifrado interno</td></tr>
+<tr><td>HIDS (de host)</td><td>Actividad local de un equipo</td><td>Ve procesos, archivos, registry</td><td>Solo cubre un host</td></tr>
+<tr><td>Basado en firma</td><td>Coincide con patrones conocidos</td><td>Pocos falsos positivos</td><td>No detecta lo nuevo</td></tr>
+<tr><td>Basado en anomalías</td><td>Compara con línea base</td><td>Detecta comportamiento raro</td><td>Muchos falsos positivos</td></tr>
+</tbody>
+</table>
+<p>En la práctica se combinan: Suricata para la red, Wazuh como HIDS en los servidores, y un EDR en los endpoints. El SIEM recibe las alertas de todos y las correlaciona. Ninguna capa sola alcanza; la superposición es lo que cierra los huecos.</p>
+
+<h2>Cómo funciona la detección por firmas</h2>
+<p>Las reglas de Snort y Suricata describen qué buscar en un paquete o en un flujo. Una regla típica define la acción, el protocolo, los IPs y puertos, y el contenido que debe coincidir. Si el tráfico coincide con la regla, se genera la alerta con un SID (identificador único).</p>
+<pre><code>alert tcp $HOME_NET any -&gt; $EXTERNAL_NET $HTTP_PORTS
+(msg:"ET TROJAN Possible Cobalt Strike Beacon";
+flow:established,to_client;
+content:"MZ"; within:2;
+content:"HTTP/1.1 200 OK";
+sid:2035001; rev:1;)</code></pre>
+<p>Este estilo de regla es el estándar de la industria. Los sets más usados son Emerging Threats (ET) y las reglas de Proofpoint/Snort, que se actualizan varias veces por semana.</p>
+
+<h3>Anatomía de una regla</h3>
+<p>Las partes de una regla se leen en orden: la acción (<code>alert</code> o <code>drop</code>), el protocolo (<code>tcp</code>), el origen y el destino, y entre paréntesis las opciones: mensaje, flujo, contenido y el <code>sid</code> con su revisión. Entender cada parte te deja modificar reglas existentes sin romperlas y explicarle a un compañero por qué una regla dispara o no.</p>
+<p>El <code>rev</code> (revisión) importa más de lo que parece: cuando una regla se corrige, sube su rev y el cambio se distribuye. Si dos sensores tienen revisiones distintas, las alertas que generan no son comparables. Por eso el control de versiones de reglas es parte del trabajo del ingeniero de detección.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para leer una regla, empezá por el <code>sid</code>: es el identificador único y te sirve para buscar en el repositorio de reglas y ver qué familia de malware detecta. Después mirá <code>msg</code> (la descripción) y recién después el contenido, que es la parte técnica.
+</div>
+
+<h2>Modo detección vs modo bloqueo</h2>
+<p>Activar el IPS (bloqueo) sin control puede tirar abajo aplicaciones legítimas por un falso positivo. La estrategia típica es por etapas:</p>
+<ul>
+<li><strong>Fase 1 - Alerta</strong>: corrés la regla en modo detección y medís cuántos falsos positivos genera.</li>
+<li><strong>Fase 2 - Drop selectivo</strong>: bloqueás solo las firmas más confiables y de mayor riesgo.</li>
+<li><strong>Fase 3 - Fallback</strong>: definís qué pasa si el sensor no responde: ¿fail-open o fail-closed?</li>
+</ul>
+<p>El "fail-open vs fail-closed" es una decisión de negocio: si el sensor falla, ¿dejás pasar todo (fail-open) para no cortar el negocio, o bloqueás todo (fail-closed) para no dejar pasar nada? Cada organización elige según el riesgo que esté dispuesta a correr, y la decisión se documenta y se revisa con gerencia.</p>
+<table>
+<thead>
+<tr><th>Opción</th><th>Si el sensor falla</th><th>Riesgo principal</th></tr>
+</thead>
+<tbody>
+<tr><td>Fail-open</td><td>Deja pasar el tráfico</td><td>Un ataque no se detecta</td></tr>
+<tr><td>Fail-closed</td><td>Bloquea el tráfico</td><td>El negocio se cae</td></tr>
+<tr><td>Híbrido</td><td>Pasa a modo alerta</td><td>Se pierde bloqueo, pero se ve</td></tr>
+</tbody>
+</table>
+
+<h3>Dónde se ponen los sensores</h3>
+<p>Los puntos clásicos de despliegue son: la salida a internet (ve todo lo que entra y sale), la DMZ (protege servicios expuestos), los segmentos internos sensibles (pagos, desarrollo) y las conexiones a cloud. Un sensor mal ubicado no ve nada útil; la arquitectura de red define qué es detectable.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El tráfico cifrado (TLS) es el punto ciego clásico: si el tráfico va por HTTPS, un NIDS no puede leer el payload. Por eso se complementa con telemetría de host, que ve la actividad después de descifrarse, y con logs de proxy o TLS inspection controlada.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Activar el bloqueo automático de todas las reglas de Suricata "para estar más seguros", sin probarlas antes. El primer fin de semana, el sistema de pagos queda bloqueado por un falso positivo y el incidente lo genera tu propia defensa.
+<strong class="tag">Corrección</strong>
+Implementá en fases: modo alerta primero, validá con el tráfico real de la organización, y activá el drop solo en reglas revisadas y con un plan de rollback claro. Documentá cada regla que bloquea y quién la aprobó.
+</div>
+
+<h3>El ciclo de vida de una regla</h3>
+<p>Una regla de detección nace, madura y muere: se escribe, se prueba, se activa, se mide y, cuando ya no detecta nada útil o genera demasiado ruido, se deprecia. Ese ciclo se gestiona con versiones y con métricas de rendimiento de la regla (cuántas veces dispara, cuántos falsos positivos).</p>
+<p>Las reglas viejas son un riesgo silencioso: siguen corriendo, gastando recursos y generando alertas que nadie lee. Revisar periódicamente el inventario de reglas y dar de baja las que ya no sirven es parte del trabajo del ingeniero de detección.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un analista sospecha movimiento lateral hacia una base de datos. Consulta las alertas de Suricata en Elasticsearch:</p>
+<pre><code>index=suricata signature:ET%20EXPLOIT
+| stats count by src_ip, dest_ip, signature
+| sort - count</code></pre>
+<p>Después corre la regla de Suricata en modo alerta contra tráfico de prueba en el laboratorio:</p>
+<pre><code>alert tcp $EXTERNAL_NET any -&gt; $HOME_NET 3306
+(msg:"ET SCAN MySQL portscan";
+flags:S,12; threshold:type both, track by_src, count 10, seconds 60;
+sid:2035002; rev:1;)</code></pre>
+<p>Si en producción se dispara contra tráfico interno legítimo, se ajusta el umbral o se restringe a la subred expuesta antes de pensar en bloquear. El informe de esa regla incluye cuántas veces disparó, contra qué hosts y qué decisión se tomó, para que el equipo pueda revisarla en el futuro.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los sensores se despliegan en los puntos de red clave</strong>: salida a internet, DMZ, segmentos internos sensibles y acceso a cloud, siempre coordinado con el equipo de red.</li>
+<li><strong>Se actualizan las reglas con cronograma</strong>: las firmas nuevas se prueban en un entorno de test antes de ir a producción, en una ventana pautada.</li>
+<li><strong>Se prioriza por riesgo</strong>: una alerta en el segmento de pagos vale más que la misma firma en una red de desarrollo, y eso define el orden de respuesta.</li>
+<li><strong>Se correlaciona con el SIEM</strong>: la alerta de Suricata sola no alcanza; se cruza con logs de host para confirmar si la conexión tuvo impacto real.</li>
+<li><strong>Se revisa el "cómo" y el "por qué"</strong>: las alertas de red que quedan sin explicación se investigan porque suelen ser señal de algo más grande.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá Suricata en modo alerta en tu laboratorio y corré un tráfico de prueba normal para ver el ruido de base.</li>
+<li>Escribí una regla propia que detecte una conexión a un puerto de administración desde la red externa.</li>
+<li>Probá la regla contra tráfico legítimo y registrá si genera falsos positivos; ajustá el umbral si hace falta.</li>
+<li>Buscá en Emerging Threats una firma para el malware "Cobalt Strike" y analizá sus campos, anotando el SID y el rev.</li>
+<li>Redactá un plan de dos etapas para pasar esa regla de modo detección a modo bloqueo, con rollback definido.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Threat hunting y análisis de logs.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

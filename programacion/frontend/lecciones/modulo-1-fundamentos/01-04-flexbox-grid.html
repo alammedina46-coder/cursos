@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexbox y Grid - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>Flexbox y Grid</h1>
+  <p class="lead">CSS moderno tiene dos sistemas para colocar elementos: Flexbox para distribuir contenido en una sola dimensión y Grid para organizar en filas y columnas. Esta lección te enseña cuándo usar cada uno y sus propiedades clave.</p>
+
+  <blockquote>Flexbox trabaja con una dimensión a la vez: o reparte una fila o reparte una columna. Grid trabaja con dos dimensiones a la vez: organiza filas y columnas en una sola cuadrícula. La pregunta "¿una fila o un plano?" te dice cuál usar.</blockquote>
+
+  <h2>Cuándo usar cada uno</h2>
+  <ul>
+    <li><strong>Flexbox:</strong> barras de navegación, botones centrados, listas horizontales, alinear un elemento dentro de otro.</li>
+    <li><strong>Grid:</strong> galerías de tarjetas, layouts de página completa, tableros con filas y columnas.</li>
+    <li>Regla práctica: si solo necesitas una fila o una columna, usa Flexbox; si necesitas filas y columnas a la vez, usa Grid.</li>
+  </ul>
+
+  <h3>El eje principal y el eje cruzado</h3>
+  <p>Todo el misterio de Flexbox es un eje. Con <code>flex-direction: row</code>, el eje principal es horizontal y el cruzado vertical. Con <code>column</code> se invierten. <code>justify-content</code> reparte el espacio a lo largo del eje principal; <code>align-items</code> alinea en el cruzado. Si una alineación "no funciona", casi siempre es porque esperas que justifique en el eje equivocado.</p>
+
+  <h2>Flexbox</h2>
+  <p>Se activa con <code>display: flex</code> en el contenedor. Las propiedades principales son:</p>
+  <ul>
+    <li><strong>flex-direction:</strong> dirección principal, <code>row</code> o <code>column</code>.</li>
+    <li><strong>justify-content:</strong> alinea en el eje principal (<code>center</code>, <code>space-between</code>...).</li>
+    <li><strong>align-items:</strong> alinea en el eje cruzado (<code>center</code>, <code>stretch</code>...).</li>
+    <li><strong>gap:</strong> espacio entre elementos.</li>
+    <li><strong>flex-wrap:</strong> permite que los elementos bajen de línea.</li>
+    <li><strong>flex: 1:</strong> hace que el elemento crezca y ocupe el espacio libre.</li>
+  </ul>
+  <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}</code></pre>
+
+  <h3>Referencia rápida de propiedades de Flexbox</h3>
+  <table>
+    <thead>
+      <tr><th>Propiedad</th><th>Qué hace</th><th>Ejemplo típico</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>display: flex</td><td>Activa el contenedor flex.</td><td>Contenedor de la barra de navegación</td></tr>
+      <tr><td>flex-direction</td><td>Elige el eje principal: row o column.</td><td>Menú vertical en el móvil</td></tr>
+      <tr><td>justify-content</td><td>Distribuye en el eje principal.</td><td>space-between para separar logo y menú</td></tr>
+      <tr><td>align-items</td><td>Alinea en el eje cruzado.</td><td>center para centrar verticalmente</td></tr>
+      <tr><td>gap</td><td>Espacio fijo entre elementos.</td><td>Separación de 12px entre botones</td></tr>
+      <tr><td>flex-wrap</td><td>Permite saltos de línea.</td><td>Etiquetas que se acomodan</td></tr>
+      <tr><td>flex: 1</td><td>El elemento crece y reparte el espacio libre.</td><td>Buscar ocupa el resto de la barra</td></tr>
+    </tbody>
+  </table>
+
+  <h3>qué hace exactamente flex: 1</h3>
+  <p><code>flex: 1</code> es la forma corta de <code>flex-grow: 1</code>, que reparte el espacio sobrante entre los elementos que pueden crecer. En una barra con logo y buscador, dar <code>flex: 1</code> al buscador hace que ocupe todo el hueco que queda. Es la propiedad que más usas para "este elemento llena el resto".</p>
+
+  <h2>Ejemplo de navbar con Flexbox</h2>
+  <pre><code>&lt;nav class="navbar"&gt;
+  &lt;a class="logo" href="#"&gt;Mi App&lt;/a&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Productos&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}</code></pre>
+
+  <h3>Centrar es más fácil de lo que parece</h3>
+  <p>Con <code>display: flex</code> en el contenedor y <code>justify-content: center</code> más <code>align-items: center</code>, cualquier contenido queda centrado en ambos ejes. Con Grid, la versión corta es <code>place-items: center</code>. Antes de Flexbox esto costaba trucos con márgenes automáticos; hoy es una línea.</p>
+
+  <h2>Grid</h2>
+  <p>Se activa con <code>display: grid</code>. Sus propiedades clave son:</p>
+  <ul>
+    <li><strong>grid-template-columns:</strong> define el número y tamaño de columnas.</li>
+    <li><strong>repeat():</strong> repite un patrón, como <code>repeat(3, 1fr)</code>.</li>
+    <li><strong>grid-gap:</strong> espacio entre celdas.</li>
+    <li><strong>grid-template-areas:</strong> nombra zonas del layout y las colocas por nombre.</li>
+    <li><strong>place-items:</strong> centra los elementos en su celda (center).</li>
+  </ul>
+  <pre><code>.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 16px;
+}
+
+.tarjeta {
+  display: grid;
+  place-items: center;
+  height: 200px;
+}</code></pre>
+
+  <h3>La unidad fr: espacio fraccionado</h3>
+  <p><code>1fr</code> significa "una fracción del espacio disponible". Con <code>repeat(3, 1fr)</code> creas tres columnas iguales que reparten todo el ancho. Mezcladas con tamaños fijos funcionan igual: <code>200px 1fr</code> da una columna fija de 200px y otra que ocupa el resto. Es la base de casi todos los layouts modernos.</p>
+
+  <h2>Ejemplo de galería con Grid</h2>
+  <pre><code>&lt;div class="galeria"&gt;
+  &lt;div class="tarjeta"&gt;Foto 1&lt;/div&gt;
+  &lt;div class="tarjeta"&gt;Foto 2&lt;/div&gt;
+  &lt;div class="tarjeta"&gt;Foto 3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Un truco clásico para centrar: al contenedor aplícale <code>display: grid</code> y <code>place-items: center</code>. Funciona siempre, no importa el tamaño del contenido.</div>
+
+  <h2>Layout con áreas de Grid</h2>
+  <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-gap: 12px;
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</code></pre>
+
+  <h3>Leer un template de áreas</h3>
+  <p>Cada fila de <code>grid-template-areas</code> es una línea del layout. La primera fila dice "header header": el header ocupa las dos columnas. La segunda "sidebar main": la sidebar va en la primera columna y el contenido en la segunda. Es un dibujo en texto que se lee igual que se ve la página. Cambiar el layout entero es mover palabras de fila, sin tocar el HTML.</p>
+
+  <h3>Ejemplo completo: página de panel con header, sidebar y contenido</h3>
+  <p>Combina Grid para el layout general y Flexbox para el contenido interno, tal y como se hace en cualquier dashboard real:</p>
+  <pre><code>&lt;div class="panel"&gt;
+  &lt;header class="cabecera"&gt;Panel de control&lt;/header&gt;
+  &lt;aside class="lateral"&gt;
+    &lt;nav&gt;Menú lateral&lt;/nav&gt;
+  &lt;/aside&gt;
+  &lt;main class="contenido"&gt;
+    &lt;div class="tarjetas"&gt;
+      &lt;div class="tarjeta"&gt;Ventas&lt;/div&gt;
+      &lt;div class="tarjeta"&gt;Usuarios&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/div&gt;
+
+.panel {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "lateral contenido";
+  gap: 12px;
+  min-height: 100vh;
+}
+.cabecera   { grid-area: cabecera; background: #0b6; color: white; padding: 12px; }
+.lateral    { grid-area: lateral;  background: #f5f5f5; padding: 12px; }
+.contenido  { grid-area: contenido; }
+
+.tarjetas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tarjeta {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}</code></pre>
+  <p>Observa el patrón: Grid decide dónde va cada bloque grande, y Flexbox reparte el contenido dentro de cada bloque. Las tarjetas se colocan solas en fila con <code>flex</code> y bajan de línea en pantallas estrechas gracias a <code>flex-wrap</code>.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En proyectos reales el patrón es sistemático: <strong>Grid para la estructura</strong> (la página o el panel se divide en zonas) y <strong>Flexbox para los componentes</strong> (barra de navegación, filas de botones, alinear una etiqueta con su valor). Al inspeccionar un código ajeno verás display grid en los contenedores grandes y display flex en las piezas pequeñas. También verás mucho <code>gap</code> en lugar de márgenes por elemento: es la forma moderna de separar sin calcular espacios manuales.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: usar Flexbox para todo el layout de la página y "arreglar" los espacios con márgenes negativos o con alturas fijas. Cuando añaden una columna o una fila nueva, todo se rompe y hay que rehacer el CSS. Corrección: define las zonas grandes con Grid y las filas/columnas de Grid te dan el plano; dentro de cada celda, Flexbox alinea el contenido.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Grid y Flexbox no compiten: se complementan. Usa Grid para el layout general y Flexbox para alinear el contenido dentro de cada celda.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una página con un <code>&lt;nav&gt;</code> que tenga tres enlaces repartidos con <code>justify-content: space-between</code>.</li>
+    <li>Debajo, añade un <code>&lt;div&gt;</code> con nueve tarjetas.</li>
+    <li>Aplica <code>display: grid</code> con <code>repeat(3, 1fr)</code> y <code>grid-gap: 12px</code>.</li>
+    <li>Haz que cada tarjeta centre su contenido con <code>place-items: center</code>.</li>
+    <li>Cambia el número de columnas a 2 y observa cómo se reacomoda la galería.</li>
+    <li>Añade un header y una sidebar con <code>grid-template-areas</code> para ver el layout completo.</li>
+  </ol>
+  <p>Ya puedes organizar elementos en pantalla. En la próxima lección aprenderás a dar vida a la página con JavaScript.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

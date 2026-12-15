@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensamble: Random Forest y Gradient Boosting - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Ensamble: Random Forest y Gradient Boosting</h1>
+<p class="lead">Un solo árbol es débil; cientos de árboles votando en conjunto casi siempre ganan. Los ensambles combinan muchos modelos simples en uno solo fuerte, y hoy son el caballo de batalla de los problemas tabulares: la mayoría de las soluciones ganadoras de kaggle de datos de tablas usan Random Forest o Gradient Boosting.</p>
+
+<blockquote>
+La intuición del ensamble es la de una votación democrática: un solo experto puede equivocarse, pero cientos de expertos entrenados de formas ligeramente distintas promediando su voto rara vez se equivocan en la misma dirección.
+</blockquote>
+
+<h2>Por qué los conjuntos de modelos ganan</h2>
+<p>Un modelo único tiene una sola visión de los datos: comete sus propios errores sistemáticos. Un ensamble entrena muchos modelos con variaciones (distintas muestras de datos, distintos subconjuntos de features, distintos pesos a los errores) y combina sus predicciones. Los errores individuales se cancelan entre sí y queda lo que todos coinciden: el patrón real. Es la misma razón por la que un panel de médicos acierta más que un médico solo.</p>
+<p>La condición para que el truco funcione es que los modelos sean <strong>diversos</strong>: si todos se equivocan igual, promediarlos no arregla nada. Por eso Random Forest y el boosting se esfuerzan tanto en generar variaciones entre sus árboles, cada uno a su manera.</p>
+
+<h3>Varianza, sesgo y la apuesta del ensamble</h3>
+<p>Los errores de un modelo se pueden separar en dos fuentes. El <strong>sesgo</strong> es el error sistemático (el modelo es demasiado simple y se equivoca siempre en la misma dirección); la <strong>varianza</strong> es la sensibilidad a los datos de entrenamiento (cambia mucho el modelo si cambia la muestra). Un árbol solo tiene mucha varianza: cambia muchísimo con cada muestra. Los ensambles apuestan a bajar la varianza sin subir el sesgo: muchos modelos, cada uno con su varianza, y el promedio reduce el ruido individual.</p>
+
+<h2>Bagging: el camino de Random Forest</h2>
+<p><strong>Bagging</strong> (bootstrap aggregating) entrena muchos árboles en paralelo, cada uno con una muestra aleatoria de los datos (con reemplazo) y, en Random Forest, además con una muestra aleatoria de features por división. Cada árbol se equivoca distinto, y el promedio de la votación baja la varianza. El resultado: un modelo que casi no sobreajusta y tolera mucho ruido.</p>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+iris = load_iris()
+bosque = RandomForestClassifier(n_estimators=100, random_state=42)
+
+puntajes = cross_val_score(bosque, iris.data, iris.target, cv=5)
+print("Random Forest exactitud:", puntajes.mean())</code></pre>
+<ul>
+<li><strong>n_estimators</strong>: cantidad de árboles. Más árboles, más estable; a partir de cierto punto, no suma.</li>
+<li><strong>max_depth</strong>: poda por árbol. Árboles poco profundos evitan el overfitting.</li>
+<li><strong>max_features</strong>: cuántas features se sortean por división. Chico = más diversidad.</li>
+<li><strong>random_state</strong>: fijalo siempre para comparar experimentos.</li>
+</ul>
+
+<h3>Muestreo con reemplazo: por qué es clave</h3>
+<p>El muestreo <em>con reemplazo</em> (cada árbol sortea su muestra volviendo a meter cada fila al mazo) hace que cada árbol vea datos repetidos y omita otros. En promedio, cada árbol entrena con ~63% de las filas originales. Esa omisión es la que produce diversidad: cada árbol tiene una visión ligeramente distinta, y además las filas que un árbol no vio sirven para medirlo de forma honesta (el <em>out-of-bag</em>). Sin reemplazo, todos los árboles verían lo mismo y el ensamble degeneraría en un solo árbol.</p>
+
+<h2>Feature importances</h2>
+<p>Random Forest te dice gratis qué features importan: mide cuánto mejoran la división los árboles cuando usan cada feature. Es el punto de partida para explicar el modelo al negocio y para filtrar columnas basura.</p>
+<pre><code>import numpy as np
+
+bosque.fit(iris.data, iris.target)
+importancias = bosque.feature_importances_
+for nombre, valor in zip(iris.feature_names, importancias):
+    print(f"{nombre}: {valor:.3f}")
+print("Orden:", iris.feature_names[np.argsort(importancias)[::-1]])</code></pre>
+<p>Ojo: importancia no es causalidad. Una feature muy correlacionada con otras reparte su peso y baja en el ranking; que salga baja no significa que sea inútil, solo que otro reparte su crédito.</p>
+
+<h3>Leer las importancias con criterio</h3>
+<p>Las importancias de Random Forest son una brújula, no un veredicto. Sirven para ordenar features en una primera exploración, para detectar columnas completamente muertas (importancia cerca de 0) y para mostrarle al negocio qué datos explican el resultado. Pero no las uses para eliminar features automáticamente con un corte arbitrario: una feature con importancia 0.01 puede ser la única que distingue dos casos raros que sí importan. En el trabajo real, las importancias guían la conversación, y la eliminación se valida con métricas.</p>
+
+<h2>Boosting: Gradient Boosting</h2>
+<p>El <strong>boosting</strong> va al revés del bagging: en vez de entrenar en paralelo, entrena <em>en secuencia</em>. Cada árbol nuevo se enfoca en los errores que dejaron los anteriores. Gradient Boosting hace ese foco de forma matemática: ajusta cada árbol a los residuos (los errores) del conjunto actual. Es más potente que Random Forest con tablas, pero también más sensible a los hiperparámetros y más propenso a sobreajustar si no se controla.</p>
+<pre><code>from sklearn.ensemble import GradientBoostingClassifier
+
+gb = GradientBoostingClassifier(n_estimators=100, max_depth=3, random_state=42)
+gb.fit(iris.data, iris.target)
+print("Gradient Boosting exactitud:", gb.score(iris.data, iris.target))
+
+print("Probabilidades primeras 2 filas:")
+print(gb.predict_proba(iris.data[:2]))</code></pre>
+<ul>
+<li><strong>learning_rate</strong>: el paso que da cada árbol. Chico = aprendizaje lento y estable, pero necesita más árboles.</li>
+<li><strong>n_estimators</strong>: cantidad de árboles en la secuencia.</li>
+<li><strong>max_depth</strong>: árboles chicos (2 a 4) son la norma en boosting.</li>
+<li><strong>Regla práctica</strong>: subir n_estimators y bajar learning_rate suele mejorar, hasta donde el tiempo de cómputo lo permita.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Gradient Boosting es un caballo de carrera: rápido y brillante, pero sobreajusta si lo dejás correr sin frenos. Con n_estimators muy alto y learning_rate alto, memoriza el train. La validación cruzada de la lección 07-04 es tu cinturón de seguridad obligatorio.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: entrenar Gradient Boosting con cientos de árboles y learning_rate alto, ver una exactitud perfecta en train y reportarla como si fuera el resultado. Ese número no es del modelo real: es la memoria. La corrección: evaluar el boosting siempre con validación cruzada (o un validation set), comparar su score de test contra la línea base de Random Forest, y reducir n_estimators o bajar learning_rate hasta que train y test queden cerca.
+</div>
+
+<h2>XGBoost y LightGBM</h2>
+<p>Gradient Boosting tiene versiones de altas prestaciones muy usadas en la industria: <strong>XGBoost</strong> y <strong>LightGBM</strong>. Aportan optimizaciones de velocidad y regularización que los hacen más rápidos y estables sobre datasets grandes. En scikit-learn no vienen incluidos; se instalan aparte (<code>pip install xgboost lightgbm</code>), pero comparten la misma API de scikit-learn, así que lo que aprendiste acá se transfiere directo.</p>
+<pre><code># from xgboost import XGBClassifier
+# from lightgbm import LGBMClassifier
+# la API es la de scikit-learn: fit, predict, score, predict_proba
+# modelo = XGBClassifier(n_estimators=200, learning_rate=0.05)</code></pre>
+<p>En proyectos tabulares reales, la pelea suele quedar entre Random Forest (más robusto, menos tuning) y XGBoost/LightGBM (más potencia, más tuning). Si tenés tiempo de cómputo, se prueban los dos y se elige por validación cruzada.</p>
+
+<h2>Los hiperparámetros que más importan</h2>
+<p>Random Forest y Gradient Boosting son robustos por defecto, pero tres o cuatro hiperparámetros concentran casi todo el efecto. Una tabla de referencia rápida para orientarte antes de tunear:</p>
+<table>
+<thead>
+<tr><th>Hiperparámetro</th><th>Qué controla</th><th>Regla típica</th></tr>
+</thead>
+<tbody>
+<tr><td>n_estimators</td><td>Cantidad de árboles</td><td>100 a 1000; más allá, no suma</td></tr>
+<tr><td>max_depth</td><td>Profundidad por árbol</td><td>RF: 10 a 20; GBM: 3 a 6</td></tr>
+<tr><td>learning_rate (GBM)</td><td>Paso de aprendizaje</td><td>0.01 a 0.1, compensado con más árboles</td></tr>
+<tr><td>max_features (RF)</td><td>Features sorteadas por división</td><td>sqrt(n) es el default que anda bien</td></tr>
+</tbody>
+</table>
+<p>No hace falta probar todas las combinaciones: se ajusta un parámetro por vez sobre la zona donde el modelo mejoró, y se compara siempre con validación cruzada.</p>
+
+<h2>La versión de regresión</h2>
+<p>Todo lo visto tiene su par para predecir números: <code>RandomForestRegressor</code> y <code>GradientBoostingRegressor</code>. La idea es idéntica; cambia que cada árbol predice un valor y el ensamble promedia los resultados en vez de votar. El código es el mismo, solo cambia el nombre del modelo y la métrica de evaluación (MAE, RMSE, R2, como en la lección 07-02).</p>
+<pre><code>from sklearn.ensemble import RandomForestRegressor
+from sklearn.model_selection import cross_val_score
+from sklearn.datasets import load_diabetes
+
+diabetes = load_diabetes()
+bosque_reg = RandomForestRegressor(n_estimators=100, random_state=42)
+puntajes = cross_val_score(bosque_reg, diabetes.data, diabetes.target, cv=5, scoring="r2")
+print("R2 promedio:", puntajes.mean())</code></pre>
+
+<h2>Ejemplo completo</h2>
+<p>Comparar un árbol solo, Random Forest y Gradient Boosting sobre el mismo dataset, con validación cruzada para que la nota sea honesta.</p>
+<pre><code>from sklearn.datasets import load_wine
+from sklearn.model_selection import cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+
+vino = load_wine()
+modelos = {
+    "Árbol solo": DecisionTreeClassifier(max_depth=4, random_state=42),
+    "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
+    "Gradient Boosting": GradientBoostingClassifier(n_estimators=100, random_state=42),
+}
+for nombre, modelo in modelos.items():
+    puntajes = cross_val_score(modelo, vino.data, vino.target, cv=5)
+    print(f"{nombre}: {puntajes.mean():.3f} (+- {puntajes.std():.3f})")</code></pre>
+<p>Lo esperable en datos tabulares: el árbol solo queda atrás, y los dos ensambles lo superan con holgura. La comparación con desviación estándar te dice también cuál es más estable.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Default para tablas</strong>: cuando el equipo recibe una tabla y no hay un motivo fuerte para otra cosa, el primer modelo serio es Random Forest, seguido de XGBoost/LightGBM.</li>
+<li><strong>Feature importances a la presentación</strong>: se generan importancias y se muestran las top 10 al negocio. Ese gráfico cierra discusiones y guía qué datos hay que seguir recolectando.</li>
+<li><strong>Boostings en producción</strong>: LightGBM y XGBoost se sirven en API, con la versión congelada. Son modelos pequeños que predicen rápido, ideal para servir en línea.</li>
+<li><strong>Tuning con criterio</strong>: el equipo no prueba mil combinaciones al azar; barre learning_rate y n_estimators con validación cruzada y congela el mejor punto.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>load_wine</code> y compará con <code>cross_val_score</code> un <code>DecisionTreeClassifier</code> y un <code>RandomForestClassifier</code>.</li>
+<li>Mostrá las <code>feature_importances_</code> del bosque y listá las 3 features más importantes.</li>
+<li>Entrená un <code>GradientBoostingClassifier</code> con <code>learning_rate=0.05</code> y 200 árboles y compará su promedio con el bosque.</li>
+<li>Probá el bosque con <code>max_depth=None</code> y con <code>max_depth=3</code>: ¿cuál generaliza mejor en validación cruzada?</li>
+<li>Explicá con tus palabras la diferencia entre bagging (entrenar en paralelo) y boosting (entrenar sobre los errores).</li>
+</ol>
+<p>Si completaste los 5 pasos, ya usás los modelos que ganan competencias y trabajos: los ensambles de árboles.</p>
+<p class="lesson-end">Siguiente lección: las features y el preprocessing que hacen brillar a estos modelos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

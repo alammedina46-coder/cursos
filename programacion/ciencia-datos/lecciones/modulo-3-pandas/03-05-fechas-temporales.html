@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datos con fechas y series temporales - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Datos con fechas y series temporales</h1>
+<p class="lead">Las ventas por día, el tráfico de una web, la temperatura de un sensor: casi todo negocio se mide en el tiempo. Con pandas (instalado con <code>pip install pandas</code>) podés convertir textos en fechas, agrupar por mes o semana y calcular promedios móviles en pocas líneas. Esta lección te da la caja de herramientas temporal completa.</p>
+
+<blockquote>
+Una fecha no es un texto: es un tipo de dato con reglas propias. Cuando pandas sabe que una columna es de fechas, todo el análisis temporal se vuelve trivial: agrupar por mes, comparar años, calcular promedios móviles.
+</blockquote>
+
+<h2>Convertir texto en fechas: to_datetime</h2>
+<p>Lo primero es que pandas reconozca las fechas como tales. <code>pd.to_datetime</code> interpreta casi cualquier formato de texto común:</p>
+<pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "fecha_texto": ["2026-01-05", "2026-01-06", "2026-01-07"],
+    "ventas": [100, 120, 90],
+})
+
+df["fecha"] = pd.to_datetime(df["fecha_texto"])
+print(df["fecha"].dtype)
+# datetime64[ns]
+
+print(pd.to_datetime("05/01/2026", dayfirst=True))   # 2026-01-05 00:00:00
+print(pd.to_datetime("5 de enero de 2026", errors="coerce"))</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+La trampa del día y el mes: en gran parte de Latinoamérica "05/01/2026" es 5 de enero, pero pandas por defecto la lee como 5 de enero del formato mes/día/año (estadounidense) en algunos casos. Si tus fechas llegan en formato día/mes/año, pasá siempre <code>dayfirst=True</code>.
+</div>
+<p>Con <code>errors="coerce"</code>, los textos que no se pueden convertir se vuelven <code>NaT</code> (el equivalente temporal de <code>NaN</code>) en lugar de romper el script. Es el mismo patrón que vimos con <code>to_numeric</code>.</p>
+
+<h3>Los formatos que pandas entiende</h3>
+<p>No hace falta escribir un formato manual casi nunca: <code>to_datetime</code> detecta los formatos estándar solos. Lo que sí conviene saber es cuándo hay que ayudar:</p>
+<table>
+<thead>
+<tr><th>Entrada</th><th>Resultado</th><th>Detalle</th></tr>
+</thead>
+<tbody>
+<tr><td><code>2026-01-05</code></td><td>2026-01-05</td><td>ISO: siempre se entiende bien</td></tr>
+<tr><td><code>05/01/2026</code></td><td>5 de enero o 1 de mayo</td><td>Ambiguo: usá <code>dayfirst=True</code></td></tr>
+<tr><td><code>5 de enero de 2026</code></td><td>2026-01-05</td><td>Lo entiende, pero mejor normalizar antes</td></tr>
+<tr><td><code>2026-01-05 14:30</code></td><td>Fecha y hora</td><td>Guarda también la hora</td></tr>
+</tbody>
+</table>
+<p>La recomendación de los equipos de datos: pedir y generar fechas en formato ISO (<code>YYYY-MM-DD</code>) siempre que se pueda. Elimina la ambigüedad del día y el mes de raíz.</p>
+
+<h2>Extraer año, mes y día</h2>
+<p>Una vez que la columna es de fechas, accedés a sus componentes con <code>.dt</code>. Es el prefijo para fechas, igual que <code>.str</code> era para textos:</p>
+<pre><code>df["anio"] = df["fecha"].dt.year
+df["mes"] = df["fecha"].dt.month
+df["dia"] = df["fecha"].dt.day
+df["dia_semana"] = df["fecha"].dt.day_name()
+df["nombre_mes"] = df["fecha"].dt.month_name()
+
+print(df)
+#   fecha_texto  ventas       fecha  anio  mes  dia dia_semana nombre_mes
+# 0  2026-01-05     100 2026-01-05  2026    1    5     Monday    January</code></pre>
+<p>Estas columnas extra son la base para comparar un mes contra el mismo mes del año pasado o para detectar estacionalidad.</p>
+
+<h2>La fecha como índice</h2>
+<p>Para trabajar con series temporales de verdad, la fecha suele pasar a ser el índice del DataFrame. Esto habilita operaciones temporales directas:</p>
+<pre><code>df = df.set_index("fecha")
+print(df)
+#             ventas
+# fecha
+# 2026-01-05     100
+# 2026-01-06     120
+# 2026-01-07      90
+
+# ordenar por fecha por si el archivo no venía ordenado
+df = df.sort_index()</code></pre>
+<p>Con la fecha como índice, podés seleccionar rangos de tiempo con un slicing muy legible:</p>
+<pre><code>print(df.loc["2026-01-05":"2026-01-06"])</code></pre>
+<p>Si leés el archivo con <code>parse_dates=["fecha"]</code> y después <code>set_index</code>, tenés la serie lista en dos líneas. Es el patrón de arranque de cualquier análisis temporal.</p>
+
+<h2>resample: agrupar por periodos de tiempo</h2>
+<p>Para pasar de datos diarios a mensuales o semanales se usa <code>resample</code>, que agrupa por periodo y aplica una función. Las reglas más usadas son <code>"M"</code> (mes), <code>"W"</code> (semana), <code>"D"</code> (día), <code>"Q"</code> (trimestre) y <code>"Y"</code> (año):</p>
+<pre><code># ventas diarias durante dos meses
+indice = pd.date_range("2026-01-01", "2026-02-28", freq="D")
+serie = pd.Series(1, index=indice)   # ejemplo: un evento por día
+
+mensual = serie.resample("M").sum()
+print(mensual)
+# 2026-01-31    31
+# 2026-02-28    28
+
+semanal = serie.resample("W").sum()   # cierra la semana en domingo</code></pre>
+<p>En un DataFrame con varias columnas, <code>resample</code> se combina con <code>agg</code> igual que en groupby:</p>
+<pre><code>resumen = df.resample("M").agg({
+    "ventas": ["sum", "mean", "count"],
+})</code></pre>
+
+<h3>La tabla de frecuencias</h3>
+<p><code>resample</code> exige un índice de fechas y una regla de frecuencia. Estas son las que vas a usar el 95% de las veces:</p>
+<table>
+<thead>
+<tr><th>Regla</th><th>Periodo</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>"D"</code></td><td>Día</td><td>serie diaria</td></tr>
+<tr><td><code>"W"</code></td><td>Semana</td><td>reportes semanales</td></tr>
+<tr><td><code>"M"</code></td><td>Mes</td><td>resumen mensual de ventas</td></tr>
+<tr><td><code>"Q"</code></td><td>Trimestre</td><td>resultados por trimestre</td></tr>
+<tr><td><code>"Y"</code></td><td>Año</td><td>balances anuales</td></tr>
+</tbody>
+</table>
+<p>Las reglas se pueden combinar con el <code>agg</code> que ya conocés: <code>resample("M").agg(["sum", "mean"])</code>. Es el mismo groupby de la lección 03-04, pero con periodos de tiempo en vez de categorías.</p>
+
+<h2>Completar periodos: asfreq</h2>
+<p>Si tu serie tiene huecos (faltan días) y necesitás un periodo completo y parejo, <code>asfreq</code> reindexa a la frecuencia que pedís y deja <code>NaN</code> donde no hay dato:</p>
+<pre><code>serie_completa = serie.asfreq("D")     # asegura un valor por día
+serie_semanal = serie.asfreq("W")</code></pre>
+<p>Es distinto de <code>resample</code>: <code>resample</code> agrupa (varios valores se juntan en uno), <code>asfreq</code> reindexa (no agrega nada, solo completa o recorta el calendario).</p>
+
+<h2>Desplazar valores: shift</h2>
+<p><code>shift</code> mueve los valores hacia adelante o hacia atrás en el tiempo. Es la herramienta para calcular cambios entre periodos o la versión de ayer de un dato:</p>
+<pre><code>df["ventas_ayer"] = df["ventas"].shift(1)
+df["cambio_dia"] = df["ventas"] - df["ventas"].shift(1)
+print(df.head())
+#             ventas  ventas_ayer  cambio_dia
+# fecha
+# 2026-01-05     100          NaN         NaN
+# 2026-01-06     120        100.0        20.0
+# 2026-01-07      90        120.0       -30.0</code></pre>
+<p>El primer valor queda <code>NaN</code> porque no tiene "ayer": eso es esperado y se maneja con <code>dropna()</code> si molesta.</p>
+
+<h2>Ventanas móviles: rolling</h2>
+<p>El promedio móvil (o de 7 días, 30 días) suaviza la serie y muestra la tendencia sin el ruido diario. <code>rolling</code> calcula la función sobre una ventana deslizante:</p>
+<pre><code>df["promedio_7"] = df["ventas"].rolling(window=7).mean()
+df["total_30"] = df["ventas"].rolling(window=30).sum()
+
+# también sirve con otras funciones y en un DataFrame completo
+df[["ventas", "promedio_7"]].rolling(7).mean().head(10)</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Las primeras filas de un <code>rolling</code> quedan en <code>NaN</code> porque todavía no hay ventana completa (con ventana de 7, los primeros 6 valores no tienen promedio). Es normal: no es un error, es la definición de la ventana. Guardalo en una columna nueva en lugar de pisar los datos.
+</div>
+<p>La elección del tamaño de la ventana es una decisión de negocio, no técnica: una ventana de 7 muestra la semana y suaviza el efecto del fin de semana; una de 30 muestra el mes y esconde mucho más. Cuanto más grande la ventana, más lisa la línea y más lenta la reacción a los cambios reales.</p>
+
+<h2>Ejemplo completo: análisis de ventas diarias</h2>
+<p>Un flujo completo de análisis temporal sobre ventas diarias: leer, convertir, agrupar por mes y calcular tendencia con promedio móvil.</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("datos/ventas_diarias.csv", parse_dates=["fecha"])
+# parse_dates convierte la columna en fecha directamente al leer
+
+df = df.set_index("fecha").sort_index()
+print(df.info())
+
+# ventas por mes
+mensual = df["monto"].resample("M").sum()
+print(mensual)
+
+# promedio móvil de 7 días para ver la tendencia
+df["tendencia"] = df["monto"].rolling(window=7).mean()
+
+# comparación entre un día y el anterior
+df["delta"] = df["monto"] - df["monto"].shift(1)
+
+# mejor mes del año
+mejor = mensual.idxmax()
+print("Mejor mes:", mejor.strftime("%Y-%m"), mensual.max())</code></pre>
+<p>El flujo recorre toda la lección: la lectura ya convierte fechas con <code>parse_dates</code>, el índice se ordena, y después <code>resample</code>, <code>rolling</code> y <code>shift</code> responden cada una su pregunta: totales por mes, tendencia y cambio día a día.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los datos temporales se validan por rango</strong>: antes de analizar, se mira el mínimo y el máximo de la columna de fechas. Si aparecen fechas de 1999 o de 2100, hay errores de carga que hay que limpiar.</li>
+<li><strong>La zona horaria se define al inicio</strong>: en equipos con operación en varios países, las fechas se normalizan a una sola zona (generalmente UTC) antes de comparar cualquier serie.</li>
+<li><strong>Los promedios móviles se usan para reportar tendencia</strong>: los reportes de negocio muestran el promedio de 7 o 30 días, no el número crudo del día, porque es más estable y más fácil de comunicar.</li>
+<li><strong>Se comparan periodos equivalentes</strong>: para hablar de "crecimiento", se compara el mes actual contra el mismo mes del año anterior, no contra el mes previo, porque las ventas tienen estacionalidad.</li>
+</ul>
+<p>El análisis temporal es lo que más aparece en reportes y dashboards de negocio: dominar fechas, resample y rolling te permite hablar el mismo idioma que el área comercial.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un DataFrame con fechas diarias de un mes (podés usar <code>pd.date_range</code>) y valores de ventas que inventes.</li>
+<li>Convertí la fecha con <code>pd.to_datetime</code> y extraé columnas de año, mes y nombre del día.</li>
+<li>Poné la fecha como índice y ordená con <code>sort_index()</code>.</li>
+<li>Calculá el total mensual con <code>resample("M")</code> y el promedio móvil de 7 días con <code>rolling</code>.</li>
+<li>Agregá una columna de cambio contra el día anterior con <code>shift</code> y contá cuántos días crecieron.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés manejar series temporales: fechas, periodos, desplazamientos y ventanas móviles.</p>
+<p class="lesson-end">Siguiente lección: tidy data y reordenar tablas con melt y pivot.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

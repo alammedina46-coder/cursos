@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estructura de un proyecto profesional - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>Estructura de un proyecto profesional</h1>
+<p class="lead">Puedes escribir una API que funcione en un solo archivo. Pero un proyecto real crece, llegan más desarrolladores, más endpoints, más reglas de negocio. La diferencia entre un proyecto que se mantiene y uno que se vuelve un infierno está en su estructura. Esta lección te enseña a organizar el código como se hace en el trabajo.</p>
+
+<h2>El problema del index.js gigante</h2>
+<p>Es la etapa por la que pasamos todos: un solo archivo con rutas, lógica, validaciones y "base de datos". Funciona... hasta que no. Los síntomas:</p>
+<ul>
+<li>Un archivo de más de 500 líneas donde todo depende de todo.</li>
+<li>Cambiar una regla de negocio implica tocar el archivo entero.</li>
+<li>Probar el código es casi imposible: no hay piezas independientes que testear.</li>
+<li>Dos desarrolladores editando el mismo archivo se pisan constantemente.</li>
+</ul>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Un archivo gigante no es un problema de estilo: es un problema de ingeniería. Cuando "todo está conectado con todo", cada cambio corre el riesgo de romper algo que no ves. La separación de responsabilidades no es un lujo, es la forma de mantener el código sano.</div>
+
+<h2>La separación de responsabilidades</h2>
+<p>La idea central: cada pieza hace <strong>una sola cosa</strong>. En una API, las responsabilidades se dividen en capas:</p>
+
+<table>
+<thead>
+<tr><th>Capa</th><th>Responsabilidad</th><th>Qué NO hace</th></tr>
+</thead>
+<tbody>
+<tr><td>Routes</td><td>Mapear método+URL a un controlador</td><td>No contiene lógica</td></tr>
+<tr><td>Controllers</td><td>Recibir la petición, llamar al servicio, armar la respuesta</td><td>No consulta la base de datos directamente</td></tr>
+<tr><td>Services</td><td>La lógica de negocio</td><td>No sabe cómo se arma una respuesta HTTP</td></tr>
+<tr><td>Models / Repositories</td><td>Acceso a datos (aquí vive la "base de datos")</td><td>No define rutas ni respuestas</td></tr>
+<tr><td>Middlewares</td><td>Procesar la petición antes de los controladores</td><td>No contiene reglas de negocio</td></tr>
+<tr><td>Utils</td><td>Funciones auxiliares genéricas</td><td>No depende de la app</td></tr>
+<tr><td>Config</td><td>Configuración y variables de entorno</td><td>No contiene lógica</td></tr>
+</tbody>
+</table>
+
+<blockquote>
+<p>La regla de oro de la dependencia: el controlador depende del servicio, el servicio depende del repositorio, y nadie depende "hacia arriba". Así, puedes cambiar una capa sin tocar las demás.</p>
+</blockquote>
+
+<h2>El árbol de carpetas de una API real</h2>
+<p>Un ejemplo típico de un proyecto Node/Express con capas:</p>
+
+<pre><code>mi-api/
+├── src/
+│   ├── config/
+│   │   ├── index.js            # carga y valida variables de entorno
+│   │   └── db.js               # conexión a la base de datos
+│   ├── controllers/
+│   │   ├── usuariosController.js
+│   │   └── tareasController.js
+│   ├── services/
+│   │   ├── usuariosService.js
+│   │   └── tareasService.js
+│   ├── repositories/
+│   │   ├── usuariosRepository.js
+│   │   └── tareasRepository.js
+│   ├── middlewares/
+│   │   ├── autenticar.js
+│   │   ├── validar.js
+│   │   └── manejoErrores.js
+│   ├── routes/
+│   │   ├── index.js            # monta todos los routers
+│   │   ├── usuariosRoutes.js
+│   │   └── tareasRoutes.js
+│   ├── models/
+│   │   └── tarea.js            # estructura y validación del dato
+│   ├── utils/
+│   │   ├── responder.js        # helpers para respuestas
+│   │   └── errores.js          # clases de errores personalizadas
+│   └── app.js                  # arma la aplicación (middlewares + rutas)
+├── tests/
+│   ├── services/
+│   └── controllers/
+├── .env.example                # plantilla de variables de entorno
+├── .gitignore                  # qué no subir al repositorio
+├── package.json
+└── README.md
+</code></pre>
+
+<p>Analicemos el flujo: una petición entra a <code>app.js</code>, pasa por los middlewares, encuentra su ruta en <code>routes/</code>, esa ruta llama al <strong>controlador</strong>, el controlador llama al <strong>servicio</strong>, el servicio usa el <strong>repositorio</strong>, y el repositorio toca los datos. La respuesta sube por el mismo camino.</p>
+
+<h2>El enrutador modular</h2>
+<p>En lugar de registrar todas las rutas en <code>app.js</code>, cada recurso tiene su propio <strong>router</strong>:</p>
+
+<pre><code>// src/routes/usuariosRoutes.js
+const { Router } = require("express");
+const usuariosController = require("../controllers/usuariosController");
+const { autenticar } = require("../middlewares/autenticar");
+
+const router = Router();
+
+router.get("/", autenticar, usuariosController.listar);
+router.get("/:id", autenticar, usuariosController.obtener);
+router.post("/", autenticar, usuariosController.crear);
+
+module.exports = router;
+</code></pre>
+
+<pre><code>// src/routes/index.js — el montaje central
+const { Router } = require("express");
+const usuariosRoutes = require("./usuariosRoutes");
+const tareasRoutes = require("./tareasRoutes");
+
+const router = Router();
+
+router.use("/usuarios", usuariosRoutes);
+router.use("/tareas", tareasRoutes);
+
+module.exports = router;
+</code></pre>
+
+<pre><code>// src/app.js
+const express = require("express");
+const rutas = require("./routes");
+
+const app = express();
+app.use(express.json());
+
+// middlewares globales antes que las rutas
+app.use("/api", rutas);          // todas las rutas bajo /api
+
+// 404 y manejo de errores al final
+app.use((req, res) =&gt; res.status(404).json({ error: "ruta_no_encontrada" }));
+app.use(require("./middlewares/manejoErrores"));
+
+module.exports = app;
+</code></pre>
+
+<pre><code>// server.js — el punto de entrada
+const app = require("./src/app");
+
+const PUERTO = process.env.PORT || 3000;
+
+app.listen(PUERTO, () =&gt; {
+  console.log(`API escuchando en el puerto ${PUERTO}`);
+});
+</code></pre>
+
+<p>Ventajas del router modular:</p>
+<ul>
+<li>Cada archivo es pequeño y con una sola responsabilidad.</li>
+<li>Las rutas de un recurso se ven de una sola pasada.</li>
+<li>Cambios en un recurso no tocan a los demás.</li>
+</ul>
+
+<h2>Las capas con ejemplos concretos</h2>
+<h3>Controller: delgado, solo orquesta</h3>
+<pre><code>// src/controllers/tareasController.js
+const tareasService = require("../services/tareasService");
+
+async function listar(req, res, next) {
+  try {
+    const tareas = await tareasService.listarTodas(req.usuario.id);
+    res.json(tareas);
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function crear(req, res, next) {
+  try {
+    const nueva = await tareasService.crear(req.usuario.id, req.body);
+    res.status(201).json(nueva);
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { listar, crear };
+</code></pre>
+
+<h3>Service: la lógica de negocio vive aquí</h3>
+<pre><code>// src/services/tareasService.js
+const tareasRepository = require("../repositories/tareasRepository");
+
+async function listarTodas(usuarioId) {
+  // regla de negocio: solo las tareas del usuario
+  const tareas = await tareasRepository.buscarPorUsuario(usuarioId);
+  return tareas;
+}
+
+async function crear(usuarioId, datos) {
+  if (!datos.titulo || typeof datos.titulo !== "string") {
+    const error = new Error("titulo_invalido");
+    error.codigo = "VALIDACION";
+    throw error;
+  }
+  return tareasRepository.insertar({ ...datos, usuarioId, completada: false });
+}
+
+module.exports = { listarTodas, crear };
+</code></pre>
+
+<h3>Repository: el único que toca los datos</h3>
+<pre><code>// src/repositories/tareasRepository.js
+// Hoy es un arreglo en memoria. Mañana será una base de datos.
+// El resto de la app no debe enterarse del cambio.
+let tareas = [];
+let siguienteId = 1;
+
+async function buscarPorUsuario(usuarioId) {
+  return tareas.filter((t) =&gt; t.usuarioId === usuarioId);
+}
+
+async function insertar(datos) {
+  const nueva = { id: siguienteId++, ...datos };
+  tareas.push(nueva);
+  return nueva;
+}
+
+module.exports = { buscarPorUsuario, insertar };
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Nota cómo el repositorio es la única pieza que "sabe" que los datos están en un arreglo. Cuando migres a PostgreSQL o MongoDB, solo cambias este archivo. Esa es la idea de la capa de acceso a datos: aislar el cambio de tecnología.</div>
+
+<h2>Antes y después: el refactor</h2>
+<p>Veamos el refactor de un <code>index.js</code> caótico a una estructura limpia.</p>
+
+<h3>ANTES: todo en un archivo (así NO)</h3>
+<pre><code>// index.js — el monstruo de 400 líneas
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+let tareas = [];
+let siguienteId = 1;
+
+app.use((req, res, next) =&gt; {
+  const token = req.headers.authorization;
+  if (!token || token !== "secreto-demo") {
+    return res.status(401).json({ error: "no_autorizado" });
+  }
+  req.usuarioId = 42;
+  next();
+});
+
+app.get("/api/tareas", (req, res) =&gt; {
+  const misTareas = tareas.filter((t) =&gt; t.usuarioId === req.usuarioId);
+  res.json(misTareas);
+});
+
+app.post("/api/tareas", (req, res) =&gt; {
+  if (!req.body.titulo) {
+    return res.status(422).json({ error: "titulo_invalido" });
+  }
+  const nueva = { id: siguienteId++, usuarioId: req.usuarioId, titulo: req.body.titulo, completada: false };
+  tareas.push(nueva);
+  res.status(201).json(nueva);
+});
+
+// ... 200 líneas más: más rutas, validaciones y manejo de errores
+app.listen(3000);
+</code></pre>
+
+<h3>DESPUÉS: la misma API en capas</h3>
+<pre><code>// src/app.js — solo arma la aplicación
+const express = require("express");
+const rutas = require("./routes");
+
+const app = express();
+app.use(express.json());
+app.use("/api", rutas);
+
+app.use((req, res) =&gt; res.status(404).json({ error: "ruta_no_encontrada" }));
+app.use(require("./middlewares/manejoErrores"));
+
+module.exports = app;
+</code></pre>
+
+<pre><code>// src/middlewares/autenticar.js — su propia pieza
+function autenticar(req, res, next) {
+  const token = req.headers.authorization;
+  if (!token || token !== "secreto-demo") {
+    return res.status(401).json({ error: "no_autorizado" });
+  }
+  req.usuarioId = 42;
+  next();
+}
+
+module.exports = autenticar;
+</code></pre>
+
+<pre><code>// src/routes/tareasRoutes.js — rutas puras
+const { Router } = require("express");
+const tareasController = require("../controllers/tareasController");
+const { autenticar } = require("../middlewares/autenticar");
+
+const router = Router();
+router.use(autenticar);
+router.get("/", tareasController.listar);
+router.post("/", tareasController.crear);
+
+module.exports = router;
+</code></pre>
+
+<pre><code>// src/controllers/tareasController.js
+const tareasService = require("../services/tareasService");
+
+async function listar(req, res, next) {
+  try {
+    res.json(await tareasService.listarTodas(req.usuarioId));
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function crear(req, res, next) {
+  try {
+    const nueva = await tareasService.crear(req.usuarioId, req.body);
+    res.status(201).json(nueva);
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { listar, crear };
+</code></pre>
+
+<pre><code>// src/services/tareasService.js
+const tareasRepository = require("../repositories/tareasRepository");
+
+async function listarTodas(usuarioId) {
+  return tareasRepository.buscarPorUsuario(usuarioId);
+}
+
+async function crear(usuarioId, datos) {
+  if (!datos.titulo) {
+    const error = new Error("titulo_invalido");
+    error.codigo = "VALIDACION";
+    throw error;
+  }
+  return tareasRepository.insertar({ ...datos, usuarioId, completada: false });
+}
+
+module.exports = { listarTodas, crear };
+</code></pre>
+
+<pre><code>// src/repositories/tareasRepository.js
+let tareas = [];
+let siguienteId = 1;
+
+async function buscarPorUsuario(usuarioId) {
+  return tareas.filter((t) =&gt; t.usuarioId === usuarioId);
+}
+
+async function insertar(datos) {
+  const nueva = { id: siguienteId++, ...datos };
+  tareas.push(nueva);
+  return nueva;
+}
+
+module.exports = { buscarPorUsuario, insertar };
+</code></pre>
+
+<p>El resultado: cada archivo tiene una sola razón para existir. Si el frontend pide un cambio en una respuesta, tocas el controlador. Si cambia una regla de negocio, tocas el servicio. Si migras de base de datos, tocas el repositorio.</p>
+
+<h2>Los archivos de configuración del proyecto</h2>
+<h3>.gitignore: qué no se sube</h3>
+<pre><code>node_modules/
+.env
+venv/
+*.log
+.DS_Store
+</code></pre>
+<p>Nunca subas <code>node_modules</code> (se reinstala con <code>npm install</code>) ni <code>.env</code> (contiene secretos).</p>
+
+<h3>.env.example: la plantilla de configuración</h3>
+<pre><code>PORT=3000
+JWT_SECRET=cambiar-en-produccion
+DATABASE_URL=postgres://usuario:password@localhost:5432/miapp
+</code></pre>
+<p>Se sube al repositorio para que todos sepan qué variables se necesitan, pero sin los valores reales.</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca escribas secretos reales en el código ni en <code>.env</code> dentro del repositorio. El <code>.env</code> real queda fuera (lo dice tu <code>.gitignore</code>) y solo existe en cada máquina. Un secreto filtrado al repositorio es una fuga de seguridad seria, incluso en repositorios privados.</div>
+
+<h3>package.json: la ficha del proyecto</h3>
+<pre><code>{
+  "name": "mi-api",
+  "version": "1.0.0",
+  "description": "API de tareas del curso",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}
+</code></pre>
+<p>Los scripts son comandos cortos: <code>npm run dev</code>, <code>npm test</code>. Son la forma estándar de que todo el equipo ejecute lo mismo.</p>
+
+<h3>README.md: la puerta de entrada</h3>
+<p>Todo proyecto serio tiene un README que responde: qué hace, cómo instalarlo, cómo configurarlo (variables de entorno), cómo ejecutarlo y cómo probarlo. Cuando alguien nuevo llega al equipo, es lo primero que lee.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Toda la app en un solo archivo:</strong> el origen de casi todos los males de mantenimiento.</li>
+<li><strong>Controladores gordos:</strong> validar, consultar y formatear dentro de la misma función. Cada responsabilidad debe ir en su capa.</li>
+<li><strong>Repositorios saltados:</strong> consultas a la base de datos directo desde los servicios. Cuando cambie la tecnología, pagarás el precio.</li>
+<li><strong>Middlewares globales mal ordenados:</strong> autenticación aplicada a rutas que no deberían estar protegidas, o después de las rutas.</li>
+<li><strong>Secretos en el repositorio:</strong> <code>.env</code> subido, o claves hardcodeadas.</li>
+<li><strong>Rutas registradas todas en app.js:</strong> usa routers modulares y un montaje central.</li>
+<li><strong>Mezclar idiomas en el código:</strong> elige un idioma para nombres y respuestas (los mensajes de API suelen ir en inglés o en el idioma de los usuarios; lo importante es la consistencia).</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Vas a refactorizar la API de tareas de la lección de Express a una estructura profesional:</p>
+<ol>
+<li>Crea la carpeta <code>src/</code> con las subcarpetas <code>routes</code>, <code>controllers</code>, <code>services</code>, <code>repositories</code> y <code>middlewares</code>.</li>
+<li>Mueve la "base de datos" de tareas a <code>src/repositories/tareasRepository.js</code> con funciones <code>buscarPorUsuario</code>, <code>buscarPorId</code>, <code>insertar</code>, <code>actualizar</code> y <code>eliminar</code>.</li>
+<li>Mueve la lógica de negocio (incluida la validación del título) a <code>src/services/tareasService.js</code>.</li>
+<li>Mueve el armado de respuestas a <code>src/controllers/tareasController.js</code>.</li>
+<li>Crea <code>src/routes/tareasRoutes.js</code> con el router modular, y un <code>src/routes/index.js</code> que lo monte bajo <code>/api</code>. Arma <code>src/app.js</code> y un <code>server.js</code> que lo levante.</li>
+<li>Agrega <code>.gitignore</code> (ignorando <code>node_modules</code> y <code>.env</code>), un <code>.env.example</code> con <code>PORT=3000</code> y un <code>README.md</code> con los comandos de instalación y ejecución.</li>
+</ol>
+<p>Cuando termines, tu API será mantenible: cualquier pieza se puede probar y cambiar sin romper el resto. Eso es lo que separa un proyecto amateur de uno profesional.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

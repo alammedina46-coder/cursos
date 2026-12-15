@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variables de entorno y .env - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Variables de entorno y .env</h1>
+<p class="lead">Las variables de entorno guardan la configuración de tu app fuera del código: el puerto, la URL de la base de datos, la clave secreta del JWT. Son la base de "configuración segura" en backend. Manejar esto bien marca la diferencia entre un junior y un senior.</p>
+
+<h2>Por qué NO escribir config en el código</h2>
+<p>Imagina esto en tu código:</p>
+<pre><code>const db = "postgres://admin:1234@localhost:5432/mi_db";</code></pre>
+<ul>
+<li>La contraseña queda expuesta (sobre todo si subes el repo a GitHub).</li>
+<li>En desarrollo usas una BD local; en producción, otra con otros datos. El código no cambia: la <strong>configuración</strong> sí.</li>
+<li>Cualquier persona del equipo ve los secretos.</li>
+</ul>
+<p>La solución: leer los valores desde variables de entorno. El código queda genérico y los valores cambian según el ambiente.</p>
+
+<h2>Qué es una variable de entorno</h2>
+<p>Es un valor que el sistema operativo o el proceso que corre tu app pone a disposición del programa. En Node se leen con <code>process.env</code>:</p>
+<pre><code>const puerto = process.env.PORT || 3000;</code></pre>
+<p>Sin que nada esté definido, <code>process.env.PORT</code> es <code>undefined</code>; por eso se usa un valor por defecto con <code>||</code>.</p>
+
+<h2>El archivo .env</h2>
+<p>La forma práctica de definir variables en desarrollo es un archivo <code>.env</code> en la raíz del proyecto:</p>
+<pre><code>PORT=3000
+DATABASE_URL=postgres://admin:secreto@localhost:5432/mi_db
+JWT_SECRET=cambia-este-secreto
+NODE_ENV=development</code></pre>
+<p>Para que Node lo lea, instala <code>dotenv</code> y cárgalo al inicio:</p>
+<pre><code>npm install dotenv</code></pre>
+<pre><code>// src/index.js
+require("dotenv").config();
+
+console.log(process.env.PORT);   // "3000"</code></pre>
+<p>O con ES modules al arrancar el script:</p>
+<pre><code>// package.json
+"scripts": { "dev": "node --env-file=.env --watch src/index.js" }</code></pre>
+
+<h2>Seguridad: el .env NO se sube a Git</h2>
+<p>Agrega <code>.env</code> a tu <code>.gitignore</code> de inmediato:</p>
+<pre><code># .gitignore
+.env
+</code></pre>
+<p>En su lugar, sube un archivo <code>.env.example</code> con los nombres de variables y valores de ejemplo (sin secretos reales):</p>
+<pre><code>PORT=3000
+DATABASE_URL=postgres://usuario:password@localhost:5432/mi_db
+JWT_SECRET=cambiar</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Subir un <code>.env</code> con una clave real de Stripe, AWS o de tu BD a GitHub es de los errores más graves (y más comunes) en backend. Si te pasa, asume el secreto como comprometido y rótalo de inmediato.
+</div>
+
+<h2>Variables por ambiente</h2>
+<p>Es normal tener valores distintos según el ambiente. Algunas plataformas definen <code>NODE_ENV</code> automáticamente (en producción vale <code>"production"</code>):</p>
+<pre><code>if (process.env.NODE_ENV === "production") {
+  // logging reducido, sin CORS abierto, etc.
+} else {
+  // herramientas de desarrollo, logs verbosos
+}</code></pre>
+
+<h2>Validación de la configuración al arrancar</h2>
+<p>Los equipos serios validan que todas las variables necesarias existan ANTES de arrancar, para fallar con un mensaje claro en vez de a mitad de ejecución. Con zod:</p>
+<pre><code>import { z } from "zod";
+
+const envSchema = z.object({
+  PORT: z.coerce.number().default(3000),
+  DATABASE_URL: z.string().min(1),
+  JWT_SECRET: z.string().min(16),
+  NODE_ENV: z.enum(["development", "production", "test"]).default("development")
+});
+
+const env = envSchema.parse(process.env);</code></pre>
+<p>Si falta <code>DATABASE_URL</code>, la app no arranca y te dice exactamente qué falta. Esta validación se usa en proyectos reales grandes.</p>
+
+<h2>Dónde se ponen las variables en producción</h2>
+<p>Cuando desplegues (Módulo 7), NO usarás archivos .env. Las plataformas (Railway, Render, Vercel, Docker) tienen un panel donde defines las mismas variables. Docker también usa variables:</p>
+<pre><code>docker run -e DATABASE_URL="postgres://..." -e JWT_SECRET="..." mi-api</code></pre>
+<p>Y en docker-compose puedes usar un archivo env o el propio servicio:</p>
+<pre><code>services:
+  api:
+    image: mi-api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://admin:secreto@db:5432/mi_db</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un <code>.env</code> en tu proyecto con <code>PORT=4000</code>.</li>
+<li>Agrégalo al <code>.gitignore</code>.</li>
+<li>En tu servidor lee <code>process.env.PORT</code> y arranca en ese puerto.</li>
+<li>Crea un <code>.env.example</code> y súbelo a tu repo.</li>
+<li>Verifica con <code>git status</code> que <code>.env</code> no aparece.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

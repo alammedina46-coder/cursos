@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autenticación y sesiones seguras - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 7 · Seguridad de aplicaciones</span>
+</header>
+<main class="lesson-content">
+<h1>Autenticación y sesiones seguras</h1>
+<p class="lead">La autenticación es la puerta de entrada de toda aplicación: decidir quién es el usuario y durante cuánto tiempo confiar en esa identidad. Es también una de las áreas con más errores de implementación, porque mezcla criptografía, cookies, temporizadores y decisiones de producto. Esta lección te muestra cómo se maneja una sesión de verdad en producción y cuáles son los errores que convierten un login correcto en un agujero de seguridad.</p>
+
+<blockquote>
+Autenticar bien no es "pedir email y contraseña". Es decidir cómo se verifica la identidad, cómo se emite una prueba de que el usuario ya la verificó, cuánto dura esa prueba, cómo se renueva y cómo se revoca cuando algo sale mal. Cada una de esas decisiones tiene un estándar y un error típico asociado.
+</blockquote>
+
+<h2>La diferencia entre autenticación, autorización y sesión</h2>
+<p>Tres conceptos que se confunden en las entrevistas y se mezclan en el código. La <strong>autenticación</strong> responde "¿quién sos?", la <strong>autorización</strong> responde "¿qué podés hacer?", y la <strong>sesión</strong> es el mecanismo para que el servidor recuerde la respuesta a la primera pregunta entre peticiones, que en HTTP son independientes entre sí. Autenticar bien y autorizar mal (o al revés) produce sistemas incompletos que igual terminan comprometidos.</p>
+<table>
+<thead>
+<tr><th>Concepto</th><th>Pregunta</th><th>Fallo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Autenticación</td><td>¿Quién sos?</td><td>Verificación débil o sin MFA</td></tr>
+<tr><td>Autorización</td><td>¿Qué podés hacer?</td><td>Validar permisos en el cliente</td></tr>
+<tr><td>Sesión</td><td>¿Cómo te recuerdo?</td><td>Tokens sin expiración o cookies inseguras</td></tr>
+</tbody>
+</table>
+<p>En una aplicación de sesión clásica (basada en cookies), el servidor guarda el estado en un almacén de sesiones y le entrega al navegador un identificador aleatorio en una cookie. En una API moderna sin estado, el servidor firma un <strong>JWT</strong> (JSON Web Token) con la identidad y la expiración, y no guarda nada en memoria: cada petición trae el token y el servidor lo verifica.</p>
+
+<h3>Por qué el "recuérdame" tiene costo</h3>
+<p>La expiración es una de las decisiones más importantes: un token que nunca expira es una llave maestra que el atacante puede usar para siempre si la roba. Por eso los tokens de acceso viven poco (minutos a horas) y se renuevan con un <strong>refresh token</strong> de larga vida que sí se puede revocar. El usuario casi no nota la diferencia; el atacante, sí: una ventana de robo corta hace inútil el token capturado.</p>
+
+<h2>Las cookies seguras para sesiones</h2>
+<p>Cuando la sesión vive en una cookie, su configuración decide si el token viaja seguro. Las tres banderas críticas son <code>HttpOnly</code> (el JavaScript no puede leerla, lo que blinda contra XSS), <code>Secure</code> (solo viaja por HTTPS) y <code>SameSite</code> (controla si se envía en peticiones de otros sitios, mitigando CSRF).</p>
+<table>
+<thead>
+<tr><th>Atributo</th><th>Qué hace</th><th>Amenaza que mitiga</th></tr>
+</thead>
+<tbody>
+<tr><td>HttpOnly</td><td>El navegador la oculta al JavaScript</td><td>Robo de sesión por XSS</td></tr>
+<tr><td>Secure</td><td>Solo se envía por HTTPS</td><td>Interceptación en tránsito</td></tr>
+<tr><td>SameSite=Lax</td><td>No se envía en peticiones cross-site</td><td>CSRF</td></tr>
+<tr><td>Path</td><td>Limita en qué rutas se envía</td><td>Exposición en rutas ajenas</td></tr>
+</tbody>
+</table>
+<p>En el trabajo real casi todos los frameworks manejan estas banderas con una configuración de fábrica, pero un solo cambio "para que el front lo lea" (quitar HttpOnly) revierte la protección de años de seguridad. La regla: la cookie de sesión no se toca desde el front, nunca.</p>
+
+<h2>JWT: cómo se firma y cómo se valida bien</h2>
+<p>Un <strong>JWT</strong> tiene tres partes separadas por puntos: el encabezado (algoritmo), el payload (claims como <code>sub</code>, <code>exp</code>, <code>iat</code>) y la firma. La firma garantiza que nadie pudo alterar el contenido sin romperla, siempre que se verifique con el secreto o clave correcta. Los errores clásicos de implementación son no verificar la firma, no verificar la expiración y aceptar el algoritmo <code>none</code>.</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+La vulnerabilidad de "cambio de algoritmo" (alg confusion) ocurre cuando el servidor acepta tokens firmados con la clave pública del servidor usando un algoritmo distinto al que él firmó. Un atacante que conoce la clave pública (es pública, por eso se llama así) puede firmar un token propio con HMAC y el servidor lo acepta. La corrección: fijar el algoritmo esperado de forma explícita en la verificación y nunca derivarlo del token.
+</div>
+<p>En el servidor, la validación mínima de un JWT es: verificar la firma con la clave correcta y el algoritmo fijado, verificar <code>exp</code> (expirado), <code>nbf</code> si existe, el <code>aud</code> (audiencia) si el token viaja entre servicios y el <code>iss</code> (emisor). Todo lo demás son claims de negocio que se usan recién después de esa validación.</p>
+
+<h3>JWT vs cookie de sesión, cuándo usar cada uno</h3>
+<p>Las cookies de sesión con almacenamiento en el servidor son simples y revocables al instante, ideales para apps con front y back juntos. Los JWT son mejores para APIs sin estado, microservicios y federación con OAuth 2.0, con la salvedad de que la revocación requiere listas negras o tokens de corta vida. El debate "¿cuál es más seguro?" está mal planteado: cada uno tiene su uso correcto y su error típico.</p>
+
+<h2>El ciclo de vida completo y los ataques al login</h2>
+<p>La sesión no termina cuando el token se emite: tiene un ciclo de vida que hay que administrar. El <strong>logout</strong> debe invalidar el token de acceso y el refresh token en el servidor, no solo borrar la cookie del navegador (que se recrea en el próximo request si el token sigue válido). El <strong>cambio de contraseña</strong> debe revocar las sesiones activas: si el usuario cambió la clave, todas las sesiones viejas se invalidan. Y la <strong>expiraciones</strong> se definen por sensibilidad: una sesión de admin vive menos que la de un lector.</p>
+<table>
+<thead>
+<tr><th>Evento</th><th>Qué debe pasar</th><th>Error típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Logout</td><td>Revocar tokens y borrar cookie</td><td>Solo borrar la cookie del front</td></tr>
+<tr><td>Cambio de contraseña</td><td>Invalidar todas las sesiones activas</td><td>Dejar las sesiones viejas vivas</td></tr>
+<tr><td>Bloqueo por intentos fallidos</td><td>Backoff creciente y aviso al usuario</td><td>Sin bloqueo o con bloqueo permanente</td></tr>
+<tr><td>Detección de robo</td><td>Revocación inmediata de la sesión</td><td>Token válido hasta expirar solo</td></tr>
+</tbody>
+</table>
+<p>La revocación es la diferencia entre una sesión y un compromiso: si el atacante robó el token pero el sistema puede invalidarlo, el daño se limita a la ventana de detección. Los tokens de corta vida reducen esa ventana, y las listas de revocación o el almacén de sesiones la cierran del todo.</p>
+<p>El login también se ataca por los bordes: un atacante puede usar la respuesta del servidor para saber si una cuenta existe (enumeración) o probar miles de claves contra una cuenta (fuerza bruta). El primero se mitiga con mensajes de error genéricos y con tiempos de respuesta parejos; el segundo, con límites de intentos, backoff y, sobre todo, con MFA: una clave robada deja de servir si hay un segundo factor.</p>
+<table>
+<thead>
+<tr><th>Ataque al login</th><th>Cómo se manifiesta</th><th>Mitigación</th></tr>
+</thead>
+<tbody>
+<tr><td>Enumeración</td><td>"El usuario no existe" vs "contraseña incorrecta"</td><td>Respuestas idénticas para ambos casos</td></tr>
+<tr><td>Fuerza bruta de claves</td><td>Miles de intentos contra una cuenta</td><td>Rate limit y backoff por cuenta</td></tr>
+<tr><td>Credential stuffing</td><td>Claves robadas en otras fugas</td><td>Verificación contra listas de comprometidas</td></tr>
+</tbody>
+</table>
+<p>La combinación de mitigaciones no hace infalible al login, pero encarece el ataque hasta hacerlo inviable: el mensaje genérico corta la enumeración, el límite de intentos corta la fuerza bruta y la lista de comprometidas corta la reutilización de claves robadas.</p>
+
+<h3>La cuenta de servicio y el login de máquinas</h3>
+<p>Las sesiones no son solo de personas: las aplicaciones que se integran entre sí también se autentican, con credenciales de servicio o con tokens de flujos máquina-a-máquina. Esas identidades tienen el mismo problema de ciclo de vida y el doble de descuido: nadie les cambia la clave, porque "no son una persona". Las cuentas de servicio se auditan igual que las humanas: sin credenciales estáticas eternas, con rotación y con permisos mínimos.</p>
+
+<h2>Ejemplo completo: verificar un JWT en el backend</h2>
+<p>Un endpoint de API que recibe un token en el encabezado <code>Authorization: Bearer</code> y lo valida antes de dar acceso. Este ejemplo usa PyJWT en Python, la biblioteca estándar de la industria.</p>
+<pre><code>import jwt
+from flask import request, jsonify
+
+SECRETO = "clave-firma-solo-del-servidor"
+
+def verificar_token():
+    header = request.headers.get("Authorization")
+    if not header or not header.startswith("Bearer "):
+        return jsonify({"error": "token faltante"}), 401
+    token = header.split(" ")[1]
+    try:
+        payload = jwt.decode(
+            token,
+            SECRETO,
+            algorithms=["HS256"],
+            audience="mi-api",
+            issuer="mi-identidad",
+        )
+    except jwt.ExpiredSignatureError:
+        return jsonify({"error": "token expirado"}), 401
+    except jwt.InvalidTokenError:
+        return jsonify({"error": "token invalido"}), 401
+    return jsonify({"usuario": payload["sub"]})</code></pre>
+<p>Fijate en los detalles que separan un código seguro de uno decorativo: el algoritmo está fijado en la lista, la audiencia y el emisor se validan, y las excepciones separan "expirado" de "inválido". El token que pasa esa verificación es confiable para autorizar, y el claim <code>sub</code> (subject) es la identidad del usuario para el resto de la lógica.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La clave de firma no vive en el código fuente. En producción se carga desde el gestor de secretos o la configuración del entorno, y se rota con un esquema de doble firma (validar con la clave nueva y la anterior durante la transición). Un secreto de JWT hardcodeado en un repo es un compromiso de todos los tokens emitidos hasta ese momento.
+</div>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+El error más común y más grave es la secuencia "el login me da un token y lo mando siempre", sin verificar firma, sin expiración y sin distinguir la sesión del usuario de la sesión de la máquina. El atacante que modifica el payload del JWT (por ejemplo cambiando <code>"rol": "user"</code> por <code>"rol": "admin"</code>) y ve que el servidor le cree, tiene el sistema entero sin ninguna otra técnica. La corrección es la disciplina de validación completa que viste arriba: firma con algoritmo fijado, expiración, audiencia y emisor, y además sesiones revocables para los casos de logout y cambio de contraseña.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se usa un proveedor de identidad</strong>: OAuth 2.0 y OpenID Connect contra un IdP (Azure AD, Auth0, Keycloak) en lugar de implementar el flujo de tokens a mano, que es donde se cometen los errores.</li>
+<li><strong>Se configura MFA obligatorio para roles sensibles</strong>: la autenticación de dos factores es el control de mayor retorno por costo que existe, y es obligatoria en prácticamente todos los estándares modernos.</li>
+<li><strong>Se maneja el ciclo de vida completo</strong>: logout que revoca el refresh token, cambio de contraseña que invalida sesiones anteriores y bloqueo de cuenta ante intentos fallidos con backoff.</li>
+<li><strong>Se protegen las cookies con las banderas correctas</strong>: HttpOnly, Secure y SameSite en todas las sesiones, y la revisión de estas configuraciones entra en el checklist de code review.</li>
+<li><strong>Se audita el flujo con el OWASP ASVS</strong>: la guía de verificación de requisitos de seguridad de aplicaciones lista cada control de autenticación y sesión con su nivel de exigencia.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá un JWT en <a href="https://jwt.io" target="_blank" rel="noopener">jwt.io</a> con un payload que tenga <code>sub</code> y <code>exp</code> y firmalo con HS256.</li>
+<li>Modificá el payload del token, quitale el último carácter a la firma y observá qué le pasa al token: el sitio te avisa que la firma ya no valida.</li>
+<li>Instalá PyJWT y validá el token original con el mismo secreto; después probá validarlo con un secreto distinto y con un algoritmo distinto.</li>
+<li>Creá un token con <code>exp</code> en el pasado y verificá que la validación lo rechaza con <code>ExpiredSignatureError</code>.</li>
+<li>Escribí en un párrafo la configuración de cookie que usarías para una sesión de un portal de pagos y justificá cada bandera.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés lo que un servidor hace con cada JWT que recibe y podés explicar por qué "el algoritmo viene en el token" no es una buena idea.</p>
+<p class="lesson-end">Siguiente lección: SAST, DAST y análisis de dependencias.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

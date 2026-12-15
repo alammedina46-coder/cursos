@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de machine learning - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Fundamentos de machine learning</h1>
+<p class="lead">Hasta acá aprendiste a explorar y manipular datos. Ahora viene la parte que suena a magia y que no lo es: hacer que un programa aprenda de esos datos para predecir algo nuevo. Machine learning no es magia, es estadística escrita en código, y esta lección te da el mapa mental para entender todo el módulo.</p>
+
+<blockquote>
+Machine learning es el arte de que el programa encuentre patrones en los datos en lugar de que vos se los digites a mano. El código no se escribe para decir "si el precio es mayor a 100, aprueba", sino para que el modelo descubra esa regla mirando miles de ejemplos.
+</blockquote>
+
+<h2>Qué es machine learning</h2>
+<p>En programación clásica escribís reglas y el programa las ejecuta. En machine learning escribís un algoritmo de aprendizaje y le das ejemplos; el algoritmo produce las reglas solo. La diferencia es práctica: si tus datos cambian, el modelo se reentrena; si las reglas del negocio cambian a mano, reescribís todo. El aprendizaje ocurre cuando el modelo ajusta sus parámetros para acertar sobre los ejemplos que ya conocés.</p>
+<table>
+<thead>
+<tr><th>Programación clásica</th><th>Machine learning</th></tr>
+</thead>
+<tbody>
+<tr><td>Datos + reglas escritas a mano</td><td>Datos + algoritmo de aprendizaje</td></tr>
+<tr><td>Salida predecible y fija</td><td>Salida que mejora con más datos</td></tr>
+<tr><td>Bueno cuando la regla es clara</td><td>Bueno cuando la regla es compleja o desconocida</td></tr>
+</tbody>
+</table>
+
+<h3>Los tres ingredientes de todo modelo</h3>
+<p>Todo proyecto de machine learning, por más sofisticado que sea, se apoya en tres piezas que se ven en cada código del curso: los <strong>datos</strong> (lo único que el modelo observa), el <strong>algoritmo</strong> (el procedimiento que aprende) y la <strong>métrica</strong> (la regla que decide si aprendió bien). Si uno de los tres es malo, los otros dos no lo pueden compensar: datos sucios, un algoritmo brillante y una métrica equivocada te dan un modelo inútil presentado con confianza.</p>
+<table>
+<thead>
+<tr><th>Ingrediente</th><th>Qué es</th><th>Si falla</th></tr>
+</thead>
+<tbody>
+<tr><td>Datos</td><td>Los ejemplos con los que aprende</td><td>El modelo aprende patrones falsos</td></tr>
+<tr><td>Algoritmo</td><td>El procedimiento de ajuste</td><td>No encuentra ni el patrón real</td></tr>
+<tr><td>Métrica</td><td>Cómo se mide el acierto</td><td>Reportás una nota que no importa</td></tr>
+</tbody>
+</table>
+<p>Cuando un modelo de un proyecto real "no funciona", el diagnóstico casi nunca es el algoritmo: es que los datos no explican el problema o que la métrica no mide lo que el negocio necesita. Esta lección te da el vocabulario para diagnosticar eso.</p>
+
+<h2>Supervisado vs no supervisado</h2>
+<p>La primera división del machine learning es por cómo aprende el modelo. En el <strong>aprendizaje supervisado</strong> cada ejemplo viene con su respuesta correcta (la etiqueta o el target): el modelo aprende mirando pares de entrada-salida. En el <strong>no supervisado</strong> solo hay entradas y el modelo busca estructura por su cuenta, como agrupar clientes parecidos sin que nadie le diga cuántos grupos hay.</p>
+<ul>
+<li><strong>Supervisado</strong>: los datos traen la respuesta. Predice etiquetas o números.</li>
+<li><strong>No supervisado</strong>: los datos no traen respuesta. Descubre grupos o estructura.</li>
+<li><strong>Ejemplos supervisados</strong>: predecir el precio de una casa, detectar si un correo es spam.</li>
+<li><strong>Ejemplos no supervisados</strong>: segmentar clientes, reducir dimensiones para visualizar.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si el dataset no tiene una columna de respuesta, no se puede entrenar un modelo supervisado. La tentación de "inventar" la respuesta sobre la marcha es un error clásico de principiantes: primero hay que conseguir datos etiquetados, y eso suele ser el trabajo más caro del proyecto.
+</div>
+
+<h3>El costo de etiquetar</h3>
+<p>El aprendizaje supervisado es poderoso y caro a la vez: alguien tiene que producir la respuesta correcta para cada ejemplo. Ese trabajo (etiquetar) puede ser manual, automático con reglas o tercerizado, pero siempre es un costo real y el cuello de botella de los proyectos. Por eso se etiqueta una muestra representativa y se mide si alcanza, en lugar de etiquetar todo a ciegas: más etiquetas no siempre suman, y una muestra sesgada entrena un modelo sesgado.</p>
+
+<h2>Regresión vs clasificación</h2>
+<p>Dentro del aprendizaje supervisado hay dos sabores según qué estés prediciendo. La <strong>regresión</strong> predice un número continuo (precio, temperatura, días de venta). La <strong>clasificación</strong> predice una categoría (spam o no spam, churn o cliente fiel, perro o gato). La misma estructura de código sirve para ambas, lo que cambia es el modelo y la métrica de evaluación.</p>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=0.2, random_state=42
+)
+
+modelo = LogisticRegression(max_iter=200)
+modelo.fit(X_train, y_train)
+print("Exactitud:", modelo.score(X_test, y_test))</code></pre>
+
+<h3>El mismo esqueleto de código</h3>
+<p>Fijate en el código de arriba: hay cuatro verbos que vas a repetir en todas las lecciones que siguen. <code>train_test_split</code> separa los datos, <code>modelo.fit</code> entrena (aprende los parámetros), <code>modelo.predict</code> predice sobre datos nuevos y <code>modelo.score</code> evalúa. Ese esqueleto es idéntico para regresión y clasificación: cambiando el modelo y la métrica, resolvés problemas muy distintos sin reescribir nada de la estructura.</p>
+<table>
+<thead>
+<tr><th>Verbo</th><th>Qué hace</th><th>Cuándo se llama</th></tr>
+</thead>
+<tbody>
+<tr><td><code>train_test_split</code></td><td>Separa train y test</td><td>Una vez, al inicio</td></tr>
+<tr><td><code>modelo.fit(X, y)</code></td><td>Aprende los parámetros</td><td>Solo sobre train</td></tr>
+<tr><td><code>modelo.predict(X)</code></td><td>Predice sobre datos nuevos</td><td>Sobre test o producción</td></tr>
+<tr><td><code>modelo.score(X, y)</code></td><td>Evalúa el acierto</td><td>Sobre test, nunca sobre train</td></tr>
+</tbody>
+</table>
+
+<h2>Features y target</h2>
+<p>Toda tabla de aprendizaje supervisado se parte en dos: las <strong>features</strong> (lo que el modelo observa, las columnas de entrada) y el <strong>target</strong> (lo que querés predecir). En scikit-learn se escriben como <code>X</code> (matriz de features) e <code>y</code> (vector de target). Las letras son convención del ecosistema: las vas a ver en toda la documentación y en cada foro.</p>
+<table>
+<thead>
+<tr><th>Nombre</th><th>Qué es</th><th>Variable típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Features</td><td>Columnas de entrada que describen al ejemplo</td><td>X</td></tr>
+<tr><td>Target</td><td>Lo que se quiere predecir</td><td>y</td></tr>
+<tr><td>Ejemplo</td><td>m², habitaciones, antigüedad</td><td>X</td></tr>
+<tr><td>Ejemplo</td><td>precio de venta</td><td>y</td></tr>
+</tbody>
+</table>
+<p>Elegir qué columnas entran en <code>X</code> es una decisión de negocio, no técnica. Meter basura en <code>X</code> no ayuda: el modelo aprende lo que le das, bueno o malo.</p>
+
+<h2>Train/test split: por qué evaluar en datos no vistos</h2>
+<p>Si evaluás el modelo sobre los mismos datos con los que aprendió, la nota es mentirosa: el modelo "memorizó" esos ejemplos y te da una exactitud artificialmente alta. Por eso se separa el dataset: una parte entrena (<strong>train</strong>) y otra, que el modelo nunca vio, se usa para evaluar (<strong>test</strong>). Es como estudiar con un examen anterior y rendir con otro distinto.</p>
+<pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)</code></pre>
+<p>El <code>test_size=0.2</code> deja el 20% para test. El <code>random_state=42</code> fija el azar de la separación: es un número arbitrario que usamos para que el resultado sea reproducible. Sin él, cada corrida mezcla distinto y no podés comparar dos experimentos.</p>
+
+<h3>Por qué siempre un random_state</h3>
+<p>El azar es el enemigo silencioso de los experimentos: si cada vez que corrés el código el sorteo reparte distinto, no sabés si el modelo mejoró por el cambio que hiciste o por casualidad del reparto. Fijar <code>random_state=42</code> (o cualquier otro número) congela ese sorteo: el código corre igual en tu máquina, en la de un compañero y en la de la semana que viene. Sin esa disciplina, dos personas que corren el "mismo" experimento obtienen números distintos y se pelean sin culpa de nadie.</p>
+
+<h2>Overfitting vs underfitting</h2>
+<p>Un modelo puede fallar por dos lados. <strong>Underfitting</strong>: es tan simple que no capta ni el patrón de entrenamiento, y falla en todo. <strong>Overfitting</strong>: es tan complejo que memorizó los ejemplos de entrenamiento, y falla en datos nuevos aunque le vaya genial en train. La señal clásica de overfitting es una exactitud enorme en train y pobre en test: ahí el modelo no aprendió, memorizó.</p>
+<ul>
+<li><strong>Underfitting</strong>: falla igual en train y test. Falta complejidad, más features o mejor modelo.</li>
+<li><strong>Overfitting</strong>: brilla en train y cae en test. Hay que simplificar, regularizar o usar más datos.</li>
+<li><strong>La meta</strong>: que train y test estén cerca, con test lo más alto posible.</li>
+</ul>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Meter el test en la decisión del modelo es trampa. Si probás veinte modelos y elegís el que mejor anda en test, ese test dejó de ser "no visto": se filtró conocimiento y tu nota real será peor que la reportada. De ahí viene la división train/validation/test que verás en la lección 07-04. La corrección: el test se toca una sola vez, al final, como examen; toda la experimentación se hace contra train y validation.
+</div>
+
+<h2>El flujo completo de un proyecto ML</h2>
+<p>Un proyecto de machine learning real nunca es solo "correr un modelo". Sigue casi siempre estos pasos, en este orden:</p>
+<ol>
+<li>Entender el problema de negocio y definir qué es el target.</li>
+<li>Reunir datos y validar que existan, sean limpios y estén etiquetados.</li>
+<li>Explorar: distribuciones, valores perdidos, outliers, relaciones.</li>
+<li>Preparar: manejar nulos, codificar categóricas, escalar numéricas.</li>
+<li>Separar train/test y entrenar un modelo base.</li>
+<li>Evaluar con la métrica correcta y comparar contra una línea base tonta.</li>
+<li>Iterar: mejorar features, probar modelos, ajustar hiperparámetros.</li>
+<li>Validar con datos no vistos y comunicar resultados al equipo.</li>
+</ol>
+<p>En este módulo recorrés ese flujo paso a paso: en las próximas lecciones los modelos concretos, en la 07-04 las métricas para no autoengañarte y en la 07-06 el preprocessing para que todo encaje.</p>
+
+<h3>La línea base tonta primero</h3>
+<p>El paso 6 es el más infravalorado y el más rentable. Antes de entrenar nada sofisticado, se entrena una línea base trivial: predecir siempre la clase mayoritaria, o siempre la media. Esa tontería marca el piso: cualquier modelo serio tiene que superarla, y si no la supera, el problema no es el modelo sino los datos. En el trabajo real esa comparación se presenta al negocio como contexto: "el modelo ahorra X contra lo que haría cualquiera sin modelo".</p>
+
+<h2>Ejemplo completo</h2>
+<p>El flujo mínimo de un proyecto supervisado en scikit-learn, de punta a punta, con un dataset real incluido:</p>
+<pre><code>from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error
+
+datos = load_diabetes()
+X_train, X_test, y_train, y_test = train_test_split(
+    datos.data, datos.target, test_size=0.2, random_state=42
+)
+
+modelo = LinearRegression()
+modelo.fit(X_train, y_train)
+predicciones = modelo.predict(X_test)
+print("MAE:", mean_absolute_error(y_test, predicciones))</code></pre>
+<p><code>load_diabetes</code> es un dataset real de scikit-learn con features médicas y un target numérico. En tres bloques tenés la esencia del curso: separar, entrenar, predecir y medir el error.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Antes de escribir una línea</strong>: el equipo define el target con el negocio. "Predecir churn" no alcanza; hay que acordar qué cuenta como churn y qué período de datos se usa.</li>
+<li><strong>La línea base primero</strong>: se entrena un modelo trivial (predecir siempre la media, por ejemplo) y se mide su error. Cualquier modelo serio tiene que superar esa tontería, y eso se reporta al negocio como contexto.</li>
+<li><strong>Reproducibilidad</strong>: se fija <code>random_state</code> y se versiona el código y los datos para que el resultado de hoy sea reproducible mañana.</li>
+<li><strong>Separación estricta</strong>: en producción, el modelo se entrena con datos de un período y se evalúa con datos posteriores, nunca mezclados al azar, porque los datos reales llegan en el tiempo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>load_iris</code> de scikit-learn y mostrá cuántas filas y columnas tiene su atributo <code>data</code>.</li>
+<li>Separá los datos con <code>train_test_split</code> dejando el 25% para test y un <code>random_state=7</code>.</li>
+<li>Entrená una <code>LogisticRegression</code> sobre train y evaluá con <code>score</code> sobre test.</li>
+<li>Entrená el mismo modelo sobre todo el dataset y compará: ¿la exactitud sobre el total es mayor? ¿Por qué eso no es una noticia confiable?</li>
+<li>Explicá con tus palabras si tu modelo sufrió más de underfitting o de overfitting, y por qué.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya entendés la columna vertebral del machine learning: separar datos, entrenar y evaluar sobre datos no vistos.</p>
+<p class="lesson-end">Siguiente lección: el primer modelo de regresión y por qué se regulariza.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

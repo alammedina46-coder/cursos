@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL y modelado de datos - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>SQL y modelado de datos</h1>
+<p class="lead">Toda API que se respete termina guardando datos en una base de datos relacional. En esta lección vas a entender qué es una base relacional, cómo se diseñan las tablas y cómo se consultan con SQL. Es la base de todo lo que viene en el módulo.</p>
+
+<h2>Qué es una base de datos relacional</h2>
+<p>Una base de datos relacional guarda la información en <strong>tablas</strong> que se relacionan entre sí. Es el modelo más usado del mundo: lo usan PostgreSQL, MySQL, SQLite, MariaDB, SQL Server y Oracle.</p>
+<blockquote>Un modelo relacional organiza los datos en tablas (filas y columnas) y define cómo se conectan esas tablas mediante claves. La idea nació en 1970 con Edgar Codd, y sigue siendo el estándar industrial más de 50 años después.</blockquote>
+<p>Imagina una hoja de cálculo de Excel, pero con superpoderes: reglas de integridad, consultas poderosas y la capacidad de relacionar tablas sin repetir datos.</p>
+
+<h2>Tablas, filas y columnas</h2>
+<p>En una base relacional los términos técnicos son:</p>
+<table>
+<tr><th>Término</th><th>Qué es</th><th>Analogía</th></tr>
+<tr><td>Tabla</td><td>Conjunto de datos con la misma estructura</td><td>Una hoja de Excel</td></tr>
+<tr><td>Columna (o campo)</td><td>Un atributo específico con un tipo</td><td>Una columna de la hoja</td></tr>
+<tr><td>Fila (o registro)</td><td>Un elemento concreto</td><td>Una fila de la hoja</td></tr>
+<tr><td>Clave primaria</td><td>Identificador único de cada fila</td><td>El número de documento</td></tr>
+</table>
+<p>Una tabla de usuarios se vería así:</p>
+<table>
+<tr><th>id</th><th>nombre</th><th>email</th><th>edad</th></tr>
+<tr><td>1</td><td>Ana López</td><td>ana@correo.com</td><td>28</td></tr>
+<tr><td>2</td><td>Carlos Ruiz</td><td>carlos@correo.com</td><td>34</td></tr>
+<tr><td>3</td><td>María Torres</td><td>maria@correo.com</td><td>25</td></tr>
+</table>
+
+<h2>Tipos de datos</h2>
+<p>Cada columna tiene un tipo que define qué valores puede guardar. Elegir bien el tipo es parte del diseño:</p>
+<table>
+<tr><th>Tipo</th><th>Qué guarda</th><th>Ejemplo</th></tr>
+<tr><td>INTEGER / INT</td><td>Números enteros</td><td>edad, cantidad</td></tr>
+<tr><td>VARCHAR(n)</td><td>Texto corto con límite de caracteres</td><td>nombre, email</td></tr>
+<tr><td>TEXT</td><td>Texto largo sin límite práctico</td><td>descripción, contenido</td></tr>
+<tr><td>BOOLEAN</td><td>Verdadero o falso</td><td>activo, verificado</td></tr>
+<tr><td>DECIMAL(p,s)</td><td>Números con decimales exactos (dinero)</td><td>precio, saldo</td></tr>
+<tr><td>DATE / TIMESTAMP</td><td>Fechas y momentos</td><td>fecha_nacimiento, creado_en</td></tr>
+<tr><td>UUID</td><td>Identificador único universal</td><td>id de registro</td></tr>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Para dinero NUNCA uses FLOAT ni REAL. Los números flotantes tienen errores de redondeo. Usa DECIMAL o INTEGER (guardando centavos). Una app de pagos con flotantes pierde o inventa centavos.
+</div>
+
+<h2>Claves primarias (PRIMARY KEY)</h2>
+<p>La clave primaria identifica a cada fila de forma única. No puede haber dos filas con la misma clave y no puede ser NULL.</p>
+<pre><code>CREATE TABLE usuarios (
+  id INTEGER PRIMARY KEY,
+  nombre VARCHAR(100),
+  email VARCHAR(200)
+);</code></pre>
+<p>Al crear, los datos se guardan con filas numeradas:</p>
+<pre><code>INSERT INTO usuarios (id, nombre, email) VALUES
+  (1, 'Ana López', 'ana@correo.com'),
+  (2, 'Carlos Ruiz', 'carlos@correo.com');</code></pre>
+<p>En la práctica, casi nadie escribe el id a mano. Se usa una secuencia automática (SERIAL o IDENTITY):</p>
+<pre><code>CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,          -- se autoincrementa
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(200) UNIQUE NOT NULL
+);</code></pre>
+
+<h2>Claves foráneas y relaciones</h2>
+<p>Una clave foránea (FOREIGN KEY) conecta una columna con la clave primaria de otra tabla. Así nace la <strong>relación</strong>.</p>
+<blockquote>Una clave foránea es una columna que hace referencia a la clave primaria de otra tabla. Garantiza que el dato apunte a una fila que existe: la base no deja crear un pedido con un usuario que no existe.</blockquote>
+<p>Ejemplo clásico: un pedido pertenece a un usuario.</p>
+<pre><code>CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE pedidos (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+  total DECIMAL(10,2) NOT NULL,
+  creado_en TIMESTAMP DEFAULT NOW()
+);</code></pre>
+
+<h3>Relaciones 1 a N</h3>
+<p>Un usuario tiene muchos pedidos, pero cada pedido pertenece a UN usuario. Es la relación más común y se modela poniendo la clave foránea en el lado de "muchos" (en pedidos).</p>
+
+<h3>Relaciones N a N con tabla pivote</h3>
+<p>Cuando muchos registros se relacionan con muchos otros (un pedido tiene varios productos y un producto está en varios pedidos), se crea una <strong>tabla pivote</strong> (o tabla intermedia) que une las dos claves.</p>
+<pre><code>CREATE TABLE productos (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  precio DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE pedido_productos (
+  pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id),
+  cantidad INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (pedido_id, producto_id)
+);</code></pre>
+<p>La tabla pivote <code>pedido_productos</code> guarda las cantidades y une pedidos con productos. Su clave primaria es compuesta (pedido_id + producto_id).</p>
+
+<h2>Normalización básica</h2>
+<p>Normalizar es eliminar datos repetidos. La regla más importante para empezar es la <strong>primera forma normal</strong>: cada celda guarda un solo valor, sin listas ni datos repetidos.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Guardar una lista de productos dentro de una celda como texto ("3,7,12") es una bomba de tiempo: no se puede filtrar, contar ni unir correctamente. Cada valor va en su fila, y las listas se resuelven con relaciones.
+</div>
+<p>Pensá así: si repetís "dirección del usuario" en cada pedido y el usuario cambia de casa, tenés que actualizar mil filas. En un modelo normalizado, la dirección vive una sola vez en la tabla usuarios y los pedidos la miran por referencia.</p>
+
+<h2>Consultas básicas: SELECT, WHERE, ORDER BY, LIMIT</h2>
+<p>Leer datos se hace con <code>SELECT</code>. Siempre se escribe: qué columnas, de qué tabla, con qué filtros.</p>
+<pre><code>-- Traer todas las columnas de todos los usuarios
+SELECT * FROM usuarios;
+
+-- Traer solo algunas columnas
+SELECT nombre, email FROM usuarios;
+
+-- Filtrar
+SELECT * FROM usuarios WHERE edad &gt;= 18;
+
+-- Ordenar y limitar
+SELECT * FROM usuarios ORDER BY nombre ASC LIMIT 10;</code></pre>
+
+<h3>Operadores de filtrado</h3>
+<pre><code>WHERE edad &gt; 18        -- mayor que
+WHERE edad BETWEEN 18 AND 30
+WHERE email LIKE '%@gmail.com'   -- contiene texto
+WHERE pais IN ('MX', 'AR', 'CL')
+WHERE activo = TRUE</code></pre>
+
+<h2>INSERT, UPDATE y DELETE</h2>
+<p>Las operaciones de escritura se llaman INSERT (crear), UPDATE (modificar) y DELETE (borrar).</p>
+<pre><code>-- Crear un usuario
+INSERT INTO usuarios (nombre, email) VALUES ('Ana', 'ana@correo.com');
+
+-- Modificar un usuario (siempre con WHERE)
+UPDATE usuarios SET nombre = 'Ana López' WHERE id = 1;
+
+-- Borrar un usuario
+DELETE FROM usuarios WHERE id = 1;</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Un UPDATE o DELETE sin WHERE afecta TODAS las filas. Si ejecutás <code>UPDATE usuarios SET nombre = 'X'</code> sin filtro, renombrás a todos los usuarios del sistema. Siempre revisá el WHERE antes de ejecutar, y en producción usá transacciones y backups.
+</div>
+
+<h2>Modelado de un sistema real</h2>
+<p>Vamos a modelar la base de un e-commerce típico: usuarios, pedidos, productos y la tabla pivote que los une. Este esquema aparece (con variantes) en miles de empresas reales.</p>
+<pre><code>CREATE TABLE usuarios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(200) UNIQUE NOT NULL,
+  creado_en TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE productos (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(150) NOT NULL,
+  precio DECIMAL(10,2) NOT NULL CHECK (precio &gt;= 0),
+  stock INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE pedidos (
+  id SERIAL PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+  estado VARCHAR(20) NOT NULL DEFAULT 'pendiente',
+  total DECIMAL(10,2) NOT NULL DEFAULT 0,
+  creado_en TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE pedido_productos (
+  pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
+  producto_id INTEGER NOT NULL REFERENCES productos(id),
+  cantidad INTEGER NOT NULL CHECK (cantidad &gt; 0),
+  PRIMARY KEY (pedido_id, producto_id)
+);</code></pre>
+<p>Fijate en las decisiones de diseño:</p>
+<ul>
+<li><code>UNIQUE</code> en email: no permite duplicados.</li>
+<li><code>CHECK</code>: reglas como "precio no negativo".</li>
+<li>Claves foráneas: la base impide pedidos sin usuario.</li>
+<li>La tabla pivote con clave compuesta evita duplicar la misma relación.</li>
+</ul>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En una empresa real nadie crea tablas a mano en la consola. El esquema vive en <strong>migraciones</strong> (archivos versionados, ver lección 03-05) y se aplica con herramientas como Prisma, Sequelize o Flyway. Pero entender SQL a mano es indispensable: los perfiles senior leen y depuran consultas SQL todo el tiempo, y las entrevistas técnicas suelen pedir escribir un SELECT.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Aprendete de memoria el orden lógico de un SELECT: FROM (de dónde) → WHERE (filtrar) → GROUP BY (agrupar) → HAVING → ORDER BY (ordenar) → LIMIT. El motor respeta ese orden aunque escribas las cláusulas en otro orden.
+</div>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Olvidar el WHERE en UPDATE/DELETE y afectar todo.</li>
+<li>Usar FLOAT para dinero.</li>
+<li>Guardar listas en una celda en vez de usar relaciones.</li>
+<li>No poner UNIQUE en emails y permitir duplicados.</li>
+<li>Comparar con <code>=</code> cuando querés <code>LIKE</code> o <code>ILIKE</code>.</li>
+<li>No usar LIMIT y traer millones de filas a la vez.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una base de datos llamada <code>tienda</code> con PostgreSQL, MySQL o SQLite.</li>
+<li>Crea las tablas usuarios, productos, pedidos y pedido_productos con el esquema de arriba.</li>
+<li>Inserta 3 usuarios, 5 productos y 2 pedidos con sus productos.</li>
+<li>Escribe un SELECT que traiga los pedidos de un usuario ordenados por fecha descendente.</li>
+<li>Escribe un UPDATE que cambie el stock de un producto y verifica el cambio.</li>
+<li>Intenta insertar un pedido con un usuario_id que no existe y observa el error de la clave foránea.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

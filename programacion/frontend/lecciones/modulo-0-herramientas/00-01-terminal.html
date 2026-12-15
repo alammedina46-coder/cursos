@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El terminal de comandos - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>El terminal de comandos</h1>
+<p class="lead">Como frontend developer usas el terminal a diario: creas proyectos con Vite, instalas paquetes con npm, corres el servidor de desarrollo, usas Git y ejecutas tests. Este módulo es práctico: abre tu terminal y ejecuta cada comando.</p>
+
+<blockquote>
+El terminal es el puente entre tú y las herramientas de tu proyecto: cada comando que escribes es una instrucción que el sistema operativo ejecuta al instante, sin ventanas ni clics de por medio.
+</blockquote>
+
+<h2>Qué es el terminal</h2>
+<p>El terminal es una interfaz de texto para darle órdenes al sistema operativo. En vez de hacer clic en ventanas, escribes comandos. Un comando es un programa con argumentos:</p>
+<pre><code>comando --opcion argumento</code></pre>
+<p>Cada comando sigue la misma anatomía: el <strong>nombre del programa</strong>, unas <strong>opciones</strong> que modifican su comportamiento (suelen empezar con guion) y los <strong>argumentos</strong> sobre los que actúa. Por ejemplo, en <code>git commit -m "mensaje"</code>, el programa es <code>git</code>, la opción es <code>-m</code> y el argumento es el mensaje entre comillas.</p>
+
+<h3>Las terminales que existen en Windows</h3>
+<p>En Windows tienes varias opciones, y no son equivalentes. Esta es la diferencia clave:</p>
+<ul>
+<li><strong>PowerShell</strong>: el terminal moderno de Windows (viene instalado). Úsalo como principal.</li>
+<li><strong>cmd</strong>: el terminal antiguo. Evítalo salvo que no haya otra opción.</li>
+<li><strong>Git Bash</strong>: emula la consola de Linux. Muy usado junto a Git.</li>
+<li><strong>WSL (Windows Subsystem for Linux)</strong>: una terminal Linux real dentro de Windows. Es lo que usan la mayoría de los equipos en producción (los servidores son Linux).</li>
+</ul>
+
+<table>
+<thead>
+<tr><th>Terminal</th><th>Cuándo usarla</th><th>Ejemplo de comando</th></tr>
+</thead>
+<tbody>
+<tr><td>PowerShell</td><td>Tu día a día en Windows</td><td><code>Get-ChildItem</code></td></tr>
+<tr><td>cmd</td><td>Solo sistemas heredados</td><td><code>dir</code></td></tr>
+<tr><td>Git Bash</td><td>Comandos Linux con Git</td><td><code>ls</code></td></tr>
+<tr><td>WSL</td><td>Servidores y despliegues</td><td><code>ls</code>, <code>bash</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cuando veas código en tutoriales, si estás en Windows prefiero que lo pruebes primero en PowerShell. Si un comando es de Linux (por ejemplo, para un servidor), necesitarás WSL o Git Bash.
+</div>
+
+<h2>Navegar entre carpetas</h2>
+<p>Todo el tiempo trabajas "dentro" de una carpeta (directorio) y te mueves entre ellas. Navegar bien es la base de todo lo demás: si no estás en la carpeta correcta, <code>npm run dev</code> no encontrará tu proyecto.</p>
+<pre><code>pwd                     # muestra la carpeta actual
+Get-ChildItem           # lista archivos y carpetas (PowerShell)
+ls                      # lo mismo pero más corto
+cd ..                   # sube a la carpeta padre
+cd ..\..                # sube dos niveles
+cd "nombre con espacios"  # entrar a una carpeta (usa comillas)
+cd \                    # ir a la raíz del disco</code></pre>
+<p>En PowerShell, <code>Get-ChildItem</code> tiene atajos útiles:</p>
+<pre><code>ls -Force          # incluye archivos ocultos (.git, .env)
+Get-ChildItem -Recurse   # lista todo el árbol de carpetas
+Clear-Host         # o "cls": limpia la pantalla
+Ctrl+C             # cancela el comando en ejecución
+Flecha arriba      # repite el último comando (¡lo usas todo el tiempo!)
+Tab                # autocompleta nombres de archivos/carpetas</code></pre>
+
+<h3>El sistema de rutas</h3>
+<p>Una ruta indica dónde está un archivo. Las rutas relativas parten de tu carpeta actual (<code>.\src\App.jsx</code>), y las absolutas de la raíz del disco (<code>C:\proyectos\mi-app</code>). Cuando alguien te dice "navegá a tu proyecto", significa usar <code>cd</code> con la ruta correcta. El <strong>autocompletado con Tab</strong> te evita escribir rutas largas a mano: escribe las primeras letras y presiona Tab.</p>
+
+<h2>Crear, copiar, mover y borrar archivos</h2>
+<p>Manejar archivos desde el terminal es más rápido que con el explorador cuando ya estás en medio del trabajo, y es imprescindible para tareas como crear un <code>.gitignore</code> o renombrar archivos en masa.</p>
+<pre><code>New-Item -ItemType Directory -Path mi-proyecto   # crear carpeta (md mi-proyecto)
+New-Item -ItemType File -Path hola.txt           # crear archivo
+Set-Content hola.txt "Hola mundo"                # escribir contenido
+Get-Content hola.txt                             # leer contenido
+Copy-Item hola.txt copia.txt                     # copiar
+Move-Item hola.txt ..\                           # mover
+Rename-Item copia.txt nuevo.txt                  # renombrar
+Remove-Item hola.txt                             # borrar (no hay papelera)</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+<code>Remove-Item</code> borra para siempre, no va a la papelera. Revisa siempre dos veces antes de borrar algo importante.
+</div>
+
+<h3>Tabla de operaciones con archivos</h3>
+<table>
+<thead>
+<tr><th>Operación</th><th>PowerShell</th><th>Equivalente Linux</th></tr>
+</thead>
+<tbody>
+<tr><td>Crear carpeta</td><td><code>New-Item -ItemType Directory</code></td><td><code>mkdir</code></td></tr>
+<tr><td>Crear archivo</td><td><code>New-Item -ItemType File</code></td><td><code>touch</code></td></tr>
+<tr><td>Leer archivo</td><td><code>Get-Content</code></td><td><code>cat</code></td></tr>
+<tr><td>Copiar</td><td><code>Copy-Item</code></td><td><code>cp</code></td></tr>
+<tr><td>Mover</td><td><code>Move-Item</code></td><td><code>mv</code></td></tr>
+<tr><td>Borrar</td><td><code>Remove-Item</code></td><td><code>rm</code></td></tr>
+</tbody>
+</table>
+
+<h2>Comandos útiles para frontend</h2>
+<p>Estos son los que verás en todas las guías y tutoriales. Con el tiempo se vuelven reflejos: no necesitas pensarlos, los escribes de memoria.</p>
+<pre><code>node -v                  # versión de Node instalada
+npm -v                   # versión de npm
+git --version            # versión de Git
+npm create vite@latest   # crear un proyecto con Vite
+npm install              # instalar dependencias
+npm run dev              # levantar el servidor de desarrollo
+npm run build            # generar el build de producción</code></pre>
+
+<h3>Por qué los comandos frontend empiezan con npm</h3>
+<p>Node.js trae npm, y npm trae los comandos que disparan tu proyecto. Cuando ejecutas <code>npm run dev</code>, npm busca en <code>package.json</code> la sección <code>scripts</code> y ejecuta lo que haya escrito ahí. Por eso cada proyecto puede tener scripts distintos: <code>dev</code>, <code>build</code>, <code>test</code>, <code>lint</code>. No es magia, es un atajo a otro comando.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común del frontend: "el puerto ya está en uso" (<code>EADDRINUSE</code>). El anti-patrón es cerrar la ventana del terminal pensando que se apagó el servidor: el proceso sigue corriendo y el puerto sigue ocupado. La corrección es encontrar el proceso y matarlo por su identificador:
+<pre><code>netstat -ano | Select-String "5173"
+Stop-Process -Id 1234 -Force</code></pre>
+</div>
+
+<h2>Ejemplo completo: de cero a servidor corriendo</h2>
+<p>Vamos a armar todo lo aprendido en un flujo real que funciona de punta a punta: crear un proyecto, entrar en él, instalar dependencias y levantarlo.</p>
+<pre><code>cd C:\Users\tu-usuario\Desktop
+mkdir mi-primera-app
+cd mi-primera-app
+New-Item -ItemType File -Path index.html
+Set-Content index.html "&lt;h1&gt;Hola terminal&lt;/h1&gt;"
+Get-Content index.html          # verificás que el archivo tiene el contenido
+cd ..</code></pre>
+<p>Con eso ya creaste un proyecto, le diste contenido y verificaste el resultado. En la lección 00-03 repetirás este mismo flujo pero con Vite, que crea la estructura completa por vos.</p>
+
+<h2>Buenas prácticas del día a día</h2>
+<ul>
+<li><strong>No cierres el terminal a medias</strong>: si tu servidor de desarrollo quedó corriendo y cierras la ventana, el proceso puede seguir ocupando el puerto.</li>
+<li><strong>Aprende 10 comandos</strong> y el resto búscalo. Nadie memoriza todos los comandos; todos buscan la sintaxis cuando la olvidan.</li>
+<li><strong>Usa el autocompletado con Tab</strong> siempre: escribe menos y evitas errores.</li>
+<li><strong>Dos terminales</strong> es normal en frontend: una para el servidor de desarrollo (<code>npm run dev</code>) y otra para comandos de Git.</li>
+<li><strong>Nunca pegues comandos que no entiendas</strong> de internet, sobre todo si empiezan con <code>sudo</code> o <code>rm</code>. Analízalos primero.</li>
+</ul>
+
+<h3>Qué pasa si un comando falla</h3>
+<p>La salida del terminal es tu pista principal. Un mensaje rojo casi siempre incluye el nombre del comando y por qué falló: "not found" significa que el programa no está instalado, "no such file" significa que escribiste mal la ruta y "Access is denied" que no tenés permisos. Lee el error completo antes de volver a intentar: la respuesta está casi siempre en la última línea.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, el terminal es parte de la rutina diaria. El flujo típico de un frontend developer es:</p>
+<ul>
+<li><strong>Por la mañana</strong>: <code>git pull</code> para traer el código que el equipo subió mientras dormías, y <code>npm install</code> por si agregaron dependencias nuevas.</li>
+<li><strong>Durante el día</strong>: dos terminales abiertas, una con <code>npm run dev</code> y otra para <code>git status</code>, <code>git commit</code> y <code>git push</code>.</li>
+<li><strong>Antes del commit</strong>: revisar <code>git diff</code> para ver exactamente qué cambios se van a subir.</li>
+<li><strong>Al desplegar</strong>: <code>npm run build</code> y subir la carpeta <code>dist/</code> generada.</li>
+</ul>
+<p>Los equipos suelen documentar sus comandos en el <code>README.md</code> del proyecto. Si un comando nuevo te desconcierta, ahí está la respuesta. Y si un compañero te dice "corré <code>npm test</code> antes de hacer el push", no preguntes por qué: es parte del flujo de calidad del equipo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>cursos\programacion\frontend\practica-terminal</code> desde el terminal.</li>
+<li>Entra en ella y crea un archivo <code>index.html</code>.</li>
+<li>Escribe en él el texto <code>&lt;h1&gt;hola&lt;/h1&gt;</code> usando <code>Set-Content</code>.</li>
+<li>Lee el archivo con <code>Get-Content</code> y verifica el texto.</li>
+<li>Renómbralo a <code>main.html</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes navegar y manipular archivos como frontend developer.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

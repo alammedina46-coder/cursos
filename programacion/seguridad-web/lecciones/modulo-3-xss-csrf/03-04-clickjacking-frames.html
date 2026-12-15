@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clickjacking y seguridad de frames - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 3 · XSS y CSRF</span>
+</header>
+<main class="lesson-content">
+<h1>Clickjacking y seguridad de frames</h1>
+<p class="lead">El clickjacking (UI redress) es el ataque donde la víctima cree que hace clic en un botón inocente y en realidad está haciendo clic en tu sitio, invisible, debajo del botón. Si tu página se puede cargar dentro de un iframe de otro sitio, un atacante la monta transparente sobre su propia página y roba clics, like y configuraciones. La defensa se llama control de frames: X-Frame-Options y CSP frame-ancestors.</p>
+
+<blockquote>
+El clickjacking no toca ni el servidor ni el código de tu página: solo la empaca en un iframe. El atacante pone el botón "Aceptar" de la víctima exactamente debajo de un botón atractivo ("Ganaste un premio") y al hacer clic la víctima acepta, comparte o activa la cámara sin verlo. Por eso la protección no es del código de la página sino de la política que dice quién puede enmarcarla.
+</blockquote>
+
+<h2>Qué es el clickjacking</h2>
+<p>Un iframe carga tu sitio dentro de la página del atacante. Si tu servidor no lo prohíbe, cualquier sitio puede incrustar <code>banco.com</code> en un iframe, ocultarlo con CSS (<code>opacity: 0</code>) y alinear botones para que el usuario, sin darse cuenta, ejecute acciones:</p>
+<pre><code>&lt;!-- Página del atacante --&gt;
+&lt;style&gt;
+  iframe { position: absolute; top: 0; left: 0; opacity: 0; }
+&lt;/style&gt;
+&lt;button style="position: relative; top: 40px;"&gt;Ganaste un premio&lt;/button&gt;
+&lt;iframe src="http://127.0.0.1:8080/config" width="500" height="400"&gt;&lt;/iframe&gt;</code></pre>
+<p>La víctima cree que aprieta "Ganaste un premio" y está apretando un botón de configuración de tu sitio. Las acciones que cambian configuración, comparten contenido o habilitan permisos (cámara, micrófono, notificaciones) son los objetivos favoritos, porque no necesitan contraseña.</p>
+
+<h3>Usos legítimos de los frames</h3>
+<p>No todo frame es malicioso: los widgets de pagos, los videos embebidos, los dashboards de terceros y los comentarios incrustados dependen de iframes. La política de frames no es "prohibir todo", es decidir quién puede enmarcar qué, y bloquear al resto. La tabla resume los controles y su alcance:</p>
+<table>
+<thead>
+<tr><th>Funcionalidad</th><th>¿Necesita iframes?</th><th>Cómo se habilita</th></tr>
+</thead>
+<tbody>
+<tr><td>Widget de pagos</td><td>Sí</td><td>Allowlist del proveedor en <code>frame-ancestors</code></td></tr>
+<tr><td>Video embebido</td><td>Sí</td><td><code>frame-src</code> del proveedor de video</td></tr>
+<tr><td>Dashboard propio</td><td>No</td><td><code>frame-ancestors 'self'</code></td></tr>
+<tr><td>Botón de red social</td><td>Sí</td><td>Allowlist del dominio social</td></tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th>Control</th><th>Qué hace</th><th>Estado</th></tr>
+</thead>
+<tbody>
+<tr><td><code>X-Frame-Options: DENY</code></td><td>Nadie puede enmarcar la página</td><td>Header HTTP, obsoleto pero aún usado</td></tr>
+<tr><td><code>X-Frame-Options: SAMEORIGIN</code></td><td>Solo el mismo origen puede enmarcar</td><td>Header HTTP</td></tr>
+<tr><td>CSP <code>frame-ancestors</code></td><td>Lista exacta de orígenes que pueden enmarcar</td><td>Directiva CSP, reemplaza a X-Frame-Options</td></tr>
+<tr><td><code>frame-src</code> (en el iframe)</td><td>Qué puede cargar la página dentro de sus frames</td><td>Directiva CSP complementaria</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se detecta en la práctica</h3>
+<p>La prueba clásica es intentar cargar el sitio objetivo dentro de un iframe propio desde un archivo local o un segundo servidor. Si el iframe muestra el sitio, la página es clickjackable; si el navegador bloquea y muestra un mensaje de rechazo de frame, la política está activa. También se revisa con las herramientas de desarrollo o con curl:</p>
+<pre><code>curl -sI http://127.0.0.1:8080/config | findstr -i "frame x-frame"
+curl -sI http://127.0.0.1:8080/config | findstr -i "content-security"</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+X-Frame-Options y CSP <code>frame-ancestors</code> no son lo mismo y no se reemplazan siempre: si un navegador viejo no entiende CSP pero sí X-Frame-Options, mandar los dos cubre a todos. La regla práctica: <code>frame-ancestors</code> es más expresivo (permite listas, prefijos) y se usa como fuente de verdad, y X-Frame-Options se manda además por compatibilidad. Si los dos se envían y entran en conflicto, <code>frame-ancestors</code> gana en los navegadores que lo soportan.</div>
+
+<h2>El sandbox del iframe y los límites de la defensa</h2>
+<p>El atributo <code>sandbox</code> del iframe restringe lo que puede hacer la página embebida: sin <code>allow-scripts</code> no corre JavaScript, sin <code>allow-forms</code> no puede enviar formularios. Es una herramienta del atacante para blindar su frame y también del desarrollador para limitar contenido de terceros embebido:</p>
+<pre><code>&lt;!-- El desarrollador limita un widget de terceros --&gt;
+&lt;iframe src="https://widgets.analitica.com" sandbox="allow-scripts"&gt;&lt;/iframe&gt;</code></pre>
+<p>Para la defensa, la clave es que la política de frames del servidor actúa aunque el frame del atacante use sandbox: el navegador consulta los headers de la página embebida antes de renderizarla, y si la política la rechaza, ni siquiera se dibuja.</p>
+
+<h3>Qué NO protege la política de frames</h3>
+<ul>
+<li><strong>No protege contra XSS</strong>: si la página tiene un XSS, el atacante manipula la página real sin necesidad de iframes.</li>
+<li><strong>No protege contra CSRF</strong>: una petición cross-site se envía igual aunque la respuesta no se pueda enmarcar.</li>
+<li><strong>No es la única capa</strong>: se reporta junto con la CSP, el escaping y los tokens, porque cubre un solo vector.</li>
+</ul>
+
+<h2>X-Frame-Options</h2>
+<p>El header más antiguo y simple. Tiene solo tres valores posibles, y por eso se queda corto: no puede expresar "estos tres orígenes sí, el resto no". Se configura en el servidor web o en el framework:</p>
+<pre><code># Nginx
+add_header X-Frame-Options "SAMEORIGIN" always;
+
+# Apache
+Header always set X-Frame-Options "SAMEORIGIN"
+
+# Flask
+@app.after_request
+def set_headers(resp):
+    resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+    return resp</code></pre>
+
+<h2>CSP frame-ancestors</h2>
+<p>La directiva <code>frame-ancestors</code> de la CSP reemplaza a X-Frame-Options con más poder: define exactamente qué orígenes pueden embeder la página. No se envía por el header <code>Content-Security-Policy</code> normal en todas las configuraciones: puede ir en la misma política, y se recomienda junto con <code>default-src</code>:</p>
+<pre><code>Content-Security-Policy: frame-ancestors 'self'; default-src 'self'
+
+# Solo un origen externo específico
+Content-Security-Policy: frame-ancestors 'self' https://widgets.banco.com
+
+# Nadie
+Content-Security-Policy: frame-ancestors 'none'</code></pre>
+<p>La combinación típica: la página principal se protege con <code>frame-ancestors 'self'</code> (nadie externo la enmarca) y, si la página embebe contenido de terceros, se restringe con <code>frame-src</code> los orígenes que puede cargar dentro de sus propios iframes. Las dos directivas miran en direcciones opuestas: una controla quién me enmarca a mí, la otra controla a quién enmarco yo.</p>
+
+<h3>Más allá de los headers: framebusting</h3>
+<p>Como segunda línea (nunca como única), existe el framebusting: código JavaScript que detecta si la página corre dentro de un iframe y se saca de él:</p>
+<pre><code>&lt;script&gt;
+if (window.top !== window.self) {
+  window.top.location = window.self.location;
+}
+&lt;/script&gt;</code></pre>
+<p>El problema es que el iframe puede bloquear este script con el sandbox (atributo <code>sandbox</code> que restringe los scripts del frame), así que el framebusting es solo un parche. La defensa real y verificable es la de los headers, que el navegador aplica antes de renderizar nada.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es confiar en un framebusting JavaScript como única defensa. El atacante carga el iframe con el atributo <code>sandbox="allow-forms allow-same-origin"</code> (sin <code>allow-scripts</code>) y el script de la víctima ni se ejecuta, así que el framebusting no corre y el clickjacking sigue. La corrección: la política de frames en el servidor (frame-ancestors o X-Frame-Options) es la capa que el atacante no puede desactivar, porque la aplica el navegador antes de ejecutar cualquier JavaScript de la página embebida.</div>
+
+<h2>Ejemplo completo: laboratorio de clickjacking y su cierre</h2>
+<p>Un servidor Flask con una página de configuración y la política de frames configurada:</p>
+<pre><code>from flask import Flask
+
+app = Flask(__name__)
+
+@app.after_request
+def security_headers(resp):
+    resp.headers["X-Frame-Options"] = "SAMEORIGIN"
+    resp.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
+    return resp
+
+@app.route("/config")
+def config():
+    return """
+    &lt;h1&gt;Configuracion de la cuenta&lt;/h1&gt;
+    &lt;button onclick="cambiar_mail()"&gt;Cambiar email&lt;/button&gt;
+    """</code></pre>
+<p>Verificás la política con curl:</p>
+<pre><code>curl -sI http://127.0.0.1:5000/config | findstr -i "x-frame content-security"</code></pre>
+<p>Y después intentás cargarla en un iframe desde otro origen: el navegador bloquea el frame y muestra "refused to connect" en la consola. El clickjacking queda cerrado en el navegador, sin depender de que el JavaScript de la página funcione.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al auditar</strong>: se revisan los headers de todas las respuestas con <code>curl -sI</code> y se busca X-Frame-Options o frame-ancestors en cada página que cambia configuración o maneja permisos.</li>
+<li><strong>Al decidir la política</strong>: el equipo deja <code>SAMEORIGIN</code>/<code>'self'</code> como default y agrega excepciones solo para los dominios de widgets y pagos que la necesitan, documentadas en el repositorio.</li>
+<li><strong>Al probar</strong>: se monta un HTML local con un iframe al sitio y se prueba en varios navegadores, porque el soporte de frame-ancestors varía y X-Frame-Options se necesita de respaldo.</li>
+<li><strong>En el desarrollo</strong>: los dashboards embebidos y los botones de pago se integran con allowlist en frame-ancestors, nunca con <code>*</code> ni dejando la página sin política.</li>
+<li><strong>En el informe</strong>: el hallazgo se reporta con una prueba reproducible (un HTML local con el iframe) y se clasifica como clickjacking, distinto del CSRF aunque compartan el marco conceptual.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA y entrá a la sección Clickjacking en <code>http://127.0.0.1:8080</code> y seguí los pasos que muestra.</li>
+<li>Creá un archivo HTML local con un <code>&lt;iframe src="http://127.0.0.1:8080/"&gt;</code> y cargalo en el navegador: anotá si el sitio aparece dentro del frame.</li>
+<li>Revisá con las herramientas de desarrollo los headers de respuesta de DVWA y buscá X-Frame-Options.</li>
+<li>En Juice Shop, tratá de cargar la página principal dentro de un iframe propio y compará el comportamiento con DVWA.</li>
+<li>Escribí los dos headers que le pondrías a un sitio de pagos que debe poder embeberse solo en su propio dominio, y justificá la elección.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés detectar un sitio clickjackable y cerrarlo con política de frames.</p>
+<p class="lesson-end">Siguiente lección: el conjunto completo de headers de seguridad que todo sitio debería mandar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

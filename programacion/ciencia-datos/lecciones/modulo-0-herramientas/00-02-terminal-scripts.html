@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El terminal y los scripts de Python - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>El terminal y los scripts de Python</h1>
+<p class="lead">El análisis de datos no vive en la interfaz de un programa: vive en comandos que escribes y en scripts que ejecutas. Aprender el terminal es aprender a pedirle al sistema exactamente lo que quieres, y en ciencia de datos lo usas para correr análisis, instalar paquetes y automatizar tareas.</p>
+
+<blockquote>
+Un script de Python es un archivo de texto con instrucciones que se ejecutan de principio a fin. El terminal es el lugar desde donde lo disparas y ves su resultado: entender esa relación es entender cómo funciona todo el curso.
+</blockquote>
+
+<h2>Qué es el terminal</h2>
+<p>El terminal es una interfaz de texto para dar órdenes al sistema operativo. Un comando es un programa con argumentos:</p>
+<pre><code>comando --opcion argumento</code></pre>
+<p>Cada comando tiene la misma anatomía: el <strong>nombre del programa</strong>, unas <strong>opciones</strong> que modifican su comportamiento (suelen empezar con guion) y los <strong>argumentos</strong> sobre los que actúa. En <code>python script.py</code>, el programa es <code>python</code> y el argumento es el archivo a ejecutar.</p>
+
+<h3>Las terminales en Windows</h3>
+<table>
+<thead>
+<tr><th>Terminal</th><th>Cuándo usarla</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>PowerShell</td><td>Tu día a día en Windows</td><td><code>Get-ChildItem</code></td></tr>
+<tr><td>cmd</td><td>Solo sistemas heredados</td><td><code>dir</code></td></tr>
+<tr><td>Git Bash</td><td>Comandos estilo Linux con Git</td><td><code>ls</code></td></tr>
+<tr><td>WSL</td><td>Servidores y despliegues (Linux real)</td><td><code>bash</code></td></tr>
+</tbody>
+</table>
+<p>Usa <strong>PowerShell</strong> como tu terminal principal. Cuando veas código en este curso, pruébalo primero ahí. Los comandos de Python y de pip son idénticos en todas las terminales; cambia solo la sintaxis de navegación entre carpetas.</p>
+
+<h2>Navegar entre carpetas</h2>
+<p>Todo el tiempo trabajas "dentro" de una carpeta y te mueves entre ellas. Si no estás en la carpeta correcta, tu script no encontrará los datos ni los módulos.</p>
+<pre><code>pwd                      # muestra la carpeta actual
+Get-ChildItem             # lista archivos (PowerShell); ls también funciona
+cd ..                     # sube a la carpeta padre
+cd ..\..                  # sube dos niveles
+cd "carpeta con espacios" # entrar a una carpeta (usa comillas)
+cd \                      # ir a la raíz del disco</code></pre>
+
+<h3>Los comandos que no pueden faltar</h3>
+<p>Hay un grupo pequeño de comandos que repites decenas de veces por sesión, y todos comparten la misma lógica: <code>pwd</code> para ver dónde estás, <code>Get-ChildItem</code> para listar archivos, <code>cd</code> para cambiar de carpeta y <code>Clear-Host</code> para limpiar la pantalla. Aprenderlos de memoria te hace más rápido que buscar en el menú.</p>
+<p>Atajos imprescindibles de PowerShell:</p>
+<pre><code>ls -Force                # incluye archivos ocultos (.venv, .git)
+Clear-Host               # o cls: limpia la pantalla
+Ctrl+C                   # cancela el comando en ejecución
+Flecha arriba            # repite el último comando
+Tab                      # autocompleta nombres de archivos y carpetas</code></pre>
+
+<h2>Ejecutar Python desde el terminal</h2>
+<p>Hay tres formas de correr Python, y las tres se usan en el trabajo:</p>
+<pre><code>python                        # abre la consola interactiva (>>>)
+python script.py              # ejecuta un script y termina
+python -c "print(1 + 1)"      # ejecuta una línea y sale</code></pre>
+<p>La <strong>consola interactiva</strong> (el <code>&gt;&gt;&gt;</code>) sirve para probar ideas cortas. Los <strong>scripts</strong> son para análisis reales: escribes el código en un archivo, lo ejecutas y el resultado queda reproducible para cualquiera que lo corra después. Cada forma tiene un propósito distinto:</p>
+<table>
+<thead>
+<tr><th>Forma</th><th>Para qué</th><th>Ejemplo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Consola interactiva</td><td>Probar expresiones sueltas</td><td><code>sum([1, 2, 3])</code></td></tr>
+<tr><td><code>python script.py</code></td><td>Análisis reproducible</td><td><code>python analisis.py</code></td></tr>
+<tr><td><code>python -c "..."</code></td><td>Chequeos rápidos y versiones</td><td><code>python -c "import pandas; print(pandas.__version__)"</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Una idea se prueba en la consola interactiva, pero un análisis se escribe en un script. Si un resultado solo existe en tu consola interactiva, no existe: nadie más puede reproducirlo. La regla es pasar a script todo lo que valga la pena volver a correr.
+</div>
+
+<h2>Crear y ejecutar tu primer script</h2>
+<p>Crea un archivo <code>analisis.py</code> con cualquier editor de texto (VS Code, que verás en 00-05, o el Bloc de notas) y escribe dentro:</p>
+<pre><code>ventas = [120, 150, 130, 200, 175]
+total = sum(ventas)
+promedio = total / len(ventas)
+print(f"Ventas totales: {total}")
+print(f"Promedio diario: {promedio}")</code></pre>
+<p>Luego, desde el terminal en la misma carpeta:</p>
+<pre><code>python analisis.py</code></pre>
+<p>Verás el resultado impreso. Ese es el ciclo completo: <strong>escribir</strong> el análisis, <strong>ejecutarlo</strong>, <strong>leer la salida</strong>. Cuando el análisis crece, el script crece y se divide en varios archivos, pero el mecanismo es el mismo.</p>
+
+<h3>Cómo se ve un error al ejecutar</h3>
+<p>Cuando el script falla, Python imprime un <strong>traceback</strong>: la pila de llamadas que llevó al error. Léelo de abajo hacia arriba, porque la última línea dice el tipo de error (<code>NameError</code>, <code>TypeError</code>, <code>ValueError</code>) y el archivo y línea exactos donde ocurrió. Los errores no son un fracaso: son el mensaje que te dice qué corregir.</p>
+<pre><code>Traceback (most recent call last):
+  File "analisis.py", line 3, in &lt;module&gt;
+    promedio = total / len(ventas)
+NameError: name 'ventas' is not defined</code></pre>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: ignorar los errores y "adivinar" qué pasó. Cada error de Python tiene un nombre y un mensaje que casi siempre indica el archivo, la línea y el motivo. La corrección es leer el traceback completo antes de tocar nada: la respuesta está en la última línea, no en tu intuición.
+</div>
+
+<h2>Argumentos y entrada desde el terminal</h2>
+<p>Un script profesional recibe datos del exterior, no los tiene fijos. Los <strong>argumentos</strong> de la línea de comandos permiten reutilizar el mismo script con distintos datos:</p>
+<pre><code>import sys
+
+datos = [int(x) for x in sys.argv[1:]]
+print(f"Recibí: {datos}, promedio: {sum(datos) / len(datos)}")</code></pre>
+<pre><code>python promedio.py 10 20 30 40</code></pre>
+<p><code>sys.argv</code> guarda todos los argumentos: <code>argv[0]</code> es el nombre del script y los siguientes son los valores. Es la base para automatizar: un script que se alimenta de argumentos se puede llamar desde otros scripts, desde un programador de tareas o desde un pipeline. Un script sin argumentos sirve para una sola corrida; con argumentos, sirve para todas.</p>
+
+<h2>Manejo de archivos desde el terminal</h2>
+<p>En ciencia de datos lees y escribes archivos todo el tiempo. Python lo hace con <code>open()</code>:</p>
+<pre><code>with open("ventas.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("120\n150\n130\n")
+
+with open("ventas.txt", "r", encoding="utf-8") as archivo:
+    lineas = [int(linea) for linea in archivo]
+
+print(lineas)</code></pre>
+<p>El <code>with</code> se asegura de cerrar el archivo aunque falle el código de adentro. Siempre especifica <code>encoding="utf-8"</code> al trabajar con texto: es el estándar moderno y evita errores con caracteres acentuados.</p>
+
+<h2>Ejemplo completo: reporte de ventas con argumentos</h2>
+<p>Vamos a unir argumentos, archivos y salida en un script que funciona de punta a punta. La idea: el script recibe un mínimo por argumento, lee precios desde un archivo y escribe un reporte con lo que supera ese mínimo.</p>
+<pre><code>import sys
+
+if len(sys.argv) &lt; 2:
+    print("Uso: python reporte.py minimo")
+    sys.exit(1)
+
+minimo = float(sys.argv[1])
+precios = []
+
+with open("ventas.txt", "r", encoding="utf-8") as archivo:
+    for linea in archivo:
+        precios.append(float(linea.strip()))
+
+filtrados = [p for p in precios if p &gt;= minimo]
+
+with open("resultado.txt", "w", encoding="utf-8") as salida:
+    salida.write(f"Precios sobre {minimo}: {len(filtrados)}\n")
+    salida.write(f"Total: {sum(filtrados)}\n")
+
+print(f"Leídos: {len(precios)}")
+print(f"Sobre el mínimo: {len(filtrados)}")
+print("Reporte guardado en resultado.txt")</code></pre>
+<p>Prepara los datos y ejecuta:</p>
+<pre><code>Set-Content ventas.txt "120`n80`n150`n60`n200"
+python reporte.py 100
+Get-Content resultado.txt</code></pre>
+<p>El mismo script corre con cualquier mínimo: <code>python reporte.py 150</code> te da otro reporte sin tocar el código. Esa es la forma real de trabajar: <strong>datos y parámetros entran por afuera, el análisis queda reutilizable</strong>.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, el terminal y los scripts son el corazón de la rutina:</p>
+<ul>
+<li><strong>El pipeline</strong>: cada paso del análisis (extraer, limpiar, calcular) es un script que se ejecuta con un comando. Nada se hace a mano dos veces.</li>
+<li><strong>Los datos de entrada</strong> llegan por argumento o por archivo, nunca fijos en el código: el mismo script corre con datos de hoy y de mañana.</li>
+<li><strong>Los logs</strong>: cada script imprime qué hizo (filas procesadas, errores) para que el equipo sepa qué pasó. Un script que no informa es un script que nadie confía.</li>
+<li><strong>La automatización</strong>: los scripts terminan programados (cron, tareas de Windows, CI/CD) para correr solos. El terminal que aprendes hoy es la puerta de entrada a esa automatización.</li>
+</ul>
+<p>En las entrevistas preguntan "¿cómo automatizas un reporte?" y la respuesta correcta describe exactamente esto: un script con argumentos, reproducibles, con logs. Es la diferencia entre un análisis que se hace una vez y un proceso que la empresa usa todos los días.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un script <code>mi_primer_script.py</code> que calcule la suma de una lista de precios.</li>
+<li>Haz que los precios lleguen por argumentos: <code>python mi_primer_script.py 12.5 8 20</code>.</li>
+<li>Imprime el total y la cantidad de elementos usando <code>f-string</code>.</li>
+<li>Provoca un error a propósito (escribe mal un nombre) y lee el traceback de abajo hacia arriba.</li>
+<li>Escribe el resultado en un archivo <code>resultado.txt</code> con <code>with open</code> y verifícalo con <code>Get-Content</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes navegar el terminal y ejecutar scripts de Python como en un trabajo real. Ese ciclo de escribir-ejecutar-leer es el que vas a repetir en cada lección del curso.</p>
+<p class="lesson-end">El terminal no es el enemigo del análisis: es su riel. Todo lo que se ejecuta dos veces se convierte en script, y todo lo que es script, se puede automatizar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

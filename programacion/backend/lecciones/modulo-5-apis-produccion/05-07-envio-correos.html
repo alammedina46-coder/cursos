@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envío de correos desde la API - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Envío de correos desde la API</h1>
+<p class="lead">Confirmación de cuenta, "te llegó un pedido", "tu contraseña cambió", newsletters: el backend envía correos en casi todas las apps. Esta lección te muestra cómo hacerlo con Nodemailer y con un servicio de emails moderno (Resend), y por qué en producción el envío va en una cola.</p>
+
+<h2>Opciones para enviar correos</h2>
+<table>
+<tr><th>Opción</th><th>Cuándo se usa</th></tr>
+<tr><td><strong>Nodemailer + SMTP</strong></td><td>Usas tu propio servidor SMTP o el de tu empresa. Flexible, pero gestionas entregabilidad tú.</td></tr>
+<tr><td><strong>Resend / SendGrid / Postmark</strong></td><td>Servicios de email de la nube. Alta entregabilidad, plantillas, sin infraestructura. Lo más común hoy.</td></tr>
+<tr><td><strong>Servicios completos (Firebase Auth, Auth0)</strong></td><td>Si usas un servicio de auth de terceros, el email transaccional suele venir incluido.</td></tr>
+</table>
+
+<h2>Opción 1: Nodemailer con SMTP</h2>
+<pre><code>npm install nodemailer</code></pre>
+<pre><code>// src/email/transporter.js
+import nodemailer from "nodemailer";
+
+export const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,              // p. ej. smtp.gmail.com o el de tu empresa
+  port: Number(process.env.SMTP_PORT) || 587,
+  secure: false,                            // true para el puerto 465
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASSWORD
+  }
+});
+
+export async function enviarCorreo({ para, asunto, html }) {
+  const info = await transporter.sendMail({
+    from: `"Mi App" &lt;${process.env.SMTP_FROM}&gt;`,
+    to: para,
+    subject: asunto,
+    html
+  });
+  return info.messageId;
+}</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Las contraseñas de SMTP y las API keys van en <code>.env</code> (lección 00-08), nunca en el código. Y en el servidor, si usas SMTP de Gmail, usa una "contraseña de aplicación", no tu contraseña real.
+</div>
+
+<h2>Opción 2: Resend (el servicio moderno)</h2>
+<pre><code>npm install resend</code></pre>
+<pre><code>// src/email/resend.js
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function enviarCorreo({ para, asunto, html }) {
+  const { error } = await resend.emails.send({
+    from: "Mi App &lt;no-reply@midominio.com&gt;",
+    to: [para],
+    subject: asunto,
+    html
+  });
+  if (error) throw error;
+}</code></pre>
+
+<h2>Ejemplo: confirmación de registro</h2>
+<p>El patrón más común. En el registro, después de crear el usuario, envías un correo (el token es el mismo patrón seguro de la lección 04-07):</p>
+<pre><code>// src/controllers/auth.js
+import { enviarCorreo } from "../email/transporter.js";
+
+app.post("/api/auth/registro", async (req, res) =&gt; {
+  const { email, nombre, password } = req.body;
+
+  const usuario = await prisma.usuario.create({
+    data: { email, nombre, password: await bcrypt.hash(password, 12) }
+  });
+
+  const token = crypto.randomBytes(32).toString("hex");
+  await prisma.tokenVerificacion.create({
+    data: { usuarioId: usuario.id, tokenHash: hash(token), expiraEn: new Date(Date.now() + 24 * 3600 * 1000) }
+  });
+
+  await enviarCorreo({
+    para: email,
+    asunto: "Confirma tu cuenta",
+    html: `&lt;p&gt;Hola ${nombre},&lt;/p&gt;
+           &lt;p&gt;Confirma tu correo:&lt;/p&gt;
+           &lt;a href="https://miapp.com/verificar?token=${token}"&gt;Confirmar cuenta&lt;/a&gt;`
+  });
+
+  res.status(201).json({ mensaje: "Revisa tu correo para confirmar la cuenta." });
+});</code></pre>
+
+<h2>No bloquees la petición: usa una cola</h2>
+<p>El envío de correo tarda cientos de milisegundos y puede fallar. En producción NO se hace dentro de la petición: se encola (lección 08-02, BullMQ) y un worker lo envía. Así tu API responde rápido y los correos se reintentan si fallan.</p>
+<pre><code>// src/queues/email.js (con BullMQ)
+import { Queue } from "bullmq";
+
+export const emailQueue = new Queue("emails", { connection: { url: process.env.REDIS_URL } });
+
+// En el controlador, en vez de enviar directo:
+await emailQueue.add("confirmar-registro", { para: email, nombre, token });
+
+// En el worker:
+import { Worker } from "bullmq";
+import { enviarCorreo } from "../email/transporter.js";
+
+const worker = new Worker("emails", async (job) =&gt; {
+  const { para, nombre, token } = job.data;
+  await enviarCorreo({ para, asunto: "Confirma tu cuenta", html: plantillaConfirmacion(nombre, token) });
+}, { connection: { url: process.env.REDIS_URL } });</code></pre>
+
+<h2>Plantillas de correo</h2>
+<ul>
+<li><strong>HTML simple</strong> con variables: suficiente para la mayoría de los emails transaccionales.</li>
+<li><strong>Handlebars/EJS</strong>: plantillas con <code>{{nombre}}</code> y loops, reutilizables y separadas del código.</li>
+<li><strong>React Email / MJML</strong>: si tu equipo es de React, generan HTML responsive de calidad.</li>
+<li><strong>Plantillas del proveedor</strong>: Resend y SendGrid ofrecen plantillas editables sin desplegar código.</li>
+</ul>
+
+<h2>Buenas prácticas y entregabilidad</h2>
+<ul>
+<li><strong>Domina el remitente</strong>: usa tu propio dominio (<code>no-reply@miapp.com</code>), no un dominio genérico; mejora la entrega y evita spam.</li>
+<li><strong>SPF, DKIM, DMARC</strong>: registros DNS que certifican que tú envías esos correos. Los proveedores te dan las instrucciones.</li>
+<li><strong>Correos transaccionales vs marketing</strong>: el usuario debe haber accionado algo para recibir el transaccional; el marketing requiere doble opt-in.</li>
+<li><strong>Nunca pongas contraseñas o tokens en el asunto</strong> (quedan en historiales y logs).</li>
+<li><strong>Reintentos con backoff</strong> si el proveedor falla, y guarda el estado del envío en la BD si el email es crítico.</li>
+<li><strong>Modo test</strong>: en desarrollo, imprime el correo en consola o usa una bandeja de pruebas en vez de enviar correos reales.</li>
+</ul>
+
+<h2>Cómo se hace en el trabajo</h2>
+<ul>
+<li>La mayoría de las APIs modernas usan un servicio (Resend, SendGrid) + cola, no SMTP propio.</li>
+<li>Los equipos separan el "enviar" de la lógica de negocio: el controlador crea el evento y una cola lo procesa.</li>
+<li>El mismo servicio sirve para welcome, verificación, reset de contraseña y notificaciones.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Configura Nodemailer o Resend con variables de entorno en tu proyecto del blog.</li>
+<li>Envía un correo de bienvenida al registrarte.</li>
+<li>Envuelve el envío en una cola con BullMQ (revisa la lección 08-02 si la necesitas).</li>
+<li>Usa una plantilla HTML con el nombre del usuario.</li>
+<li>Verifica que en desarrollo el correo no se envíe de verdad (modo test).</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

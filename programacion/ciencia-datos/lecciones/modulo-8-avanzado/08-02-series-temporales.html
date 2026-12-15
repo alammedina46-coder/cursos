@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series temporales y forecasting - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 8 · Técnicas avanzadas</span>
+</header>
+<main class="lesson-content">
+<h1>Series temporales y forecasting</h1>
+<p class="lead">Ventas del próximo mes, demanda de stock, tráfico del sitio: todo eso es una serie temporal, una secuencia de valores en el tiempo. Acá las reglas cambian respecto a todo lo anterior, porque el <strong>orden</strong> de las filas es parte de los datos: no podés mezclar enero con julio ni barajar para entrenar.</p>
+
+<blockquote>
+En machine learning clásico, las filas son intercambiables; en series temporales, no. El dato de hoy depende del de ayer, y evaluar el modelo sobre fechas pasadas a las que entrenaste es trampa: estás pronosticando el pasado con información del futuro.
+</blockquote>
+
+<h2>Qué hace especial a una serie temporal</h2>
+<p>Tres componentes escondidos se repiten en casi toda serie: la <strong>tendencia</strong> (la dirección de largo plazo: las ventas crecen año a año), la <strong>estacionalidad</strong> (un patrón que se repite en ciclos fijos: más ventas en diciembre), y el <strong>ruido</strong> (lo que no se explica). Entender cuál domina te dice qué modelo conviene y qué tan confiables son los pronósticos.</p>
+<table>
+<thead>
+<tr><th>Componente</th><th>Qué es</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Tendencia</td><td>Dirección de largo plazo</td><td>Ventas anuales en aumento</td></tr>
+<tr><td>Estacionalidad</td><td>Patrón cíclico fijo</td><td>Picos de ventas en diciembre</td></tr>
+<tr><td>Ruido</td><td>Variación impredecible</td><td>Días atípicos sin causa</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué el orden es un dato</h3>
+<p>En una tabla de clientes, mover las filas no cambia la información: cada cliente es independiente. En una serie temporal, cada valor es el eslabón de una cadena: el de hoy se parece al de ayer y condiciona al de mañana. Barajar la serie y entrenar con "mayo" antes que "febrero" destruye la relación que querés aprender. Por eso, casi todas las herramientas clásicas del módulo 7 no aplican tal cual, y las pocas que sí aplican (una regresión con features de fecha) tienen que respetar el tiempo igual.</p>
+
+<h2>Descomposición de la serie</h2>
+<p>El primer paso profesional es separar la serie en sus componentes para ver qué hay. La librería <code>statsmodels</code> lo hace en una línea con <code>seasonal_decompose</code>; el resultado son tres gráficos apilados: tendencia, estacionalidad y residuo.</p>
+<pre><code>import numpy as np
+import pandas as pd
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+rng = np.random.default_rng(42)
+fechas = pd.date_range("2023-01-01", periods=36, freq="ME")
+tendencia = np.linspace(100, 200, 36)
+estacional = 20 * np.sin(np.linspace(0, 6 * np.pi, 36))
+serie = tendencia + estacional + rng.normal(0, 5, 36)
+
+df = pd.Series(serie, index=fechas)
+resultado = seasonal_decompose(df, model="additive")
+resultado.plot()</code></pre>
+<p>Con el desglose en la mano sabés si la estacionalidad es mensual, anual o inexistente, y eso define cómo armás las features del modelo.</p>
+
+<h3>Tendencia y estacionalidad: dos decisiones de modelo</h3>
+<p>El desglose no es decorativo: define el modelo. Si hay tendencia marcada, conviene modelarla explícitamente o diferenciar la serie (el "I" de ARIMA). Si hay estacionalidad, el modelo tiene que poder verla: ARIMA necesita su parámetro estacional, Prophet la detecta solo. Si no hay ninguna de las dos, la serie es casi ruido y el mejor pronóstico es la media móvil: ninguna arquitectura sofisticada va a inventar un patrón que no existe.</p>
+
+<h2>Train/test en el tiempo: sin shuffle</h2>
+<p>En machine learning clásico barajabas antes de partir. En series temporales está prohibido: entrenar con los últimos meses y evaluar con los primeros es pronosticar el pasado. El orden correcto es <strong>train = pasado, test = futuro</strong>, y las porciones tienen que respetar el tiempo. Por eso <code>train_test_split</code> con shuffle no se usa acá: se corta la serie por la fecha.</p>
+<pre><code>corte = int(len(df) * 0.8)
+train = df.iloc[:corte]
+test = df.iloc[corte:]
+print("Train desde", train.index[0], "hasta", train.index[-1])
+print("Test desde", test.index[0], "hasta", test.index[-1])</code></pre>
+<p>Esta separación por tiempo también es la que usa el negocio: "entrená con lo que pasó hasta junio y decime qué pasa en julio". El modelo jamás ve el futuro antes de pronosticarlo.</p>
+
+<h3>La fuga temporal, la trampa más común</h3>
+<p>El equivalente del "tocar el test muchas veces" de la lección 07-04 acá se llama fuga temporal. Si el modelo se entrena con datos que incluyen el período que después va a pronosticar, su "nota" es un espejismo: en producción, el futuro todavía no llegó, y el modelo real rinde peor. En el trabajo real se usa <em>walk-forward validation</em>: se entrena con los primeros k períodos, se pronostica el siguiente, se agrega ese período al train y se repite. Cada pronóstico se evalúa contra un futuro que el modelo no había visto en ese paso.</p>
+
+<h2>Medias móviles</h2>
+<p>La herramienta más simple para series temporales es suavizar el ruido: la <strong>media móvil</strong> reemplaza cada valor por el promedio de una ventana de k períodos anteriores. No es un modelo de pronóstico, pero es la línea base obligatoria: si tu modelo serio no supera a "el promedio de los últimos 4 meses", no sirve.</p>
+<pre><code>media_movil = df.rolling(window=4).mean()
+print(media_movil.head())
+print("Último valor suavizado:", media_movil.iloc[-1])</code></pre>
+<p>La media móvil como línea base es el equivalente temporal de "predecir la media" de la lección 07-01: barata, y cualquier modelo que no la supere se descarta.</p>
+
+<h3>Ventana corta vs ventana larga</h3>
+<p>La ventana de la media móvil es tu primer hiperparámetro temporal. Una ventana corta (3 períodos) reacciona rápido pero sigue temblando con el ruido; una larga (12 períodos) suaviza más pero se atrasa ante cambios de tendencia: en una caída de ventas, la media de 12 meses sigue prediciendo alto por muchos meses. La media móvil también pierde los primeros k períodos (no hay datos suficientes), por eso los primeros valores salen <code>NaN</code>.</p>
+
+<h2>ARIMA: el modelo clásico (conceptual)</h2>
+<p>ARIMA combina tres ideas: la parte <strong>AR</strong> usa valores pasados de la serie como features (autorregresión), el <strong>I</strong> (integración) trabaja con las diferencias entre períodos para quitar tendencia, y la parte <strong>MA</strong> modela los errores pasados. Sus tres parámetros (p, d, q) se eligen con gráficos y con criterio estadístico. Es un estándar de décadas, especialmente bueno con series largas y estables.</p>
+<pre><code>from statsmodels.tsa.arima.model import ARIMA
+
+modelo = ARIMA(train, order=(1, 1, 1))
+ajustado = modelo.fit()
+print(ajustado.summary())</code></pre>
+<p>El código es corto, pero ARIMA exige cuidado: hay que elegir bien p, d, q, y sufre con series cortas o con mucha estacionalidad. Por eso en la práctica moderna se le gana terreno a modelos más flexibles, aunque sigue siendo la referencia que tenés que conocer.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Pronosticar a largo plazo es pedirle a la serie lo que no tiene. La incertidumbre de un pronóstico crece con el horizonte: a 1 mes es razonable, a 12 meses es casi una adivinanza informada. Cuando el negocio pide "el año completo", la respuesta correcta es entregar el pronóstico con su intervalo de confianza, no un número único.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: evaluar el pronóstico de la serie con un train_test_split barajado, tal como se haría con una tabla de clientes. El modelo "aprende" los valores del futuro desde el train y la exactitud reportada es irreal; en producción, al predecir de verdad el futuro, el modelo cae. La corrección: cortar la serie por fecha (train en el pasado, test en el futuro), validar con walk-forward y reportar la métrica sobre ese test que el modelo nunca pudo ver.
+</div>
+
+<h2>Métricas sobre el pronóstico</h2>
+<p>Para evaluar se usan las mismas métricas de regresión, pero siempre sobre el <strong>test futuro</strong>, nunca mezclado: MAE y RMSE sobre el pronóstico son las estándar. Además se mira el <code>MAPE</code> (error porcentual medio), que es el que entiende el negocio: "nos equivocamos un 4% en promedio".</p>
+<pre><code>from sklearn.metrics import mean_absolute_error
+
+pronostico = ajustado.forecast(steps=len(test))
+print("MAE del pronóstico:", mean_absolute_error(test, pronostico))
+print("MAE de la media móvil:",
+      mean_absolute_error(test, [float(train.iloc[-4:].mean())] * len(test)))</code></pre>
+
+<h2>Prophet: el modelo moderno amigable</h2>
+<p>Mencionado y punto: <strong>Prophet</strong> (de Meta) es una librería que automatiza mucho del trabajo de ARIMA: detecta tendencia y estacionalidad casi solo, acepta feriados y datos irregulares, y devuelve intervalos de confianza listos para presentar. Se instala aparte (<code>pip install prophet</code>) y espera dos columnas con nombres fijos: <code>ds</code> (fechas) e <code>y</code> (valores). Es la opción por defecto cuando el equipo no quiere pelearse con p, d, q.</p>
+<pre><code># from prophet import Prophet
+# df_prophet = df.reset_index()
+# df_prophet.columns = ["ds", "y"]
+# modelo = Prophet()
+# modelo.fit(df_prophet)
+# futuro = modelo.make_future_dataframe(periods=6, freq="ME")
+# pronostico = modelo.predict(futuro)
+# modelo.plot(pronostico)</code></pre>
+
+<h2>Ejemplo completo</h2>
+<p>Un flujo temporal completo con datos propios: generar una serie con tendencia y estacionalidad, separar por tiempo, armar una línea base con media móvil y evaluar un pronóstico de ARIMA.</p>
+<pre><code>import numpy as np
+import pandas as pd
+from sklearn.metrics import mean_absolute_error
+from statsmodels.tsa.arima.model import ARIMA
+
+rng = np.random.default_rng(42)
+fechas = pd.date_range("2022-01-01", periods=60, freq="ME")
+tendencia = np.linspace(50, 150, 60)
+estacional = 15 * np.sin(np.linspace(0, 5 * np.pi, 60))
+serie = tendencia + estacional + rng.normal(0, 4, 60)
+df = pd.Series(serie, index=fechas)
+
+corte = 48
+train, test = df.iloc[:corte], df.iloc[corte:]
+
+linea_base = float(train.rolling(4).mean().iloc[-1])
+print("Línea base MAE:", mean_absolute_error(test, [linea_base] * len(test)))
+
+modelo = ARIMA(train, order=(2, 1, 2)).fit()
+pronostico = modelo.forecast(steps=len(test))
+print("ARIMA MAE:", mean_absolute_error(test, pronostico))
+print("Últimos 3 reales:", np.round(test.iloc[-3:].values, 1))
+print("Últimos 3 pronóstico:", np.round(pronostico.iloc[-3:].values, 1))</code></pre>
+<p>El cierre es una comparación honesta: línea base vs ARIMA, ambos medidos con la misma métrica sobre el mismo futuro. Si ARIMA no gana, no hay pronóstico que defender.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Horizonte corto</strong>: en la práctica se pronostican pocos períodos (próximo mes, próxima semana), porque la confianza cae rápido. Se reentrena cada semana con los datos más nuevos.</li>
+<li><strong>Sin shuffle nunca</strong>: todo el pipeline de validación respeta el orden del tiempo; una comparación con el pasado sería el error número uno en una review.</li>
+<li><strong>Contexto de negocio</strong>: los pronósticos se acompañan de la incertidumbre y de los supuestos ("si el verano sigue así, el consumo crece 5%"), porque nadie cree en un número único sin contexto.</li>
+<li><strong>Línea base siempre</strong>: se presenta el MAE del modelo contra el de la media móvil; si no lo supera, se vuelve a dibujar la mesa.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá una serie mensual de 48 puntos con tendencia y estacionalidad usando <code>np.random</code>.</li>
+<li>Separala en train (primeros 38) y test (últimos 10) por fecha, sin barajar.</li>
+<li>Calculá la media móvil de 4 períodos del train y usala como línea base; medí su MAE sobre el test.</li>
+<li>Ajustá un <code>ARIMA(order=(2,1,2))</code> sobre train y medí su MAE sobre el test.</li>
+<li>Explicá con tus palabras por qué entrenar con shuffle arruinaría la evaluación de una serie temporal.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés el protocolo completo del forecasting: separar por tiempo, línea base, modelo y métrica honesta.</p>
+<p class="lesson-end">Siguiente lección: convertir texto en números para que el modelo entienda palabras.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microservicios y Docker Compose - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Microservicios y Docker Compose</h1>
+<p class="lead">Hasta ahora has construido una sola aplicación que hace todo: usuarios, productos, pagos, notificaciones. Eso se llama monolito. Pero cuando los equipos y los productos crecen, muchas empresas dividen su backend en piezas independientes: los microservicios. En esta lección vas a entender cuándo conviene, cuándo NO, y a levantar varios servicios comunicados con Docker Compose.</p>
+
+<h2>Monolito vs microservicios</h2>
+<p>Un <strong>monolito</strong> es una sola aplicación donde todas las funciones viven en el mismo código, mismo proceso, misma base de datos. Un <strong>microservicio</strong> es una pequeña aplicación independiente que hace UNA cosa bien, con su propia base de datos y su propio ciclo de vida.</p>
+<blockquote>
+  <p><strong>Microservicios</strong> es un estilo arquitectónico donde una aplicación se estructura como una colección de servicios pequeños, desplegables de forma independiente, que se comunican por red.</p>
+</blockquote>
+<table>
+  <tr>
+    <th>Aspecto</th>
+    <th>Monolito</th>
+    <th>Microservicios</th>
+  </tr>
+  <tr>
+    <td>Deploy</td>
+    <td>Toda la app de una vez</td>
+    <td>Cada servicio por separado</td>
+  </tr>
+  <tr>
+    <td>Base de datos</td>
+    <td>Una compartida</td>
+    <td>Una por servicio (ideal)</td>
+  </tr>
+  <tr>
+    <td>Escalado</td>
+    <td>Todo o nada</td>
+    <td>Solo el servicio que lo necesita</td>
+  </tr>
+  <tr>
+    <td>Comunicación</td>
+    <td>Llamadas de funciones</td>
+    <td>HTTP / colas por red</td>
+  </tr>
+  <tr>
+    <td>Complejidad inicial</td>
+    <td>Baja</td>
+    <td>Alta</td>
+  </tr>
+  <tr>
+    <td>Ideal para</td>
+    <td>Empezar, equipos chicos, MVP</td>
+    <td>Equipos grandes, escalas altas</td>
+  </tr>
+</table>
+<div class="callout danger"><strong class="tag">Alerta</strong> Los microservicios NO son la mejor práctica por defecto. Son una respuesta a problemas reales de escala y organización que la mayoría de los proyectos no tiene. Empezar con microservicios "porque sí" multiplica la complejidad y ralentiza todo: deuda técnica disfrazada de arquitectura.</div>
+
+<h2>Cuándo sí y cuándo no</h2>
+<h3>Sí conviene cuando:</h3>
+<ul>
+  <li>Equipos grandes trabajando en paralelo sin pisarse.</li>
+  <li>Necesitas escalar una parte del sistema (ej: notificaciones) y no todo.</li>
+  <li>Una parte del sistema tiene requerimientos distintos (tecnología, cumplimiento).</li>
+  <li>Fallos aislables: que caiga el servicio de emails no tumba los pagos.</li>
+</ul>
+<h3>No conviene cuando:</h3>
+<ul>
+  <li>El equipo es pequeño y el dominio no justifica la separación.</li>
+  <li>La comunicación entre servicios sería frágil y lenta.</li>
+  <li>Necesitas transacciones atómicas entre entidades (los microservicios dificultan las transacciones entre BD separadas).</li>
+  <li>Aún no tienes un monolito que se esté "rompiendo": no puedes refactorizar algo que nunca existió.</li>
+</ul>
+<blockquote>
+  <p>Regla práctica de la industria: "Empieza con un monolito modular bien organizado y divídelo en microservicios solo cuando el dolor real lo justifique."</p>
+</blockquote>
+
+<h2>¿Qué es un microservicio en la práctica?</h2>
+<p>Un microservicio es una API pequeña, autónoma y con un propósito claro:</p>
+<ul>
+  <li>Tiene su propio código, repositorio y <code>package.json</code>.</li>
+  <li>Escucha en su propio puerto (o ruta).</li>
+  <li>Maneja SU base de datos (aunque sea en el mismo servidor).</li>
+  <li>Expone una API clara hacia adentro del sistema.</li>
+  <li>Se despliega y escala por separado.</li>
+</ul>
+<pre><code># Estructura típica en un repo monorepo (varios servicios en un repo)
+proyecto/
+├── services/
+│   ├── api/        # API principal del frontend
+│   ├── auth/       # login, tokens, usuarios
+│   ├── pedidos/    # manejo de pedidos
+│   └── notificaciones/  # emails y push
+├── docker-compose.yml
+└── README.md</code></pre>
+
+<h2>Docker Compose con varios servicios</h2>
+<p>Para desarrollo local (y a veces producción), Docker Compose levanta toda tu arquitectura con un comando: la API, el servicio de auth, la base de datos y Redis, todos comunicados en una red interna.</p>
+<pre><code># docker-compose.yml
+version: "3.9"
+
+services:
+  api:
+    build: ./services/api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      AUTH_URL: http://auth:4000   # llamada interna por nombre de servicio
+      DATABASE_URL: postgresql://appuser:apppassword@db:5432/appdb
+    depends_on:
+      - db
+      - auth
+      - redis
+
+  auth:
+    build: ./services/auth
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql://authuser:authpassword@db:5432/authdb
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  pgdata:</code></pre>
+<pre><code># Comandos útiles
+docker compose up --build          # levanta todo
+docker compose ps                  # estado de los servicios
+docker compose logs -f api         # logs de un servicio
+docker compose down                # detiene todo</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Dentro de la red de Compose, los servicios se llaman por su nombre en el archivo: <code>api</code>, <code>auth</code>, <code>db</code>, <code>redis</code>. Usa esos nombres como host en las URLs internas, no <code>localhost</code>.</div>
+
+<h2>Comunicación entre servicios</h2>
+<p>Hay dos formas estándar de comunicación, cada una para un problema distinto:</p>
+<table>
+  <tr>
+    <th>Mecanismo</th>
+    <th>Cuándo usarlo</th>
+    <th>Ejemplo</th>
+  </tr>
+  <tr>
+    <td>HTTP interno</td>
+    <td>Necesitas una respuesta ya, síncrona</td>
+    <td>La API pide al servicio de auth: "¿es válido este token?"</td>
+  </tr>
+  <tr>
+    <td>Colas (BullMQ/Kafka)</td>
+    <td>Tarea en segundo plano, no necesitas esperar</td>
+    <td>El servicio de pedidos encola "enviar email de confirmación"</td>
+  </tr>
+</table>
+
+<h3>Llamada HTTP síncrona entre servicios</h3>
+<pre><code>// services/api/src/routes/pedidos.js
+// La API necesita saber el usuario para validar el pedido
+const AUTH_URL = process.env.AUTH_URL || "http://localhost:4000";
+
+router.get("/pedidos/mios", async (req, res, next) =&gt; {
+  try {
+    // 1. Le pedimos al servicio de auth que valide el token
+    const authRes = await fetch(`${AUTH_URL}/auth/verificar`, {
+      headers: { Authorization: req.headers.authorization }
+    });
+
+    if (!authRes.ok) {
+      return res.status(401).json({ message: "No autorizado" });
+    }
+
+    const { userId } = await authRes.json();
+
+    // 2. Con el userId, la API consulta SU base de datos
+    const pedidos = await prisma.pedido.findMany({ where: { userId } });
+    res.json(pedidos);
+  } catch (err) {
+    next(err);
+  }
+});</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Las llamadas síncronas entre servicios encadenan fallos: si <code>auth</code> se cae, <code>api</code> no responde. En equipos reales se agregan timeouts, circuit breakers y respuestas degradadas ("servicio no disponible temporalmente") para que la cadena no caiga entera.</div>
+
+<h3>Comunicación asíncrona con colas</h3>
+<pre><code>// services/pedidos/src/queues/notificacionQueue.js
+const { Queue } = require("bullmq");
+
+const colaNotificaciones = new Queue("notificaciones", {
+  connection: { host: "redis", port: 6379 } // nombre del servicio Redis
+});
+
+// Cuando se crea un pedido, el servicio NO espera el email:
+await colaNotificaciones.add("pedidoCreado", {
+  userId,
+  pedidoId,
+  total
+});
+
+// Un worker en el servicio de notificaciones lo procesa cuando pueda</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> La regla de oro: si el servicio llamador necesita la respuesta para continuar, usa HTTP; si puede seguir sin la respuesta, usa una cola. Las colas hacen tu sistema más tolerante a fallos y más escalable.</div>
+
+<h2>Un ejemplo completo: auth y api</h2>
+<pre><code>// services/auth/server.js
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+// Simulación de validación de token para el ejemplo
+app.post("/auth/verificar", (req, res) =&gt; {
+  const token = req.headers.authorization;
+  if (token === "token-valido") {
+    return res.json({ userId: 42, rol: "cliente" });
+  }
+  res.status(401).json({ error: "token inválido" });
+});
+
+app.listen(process.env.PORT || 4000, () =&gt;
+  console.log("Servicio auth en :4000"));</code></pre>
+<pre><code>// services/api/server.js
+const express = require("express");
+const app = express();
+
+const AUTH_URL = process.env.AUTH_URL || "http://localhost:4000";
+
+app.get("/saludar", async (req, res) =&gt; {
+  const resp = await fetch(`${AUTH_URL}/auth/verificar`, {
+    headers: { Authorization: req.headers.authorization }
+  });
+  if (!resp.ok) return res.status(401).json({ error: "no autorizado" });
+
+  const { userId } = await resp.json();
+  res.json({ saludo: `Hola usuario ${userId}, desde la API` });
+});
+
+app.listen(process.env.PORT || 3000, () =&gt;
+  console.log("API principal en :3000"));</code></pre>
+<pre><code># Probar la cadena completa con curl
+curl -H "Authorization: token-valido" http://localhost:3000/saludar
+# {"saludo":"Hola usuario 42, desde la API"}</code></pre>
+
+<h2>API Gateway: el portero</h2>
+<p>Cuando tienes muchos servicios, ¿a quién le llama el frontend? A un <strong>API Gateway</strong>: un punto único de entrada que enruta cada petición al servicio correcto, valida autenticación, aplica rate limiting y agrega logs.</p>
+<blockquote>
+  <p><strong>API Gateway</strong> es un componente que actúa como puerta de entrada única a un sistema de microservicios: enruta, autentica, limita y observa el tráfico antes de que llegue a los servicios internos.</p>
+</blockquote>
+<pre><code>// services/gateway/server.js
+const express = require("express");
+const { createProxyMiddleware } = require("http-proxy-middleware");
+
+const app = express();
+
+// El frontend solo conoce al gateway
+app.use("/auth", createProxyMiddleware({ target: "http://auth:4000" }));
+app.use("/api", createProxyMiddleware({ target: "http://api:3000" }));
+
+app.listen(process.env.PORT || 8080, () =&gt;
+  console.log("Gateway en :8080"));
+
+// El frontend llama a http://gateway/api/pedidos  y
+// el gateway lo reenvía internamente a http://api:3000/pedidos</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> En muchos equipos el gateway no es código propio: usan herramientas como Kong, Traefik, Nginx o el gateway de nube (AWS API Gateway). Para tus proyectos y entrevistas, entender el concepto y poder montar uno con Express/Node es suficiente.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Crea una carpeta <code>services/api</code> y <code>services/auth</code> con sus <code>package.json</code> y <code>server.js</code>.</li>
+  <li>Haz que <code>auth</code> valide un token (puede ser un token fijo para el ejemplo) y devuelva <code>userId</code>.</li>
+  <li>Haz que <code>api</code> llame a <code>auth</code> por HTTP y use el <code>userId</code> en su respuesta.</li>
+  <li>Escribe un <code>docker-compose.yml</code> con ambos servicios, una base PostgreSQL y Redis.</li>
+  <li>Levanta todo con <code>docker compose up --build</code> y prueba la cadena con <code>curl</code>.</li>
+  <li>Agrega un tercer servicio (por ejemplo <code>notificaciones</code>) que reciba trabajos de <code>api</code> a través de una cola BullMQ en Redis.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

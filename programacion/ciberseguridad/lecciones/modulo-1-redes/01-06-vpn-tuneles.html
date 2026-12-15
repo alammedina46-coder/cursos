@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN, túneles y posturas de red - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>VPN, túneles y posturas de red</h1>
+<p class="lead">Una VPN extiende la red confiable a través de una red que no lo es: cifra el tráfico y lo mete dentro de un túnel que va de un extremo al otro. Es la tecnología que permite teletrabajar, conectar sucursales y, mal usada, también sirve para ocultar actividad maliciosa. Esta lección te enseña los protocolos de túnel reales, las posturas de red que definen cuánto confiás y los riesgos de confundir una VPN con anonimato.</p>
+
+<blockquote>
+La VPN no te hace anónimo: te hace invisible para el ojo que mira el cable, pero visible para el servidor al que te conectás y para quien administra la VPN. Entender qué protege y qué no es el primer paso para usarla con criterio.
+</blockquote>
+
+<h2>Qué es un túnel y qué le exige la seguridad</h2>
+<p>Un <strong>túnel</strong> toma un paquete completo y lo mete dentro de otro paquete (encapsulamiento), para que viaje por una red que normalmente no lo aceptaría. Una <strong>VPN</strong> agrega a ese túnel dos propiedades: <strong>cifrado</strong>, para que nadie en el medio lea el contenido, y <strong>autenticación</strong>, para que ambos extremos sepan quién está del otro lado. Un túnel sin cifrado no es una VPN, es un contenedor de tráfico.</p>
+<table>
+<thead>
+<tr><th>Tecnología</th><th>Qué hace</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td>IPsec</td><td>Cifra y autentica a nivel de red (ESP)</td><td>VPN site-to-site entre oficinas</td></tr>
+<tr><td>WireGuard</td><td>Túnel moderno y simple basado en claves</td><td>Acceso remoto y site-to-site</td></tr>
+<tr><td>OpenVPN</td><td>Túnel sobre TLS (usualmente UDP 1194)</td><td>Acceso remoto de usuarios</td></tr>
+<tr><td>SSH tunneling</td><td>Túnel de una app dentro de una sesión SSH</td><td>Acceso puntual a servicios internos</td></tr>
+</tbody>
+</table>
+
+<h3>Acceso remoto vs site-to-site</h3>
+<p>Hay dos formas de usar una VPN. La <strong>VPN de acceso remoto</strong> conecta un usuario individual (la laptop del teletrabajador) a la red corporativa: es la que ve el usuario final. La <strong>VPN site-to-site</strong> conecta redes completas entre sí (una oficina con otra) mediante dispositivos en cada extremo: el usuario ni se entera de que existe. El analista de seguridad configura y audita ambas, y las reglas de firewall para el tráfico dentro de la VPN no son las mismas que para el tráfico abierto.</p>
+
+<h3>IPsec y sus dos modos</h3>
+<p><strong>IPsec</strong> es el abuelo sólido de los túneles: opera en la capa de red y puede trabajar en dos modos. En modo <strong>transporte</strong> cifra solo el payload del paquete (los datos), y en modo <strong>túnel</strong> envuelve el paquete completo, lo que permite conectar redes enteras. Su pieza de cifrado es <strong>ESP</strong> (Encapsulating Security Payload), que cifra y autentica. IPsec además negocia las claves con el protocolo <strong>IKE</strong>, que autentica a las dos partes antes de cifrar un solo byte.</p>
+<table>
+<thead>
+<tr><th>Protocolo</th><th>Capa</th><th>Modo típico</th><th>Fortaleza</th></tr>
+</thead>
+<tbody>
+<tr><td>IPsec</td><td>Red (capa 3)</td><td>Túnel (site-to-site)</td><td>Estándar, interop entre fabricantes</td></tr>
+<tr><td>WireGuard</td><td>Capa 3, simplificado</td><td>Punto a punto</td><td>Rápido, pocas líneas de config</td></tr>
+<tr><td>OpenVPN</td><td>Capa 3 sobre TLS</td><td>Acceso remoto</td><td>Gran control y compatibilidad</td></tr>
+<tr><td>SSH tunnel</td><td>Capa 4/7 (aplicación)</td><td>Puntual de una app</td><td>No requiere infraestructura extra</td></tr>
+</tbody>
+</table>
+<p>Elegir el protocolo correcto depende del caso: IPsec cuando necesitás interoperar con equipos de muchos fabricantes, WireGuard cuando querés simplicidad y rendimiento, OpenVPN cuando necesitás autenticación por usuario y control fino, y SSH cuando solo necesitás un puerto puntual.</p>
+
+<h2>Posturas de red: cuánto confiás y de quién</h2>
+<p>La <strong>postura de red</strong> define la confianza que otorgás a cada dispositivo y conexión. El modelo clásico es el <strong>perímetro</strong>: hay un borde con firewall y "adentro" se confía. El modelo moderno, <strong>Zero Trust</strong>, elimina esa confianza automática: cada dispositivo se autentica y se autoriza por separado, y no se confía en nadie solo por estar "adentro".</p>
+<table>
+<thead>
+<tr><th>Modelo</th><th>Idea central</th><th>Fortaleza</th><th>Debilidad</th></tr>
+</thead>
+<tbody>
+<tr><td>Perímetro</td><td>Confiar adentro, desconfiar afuera</td><td>Simple de operar</td><td>Una máquina interna comprometida avanza libre</td></tr>
+<tr><td>Segmentada</td><td>Dividir y confiar por zona</td><td>Contiene el daño</td><td>Requiere mantenimiento constante</td></tr>
+<tr><td>Zero Trust</td><td>Autenticar y autorizar siempre</td><td>Contiene y verifica</td><td>Más complejo de implementar</td></tr>
+</tbody>
+</table>
+
+<h3>Qué cambia de verdad en Zero Trust</h3>
+<p>Zero Trust no es un producto: es un conjunto de principios que se aplican con tecnología y proceso. Tres pilares lo resumen: <strong>verificar explícitamente</strong> (autenticar y autorizar cada solicitud, sin importar el origen), <strong>usar acceso de mínimo privilegio</strong> (solo lo necesario, solo cuando hace falta) y <strong>asumir brecha</strong> (diseñar como si el atacante ya estuviera adentro, segmentando y monitoreando todo). La VPN sigue existiendo, pero deja de ser "la puerta ancha": pasa a ser un acceso más, autenticado y limitado por usuario y por recurso.</p>
+<pre><code># Preguntas que hace un modelo Zero Trust ante una conexión VPN:
+# 1. ¿El usuario está autenticado con segundo factor?       -&gt; verificar
+# 2. ¿El dispositivo cumple la política (parches, antivirus)? -&gt; postura
+# 3. ¿El usuario tiene permiso para ESTA aplicación?        -&gt; mínimo privilegio
+# 4. ¿Qué puede alcanzar si su máquina queda comprometida?  -&gt; asumir brecha</code></pre>
+<p>Esas cuatro preguntas explican por qué Zero Trust no se compra en una caja: cada respuesta requiere configuración, monitoreo y proceso. Pero también explican por qué el modelo se impuso: la era del teletrabajo masivo borró el "adentro" y el "afuera".</p>
+
+<h3>SSH tunneling: el túnel puntual</h3>
+<p>Cuando solo necesitás alcanzar un servicio interno sin montar toda una VPN, el <strong>SSH tunneling</strong> resuelve: abrís una sesión SSH y redirigís un puerto local hacia un puerto de la red interna a través de ella. Es la solución perfecta para el acceso temporal de un admin, y un vector de abuso si un atacante la usa para exfiltrar datos por un canal que el firewall ve como "tráfico SSH legítimo".</p>
+<pre><code># Redirigir el puerto local 8080 al puerto 80 de un servidor interno
+ssh -L 8080:servidor-interno:80 usuario@bastion.corp
+
+# Reenvío inverso: exponer un puerto local hacia el túnel (cuidado, esto abre puertas)
+ssh -R 9000:localhost:80 usuario@bastion.corp</code></pre>
+<p>El <code>-R</code> (reenvío inverso) es el que preocupa al equipo de defensa: convierte una sesión SSH saliente en un canal que puede servir tráfico hacia adentro. Monitorear qué sesiones SSH usan reenvío es parte del control de túneles en un SOC.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Cuando pienses postura de red, pensá en términos de "¿qué pasa si esa máquina se compromete hoy?". Una red bien segmentada contesta: "queda aislada, no llega a la base de datos". Ese ejercicio define qué arquitectura necesitás mucho mejor que cualquier manual.
+</div>
+
+<h2>El lado oscuro del túnel</h2>
+<p>Los túneles no son una tecnología buena ni mala por sí mismos: la usan también los atacantes. Un <strong>DNS tunneling</strong> o un <strong>túnel sobre HTTPS</strong> permiten sacar datos de una red que solo deja pasar 443, o esconder comunicaciones de comando y control. Por eso los equipos de defensa monitorean el volumen y los destinos del tráfico tunelizado: el túnel que protege al empleado legítimo es el mismo que oculta al intruso.</p>
+<table>
+<thead>
+<tr><th>Mecanismo malicioso</th><th>Cómo se esconde</th><th>Cómo se detecta</th></tr>
+</thead>
+<tbody>
+<tr><td>DNS tunneling</td><td>Datos dentro de consultas DNS</td><td>Volumen raro de consultas a un dominio</td></tr>
+<tr><td>Túnel sobre HTTPS</td><td>C2 dentro de 443 cifrado</td><td>Destinos desconocidos, certificados raros</td></tr>
+<tr><td>SSH reverse tunnel</td><td>Tráfico oculto en una sesión SSH</td><td>Auditar sesiones con reenvío activo</td></tr>
+<tr><td>ICMP tunnel</td><td>Datos en paquetes ping</td><td>Pings enormes o muy frecuentes</td></tr>
+</tbody>
+</table>
+<p>El principio defensivo es el mismo en todos los casos: el tráfico tunelizado legítimo es de pocos destinos conocidos y volumen estable; el malicioso suele saltar a destinos nuevos o mostrarse con patrones anómalos. La línea base es la clave de la detección.</p>
+
+<h2>Cómo se ve un túnel en una captura</h2>
+<p>Cuando abrís Wireshark y ves tráfico de WireGuard o IPsec, notás algo distinto: el payload aparece como <code>Data</code> sin interpretar, porque el contenido está cifrado. Eso es una señal en sí misma: el tráfico tunelizado cifrado es opaco, y lo único analizable son los metadatos (direcciones, puertos, volumen, horarios). El analista trabaja sobre esos metadatos: correlaciona los horarios de conexión con actividad sospechosa, los destinos con listas de riesgo y el volumen con la línea base de la red.</p>
+<pre><code># En Wireshark, para ver tráfico de túneles:
+# - WireGuard: el puerto por defecto es 51820/UDP
+#   Filtro: udp.port == 51820
+# - OpenVPN: el puerto por defecto es 1194/UDP
+#   Filtro: udp.port == 1194
+# - IPsec: protocolo ESP (cifrado)
+#   Filtro: esp
+# - SSH tunneling: sesiones SSH con mucho tráfico sostenido
+#   Filtro: tcp.port == 22</code></pre>
+<p>Esos cuatro filtros te dejan ver qué túneles existen en tu red sin leer un solo payload. Y un detalle que se repite en los informes: cuando el tráfico "de trabajo" a 443 o 22 crece de golpe hacia destinos nuevos, vale la pena mirar si hay un túnel escondido dentro del tráfico legítimo.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Usar una VPN de "anonimato" comercial no te exime de nada: el proveedor de la VPN ve tus destinos, y muchos registran y venden esos datos. Para el trabajo de seguridad, la VPN se usa para proteger el tráfico entre puntos confiables, no como escudo legal. La ética del analista no se delega en un túnel.
+</div>
+
+<h2>Ejemplo completo: montar y probar un túnel WireGuard local</h2>
+<p>Este flujo monta dos extremos de WireGuard en tu propia máquina (o entre dos VMs) y verifica que el tráfico viaja cifrado. Las claves se generan localmente; todo queda en tu laboratorio.</p>
+<pre><code># 1. Generar claves del extremo A (privada y pública)
+wg genkey | tee priv.key | wg pubkey &gt; pub.key
+
+# 2. Ver las claves generadas (jamás compartas la privada)
+cat priv.key pub.key
+
+# 3. Configuración mínima de WireGuard (archivo wg0.conf)
+# [Interface]
+# Address = 10.0.0.1/24
+# PrivateKey = (clave privada de A)
+# ListenPort = 51820
+#
+# [Peer]
+# PublicKey = (clave pública de B)
+# AllowedIPs = 10.0.0.2/32
+
+# 4. Levantar la interfaz del túnel
+sudo wg-quick up wg0
+
+# 5. Ver el estado del túnel y el tráfico intercambiado
+sudo wg show</code></pre>
+<p>El comando <code>wg show</code> es la evidencia de que el túnel existe: muestra los peers, el intercambio de claves y el tráfico transferido. Probar un ping entre los dos extremos del túnel confirma que la comunicación cifrada funciona.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se autentica el extremo, no solo la clave</strong>: en IPsec y WireGuard la gestión de claves y certificados es tan importante como el cifrado; una clave mal custodiada anula la VPN.</li>
+<li><strong>Se controla qué pasa dentro del túnel</strong>: el tráfico de una VPN remota entra a la red con reglas propias; no tiene los mismos permisos que un usuario sentado en la oficina.</li>
+<li><strong>Se monitorea el tráfico tunelizado</strong>: los equipos de blue team vigilan el volumen y los destinos de las VPN y los túneles, porque son un vector clásico de exfiltración y C2.</li>
+<li><strong>Se audita el acceso remoto</strong>: quién tiene VPN, desde qué equipos (con o sin antivirus, con o sin actualizaciones) y qué puede alcanzar son preguntas de una auditoría estándar.</li>
+<li><strong>Se documenta la postura</strong>: el mapa de confianza (qué zonas, qué túneles, qué reglas) se mantiene actualizado porque la red cambia y la documentación se atrasa.</li>
+</ul>
+
+<h3>La evidencia de un incidente de túnel</h3>
+<p>Cuando un túnel malicioso cruza una investigación, el analista arma un expediente con lo que el tráfico deja en los logs: la sesión SSH que se abrió a una hora rara, las consultas DNS de un dominio recién registrado, el pico de volumen hacia una IP en otro país. Cada pieza de ese expediente se extrae con las herramientas de esta lección: <code>ss</code> para las conexiones, tcpdump para la captura y Wireshark para el stream. El túnel que el atacante cree invisible se vuelve visible cuando sabés qué buscar.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es creer que la VPN "arregla la seguridad": meter todo el tráfico en un túnel hacia una red interna, sin autenticar dispositivos y sin reglas, convierte a la VPN en una puerta ancha hacia adentro. La corrección: el túnel protege el transporte, pero la autorización (quién entra, a qué) la define la postura de red, y ahí no alcanza con cifrar. Tampoco se prueba con proveedores de VPN dudosos: siempre laboratorio local.
+</div>
+
+<h2>Reglas para el tráfico dentro de una VPN</h2>
+<p>El error más caro en el diseño de una VPN es tratar el tráfico tunelizado como si fuera "la red interna". Un usuario remoto con VPN no debería ver la red como si estuviera sentado en la oficina: debería ver solo lo que su rol necesita. Por eso las reglas de firewall para el tráfico de VPN son un caso de estudio en sí mismo: se escribe una zona aparte (por ejemplo <code>VPN-REMOTE</code>) y se le dan reglas mínimas hacia los recursos de trabajo, no hacia toda la red.</p>
+<table>
+<thead>
+<tr><th>Origen</th><th>Destino</th><th>Regla recomendada</th></tr>
+</thead>
+<tbody>
+<tr><td>VPN remoto</td><td>Servidor de archivos</td><td>Solo puerto 445 (SMB) y 443 si es web</td></tr>
+<tr><td>VPN remoto</td><td>Base de datos</td><td>Denegado siempre (salvo excepción justificada)</td></tr>
+<tr><td>VPN remoto</td><td>Red de usuarios</td><td>Denegado por defecto</td></tr>
+<tr><td>VPN remoto</td><td>Internet</td><td>Por proxy corporativo, filtrado</td></tr>
+</tbody>
+</table>
+<p>Ese patrón se llama <strong>VPN de acceso por aplicación</strong> o <strong>Zero Trust Network Access</strong> (ZTNA): en vez de dar la red, se da acceso a recursos puntuales. La regla práctica es simple: el tráfico remoto entra con el mismo escrutinio que el tráfico de internet, no con la confianza del escritorio.</p>
+<pre><code># Ver qué sesiones VPN hay activas en un gateway (ejemplo conceptual)
+# OpenVPN:  las conexiones establecidas en el puerto 1194
+ss -tunap | grep 1194
+
+# WireGuard: el estado de los peers
+sudo wg show</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá un par de claves con <code>wg genkey</code> y <code>wg pubkey</code> en tu laboratorio y explicá para qué sirve cada una.</li>
+<li>Armá la configuración <code>wg0.conf</code> de un extremo, con una dirección interna del rango 10.x y la clave pública del peer.</li>
+<li>Levantá el túnel con <code>sudo wg-quick up wg0</code> y verificá con <code>sudo wg show</code> que el peer esté registrado.</li>
+<li>Compará la configuración de WireGuard con la de un OpenVPN (documentación local) y anotá dos diferencias en el manejo de claves.</li>
+<li>Escribí un párrafo sobre qué cambia en tu red si aplicás el modelo Zero Trust en lugar del de perímetro, y qué rol juega la VPN en cada uno.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés el túnel como tecnología y como vector de riesgo: cierre del Módulo 1 y puente hacia la criptografía.</p>
+<p class="lesson-end">Siguiente lección: Fundamentos de criptografía.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

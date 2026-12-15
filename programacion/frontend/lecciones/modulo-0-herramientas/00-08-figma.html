@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figma y lectura de diseños - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Figma y lectura de diseños</h1>
+<p class="lead">En un trabajo real, el diseño te llega como un archivo de Figma. Tu trabajo como frontend es convertir ese diseño en código lo más fiel posible: mismos colores, mismos tamaños, misma tipografía. Aprender a leer Figma es una habilidad que se pide en todas las entrevistas.</p>
+
+<blockquote>
+Figma es el contrato visual entre diseño y código: si sabés leerlo, sabés exactamente qué construir, sin adivinar ni preguntar de más.
+</blockquote>
+
+<h2>Qué es Figma</h2>
+<p>Figma es la herramienta de diseño colaborativa estándar. Los diseñadores crean ahí las interfaces; los developers leen medidas, colores y tipografías desde el mismo archivo. Puedes usar la cuenta gratuita para abrir y explorar diseños.</p>
+
+<h3>Por qué es colaborativa y qué significa para vos</h3>
+<p>En Figma, diseñador y developer trabajan sobre el mismo archivo, en tiempo real, en cualquier navegador. Eso significa que cuando el diseño cambia, vos lo ves al instante, y cuando comentás "este botón no cuadra en móvil", el diseñador responde en el mismo archivo. No es "la herramienta del diseñador": es un espacio compartido, y saber moverte ahí es parte de tu trabajo.</p>
+
+<table>
+<thead>
+<tr><th>Elemento</th><th>Qué es</th><th>Equivalente en código</th></tr>
+</thead>
+<tbody>
+<tr><td>Canvas</td><td>El lienzo con las pantallas</td><td>Tu app completa</td></tr>
+<tr><td>Layers</td><td>El árbol de elementos</td><td>El DOM / árbol de componentes</td></tr>
+<tr><td>Auto layout</td><td>Elementos que fluyen</td><td>Flexbox</td></tr>
+<tr><td>Fill</td><td>Color de relleno</td><td><code>background-color</code></td></tr>
+<tr><td>Corner radius</td><td>Redondeo de esquinas</td><td><code>border-radius</code></td></tr>
+<tr><td>Effects</td><td>Sombras y desenfoques</td><td><code>box-shadow</code></td></tr>
+</tbody>
+</table>
+
+<h2>La interfaz que te interesa</h2>
+<ul>
+<li><strong>Canvas</strong>: el diseño en sí (pantallas, componentes, flujos).</li>
+<li><strong>Layers (capas)</strong>: el "árbol" de elementos del diseño, como el DOM.</li>
+<li><strong>Design panel (derecha)</strong>: al seleccionar un elemento ves sus propiedades: posición, tamaño, color, tipografía, bordes, sombras.</li>
+<li><strong>Prototype</strong>: la versión navegable del diseño con los flujos entre pantallas.</li>
+<li><strong>Comments</strong>: el diseñador deja notas y requisitos ("este botón debe tener estados hover/disabled").</li>
+</ul>
+
+<h3>El panel que más vas a usar</h3>
+<p>El <strong>Design panel</strong> (a la derecha) es tu fuente de datos: cada vez que seleccionás un elemento, ahí aparecen todas sus propiedades. Para el frontend, lo importante es leerlo como una especificación: el tamaño, la posición, el color y la tipografía que tenés que replicar. El resto del panel (variantes, prototipos) se usa menos en el día a día de código.</p>
+
+<h2>Qué leer del panel Design</h2>
+<p>Selecciona un elemento y anota:</p>
+<ul>
+<li><strong>Width/Height</strong>: el tamaño exacto.</li>
+<li><strong>X/Y</strong>: posición dentro de su contenedor (equivalente al layout).</li>
+<li><strong>Auto layout</strong>: equivalente a flexbox; el diseñador lo usa para que los elementos fluyan.</li>
+<li><strong>Corner radius</strong>: el redondeo de las esquinas.</li>
+<li><strong>Fill</strong>: el color de fondo. Haz clic en el color para copiar su código HEX.</li>
+<li><strong>Text</strong>: la tipografía, tamaño, peso y altura de línea.</li>
+<li><strong>Effects</strong>: sombras y desenfoques.</li>
+</ul>
+
+<h3>Cómo traducir X/Y y auto layout al código</h3>
+<p>Los valores <code>X</code> y <code>Y</code> te dicen dónde está el elemento dentro de su contenedor, pero no los copies a <code>position: absolute</code>: en la web las posiciones absolutas se rompen en cada pantalla. En cambio, fijate si el elemento tiene <strong>auto layout</strong>: si lo tiene, es flexbox, y vos construís la misma estructura con <code>display: flex</code> y espaciados. La regla práctica: las medidas de <code>width/height</code> y <code>margin/padding</code> sí se traducen directo; la posición X/Y casi nunca.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Figma tiene un generador de CSS: clic derecho sobre un elemento → <strong>Copy as CSS</strong>. Te da <code>font-family</code>, <code>color</code>, <code>border-radius</code>, etc. Úsalo como punto de partida, luego refina en tu código.
+</div>
+
+<h2>Inspeccionar</h2>
+<p>En modo <strong>Inspect</strong> (pestaña en la barra derecha o <code>I</code>), al seleccionar cualquier capa ves el CSS generado, los estilos de texto y los assets exportables. Ahí también puedes descargar imágenes: selecciona la imagen → Export → elige formato y tamaño (SVG, PNG a 2x para alta densidad).</p>
+
+<h3>Para qué sirve "PNG a 2x"</h3>
+<p>Las pantallas de alta densidad (la mayoría de los celulares modernos) usan 2 o 3 píxeles por punto. Si exportás un PNG a 1x, se verá borroso en esas pantallas. Exportar a 2x o 3x garantiza nitidez. Aun así, la mejor opción es el <strong>SVG</strong>: como es vectorial, se ve perfecto a cualquier tamaño y pesa menos.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No uses el PNG tal cual para todo. Pide o exporta <strong>SVG</strong> para logos e íconos (infinitamente nítidos) y usa PNG/WebP solo cuando no exista SVG. Lo retomamos en el Módulo 7.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: exportar un ícono o logo como PNG de 1x "porque es rápido" y pegarlo en la interfaz. Resultado: bordes pixelados en pantallas retina, archivos pesados y un diseño que se ve amateur. La corrección: para logos e íconos siempre exportá SVG (o pedí el SVG al diseñador); para fotos usá PNG/WebP a 2x o 3x. Y si el diseño viene de un design system, los íconos suelen estar como componentes ya exportables en SVG.
+</div>
+
+<h2>Sistemas de diseño y componentes</h2>
+<p>Los proyectos profesionales usan un <strong>design system</strong>: una biblioteca de componentes reutilizables (botones, inputs, cards) con variantes. Antes de codificar, identifica los componentes repetidos: eso te dice qué componentes crear en React.</p>
+
+<h3>De capa a componente</h3>
+<p>Cuando un diseño muestra el mismo botón con tres variantes (primario, secundario, deshabilitado), no vas a crear tres copias del código: vas a crear un componente <code>Button</code> que reciba la variante por props. Figma te lo está diciendo con la repetición: todo lo que se repite en el diseño, se vuelve un componente en tu código. Aprender a "ver" esos patrones es parte de la lectura de diseño.</p>
+
+<h2>Ejemplo completo: de un botón de Figma a código</h2>
+<p>Vamos a armar el flujo completo: leer un diseño y convertirlo en HTML + CSS funcionales.</p>
+<p>Imaginá que en Figma seleccionás un botón y el panel Design te muestra:</p>
+<pre><code>Width: 180px   Height: 48px
+Corner radius: 8px
+Fill: #4F46E5
+Text: 16px, Inter, peso 600, color #FFFFFF</code></pre>
+<p>Con "Copy as CSS" o leyendo el panel, lo traducís a código:</p>
+<pre><code>.btn-primary {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}</code></pre>
+<p>Y lo aplicás en HTML:</p>
+<pre><code>&lt;button class="btn-primary"&gt;Comprar ahora&lt;/button&gt;</code></pre>
+<p>Ese es el ciclo: leer medidas del diseño, convertirlas en CSS, y verificar en el navegador que el resultado coincida. La fidelidad se mide en píxeles, no a ojo.</p>
+
+<h2>De Figma a código, el flujo real</h2>
+<ol>
+<li>Recorre el archivo y entiende el flujo completo (pantallas y estados).</li>
+<li>Define la jerarquía de componentes: <code>Página → Sección → Componente → Elemento</code>.</li>
+<li>Extrae el <strong>tokens</strong>: colores, tipografías, espaciados (en el panel Design, o en la pestaña "Variables").</li>
+<li>Convierte esos tokens en variables de CSS: <code>--color-primary</code>, <code>--font-size-lg</code>.</li>
+<li>Construye componente por componente, verificando medidas y espacios.</li>
+</ol>
+
+<h3>Por qué los tokens importan más que el píxel exacto</h3>
+<p>Si copiás el color <code>#4F46E5</code> en 30 lugares del CSS y el diseñador cambia el color de marca, tenés que buscar y reemplazar 30 veces. Si en cambio lo guardás como <code>--color-primary</code>, cambiás una línea y toda la app se actualiza. Leer tokens en Figma (la pestaña "Variables" o los estilos de color) te da exactamente esa estructura, y el CSS moderno la replica con custom properties.</p>
+
+<h2>Herramientas de apoyo</h2>
+<ul>
+<li><strong>Pexels/Unsplash</strong>: fotos libres para rellenar cuando el diseño usa imágenes de stock.</li>
+<li><strong>Coolors</strong>: paletas de colores si necesitas adaptar un diseño.</li>
+<li><strong>Google Fonts</strong>: el lugar habitual para la tipografía del diseño.</li>
+<li><strong>Dev Mode</strong>: la vista de Figma para developers (pago), con medidas, CSS y assets listos.</li>
+</ul>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo con diseño y desarrollo, la colaboración con Figma sigue reglas que aceleran todo:</p>
+<ul>
+<li><strong>Los comentarios se responden en el archivo</strong>: si un espaciado no se puede hacer igual, se discute con el diseñador en el propio Figma, no por chat aparte.</li>
+<li><strong>Se construye primero la estructura, después el detalle</strong>: primero la jerarquía de componentes y los tokens, y al final los píxeles finos.</li>
+<li><strong>La fidelidad se revisa comparando</strong>: se abre la app y el diseño lado a lado, y se ajustan los desvíos de espaciado.</li>
+<li><strong>Los assets se piden en el formato correcto</strong>: SVG para vectores, PNG/WebP a 2x para fotos, nunca "lo que venga".</li>
+</ul>
+<p>En una entrevista, te pueden dar un diseño y pedirte que lo conviertas en HTML/CSS en vivo. Si sabés leer el panel Design, copiar colores y traducir auto layout a flexbox, ese ejercicio se vuelve mecánico.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abre un diseño de Figma público (busca "Figma community UI kit" o usa un archivo de ejemplo).</li>
+<li>Selecciona un botón y copia con "Copy as CSS".</li>
+<li>Anota su color HEX, radio de esquinas, tipografía y tamaño.</li>
+<li>Identifica 3 componentes que se repiten en el diseño.</li>
+<li>Escribe en tu editor el botón en HTML + CSS con los valores copiados.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés convertir un diseño en código, la habilidad que se pide en cada entrevista de frontend.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

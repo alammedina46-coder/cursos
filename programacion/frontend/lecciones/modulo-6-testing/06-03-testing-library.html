@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests de componentes con React Testing Library - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+  <h1>Tests de componentes con React Testing Library</h1>
+  <p class="lead">Los tests de componentes montan tu interfaz en un DOM de prueba, interactúan con ella como lo haría un usuario y verifican el resultado. La clave: probar comportamiento, no detalles de implementación.</p>
+
+  <blockquote>Testing Library se guía por la filosofía del "usuario": cuanto más se parezca tu test a la forma en que una persona usa la pantalla (buscar, escribir, hacer clic, leer), más confianza te da y menos se rompe por cambios de diseño.</blockquote>
+
+  <h2>Instalar las librerías</h2>
+  <p>Necesitas React Testing Library para montar componentes y jest-dom para matchers adicionales sobre el DOM.</p>
+  <pre><code>npm install -D @testing-library/react @testing-library/jest-dom @testing-library/user-event</code></pre>
+  <h3>Qué aporta cada paquete</h3>
+  <ul>
+    <li><strong>@testing-library/react:</strong> el <code>render</code> y las queries de <code>screen</code> para montar y consultar la interfaz.</li>
+    <li><strong>@testing-library/jest-dom:</strong> matchers como <code>toBeInTheDocument</code>, <code>toHaveValue</code> o <code>toBeDisabled</code>.</li>
+    <li><strong>@testing-library/user-event:</strong> simula interacciones realistas de teclado y mouse, como escribir carácter por carácter.</li>
+  </ul>
+
+  <h2>Configurar jest-dom</h2>
+  <p>Importa los matchers de jest-dom una vez para que Vitest los reconozca.</p>
+  <pre><code>// setupTests.js
+import '@testing-library/jest-dom';
+
+// vitest.config.js
+export default {
+  test: {
+    setupFiles: ['./src/setupTests.js'],
+  },
+};</code></pre>
+  <h3>El entorno jsdom</h3>
+  <p>Los tests de componentes necesitan un DOM. Agrega <code>environment: 'jsdom'</code> en la sección <code>test</code> de la configuración de Vitest para que los componentes se puedan montar en memoria.</p>
+
+  <h2>Renderizar un componente</h2>
+  <p><code>render</code> monta el componente y devuelve queries para inspeccionar la pantalla. Primero pregunta qué necesita el usuario, y luego busca ese texto o rol.</p>
+  <pre><code>import { render, screen } from '@testing-library/react';
+import { Saludo } from './Saludo';
+
+it('muestra el nombre del usuario', () =&gt; {
+  render(&lt;Saludo nombre="Ana" /&gt;);
+  expect(screen.getByText('Hola, Ana')).toBeInTheDocument();
+});</code></pre>
+  <h3>Por qué probar comportamiento y no implementación</h3>
+  <p>Si tu test busca un texto visible o un rol, sobrevive a los cambios de CSS, de nombres de clase y de estructura interna. En cambio, un test que inspecciona el estado interno del componente o usa un selector CSS se rompe cada vez que refactorizas, sin importar que el resultado para el usuario siga siendo el mismo.</p>
+
+  <h2>Queries: getByText, getByRole, getByLabelText</h2>
+  <p>Prefiere queries que reflejen cómo percibe la página un usuario: por rol y por etiqueta, antes que por selector CSS.</p>
+  <pre><code>getByText('Guardar');              // por texto visible
+getByRole('button', { name: 'Guardar' });  // por rol y nombre
+getByRole('heading', { name: 'Login' });   // titulo de la pagina
+getByLabelText('Email');           // por etiqueta del formulario
+getByPlaceholderText('Escribe aqui');</code></pre>
+  <h3>Cuándo usar cada query</h3>
+  <table>
+    <thead><tr><th>Query</th><th>Qué busca</th><th>Cuándo usarla</th></tr></thead>
+    <tbody>
+      <tr><td>getByRole</td><td>Rol accesible y nombre</td><td>Botones, encabezados, enlaces (la más recomendada)</td></tr>
+      <tr><td>getByLabelText</td><td>Etiqueta asociada</td><td>Inputs de formularios</td></tr>
+      <tr><td>getByText</td><td>Contenido de texto</td><td>Mensajes y textos estáticos</td></tr>
+      <tr><td>getByPlaceholderText</td><td>Placeholder del input</td><td>Cuando no hay etiqueta visible</td></tr>
+      <tr><td>getByTestId</td><td>Atributo data-testid</td><td>Último recurso, solo si no hay otra opción</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Interactuar con fireEvent y userEvent</h2>
+  <p><code>userEvent</code> simula interacciones más realistas que <code>fireEvent</code>: escribe carácter por carácter, respeta eventos de foco y click completos. Úsalo como primera opción.</p>
+  <pre><code>import userEvent from '@testing-library/user-event';
+
+it('cambia el valor del input', async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;InputEmail /&gt;);
+  const campo = screen.getByLabelText('Email');
+  await user.type(campo, 'ana@correo.com');
+  expect(campo).toHaveValue('ana@correo.com');
+});</code></pre>
+  <h3>Diferencias clave</h3>
+  <ul>
+    <li><strong>userEvent:</strong> dispara la secuencia completa de eventos reales (keydown, keypress, keyup), requiere <code>async</code> y <code>await</code>.</li>
+    <li><strong>fireEvent:</strong> dispara un solo evento sintético de forma síncrona. Úsalo solo en casos puntuales donde userEvent no aplica.</li>
+  </ul>
+
+  <h2>El rol de act</h2>
+  <p>Las actualizaciones de estado y efectos de React deben envolverse en <code>act</code> para que el test sea estable. La librería lo hace por ti en la mayoría de los casos; si ves avisos de <code>act</code>, revisa tu test en busca de efectos sin espera.</p>
+  <pre><code>it('actualiza el contador al hacer click', async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;Contador /&gt;);
+  const boton = screen.getByRole('button', { name: 'Sumar' });
+  await user.click(boton);
+  expect(screen.getByText('Valor: 1')).toBeInTheDocument();
+});</code></pre>
+  <h3>Cuándo aparece el warning de act</h3>
+  <p>El aviso aparece cuando hay una actualización de estado fuera de una interacción envuelta: por ejemplo, un <code>setTimeout</code>, una petición fetch que resuelve después o un efecto que cambia estado al montar. La solución casi nunca es envolver en act a mano, sino esperar el resultado con <code>await screen.findBy...</code> o mockear la petición.</p>
+
+  <h2>Testear un formulario completo</h2>
+  <p>Un formulario real tiene validación y envía datos. El test completa los campos y verifica que se llama la función de envío con los datos correctos.</p>
+  <pre><code>it('envia los datos del formulario', async () =&gt; {
+  const user = userEvent.setup();
+  const onSubmit = vi.fn();
+  render(&lt;Login onSubmit={onSubmit} /&gt;);
+
+  await user.type(screen.getByLabelText('Email'), 'ana@correo.com');
+  await user.type(screen.getByLabelText('Password'), 'secreta');
+  await user.click(screen.getByRole('button', { name: 'Entrar' }));
+
+  expect(onSubmit).toHaveBeenCalledWith({
+    email: 'ana@correo.com',
+    password: 'secreta',
+  });
+});</code></pre>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Usa <code>getByRole</code> con opciones de nombre siempre que puedas: si el texto cambia pero el rol y la accesibilidad se mantienen, tu test sigue pasando.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Evita testear detalles de implementación como <code>querySelector('.clase-css')</code> o estados internos. Si el CSS cambia, el test no debería romperse.</div>
+
+  <h2>Ejemplo completo: lista de tareas</h2>
+  <p>Un componente real que agrega tareas a una lista. El test cubre el render, la interacción y el resultado visible.</p>
+  <pre><code>// src/ListaTareas.jsx
+export function ListaTareas({ iniciales = [] }) {
+  const [tareas, setTareas] = React.useState(iniciales);
+
+  function agregar(tarea) {
+    setTareas((prev) =&gt; [...prev, tarea]);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;AgregarTarea onAgregar={agregar} /&gt;
+      &lt;ul&gt;
+        {tareas.map((t) =&gt; &lt;li key={t}&gt;{t}&lt;/li&gt;)}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+// src/ListaTareas.test.jsx
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { ListaTareas } from './ListaTareas';
+
+it('agrega una tarea al escribir y presionar enter', async () =&gt; {
+  const user = userEvent.setup();
+  render(&lt;ListaTareas iniciales={['Comprar pan']} /&gt;);
+
+  expect(screen.getByText('Comprar pan')).toBeInTheDocument();
+
+  await user.type(screen.getByPlaceholderText('Nueva tarea'), 'Pasear al perro{enter}');
+
+  expect(screen.getByText('Pasear al perro')).toBeInTheDocument();
+});</code></pre>
+  <p>Observa el patrón: render, buscar por rol o etiqueta, interactuar con userEvent y afirmar sobre el resultado visible. Nunca se toca el estado interno ni se usa un selector CSS.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En producción, los tests de componentes se escriben junto con cada feature y corren en el CI junto a los unitarios. Es habitual ver cobertura de componentes en equipos que trabajan con tickets: cuando un componente nuevo llega al PR, debe traer su test. Además, se usan los roles accesibles como contrato: si el componente no expone un buen nombre accesible, el propio test te obliga a arreglarlo. Ese es el efecto secundario valioso de Testing Library: mejora la accesibilidad mientras testea.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> El error más repetido en tests de componentes es mockear de más: reemplazar el componente real por un stub vacío "porque era difícil de testear". Si haces eso, tu test ya no prueba tu interfaz, prueba un muñeco. La regla es: mockea solo el borde (fetch, timers, librerías externas pesadas) y deja que tus propios componentes se comporten de verdad dentro del test.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Escribe un test para un componente <code>Contador</code> con botones de sumar y restar.</li>
+    <li>Crea un componente <code>Login</code> y testéalo con un formulario completo usando <code>userEvent</code>.</li>
+    <li>Verifica que el envío recibe los valores correctos con <code>vi.fn()</code> y <code>toHaveBeenCalledWith</code>.</li>
+  </ol>
+  <p>Ahora tu interfaz tiene red de seguridad y puedes refactorizar sin miedo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

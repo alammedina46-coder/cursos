@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAM y gestión de permisos - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>IAM y gestión de permisos</h1>
+<p class="lead">La mayoría de las filtraciones en la nube no vienen de un ataque sofisticado sino de un permiso demasiado amplio: una clave que puede borrarlo todo, una política que dice <code>*</code> donde debía decir un bucket, un rol que cualquiera puede asumir. La gestión de identidades y accesos (IAM) es la disciplina que ordena ese caos: quién puede hacer qué, con el mínimo necesario y con evidencia de quién lo hizo. Esta lección te enseña a leer y escribir políticas como un auditor.</p>
+
+<blockquote>
+Un permiso no es un archivo de configuración, es una sentencia de autorización: cuando una política dice "permiso total", está declarando que no sabés (o no te importa) quién podrá hacer qué con ese recurso. El mínimo privilegio no es un ideal, es la línea entre una fuga y un incidente menor.
+</blockquote>
+
+<h2>Principio de mínimo privilegio</h2>
+<p>El <strong>mínimo privilegio</strong> dice que cada identidad (persona o servicio) debe tener exactamente los permisos que necesita para su tarea, ni uno más. No se otorga "acceso a la base de datos" porque sí: se otorga lectura de una tabla específica al servicio que la necesita. El principio se aplica en tres momentos: al crear la identidad, al revisar periódicamente las políticas y al detectar que un permiso no se usa (esos se revocan). Un permiso que nadie usa no es inofensivo: es superficie de ataque que espera un error.</p>
+<table>
+<thead>
+<tr><th>Nivel de acceso</th><th>Qué permite</th><th>Riesgo si se abusa</th></tr>
+</thead>
+<tbody>
+<tr><td>Cuenta raíz</td><td>Todo, incluyendo facturación</td><td>Crítico: el atacante lo posee todo</td></tr>
+<tr><td>Administrador de una cuenta hija</td><td>Crear usuarios y políticas</td><td>Alto: permite escalar a más permisos</td></tr>
+<tr><td>Acción específica</td><td>Una operación sobre un recurso</td><td>Bajo: limitado a esa acción</td></tr>
+<tr><td>Lectura de un recurso</td><td>Ver datos de un objeto</td><td>Mínimo: exige otro permiso para escribir</td></tr>
+</tbody>
+</table>
+<p>La medida concreta del mínimo privilegio es simple: si una identidad no puede explicar para qué usa cada permiso, ese permiso sobra. En las auditorías se busca lo contrario a esta lógica: cuentas con años de antigüedad y permisos totales que nadie se animó a tocar.</p>
+
+<h3>Cómo se detecta el abuso de permisos</h3>
+<p>La forma técnica de detectar exceso es mirar el uso real. Los servicios de nube guardan registros de quién llamó a qué API (CloudTrail en AWS, Activity Log en Azure). Cruzando esos registros con las políticas se obtiene la foto: permisos otorgados contra permisos usados. Las herramientas modernas marcan directamente "esta clave no se usa desde hace 90 días" y sugieren rotarla o revocarla.</p>
+
+<h3>El costo de un permiso de más</h3>
+<p>Un solo permiso de más puede ser el eslabón de una cadena: una key de lectura de bucket filtrada en un repositorio público permite leer un backup, ese backup contiene credenciales de la base de datos y esas credenciales llevan a los datos de clientes. Cada eslabón es un permiso que "no hacía falta". Reducir permisos no protege solo del atacante externo: también limita el daño de un insider o de un secreto filtrado.</p>
+
+<h2>Roles vs usuarios</h2>
+<p>En IAM conviven dos tipos de identidad: los <strong>usuarios</strong> representan personas y tienen credenciales de larga duración (contraseña o access keys); los <strong>roles</strong> representan funciones y se asumen temporalmente con tokens que expiran. La regla de oro: las personas usan usuarios, los servicios y las acciones de máquina usan roles. Los roles son la única forma de dar permisos a una instancia sin pegar una clave en un archivo.</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Usuario</th><th>Rol</th></tr>
+</thead>
+<tbody>
+<tr><td>Duración de credenciales</td><td>Permanente hasta rotarla</td><td>Temporal (minutos a horas)</td></tr>
+<tr><td>Puede asumirlo un servicio</td><td>No directamente</td><td>Sí, desde la instancia</td></tr>
+<tr><td>Multi-factor</td><td>Sí, obligatorio recomendado</td><td>Se aplica en la asunción</td></tr>
+<tr><td>Auditoría</td><td>Se ve en CloudTrail por usuario</td><td>Se ve por rol asumido</td></tr>
+</tbody>
+</table>
+<p>La diferencia no es cosmética: un rol expirado deja de existir para el atacante, mientras una access key robada sigue sirviendo hasta que alguien la rota. Por eso las claves estáticas de larga duración son un riesgo estructural, y los programas serios migran todo lo posible a roles y federación.</p>
+
+<h3>Asunción de roles y STS</h3>
+<p>Cuando una instancia asume un rol, el proveedor emite credenciales temporales a través del servicio de tokens (STS en AWS). El flujo es transparente para el código: la aplicación pide credenciales, las usa un rato y expiran solas. El beneficio de seguridad es enorme: un secreto robado a una máquina sirve por un tiempo corto y solo con los permisos de ese rol.</p>
+
+<h2>Políticas JSON: leer el idioma de los permisos</h2>
+<p>Toda política IAM en AWS es un documento JSON con la misma forma: una declaración con un <strong>Effect</strong> (permitir o denegar), una <strong>Action</strong> (qué operación), un <strong>Resource</strong> (sobre qué) y a veces una <strong>Condition</strong>. Aprender a leer estos cuatro campos es la habilidad más rentable de esta lección: cuando alguien dice "hay una política rara en el bucket", vos vas a saber exactamente qué hace.</p>
+<pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::reportes-financieros/*",
+      "Condition": {
+        "IpAddress": {"aws:SourceIp": "203.0.113.0/24"}
+      }
+    }
+  ]
+}</code></pre>
+<p>Leída con calma, esta política dice: se permite leer objetos del bucket <code>reportes-financieros</code>, y solo desde el rango de IPs de la oficina. Es un ejemplo de buena práctica: acción mínima, recurso específico y una condición que limita el origen. Comparala con la política del anti-patrón que verás abajo y vas a entender el riesgo de <code>*</code>.</p>
+
+<h3>El riesgo de <code>*</code> en Action y Resource</h3>
+<p>El comodín <code>*</code> es el enemigo número uno de IAM. Aparece en dos lugares: en <code>Action</code> (todas las operaciones) y en <code>Resource</code> (todos los recursos). Una política con <code>Action: "*"</code> y <code>Resource: "*"</code> es un admin de facto. A veces el desarrollador lo pone "para que funcione rápido" y nunca lo ajusta; a veces lo copia de un tutorial. En cualquier caso, es exactamente lo que un auditor busca primero.</p>
+<pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "*",
+      "Resource": "*"
+    }
+  ]
+}</code></pre>
+<p>Este documento no menciona ningún servicio, ningún recurso y ninguna condición: es un "todo vale". Si esta política está pegada a una access key, esa key puede borrar buckets, crear usuarios y destruir la cuenta. La primera línea de defensa es escanear los documentos en busca de comodines y bloquearlos en el pipeline con reglas de infraestructura como código.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón clásico es el "comodín para arrancar": pegar <code>Action: "*"</code> en un rol nuevo porque "no sabés qué permisos va a necesitar" y dejar la corrección para después. Ese después nunca llega, y el rol queda con poder total en producción. La corrección es comenzar con permisos explícitos (un <code>s3:GetObject</code> sobre el bucket puntual, por ejemplo) y ampliarlos solo cuando una prueba real lo exija, con revisión de un segundo par de ojos. En el pipeline se agrega una regla que falla el deploy si aparece <code>"Action": "*"</code>.
+</div>
+
+<h2>Identity federation</h2>
+<p>La <strong>federación de identidades</strong> permite que las personas entren a la nube con las credenciales que ya usan en la empresa (su directorio corporativo con SSO), en lugar de tener una contraseña de AWS aparte. El proveedor de identidad valida al usuario y le emite un acceso temporal por SAML u OIDC. Beneficios: menos contraseñas que robar, una sola política de acceso corporativa y revocación inmediata cuando alguien deja la empresa.</p>
+<table>
+<thead>
+<tr><th>Escenario</th><th>Sin federación</th><th>Con federación</th></tr>
+</thead>
+<tbody>
+<tr><td>Un empleado se va</td><td>Hay que acordarse de borrar su usuario AWS</td><td>Se desactiva en el directorio y pierde todo acceso</td></tr>
+<tr><td>Contraseña</td><td>Una más que gestionar y que se filtra</td><td>La del SSO corporativo, con MFA</td></tr>
+<tr><td>Gestión</td><td>Usuarios duplicados en cada consola</td><td>Un único directorio de identidad</td></tr>
+</tbody>
+</table>
+<p>La federación también se usa para terceros: un proveedor externo que necesita acceso temporal recibe un rol federado con permisos mínimos y expiración, no un usuario permanente. La lógica siempre es la misma: delegar la verificación de la persona y controlar vos los permisos.</p>
+
+<h2>Ejemplo completo: de un permiso abierto a su corrección</h2>
+<p>Un flujo real de auditoría de IAM: encontrás un rol con permisos totales, verificás qué hizo en la práctica y lo reemplazás por una política mínima. Primero se mira la política del rol sospechoso y luego se consulta el registro de actividad para ver qué acciones usó de verdad en los últimos 90 días.</p>
+<pre><code>aws iam get-role-policy --role-name rol-cola-app \
+  --policy-name politica-auditar
+
+aws iam get-account-authorization-details
+
+aws cloudtrail lookup-events --lookup-attributes \
+  AttributeKey=Username,AttributeValue=rol-cola-app \
+  --max-items 50</code></pre>
+<p>Con los eventos de CloudTrail se arma la lista de acciones reales (por ejemplo <code>s3:PutObject</code> y <code>logs:PutLogEvents</code>). Ese uso real es la evidencia para escribir la política nueva, sin comodines: se permiten exactamente esas dos acciones sobre los recursos específicos. La política mínima se despliega en el mismo repositorio que el resto de la infraestructura y el rol amplio se elimina.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La política es código</strong>: los permisos se versionan en el repositorio como infraestructura como código, se revisan en pull request y se auditan antes de aplicar.</li>
+<li><strong>Se escanea automáticamente</strong>: las herramientas de posture management marcan las políticas con comodines, las claves sin rotar y las cuentas sin MFA, y las convierten en tickets.</li>
+<li><strong>La rotación es continua</strong>: las access keys de larga duración se rotan con calendario, y se va migrando a roles que expiran solos.</li>
+<li><strong>Se revisa lo que se usa</strong>: la auditoría periódica cruza las políticas contra el uso real y elimina los permisos huérfanos, empezando por los más antiguos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí una política JSON que permita a un rol leer un objeto de un solo bucket, con una condición de IP de prueba.</li>
+<li>Escribí la misma política pero con comodines y explicá con tus palabras qué poder extra otorga.</li>
+<li>Armá una tabla comparando qué permisos usaría una app que solo escribe logs contra otra que necesita leer datos de clientes.</li>
+<li>Simulá un flujo de auditoría: elegí una acción del AWS CLI (por ejemplo <code>s3:PutObject</code>) y anotá qué recursos mínimos necesitaría.</li>
+<li>Explicá en un párrafo por qué las access keys de un usuario son más peligrosas que un rol que expira.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya leés políticas JSON como un auditor y sabés por qué el mínimo privilegio se aplica antes del deploy, no después.</p>
+<p class="lesson-end">Siguiente lección: secretos en CI/CD y DevSecOps, donde los permisos se encuentran con los pipelines.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

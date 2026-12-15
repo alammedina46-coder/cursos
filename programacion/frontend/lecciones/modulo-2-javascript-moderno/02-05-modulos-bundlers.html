@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ES modules y bundlers con Vite - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 2 · JavaScript moderno en el navegador</span>
+</header>
+<main class="lesson-content">
+  <h1>ES modules y bundlers con Vite</h1>
+  <p class="lead">Una app real no cabe en un solo archivo. Los módulos de JavaScript te permiten dividir el código en piezas reutilizables, y los bundlers como Vite preparan esas piezas para el navegador.</p>
+
+  <blockquote>Dividir el código en módulos no es solo organización: es la manera de hacer que cada pieza sea reutilizable, testeable y de que el navegador solo descargue lo que la página necesita. Un bundler hace que todo ese código elegante y dividido acabe siendo rápido de cargar para la persona usuaria.</blockquote>
+
+  <h2>Qué son los ES modules</h2>
+  <p>Un módulo es un archivo con código aislado que exporta lo que otros archivos puedan necesitar. Para que un archivo use módulos, añade <code>type="module"</code> en el script:</p>
+  <pre><code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></pre>
+
+  <h3>El aislamiento es la ventaja principal</h3>
+  <p>Sin módulos, los scripts comparten un ámbito global: una variable declarada en un archivo puede pisar a la de otro, y los errores aparecen por sorpresa. Cada módulo tiene su propio ámbito: lo que no exportas no se ve fuera, y los nombres no chocan. Además, los módulos se cargan de forma diferida (como con <code>defer</code>), así que no hay que pelearse con el orden de los script ni con "el DOM aún no está listo".</p>
+
+  <h2>import y export</h2>
+  <p><code>export</code> expone valores de un módulo y <code>import</code> los trae a otro:</p>
+  <pre><code>// calculos.js
+export const sumar = (a, b) =&gt; a + b;
+export const restar = (a, b) =&gt; a - b;
+
+// main.js
+import { sumar, restar } from "./calculos.js";
+
+console.log(sumar(2, 3));</code></pre>
+
+  <h3>Las rutas de import siempre empiezan en punto</h3>
+  <p>En los navegadores, los imports relativos deben escribir la extensión y empezar con <code>./</code> o <code>../</code>: <code>import { sumar } from "./calculos.js"</code>. Un import sin ruta relativa (<code>import x from "react"</code>) solo funciona si algo lo resuelve: en un proyecto Vite, ese "algo" es el bundler, que sabe encontrar react dentro de node_modules. Esa diferencia entre "módulo del navegador" y "módulo del bundler" es la que Vite te oculta.</p>
+
+  <h2>Default vs named exports</h2>
+  <ul>
+    <li><strong>Named export:</strong> exportas varios valores con su nombre y los importas entre llaves.</li>
+    <li><strong>Default export:</strong> exportas un valor principal por archivo y lo importas sin llaves.</li>
+  </ul>
+  <pre><code>// usuario.js
+export default function crearUsuario(nombre) {
+  return { nombre, creado: new Date() };
+}
+
+// main.js
+import crearUsuario from "./usuario.js";
+
+const ana = crearUsuario("Ana");</code></pre>
+
+  <h3>Cuál elegir</h3>
+  <p>El default export encaja con archivos que tienen una cosa principal (un componente, una función). Los named exports encajan con módulos de utilidades que exponen varias piezas (sumar, restar, formatear). Puedes mezclarlos en el mismo archivo, pero lo habitual es elegir uno para que el módulo sea predecible. Cuando leas código ajeno verás que las librerías de componentes usan sobre todo named exports, porque así el autocompletado del editor sabe qué hay disponible.</p>
+
+  <h2>Por qué existen los bundlers</h2>
+  <p>El navegador carga muchos archivos sueltos de forma lenta: demasiadas peticiones. Además, el código moderno necesita transformaciones. Un <strong>bundler</strong> combina todos los módulos en paquetes optimizados.</p>
+
+  <h3>El problema de cien archivos sueltos</h3>
+  <p>El navegador puede cargar módulos nativos, pero cada import genera una petición de red. Una app con 200 módulos son 200 peticiones, y el móvil no las disfruta. El bundler junta todos los módulos en uno o pocos archivos optimizados, de modo que el navegador hace menos descargas. Además, el código moderno (JSX, TypeScript, import de CSS) no lo entiende el navegador tal cual, y el bundler lo transforma. Por eso casi ningún proyecto profesional abre "el archivo directamente": siempre pasa por un bundler.</p>
+
+  <h2>Qué hace Vite en desarrollo</h2>
+  <p>Vite es un bundler moderno. En desarrollo arranca un servidor local y usa <strong>HMR</strong> (Hot Module Replacement): cuando cambias un archivo, la página se actualiza al instante sin recargar, conservando el estado. Solo procesa los módulos que usas.</p>
+  <pre><code>npm create vite@latest mi-app
+cd mi-app
+npm install
+npm run dev</code></pre>
+
+  <h3>Por qué es tan rápido en desarrollo</h3>
+  <p>A diferencia de los bundlers clásicos que empaquetaban todo antes de servir, Vite en desarrollo no empaqueta: sirve los módulos nativos del navegador tal cual y transforma solo el archivo que cambia. Por eso el arranque es instantáneo y los cambios se reflejan al momento con HMR: al editar un componente, solo se reemplaza esa pieza en el navegador y el estado de la página se conserva (por ejemplo, un formulario a medio escribir no se borra).</p>
+
+  <h3>Flujo de comandos de un proyecto Vite</h3>
+  <table>
+    <thead>
+      <tr><th>Comando</th><th>Qué hace</th><th>Cuándo usarlo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>npm create vite@latest mi-app</td><td>Crea un proyecto nuevo</td><td>Una vez, al empezar</td></tr>
+      <tr><td>npm install</td><td>Descarga las dependencias</td><td>Una vez, y al cambiar de equipo</td></tr>
+      <tr><td>npm run dev</td><td>Servidor local con HMR</td><td>Todo el tiempo, mientras desarrollas</td></tr>
+      <tr><td>npm run build</td><td>Genera los archivos de producción</td><td>Antes de publicar</td></tr>
+      <tr><td>npm run preview</td><td>Sirve la build localmente para probarla</td><td>Para verificar qué se publicará</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Qué hace Vite en build</h2>
+  <p>Al preparar el proyecto para producción (<code>npm run build</code>), Vite:</p>
+  <ul>
+    <li><strong>Bundling:</strong> une todos los módulos en pocos archivos.</li>
+    <li><strong>Minify:</strong> elimina espacios, comentarios y nombres largos para reducir el peso.</li>
+    <li><strong>Hash:</strong> añade una huella a los archivos para cachear versiones.</li>
+    <li><strong>Optimiza:</strong> recursos como CSS e imágenes.</li>
+  </ul>
+  <pre><code>npm run build
+npm run preview</code></pre>
+
+  <h3>Para qué sirve el hash de los archivos</h3>
+  <p>Cuando el build genera <code>app.a1b2c3.js</code>, ese trozo de texto es una huella del contenido. Si el código cambia, el hash cambia y el archivo tiene otro nombre; si no cambia, el nombre sigue igual y el navegador reutiliza la copia en caché. Así nunca sirves una versión vieja con JavaScript nuevo ni descargas lo mismo dos veces. El preview te deja probar exactamente esos archivos que se subirán al servidor, para verificar que todo funciona antes de publicar.</p>
+
+  <h2>Cómo dividir una app en módulos</h2>
+  <p>Organiza por responsabilidades. Un ejemplo mínimo de estructura:</p>
+  <pre><code>src/
+  main.js         // punto de entrada
+  api.js          // llamadas a fetch
+  ui.js           // renderizado del DOM
+  estilos.css</code></pre>
+  <pre><code>// api.js
+export async function obtenerUsuarios() {
+  const respuesta = await fetch("/api/usuarios");
+  return respuesta.json();
+}
+
+// ui.js
+export function pintarUsuarios(usuarios) {
+  document.querySelector("#lista").textContent =
+    usuarios.map((u) =&gt; u.nombre).join(", ");
+}
+
+// main.js
+import { obtenerUsuarios } from "./api.js";
+import { pintarUsuarios } from "./ui.js";
+
+const usuarios = await obtenerUsuarios();
+pintarUsuarios(usuarios);</code></pre>
+
+  <h3>Ejemplo completo: app de productos separada en tres módulos</h3>
+  <p>Arma una mini app que consume la API del curso de backend y pinta los productos, dividida en api.js, ui.js y main.js. Cada archivo hace una sola cosa:</p>
+  <pre><code>// api.js — solo habla con la red
+export async function obtenerProductos() {
+  const respuesta = await fetch("http://localhost:3000/api/productos");
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP ${respuesta.status}`);
+  }
+  return respuesta.json();
+}
+
+// ui.js — solo pinta en el DOM
+export function pintarProductos(productos) {
+  const lista = document.querySelector("#productos");
+  const items = productos
+    .map((p) =&gt; `&lt;li&gt;${p.nombre} - ${p.precio}€&lt;/li&gt;`)
+    .join("");
+  lista.innerHTML = items;
+}
+
+export function mostrarError(mensaje) {
+  document.querySelector("#estado").textContent = "Error: " + mensaje;
+}
+
+// main.js — solo coordina
+import { obtenerProductos } from "./api.js";
+import { pintarProductos, mostrarError } from "./ui.js";
+
+async function iniciar() {
+  try {
+    const productos = await obtenerProductos();
+    pintarProductos(productos);
+  } catch (error) {
+    mostrarError(error.message);
+  }
+}
+
+iniciar();</code></pre>
+  <p>Fíjate en las ventajas: puedes probar api.js sin navegador, reutilizar pintarProductos en otra pantalla y cambiar el fetch por otra fuente sin tocar el pintado. Esa separación es la base de la arquitectura de cualquier proyecto real.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo, casi ningún proyecto se monta a mano: se arranca con <code>npm create vite@latest</code> (u otro andamiaje como Next.js o CRA), y todo el código vive en módulos. El flujo diario: <code>npm run dev</code> para trabajar con HMR, commits por funcionalidad y un <code>npm run build</code> en la CI (integración continua) que genera los archivos de producción. Los equipos revisan dos cosas al hacer build: que no queden import rotos y que el tamaño final de los paquetes sea razonable (si algo pesa mucho, se investiga). Los módulos bien separados son lo que permite que un equipo de diez personas trabaje en el mismo repo sin pisarse.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: montar la app entera en un solo archivo <code>app.js</code> gigante "para que todo esté junto". Al crecer, cualquier cambio en una función rompe otras por variables globales compartidas, y es imposible probar o reutilizar piezas. Corrección: divide desde el principio por responsabilidad (api, ui, utils) con imports explícitos. Separar un archivo de mil líneas después es mucho más caro que empezar dividido.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Cada módulo debe tener una sola responsabilidad. Si un archivo hace varias cosas, divídelo. Así el código es más fácil de testear y mantener.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> El navegador solo ejecuta módulos servidos por HTTP. Abrir el archivo con doble clic (protocolo file://) bloqueará los imports. Usa <code>npm run dev</code> para servir tu app.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un proyecto Vite con <code>npm create vite@latest mi-app</code>.</li>
+    <li>Divide el código en dos módulos: <code>api.js</code> y <code>ui.js</code>.</li>
+    <li>Importa las funciones en <code>main.js</code> con <code>import</code>.</li>
+    <li>Usa al menos un <code>export default</code> y un <code>export</code> nombrado.</li>
+    <li>Haz que api.js consuma <code>http://localhost:3000/api/productos</code> y que ui.js pinte la respuesta.</li>
+    <li>Ejecuta <code>npm run dev</code> y luego <code>npm run build</code> para ver el resultado.</li>
+  </ol>
+  <p>Con los módulos y Vite cierras el segundo módulo. Ya tienes las bases para construir aplicaciones frontend profesionales.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

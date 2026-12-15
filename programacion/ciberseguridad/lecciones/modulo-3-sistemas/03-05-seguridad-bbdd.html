@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad de bases de datos - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad de bases de datos</h1>
+<p class="lead">La base de datos concentra lo que más vale para la organización y lo que más quiere el atacante: datos de clientes, credenciales, finanzas, propiedad intelectual. Si la aplicación está bien construida pero la base de datos está abierta, débilmente autenticada o sin cifrado, todo lo demás no sirve de nada. En esta lección vas a aprender a proteger bases de datos en serio: acceso y autenticación, mínimos privilegios, cifrado en reposo y en tránsito, respaldos y monitoreo de actividad.</p>
+
+<blockquote>
+Cuando un atacante llega a la base de datos, ya no está intentando "entrar": está buscando el tesoro. Y la mayoría de las filtraciones masivas de datos no se deben a que rompieron un cifrado imposible, sino a que una base de datos estaba expuesta en internet, usaba credenciales por defecto o tenía una cuenta de aplicación con permisos de administrador. La seguridad de bases de datos es defensa en profundidad aplicada al lugar donde duerme el oro.
+</blockquote>
+
+<h2>El perímetro de la base de datos</h2>
+<p>La primera decisión de seguridad de una base de datos no es técnica: es de red. Una base de datos nunca debería estar expuesta directamente a internet ni a toda la red interna: solo la aplicación que la necesita debería poder conectarse, desde direcciones conocidas y puertos específicos. En la práctica esto significa redes separadas (DMZ, subredes de datos), firewall con reglas de origen-destino y, cuando se puede, túneles cifrados entre la app y el motor de datos.</p>
+<table>
+<thead>
+<tr><th>Capa</th><th>Control</th><th>Qué previene</th></tr>
+</thead>
+<tbody>
+<tr><td>Red</td><td>BDD no expuesta a internet, firewall por origen</td><td>Escaneo y fuerza bruta externa</td></tr>
+<tr><td>Autenticación</td><td>Credenciales fuertes, sin cuentas por defecto</td><td>Acceso con credenciales conocidas</td></tr>
+<tr><td>Autorización</td><td>Mínimo privilegio por usuario</td><td>Movimiento lateral y exfiltración</td></tr>
+<tr><td>Datos</td><td>Cifrado en reposo y en tránsito</td><td>Lectura de archivos o captura de tráfico</td></tr>
+<tr><td>Actividad</td><td>Logs de auditoría</td><td>Detección de exfiltración tardía</td></tr>
+</tbody>
+</table>
+<p>Cada capa responde a un escenario de ataque distinto: sin la capa de red, el atacante prueba contraseñas desde afuera; sin la capa de autorización, una cuenta comprometida de solo lectura se vuelve de escritura total; sin cifrado en reposo, un respaldo robado se lee directamente.</p>
+
+<h3>Sin cuentas por defecto y con contraseñas rotadas</h3>
+<p>Los motores de bases de datos vienen con cuentas por defecto (root de MySQL, sa de SQL Server, postgres de PostgreSQL) que son el primer vector que prueba cualquier escáner. La corrección es inmediata: renombrar o desactivar cuentas que no se usen, fijar contraseñas largas y únicas, y rotarlas periódicamente con un gestor de secretos. Las credenciales nunca van en el código de la aplicación ni en archivos de configuración versionados.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para la rotación de credenciales, usá un gestor de secretos (Vault, o el administrador de secretos de tu proveedor de nube) que genere contraseñas largas y las cambie por vos con un calendario. Cuando una contraseña vive en un archivo de configuración que nadie recuerda actualizar, es solo cuestión de tiempo que quede vieja y comprometida.
+</div>
+
+<h2>Autenticación y mínimos privilegios en SQL</h2>
+<p>En una base de datos bien administrada, cada aplicación tiene su propia cuenta con exactamente los permisos que necesita: una aplicación web que solo lee productos no necesita permisos de borrado ni acceso a otras tablas. La cuenta de aplicación nunca es la cuenta de administración, y el DBA no usa la misma cuenta que el sistema que la consume. Todo se resuelve con SQL de creación de usuarios y asignación de privilegios.</p>
+<pre><code>-- MySQL: crear cuenta de aplicación con permisos mínimos
+CREATE USER 'app_ecommerce'@'10.0.4.5' IDENTIFIED BY 'fuerte-y-unica';
+GRANT SELECT, INSERT, UPDATE ON ecommerce.* TO 'app_ecommerce'@'10.0.4.5';
+-- El host '10.0.4.5' restringe desde qué servidor se puede conectar
+REVOKE ALL PRIVILEGES ON *.* FROM 'app_ecommerce'@'10.0.4.5';
+FLUSH PRIVILEGES;
+-- Quitar la cuenta raíz remota si no se usa
+DELETE FROM mysql.user WHERE User='root' AND Host NOT IN ('localhost','127.0.0.1');</code></pre>
+<p>Los detalles que importan: el usuario está atado a un host específico (la IP del servidor de aplicación), los privilegios se limitan a la base <code>ecommerce</code>, y no hay ningún permiso de administración. Las reglas de mínimo privilegio también aplican a las tablas: no exponer columnas sensibles a cuentas que no las necesitan.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El anti-patrón de "una sola cuenta para todo" (una cuenta admin que comparten la aplicación, el equipo y el DBA) destruye la atribución: no se sabe quién borró esa tabla ni desde dónde. La corrección: cuentas de aplicación separadas de cuentas humanas, y cuentas humanas individuales con roles (lectura, escritura, administración) para que cada acción quede registrada a nombre de una persona.
+</div>
+
+<h2>Cifrado en reposo y en tránsito</h2>
+<p>El cifrado en tránsito (TLS) protege los datos mientras viajan entre la aplicación y la base, y entre réplicas: sin él, un atacante en la red captura consultas y credenciales en claro. El cifrado en reposo protege los archivos de datos, los respaldos y los medios robados: si alguien se lleva el disco o el backup, se encuentra con bytes cifrados. Las dos cosas se pueden activar de forma nativa en casi todos los motores modernos.</p>
+<pre><code>-- PostgreSQL: conexión cifrada con TLS (postgresql.conf)
+ssl = on
+ssl_cert_file = 'server.crt'
+ssl_key_file = 'server.key'
+ssl_min_protocol_version = 'TLSv1.2'
+-- MySQL: exijir conexión segura y verificar
+CREATE USER 'app'@'10.0.4.5' IDENTIFIED BY 'secreta' REQUIRE SSL;
+ALTER USER 'app'@'10.0.4.5' REQUIRE X509;</code></pre>
+<p>El cifrado en reposo tiene dos formas: cifrado a nivel de disco (carpetas del motor en volúmenes cifrados, como LUKS en Linux o BitLocker en Windows) o cifrado transparente del motor (TDE), que cifra los archivos de datos por dentro. La combinación ideal es disco cifrado para respaldos y TDE para los archivos activos, con las claves guardadas fuera del servidor en un gestor de claves.</p>
+
+<h3>Respaldos también cifrados</h3>
+<p>Los respaldos suelen ser el eslabón más débil: una base bien protegida con respaldos sin cifrar en un bucket o un NAS accesible es una fuga esperando pasar. Los respaldos se cifran, se almacenan en medios de acceso restringido y se testean con restauraciones periódicas. La restauración probada es el control que más veces descubre que "teníamos backup pero no servía".</p>
+<table>
+<thead>
+<tr><th>Riesgo en respaldos</th><th>Síntoma</th><th>Corrección</th></tr>
+</thead>
+<tbody>
+<tr><td>Respaldo sin cifrar</td><td>Datos legibles en el medio</td><td>Cifrado del archivo o del volumen</td></tr>
+<tr><td>Acceso amplio</td><td>Muchos usuarios pueden leerlos</td><td>Acceso restringido y auditado</td></tr>
+<tr><td>Nunca se restaura</td><td>Backup "existe" pero no se probó</td><td>Restauración de prueba con calendario</td></tr>
+<tr><td>Misma red que producción</td><td>Ransomware los borra</td><td>Copia fuera de banda o inmutable</td></tr>
+</tbody>
+</table>
+<p>Esa tabla es la checklist que un auditor le pide al DBA en cualquier revisión de seguridad: si alguna de esas filas está en rojo, la continuidad del negocio está en riesgo real, sin importar lo bien que esté protegida la base en sí.</p>
+
+<h2>Monitoreo y auditoría de la actividad</h2>
+<p>La base de datos debe registrar quién hace qué: inicios de sesión, consultas sensibles, cambios de esquema, borrados. Los motores ofrecen logs de auditoría nativos (binlog en MySQL, audit log en PostgreSQL y SQL Server) que se envían al SIEM y se correlacionan. Una consulta de selección masiva de una tabla de tarjetas a las 3 de la mañana es un patrón clásico de exfiltración que solo se ve si la auditoría está encendida y conectada.</p>
+<pre><code>-- PostgreSQL: activar el registro de consultas y conexiones (postgresql.conf)
+log_connections = on
+log_disconnections = on
+log_statement = 'mod'
+log_duration = on
+log_line_prefix = '%t %u %d %p '
+-- MySQL: registrar consultas lentas y conexiones
+SET GLOBAL general_log = ON;
+SET GLOBAL slow_query_log = ON;
+SET GLOBAL long_query_time = 2;</code></pre>
+<p>Registrar la duración de las consultas sirve además para detectar anomalías de rendimiento que pueden indicar exfiltración (una consulta que nunca tardaba y de pronto trae millones de filas). La combinación de logs de conexión, consultas y duración alimenta las reglas de detección del SOC.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón más caro de la seguridad de bases de datos es dejar una base expuesta a internet "porque el firewall del proveedor ya me protege" o con la cuenta por defecto sin cambiar: son los dos primeros ítems que explota cualquier bot de escaneo del planeta. La corrección: base nunca expuesta, cuenta raíz sin uso remoto, contraseñas de servicio largas y rotadas, y verificación mensual de que no hay puertos de base de datos abiertos hacia el exterior.
+</div>
+
+<h2>Ejemplo completo: asegurar una base de datos desde cero</h2>
+<p>La secuencia completa para poner una base en producción, de la instalación a la auditoría:</p>
+<pre><code># 1. Instalar solo lo necesario y actualizar
+apt update && apt install postgresql-16
+# 2. Restringir la red: solo la subred de la aplicación
+#    (editar pg_hba.conf)
+# host all app 10.0.4.0/24 scram-sha-256
+# 3. Eliminar cuentas por defecto y fijar contraseñas fuertes
+ALTER USER postgres PASSWORD 'cambiar-ya';
+# 4. Habilitar TLS y exijir conexiones cifradas
+# 5. Crear la cuenta de aplicación con privilegios mínimos
+CREATE ROLE app LOGIN PASSWORD 'fuerte';
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO app;
+# 6. Activar logs de auditoría y enviarlos al SIEM
+# 7. Configurar respaldos cifrados y probar restauración
+pg_dump -h localhost -U app ecommerce | gpg -c > /backups/ecommerce.gpg</code></pre>
+<p>Cada línea cierra una vía: la red limita quién llega, la autenticación exije credenciales fuertes, TLS protege el tráfico, los privilegios limitan qué puede hacer la aplicación, los logs permiten detectar y el respaldo cifrado garantiza recuperación. Ninguna es opcional si el dato vale algo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Secretos en un gestor central</strong>: las credenciales de las bases se guardan en un gestor de secretos y las aplicaciones las consumen en tiempo de ejecución, nunca en el repositorio de código.</li>
+<li><strong>Revisiones de acceso a datos</strong>: se revisa trimestralmente quién tiene acceso de lectura o escritura a datos sensibles y se revoca lo que no esté justificado.</li>
+<li><strong>Separación de ambientes</strong>: los datos de producción nunca se copian tal cual a desarrollo; se usan datos sintéticos o se enmascaran los campos sensibles.</li>
+<li><strong>Alertas de exfiltración</strong>: reglas en el SIEM detectan consultas masivas fuera de horario, accesos desde IP desconocidas y múltiples intentos de login fallidos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una base PostgreSQL o MySQL en tu laboratorio y verificá qué puerto escucha y con qué reglas de red (firewall) está expuesta.</li>
+<li>Creá una cuenta de aplicación con permisos solo de lectura sobre una base de prueba y comprobá que no puede borrar ni modificar.</li>
+<li>Intentá conectarte como esa cuenta desde un host distinto al permitido y anotá qué pasa.</li>
+<li>Activá el log de conexiones y de consultas y verificá que aparecen tus propias consultas en el log.</li>
+<li>Hacé un respaldo de la base, cifralo y comprobá que sin la clave no se puede leer.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés proteger una base de datos de punta a punta, desde la red hasta el respaldo.</p>
+<p class="lesson-end">Siguiente lección: cómo se monta el monitoreo y el registro de eventos, los ojos del blue team.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

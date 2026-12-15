@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qué es el backend y la arquitectura cliente-servidor - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos del backend</span>
+</header>
+<main class="lesson-content">
+<h1>Qué es el backend y la arquitectura cliente-servidor</h1>
+<p class="lead">Antes de escribir tu primera línea de código, necesitas entender el terreno donde juegas: qué es exactamente el backend, qué problemas resuelve y cómo se relaciona con el resto del mundo. Esta lección es el mapa de todo el curso.</p>
+
+<h2>¿Qué es el backend?</h2>
+<p>Cuando abres una aplicación como WhatsApp, Netflix o tu banco en línea, lo que ves en pantalla es el <strong>frontend</strong>: los botones, los colores, los formularios. Pero casi todo lo que ocurre "detrás" de esa pantalla —guardar tus datos, verificar tu contraseña, calcular tu saldo, enviar la notificación al teléfono de otra persona— ocurre en otro lugar: en servidores que no ves.</p>
+
+<blockquote>
+<p>El backend es la parte de un sistema que vive en un servidor y se encarga de la lógica de negocio, el acceso a datos, la autenticación y la seguridad. El frontend le pide cosas al backend; el backend responde con datos.</p>
+</blockquote>
+
+<p>Un <strong>backend developer</strong> es la persona que diseña, construye y mantiene esa parte. Sus tareas diarias incluyen:</p>
+<ul>
+<li>Diseñar las <strong>APIs</strong> (interfaces de datos) que consume la aplicación.</li>
+<li>Escribir la <strong>lógica de negocio</strong>: las reglas que hacen que un sistema funcione (por ejemplo, "una cuenta no puede quedar en negativo").</li>
+<li>Conectar la aplicación con <strong>bases de datos</strong> y mantener los datos consistentes.</li>
+<li>Implementar <strong>autenticación y autorización</strong>: quién eres y qué puedes hacer.</li>
+<li>Garantizar <strong>rendimiento, seguridad y escalabilidad</strong>.</li>
+<li>Colaborar con frontend, DevOps y producto para integrar todo el sistema.</li>
+</ul>
+
+<h3>Frontend vs backend: una analogía</h3>
+<p>Imagina un restaurante. El <strong>frontend</strong> es la sala y el mesero: es lo que ve el cliente, el menú, la mesa, el saludo. El <strong>backend</strong> es la cocina: ahí se procesa el pedido, se consulta el inventario, se prepara la comida y se entrega lista. El cliente nunca ve la cocina, pero sin ella no hay restaurante.</p>
+<p>El mesero (frontend) no decide si hay ingredientes (lógica de negocio), solo transmite el pedido y trae el plato. Si la cocina cambia una receta, la sala sigue igual; esa separación es la misma que buscamos entre frontend y backend.</p>
+
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Frontend</th><th>Backend</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Dónde corre?</td><td>En el dispositivo del usuario (navegador, celular)</td><td>En servidores (máquinas remotas)</td></tr>
+<tr><td>¿Qué hace?</td><td>Interfaz, interacción, presentación</td><td>Lógica, datos, seguridad, integraciones</td></tr>
+<tr><td>Tecnologías típicas</td><td>HTML, CSS, JavaScript/React, Swift, Kotlin</td><td>Node.js, Python, Java, Go, Ruby, PHP</td></tr>
+<tr><td>Dependencia del usuario</td><td>Se instala o descarga en cada dispositivo</td><td>Se ejecuta una vez y sirve a muchos usuarios</td></tr>
+<tr><td>Responsable de</td><td>La experiencia visual</td><td>Los datos correctos y la lógica confiable</td></tr>
+</tbody>
+</table>
+
+<h2>La arquitectura cliente-servidor</h2>
+<p>El modelo más fundamental de internet es el <strong>cliente-servidor</strong>. Hay dos roles:</p>
+<ul>
+<li><strong>Cliente</strong>: quien hace una solicitud (el navegador, la app del celular, otro servidor).</li>
+<li><strong>Servidor</strong>: quien recibe la solicitud, la procesa y devuelve una respuesta.</li>
+</ul>
+<p>El diálogo siempre sigue el mismo patrón: el cliente <em>pide</em>, el servidor <em>responde</em>. El servidor nunca llama al cliente por iniciativa propia (salvo en tecnologías como WebSockets, que veremos más adelante).</p>
+
+<pre><code>Cliente (navegador)                Servidor (API)
+      |                                |
+      |---- GET /usuarios/42 -------->|
+      |                                |  consulta base de datos
+      |                                |    SELECT * FROM usuarios
+      |                                |    WHERE id = 42;
+      |                                |
+      |&lt;---- 200 OK + JSON -----------|
+      |   { "id": 42, "nombre": "Ana" }|
+</code></pre>
+
+<h3>¿Y el navegador también es un cliente?</h3>
+<p>Sí. Cuando escribes una URL, el navegador actúa como cliente HTTP. Pero no es el único: una app móvil, un script de Python, un sistema de cobros o incluso un servidor que le pide datos a otro servidor son todos clientes. Cualquier cosa que haga una solicitud HTTP es un cliente.</p>
+
+<h2>Las partes de un backend</h2>
+<p>Un backend típico no es un bloque único. Se compone de varias piezas que conviene distinguir desde el primer día:</p>
+
+<h3>1. El servidor</h3>
+<p>Es el proceso que escucha en un puerto de una máquina y espera solicitudes. En español cotidiano del backend, "el servidor" muchas veces significa el programa que corre tu API (por ejemplo, un proceso de Node.js o de FastAPI), no necesariamente el hardware.</p>
+
+<h3>2. La API</h3>
+<p>La API (Application Programming Interface) es el <strong>contrato</strong> de comunicación: define qué rutas existen, qué datos se envían y qué formato se devuelve. Es el "menú del restaurante": los clientes solo pueden pedir lo que el menú ofrece.</p>
+
+<blockquote>
+<p>Una API bien diseñada es un contrato: si yo digo que <code>POST /pedidos</code> recibe JSON y devuelve un código <code>201</code> con el pedido creado, todos los equipos pueden construir sobre esa promesa sin hablar entre ellos.</p>
+</blockquote>
+
+<h3>3. La base de datos</h3>
+<p>Donde vive la información de forma persistente. Puede ser relacional (PostgreSQL, MySQL) o no relacional (MongoDB, Redis). El backend es el único que toca la base de datos; el frontend nunca la ve directamente.</p>
+
+<h3>4. La autenticación y autorización</h3>
+<ul>
+<li><strong>Autenticación</strong>: verificar quién eres (¿tu contraseña es correcta?).</li>
+<li><strong>Autorización</strong>: verificar qué puedes hacer (¿puedes ver el expediente de otro usuario?).</li>
+</ul>
+<p>Ambas se resuelven normalmente con tokens (JWT) o sesiones, y son responsabilidad del backend.</p>
+
+<h3>5. La lógica de negocio</h3>
+<p>Las reglas del dominio. Ejemplos: "un descuento no puede superar el 50%", "una transferencia exige verificar el saldo", "un pedido solo se cancela si está pendiente". Esta lógica vive en el backend, porque es la única fuente de verdad del sistema.</p>
+
+<h2>Tipos de backend según su estilo de comunicación</h2>
+<p>No todas las APIs hablan igual. Según cómo se comunican, encontramos estilos distintos que debes reconocer:</p>
+
+<table>
+<thead>
+<tr><th>Estilo</th><th>Qué es</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>REST</td><td>Recursos identificados por URL, operados con métodos HTTP</td><td>La opción estándar para la mayoría de APIs</td></tr>
+<tr><td>GraphQL</td><td>Una sola ruta donde el cliente pide exactamente los campos que necesita</td><td>Clientes con necesidades de datos muy variadas (apps móviles, dashboards)</td></tr>
+<tr><td>WebSockets</td><td>Canal bidireccional y persistente en el tiempo</td><td>Chats, notificaciones en tiempo real, juegos</td></tr>
+<tr><td>Serverless</td><td>Funciones que se ejecutan bajo demanda sin administrar servidores</td><td>Eventos puntuales, microservicios pequeños, costos variables</td></tr>
+</tbody>
+</table>
+
+<h3>REST</h3>
+<p>Es el estilo más común y el que dominarás en este curso. Se apoya en las herramientas que HTTP ya ofrece: cada <em>recurso</em> (usuario, pedido, producto) se identifica con una URL y se manipula con los verbos HTTP.</p>
+<pre><code>GET    /usuarios        → lista de usuarios
+POST   /usuarios        → crea un usuario
+GET    /usuarios/7      → un usuario específico
+PATCH  /usuarios/7      → actualiza parte de un usuario
+DELETE /usuarios/7      → elimina un usuario
+</code></pre>
+
+<h3>GraphQL</h3>
+<p>En lugar de muchas rutas, hay una sola URL. El cliente envía una <em>consulta</em> indicando qué quiere:</p>
+<pre><code>query {
+  usuario(id: 7) {
+    nombre
+    email
+    pedidos { id total }
+  }
+}
+</code></pre>
+<p>Ventaja: el cliente controla la respuesta, evita traer datos de más. Desventaja: el servidor es más complejo y el cacheo es más difícil.</p>
+
+<h3>WebSockets</h3>
+<p>REST funciona por petición-respuesta. WebSockets abren un canal permanente: el servidor puede enviar datos al cliente sin que este lo pida. Es la tecnología detrás de los chats en vivo y las notificaciones push dentro de una app.</p>
+
+<h3>Serverless</h3>
+<p>Escribes funciones (por ejemplo, en AWS Lambda o Cloud Functions) que solo se ejecutan cuando ocurre un evento: un archivo se sube, un mensaje entra a una cola, una petición llega. No administras el servidor: la nube lo hace por ti y solo pagas por el tiempo de ejecución.</p>
+
+<h2>Cómo encaja el backend en un equipo real</h2>
+<p>En una empresa, el backend developer trabaja con un equipo más grande. Un ejemplo de flujo típico:</p>
+<ol>
+<li><strong>Producto</strong> define una necesidad: "los usuarios quieren poder agendar citas".</li>
+<li><strong>Backend</strong> diseña la API: rutas, datos, reglas de negocio y seguridad.</li>
+<li><strong>Frontend</strong> consume esa API para construir las pantallas.</li>
+<li><strong>DevOps</strong> despliega el servidor y gestiona la infraestructura.</li>
+<li><strong>QA</strong> prueba que la API responda correctamente en todos los escenarios.</li>
+<li><strong>Datos/analítica</strong> usa la API o la base de datos para sacar métricas.</li>
+</ul>
+<p>La clave está en que todos trabajan sobre el <strong>contrato de la API</strong>. Por eso, en este curso prestaremos mucha atención a que los contratos sean claros, coherentes y estén bien documentados.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Confundir frontend con backend por la tecnología:</strong> JavaScript se usa en ambos lados (con Node). Lo que define el rol es <em>dónde corre</em> y <em>qué responsabilidad tiene</em>, no el lenguaje.</li>
+<li><strong>Poner lógica de negocio en el frontend:</strong> si la validación vive solo en la interfaz, un usuario puede manipularla. El backend debe ser siempre la fuente de verdad.</li>
+<li><strong>Creer que "servidor" siempre es hardware:</strong> la mayoría de las veces, al programar, te refieres al proceso de tu API corriendo en una máquina remota o local.</li>
+<li><strong>Ignorar el contrato de la API:</strong> cambiar una ruta o un formato de respuesta sin avisar rompe a todos los clientes. El backend respeta sus promesas.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> En el trabajo, el backend se piensa desde el punto de vista del <em>cliente de la API</em>: ¿cómo se siente usarla? Una API clara y consistente reduce bugs y reuniones de integración.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca expongas tu base de datos directamente al frontend ni al usuario final. Todo acceso a datos debe pasar por el backend, que aplica autenticación, autorización y validación.</div>
+
+<h2>Mini ejercicio</h2>
+<p>Pongamos en práctica lo aprendido. No necesitas escribir código todavía, solo razonar y escribir.</p>
+<ol>
+<li>Elige una aplicación que uses a diario (puede ser tu banco, una red social o un servicio de streaming).</li>
+<li>Identifica y anota 5 acciones que la app realiza y que requieren del backend (por ejemplo: "iniciar sesión", "guardar mi búsqueda", "enviar un mensaje").</li>
+<li>Para cada acción, escribe una ruta REST plausible que el backend podría exponer. Usa la forma <code>MÉTODO /recurso</code> (ejemplo: <code>POST /login</code>).</li>
+<li>Elige una de esas acciones y describe, con tus palabras, qué lógica de negocio debe ejecutar el backend antes de responder (por ejemplo: verificar contraseña, comprobar saldo, validar que el destinatario existe).</li>
+<li>Escribe en qué estilo de comunicación (REST, GraphQL, WebSockets, serverless) tiene más sentido resolver cada una de las 5 acciones y justifica tu elección en una línea.</li>
+<li>Reflexiona: ¿qué pasaría si la lógica de negocio estuviera en el frontend? Anota un escenario concreto donde eso sería peligroso.</li>
+</ol>
+<p>Cuando termines, tendrás tu primer "análisis de backend" como el que se hace antes de escribir una sola línea de código.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

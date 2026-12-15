@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De pandas a SQL y viceversa - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 6 · SQL y bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>De pandas a SQL y viceversa</h1>
+<p class="lead">En la práctica no elegís entre SQL o pandas: usás los dos en el mismo flujo. Traés datos de la base con una consulta SQL, los convertís en un DataFrame, los transformás con pandas y a veces hasta guardás el resultado en la base. Este módulo te muestra ese puente completo.</p>
+
+<blockquote>
+El puente entre ambos mundos es la consulta SQL: pandas recibe el resultado de una consulta como si fuera una tabla. La pregunta no es "¿SQL o pandas?", sino "¿qué conviene hacer en cada capa?".
+</blockquote>
+
+<h2>sqlite3: la base embebida de Python</h2>
+<p>SQLite viene incluida en Python con el módulo <code>sqlite3</code>: no hay servidor, no hay instalación, es un solo archivo. Perfecta para practicar y para prototipos. La conexión se abre con <code>connect()</code> y las consultas se ejecutan sobre un cursor:</p>
+<pre><code>import sqlite3
+
+con = sqlite3.connect("ventas.db")
+cur = con.cursor()
+
+cur.execute("SELECT vendedor, SUM(monto) FROM ventas GROUP BY vendedor")
+filas = cur.fetchall()
+print(filas)  # [('Ana', 3700), ('Luis', 1400)]
+
+con.close()</code></pre>
+<p><code>fetchall()</code> devuelve una lista de tuplas. Fíjate en que el <code>GROUP BY</code> ya está hecho en SQL: a Python llegan los datos ya resumidos.</p>
+
+<h3>Consultas con parámetros seguros</h3>
+<p>Cuando la consulta depende de un valor variable, nunca lo pegues en el texto del SQL: se lo pasás como parámetro con <code>?</code> y una tupla. El módulo se encarga de escapar comillas y caracteres especiales:</p>
+<pre><code>vendedor_buscado = "Ana"
+cur.execute(
+    "SELECT vendedor, SUM(monto) FROM ventas "
+    "WHERE vendedor = ? GROUP BY vendedor",
+    (vendedor_buscado,)
+)
+print(cur.fetchall())</code></pre>
+<p>El <code>?</code> es el marcador de SQLite; en PostgreSQL el marcador es <code>%s</code>. La consulta queda legible y, sobre todo, inmune a la inyección SQL.</p>
+
+<h2>read_sql: de SQL a DataFrame</h2>
+<p>Con pandas, el salto a DataFrame es directo. <code>pd.read_sql</code> ejecuta la consulta y construye la tabla con encabezados:</p>
+<pre><code>import pandas as pd
+import sqlite3
+
+con = sqlite3.connect("ventas.db")
+
+df = pd.read_sql("""
+    SELECT p.nombre, v.cantidad, v.fecha
+    FROM ventas AS v
+    JOIN productos AS p USING (producto_id)
+    ORDER BY v.fecha
+""", con)
+
+print(df.head())
+con.close()</code></pre>
+<p>El primer argumento es la consulta y el segundo la conexión. Desde ese momento trabajás con <code>df</code> como con cualquier DataFrame: filtros, agrupaciones, gráficos. La consulta completa viaja a la base; pandas solo recibe el resultado.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Usá el parámetro <code>params</code> cuando la consulta tenga valores variables, y nunca concatenes texto en la consulta. <code>pd.read_sql("...", con, params=(cliente_id,))</code> evita errores de comillas y además te protege de inyección SQL.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: armar la consulta con un f-string, como <code>f"SELECT * FROM clientes WHERE email = '{mail}'"</code>. Además de romperse cuando el dato contiene una comilla, abre la puerta a la inyección SQL: si <code>mail</code> viene de un usuario, ese texto se ejecuta como parte de la consulta y puede leer, modificar o borrar datos de tu base. La corrección es usar siempre <code>params</code> en <code>read_sql</code> o en <code>execute</code>; nunca concatenar texto.
+</div>
+
+<h3>La consulta como contrato</h3>
+<p>Hay una práctica que te va a ahorrar horas: la consulta que escribís para <code>read_sql</code> define las columnas exactas del DataFrame. Si la base agrega una columna nueva, tu análisis no se rompe: solo llegará cuando la pidas. Por eso conviene ser explícito en el <code>SELECT</code> y listar las columnas en vez de usar <code>*</code>. El DataFrame resultante es un contrato entre la base y tu análisis: cambia la consulta, y solo entonces cambia el DataFrame.</p>
+
+<h2>to_sql: de DataFrame a base</h2>
+<p>El camino inverso: guardar un DataFrame como tabla. <code>df.to_sql</code> crea la tabla si no existe y carga las filas:</p>
+<pre><code>df_resultado = df.groupby("nombre", as_index=False)["cantidad"].sum()
+
+df_resultado.to_sql(
+    name="resumen_productos",
+    con=con,
+    if_exists="replace",
+    index=False
+)
+
+print(pd.read_sql("SELECT * FROM resumen_productos", con))</code></pre>
+<p>Opciones a conocer:</p>
+<ul>
+<li><code>if_exists="fail"</code>: error si la tabla existe.</li>
+<li><code>if_exists="replace"</code>: borra y recrea la tabla.</li>
+<li><code>if_exists="append"</code>: agrega filas a la tabla existente.</li>
+<li><code>index=False</code>: no guarda el índice como columna extra.</li>
+</ul>
+<p>Una advertencia práctica: <code>replace</code> borra la tabla completa antes de insertar, así que usala solo cuando el contenido sea un snapshot que puedas regenerar. Para cargas acumulativas diarias, lo habitual es <code>append</code> con una columna de fecha que identifique la tanda. Elegir mal entre ambos es un error que se descubre en el data warehouse de la semana siguiente.</p>
+
+<h3>El índice y los tipos al guardar</h3>
+<p>Dos detalles que aparecen recién al leer la tabla de vuelta. <code>index=False</code> evita que el índice de pandas se guarde como columna extra; si lo omitís, la tabla guardada tendrá una columna <code>index</code> que casi nadie quiere. Y los tipos viajan del DataFrame a la base: una columna <code>datetime64</code> se guarda como fecha y un <code>object</code> como texto. Si la base te devuelve algo inesperado, revisá los <code>dtypes</code> antes de escribir.</p>
+
+<h2>SQLAlchemy: conexiones con engine</h2>
+<p>SQLAlchemy es el estándar para conectarse a bases reales (PostgreSQL, MySQL). En vez de un <code>con</code> de sqlite3, se crea un <code>engine</code>, y tanto <code>read_sql</code> como <code>to_sql</code> aceptan ese engine directamente:</p>
+<pre><code>from sqlalchemy import create_engine
+
+# Postgres local: postgresql://usuario:clave@localhost:5432/mi_db
+engine = create_engine("postgresql://ana:secreta@localhost:5432/ventas_db")
+
+df = pd.read_sql("SELECT * FROM clientes WHERE activo = 1", engine)
+df.to_sql("clientes_backup", engine, if_exists="replace", index=False)</code></pre>
+<p>La ventaja del <code>engine</code> es que la misma línea de <code>read_sql</code> funciona sin cambios entre SQLite, Postgres y MySQL: solo cambiás el string de conexión. Es lo que vas a ver en todos los trabajos reales.</p>
+<table>
+<thead>
+<tr><th>Motor</th><th>String de conexión</th></tr>
+</thead>
+<tbody>
+<tr><td>SQLite</td><td><code>sqlite:///ventas.db</code></td></tr>
+<tr><td>PostgreSQL</td><td><code>postgresql://usuario:clave@host:5432/base</code></td></tr>
+<tr><td>MySQL</td><td><code>mysql+pymysql://usuario:clave@host:3306/base</code></td></tr>
+</tbody>
+</table>
+
+<h2>DuckDB: consultar un DataFrame con SQL</h2>
+<p>DuckDB es la vuelta de tuerca moderna: una base de datos analítica embebida que consulta DataFrames directamente con SQL, sin exportarlos. Muy usada en ciencia de datos para análisis en memoria:</p>
+<pre><code>import duckdb
+
+df = pd.DataFrame({
+    "vendedor": ["Ana", "Luis", "Ana"],
+    "monto": [1000, 800, 1500],
+})
+
+resultado = duckdb.sql("""
+    SELECT vendedor, SUM(monto) AS total
+    FROM df
+    GROUP BY vendedor
+""").df()
+
+print(resultado)</code></pre>
+<p>En la consulta, <code>df</code> es el nombre de la variable del DataFrame. DuckDB traduce la consulta y devuelve otro DataFrame con <code>.df()</code>. Es ideal para hacer joins o agregaciones complejas sobre datos que ya tenés cargados, sin conectarte a nada.</p>
+<p>Otra virtud de DuckDB es que lee archivos directamente: un CSV o un Parquet se consulta sin cargarlo antes en pandas. <code>duckdb.sql("SELECT * FROM 'archivo.parquet'")</code> abre el archivo, ejecuta la consulta y te devuelve un DataFrame, con la ventaja de que los archivos grandes se procesan en streaming sin ocupar toda tu memoria.</p>
+
+<h2>¿SQL directo o pandas?</h2>
+<table>
+<thead>
+<tr><th>Caso</th><th>Elegí</th></tr>
+</thead>
+<tbody>
+<tr><td>Base con millones de filas, filtra y resume</td><td>SQL, y traé el resultado con <code>read_sql</code></td></tr>
+<tr><td>Necesitás joins de varias tablas</td><td>SQL (la base está optimizada)</td></tr>
+<tr><td>Transformaciones complejas por fila o texto</td><td>pandas, con los datos ya filtrados</td></tr>
+<tr><td>Datos que llegaron como CSV o JSON</td><td>pandas, o DuckDB sobre el DataFrame</td></tr>
+<tr><td>Querés experimentar rápido sin conexión</td><td>DuckDB o SQLite en memoria</td></tr>
+</tbody>
+</table>
+<p>La regla de oro del equipo de datos: mover lo menos posible. Filtrá, agrupá y uní en la base; lo que viaja a tu memoria debe ser lo que el análisis realmente necesita.</p>
+
+<h2>Ejemplo completo: de la base al análisis</h2>
+<p>Un flujo completo: consultar ventas de los últimos 30 días, analizar en pandas y guardar el resumen de vuelta.</p>
+<pre><code>import sqlite3
+import pandas as pd
+
+con = sqlite3.connect("ventas.db")
+
+df = pd.read_sql("""
+    SELECT v.fecha, v.cantidad, p.precio
+    FROM ventas AS v
+    JOIN productos AS p USING (producto_id)
+    WHERE v.fecha &gt;= date('now', '-30 days')
+""", con)
+
+df["ingreso"] = df["cantidad"] * df["precio"]
+resumen = df.groupby(df["fecha"], as_index=False)["ingreso"].sum()
+
+resumen.to_sql("resumen_ultimos_30_dias", con,
+               if_exists="replace", index=False)
+
+con.close()
+print(resumen.head())</code></pre>
+<p>Notá la división del trabajo: el filtro de fechas y el join ocurren en SQL; el cálculo del ingreso y la suma por día, en pandas. Cada capa hace lo que mejor sabe.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los cuadernos arrancan con read_sql</strong>: la primera celda de casi todo análisis es una consulta documentada que trae los datos ya reducidos.</li>
+<li><strong>Las consultas viven en archivos</strong>: para consultas largas se usa <code>pd.read_sql(open("query.sql").read(), engine)</code>, así el SQL se revisa y versiona por separado.</li>
+<li><strong>to_sql para entregables</strong>: cuando el resultado alimenta un dashboard, se guarda en una tabla o se escribe en CSV con <code>df.to_csv</code>.</li>
+<li><strong>Cerrar conexiones</strong>: la práctica es usar <code>with</code> o <code>try/finally</code> para no dejar conexiones abiertas en servidores compartidos.</li>
+<li><strong>DuckDB crece en los equipos</strong>: cada vez más se usa para hacer SQL sobre DataFrames y evitar pasos de exportación/importación.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una base SQLite en memoria con <code>sqlite3.connect(":memory:")</code> y una tabla <code>ventas</code>.</li>
+<li>Cargá esa tabla a un DataFrame con <code>pd.read_sql</code>.</li>
+<li>Agrupá en pandas con <code>groupby</code> y guardá el resultado con <code>to_sql</code>.</li>
+<li>Leé la tabla guardada de vuelta con <code>read_sql</code> y mostrala.</li>
+<li>Repetí el ejercicio 2 usando DuckDB sobre un DataFrame y compará la sintaxis.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés moverte entre SQL y pandas en ambos sentidos: la habilidad más pedida en las vacantes de datos.</p>
+<p class="lesson-end">Siguiente lección: NoSQL y otros tipos de almacenes de datos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

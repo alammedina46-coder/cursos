@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comprehensions, generadores y lambdas - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>Comprehensions, generadores y lambdas</h1>
+<p class="lead">En análisis de datos pasás todo el día transformando colecciones: filtrar ventas de un mes, quedarte con los montos mayores a un umbral, convertir un conjunto de valores. Python tiene tres herramientas que hacen esas transformaciones en una sola línea y sin bucles visibles. Quien las domina escribe la mitad de código y el doble de claro.</p>
+
+<blockquote>
+Una list comprehension no es un atajo "bonito": es la forma idiomática de transformar una colección en otra. Si en tu código aparece <code>for</code> solo para construir una lista, casi seguro hay una comprehension que lo expresa mejor.
+</blockquote>
+
+<h2>List comprehensions</h2>
+<p>Una list comprehension crea una lista nueva a partir de otra, con sintaxis <code>[expresión for elemento in iterable]</code>. Compará el mismo filtro en dos estilos:</p>
+<pre><code>ventas = [1200, 800, 1500, 400, 950]
+
+# estilo bucle clásico
+altas = []
+for v in ventas:
+    if v &gt;= 1000:
+        altas.append(v)
+
+# list comprehension equivalente
+altas = [v for v in ventas if v &gt;= 1000]
+print(altas)               # [1200, 1500]
+
+dobles = [v * 2 for v in ventas]
+print(dobles[:3])          # [2400, 1600, 3000]</code></pre>
+<p>El patrón es <code>[qué_guardar for qué_elemento in dónde]</code> con un <code>if</code> opcional al final como filtro. Leerlo en voz alta suena casi como español: "guardo v para cada v en ventas si v es mayor o igual a 1000".</p>
+
+<h3>Condicionales dentro de la expresión</h3>
+<p>Además del <code>if</code> final (filtro), la expresión puede llevar un <code>if/else</code> para elegir qué guardar. Cambiá el <code>if</code> de lugar y el significado cambia por completo:</p>
+<pre><code>numeros = [1, 2, 3, 4, 5]
+
+# filtro: solo guarda los pares
+print([n for n in numeros if n % 2 == 0])               # [2, 4]
+
+# expresión condicional: guarda un valor u otro para todos
+print([n * 2 if n % 2 == 0 else n for n in numeros])    # [1, 4, 3, 8, 5]
+
+# ambos a la vez: transformar y filtrar
+print([n * 10 if n &lt; 3 else n for n in numeros if n != 4])   # [10, 20, 3, 5]</code></pre>
+<p>El <code>if</code> al final filtra; el <code>if/else</code> dentro de la expresión transforma. Confundirlos es un clásico: ponés <code>else</code> donde debería ir un filtro y la lista sale con todos los elementos, no solo con los que cumplen.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La comprehension genera una lista completa en memoria de una vez. Para un millón de filas, eso puede pesar decenas de megabytes. Cuando el resultado es enorme o solo vas a recorrerlo una vez, conviene un generador (lo vemos en esta misma lección).
+</div>
+
+<h2>Dict y set comprehensions</h2>
+<p>La misma sintaxis funciona con llaves para construir diccionarios y sets:</p>
+<pre><code>nombres = ["ana", "luis", "carla"]
+
+longitudes = {nombre: len(nombre) for nombre in nombres}
+print(longitudes)          # {'ana': 3, 'luis': 4, 'carla': 5}
+
+precios = [99.9, 150.0, 80.5]
+precios_enteros = {int(p) for p in precios}
+print(precios_enteros)     # {99, 80, 150}
+
+marcas = ["nike", "adidas", "nike", "puma"]
+marcas_unicas = {m for m in marcas}
+print(marcas_unicas)       # {'puma', 'nike', 'adidas'}</code></pre>
+<p>La dict comprehension toma dos expresiones (clave y valor) separadas por dos puntos. La set comprehension es igual que la de lista pero con llaves, y por eso ya trae la garantía de unicidad del set.</p>
+
+<table>
+<thead>
+<tr><th>Bucle clásico</th><th>Comprehension equivalente</th></tr>
+</thead>
+<tbody>
+<tr><td><code>nuevos = []; for x in datos: nuevos.append(x*2)</code></td><td><code>[x*2 for x in datos]</code></td></tr>
+<tr><td><code>for x in datos: if x &gt; 5: nuevos.append(x)</code></td><td><code>[x for x in datos if x &gt; 5]</code></td></tr>
+<tr><td><code>d = {}; for x in datos: d[x] = len(x)</code></td><td><code>{x: len(x) for x in datos}</code></td></tr>
+<tr><td><code>vistos = set(); for x in datos: vistos.add(x)</code></td><td><code>{x for x in datos}</code></td></tr>
+</tbody>
+</table>
+<p>La tabla muestra la traducción directa: cada vez que un bucle solo sirve para construir una colección, la comprehension lo reemplaza sin pérdida de claridad.</p>
+
+<h2>Generadores y yield</h2>
+<p>Un generador produce valores uno por uno, bajo demanda, sin guardarlos todos en memoria. Se escribe como una función con <code>yield</code> en vez de <code>return</code>, o como una comprehension entre paréntesis:</p>
+<pre><code>def leer_en_tandas(archivo):
+    with open(archivo, encoding="utf-8") as f:
+        for linea in f:
+            yield linea.strip()
+
+# generador con comprensión (parentesis, no corchetes)
+montos = (m for m in range(1000000) if m % 2 == 0)
+
+print(next(montos))        # 0
+print(next(montos))        # 2</code></pre>
+<p>Con <code>next()</code> pedís el valor siguiente y el generador recién ahí calcula. Entre llamadas, el estado queda pausado. Eso hace que procesar un archivo de 10 GB sea posible: nunca cargás más que una línea a la vez.</p>
+
+<h3>Comparación de memoria</h3>
+<p>La diferencia práctica entre lista y generador se mide en memoria. Veámoslo con datos simulados:</p>
+<pre><code>import sys
+
+lista = [x * 2 for x in range(1_000_000)]
+generador = (x * 2 for x in range(1_000_000))
+
+print(sys.getsizeof(lista))       # 8448728 bytes (aprox, 8 MB)
+print(sys.getsizeof(generador))   # 104 bytes (el objeto, no sus datos)
+
+print(sum(lista))                 # 999999000000
+print(sum(generador))             # 999999000000 (mismo resultado)</code></pre>
+<p>Ambos producen el mismo resultado, pero el generador ocupa 104 bytes porque nunca materializa la colección. La contra: un generador se recorre una sola vez; después queda agotado. Si necesitás reusar los datos, guardalos en lista.</p>
+
+<h2>Funciones lambda</h2>
+<p>Una lambda es una función anónima de una sola expresión. No tiene <code>return</code> explícito: la expresión es el valor. Brilla al pasarla como argumento a funciones como <code>sorted</code> o <code>map</code>:</p>
+<pre><code>clientes = [
+    {"nombre": "Ana", "gasto": 1500},
+    {"nombre": "Luis", "gasto": 300},
+    {"nombre": "Carla", "gasto": 900},
+]
+
+ordenados = sorted(clientes, key=lambda c: c["gasto"], reverse=True)
+print([c["nombre"] for c in ordenados])   # ['Ana', 'Carla', 'Luis']
+
+cuadrados = list(map(lambda x: pow(x, 2), [1, 2, 3, 4]))
+print(cuadrados)                          # [1, 4, 9, 16]</code></pre>
+<p>El caso estrella es <code>key=</code> en ordenamientos: en vez de escribir una función con <code>def</code> solo para decir "ordená por el gasto", una lambda lo expresa en el mismo lugar donde se usa.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Lambda para lógica de una línea; <code>def</code> para lógica que se repite o es larga. En la lección 01-06 vas a ver que las lambdas también se usan con pandas: <code>df["col"].apply(lambda x: x * 2)</code> transforma una columna completa.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: escribir comprehensions con lógica de varias líneas y efectos secundarios (<code>print</code> adentro, modificar un diccionario externo) o anidadas tres niveles. Se vuelven ilegibles e imposibles de testear. La corrección: si la lógica supera una expresión simple, usá un bucle o extraé una función con nombre. La comprehension gana cuando es corta y legible, no cuando es ingeniosa.
+</div>
+
+<h2>Cuándo usar cada una</h2>
+<p>Tener cuatro herramientas no significa usarlas todas a la vez. La elección depende del tamaño y del uso:</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Usala cuando…</th><th>Evitala cuando…</th></tr>
+</thead>
+<tbody>
+<tr><td>List comprehension</td><td>Necesitás la lista completa y reutilizable</td><td>La colección es gigante</td></tr>
+<tr><td>Generador</td><td>Procesás streams o archivos grandes</td><td>Necesitás acceder varias veces o por índice</td></tr>
+<tr><td>Dict/set comp.</td><td>Construís índices o sets de únicos</td><td>Hay lógica compleja con efectos secundarios</td></tr>
+<tr><td>Lambda</td><td>Función corta pasada a sorted/map/filter</td><td>La lógica supera una línea</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: reporte de ventas en una sola pasada</h2>
+<p>Un flujo completo: filtrar ventas válidas, duplicarlas con impuesto, resumir por categoría y ordenar el ranking. Todo con comprehensions y una lambda:</p>
+<pre><code>ventas = [
+    {"categoria": "electronica", "monto": 1200},
+    {"categoria": "ropa", "monto": 450},
+    {"categoria": "electronica", "monto": 800},
+    {"categoria": "libros", "monto": 120},
+    {"categoria": "libros", "monto": 90},
+]
+
+# solo montos mayores a 100, con 21% de impuesto aplicado
+netos = [v["monto"] * 1.21 for v in ventas if v["monto"] &gt;= 100]
+print(netos)   # [1452.0, 968.0, 145.2]
+
+# total por categoria (dict comprehension + suma)
+totales = {c: sum(v["monto"] for v in ventas if v["categoria"] == c)
+           for c in {v["categoria"] for v in ventas}}
+print(totales)   # {'ropa': 450, 'libros': 210, 'electronica': 2000}
+
+# ranking por total
+ranking = sorted(totales.items(), key=lambda item: item[1], reverse=True)
+print(ranking)   # [('electronica', 2000), ('ropa', 450), ('libros', 210)]</code></pre>
+<p>Fijate cómo cada transformación es una expresión autónoma. El código es corto, pero cada línea hace exactamente una cosa, lo que lo hace fácil de leer y de testear.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Estas herramientas son parte del estilo de código que espera un equipo de datos:</p>
+<ul>
+<li><strong>En ETL</strong>: las list comprehensions filtran filas inválidas antes de escribir el DataFrame; los generadores leen archivos de log de gigabytes línea por línea.</li>
+<li><strong>En agregaciones</strong>: las dict comprehensions arman resúmenes por categoría en una línea, el equivalente manual de un <code>groupby</code> (que verás en pandas).</li>
+<li><strong>En presentaciones</strong>: <code>sorted(..., key=lambda ...)</code> ordena rankings y top-N de métricas en reportes ejecutivos.</li>
+<li><strong>En memoria</strong>: en producción con datos grandes, un generador evita que un job muera por out-of-memory. Es una decisión de infraestructura disfrazada de sintaxis.</li>
+</ul>
+<p>En una entrevista o un review, estas construcciones demuestran que escribís Python "con acento nativo" y no como traducción de otro lenguaje. Es de las primeras señales de seniority que nota un equipo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Con <code>numeros = range(1, 101)</code>, creá una lista de los cuadrados de los pares con una comprehension.</li>
+<li>Construí un diccionario que asocie cada palabra de <code>"ciencia datos python"</code> con su cantidad de letras.</li>
+<li>Creá un generador con paréntesis para los números del 1 al 1000 divisibles por 7 y tomá los primeros 5 con <code>next()</code>.</li>
+<li>Ordená una lista de tuplas <code>[("ana", 30), ("luis", 25)]</code> por el segundo elemento usando <code>key=lambda</code>.</li>
+<li>Compará con <code>sys.getsizeof</code> el tamaño de una lista de un millón de elementos contra su generador equivalente.</li>
+</ol>
+<p>Si completaste los 5 pasos, transformás colecciones con comprehensions, generás bajo demanda y ordenás con lambdas: el estilo moderno de Python para datos.</p>
+<p class="lesson-end">Escribir transformaciones en una línea no es minimalismo decorativo: es el idioma que usa la comunidad, y el que te permite resolver más rápido exactamente lo mismo que haría un loop de diez líneas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

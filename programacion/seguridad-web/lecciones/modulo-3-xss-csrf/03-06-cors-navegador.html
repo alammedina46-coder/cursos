@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORS y restricciones del navegador - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 3 · XSS y CSRF</span>
+</header>
+<main class="lesson-content">
+<h1>CORS y restricciones del navegador</h1>
+<p class="lead">El navegador aplica la Same-Origin Policy: una página de <code>a.com</code> no puede leer la respuesta de <code>b.com</code> salvo que el servidor de <code>b.com</code> se lo permita. El CORS (Cross-Origin Resource Sharing) es ese permiso, expresado en headers. Mal configurado, convierte una regla de seguridad en una puerta abierta: un <code>Access-Control-Allow-Origin: *</code> bien puesto puede dejar que cualquier sitio lea las respuestas de tu API.</p>
+
+<blockquote>
+La confusión típica: "CORS es una defensa". No. CORS es un mecanismo de cooperación: el servidor decide a quién le presta sus respuestas. La seguridad es la configuración por defecto (bloquear todo) y el peligro es relajarla de más. Auditar CORS es leer esos headers y preguntarse: ¿a quién le estoy prestando exactamente mis datos?
+</blockquote>
+
+<h2>Same-Origin Policy vs CORS</h2>
+<p>Un origen es la combinación de esquema, host y puerto: <code>http://127.0.0.1:8080</code> y <code>http://127.0.0.1:5000</code> son orígenes distintos (cambia el puerto). La Same-Origin Policy es la regla por defecto del navegador: el JavaScript de una página solo puede leer respuestas de su mismo origen. El CORS es la excepción que el servidor otorga con headers:</p>
+<table>
+<thead>
+<tr><th>Acción</th><th>Same-Origin Policy</th><th>Con CORS permitido</th></tr>
+</thead>
+<tbody>
+<tr><td>Hacer la petición</td><td>Permitida</td><td>Permitida</td></tr>
+<tr><td>Enviar credenciales</td><td>Depende</td><td>Solo si el servidor lo declara</td></tr>
+<tr><td>Leer la respuesta</td><td>Bloqueada</td><td>Permitida según los headers</td></tr>
+</tbody>
+</table>
+<p>La parte clave: la petición cross-origin se envía igual, pero el navegador oculta la respuesta al JavaScript salvo que el servidor mande el header <code>Access-Control-Allow-Origin</code> con el origen del que pidió. El bloqueo no es del servidor: es del navegador, que deja de entregar el dato.</p>
+
+<h3>Peticiones simples y preflight</h3>
+<p>Algunas peticiones son "simples" (GET, POST con content-type de formulario) y se envían directo. Las demás —métodos como PUT, DELETE, o content-type JSON— disparan un <strong>preflight</strong>: el navegador manda primero un OPTIONS preguntando si el método y los headers están permitidos, y solo si la respuesta lo autoriza, envía la petición real:</p>
+<pre><code>OPTIONS /api/transferir HTTP/1.1
+Origin: http://evil.com
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: content-type</code></pre>
+<p>El servidor responde qué origina, qué métodos y qué headers permite. Si el preflight no lo autoriza, la petición real ni siquiera sale.</p>
+
+<h2>Configuraciones peligrosas de CORS</h2>
+<p>El riesgo está en relajar los headers. Las configuraciones que aparecen en los informes de auditoría:</p>
+<table>
+<thead>
+<tr><th>Configuración</th><th>Qué permite</th><th>Por qué es peligrosa</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Access-Control-Allow-Origin: *</code></td><td>Cualquier origen lee la respuesta</td><td>Cualquier sitio puede robar datos públicos de la API</td></tr>
+<tr><td><code>ACL-Origin</code> = reflejo del Origin</td><td>El origen que mandes, devuelto</td><td>Permite a cualquier origen, incluidos los del atacante</td></tr>
+<tr><td><code>ACL-Credentials: true</code> con <code>*</code></td><td>Cookies cross-origin con origen cualquiera</td><td>El atacante puede leer datos de sesión: el peor caso</td></tr>
+<tr><td>Orígenes como <code>https://dominio.com.evil.com</code></td><td>Validación por prefijo mal hecha</td><td>Se evade con un subdominio bajo control</td></tr>
+</tbody>
+</table>
+
+<h3>El patrón maldito: reflejar el Origin</h3>
+<p>La configuración más común y más explotada es reflejar el header <code>Origin</code> del cliente en el <code>Access-Control-Allow-Origin</code> de la respuesta, "para que funcione con cualquier frontend". El atacante manda su origen y el servidor se lo devuelve como permitido, así que su página puede leer las respuestas. Sumado a <code>ACL-Credentials: true</code>, el atacante manda la petición con las cookies de la víctima y lee el resultado:</p>
+<pre><code>GET /api/perfil HTTP/1.1
+Origin: http://evil.com
+Cookie: sid=abc123
+
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://evil.com
+Access-Control-Allow-Credentials: true</code></pre>
+<p>El navegador entrega la respuesta al JavaScript de <code>evil.com</code> porque el servidor la "autorizó". Ese es el escenario de robo de datos por CORS: cookies incluidas y respuesta legible.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Hay que distinguir dos problemas: si la respuesta no contiene datos sensibles y no usa credenciales, un <code>*</code> expone solo información pública y el riesgo es bajo. El robo real ocurre cuando se combina CORS relajado con cookies de sesión: ahí el atacante lee datos autenticados de cualquier usuario. Auditar CORS es preguntarse siempre qué puede leer un tercero y con qué credenciales.</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es copiar una configuración de CORS de un foro "para que el frontend funcione" sin entenderla: reflejar el Origin sin validarlo, habilitar credenciales junto con <code>*</code>, o poner un prefijo como allowlist. La corrección es una allowlist de orígenes exactos en el servidor: comparar el header Origin contra una lista fija de dominios propios, devolver el origen solo si está en la lista, y nunca habilitar credenciales con un origen reflejado. Si el frontend y la API son del mismo equipo, lo más simple y seguro es servirlos bajo el mismo origen.</div>
+
+<h2>Cómo auditar CORS en la práctica</h2>
+<p>La auditoría de CORS es un procedimiento corto que se hace contra cada endpoint con datos. La lista de pruebas que se ejecutan siempre:</p>
+<ol>
+<li>Enviar <code>Origin: https://evil.com</code> y ver si el header se refleja.</li>
+<li>Enviar <code>Origin: https://banco.com</code> (legítimo) y verificar que se devuelve solo ese.</li>
+<li>Probar un subdominio trucho como <code>https://banco.com.evil.com</code> para detectar validación por prefijo.</li>
+<li>Comprobar si <code>Access-Control-Allow-Credentials</code> acompaña a un origen distinto del propio.</li>
+<li>Revisar si los métodos y headers listados en el preflight son más amplios de lo necesario.</li>
+</ol>
+<p>Cada paso se registra con el Origin enviado y el header devuelto; esa tabla de dos columnas es la evidencia del informe.</p>
+
+<h3>CORS y CSRF: primos que se confunden</h3>
+<p>Son ataques distintos que se mezclan en las entrevistas y en los informes. El CSRF envía una petición cross-site con cookies y el servidor la ejecuta; el CORS mal configurado permite leer la respuesta de una petición cross-site. El CSRF no necesita leer nada (basta con que la acción ocurra), y el CORS relajado no necesita cookies si los datos son públicos. La confusión más grave es creer que "tengo CORS, no me afecta CSRF": son vectores independientes y se mitigan por separado.</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>CSRF</th><th>CORS mal configurado</th></tr>
+</thead>
+<tbody>
+<tr><td>Objetivo</td><td>Que la acción se ejecute</td><td>Que la respuesta se pueda leer</td></tr>
+<tr><td>Credenciales</td><td>Cookies viajan solas</td><td>Cookies si hay Allow-Credentials</td></tr>
+<tr><td>Defensa</td><td>Tokens, SameSite</td><td>Allowlist de orígenes</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: API con CORS mal configurado y su corrección</h2>
+<p>Una API en Flask que expone el perfil del usuario. Primero, la versión con CORS relajado (el anti-patrón del reflejo):</p>
+<pre><code>from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.after_request
+def cors_relajado(resp):
+    origen = request.headers.get("Origin")
+    resp.headers["Access-Control-Allow-Origin"] = origen  # MAL
+    resp.headers["Access-Control-Allow-Credentials"] = "true"
+    return resp
+
+@app.route("/api/perfil")
+def perfil():
+    return {"email": session["email"], "saldo": saldo()}</code></pre>
+<p>La versión segura valida el origen contra una allowlist exacta:</p>
+<pre><code>ALLOWED = {"https://banco.com", "https://app.banco.com"}
+
+@app.after_request
+def cors_seguro(resp):
+    origen = request.headers.get("Origin")
+    if origen in ALLOWED:
+        resp.headers["Access-Control-Allow-Origin"] = origen
+        resp.headers["Access-Control-Allow-Credentials"] = "true"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT"
+    return resp</code></pre>
+<p>La prueba de auditoría se hace con curl, mandando orígenes distintos y mirando si el header se refleja:</p>
+<pre><code>curl -s -H "Origin: https://banco.com" -I http://127.0.0.1:5000/api/perfil
+curl -s -H "Origin: https://evil.com" -I http://127.0.0.1:5000/api/perfil</code></pre>
+<p>Con la primera, el header de CORS aparece con el origen legítimo. Con la segunda, no hay <code>Access-Control-Allow-Origin</code>: el navegador del atacante bloquea la lectura de la respuesta aunque la petición se haya enviado.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En la auditoría</strong>: se envía cada endpoint con orígenes de prueba (legítimo, externo, subdominio trucho) y se registra qué devuelve <code>Access-Control-Allow-Origin</code> y si refleja el input.</li>
+<li><strong>En el desarrollo</strong>: los frontends y las APIs del mismo equipo se sirven bajo un mismo origen o detrás del mismo dominio; el CORS queda solo para integraciones de terceros con contrato escrito.</li>
+<li><strong>En la revisión</strong>: el grep de <code>Access-Control-Allow-Origin</code> con <code>*</code> o con <code>req.headers["origin"]</code> es parte del checklist de pull request.</li>
+<li><strong>En el informe</strong>: un CORS relajado sin credenciales y sin datos sensibles se reporta como de riesgo medio; con credenciales y datos autenticados, como crítico.</li>
+<li><strong>En la revisión</strong>: el grep de <code>Access-Control-Allow-Origin</code> con <code>*</code> o con <code>req.headers["origin"]</code> es parte del checklist de pull request, junto con la regla de no reflejar nunca el header.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá Juice Shop y, con las herramientas de desarrollo, mirá los headers de la API cuando hacés login.</li>
+<li>Con curl, enviá a un endpoint de Juice Shop el header <code>Origin: http://evil.com</code> y observá qué devuelve <code>Access-Control-Allow-Origin</code>.</li>
+<li>Repetí con <code>Origin: https://banco.com</code> y compará si la respuesta cambia.</li>
+<li>En un archivo HTML local, hacé un <code>fetch</code> cross-origin a Juice Shop con <code>credentials: "include"</code> y anotá el error de CORS en la consola.</li>
+<li>Explicá con tus palabras por qué el navegador bloquea la lectura aunque la petición llegue al servidor, y qué header habría permitido leer la respuesta.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés leer una configuración de CORS y distinguir la que expone datos de la que no.</p>
+<p class="lesson-end">Siguiente módulo: el corazón de la autenticación, empezando por el hashing de contraseñas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

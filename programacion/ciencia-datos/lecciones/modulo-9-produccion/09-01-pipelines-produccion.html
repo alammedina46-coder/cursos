@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipelines y versionado de modelos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Pipelines y versionado de modelos</h1>
+<p class="lead">Un modelo que solo vive en un cuaderno Jupyter no aporta valor: aporta el que se ejecuta en producción, con las mismas transformaciones y la misma versión, una y otra vez. En esta lección vas a pasar de notebook a script, a empaquetar todo el flujo en un <code>Pipeline</code> de scikit-learn y a guardar el resultado en un archivo reutilizable con <code>joblib</code>.</p>
+
+<blockquote>
+Un pipeline es una sola pieza de código que junta todas las transformaciones y el modelo final: preprocesar, imputar, escalar y predecir se convierte en un único paso. Así, lo que entrenás es exactamente lo que sirve, sin sorpresas ni pasos que se te olvidaron.
+</blockquote>
+
+<h2>Del notebook al script</h2>
+<p>El cuaderno es ideal para explorar, pero no para automatizar. En producción se usa un <strong>script</strong> (un archivo <code>.py</code>) que se puede ejecutar, testear y programar. La regla de oro es convertir lo que funciona en el cuaderno a funciones con nombres claros: <code>cargar_datos</code>, <code>entrenar</code>, <code>guardar_modelo</code>. El notebook queda como historia viva de la exploración; el script es el que se despliega.</p>
+<table>
+<thead>
+<tr><th>Cuaderno (explorar)</th><th>Script (producir)</th></tr>
+</thead>
+<tbody>
+<tr><td>Pasos sueltos, celdas en orden</td><td>Funciones que se pueden llamar y testear</td></tr>
+<tr><td>Estado mutable, difícil de reproducir</td><td>Mismo input, mismo output, siempre</td></tr>
+<tr><td>Gráficos y narrativa</td><td>Logs y archivos de salida</td></tr>
+</tbody>
+</table>
+
+<h3>Separar entrenar de servir</h3>
+<p>La diferencia más importante entre el cuaderno y el script de producción es que el código queda dividido en dos funciones: una que entrena y guarda, y otra que carga el modelo y predice. Así, el artefacto que se validó es exactamente el que se sirve:</p>
+<table>
+<thead>
+<tr><th>Función</th><th>Qué hace</th><th>Cuándo se ejecuta</th></tr>
+</thead>
+<tbody>
+<tr><td><code>entrenar()</code></td><td>Lee datos, arma el pipeline y lo guarda con joblib</td><td>Cuando hay datos nuevos (retrain)</td></tr>
+<tr><td><code>servir()</code></td><td>Carga el <code>.pkl</code> y devuelve predicciones</td><td>En cada request de la API (próxima lección)</td></tr>
+</tbody>
+</table>
+<p>Si las dos rutinas comparten el mismo objeto <code>Pipeline</code> guardado, no existe la posibilidad de que la imputación o el escalado del entrenamiento difieran de los de producción.</p>
+
+<h2>Pipeline completo: preprocesamiento + modelo</h2>
+<p>Sin pipeline, entrenar y servir el modelo son dos códigos distintos que hay que mantener en sincronía: si el cuaderno imputaba la mediana y el servidor no lo hace, las predicciones salen mal y nadie sabe por qué. Con <code>Pipeline</code>, cada transformación y el modelo final viven juntos en una sola estructura que se guarda y se usa tal cual:</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+import pandas as pd
+
+datos = pd.read_csv("datos_clientes.csv")
+X = datos.drop("churn", axis=1)
+y = datos["churn"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+numericas = ["edad", "saldo", "cantidad_llamadas"]
+preprocesamiento = ColumnTransformer(
+    transformers=[
+        ("num", Pipeline([
+            ("imputar", SimpleImputer(strategy="median")),
+            ("escalar", StandardScaler()),
+        ]), numericas),
+    ]
+)
+
+pipeline = Pipeline([
+    ("preprocesar", preprocesamiento),
+    ("modelo", RandomForestClassifier(n_estimators=200, random_state=42)),
+])
+
+pipeline.fit(X_train, y_train)
+print("Exactitud en test:", pipeline.score(X_test, y_test))</code></pre>
+<p>El pipeline entero se entrena con un solo <code>fit</code> y predice con un solo <code>predict</code>. Nota la ventaja enorme: al servir el modelo, no necesitás volver a escribir el imputador ni el escalador. Viajan dentro del pipeline.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: duplicar las transformaciones a mano. Escribir la imputación y el escalado dentro del cuaderno de entrenamiento y reescribirlos (con otra lógica o en otro orden) en el script de la API. Cuando las columnas no coinciden, el modelo recibe datos que nunca vio y las predicciones salen mal sin que nadie lo note. La corrección es una sola decisión de diseño: todo el preprocesamiento vive en un único <code>Pipeline</code> que se entrena, se guarda con joblib y se carga sin volver a tocar nada.
+</div>
+
+<h2>Guardar el modelo con joblib</h2>
+<p>Para usar el modelo mañana, en otra máquina o en una API, hay que guardarlo en disco. <code>joblib</code> es la librería estándar para esto: es más eficiente que <code>pickle</code> con objetos grandes como scikit-learn, aunque ambos sirven. Dos operaciones: <code>dump</code> (guardar) y <code>load</code> (cargar).</p>
+<pre><code>import joblib
+
+joblib.dump(pipeline, "modelos/modelo_churn_v3.pkl")
+
+modelo_cargado = joblib.load("modelos/modelo_churn_v3.pkl")
+nueva_prediccion = modelo_cargado.predict(X_test.head(3))
+print(nueva_prediccion)</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El archivo guardado solo funciona si las librerías tienen versiones compatibles con las de la máquina donde se entrenó. Guarda también un <code>requirements.txt</code> con las versiones exactas y, mejor todavía, la versión de Python. Un <code>.pkl</code> sin entorno reproducible es un modelo zombie: parece vivo pero no corre en ningún lado.
+</div>
+
+<h2>Versionado: carpetas por versión</h2>
+<p>En un trabajo real no existe "el modelo": existen varias versiones, cada una con su métrica, su fecha y su aprobación. El sistema más simple y más usado es una carpeta por versión con una convención de nombre clara. Un ejemplo de estructura:</p>
+<pre><code>modelos/
+  01_prototipo/
+      modelo_churn_v1.pkl
+      metricas_v1.json
+  02_version_produccion/
+      modelo_churn_v2.pkl
+      metricas_v2.json
+  03_reentrenado/
+      modelo_churn_v3.pkl
+      metricas_v3.json</code></pre>
+<p>Cada versión se acompaña de sus métricas y, si es posible, del script que la generó. Así podés responder la pregunta más común del negocio: "¿cuál modelo está en producción y por qué?".</p>
+
+<h2>MLflow y otras herramientas de registro</h2>
+<p>Cuando el equipo crece y hay cientos de experimentos, las carpetas manuales no alcanzan. Herramientas como <strong>MLflow</strong> (de código abierto) registran automáticamente cada corrida: parámetros, métricas, artefactos y el propio modelo, todo con su versión y su etiqueta (producción, staging, candidato). No hace falta dominarla para empezar, pero saber que existe te ubica cuando el proyecto madura. La idea central es la misma: <strong>todo experimento deja rastro</strong>.</p>
+
+<h3>Del versionado manual al automático</h3>
+<p>Cuando un equipo registra cada corrida con su configuración, su métrica y su artefacto, la pregunta "¿qué cambió entre la v2 y la v3?" se responde mirando el registro, no preguntándole a la persona que entrenó. El salto de las carpetas manuales a una herramienta no cambia el hábito: solo lo hace a escala. Mismo principio, mismo rastro, menos olvidos. Empezá con las carpetas, y cuando el volumen lo pida, pasá el registro a una herramienta.</p>
+
+<h2>Reproducibilidad y retrain</h2>
+<p><strong>Reproducibilidad</strong> significa que otro miembro del equipo puede correr tu código y obtener los mismos números. Para eso necesitás tres cosas: una semilla fija (<code>random_state</code>), un <code>requirements.txt</code> con versiones y el script que entrena. El <strong>retrain</strong> es volver a entrenar el modelo con datos nuevos, porque el mundo cambia: los clientes, el mercado y las tendencias evolucionan, y un modelo congelado pierde calidad con el tiempo.</p>
+<table>
+<thead>
+<tr><th>Señal</th><th>Qué puede estar pasando</th><th>Acción</th></tr>
+</thead>
+<tbody>
+<tr><td>La métrica en datos nuevos baja</td><td>El modelo quedó viejo</td><td>Reentrenar con datos recientes</td></tr>
+<tr><td>El input cambió de distribución</td><td>Cambió la población de clientes</td><td>Revisar las transformaciones</td></tr>
+<tr><td>Los resultados ya no se usan</td><td>El negocio cambió la regla</td><td>Hablar con el negocio antes de tocar nada</td></tr>
+</tbody>
+</table>
+<p>El reentrenamiento no se hace "cuando se pueda": se agenda. Muchos equipos lo programan cada semana o cada mes con los datos nuevos, y comparan la versión nueva contra la actual en un conjunto de validación antes de promoverla.</p>
+
+<h3>Drift conceptual y drift de datos</h3>
+<p><strong>Drift de datos</strong> es cuando las características cambian de distribución (por ejemplo, los clientes ahora tienen más edad promedio). <strong>Drift conceptual</strong> es cuando cambia la propia relación entre características y resultado (lo que era churn ya no lo es, porque el mercado cambió). En ambos casos el modelo viejo se vuelve menos confiable, y por eso los equipos monitorean predicciones y errores en vivo, no solo las métricas de entrenamiento.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un flujo de producción mínimo de punta a punta: cargar, entrenar, guardar y volver a cargar con su métrica registrada.</p>
+<pre><code>import joblib
+import json
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+
+datos = pd.read_csv("datos_clientes.csv")
+X = datos.drop("churn", axis=1)
+y = datos["churn"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=7
+)
+
+modelo = RandomForestClassifier(n_estimators=150, random_state=7)
+modelo.fit(X_train, y_train)
+exactitud = round(modelo.score(X_test, y_test), 4)
+
+joblib.dump(modelo, "modelos/modelo_churn_v3.pkl")
+with open("modelos/metricas_v3.json", "w") as f:
+    json.dump({"exactitud_test": exactitud, "version": "v3"}, f)
+
+cargado = joblib.load("modelos/modelo_churn_v3.pkl")
+print("Predicciones nuevas:", cargado.predict(X_test.head(5)))</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El notebook es borrador</strong>: los equipos piden el script, no las celdas. El código que entra a producción es un <code>.py</code> que corre de punta a punta.</li>
+<li><strong>Las métricas viajan con el modelo</strong>: cada versión guardada incluye su archivo de métricas y su fecha. Sin eso, la versión no se puede aprobar.</li>
+<li><strong>Promoción controlada</strong>: el modelo nuevo se valida contra el actual (A/B o backtest) antes de reemplazarlo. Nunca se cambia "a ver qué pasa".</li>
+<li><strong>Monitoreo</strong>: un modelo desplegado se observa. Si las predicciones dejan de tener sentido, hay un alerta y un plan para reentrenar.</li>
+<li><strong>Todo queda en git</strong>: el script, el <code>requirements.txt</code> y la estructura de versiones se comparten en el repositorio para que el equipo entero reproduzca y revise.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>modelos</code> y dentro una subcarpeta <code>v1</code>.</li>
+<li>Entrena un pipeline simple (imputador + RandomForest) con un dataset de tu elección.</li>
+<li>Guarda el pipeline con <code>joblib.dump</code> en la carpeta <code>modelos/v1</code>.</li>
+<li>Escribe un archivo <code>metricas_v1.json</code> con la exactitud y la fecha.</li>
+<li>Carga el modelo con <code>joblib.load</code> en una sesión nueva y hacé una predicción.</li>
+</ol>
+<p class="lesson-end">Si completaste los 5 pasos, tenés tu primer modelo versionado y reproducible, listo para servir en una API (próxima lección).</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 5 · Caza de amenazas con SIEM - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 5 · Caza de amenazas con SIEM</h1>
+<p class="lead">El SIEM es el cerebro operativo del SOC: junta los logs de toda la infraestructura y permite buscarlos, correlacionarlos y alertar. En este proyecto vas a levantar un SIEM propio (ELK, Wazuh o Splunk Free) en tu laboratorio, ingestar logs reales de tus máquinas y ejecutar una caza de amenazas de principio a fin: una hipótesis, búsquedas, hallazgos y un reporte.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un SIEM funcionando con datos propios, una hipótesis de caza documentada, consultas reales que la prueban o descartan, y un reporte de threat hunting que muestra exactamente cómo trabaja un analista de SOC frente a una sospecha.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Instalar y configurar un SIEM de código abierto en tu laboratorio.</li>
+<li>Conectar tus máquinas para que envíen logs (autenticación, sistema, firewall).</li>
+<li>Definir una hipótesis de amenaza concreta y medible.</li>
+<li>Ejecutar búsquedas en los logs para confirmarla o descartarla.</li>
+<li>Documentar el proceso en un reporte de threat hunting.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>El SIEM corre en una VM o contenedor de tu laboratorio (por ejemplo, Elastic Stack / ELK con Filebeat, o Wazuh). Las máquinas del laboratorio (Kali, el servidor Linux, la VM Windows de prueba) envían sus logs al SIEM. Todo con tráfico interno de la red del laboratorio.</p>
+<div class="callout danger">
+<strong class="tag">Seguridad</strong>
+Este proyecto ingesta únicamente logs de tus propias máquinas. Recibir o buscar logs de sistemas ajenos sin autorización viola la privacidad y las leyes de acceso. Un analista de SOC legítimo opera dentro del alcance autorizado de su organización: tu laboratorio es tu organización de práctica.
+</div>
+
+<h2>Etapa 1 · Levantar el SIEM y conectar fuentes</h2>
+<p>Instalá el SIEM (Wazuh es la opción más didáctica porque incluye agente y alertas; ELK da más control de consultas). Después conectá al menos dos fuentes de logs:</p>
+<pre><code># En la VM del SIEM: instalar el stack (ejemplo con Wazuh)
+curl -s https://packages.wazuh.com/4.x/wazuh-install.sh | bash
+sudo /var/ossec/bin/wazuh-control status   # verificar servicios
+
+# En cada máquina del laboratorio: instalar el agente
+curl -s https://packages.wazuh.com/4.x/wazuh-install.sh | bash
+sudo /var/ossec/bin/agent-auth -m IP_SIEM -A nombre_agente
+sudo systemctl enable --now wazuh-agent</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Antes de cazar, validá que los logs llegan: en la consola del SIEM deberías ver eventos de tus agentes (inicios de sesión, cambios de configuración). Sin ingesta verificada, cualquier búsqueda devuelve cero y no sabés si es que no hay amenaza o que no hay logs.
+</div>
+
+<h2>Etapa 2 · Definir la hipótesis de caza</h2>
+<p>La caza de amenazas (threat hunting) empieza siempre con una hipótesis: una sospecha concreta que puedas confirmar o descartar con datos. Ejemplos profesionales y medibles:</p>
+<table>
+<thead>
+<tr><th>Hipótesis</th><th>Dato que la confirmaría</th><th>Búsqueda</th></tr>
+</thead>
+<tbody>
+<tr><td>Cuenta comprometida intentando muchos logins</td><td>Múltiples fallos seguidos de éxito en una cuenta</td><td>Logs de autenticación por usuario</td></tr>
+<tr><td>Movimiento lateral mediante SSH entre hosts</td><td>Conexiones SSH nuevas entre máquinas del lab</td><td>Eventos sshd por par de IPs</td></tr>
+<tr><td>Persistencia agregada a cron</td><td>Edición de /etc/crontab fuera de horario</td><td>Eventos de cambio de archivo</td></tr>
+<tr><td>Escaneo interno desde un host</td><td>Muchas conexiones fallidas a distintos puertos</td><td>Eventos de red por IP origen</td></tr>
+</tbody>
+</table>
+<p>Elegí una hipótesis y escribila como frase verificable: no "hay malware en la red", sino "el host X está intentando muchos inicios de sesión a otros hosts, lo que sugiere movimiento lateral".</p>
+
+<h2>Etapa 3 · Ejecutar las búsquedas</h2>
+<p>Con la hipótesis definida, buscás en el SIEM. Las consultas se escriben en el lenguaje del motor (KQL en Elastic, SPL en Splunk, SQL para Wazuh). Un ejemplo con Elastic:</p>
+<pre><code># Buscar intentos de autenticación SSH por host y resultado
+filebeat-* AND event.category:"authentication"
+| stats count by source.ip, user.name, result
+| sort count desc
+
+# Filtrar por una cuenta puntual y mirar la secuencia
+filebeat-* AND user.name:"root"
+| sort @timestamp
+
+# Ver conexiones salientes sospechosas de un host
+filebeat-* AND source.ip:"192.168.56.101" AND destination.port:22
+| stats count by destination.ip</code></pre>
+<h3>Confirmar o descartar con evidencia</h3>
+<p>Una caza profesional termina con una conclusión, no con "mirá lo que encontré". Si la hipótesis se confirma, reportás el patrón con las consultas y los eventos. Si se descarta, documentás que no hay evidencia y cerraste la hipótesis. Ambas conclusiones valen: cazar también es descartar con datos.</p>
+
+<h2>Etapa 4 · Simular la amenaza en tu laboratorio</h2>
+<p>Para que la caza tenga datos reales que analizar, generá la actividad sospechosa en tus propias máquinas antes de buscar: por ejemplo, intentos de login fallidos a propósito contra el servidor del laboratorio.</p>
+<pre><code># Desde Kali, simular fuerza bruta (¡solo contra tu propio servidor!)
+for i in $(seq 1 30); do
+  ssh -o ConnectTimeout=2 -o StrictHostKeyChecking=no \
+    usuario$i@192.168.56.102 2>/dev/null || true
+done
+
+# Ahora buscar el patrón en el SIEM
+filebeat-* AND event.category:"authentication" AND result:"failure"
+| stats count by source.ip, user.name | sort count desc</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La simulación de fuerza bruta, phishing o malware se hace solo dentro de tu laboratorio y contra tus propias máquinas. Repetir la misma técnica contra un sistema ajeno (aunque sea de prueba de otra persona) es un ataque, no una práctica. Mantené el hábito: laboratorio propio o plataforma autorizada, siempre.
+</div>
+
+<h2>Etapa 5 · Reporte de threat hunting</h2>
+<p>El entregable es el reporte que documenta el ciclo completo de la caza:</p>
+<pre><code># Reporte de caza de amenazas: autenticación SSH anómala
+
+## Hipótesis
+Un host del laboratorio intenta múltiples inicios de sesión SSH a otros
+hosts, lo que sugiere fuerza bruta o movimiento lateral.
+
+## Fuentes consultadas
+- Logs de autenticación de los agentes (Filebeat / Wazuh).
+- Período: (fecha y hora del ejercicio).
+
+## Búsquedas ejecutadas
+1. Conteo de fallos por IP y usuario (consulta incluida).
+2. Secuencia de eventos de una cuenta puntual.
+
+## Resultado
+- IP origen: 192.168.56.101, 30 fallos en 2 minutos contra 1 host.
+- Sin éxito posterior: la hipótesis se confirmó como fuerza bruta
+  fallida (simulada por nosotros).
+
+## Conclusión
+- La simulación generó el patrón esperado y las consultas lo detectan.
+- Control recomendado: bloquear IP tras N fallos + MFA + fail2ban.
+
+## Mejora del SIEM
+- Crear una regla de correlación que alerte ante >10 fallos en 2 min.</code></pre>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>Repositorio <code>siem-threat-hunting</code> con reporte, consultas y evidencias.</li>
+<li>El reporte <code>reportes/reporte-caza.md</code> con hipótesis y conclusión.</li>
+<li>Las consultas en <code>consultas/</code> listas para replicar.</li>
+<li>Captura de la consola del SIEM mostrando la ingesta y la búsqueda.</li>
+<li>README que explica arquitectura, agentes y cómo se replica.</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>Para un puesto de SOC, la pregunta clave es "¿cómo investigarías un alerta?". Tu respuesta recorre este proyecto: definís la hipótesis, buscás en el SIEM por fuente y usuario, mirás la secuencia de eventos y llegás a una conclusión con evidencia. El detalle de que "descartar también es cazar" y de que cerrás con una regla de correlación nueva es lo que te diferencia del que solo sabe abrir el SIEM.</p>
+
+<h3>Criterios de aceptación</h3>
+<p>El proyecto se cierra cuando se cumplen los criterios de la caza profesional:</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Evidencia requerida</th></tr>
+</thead>
+<tbody>
+<tr><td>Ingesta verificada</td><td>Eventos de los agentes visibles en la consola</td></tr>
+<tr><td>Hipótesis escrita</td><td>Hipótesis medible documentada en el reporte</td></tr>
+<tr><td>Búsquedas ejecutadas</td><td>Consultas que confirman o descartan la hipótesis</td></tr>
+<tr><td>Conclusión cerrada</td><td>Reporte con resultado, recomendación y mejora del SIEM</td></tr>
+</tbody>
+</table>
+
+<h2>Verificación</h2>
+<pre><code># En la consola del SIEM
+# - El dashboard de eventos muestra eventos de los agentes del laboratorio.
+# - La búsqueda de fallos de autenticación devuelve los 30 simulados.
+# - El reporte cierra con hipótesis, resultado y recomendación.
+
+# Desde la terminal del SIEM
+curl -s http://localhost:9200/_cat/indices?v | head    # ELK: índices OK
+sudo /var/ossec/bin/wazuh-control status              # Wazuh: agentes activos
+# - La regla de correlación propuesta quedó documentada (aunque no activada).</code></pre>
+<ul>
+<li>Los agentes del laboratorio envían logs y se ven en la consola.</li>
+<li>La búsqueda confirma o descarta la hipótesis con datos.</li>
+<li>El reporte documenta el ciclo completo de caza.</li>
+<li>Todo el tráfico y la simulación ocurrieron en la red del laboratorio.</li>
+</ul>
+
+<p class="lesson-end">Siguiente proyecto: Simulación de respuesta a incidentes.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

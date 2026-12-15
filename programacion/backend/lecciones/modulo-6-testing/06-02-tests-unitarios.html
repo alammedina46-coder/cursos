@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests unitarios con Vitest - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+<h1>Tests unitarios con Vitest</h1>
+<p class="lead">Un test unitario comprueba una unidad de código (una función, un módulo) de forma aislada y repetible. Tener tests es uno de los mayores diferenciadores en tu portafolio: demuestra que tu código no solo funciona, sino que está diseñado para verificarse. Aquí usarás Vitest, el corredor de tests moderno del ecosistema JavaScript.</p>
+
+<h2>Qué es un test unitario y por qué importa para tu portafolio</h2>
+<p>Un test unitario:</p>
+<ul>
+<li>Verifica <strong>una sola unidad</strong>: una función, una clase, una regla de negocio.</li>
+<li>No toca la base de datos, la red ni el filesystem (o los aísla con mocks).</li>
+<li>Se ejecuta en milisegundos y miles de veces, detectando regresiones cuando cambias código.</li>
+<li>Sirve como <strong>documentación viva</strong>: muestra cómo se usa y qué se espera de cada función.</li>
+</ul>
+<p>Para tu portafolio:</p>
+<ul>
+<li>Los reclutadores técnicos buscan tests como señal de profesionalismo.</li>
+<li>Te permite refactorizar con miedo: si algo se rompe, los tests te avisan.</li>
+<li>Es una skill pagada: "escribir tests" aparece en casi todas las ofertas de backend.</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — Test unitario: prueba automatizada que aísla una función o módulo y verifica que produce el resultado esperado ante entradas determinadas.
+</blockquote>
+
+<h2>Instalar Vitest</h2>
+<pre><code>npm install -D vitest</code></pre>
+<p>Agrega el script en <code>package.json</code>:</p>
+<pre><code>"scripts": {
+  "test": "vitest run",
+  "test:watch": "vitest"
+}</code></pre>
+<ul>
+<li><code>npm test</code>: ejecuta todos los tests una vez y termina (para CI).</li>
+<li><code>npm run test:watch</code>: corre en modo vigía, re-ejecutando al guardar (para desarrollo).</li>
+</ul>
+
+<h2>describe, it y expect</h2>
+<p>La estructura base de un test con Vitest:</p>
+<pre><code>// tests/suma.test.js
+import { describe, it, expect } from "vitest";
+import { sumar } from "../src/suma.js";
+
+// describe agrupa tests de un mismo tema
+describe("sumar", () =&gt; {
+  // it define un test individual con su nombre descriptivo
+  it("suma dos números positivos", () =&gt; {
+    expect(sumar(2, 3)).toBe(5);
+  });
+
+  it("suma números negativos correctamente", () =&gt; {
+    expect(sumar(-1, -1)).toBe(-2);
+  });
+});</code></pre>
+<ul>
+<li><code>describe</code>: agrupa casos de una misma función o módulo.</li>
+<li><code>it</code> (o <code>test</code>): cada prueba individual, con un nombre que dice qué verifica.</li>
+<li><code>expect</code>: el valor real que se contrasta con un matcher.</li>
+</ul>
+
+<h2>Matchers comunes</h2>
+<pre><code>import { describe, it, expect } from "vitest";
+
+// toBe: comparación estricta (primitivos)
+expect(1 + 1).toBe(2);
+
+// toEqual: comparación profunda de objetos y arreglos
+expect({ nombre: "Ana", edad: 30 }).toEqual({ nombre: "Ana", edad: 30 });
+expect([1, 2, 3]).toEqual([1, 2, 3]);
+
+// toBeTruthy / toBeFalsy
+expect("hola").toBeTruthy();
+expect(0).toBeFalsy();
+
+// toBeNull / toBeDefined / toBeUndefined
+expect(null).toBeNull();
+expect(undefined).toBeUndefined();
+
+// toContain: elementos dentro de arreglos o strings
+expect([1, 2, 3]).toContain(2);
+expect("hola mundo").toContain("mundo");
+
+// toThrow: verifica que una función lanza un error
+function dividir(a, b) {
+  if (b === 0) throw new Error("No se puede dividir por cero");
+  return a / b;
+}
+expect(() =&gt; dividir(4, 0)).toThrow("No se puede dividir por cero");
+expect(() =&gt; dividir(4, 0)).toThrow(Error);</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Usa <code>toBe</code> para números, strings y booleanos (comparación por valor directo) y <code>toEqual</code> para objetos y arreglos (comparación profunda). Confundirlos es el error más común al empezar: <code>toBe</code> con un objeto compararía referencias, no contenido.
+</div>
+
+<h2>Tests de funciones de negocio</h2>
+<p>La lógica de negocio es el mejor candidato para tests unitarios. Veamos un carrito de compras:</p>
+<pre><code>// src/carrito.js
+// Reglas de negocio: total del carrito, descuento y envío
+export function calcularTotal(items) {
+  const subtotal = items.reduce((acc, item) =&gt; acc + item.precio * item.cantidad, 0);
+  const descuento = subtotal &gt; 1000 ? subtotal * 0.1 : 0;
+  const envio = subtotal - descuento &gt; 0 &amp;&amp; subtotal &lt; 500 ? 99 : 0;
+  return {
+    subtotal: redondear(subtotal),
+    descuento: redondear(descuento),
+    envio,
+    total: redondear(subtotal - descuento + envio),
+  };
+}
+
+function redondear(valor) {
+  return Math.round(valor * 100) / 100;
+}</code></pre>
+<p>Los tests cubren cada regla y sus casos límite:</p>
+<pre><code>// tests/carrito.test.js
+import { describe, it, expect } from "vitest";
+import { calcularTotal } from "../src/carrito.js";
+
+describe("calcularTotal", () =&gt; {
+  it("calcula el subtotal de varios productos", () =&gt; {
+    const items = [
+      { nombre: "Teclado", precio: 200, cantidad: 2 },
+      { nombre: "Mouse", precio: 150, cantidad: 1 },
+    ];
+    expect(calcularTotal(items).subtotal).toBe(550);
+  });
+
+  it("aplica 10% de descuento cuando el subtotal supera 1000", () =&gt; {
+    const items = [{ nombre: "Monitor", precio: 1200, cantidad: 1 }];
+    const resultado = calcularTotal(items);
+    expect(resultado.descuento).toBe(120);
+    expect(resultado.total).toBe(1080);
+  });
+
+  it("no aplica descuento cuando el subtotal es 1000 o menos", () =&gt; {
+    const items = [{ nombre: "Libro", precio: 900, cantidad: 1 }];
+    expect(calcularTotal(items).descuento).toBe(0);
+  });
+
+  it("cobra envío de 99 cuando el total está entre 0 y 500", () =&gt; {
+    const items = [{ nombre: "Notebook", precio: 300, cantidad: 1 }];
+    expect(calcularTotal(items).envio).toBe(99);
+  });
+
+  it("envío gratis cuando el subtotal es 500 o más", () =&gt; {
+    const items = [{ nombre: "Tablet", precio: 600, cantidad: 1 }];
+    expect(calcularTotal(items).envio).toBe(0);
+  });
+
+  it("devuelve total 0 con un carrito vacío", () =&gt; {
+    expect(calcularTotal([]).total).toBe(0);
+  });
+});</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Prueba también los casos límite (límites y bordes de tus reglas): 1000 exactos, 500 exactos, carrito vacío, cantidades cero. Los bugs viven en los bordes, no en el centro feliz.
+</div>
+
+<h2>Mocks básicos con vi.mock</h2>
+<p>A veces una función depende de otra (una base de datos, un servicio de email) que no queremos ejecutar en el test. Ahí entran los <strong>mocks</strong>: reemplazos falsos y controlados.</p>
+<pre><code>// src/servicioUsuarios.js
+import { enviarEmail } from "./email.js";
+
+export async function crearUsuario(nombre, email) {
+  // ... guardar en base de datos ...
+  await enviarEmail(email, "Bienvenido", `Hola ${nombre}`);
+  return { id: 1, nombre, email };
+}</code></pre>
+<pre><code>// tests/servicioUsuarios.test.js
+import { describe, it, expect, vi } from "vitest";
+
+// Reemplaza el módulo de email por un doble falso
+vi.mock("../src/email.js", () =&gt; ({
+  enviarEmail: vi.fn().mockResolvedValue(true),
+}));
+
+import { enviarEmail } from "../src/email.js";
+import { crearUsuario } from "../src/servicioUsuarios.js";
+
+describe("crearUsuario", () =&gt; {
+  it("envía un email de bienvenida", async () =&gt; {
+    const usuario = await crearUsuario("Ana", "ana@correo.com");
+
+    // Verificamos que se llamó con los argumentos esperados
+    expect(enviarEmail).toHaveBeenCalledTimes(1);
+    expect(enviarEmail).toHaveBeenCalledWith("ana@correo.com", "Bienvenido", expect.stringContaining("Ana"));
+    expect(usuario.email).toBe("ana@correo.com");
+  });
+});</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Mockea lo que está <strong>fuera</strong> de la unidad que pruebas (red, BD, reloj). No mockees la propia lógica que quieres verificar, o el test no prueba nada.
+</div>
+
+<h2>Estructura de archivos de test</h2>
+<p>Dos convenciones habituales:</p>
+<ul>
+<li><strong>Junto al código</strong>: <code>src/carrito.js</code> y <code>src/carrito.test.js</code>. Facilita que cada test viva cerca de su código.</li>
+<li><strong>Carpeta tests/</strong>: <code>tests/carrito.test.js</code> reflejando la estructura. Es la que usaremos aquí.</li>
+</ul>
+<pre><code>proyecto/
+  package.json
+  src/
+    carrito.js
+    email.js
+    servicioUsuarios.js
+  tests/
+    carrito.test.js
+    servicioUsuarios.test.js</code></pre>
+<p>Con TypeScript, Vitest funciona igual; los archivos pueden ser <code>.test.ts</code>.</p>
+
+<h2>Coverage (cobertura)</h2>
+<p>El coverage indica qué porcentaje de tu código es ejecutado por los tests. Instala el paquete:</p>
+<pre><code>npm install -D @vitest/coverage-v8</code></pre>
+<pre><code>"scripts": {
+  "test": "vitest run",
+  "coverage": "vitest run --coverage"
+}</code></pre>
+<p>Al ejecutar <code>npm run coverage</code>, Vitest reporta:</p>
+<table>
+<tr><th>Métrica</th><th>Qué mide</th></tr>
+<tr><td><code>Statements</code></td><td>Porcentaje de sentencias ejecutadas</td></tr>
+<tr><td><code>Branches</code></td><td>Porcentaje de ramas <code>if/else</code> recorridas</td></tr>
+<tr><td><code>Functions</code></td><td>Porcentaje de funciones invocadas</td></tr>
+<tr><td><code>Lines</code></td><td>Porcentaje de líneas ejecutadas</td></tr>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un 100% de cobertura no significa código perfecto: puedes cubrir todas las líneas y no verificar nada útil. Usa la cobertura como guía, no como meta absoluta. Los equipos reales suelen exigir un umbral (p. ej. 80%) para no dejar caer la calidad.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Los tests corren en cada pull request dentro del CI (lo verás en la lección de GitHub Actions).</li>
+<li>Cada función de negocio tiene su archivo de test con casos felices, errores y bordes.</li>
+<li>Los accesos a BD, APIs externas y servicios se mockean; lo que se prueba de verdad es la lógica.</li>
+<li>El coverage se monitorea para evitar que baje con el tiempo.</li>
+<li>Se sigue el patrón AAA (Arrange, Act, Assert): preparar, ejecutar, verificar.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Testear implementaciones</strong> en vez de comportamiento: los tests deben sobrevivir a refactors.</li>
+<li><strong>Tests que pasan sin verificar nada</strong>: sin <code>expect</code> (o solo comprobando que "no lanza error").</li>
+<li><strong>Mockear demasiado</strong>: si mockeas todo, solo verificas tus mocks, no tu código.</li>
+<li><strong>Nombres de test vagos</strong>: <code>it("funciona")</code> no sirve; usa frases que describan el comportamiento esperado.</li>
+<li><strong>Depender de datos externos</strong> (fechas actuales, red): hacen los tests flaky (pasan a veces y fallan a veces).</li>
+<li><strong>No probar los bordes</strong>: solo el caso feliz deja los límites descubiertos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un proyecto con <code>npm init -y</code> e instala <code>vitest</code> como dependencia de desarrollo; agrega el script <code>test</code>.</li>
+<li>Crea <code>src/carrito.js</code> con la función <code>calcularTotal</code> de esta lección.</li>
+<li>Escribe <code>tests/carrito.test.js</code> con al menos 5 casos: subtotal, descuento aplicado y no aplicado, envío cobrado y gratis, carrito vacío.</li>
+<li>Ejecuta <code>npm test</code> y verifica que todos los tests pasan.</li>
+<li>Crea una función <code>esEmailValido</code> en un archivo aparte y testéala con casos válidos e inválidos usando <code>expect(...).toBe(true/false)</code>.</li>
+<li>Ejecuta <code>npm run coverage</code> y observa el porcentaje de tu <code>carrito.js</code> cubierto por los tests.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

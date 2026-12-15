@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker y contenedores - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Docker y contenedores</h1>
+<p class="lead">Docker empaca tu aplicación junto con todo lo que necesita (librerías, base de datos, config) en un "contenedor". Así funciona igual en tu PC que en el servidor. Es una habilidad que se pide en casi todos los trabajos de backend.</p>
+
+<h2>¿Por qué Docker?</h2>
+<p>El problema clásico: "en mi máquina funciona". El backend depende del sistema operativo, de versiones de librerías y de servicios como bases de datos. Con Docker defines el entorno completo en un archivo y cualquier persona lo reproduce con un comando.</p>
+<ul>
+<li><strong>Imagen</strong>: la plantilla (el "instalador") de tu app. Se descarga o se construye.</li>
+<li><strong>Contenedor</strong>: una instancia corriendo a partir de una imagen.</li>
+<li><strong>Dockerfile</strong>: receta con los pasos para construir la imagen.</li>
+<li><strong>docker-compose.yml</strong>: define varios servicios (tu API + tu base de datos) y los levanta juntos.</li>
+</ul>
+
+<h2>Instalación</h2>
+<p>Instala <strong>Docker Desktop</strong> (docker.com) y verifica con:</p>
+<pre><code>docker --version
+docker compose version
+docker run hello-world</code></pre>
+
+<h2>Comandos esenciales</h2>
+<pre><code>docker ps                # contenedores en ejecución
+docker ps -a             # todos los contenedores
+docker images            # imágenes descargadas
+docker pull postgres     # descargar una imagen (sin ejecutar)
+docker stop NOMBRE       # detener un contenedor
+docker rm NOMBRE         # borrar un contenedor
+docker logs NOMBRE       # ver los logs de un contenedor</code></pre>
+
+<h2>Levantar una base de datos en segundos</h2>
+<p>El uso más común de Docker para un backend developer: correr PostgreSQL sin instalarlo en tu PC.</p>
+<pre><code>docker run -d \
+  --name mi-postgres \
+  -e POSTGRES_USER=admin \
+  -e POSTGRES_PASSWORD=secreto \
+  -e POSTGRES_DB=mi_db \
+  -p 5432:5432 \
+  -v postgres-data:/var/lib/postgresql/data \
+  postgres:16</code></pre>
+<ul>
+<li><code>-d</code>: corre en segundo plano.</li>
+<li><code>-e</code>: variables de entorno (usuario, contraseña, nombre de BD).</li>
+<li><code>-p 5432:5432</code>: expone el puerto del contenedor en tu PC.</li>
+<li><code>-v postgres-data:/... </code>: volumen, para que los datos NO se borren al eliminar el contenedor.</li>
+</ul>
+
+<h2>docker-compose: tu proyecto completo con un comando</h2>
+<p>Crea un archivo <code>docker-compose.yml</code>:</p>
+<pre><code>services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secreto
+      POSTGRES_DB: mi_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:</code></pre>
+<pre><code>docker compose up -d        # levantar todo
+docker compose down         # apagar (borra contenedores, no datos)
+docker compose logs -f      # ver logs en vivo</code></pre>
+
+<h2>Tu propia imagen con un Dockerfile</h2>
+<pre><code># Dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["node", "src/index.js"]</code></pre>
+<pre><code>docker build -t mi-api .
+docker run -p 3000:3000 mi-api</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La imagen base <code>node:20-alpine</code> es pequeña y segura. En producción nunca se usa <code>npm run dev</code> ni <code>node --watch</code>, solo el arranque normal.
+</div>
+
+<h2>Buenas prácticas en el trabajo</h2>
+<ul>
+<li>Mantén las imágenes pequeñas: usa imágenes base ligeras y no copies <code>node_modules</code>.</li>
+<li>Nunca pongas secretos en el Dockerfile ni en imágenes públicas. Usa variables de entorno en tiempo de ejecución o secretos del proveedor.</li>
+<li>Incluye <code>.dockerignore</code> para no enviar <code>node_modules</code>, <code>.git</code> y <code>.env</code> al construir la imagen.</li>
+<li>Usa <code>docker compose</code> para desarrollo (API + DB + Redis juntos) y el deploy con imágenes en producción (Módulo 7).</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levanta PostgreSQL con Docker (el comando de arriba).</li>
+<li>Conecta con un cliente (pgAdmin, DBeaver o psql en el contenedor) usando <code>localhost:5432</code>, usuario <code>admin</code>, contraseña <code>secreto</code>.</li>
+<li>Crea una tabla sencilla y agrega un registro.</li>
+<li>Apaga el contenedor (<code>docker stop mi-postgres</code>) y vuelve a levantarlo: verifica que los datos siguen (gracias al volumen).</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

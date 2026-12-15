@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kali Linux y herramientas del analista - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Kali Linux y herramientas del analista</h1>
+<p class="lead">Kali Linux es la distribución de referencia para el trabajo de ciberseguridad: viene con más de 600 herramientas de análisis, pentesting y forensia ya instaladas. En esta lección vas a entender qué es Kali, cómo usarla de forma segura y profesional, y vas a conocer en profundidad el conjunto de herramientas que vas a usar todo el curso: nmap, Wireshark, Burp Suite, Metasploit y otras.</p>
+
+<blockquote>
+Kali no te hace hacker: es solo un vehículo con muchas herramientas a bordo. Lo que diferencia al profesional es saber qué herramienta usar en cada fase, cómo interpretar su salida y cuándo no ejecutar nada. La distribución se elige por método, no por cantidad de scripts.
+</blockquote>
+
+<h2>Qué es Kali Linux y cuándo usarla</h2>
+<p>Kali Linux es un sistema operativo basado en Debian, mantenido por Offensive Security, diseñado específicamente para tareas de seguridad: evaluación de vulnerabilidades, pentesting, análisis de redes, forensia e ingeniería inversa. Incluye el kernel, los drivers y un catálogo de herramientas organizadas por categoría: escaneo, explotación, análisis web, cracking de contraseñas, radio, post-explotación, entre otras.</p>
+<table>
+<thead>
+<tr><th>Uso</th><th>¿Kali es la mejor opción?</th><th>Alternativa razonable</th></tr>
+</thead>
+<tbody>
+<tr><td>Uso diario del analista en el lab</td><td>Sí, es su propósito</td><td>Parrot OS, Ubuntu con herramientas instaladas</td></tr>
+<tr><td>Máquina de trabajo en la empresa</td><td>Depende de la política</td><td>Distro corporativa con solo lo necesario</td></tr>
+<tr><td>Uso general / ofimática</td><td>No recomendado</td><td>Ubuntu, Fedora, Windows</td></tr>
+<tr><td>Certificaciones (OSCP, etc.)</td><td>Sí, se espera</td><td>Parrot OS</td></tr>
+</tbody>
+</table>
+<p>Regla práctica: Kali se usa en máquinas de prueba, máquinas virtuales o hardware dedicado, nunca como tu sistema personal donde guardás tus archivos y correo. Así se reduce el riesgo de romper tu día a día y de mezclar actividades de prueba con vida personal.</p>
+
+<h3>Kali como máquina virtual</h3>
+<p>La forma más cómoda de empezar es como máquina virtual (VirtualBox o VMware) o con WSL si preferís algo liviano en Windows. La VM te permite tomar snapshots: podés romper el sistema tranquilo y volver a un estado sano en segundos. Ese ciclo de probar, romper y restaurar es la base del aprendizaje práctico del curso.</p>
+
+<h3>Usuarios y permisos en Kali</h3>
+<p>Por defecto Kali usa un usuario normal y ejecuta las herramientas con <code>sudo</code> cuando hace falta. Nunca trabajes como root todo el tiempo: el análisis se documenta y se controla mejor como usuario normal, y un error de root en el sistema operativo es mucho más difícil de revertir. Esta distinción entre usuario y privilegio vas a profundizarla en la lección 00-06.</p>
+
+<h2>Las herramientas que vas a usar todo el curso</h2>
+<p>No hace falta memorizar las 600 herramientas. Hay un núcleo que se repite en casi todos los trabajos y que vas a dominar durante el curso. Cada una cubre una fase del análisis y conviene entenderla en contexto.</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Fase</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td>nmap</td><td>Reconocimiento y escaneo</td><td>Descubre hosts, puertos y versiones</td></tr>
+<tr><td>Wireshark</td><td>Análisis de tráfico</td><td>Captura y analiza paquetes de red</td></tr>
+<tr><td>Burp Suite</td><td>Análisis web</td><td>Proxy, intercepción y tests de aplicaciones web</td></tr>
+<tr><td>Metasploit</td><td>Explotación</td><td>Framework de exploits y post-explotación</td></tr>
+<tr><td>John / hashcat</td><td>Cracking de contraseñas</td><td>Recupera contraseñas desde hashes (en lab)</td></tr>
+</tbody>
+</table>
+<p>La clave no es saber el comando de memoria, sino saber cuándo cada herramienta aporta: nmap responde "qué hay abierto", Wireshark responde "qué se dice por la red", Burp responde "cómo se comporta la aplicación ante entrada manipulada".</p>
+
+<h3>nmap: el primer comando del analista</h3>
+<p><code>nmap</code> es el escáner de red más usado del mundo. Con él descubrís hosts vivos, puertos abiertos, servicios y sus versiones, y hasta el sistema operativo estimado. Todo análisis ofensivo o defensivo arranca, casi siempre, con un barrido de nmap. Lo importante es entender sus modos: <code>-sS</code> (SYN scan), <code>-sV</code> (detección de versiones), <code>-O</code> (detección de SO) y <code>-p</code> (puertos específicos).</p>
+
+<h3>Burp Suite para aplicaciones web</h3>
+<p>Burp Suite es el estándar para analizar aplicaciones web: actúa como proxy entre tu navegador y el servidor, te deja ver y modificar cada request, repetir peticiones, y automatizar pruebas. Con Burp vas a poder interceptar un login, cambiar un parámetro y ver cómo responde la aplicación. Es la herramienta que más vas a usar en la parte web del curso.</p>
+
+<h2>Wireshark y el análisis de tráfico</h2>
+<p>Wireshark captura paquetes en la interfaz de red y te deja ver exactamente qué viaja por el cable o la red inalámbrica. Es esencial para entender protocolos (TCP, DNS, HTTP, TLS), diagnosticar problemas y detectar comportamientos anómalos. Su poder está en los filtros: podés filtrar por dirección IP, puerto, protocolo o contenido, y quedarte solo con el ruido que te interesa.</p>
+<pre><code># Ejemplos de filtros de Wireshark (para aplicar en la barra de filtros)
+ip.addr == 10.0.0.5
+tcp.port == 443
+http.request.method == "POST"
+dns.qry.name contains "login"
+tls.handshake.type == 1</code></pre>
+<p>Para capturar necesitás permisos de red (por eso Wireshark suele pedir sudo o un grupo especial). En el laboratorio local vas a poder capturar tráfico entre tus propios contenedores y verlo en vivo, que es la forma más rápida de entender de qué se trata.</p>
+
+<h3>Metasploit: el framework de explotación</h3>
+<p>Metasploit Framework es un conjunto de exploits, payloads, auxiliares y módulos de post-explotación. Se usa tanto para demostrar vulnerabilidades como para practicar la secuencia completa: escanear, explotar, obtener acceso y luego usar ese acceso de forma controlada. En este curso solo lo vas a usar contra tus laboratorios vulnerables a propósito (como Metasploitable o DVWA), jamás contra sistemas ajenos.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Actualizá Kali con regularidad con <code>sudo apt update &amp;&amp; sudo apt upgrade</code>. Las herramientas y sus bases de datos (como los exploits de Metasploit y las firmas) se actualizan seguido, y trabajar con una distro vieja te va a dar resultados inconsistentes y vulnerabilidades que ya fueron corregidas.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+Muchas herramientas de Kali, si se ejecutan sin entender su salida, producen resultados falsos o dañinos. Por ejemplo, un escaneo agresivo de nmap (<code>-A</code>, <code>-O</code>) contra un host mal preparado puede derribar servicios. Siempre empezá con escaneos livianos, validá los resultados con una segunda herramienta y nunca lances exploits contra sistemas que no son tuyos o no están dentro del permiso.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico del principiante: instalar Kali en la máquina principal y probar herramientas contra la red de la casa, de la facultad o del trabajo "para practicar". Eso puede ser ilegal y puede meterte en serios problemas aunque no quieras causar daño. La corrección: usar Kali como VM aislada, con snapshots, y dirigir todas las pruebas contra laboratorios propios (Metasploitable, DVWA, contenedores Docker) o plataformas autorizadas de práctica. En este curso nunca vas a apuntar una herramienta contra algo que no te pertenezca o no te lo permitan explícitamente.
+</div>
+
+<h2>Ejemplo completo: ciclo de reconocimiento con Kali</h2>
+<p>Acá tenés un flujo completo de reconocimiento contra tu propio laboratorio (en la lección 00-05 vas a levantar contenedores para practicarlo). Cada comando corresponde a una fase y podés correrlo tal cual.</p>
+<pre><code># 1. Descubrir hosts vivos en la subred del lab (tus propios equipos)
+nmap -sn 192.168.1.0/24
+
+# 2. Escaneo de puertos y versiones sobre el host de práctica
+nmap -sV -p 22,80,443 192.168.1.10
+
+# 3. Ver tráfico en vivo hacia y desde ese host
+sudo tcpdump -i eth0 host 192.168.1.10
+
+# 4. Verificar la propia configuracion del sistema
+ip addr show
+ss -tlnp
+
+# 5. Probar una app web con la linea de comandos de Burp/curl
+curl -sI http://192.168.1.10:8080/ | head -5</code></pre>
+<p>Este ciclo te da el mapa: qué hay vivo, qué servicios corren, qué versión tienen y cómo responde la web. Con esa información un analista decide los siguientes pasos del análisis. Todo se hizo contra tu propia infraestructura, que es la única forma legal y segura de practicar.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Kali es una de las herramientas, no la única</strong>: las empresas usan además plataformas comerciales y el analista se apoya en la distribución solo cuando corresponde.</li>
+<li><strong>Se trabaja desde una VM o un host controlado</strong>: los análisis se hacen en entornos aislados y las capturas y logs se guardan como evidencia.</li>
+<li><strong>Se documenta cada herramienta usada</strong>: en un pentest profesional se registra qué comando se corrió, con qué parámetros y contra qué objetivo, para reproducirlo.</li>
+<li><strong>Se validan los hallazgos</strong>: un resultado de nmap se confirma con otra fuente (versión por banner, navegador, otra herramienta) antes de reportarlo.</li>
+<li><strong>El alcance manda</strong>: si la herramienta apunta fuera del rango autorizado, es un error profesional grave aunque el resultado sea "interesante".</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá Kali como máquina virtual (VirtualBox o VMware) o con WSL, y anotá cómo la levantaste.</li>
+<li>Ejecutá <code>nmap --version</code> y <code>kali-tools-list</code> para conocer la instalación y la lista de herramientas disponibles.</li>
+<li>Levantá un host de práctica (un contenedor de la lección 00-05 o un host de tu red local) y hacé un escaneo de puertos con <code>nmap -sV</code>.</li>
+<li>Capturá con <code>sudo tcpdump</code> o Wireshark el tráfico generado por tu propio escaneo y observá los paquetes SYN/ACK.</li>
+<li>Escribí un mini reporte con el resultado: qué host, qué puertos, qué versiones y qué conclusión sacás del estado de ese servicio.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya usaste Kali para reconocimiento, viste el tráfico de red y practicaste el flujo profesional de documentar resultados.</p>
+<p class="lesson-end">Siguiente lección: Laboratorio local con Docker.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

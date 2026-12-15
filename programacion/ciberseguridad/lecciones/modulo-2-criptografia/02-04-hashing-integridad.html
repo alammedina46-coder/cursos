@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashing e integridad de datos - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 2 · Criptografía y PKI</span>
+</header>
+<main class="lesson-content">
+<h1>Hashing e integridad de datos</h1>
+<p class="lead">El hash es la huella digital de un dato: una salida de tamaño fijo que cambia por completo si el dato cambia un solo bit. Sirve para verificar integridad, para detectar malware, para comparar archivos y, bien usado, para guardar contraseñas. Esta lección te enseña las propiedades de un hash criptográfico, la diferencia con el cifrado y las funciones de derivación de claves que protegen contraseñas.</p>
+
+<blockquote>
+Un hash no se "descifra": no existe operación inversa. La confusión entre hash y cifrado es la causa de infinitos malentendidos técnicos, desde entrevistas hasta informes de incidentes. Si lo entendés bien, ya estás por encima de la mayoría.
+</blockquote>
+
+<h2>Qué es un hash criptográfico</h2>
+<p>Una función <strong>hash</strong> toma datos de cualquier tamaño y devuelve una cadena de longitud fija (por ejemplo 256 bits para SHA-256). Un hash <strong>criptográfico</strong> debe cumplir propiedades duras: no se puede revertir (preimagen), no se puede encontrar otra entrada con el mismo hash (colisión) y un cambio mínimo en la entrada produce una salida completamente distinta (efecto avalancha).</p>
+<pre><code># El efecto avalancha en acción: un carácter cambia todo
+echo -n "hola" | sha256sum
+# 5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03
+
+echo -n "Hola" | sha256sum
+# 8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4</code></pre>
+
+<h3>Hashes que están en uso y hashes rotos</h3>
+<p>La familia <strong>SHA-2</strong> (SHA-224, SHA-256, SHA-384, SHA-512) es el estándar actual. <strong>SHA-3</strong> existe como alternativa moderna. <strong>MD5</strong> y <strong>SHA-1</strong> están rotos para seguridad: tienen ataques de colisión demostrados y no deben usarse para nada que dependa de integridad o firmas. Verlos en una configuración es un hallazgo inmediato.</p>
+<table>
+<thead>
+<tr><th>Función</th><th>Longitud</th><th>Estado</th><th>Uso seguro</th></tr>
+</thead>
+<tbody>
+<tr><td>MD5</td><td>128 bits</td><td>Roto (colisiones)</td><td>Ninguno</td></tr>
+<tr><td>SHA-1</td><td>160 bits</td><td>Roto (colisiones)</td><td>Solo legado, migrar</td></tr>
+<tr><td>SHA-256</td><td>256 bits</td><td>Seguro</td><td>Integridad, firmas, checksums</td></tr>
+<tr><td>SHA-512</td><td>512 bits</td><td>Seguro</td><td>Integridad, firmas</td></tr>
+<tr><td>SHA-3-256</td><td>256 bits</td><td>Seguro</td><td>Alternativa moderna</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Para saber si un hash es de la familia SHA-2, mirá la longitud de la salida: 64 caracteres hexadecimales es SHA-256, 128 es SHA-512, y 40 es SHA-1 (que ya no se acepta). Cuando un sistema o una descarga te da un checksum, contá la longitud antes de confiar: un "checksum" de 32 caracteres es MD5 y no sirve como garantía de integridad seria.
+</div>
+
+<h3>Colisiones: por qué "igual" no significa "seguro"</h3>
+<p>Una <strong>colisión</strong> ocurre cuando dos entradas distintas producen el mismo hash. En MD5 y SHA-1, los atacantes demostraron poder fabricar colisiones deliberadamente: pueden crear dos archivos con el mismo hash, uno legítimo y uno malicioso, y hacer pasar el malicioso como el bueno. Para los hashes seguros, las colisiones son tan improbables que se descartan en la práctica. Por eso el estándar es claro: integridad con SHA-2 o SHA-3, nunca con los rotos.</p>
+<pre><code># Ver los algoritmos de hash disponibles en openssl
+openssl list -digest-algorithms | head -n 20
+
+# Comparar longitudes de salida
+echo -n "prueba" | md5sum    # 32 caracteres (roto)
+echo -n "prueba" | sha1sum   # 40 caracteres (roto)
+echo -n "prueba" | sha256sum # 64 caracteres (seguro)</code></pre>
+
+<h2>Hash, MAC y firma: tres cosas distintas</h2>
+<p>Los tres verifican que algo no cambió, pero con garantías distintas. Un <strong>hash</strong> solo verifica integridad: cualquiera puede calcularlo. Un <strong>MAC</strong> (por ejemplo HMAC) agrega una clave secreta: solo quien la tiene puede verificar, lo que también autentica al emisor entre partes que comparten la clave. Una <strong>firma digital</strong> usa un par asimétrico: cualquiera con la pública verifica y el emisor no puede negar haber firmado. Elegir uno u otro depende de quién debe poder verificar.</p>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Clave</th><th>Quién verifica</th><th>Garantía</th></tr>
+</thead>
+<tbody>
+<tr><td>Hash</td><td>Ninguna</td><td>Cualquiera</td><td>Integridad</td></tr>
+<tr><td>HMAC</td><td>Simétrica</td><td>Quien tiene la clave</td><td>Integridad + autenticación</td></tr>
+<tr><td>Firma</td><td>Asimétrica</td><td>Cualquiera con la pública</td><td>Integridad + autenticación + no repudio</td></tr>
+</tbody>
+</table>
+
+<h2>Hashing de contraseñas: el caso más importante</h2>
+<p>Guardar contraseñas es el uso de hash más común y el que más se hace mal. La regla es que la contraseña <strong>nunca</strong> se guarda en texto plano y <strong>nunca</strong> se hashea con SHA "a secas": los hashes rápidos se rompen por fuerza bruta a velocidades de miles de millones por segundo. Para contraseñas se usan funciones de derivación de claves (KDF) diseñadas para ser lentas: <strong>PBKDF2</strong>, <strong>bcrypt</strong>, <strong>scrypt</strong> o <strong>Argon2</strong>, siempre con una <strong>sal</strong> (salt) única por usuario.</p>
+<h3>La sal: por qué es imprescindible</h3>
+<p>La <strong>sal</strong> es un valor aleatorio por usuario que se agrega a la contraseña antes del hash. Sin sal, dos usuarios con la misma contraseña tienen el mismo hash, y el atacante puede usar tablas precalculadas (rainbow tables) para romper toda la base de golpe. Con sal, cada hash es único aunque las contraseñas coincidan, y cada ataque tiene que repetirse usuario por usuario.</p>
+<pre><code># Demostrar el efecto de la sal (concepto, sin herramienta)
+# Sin sal: hash("pass123") es SIEMPRE el mismo valor
+# Con sal: hash("pass123" + "sal-aleatoria-por-usuario") cambia por usuario
+
+# En la práctica, el esquema correcto es un KDF con sal:
+# PBKDF2("pass123", sal, 250000 iteraciones)
+# bcrypt / scrypt / Argon2 (alternativas modernas)</code></pre>
+
+<h3>Rainbow tables y cómo las neutraliza la sal</h3>
+<p>Una <strong>rainbow table</strong> es una tabla precalculada de hashes para millones de contraseñas comunes: el atacante la consulta y, sin calcular nada, encuentra el valor original de un hash sin sal. Son la razón por la que "hashear con SHA" no basta para contraseñas. La sal destruye la utilidad de la tabla: como cada hash incluye un valor único, la tabla precalculada ya no sirve para nada. Ese es el mecanismo exacto por el cual la sal protege a toda la base, no solo a un usuario.</p>
+<table>
+<thead>
+<tr><th>Escenario</th><th>Vulnerabilidad</th><th>Mitigación</th></tr>
+</thead>
+<tbody>
+<tr><td>Hash sin sal de contraseñas</td><td>Rainbow tables y mismos hashes para iguales contraseñas</td><td>Sal única por usuario</td></tr>
+<tr><td>Hash rápido (SHA, MD5)</td><td>Fuerza bruta a miles de millones por segundo</td><td>KDF lento (PBKDF2, bcrypt, Argon2)</td></tr>
+<tr><td>Iteraciones bajas</td><td>Crackeo acelerado</td><td>Iteraciones altas según el hardware actual</td></tr>
+</tbody>
+</table>
+<p>Las tres mitigaciones se aplican juntas: sal, KDF lento y iteraciones altas. Un sistema que cumpla las tres almacena contraseñas de forma razonable; uno que falle en cualquiera, expone la base a un crackeo realista.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Ver SHA-256 (o peor, MD5) en un sistema que guarda contraseñas es una bandera roja inmediata en cualquier auditoría. No es "integridad mal aplicada": es una vulnerabilidad real. Las contraseñas se hashean con KDF lentos y con sal, y punto.
+</div>
+
+<h2>Integridad en el mundo real</h2>
+<p>El hashing está en todos lados: se verifica la integridad de las descargas contra un checksum oficial, se detectan archivos maliciosos comparando hashes contra bases de datos de malware, se auditan las sumas de los logs para detectar manipulaciones y se valida que una copia de seguridad no esté corrupta. En forensia, el hash del disco clonado es la prueba de que la evidencia no fue alterada.</p>
+
+<h3>Forensia: el hash como cadena de custodia</h3>
+<p>En un incidente, la evidencia se maneja con reglas estrictas: el disco se clona, se calcula el hash del clon y ese hash se registra como prueba de que nadie tocó el original. Si en el juicio el hash vuelve a dar lo mismo, la evidencia es íntegra; si difiere, la cadena de custodia se rompió y la prueba puede desestimarse. Por eso el forense calcula hashes al inicio y al final de cada análisis, y por eso los datos de las herramientas de respuesta (como <code>dd</code> o los imágenes de disco) siempre se acompañan de su checksum.</p>
+<pre><code># Hash de una imagen de disco clonada (evidencia forense)
+sha256sum disco-clonado.img
+
+# Comparar contra el hash registrado en el informe
+echo "hash-esperado  disco-clonado.img" | sha256sum -c -</code></pre>
+<p>Ese patrón de "calcular, registrar, verificar" es la base de la evidencia digital: un hash en un informe vale más que mil capturas si está bien documentado.</p>
+
+<h2>Ejemplo completo: hashes, HMAC y KDF</h2>
+<p>Este flujo combina sha256sum, openssl y Python para practicar las tres variantes, todo local y con datos propios.</p>
+<pre><code># 1. Verificar la integridad de un archivo
+sha256sum archivo.iso
+# Comparar contra el hash oficial publicado
+
+# 2. HMAC con una clave secreta (integridad + autenticación)
+echo -n "mensaje" | openssl dgst -sha256 -hmac "clave-secreta"
+
+# 3. Derivar una clave de contraseña con PBKDF2 (250000 iteraciones)
+echo -n "MiContrasenaFuerte" | openssl kdf -keylen 32 \
+  -kdfopt digest:SHA256 -kdfopt iter:250000 -kdfopt salt:salAleatoria \
+  PBKDF2 | base64</code></pre>
+
+<h3>El mismo ejercicio en Python con hashlib</h3>
+<p>Python trae <code>hashlib</code> en la biblioteca estándar; <code>hmac</code> también. Practicá este patrón guardando solo datos de laboratorio.</p>
+<pre><code># hash_python.py - ejemplo de laboratorio
+import hashlib, hmac, os
+
+# Hash simple de integridad
+digest = hashlib.sha256(b"mensaje de prueba").hexdigest()
+print("SHA-256:", digest)
+
+# PBKDF2 para contraseñas (KDF lento con sal)
+sal = os.urandom(16)
+clave = hashlib.pbkdf2_hmac("sha256", b"MiContrasenaFuerte", sal, 250000)
+print("PBKDF2:", clave.hex())
+
+# HMAC para autenticación entre partes que comparten clave
+mac = hmac.new(b"clave-secreta", b"mensaje", hashlib.sha256).hexdigest()
+print("HMAC:", mac)</code></pre>
+<p>El hash simple cambia si tocás el mensaje. El PBKDF2 tarda en calcularse de propósito: esa lentitud es la defensa contra el ataque por fuerza bruta. El HMAC solo lo puede verificar quien conoce la clave.</p>
+
+<h3>Verificar integridad de un árbol de archivos</h3>
+<p>En despliegues y backups se verifica no un archivo sino árboles enteros. Las herramientas <code>sha256sum</code> con la opción de comparar contra una lista y los manifiestos de integridad resuelven eso: se genera una lista de hashes, se guarda junto a los archivos y se re-verifica cuando hace falta. Esa práctica detecta corrupción, archivos faltantes y hasta sustituciones silenciosas.</p>
+<pre><code># Generar un manifiesto de hashes de todos los archivos de una carpeta
+sha256sum carpeta/* &gt; manifest.txt
+
+# Verificar que nada cambió
+sha256sum -c manifest.txt
+
+# Buscar archivos duplicados en un directorio (por hash)
+find . -type f -exec sha256sum {} + | sort | uniq -w64 -d</code></pre>
+<p>El <code>sha256sum -c</code> con un manifiesto es una de las rutinas más usadas en el mundo real: respalda la verificación de despliegues, de backups y de artefactos entregados. Un informe que adjunte el manifiesto con el hash de cada archivo es reproducible y auditable.</p>
+
+<h2>Comparar hashes y reconocer contraseñas</h2>
+<p>En el trabajo aparece la necesidad de comparar hashes: verificar que dos archivos son idénticos, detectar duplicados o reconocer el formato de una contraseña guardada. El hash te da una respuesta objetiva y rápida: si dos archivos producen el mismo SHA-256, son el mismo archivo. Y en el caso de las contraseñas, el formato del hash delata el esquema: un hash con prefijo <code>$2</code> es bcrypt, con <code>$6</code> es SHA-512 crypt, y con <code>pbkdf2-sha256</code> es PBKDF2. Saber leer esos prefijos te permite clasificar una base robada en segundos.</p>
+<table>
+<thead>
+<tr><th>Formato en la base</th><th>Esquema</th><th>Evaluación</th></tr>
+</thead>
+<tbody>
+<tr><td><code>$2a$</code>, <code>$2b$</code></td><td>bcrypt</td><td>Correcto (KDF con costo)</td></tr>
+<tr><td><code>$6$</code></td><td>SHA-512 crypt</td><td>Aceptable si tiene sal e iteraciones</td></tr>
+<tr><td><code>pbkdf2-sha256</code></td><td>PBKDF2</td><td>Correcto si las iteraciones son altas</td></tr>
+<tr><td>Hash plano de 32 o 40 hex</td><td>MD5 / SHA-1</td><td>Vulnerable: se crackea en minutos</td></tr>
+<tr><td>Texto legible</td><td>Texto plano</td><td>Crítico: equivalente a no proteger</td></tr>
+</tbody>
+</table>
+<p>Esa tabla es la que usás cuando te pasan una base de credenciales filtrada o cuando auditás el almacenamiento de contraseñas de una aplicación: leer el prefijo del hash y clasificar la gravedad.</p>
+<pre><code># Comparar dos archivos por su hash (¿son iguales?)
+sha256sum archivo1.bin archivo2.bin
+
+# Buscar duplicados en una carpeta
+find . -type f -exec sha256sum {} + | sort | uniq -w64 -d</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se verifica cada descarga con su hash</strong>: en despliegues se validan los checksums de los binarios oficiales antes de instalarlos, para protegerse de la cadena de suministro.</li>
+<li><strong>Se audita cómo se guardan las contraseñas</strong>: se revisa el esquema de almacenamiento (KDF, sal, iteraciones) en cada aplicación, y se reportan los que usan hashes rápidos o texto plano.</li>
+<li><strong>Se detecta malware por hash</strong>: los hashes de archivos sospechosos se cruzan con bases de conocimiento de malware para confirmar o descartar.</li>
+<li><strong>Se protegen los logs contra manipulación</strong>: encadenar hashes de líneas de log (log chaining) permite detectar si alguien borró o modificó registros después del hecho.</li>
+<li><strong>Se documentan los algoritmos y su vigencia</strong>: los hashes rotos se migran con plan, porque dejar MD5 en producción es deuda técnica que tarde o temprano aparece en una auditoría.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es "hashear contraseñas con SHA-256 porque es lo que conocía". Es el equivalente a dejar la puerta con un candado de juguete: SHA-256 se calcula miles de millones de veces por segundo y una contraseña típica cae en minutos. La corrección: para contraseñas, siempre KDF lentos con sal única por usuario (PBKDF2, bcrypt, scrypt, Argon2), con parámetros de costo actuales, y en tus prácticas usá únicamente datos de laboratorio.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Calculá el <code>sha256sum</code> de un archivo, modificá una letra y volvé a calcularlo; anotá cuántos caracteres del hash cambiaron.</li>
+<li>Con <code>openssl dgst -sha256 -hmac</code>, generá un HMAC y probá que cambia si cambiás la clave o el mensaje.</li>
+<li>En Python, derivá una clave con PBKDF2 y medí el tiempo de 1000 iteraciones versus 250000; anotá la diferencia.</li>
+<li>Buscá en un sistema de prueba cómo guarda las contraseñas una aplicación de ejemplo y clasificá el esquema (texto plano, hash rápido, KDF con sal).</li>
+<li>Escribí un párrafo explicando por qué dos usuarios con la misma contraseña deben tener hashes distintos y qué previene eso.</li>
+</ol>
+<p>Si completaste los 5 pasos, manejás la integridad y el almacenamiento seguro de contraseñas: la base de la PKI y los certificados.</p>
+<p class="lesson-end">Siguiente lección: PKI, certificados y TLS.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio local con Docker - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Laboratorio local con Docker</h1>
+<p class="lead">El laboratorio de un analista se levanta y se tira en minutos gracias a Docker. Un solo archivo <code>docker-compose.yml</code> arranca DVWA, Juice Shop y WebGoat con sus redes y puertos aislados, y un comando los apaga cuando terminás de practicar. Esta lección te enseña a armar ese laboratorio completo, a entender los conceptos de imagen, contenedor, volumen y red, y a trabajar con el aislamiento que exige la práctica segura.</p>
+
+<blockquote>
+Docker convierte la preparación del entorno de un día en un comando. En el trabajo real, la misma idea se usa para reproducir entornos: si el lab vive en un archivo de texto versionado, cualquiera del equipo lo levanta igual.
+</blockquote>
+
+<h2>Conceptos que necesitás antes de tocar un comando</h2>
+<p>Cuatro conceptos ordenan todo Docker. Una <strong>imagen</strong> es una plantilla lista para ejecutar (con el sistema, la app y sus dependencias). Un <strong>contenedor</strong> es una instancia en ejecución de esa imagen. Un <strong>volumen</strong> es un espacio de almacenamiento persistente que sobrevive al contenedor. Y una <strong>red</strong> conecta contenedores entre sí y los aísla del resto del sistema. Entenderlos evita los errores clásicos de puertos ocupados y datos perdidos.</p>
+<table>
+<thead>
+<tr><th>Concepto</th><th>Qué es</th><th>Analogía</th></tr>
+</thead>
+<tbody>
+<tr><td>Imagen</td><td>Plantilla con la app y sus dependencias</td><td>Un ISO o un instalador</td></tr>
+<tr><td>Contenedor</td><td>Instancia en ejecución de la imagen</td><td>Un equipo ya instalado</td></tr>
+<tr><td>Volumen</td><td>Datos persistentes fuera del contenedor</td><td>Un disco externo</td></tr>
+<tr><td>Red</td><td>Conexión entre contenedores y al host</td><td>Un cable de red virtual</td></tr>
+</tbody>
+</table>
+
+<h3>Puertos: la puerta de entrada al contenedor</h3>
+<p>La opción <code>-p 127.0.0.1:8080:80</code> publica el puerto 80 del contenedor en el puerto 8080 del host, y solo en localhost (<code>127.0.0.1</code>). Ese <code>127.0.0.1</code> delante del puerto es la clave del aislamiento: si se omite, el puerto queda expuesto a toda la red local, y un contenedor vulnerable como DVWA no debe quedar expuesto nunca. El laboratorio se publica siempre acotado a la propia máquina.</p>
+
+<h2>docker compose: el laboratorio en un archivo</h2>
+<p><code>docker compose</code> define varios contenedores en un archivo YAML y los levanta con un comando. En vez de tres <code>docker run</code> con parámetros sueltos, un archivo versionable describe el laboratorio completo: qué imágenes, qué puertos, qué volúmenes y qué red. Es el patrón profesional, y es la forma correcta de practicar porque el entorno queda documentado.</p>
+<pre><code># docker-compose.yml - laboratorio del curso
+version: "3.8"
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    ports:
+      - "127.0.0.1:8080:80"
+
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  webgoat:
+    image: webgoat/goatandwolf
+    ports:
+      - "127.0.0.1:8081:8080"
+      - "127.0.0.1:9090:9090"
+
+volumes:
+  data:
+    driver: local</code></pre>
+
+<h3>Comandos de ciclo de vida del laboratorio</h3>
+<p>Cuatro comandos cubren el ciclo completo: <code>docker compose up -d</code> levanta todo en segundo plano, <code>docker compose ps</code> muestra el estado, <code>docker compose logs -f</code> sigue los logs y <code>docker compose down</code> apaga y limpia. Trabajar con el laboratorio "apagado cuando no se usa" es parte de la higiene de seguridad.</p>
+<p>Otros dos comandos completan el set diario: <code>docker compose restart</code> reinicia un servicio sin destruir su estado, y <code>docker compose down -v</code> apaga y además borra los volúmenes (útil cuando el lab quedó "sucio" y se quiere volver a cero). Diferenciar cuándo apagar a secas y cuándo resetear con <code>-v</code> evita perder datos por accidente y evita arrastrar un lab contaminado.</p>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td><code>docker compose up -d</code></td><td>Levanta los servicios</td><td>Empezar la práctica</td></tr>
+<tr><td><code>docker compose ps</code></td><td>Muestra el estado</td><td>Verificar que todo corra</td></tr>
+<tr><td><code>docker compose logs -f</code></td><td>Sigue los logs de un servicio</td><td>Diagnosticar un fallo</td></tr>
+<tr><td><code>docker compose down</code></td><td>Apaga y limpia</td><td>Terminar la sesión</td></tr>
+</tbody>
+</table>
+
+<h2>Aislamiento: por qué el laboratorio no toca tu sistema</h2>
+<p>El valor de seguridad de Docker en el aprendizaje es el <strong>aislamiento</strong>: los payloads de ataque que lanzas contra DVWA viven dentro del contenedor, y sus consecuencias (archivos, procesos, conexiones) no salen de ahí si la configuración es correcta. Ese aislamiento tiene capas: puertos publicados solo en localhost, red interna entre contenedores y volúmenes separados. Un error de configuración rompe el aislamiento, y por eso la lección insiste en cada detalle de publicación.</p>
+
+<h3>Volúmenes: qué datos sobreviven</h3>
+<p>Si un contenedor se borra, sus datos internos desaparecen. El <strong>volumen</strong> monta una carpeta del host dentro del contenedor para que datos importantes (por ejemplo la base de datos de un lab) persistan entre reinicios. En el laboratorio del curso sirve para no perder la configuración de DVWA al apagar. La regla: el estado que quieras conservar va a un volumen; el resto se puede descartar.</p>
+<p>Un error de novato es montar volúmenes sin saber qué hay dentro y llenar el disco con datos basura de contenedores viejos. Antes de montar un volumen hay que preguntarse qué se quiere conservar de verdad; lo demás es mejor dejarlo efímero. Y cuando el lab ya no sirve, <code>docker compose down -v</code> limpia también los volúmenes, para que no queden restos de práctica acumulados.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es publicar el laboratorio sin acotar el puerto (<code>-p 8080:80</code> en lugar de <code>-p 127.0.0.1:8080:80</code>) o dejarlo corriendo en segundo plano en una red compartida. Un contenedor vulnerable visible para la red local es un blanco regalado. La corrección: siempre publicar con <code>127.0.0.1:</code> y tirar el laboratorio (<code>docker compose down</code>) cuando termina la sesión de práctica.
+</div>
+
+<h2>Ejemplo completo: laboratorio de punta a punta</h2>
+<p>Este flujo arma, verifica y usa el laboratorio completo con docker compose, de principio a fin, todo contra localhost.</p>
+<pre><code># 1. Crear la carpeta del lab y entrar
+mkdir lab-seguridad
+cd lab-seguridad
+
+# 2. Guardar el archivo docker-compose.yml (el de arriba)
+
+# 3. Levantar los tres entornos
+docker compose up -d
+
+# 4. Verificar el estado de los contenedores
+docker compose ps
+
+# 5. Probar que cada servicio responde en localhost
+curl -sI http://127.0.0.1:8080/login.php
+curl -sI http://127.0.0.1:3000
+curl -sI http://127.0.0.1:8081/WebGoat
+
+# 6. Ver los logs si algo no responde
+docker compose logs -f dvwa
+
+# 7. Al terminar la práctica, apagar todo
+docker compose down</code></pre>
+<p>Con ese flujo, el mismo laboratorio se levanta en tu máquina, en la de un compañero o en la del equipo de la semana que viene, idéntico, con un solo comando.</p>
+<p>Si un servicio no responde, el diagnóstico se hace en dos pasos: primero <code>docker compose ps</code> para ver si el contenedor está corriendo o si salió con error, y después <code>docker compose logs -f &lt;servicio&gt;</code> para leer el motivo del fallo (puerto ocupado, imagen no descargada, error de configuración). El puerto ocupado es el caso más común: si ya tenés otra cosa escuchando en el 8080, cambiá el mapeo a otro puerto del host, como <code>8082</code>.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los entornos de prueba viven en código</strong>: los compose files de staging y testing se versionan y se revisan como código, porque reproducir el entorno es parte de la calidad del proyecto.</li>
+<li><strong>Se pinchan las versiones de imagen</strong>: en producción se fija la versión exacta de cada imagen (<code>imagen:7.4</code>) para que un "última versión" no rompa el lab con cambios silenciosos.</li>
+<li><strong>Se escanea lo que se corre</strong>: incluso en un lab, el analista acostumbra revisar las imágenes con <code>docker scan</code> o trivy para detectar vulnerabilidades conocidas de la propia imagen.</li>
+<li><strong>Se entiende el puerto que se publica</strong>: el mapeo <code>127.0.0.1:8080:80</code> significa "puerto 8080 del host hacia puerto 80 del contenedor"; leer ese mapeo de atrás hacia adelante evita confusiones cuando algo no responde donde se espera.</li>
+<li><strong>El aislamiento se respeta en serio</strong>: el patrón de publicar solo en localhost y limitar recursos es el mismo que se exige en servidores reales para superficies de prueba.</li>
+<li><strong>Se automatiza el arranque y el apagado</strong>: en equipos que practican a diario, un pequeño script (o alias) con <code>up -d</code> y otro con <code>down</code> evita errores de tipeo y mantiene el lab siempre en el estado correcto.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá Docker Desktop y verificá con <code>docker --version</code> y <code>docker compose version</code> que el motor esté listo.</li>
+<li>Creá la carpeta <code>lab-seguridad</code> y escribí el archivo <code>docker-compose.yml</code> del curso con los tres servicios.</li>
+<li>Levantá el laboratorio con <code>docker compose up -d</code> y verificá con <code>docker compose ps</code> que los tres contenedores estén corriendo.</li>
+<li>Probá con curl los tres endpoints locales y anotá los códigos de estado que devuelve cada uno.</li>
+<li>Modificá el archivo para publicar DVWA sin el <code>127.0.0.1:</code> y explicá en un párrafo por qué esa variante sería un error de seguridad.</li></ol>
+<p>Si completaste los 5 pasos, tu laboratorio queda documentado en un archivo, reproducible y aislado: exactamente como lo usará el resto del curso.</p>
+<p class="lesson-end">Siguiente lección: la ética, la legalidad y los límites del trabajo de seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

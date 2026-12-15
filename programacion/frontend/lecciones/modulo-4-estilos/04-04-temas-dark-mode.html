@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temas, dark mode y diseño de componentes - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 4 · Estilos modernos</span>
+</header>
+<main class="lesson-content">
+<h1>Temas, dark mode y diseño de componentes</h1>
+<p class="lead">Un producto moderno ofrece <strong>tema claro y oscuro</strong>, recuerda la preferencia del usuario y respeta la del sistema. Hoy montas un sistema de temas con variables CSS, estado de tema en React, persistencia en localStorage y detección automática con <code>matchMedia</code>.</p>
+
+<blockquote>
+Un tema no es "cambiar de negro a blanco": es un sistema de tokens que se reasignan según una preferencia. La app completa se recolorea sola porque cada color, espaciado y radio se lee de una variable, no de un valor fijo.
+</blockquote>
+
+<h2>Variables CSS para temas</h2>
+<p>Define los colores como <strong>tokens</strong> en <code>:root</code> y usa las variables en todo el CSS. Para el dark mode, redefines las mismas variables bajo una clase:</p>
+<pre><code>:root {
+  --color-bg: #ffffff;
+  --color-texto: #0f172a;
+  --color-card: #f8fafc;
+  --color-primary: #2563eb;
+}
+
+.dark {
+  --color-bg: #0f172a;
+  --color-texto: #f1f5f9;
+  --color-card: #1e293b;
+  --color-primary: #3b82f6;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-texto);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+</code></pre>
+<p>Al cambiar la clase <code>dark</code> en el <code>html</code> o <code>body</code>, toda la app se recolorea sola porque todos leen las mismas variables.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No mezcles estilos "de un solo tema" con variables: un color fijo tipo <code>color: #333</code> dentro de un componente se verá mal en dark mode. Todo color de fondo, texto o borde debe venir de una variable de tema.
+</div>
+
+<h3>Paleta completa de tokens semánticos</h3>
+<p>Además de fondo y texto, un tema serio define tokens para tarjetas, bordes, estados y superficies:</p>
+<pre><code>:root {
+  --color-bg: #ffffff;
+  --color-texto: #0f172a;
+  --color-texto-suave: #64748b;
+  --color-card: #f8fafc;
+  --color-borde: #e2e8f0;
+  --color-primary: #2563eb;
+  --color-error: #dc2626;
+  --color-exito: #16a34a;
+}
+
+.dark {
+  --color-bg: #0f172a;
+  --color-texto: #f1f5f9;
+  --color-texto-suave: #94a3b8;
+  --color-card: #1e293b;
+  --color-borde: #334155;
+  --color-primary: #3b82f6;
+  --color-error: #f87171;
+  --color-exito: #4ade80;
+}
+</code></pre>
+
+<h2>Estado de tema en React</h2>
+<p>Guarda el tema en estado y aplícalo a la raíz:</p>
+<pre><code>import { useState } from "react";
+
+function App() {
+  const [tema, setTema] = useState(() =&gt; {
+    return localStorage.getItem("tema") || "claro";
+  });
+
+  function alternarTema() {
+    const nuevo = tema === "claro" ? "oscuro" : "claro";
+    setTema(nuevo);
+  }
+
+  return (
+    &lt;div className={tema}&gt;
+      &lt;button onClick={alternarTema}&gt;
+        Cambiar a {tema === "claro" ? "oscuro" : "claro"}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>La función dentro de <code>useState</code> solo se ejecuta la primera vez, leyendo la preferencia guardada.</p>
+
+<h3>Por qué el tema vive en React y no solo en CSS</h3>
+<p>El CSS solo puede cambiar el tema con media queries (del sistema), pero no puede recordar la decisión del usuario entre visitas. Esa memoria y la lógica "usuario primero, sistema como respaldo" requieren JavaScript: el estado guarda la elección, <code>localStorage</code> la persiste y <code>matchMedia</code> ofrece el valor por defecto.</p>
+
+<h2>Guardar preferencia en localStorage</h2>
+<p>Para que el tema sobreviva al recargar, guárdalo cada vez que cambie con <code>useEffect</code>:</p>
+<pre><code>useEffect(() =&gt; {
+  localStorage.setItem("tema", tema);
+}, [tema]);
+</code></pre>
+
+<h3>Evitar el flash de color equivocado (FOUC)</h3>
+<p>Si aplicas el tema solo desde React, en la primera carga el navegador pinta el tema claro y luego salta al oscuro: un parpadeo molesto. La solución laboral es un script pequeño en el <code>index.html</code> que lee <code>localStorage</code> <strong>antes</strong> de que React monte:</p>
+<pre><code>// En index.html, dentro de &lt;script&gt;
+const temaGuardado = localStorage.getItem("tema");
+if (temaGuardado === "oscuro") {
+  document.documentElement.classList.add("dark");
+}
+</code></pre>
+<p>Así la primera pintura ya lleva el tema correcto y React solo sincroniza el estado después.</p>
+
+<h2>Preferencias del sistema con matchMedia</h2>
+<p>Detecta si el sistema operativo está en modo oscuro:</p>
+<pre><code>const prefiereOscuro = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+).matches;
+
+// Y escuchas cambios en vivo:
+const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+mediaQuery.addEventListener("change", (evento) =&gt; {
+  setTema(evento.matches ? "oscuro" : "claro");
+});
+</code></pre>
+<p>Un buen flujo: usa el valor de <code>localStorage</code> si existe; si no, cae a la preferencia del sistema. El usuario siempre puede sobreescribir con el toggle.</p>
+
+<h3>El orden de prioridad correcto</h3>
+<ol>
+<li>Preferencia explícita del usuario (<code>localStorage</code>).</li>
+<li>Preferencia del sistema (<code>matchMedia</code>).</li>
+<li>Por defecto, tema claro.</li>
+</ol>
+
+<h2>Cómo organizar tokens de diseño</h2>
+<p>Separa los tokens en un lugar central (un <code>tokens.css</code> o las variables de <code>:root</code>) y agrupa por tipos:</p>
+<ul>
+<li><strong>Colores</strong>: <code>--color-primary</code>, <code>--color-bg</code>, <code>--color-texto</code>.</li>
+<li><strong>Espaciados</strong>: <code>--space-1</code> (4px), <code>--space-2</code> (8px), <code>--space-4</code> (16px).</li>
+<li><strong>Tipografía</strong>: <code>--font-base</code>, <code>--font-titulo</code>, tamaños <code>--text-sm</code>, <code>--text-lg</code>.</li>
+<li><strong>Radios y sombras</strong>: <code>--radius</code>, <code>--shadow-card</code>.</li>
+</ul>
+<pre><code>:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --font-base: "Inter", system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-lg: 1.125rem;
+
+  --radius: 8px;
+}
+</code></pre>
+
+<h3>Tabla de tokens y dónde usarlos</h3>
+<table>
+<thead>
+<tr><th>Token</th><th>Tipo</th><th>Uso típico</th><th>Valor claro / oscuro</th></tr>
+</thead>
+<tbody>
+<tr><td><code>--color-bg</code></td><td>Color</td><td>Fondo general de la app</td><td><code>#ffffff</code> / <code>#0f172a</code></td></tr>
+<tr><td><code>--color-texto</code></td><td>Color</td><td>Texto principal</td><td><code>#0f172a</code> / <code>#f1f5f9</code></td></tr>
+<tr><td><code>--color-primary</code></td><td>Color</td><td>Botones y enlaces</td><td><code>#2563eb</code> / <code>#3b82f6</code></td></tr>
+<tr><td><code>--space-4</code></td><td>Espaciado</td><td>Padding estándar</td><td><code>16px</code></td></tr>
+<tr><td><code>--radius</code></td><td>Radio</td><td>Esquinas de tarjetas</td><td><code>8px</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cambiar el valor de un token en un solo lugar debería actualizar toda la app. Si en tu código aparecen <code>#f8fafc</code> o <code>16px</code> sueltos, es señal de que ese token todavía no existe: crea la variable y reemplázalo.
+</div>
+
+<h2>Ejemplo completo: app con toggle, persistencia y preferencia del sistema</h2>
+<p>Todo integrado: estado inicial con prioridad (localStorage y luego sistema), persistencia, detección en vivo y toggle:</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function temaInicial() {
+  const guardado = localStorage.getItem("tema");
+  if (guardado) return guardado;
+
+  const prefiereOscuro = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches;
+  return prefiereOscuro ? "oscuro" : "claro";
+}
+
+function App() {
+  const [tema, setTema] = useState(temaInicial);
+
+  useEffect(() =&gt; {
+    document.documentElement.classList.toggle(
+      "dark",
+      tema === "oscuro"
+    );
+    localStorage.setItem("tema", tema);
+  }, [tema]);
+
+  useEffect(() =&gt; {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const manejarCambio = (evento) =&gt; {
+      if (!localStorage.getItem("tema")) {
+        setTema(evento.matches ? "oscuro" : "claro");
+      }
+    };
+    mediaQuery.addEventListener("change", manejarCambio);
+    return () =&gt; mediaQuery.removeEventListener("change", manejarCambio);
+  }, []);
+
+  return (
+    &lt;div className="app"&gt;
+      &lt;h2&gt;Panel de ejemplo&lt;/h2&gt;
+      &lt;p&gt;El tema se recuerda entre visitas y respeta tu sistema.&lt;/p&gt;
+      &lt;button onClick={() =&gt; setTema(tema === "claro" ? "oscuro" : "claro")}&gt;
+        Cambiar a modo {tema === "claro" ? "oscuro" : "claro"}
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre>
+<p>La clase <code>dark</code> se aplica al <code>documentElement</code> (la etiqueta <code>html</code>), no a un div: así las variables redefinidas alcanzan a todo el árbol. El listener de <code>matchMedia</code> solo actúa si el usuario no fijó una preferencia propia.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error común: <strong>definir el dark mode con valores fijos en componentes sueltos</strong>, como <code>background: #111</code> solo dentro del CSS de un botón. Ese componente se ve "roto" en un tema y el otro no, porque el sistema de variables no se usó. La corrección: ningún valor visual "vive" fuera de los tokens; todos los componentes leen <code>var(--color-*)</code>. Si un color se usa en un solo lugar, aun así merece un token, porque mañana el diseño lo moverá a diez componentes más.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En equipos reales el tema se sube a un <strong>Contexto de tema</strong> (<code>ThemeProvider</code>) para que cualquier componente acceda y lo cambie, se persiste en <code>localStorage</code> y se inicializa antes del montaje para evitar el flash. Los tokens viven en un archivo único de variables (o en <code>@theme</code> de Tailwind, si el proyecto lo usa) y se documentan en un design system. Se respeta <code>prefers-color-scheme</code> y <code>prefers-reduced-motion</code>, y los colores se revisan por <strong>contraste</strong> (WCAG) en ambos temas. Las apps más serias también ofrecen un selector de tres opciones: claro, oscuro y "seguir sistema".</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definir tokens de color, espaciado y tipografía en <code>:root</code> y reescribir una tarjeta usando solo variables.</li>
+<li>Crear el bloque <code>.dark</code> redefiniendo los tokens de color.</li>
+<li>Agregar estado de tema con <code>useState</code> y un botón de toggle.</li>
+<li>Persistir el tema en <code>localStorage</code> con <code>useEffect</code> y leerlo al iniciar.</li>
+<li>Detectar la preferencia del sistema con <code>matchMedia</code> como valor por defecto.</li>
+<li>Montar el ejemplo completo y comprobar en la consola de DevTools que la clase <code>dark</code> se aplica a <code>html</code>.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

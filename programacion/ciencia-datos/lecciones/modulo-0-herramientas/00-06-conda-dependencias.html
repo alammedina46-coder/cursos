@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conda, requirements y dependencias - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Conda, requirements y dependencias</h1>
+<p class="lead">Un proyecto de datos no es solo código: es un conjunto de librerías con versiones exactas que deben reproducirse en otra máquina. Conda, requirements.txt y (cada vez más) pyproject.toml son los sistemas que garantizan que lo que corre en tu computadora corra igual en producción.</p>
+
+<blockquote>
+Reproducibilidad es la regla de oro de la ciencia de datos: si el código funciona hoy en tu máquina, debe funcionar mañana en la de un colega. Las dependencias congeladas en un archivo son la manera de garantizarlo.
+</blockquote>
+
+<h2>Los tres niveles de gestión</h2>
+<p>Hay tres herramientas que resuelven problemas distintos, y es clave no confundirlas:</p>
+<ul>
+<li><strong>venv</strong> (lección 00-01): aísla el Python de cada proyecto.</li>
+<li><strong>pip</strong>: instala paquetes de Python dentro de un entorno.</li>
+<li><strong>Conda</strong>: gestiona entornos Y paquetes, incluyendo librerías de sistema (como versiones de cuPython o CUDA para machine learning).</li>
+</ul>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Gestiona</th><th>Cuándo elegirla</th></tr>
+</thead>
+<tbody>
+<tr><td>venv + pip</td><td>Python y librerías</td><td>La mayoría de los proyectos (más simple)</td></tr>
+<tr><td>Conda</td><td>Entornos, librerías y binarios</td><td>Machine learning pesado y dependencias de sistema</td></tr>
+<tr><td>uv / poetry</td><td>Dependencias + proyecto</td><td>Equipos modernos que quieren todo en uno</td></tr>
+</tbody>
+</table>
+<p>La decisión no es "cuál es mejor" sino "cuál encaja con el proyecto". Si tus librerías son todas de Python (pandas, scikit-learn), venv + pip alcanza. Si necesitas binarios compilados (TensorFlow con CUDA, geospatial con GDAL), Conda te evita dolores de cabeza. Y si el equipo ya usa uv, seguí la corriente del equipo: la consistencia vale más que la preferencia personal.</p>
+
+<h2>Conda en la práctica</h2>
+<p>Conda se instala con <strong>Miniconda</strong> (la versión mínima). Crea y activa entornos con su propia sintaxis:</p>
+<pre><code>conda create -n mi-proyecto python=3.12   # crea un entorno con Python 3.12
+conda activate mi-proyecto                 # lo activa
+conda install numpy pandas matplotlib      # instala desde los canales de Conda
+conda deactivate                           # sale del entorno</code></pre>
+<p>La ventaja de Conda: resuelve conflictos entre versiones de librerías que necesitan binarios compilados (por ejemplo, TensorFlow con una versión concreta de CUDA). Instalar eso con pip puede terminar en errores de librerías de sistema que Conda ya sabe resolver.</p>
+
+<h3>La equivalencia con venv</h3>
+<p>Si ya manejás venv de la lección 00-01, el cambio es de nombres, no de concepto:</p>
+<table>
+<thead>
+<tr><th>Tarea</th><th>venv + pip</th><th>Conda</th></tr>
+</thead>
+<tbody>
+<tr><td>Crear entorno</td><td><code>python -m venv .venv</code></td><td><code>conda create -n nombre</code></td></tr>
+<tr><td>Activar</td><td><code>.venv\Scripts\activate</code></td><td><code>conda activate nombre</code></td></tr>
+<tr><td>Instalar</td><td><code>pip install pandas</code></td><td><code>conda install pandas</code></td></tr>
+<tr><td>Listar paquetes</td><td><code>pip list</code></td><td><code>conda list</code></td></tr>
+<tr><td>Exportar entorno</td><td><code>pip freeze &gt; requirements.txt</code></td><td><code>conda env export &gt; environment.yml</code></td></tr>
+</tbody>
+</table>
+<p>La diferencia conceptual: venv aísla solo el Python de tu sistema, mientras que Conda mantiene su propio Python y sus propios binarios en cada entorno. Por eso los entornos de Conda pesan más, pero se comportan igual en cualquier máquina.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+No mezcles <code>conda install</code> y <code>pip install</code> en el mismo entorno sin cuidado: Conda no sabe lo que pip instaló, y pueden pisarse. Regla práctica: usa Conda para lo pesado (compilado) y pip para el resto, o elige un solo gestor por proyecto.
+</div>
+
+<h2>requirements.txt: el archivo de la reproducción</h2>
+<p>Es el estándar para declarar dependencias de un proyecto. Se genera con el comando que ya viste:</p>
+<pre><code>pip freeze &gt; requirements.txt</code></pre>
+<p>El contenido es una lista de paquetes con versiones exactas:</p>
+<pre><code>numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.8.4
+scikit-learn==1.5.0
+</code></pre>
+<p>Y para reproducir el entorno en otra máquina:</p>
+<pre><code>pip install -r requirements.txt</code></pre>
+<p>El <code>==</code> fija la versión exacta. Eso es lo que se quiere en producción. En desarrollo, a veces se usan rangos (<code>pandas&gt;=2.0</code>) para aceptar actualizaciones menores, pero el archivo que se despliega siempre va con versiones exactas.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: escribir el <code>requirements.txt</code> a mano con los paquetes "que recuerdas". Si te olvidas una dependencia, la otra máquina falla con <code>ModuleNotFoundError</code> y nadie sabe por qué. La corrección es generarlo con <code>pip freeze</code>, que captura la lista real y completa del entorno.
+</div>
+
+<h2>Separar entornos de desarrollo y producción</h2>
+<p>Los proyectos profesionales separan las dependencias según el propósito, para no instalar en producción lo que solo sirve para desarrollar:</p>
+<ul>
+<li><strong><code>requirements.txt</code></strong>: lo mínimo para correr el análisis en producción.</li>
+<li><strong><code>requirements-dev.txt</code></strong>: herramientas de desarrollo (formateadores, linters, test runners), instaladas solo en la máquina de quien desarrolla.</li>
+</ul>
+<p>El <code>requirements-dev.txt</code> suele empezar con <code>-r requirements.txt</code> para incluir las de producción y luego sumar las del desarrollo:</p>
+<pre><code>-r requirements.txt
+black
+pytest
+jupyterlab
+</code></pre>
+
+<h3>Conda también documenta: environment.yml</h3>
+<p>Cuando el proyecto usa Conda, el archivo de reproducción es <code>environment.yml</code>, que incluye además la versión de Python y los canales:</p>
+<pre><code>name: mi-proyecto
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=1.26
+  - pandas=2.2
+  - pip
+  - pip:
+    - -r requirements.txt</code></pre>
+<p>Fíjate en el bloque final: combina Conda para lo pesado y pip para el resto, respetando la regla del callout de arriba. Reproducir ese entorno es un solo comando: <code>conda env create -f environment.yml</code>.</p>
+
+<h2>El futuro: pyproject.toml</h2>
+<p>La comunidad está migrando a <code>pyproject.toml</code>, un archivo único que declara dependencias, metadatos del proyecto y configuración de herramientas. Herramientas modernas como <strong>uv</strong> (muy rápida) o <strong>poetry</strong> lo usan como centro:</p>
+<pre><code>[project]
+name = "mi-analisis"
+version = "0.1.0"
+requires-python = "&gt;=3.11"
+dependencies = [
+    "numpy&gt;=1.26",
+    "pandas&gt;=2.0",
+]
+
+[dependency-groups]
+dev = ["black", "pytest"]
+</code></pre>
+<p>No necesitas migrar hoy: los equipos conviven con ambos. Pero entender <code>pyproject.toml</code> te da ventaja, porque cada vez más repositorios modernos lo usan y herramientas como <code>uv</code> generan el entorno en segundos:</p>
+<pre><code>uv venv
+uv pip install -r requirements.txt
+uv run python analisis.py</code></pre>
+
+<h2>Verificar y documentar la versión de Python</h2>
+<p>Además de las librerías, la <strong>versión de Python</strong> es una dependencia. Guárdala en el <code>README.md</code> y en el <code>.python-version</code> del proyecto:</p>
+<pre><code>python --version    # 3.12.x
+py --list           # versiones instaladas en Windows</code></pre>
+<p>Un proyecto con <code>.python-version</code> deja claro qué interpretador necesita. Los errores "esto corría en mi máquina" suelen ser diferencias de versión de Python o de librerías: fijar ambas versiones lo elimina.</p>
+
+<h2>Ejemplo completo: reproducir un proyecto desde cero</h2>
+<p>Vamos a simular que un colega te pasa un proyecto y vos lo levantas sin saber nada de antemano. Primero, el que crea el proyecto congela sus dependencias:</p>
+<pre><code>conda create -n mi-proyecto python=3.12
+conda activate mi-proyecto
+conda install numpy pandas matplotlib
+pip freeze &gt; requirements.txt</code></pre>
+<p>Después, vos (o cualquier otra persona) lo reproducen en una máquina limpia:</p>
+<pre><code>conda env create -f environment.yml
+conda activate mi-proyecto
+python analisis.py</code></pre>
+<p>Y el script que corre:</p>
+<pre><code>import pandas as pd
+
+df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
+print(df.mean())
+
+import numpy as np
+print("NumPy:", np.__version__)</code></pre>
+<p>Ese es el flujo completo de la reproducibilidad: <strong>el creador congela, el que recibe reproduce</strong>. Si el segundo comando funciona en una máquina limpia, el proyecto es confiable. Esa verificación en frío es exactamente lo que un equipo serio exige antes de aceptar un análisis.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>La gestión de dependencias es parte de la calidad de cualquier proyecto de datos:</p>
+<ul>
+<li><strong>El primer commit</strong> de un proyecto nuevo incluye <code>requirements.txt</code> (o <code>pyproject.toml</code>) y el <code>.python-version</code>. Sin eso, nadie más puede ejecutarlo.</li>
+<li><strong>En la review de código</strong>, cualquier import nuevo debe venir con su línea en <code>requirements.txt</code>: es un comentario estándar de los revisores.</li>
+<li><strong>En producción</strong>, el despliegue ejecuta <code>pip install -r requirements.txt</code> sobre una imagen limpia: si el entorno se reproduce ahí, funciona para todos.</li>
+<li><strong>Las actualizaciones</strong> se prueban en una rama: se sube la versión de la librería, se corren los tests, y solo si pasan se fusiona.</li>
+</ul>
+<p>En las entrevistas preguntan "¿cómo reproducirías un análisis de un colega que dejó la empresa?" y la respuesta describe exactamente esto: un repo con <code>requirements.txt</code> y un README que dice cómo levantar el entorno.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En tu proyecto de práctica, instala <code>numpy</code> y <code>pandas</code> en su entorno.</li>
+<li>Genera <code>requirements.txt</code> con <code>pip freeze &gt; requirements.txt</code>.</li>
+<li>Examina el archivo: verifica que aparecen numpy y pandas con su versión exacta.</li>
+<li>Crea un segundo entorno y repite <code>pip install -r requirements.txt</code> ahí.</li>
+<li>Confirma con <code>pip list</code> que el segundo entorno quedó idéntico al primero.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes congelar y reproducir dependencias: el requisito mínimo de cualquier proyecto de datos serio.</p>
+<p class="lesson-end">Las dependencias congeladas son la memoria de tu proyecto: sin ellas, tu análisis es solo una anécdota en tu máquina. Con ellas, es un proceso que cualquiera puede repetir.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

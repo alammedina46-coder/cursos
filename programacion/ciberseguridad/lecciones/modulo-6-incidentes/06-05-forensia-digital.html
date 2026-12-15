@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forensia digital básica - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 6 · Respuesta a incidentes y forense</span>
+</header>
+<main class="lesson-content">
+<h1>Forensia digital básica</h1>
+<p class="lead">La forensia digital recolecta y analiza evidencia electrónica con un método que aguante un escrutinio legal o una auditoría. En esta lección vas a aprender los principios básicos, la cadena de custodia y las herramientas de análisis de discos, memoria y archivos. Todo se practica sobre imágenes de prueba propias, nunca sobre sistemas ajenos.</p>
+<blockquote>El principio forense más importante: "no toques la evidencia". Todo análisis se hace sobre una copia exacta de la imagen, nunca sobre el original. Y la regla legal: sin autorización escrita, no hay análisis, por más buena que sea la intención.</blockquote>
+
+<h2>Principios de la forensia digital</h2>
+<p>La forensia aplica el método científico a la evidencia digital. Tres principios gobiernan todo el trabajo:</p>
+<ul>
+<li><strong>Integridad</strong>: la evidencia no se modifica; se trabaja sobre copias y se verifican hashes.</li>
+<li><strong>Cadena de custodia</strong>: se documenta quién tuvo la evidencia, cuándo y para qué, sin interrupciones.</li>
+<li><strong>Reproducibilidad</strong>: otro analista con la misma imagen debe llegar a las mismas conclusiones.</li>
+</ul>
+<p>Estos principios no son formalismo burocrático: son lo que separa a un análisis forense de "una persona mirando archivos". Si no podés demostrar que la evidencia no fue alterada, el informe no sirve ni para un tribunal ni para una auditoría.</p>
+
+<h3>Orden de volatilidad</h3>
+<table>
+<thead>
+<tr><th>Dato</th><th>Volatilidad</th><th>Cuándo se captura</th></tr>
+</thead>
+<tbody>
+<tr><td>Memoria RAM</td><td>Muy volátil</td><td>Primero, antes de apagar</td></tr>
+<tr><td>Procesos y conexiones</td><td>Volátil</td><td>Durante la respuesta en vivo</td></tr>
+<tr><td>Disco</td><td>Persistente</td><td>Copia forense con write blocker</td></tr>
+<tr><td>Logs remotos</td><td>Externa</td><td>Desde el SIEM o servidores centrales</td></tr>
+</tbody>
+</table>
+<p>El orden de volatilidad manda: se captura primero lo que dura menos. La memoria se apaga con el equipo, así que se captura antes de pensar en apagar el sistema.</p>
+
+<h2>Cadena de custodia</h2>
+<p>La cadena de custodia es el registro cronológico de la evidencia: cuándo se obtuvo, dónde se guardó, quién la tuvo y qué se le hizo. Si la cadena se rompe, la evidencia puede volverse inadmisible en un proceso judicial.</p>
+<p>Se documenta con formularios (fecha, hora, descripción, hash, responsable, motivo del movimiento) y la evidencia se guarda en un lugar seguro con acceso controlado. En un trabajo real, es la diferencia entre "evidencia" y "un archivo que encontraste".</p>
+
+<h3>Qué registra el formulario</h3>
+<p>Un formulario de cadena de custodia captura, como mínimo: número de caso, descripción del ítem, identificador único, hash calculado, fecha y hora de cada movimiento, quién lo entrega y quién lo recibe, y el motivo. Cada traspaso se firma; un traspaso sin firmar es una ruptura de la cadena.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Montar el disco original en modo escritura "para mirar un archivo rápido" destruye la evidencia: cambia timestamps y modifica el medio. Siempre se usa un write blocker de hardware o se trabaja sobre la copia, nunca sobre el original.</div>
+
+<h2>Herramientas de análisis</h2>
+<p>Las herramientas forenses se dividen en captura, preservación y análisis. Las usás sobre imágenes de práctica (discos de prueba que armás vos, volcados de memoria de laboratorio) y nada más.</p>
+<ul>
+<li><strong>dc3dd</strong>: copia forense del disco con hash calculado en el camino.</li>
+<li><strong>hashdeep</strong>: verifica integridad de conjuntos de archivos con hashes.</li>
+<li><strong>strings</strong>: extrae texto legible de binarios y volcados.</li>
+<li><strong>Autopsy</strong>: análisis de imágenes de disco con interfaz gráfica.</li>
+<li><strong>Volatility</strong>: análisis de volcados de memoria RAM.</li>
+<li><strong>dcfldd</strong>: copia y clona con verificación y fragmentación de salida.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Capa de análisis</th><th>Herramienta</th><th>Qué busca</th></tr>
+</thead>
+<tbody>
+<tr><td>Disco</td><td>Autopsy, dcfldd</td><td>Archivos, metadatos, elementos borrados</td></tr>
+<tr><td>Memoria</td><td>Volatility</td><td>Procesos, conexiones, código inyectado</td></tr>
+<tr><td>Binarios</td><td>strings, hashdeep</td><td>Cadenas de texto, integridad</td></tr>
+<tr><td>Red</td><td>pcap, Zeek</td><td>Comunicaciones y flujos</td></tr>
+</tbody>
+</table>
+
+<h3>Análisis de memoria con Volatility</h3>
+<p>La memoria RAM guarda lo que corría al momento de la captura: procesos, líneas de comando, conexiones de red y hasta malware que nunca llegó a tocar el disco. Volatility extrae esa información con perfiles específicos del sistema operativo. Un volcado de memoria bien analizado puede revelar un ataque que el disco no muestra.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para practicar con seguridad, hay imágenes públicas de entrenamiento (como los volcados de prueba de laboratorios académicos) y discos que podés armar vos con archivos propios. Siempre confirmá el origen de la imagen y que sea de práctica.</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+"Como es mi empresa y yo tengo acceso, le saco una copia al disco del servidor de un tercero y lo analizo en mi notebook." Analizar un sistema ajeno sin autorización escrita es ilegal, aunque trabajes en la empresa y aunque tengas permisos técnicos.
+<strong class="tag">Corrección</strong>
+La forensia se practica en tu laboratorio: armá discos y volcados de prueba propios, o usá imágenes públicas de entrenamiento. En el trabajo, solo se tocan sistemas con orden de autorización firmada y dentro del alcance del caso.
+</div>
+
+<h3>Forensia de disco vs forensia de memoria</h3>
+<p>El disco cuenta qué pasó de forma persistente: archivos, metadatos, historial. La memoria cuenta qué pasaba en ese momento: procesos vivos, conexiones, comandos sin escribir a disco. Las dos se complementan: un malware que solo vivió en RAM no deja rastro en disco, y un archivo borrado del disco no está en la memoria.</p>
+<p>Por eso el orden de captura importa tanto: si apagás el equipo antes de volcar la RAM, perdés para siempre la capa de memoria. La práctica en laboratorio con volcados de prueba te deja entender esta diferencia antes de que importe en un caso real.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Análisis de una imagen de disco de práctica en Linux:</p>
+<pre><code># 1. Copia forense con hash (sobre imagen de prueba propia)
+dc3dd if=/dev/sdb of=/mnt/forense/caso1.dd hash=sha256 hashwindow=64M
+sha256sum /mnt/forense/caso1.dd
+
+# 2. Verificar integridad de un conjunto de archivos
+hashdeep -c hashes.txt -r /mnt/forense/extraidos/
+
+# 3. Buscar texto legible en un binario sospechoso
+strings -n 8 /mnt/forense/muestras/backup.exe | head -40
+
+# 4. Obtener metadatos de archivos
+stat /mnt/forense/extraidos/documento.docx
+ls -la --time-style=full-iso /mnt/forense/extraidos/</code></pre>
+<p>Después, con Autopsy se monta la imagen y se navega por archivos borrados, metadatos y registros de actividad. Con Volatility, si hay un volcado de memoria, se listan procesos y se extrae la línea de comando de lo que corría al momento de la captura.</p>
+<pre><code>volatility -f memoria.dmp imageinfo
+volatility -f memoria.dmp --profile=Win10x64_19041 pslist
+volatility -f memoria.dmp --profile=Win10x64_19041 cmdline</code></pre>
+
+<h3>El informe forense</h3>
+<p>El informe forense cierra el análisis: explica la metodología, los artefactos examinados, los hallazgos con su evidencia y las conclusiones. Cada hallazgo se apoya en un hash y en el comando que lo produjo, para que otro analista pueda reproducirlo.</p>
+<p>El informe distingue lo que está confirmado de lo que es hipótesis, y declara las limitaciones del análisis (datos que faltaban, herramientas que no se pudieron usar). Esa honestidad es la que le da valor al documento frente a un tribunal o un auditor.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La autorización va antes que el análisis</strong>: sin orden firmada y alcance definido, el forense no toca el sistema, aunque sea interno.</li>
+<li><strong>Se captura con herramientas que registran el hash</strong>: el propio proceso de copia deja la prueba de que la imagen es exacta y no fue tocada.</li>
+<li><strong>Se trabaja en un entorno aislado</strong>: la máquina forense no está conectada a la red de la organización durante el análisis.</li>
+<li><strong>Se documenta cada comando</strong>: el informe final incluye qué se ejecutó, sobre qué y qué resultado dio, para que sea reproducible.</li>
+<li><strong>Se concluye con evidencia, no con sospechas</strong>: cada afirmación del informe se apoya en un artefacto y su hash.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una imagen de práctica: formateá un pendrive de prueba y copiale archivos tuyos.</li>
+<li>Hacé la copia forense con <code>dc3dd</code> o <code>dcfldd</code> y registrá el hash.</li>
+<li>Verificá la integridad de los archivos copiados con <code>hashdeep</code>.</li>
+<li>Corré <code>strings</code> sobre un binario de prueba y anotá 5 cadenas de interés.</li>
+<li>Armá el formulario de cadena de custodia de tu evidencia de práctica.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Comunicación y reportes de incidentes.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reconocimiento y OSINT - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>Reconocimiento y OSINT</h1>
+<p class="lead">El pentest no empieza con nmap: empieza con Google, DNS y registros públicos. El reconocimiento es la fase que más superficie de ataque descubre por unidad de esfuerzo, y OSINT (Open Source Intelligence) es la disciplina de recolectar información de fuentes abiertas sin tocar el objetivo. En esta lección vas a separar lo pasivo de lo activo, usar las herramientas correctas y aprender a documentar todo para el reporte.</p>
+
+<blockquote>
+OSINT no es espionaje ni magia: es información pública que el propio objetivo publicó, cruzada con contexto. Si sabés qué dejar de compartir en público, sabés qué buscar. El reconocimiento convierte "la empresa X" en "el stack Y con los usuarios Z", y eso decide qué exploits tienen sentido probar.
+</blockquote>
+
+<h2>Reconocimiento pasivo vs activo</h2>
+<p>La diferencia no es técnica sino legal y operativa: en el <strong>reconocimiento pasivo</strong> no enviás tráfico al objetivo; leés registros DNS, bases whois, motores de búsqueda y repositorios públicos. En el <strong>activo</strong> tocás el objetivo con peticiones (nmap, curl, navegador) y eso ya requiere estar dentro del alcance firmado. La regla de oro: pasivo primero, activo después, y nada de activo sin autorización.</p>
+<table>
+<thead>
+<tr><th>Fuente</th><th>Dato que aporta</th><th>Tipo</th></tr>
+</thead>
+<tbody>
+<tr><td>Whois / RDAP</td><td>Registrante, fechas, servidores DNS</td><td>Pasivo</td></tr>
+<tr><td>DNS público</td><td>Subdominios, registros MX/TXT/SPF</td><td>Pasivo</td></tr>
+<tr><td>Google / Shodan</td><td>Páginas indexadas, servicios expuestos</td><td>Pasivo</td></tr>
+<tr><td>Repositorios públicos</td><td>Código filtrado, credenciales, doc interna</td><td>Pasivo</td></tr>
+<tr><td>curl / navegador</td><td>Respuestas del servidor</td><td>Activo</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué el pasivo es tan valioso</h3>
+<p>El reconocimiento pasivo no genera ruido en el objetivo ni alerta a los equipos de defensa, así que se puede hacer antes de arrancar el engagement formal, incluso en la fase de oferta. Además es el que descubre los activos olvidados: subdominios viejos, paneles de admin sin indexar mal, o credenciales filtradas en un repo público. Los atacantes reales hacen exactamente lo mismo, por eso un pentest que salta el pasivo no refleja el riesgo real.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La frontera pasivo/activo no es una opinión: si tu request llega al servidor del objetivo, es actividad y necesita alcance. El "cliente" que te dice "buscá lo que quieras en Google" no te autoriza a escanear. Todo lo que toque infraestructura del objetivo se documenta y se hace dentro de las ventanas acordadas.
+</div>
+
+<h2>Herramientas de reconocimiento pasivo</h2>
+<p>El kit básico cabe en una terminal y todas las herramientas son reales y de uso estándar:</p>
+<ul>
+<li><strong>whois</strong> (o RDAP vía curl): registrante, fechas de creación, nameservers. Sirve para detectar dominios sin renovar o infraestructura con dueño distinto al esperado.</li>
+<li><strong>dig</strong>: consulta DNS con precisión. <code>dig A</code>, <code>dig MX</code>, <code>dig TXT</code>, <code>dig ANY</code> (suele estar bloqueado).</li>
+<li><strong>theHarvester</strong>: agrega emails, subdominios y hosts desde motores de búsqueda, Google y Shodan.</li>
+<li><strong>Shodan / Censys</strong>: indexan servicios expuestos en internet; buscás por dominio, IP o banner.</li>
+<li><strong>Google dorking</strong>: operadores de búsqueda para encontrar archivos, paneles y strings filtrados.</li>
+<li><strong>GitHub/GitLab público</strong>: buscar el nombre del proyecto, emails de commits y secretos cometidos por error.</li>
+</ul>
+<table>
+<thead>
+<tr><th>Dork</th><th>Qué encuentra</th></tr>
+</thead>
+<tbody>
+<tr><td>site:dev.local filetype:pdf</td><td>Documentos internos publicados</td></tr>
+<tr><td>site:dev.local inurl:admin</td><td>Páginas de administración indexadas</td></tr>
+<tr><td>"dev.local" password</td><td>Strings con la palabra password junto al dominio</td></tr>
+<tr><td>intitle:"index of" "dev.local"</td><td>Directorios listados sin protección</td></tr>
+<tr><td>site:github.com "dev.local"</td><td>Código público que referencia el dominio</td></tr>
+</tbody>
+</table>
+
+<h3>Enumeración de subdominios</h3>
+<p>Los subdominios son el inventario oculto: un test.dev.local con una consola admin sin MFA vale más que el sitio principal endurecido. La enumeración se hace combinando pasivo (certificados en Certificate Transparency, fuentes de theHarvester) y activo (diccionarios de fuerza bruta DNS con <code>ffuf</code> o <code>gobuster dns</code>).</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: hacer fuerza bruta de subdominios contra el DNS autoritativo del objetivo desde el minuto uno, sin haber hecho el pasivo. Resultado: alertas de bloqueo, listas de "dominios" que son ruido de CDN, y el verdadero activo (un subdominio de certificado olvidado) nunca aparece. La corrección: primero Certificate Transparency y fuentes pasivas, luego el diccionario, y solo DNS activo contra los servidores del alcance.
+</div>
+
+<h2>Cómo documentar el reconocimiento</h2>
+<p>Lo que no documentás no existe. Cada hallazgo de esta fase se registra porque alimenta el reporte y la siguiente fase. El estándar es una planilla con: el dato encontrado, la fuente, la fecha, el valor (por qué importa) y la evidencia (captura o comando). Se usa una estructura de carpetas por objetivo:</p>
+<pre><code>auditoria/dev.local/
+  scope.txt          # alcance y reglas del engagement
+  recon/
+    pasivo.txt       # whois, DNS, emails, dorks usados
+    subdominios.txt  # lista de hosts y de dónde salieron
+    activo.txt       # nmap, curls, respuestas clave
+  evidencias/        # screenshots y requests capturados
+  reporte/           # hallazgos y borradores</code></pre>
+<p>Esa estructura es la que después te permite armar el informe sin reconstruir de memoria. En un trabajo real cada tester tiene su sistema, pero todos comparten el principio: trazabilidad de cada dato a su fuente.</p>
+<table>
+<thead>
+<tr><th>Campo de la planilla</th><th>Ejemplo</th><th>Por qué importa</th></tr>
+</thead>
+<tbody>
+<tr><td>Dato</td><td>mail.dev.local responde en 10.0.0.15</td><td>Es el hallazgo en sí</td></tr>
+<tr><td>Fuente</td><td>Certificate Transparency (crt.sh)</td><td>Permite citar y re-verificar</td></tr>
+<tr><td>Fecha</td><td>2026-08-05</td><td>Define vigencia del dato</td></tr>
+<tr><td>Valor</td><td>Posible consola de mail con login</td><td>Conecta el dato con el riesgo</td></tr>
+</tbody>
+</table>
+
+<h3>Qué se considera evidencia y qué ruido</h3>
+<p>No todo lo que encontrás es un hallazgo: el dato se vuelve evidencia cuando se puede vincular a un riesgo y a una acción. Un email publicado de un empleado es ruido si no lleva a una superficie de ataque; el mismo email combinado con un panel admin que usa ese nombre como usuario es evidencia de un objetivo de fuerza bruta. La regla para documentar: registrar el dato, la fuente y la fecha siempre, pero marcar como evidencia solo lo que alimenta la siguiente fase del engagement. Así la planilla no se convierte en un basurero de curiosidades.</p>
+
+<h2>Ejemplo completo: reconocimiento de un objetivo de prueba</h2>
+<p>Flujo de punta a punta contra el dominio de documentación dev.local (192.0.2.10). El objetivo es llegar al final con un inventario accionable, no con una descarga de datos:</p>
+<pre><code># 1. Identidad del dominio (pasivo)
+whois dev.local
+dig A dev.local
+dig MX dev.local
+dig TXT dev.local
+
+# 2. Emails y subdominios desde fuentes públicas (pasivo)
+theHarvester -d dev.local -b google,crtsh,shodan -l 200
+
+# 3. Certificados como inventario de subdominios (pasivo)
+curl -s "https://crt.sh/?q=%25.dev.local&amp;output=json" | jq -r '.[].name_value'
+
+# 4. Google dorking para archivos y paneles (pasivo)
+#    site:dev.local inurl:admin
+#    site:dev.local filetype:sql
+
+# 5. Búsqueda de secretos en repositorios públicos (pasivo)
+#    busqueda: dev.local password, tokens API, claves
+
+# 6. Verificación activa, ya dentro de alcance (activo)
+dig +short A www.dev.local
+curl -sI https://dev.local
+nmap -sV -p 80,443 192.0.2.10
+
+# 7. Documentación de cada hallazgo en recon/pasivo.txt</code></pre>
+<p>Notá el orden: nada tocó al objetivo hasta el paso 6. Toda la superficie se descubrió con DNS, certificados y buscadores, y recién entonces se verificó activamente.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La fase de oferta ya incluye OSINT</strong>: se hace pasivo ligero para dimensionar el alcance y cobrar correctamente. Un dominio con 300 subdominios no se cotiza igual que uno con 3.</li>
+<li><strong>Inventario centralizado</strong>: los hallazgos van a una planilla compartida (o un tool de gestión tipo Archery) con fuente y fecha, para que el reporte sea auditable.</li>
+<li><strong>Detección de "shadow IT"</strong>: el cliente suele no saber que tiene un dev.dev.local con una consola admin. Encontrarlo y reportarlo es un hallazgo de proceso, no solo técnico.</li>
+<li><strong>Privacidad del cliente</strong>: los datos de empleados encontrados en el pasivo se tratan como información sensible y se incluyen solo si son relevantes para el riesgo, nunca como curiosidad.</li>
+<li><strong>Reproducibilidad</strong>: cada comando queda guardado con su salida, porque en el reporte te van a preguntar "¿dónde salió eso?" y la respuesta debe ser una cita del archivo de evidencias.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá la carpeta <code>auditoria/lab/</code> con la estructura de recon/ y evidencias/ de la lección.</li>
+<li>Hacé reconocimiento pasivo de <code>127.0.0.1</code> y de tu propia máquina local: inventariá qué servicios tenés expuestos con <code>netstat -ano</code> (es tu máquina, estás en alcance).</li>
+<li>Usá <code>curl -sI http://127.0.0.1/DVWA</code> y anotá los headers que revelan tecnología (Server, X-Powered-By) en recon/activo.txt.</li>
+<li>Buscá con <code>curl</code> el <code>robots.txt</code> de la DVWA local y registrá qué rutas revela.</li>
+<li>Redactá una entrada de planilla de hallazgo para "la DVWA local expone la versión de PHP en headers", con fuente, fecha y por qué importa.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya convertís datos sueltos en un inventario documentado y trazable, que es exactamente lo que se paga en un engagement.</p>
+<p class="lesson-end">Siguiente lección: escaneo y enumeración, donde el inventario se vuelve superficie de ataque concreta.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

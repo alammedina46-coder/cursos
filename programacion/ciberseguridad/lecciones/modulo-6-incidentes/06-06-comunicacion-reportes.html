@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicación y reportes de incidentes - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 6 · Respuesta a incidentes y forense</span>
+</header>
+<main class="lesson-content">
+<h1>Comunicación y reportes de incidentes</h1>
+<p class="lead">La respuesta a un incidente no termina cuando el sistema vuelve a funcionar: termina con un reporte claro para la gerencia, para legal y para la propia mejora del equipo. En esta lección vas a aprender a comunicar durante el incidente, a escribir reportes con distintos destinatarios y a cumplir con las obligaciones de notificación.</p>
+<blockquote>Ningún analista "hizo un buen trabajo" si su reporte no se entiende. La gerencia no necesita el detalle técnico de los logs; necesita saber qué pasó, cuánto afecta al negocio y qué se hizo al respecto.</blockquote>
+
+<h2>Comunicación durante el incidente</h2>
+<p>La comunicación en plena respuesta tiene reglas distintas a la del día a día. Hay un canal oficial, un formato de actualizaciones y una persona que decide qué se comunica y a quién. El resto del equipo no informa por su cuenta: evita versiones contradictorias.</p>
+<p>Las actualizaciones periódicas son obligatorias aunque no haya novedades: "sin novedad" también se informa, porque la gerencia necesita saber que el equipo sigue activo y que el caso no se perdió. El silencio es el peor comunicado.</p>
+
+<h3>Tipos de actualización según el destinatario</h3>
+<table>
+<thead>
+<tr><th>Destinatario</th><th>Qué necesita</th><th>Formato</th></tr>
+</thead>
+<tbody>
+<tr><td>Gerencia</td><td>Severidad, impacto al negocio, plan y plazos</td><td>1 página, sin siglas técnicas</td></tr>
+<tr><td>Equipo técnico</td><td>Detalle de la investigación, decisiones tomadas</td><td>Timeline, logs, comandos</td></tr>
+<tr><td>Legal / compliance</td><td>Obligaciones de notificación, evidencia preservada</td><td>Documentación formal</td></tr>
+<tr><td>Usuarios</td><td>Qué les afecta y qué deben hacer</td><td>Comunicado simple y concreto</td></tr>
+<tr><td>Prensa / clientes (si corresponde)</td><td>Mensaje oficial coordinado con comunicación</td><td>Declaración autorizada</td></tr>
+</tbody>
+</table>
+<p>La regla de fondo: cada audiencia recibe el nivel de detalle que puede usar. Contarle a un usuario qué regla de Suricata disparó no lo ayuda a cambiar su contraseña; contarle a gerencia que "hubo un malware" sin impacto no le sirve para decidir.</p>
+
+<h2>El reporte de incidente</h2>
+<p>El reporte final es el documento que deja la evidencia del incidente y del trabajo del equipo. Una estructura profesional y probada es la del NIST SP 800-61, con secciones para el resumen ejecutivo y el detalle técnico.</p>
+<p>El reporte distingue siempre hechos de hipótesis: lo confirmado con evidencia se escribe como hecho, y lo que falta verificar se marca explícitamente como pendiente. Esa honestidad técnica es lo que construye confianza con gerencia.</p>
+
+<h3>Escribir para dos lectores</h3>
+<p>El arte del reporte es servir a dos lectores al mismo tiempo: el ejecutivo que lee solo el resumen y el técnico que lee los anexos. Por eso la estructura va de lo general a lo particular: resumen, detalle, anexos. Si el resumen está bien, el reporte cumple su función principal.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El resumen ejecutivo se escribe para alguien que lee el reporte en el ascensor: tres párrafos que expliquen el problema y la solución sin que tenga que saber qué es un endpoint. El detalle técnico va después, para quien quiera profundizar.</div>
+
+<h3>Reuniones post-incidente</h3>
+<p>Además del reporte escrito, el equipo hace una reunión de cierre donde se discuten las lecciones aprendidas en persona. La reunión no busca culpables: busca causas y mejoras. La diferencia se nota en la calidad de lo que la gente dice cuando no tiene miedo de equivocarse.</p>
+<p>El resultado de la reunión es una lista de acciones correctivas con responsable y fecha, que se hace seguimiento en las reuniones siguientes. Sin seguimiento, las lecciones aprendidas son un documento que nadie vuelve a abrir.</p>
+
+<h2>Ejemplo completo</h2>
+<p>La plantilla de reporte que usás en un trabajo real, con la estructura del NIST SP 800-61:</p>
+<pre><code>REPORTE DE INCIDENTE
+
+1. RESUMEN EJECUTIVO (para gerencia)
+   - Qué pasó, cuándo, qué se afectó y qué se hizo.
+
+2. DETALLE DEL INCIDENTE
+   - Timeline completo con hora, evento y evidencia.
+   - Hosts afectados y datos expuestos.
+   - Técnicas usadas (IDs MITRE ATT&CK).
+
+3. RESPUESTA EJECUTADA
+   - Contencion, erradicacion y recuperacion aplicadas.
+
+4. ANALISIS DE CAUSA RAIZ
+   - Por que paso y que puerta quedo cerrada.
+
+5. LECCIONES APRENDIDAS
+   - Que salio bien, que salio mal, que cambiamos.
+
+6. RECOMENDACIONES Y PLAZOS
+   - Acciones concretas con responsable y fecha.</code></pre>
+<p>Fijate cómo cada sección tiene un destinatario: el resumen ejecutivo es para gerencia, el detalle técnico es para el equipo y los IDs de ATT&CK son para quien compare con inteligencia de amenazas. Un reporte sin recomendaciones con fecha es un informe, no un plan.</p>
+
+<h2>Obligaciones de notificación</h2>
+<p>Según el país y el sector, una organización puede estar obligada a notificar incidentes a una autoridad: fugas de datos personales suelen disparar plazos de notificación estrictos. Conocer el marco legal es parte del trabajo, aunque no seas abogado: tu reporte es el insumo que legal usa para decidir y notificar.</p>
+<ul>
+<li><strong>Plazos</strong>: muchas regulaciones exigen notificar dentro de 72 horas de detectar la fuga.</li>
+<li><strong>Contenido</strong>: qué datos se vieron afectados, cuántas personas, qué medidas se tomaron.</li>
+<li><strong>Registros</strong>: aun sin notificar, puede exigirse documentar el incidente y la decisión.</li>
+<li><strong>Evidencia</strong>: la cadena de custodia y la preservación son claves si hay proceso legal.</li>
+</ul>
+
+<h3>La notificación a usuarios</h3>
+<p>Cuando el incidente afecta a empleados o clientes, el comunicado explica qué pasó sin dar detalles técnicos, qué datos pudieron verse afectados y qué pasos tiene que seguir la persona (cambiar contraseña, vigilar su cuenta). El tono es factual y sin alarmismo innecesario.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Nunca brindes detalles del incidente a personas ajenas al equipo sin autorización: ni en el ascensor, ni en redes, ni a familiares. La información de un incidente activo es sensible y su divulgación temprana puede dañar a la organización o interferir con la investigación.</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Escribir un reporte técnico de 40 páginas con todos los logs y mandárselo a gerencia tal cual. Nadie lo va a leer, el incidente queda sin interpretación y la decisión de invertir en seguridad se pierde en el detalle.
+<strong class="tag">Corrección</strong>
+Cada reporte se adapta al destinatario: gerencia recibe el resumen ejecutivo con impacto y recomendaciones, y el equipo técnico recibe el anexo con el timeline y los logs. Un reporte se evalúa por cuántas acciones concretas genera, no por su extensión.
+</div>
+
+<h3>Métricas de la comunicación</h3>
+<p>La comunicación también se mide: tiempos de primera notificación, cantidad de actualizaciones, cobertura de destinatarios y cumplimiento de los plazos regulatorios. Esas métricas se revisan en el cierre del incidente como cualquier otra parte de la respuesta.</p>
+<p>Una métrica clásica es el "tiempo hasta la primera notificación a gerencia": si pasan horas sin que la gerencia sepa que hay un incidente, la comunicación falló, aunque la respuesta técnica haya sido buena.</p>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Qué mide</th></tr>
+</thead>
+<tbody>
+<tr><td>Tiempo hasta primera notificación</td><td>Velocidad en informar a gerencia</td></tr>
+<tr><td>Frecuencia de actualizaciones</td><td>Ritmo de comunicación en vivo</td></tr>
+<tr><td>Cobertura de destinatarios</td><td>Que llegue a todos los involucrados</td></tr>
+<tr><td>Cumplimiento de plazos legales</td><td>Notificación dentro del plazo regulatorio</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las actualizaciones en vivo siguen un ritmo</strong>: durante el incidente hay reportes de estado cada X horas, aunque no haya novedades ("sin novedad" también se informa).</li>
+<li><strong>Se evita el lenguaje alarmista</strong>: "posible" y "confirmado" se usan con precisión; una filtración potencial no es una filtración confirmada.</li>
+<li><strong>El reporte distingue hechos de hipótesis</strong>: todo lo que no está confirmado con evidencia se marca como pendiente de verificación.</li>
+<li><strong>Las recomendaciones tienen responsable y fecha</strong>: una recomendación sin dueño es una intención, no un plan.</li>
+<li><strong>Se guarda la versión final en un repositorio</strong>: el reporte y sus anexos quedan archivados con acceso restringido para auditorías futuras.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí un incidente ficticio (por ejemplo, fuga de una base de clientes).</li>
+<li>Escribí el resumen ejecutivo en 3 párrafos, sin siglas técnicas.</li>
+<li>Armá el timeline del incidente con 6 eventos y sus horas.</li>
+<li>Definí qué debe notificar la organización según un plazo de 72 horas y qué incluiría la notificación.</li>
+<li>Redactá 3 recomendaciones con responsable y fecha de vencimiento.</li>
+</ol>
+<p class="lesson-end">Completaste los Módulos 5 y 6. Próximo: Módulo 7 · Seguridad de aplicaciones.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

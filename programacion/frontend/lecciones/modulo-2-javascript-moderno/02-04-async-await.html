@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Async/await, promesas y errores - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 2 · JavaScript moderno en el navegador</span>
+</header>
+<main class="lesson-content">
+  <h1>Async/await, promesas y errores</h1>
+  <p class="lead">Operaciones como pedir datos a un servidor no terminan al instante. Las promesas representan ese resultado futuro y async/await es la forma más legible de trabajar con ellas.</p>
+
+  <blockquote>JavaScript es de un solo hilo: solo puede hacer una cosa a la vez. Las promesas son su truco para no quedarse bloqueado esperando: lanzas la operación, sigues trabajando y reaccionas cuando el resultado llega. Async/await no es magia: es azúcar para leer esas promesas como si fueran código síncrono.</blockquote>
+
+  <h2>Qué es una promesa</h2>
+  <p>Una promesa es un objeto que representa un valor que estará disponible ahora, en el futuro o nunca. Se crea con el constructor <code>Promise</code>, que recibe dos funciones: <code>resolve</code> (éxito) y <code>reject</code> (fallo):</p>
+  <pre><code>const promesa = new Promise((resolve, reject) =&gt; {
+  const ok = true;
+  if (ok) {
+    resolve("Todo bien");
+  } else {
+    reject("Algo falló");
+  }
+});</code></pre>
+
+  <h3>De dónde salen las promesas en la práctica</h3>
+  <p>Casi nunca creas promesas a mano: las funciones que hacen trabajo lento las devuelven ya hechas. <code>fetch</code> devuelve una promesa, la lectura de archivos (<code>FileReader</code>) devuelve promesas, y librerías como Axios también. Tu trabajo es consumirlas: saber esperar el resultado y reaccionar. Entender el constructor te sirve para envolver APIs viejas que usan callbacks, pero lo importante es saber trabajar con el resultado.</p>
+
+  <h2>Estados de una promesa</h2>
+  <ul>
+    <li><strong>Pendiente:</strong> la operación sigue en curso.</li>
+    <li><strong>Cumplida (fulfilled):</strong> terminó con éxito y llamó a <code>resolve</code>.</li>
+    <li><strong>Rechazada (rejected):</strong> falló y llamó a <code>reject</code>.</li>
+  </ul>
+
+  <h3>La promesa solo puede resolverse una vez</h3>
+  <p>Una promesa pasa de pendiente a cumplida o a rechazada, y una vez que lo hace, ese estado es definitivo: no puede cambiar otra vez. Esto evita los bugs de los callbacks clásicos, donde una función podía llamarse dos veces y ejecutar la lógica duplicada. Tanto <code>resolve</code> como <code>reject</code> ignoran llamadas posteriores a la primera. Es una garantía que simplifica razonar sobre el código.</p>
+
+  <h2>then y catch</h2>
+  <p>Con <code>then</code> reaccionas al éxito y con <code>catch</code> al fallo:</p>
+  <pre><code>promesa
+  .then((resultado) =&gt; console.log(resultado))
+  .catch((error) =&gt; console.error(error));</code></pre>
+
+  <h3>Encadenar then y por qué el catch final atrapa todo</h3>
+  <p>Cada <code>then</code> devuelve una promesa nueva, así que puedes encadenar transformaciones: <code>fetch(...).then(r =&gt; r.json()).then(datos =&gt; pintar(datos))</code>. Si cualquier paso del encadenamiento falla (incluido el parseo del JSON), el error baja hasta el <code>catch</code> final. Por eso se suele ver un solo catch al final de la cadena: no necesitas uno por paso. Es la versión en cadena del try/catch.</p>
+
+  <h2>async y await</h2>
+  <p>Declara una función con <code>async</code> para usar <code>await</code> dentro. <code>await</code> pausa la función hasta que la promesa se resuelve:</p>
+  <pre><code>async function obtenerDatos() {
+  const respuesta = await fetch(
+    "https://jsonplaceholder.typicode.com/users"
+  );
+  const datos = await respuesta.json();
+  return datos;
+}</code></pre>
+
+  <h3>Lo que devuelve una función async</h3>
+  <p>Toda función <code>async</code> devuelve una promesa, aunque escribas <code>return datos</code> como si fuera un valor normal. Quien te llame tendrá que usar <code>await</code> o <code>then</code>. Además, <code>await</code> no bloquea al navegador: pausa solo tu función, dejando el resto de la página libre para responder a clics y animaciones. Ese es el punto entero del asincronismo: esperar sin congelar la interfaz.</p>
+
+  <h3>Combinaciones de promesas más usadas</h3>
+  <table>
+    <thead>
+      <tr><th>Herramienta</th><th>Qué hace</th><th>Cuándo usarla</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>await</td><td>Espera una promesa dentro de una función async</td><td>La forma habitual de leer una respuesta</td></tr>
+      <tr><td>Promise.all</td><td>Espera varias promesas y devuelve sus resultados</td><td>Peticiones independientes que van a la vez</td></tr>
+      <tr><td>Promise.allSettled</td><td>Espera todas aunque alguna falle, con su estado</td><td>Cuando necesitas que ninguna falta bloquee al resto</td></tr>
+      <tr><td>Promise.race</td><td>Resuelve con la primera que termine</td><td>Timeouts: "si no llega en 5 segundos, cancela"</td></tr>
+    </tbody>
+  </table>
+
+  <h2>try/catch con await</h2>
+  <p>Para capturar errores en código con await, envuelve la lógica en un <code>try/catch</code>:</p>
+  <pre><code>async function cargar() {
+  try {
+    const datos = await obtenerDatos();
+    console.log(datos);
+  } catch (error) {
+    console.error("Falló la carga:", error.message);
+  }
+}</code></pre>
+
+  <h3>Por qué el catch con async/await es tan limpio</h3>
+  <p>Con <code>then/catch</code>, un error dentro de un <code>then</code> se atrapa en el <code>catch</code> de la cadena. Con async/await, cualquier <code>await</code> que falle lanza una excepción normal, y el <code>catch</code> la captura igual que un error síncrono. El resultado es que todo el flujo se lee de arriba a abajo, sin anidar, y los errores se manejan en un solo sitio. Eso es lo que hace que el equipo prefiera async/await sobre las cadenas largas de then.</p>
+
+  <h2>Promise.all para paralelismo</h2>
+  <p>Si necesitas varias peticiones independientes, lánzalas a la vez con <code>Promise.all</code>. Espera a que todas terminen y devuelve un array con los resultados. Si una falla, todo el conjunto se rechaza:</p>
+  <pre><code>async function cargarTodo() {
+  const [usuarios, posts, comentarios] = await Promise.all([
+    fetch("https://jsonplaceholder.typicode.com/users").then((r) =&gt; r.json()),
+    fetch("https://jsonplaceholder.typicode.com/posts").then((r) =&gt; r.json()),
+    fetch("https://jsonplaceholder.typicode.com/comments").then((r) =&gt; r.json()),
+  ]);
+
+  console.log(usuarios.length, posts.length, comentarios.length);
+}</code></pre>
+
+  <h3>En paralelo, no en fila</h3>
+  <p>Si escribes tres <code>await fetch(...)</code> seguidos, cada petición espera a que la anterior termine: en fila. Con <code>Promise.all</code>, las tres se lanzan a la vez y esperas a que todas lleguen: en paralelo. Con tres peticiones de 500ms, en fila son 1500ms; en paralelo, 500ms. La regla es: si las peticiones no dependen unas de otras, usa <code>Promise.all</code>. Y recuerda que si una falla, todo el lote se rechaza; para tolerar fallos parciales existe <code>Promise.allSettled</code>.</p>
+
+  <h2>Ejemplo completo</h2>
+  <p>Construye una pantalla que carga una lista de productos de la API del curso de backend y permite recargarlos, con estados claros y errores controlados de punta a punta:</p>
+  <pre><code>&lt;button id="recargar"&gt;Recargar productos&lt;/button&gt;
+&lt;div id="estado"&gt;Cargando...&lt;/div&gt;
+&lt;ul id="productos"&gt;&lt;/ul&gt;
+
+const estado = document.querySelector("#estado");
+const lista = document.querySelector("#productos");
+const boton = document.querySelector("#recargar");
+
+async function cargarProductos() {
+  estado.textContent = "Cargando...";
+  lista.textContent = "";
+
+  try {
+    const respuesta = await fetch("http://localhost:3000/api/productos");
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status}`);
+    }
+
+    const productos = await respuesta.json();
+
+    if (!productos.length) {
+      estado.textContent = "No hay productos.";
+      return;
+    }
+
+    const items = productos
+      .map((p) =&gt; `&lt;li&gt;${p.nombre} - ${p.precio}€&lt;/li&gt;`)
+      .join("");
+    lista.innerHTML = items;
+    estado.textContent = `${productos.length} productos.`;
+  } catch (error) {
+    estado.textContent = "No se pudo cargar: " + error.message;
+  }
+}
+
+boton.addEventListener("click", cargarProductos);
+cargarProductos();</code></pre>
+  <p>El flujo completo: estados (cargando, listo, error), verificación de <code>response.ok</code>, validación de respuesta vacía y recarga desde un botón. Ese es exactamente el esqueleto de cualquier pantalla de listado con datos remotos.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo, async/await está en casi todos los archivos que tocan la red o el almacenamiento. Las prácticas que se exigen: 1) las funciones async devuelven promesas y quien las llama las espera con await, 2) todo lo que toca red se envuelve en try/catch con un mensaje amable, 3) las peticiones independientes van con <code>Promise.all</code> para no perder tiempo, y 4) se usa <code>AbortController</code> para cancelar peticiones cuando el usuario navega o el componente se desmonta. También es común centralizar los errores en una función de utilidad para mostrar el mismo aviso en toda la app.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: un <code>catch</code> que solo hace <code>console.log(error)</code> y deja la interfaz a medias. El usuario no ve ningún aviso, el estado queda en "Cargando..." para siempre y nadie sabe que falló. Corrección: en el catch siempre actualiza la interfaz (mensaje de error, estado vacío, botón de reintentar) y registra el error para que el equipo pueda depurarlo. Un error atrapado y silenciado es peor que un error visible.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> No bloquees el hilo con bucles de espera. Usa <code>await</code> solo con promesas reales; así el navegador queda libre para responder a la persona usuaria.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Un <code>catch</code> sin comprobar <code>response.ok</code> no detecta errores HTTP. Un 404 resuelve la promesa con éxito; el error real debes lanzarlo tú mismo.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una función <code>obtenerUsuario(id)</code> que haga fetch a <code>https://jsonplaceholder.typicode.com/users/{id}</code>.</li>
+    <li>Llámala con <code>await</code> dentro de una función <code>async</code>.</li>
+    <li>Envuelve la llamada en un <code>try/catch</code> y muestra el error si falla.</li>
+    <li>Haz dos peticiones a la vez con <code>Promise.all</code> y muestra cuántos resultados tiene cada una.</li>
+    <li>Añade un estado de error visible en la pantalla, no solo en la consola.</li>
+    <li>Comprueba en la consola cómo se comporta cada caso.</li>
+  </ol>
+  <p>Ya controlas el asincronismo. En la última lección organizarás tu código en módulos y lo prepararás para producción con Vite.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

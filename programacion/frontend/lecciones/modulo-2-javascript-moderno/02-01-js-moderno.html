@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funciones, arrays y objetos modernos - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 2 · JavaScript moderno en el navegador</span>
+</header>
+<main class="lesson-content">
+  <h1>Funciones, arrays y objetos modernos</h1>
+  <p class="lead">El JavaScript moderno (ES6+) te permite escribir código más corto, claro y seguro. En esta lección repasas las herramientas que usarás todos los días: const y let, arrow functions, template literals y los métodos de arrays.</p>
+
+  <blockquote>La mayoría del código que lees en el trabajo usa ES6+: const y let en vez de var, arrow functions, desestructuración y cadenas de map y filter. Aprender esta sintaxis no es un extra: es leer el idioma en el que se escribe el frontend moderno.</blockquote>
+
+  <h2>const y let</h2>
+  <p>Reemplazan a <code>var</code>. Usa <code>const</code> para valores que no reasignas y <code>let</code> para variables que cambian:</p>
+  <pre><code>const nombre = "Ana";
+let contador = 0;
+
+contador = contador + 1;</code></pre>
+
+  <h3>Diferencia con var y por qué importa</h3>
+  <p><code>var</code> tiene ámbito de función y permite redeclarar la misma variable sin error, lo que causa bugs difíciles de encontrar. <code>let</code> y <code>const</code> tienen ámbito de bloque: viven solo dentro del bloque donde se declaran (una función, un if, un for). Además, <code>const</code> te avisa con un error si intentas reasignarla, lo que te salva de cambios accidentales.</p>
+
+  <h3>const no significa "inmutable"</h3>
+  <p>Error común: creer que <code>const</code> congela el valor. <code>const</code> impide reasignar la variable, pero los objetos y arrays que guarda sí pueden modificarse internamente:</p>
+  <pre><code>const usuario = { nombre: "Ana" };
+usuario.nombre = "Luis";  // permitido: modifica el objeto
+usuario = {};             // error: no puedes reasignar</code></pre>
+  <p>Para congelar de verdad se usa <code>Object.freeze()</code>, pero casi nunca lo necesitas. La regla práctica del trabajo: const por defecto, let solo cuando vayas a reasignar.</p>
+
+  <h2>Arrow functions</h2>
+  <p>Las arrow functions son una forma más corta de escribir funciones:</p>
+  <pre><code>const saludar = (nombre) =&gt; "Hola, " + nombre;
+const doble = (n) =&gt; n * 2;
+
+console.log(saludar("Ana"));
+console.log(doble(21));</code></pre>
+
+  <h3>Cuándo el retorno es implícito</h3>
+  <p>Si el cuerpo es una única expresión, la arrow function la devuelve sin escribir <code>return</code>. Eso es lo que hace <code>(nombre) =&gt; "Hola, " + nombre</code>. Si el cuerpo tiene varias líneas o lógica, necesitas las llaves y el <code>return</code> explícito. La otra diferencia clave con las funciones clásicas es que las arrows no crean su propio <code>this</code>, lo que las hace ideales como callbacks (verás esto al manejar eventos).</p>
+
+  <h2>Template literals</h2>
+  <p>Con comillas invertidas y <code>${}</code> interpolas variables sin concatenar:</p>
+  <pre><code>const usuario = { nombre: "Ana", edad: 27 };
+const mensaje = `${usuario.nombre} tiene ${usuario.edad} años`;
+console.log(mensaje);</code></pre>
+
+  <h3>Más que interpolar: multilínea y expresiones</h3>
+  <p>Los template literals respetan los saltos de línea, así que puedes escribir HTML o texto de varias líneas sin concatenar con <code>\n</code>. Además, dentro de <code>${}</code> cabe cualquier expresión, no solo variables: <code>${precio * 1.21}</code>, <code>${lista.length}</code> o incluso una función <code>${formatear(fecha)}</code>. Es la herramienta principal para construir HTML en el DOM.</p>
+
+  <h2>Destructuring</h2>
+  <p>Extrae valores de arrays y objetos en una sola línea:</p>
+  <pre><code>const colores = ["rojo", "verde", "azul"];
+const [primero, segundo] = colores;
+
+const usuario = { nombre: "Ana", edad: 27 };
+const { nombre, edad } = usuario;</code></pre>
+
+  <h3>Cuándo lo usarás a diario</h3>
+  <p>Lo más común es desestructurar el parámetro de una función para no repetir <code>obj.propiedad</code>. Si una API te devuelve <code>{ id, nombre, email }</code>, escribes la función como <code>({ nombre, email }) =&gt; ...</code> y usas las variables directamente. También se usa con las respuestas de fetch (<code>const { datos } = respuesta</code>) y para ignorar partes con la coma vacía en arrays.</p>
+
+  <h2>Spread y rest</h2>
+  <p>El spread (<code>...</code>) expande elementos; el rest (<code>...</code>) los agrupa:</p>
+  <pre><code>const numeros = [1, 2, 3];
+const copia = [...numeros, 4];
+
+const sumar = (...valores) =&gt;
+  valores.reduce((total, n) =&gt; total + n, 0);
+
+console.log(sumar(1, 2, 3, 4));</code></pre>
+
+  <h3>Mismo símbolo, dos trabajos opuestos</h3>
+  <p>Los tres puntos se leen según el contexto. En <code>[...numeros, 4]</code> es spread: deshace el array y copia sus elementos (forma moderna de clonar sin mutar el original). En <code>(...valores) =&gt;</code> es rest: agrupa todos los argumentos en un array. Los dos se usan muchísimo: el spread para copiar arrays u objetos y el rest para funciones que aceptan un número variable de argumentos.</p>
+
+  <h2>map, filter y reduce</h2>
+  <ul>
+    <li><strong>map:</strong> transforma cada elemento y devuelve un nuevo array.</li>
+    <li><strong>filter:</strong> conserva los elementos que cumplen una condición.</li>
+    <li><strong>reduce:</strong> combina todos los elementos en un único valor.</li>
+  </ul>
+  <pre><code>const precios = [10, 25, 30, 5];
+
+const conIva = precios.map((p) =&gt; p * 1.21);
+const baratos = precios.filter((p) =&gt; p &lt; 20);
+const total = precios.reduce((acc, p) =&gt; acc + p, 0);</code></pre>
+
+  <h3>El trío que sustituye a los bucles clásicos</h3>
+  <p>Estos tres métodos reemplazan a los bucles <code>for</code> que recorrían arrays manualmente, y con ellos declaras la intención: "transforma" (map), "filtra" (filter), "combina" (reduce). Son el corazón de la programación de datos en el frontend: convertir una lista de la API en una lista de componentes con map, mostrar solo los cumplidos con filter y sumar un carrito con reduce.</p>
+
+  <h3>Referencia rápida de métodos de arrays</h3>
+  <table>
+    <thead>
+      <tr><th>Método</th><th>Qué hace</th><th>Cuándo usarlo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>map</td><td>Transforma cada elemento en uno nuevo.</td><td>Convertir datos crudos en listas o HTML</td></tr>
+      <tr><td>filter</td><td>Devuelve solo los que cumplen la condición.</td><td>Buscar, descartar, filtrar listas</td></tr>
+      <tr><td>reduce</td><td>Combina todo en un único valor.</td><td>Sumas, totales, agrupaciones</td></tr>
+      <tr><td>find</td><td>Primer elemento que cumple la condición.</td><td>Buscar un registro por id</td></tr>
+      <tr><td>includes</td><td>Comprueba si un valor existe.</td><td>¿Está este elemento en la lista?</td></tr>
+      <tr><td>some / every</td><td>¿Alguno / todos cumplen la condición?</td><td>Validaciones y estados</td></tr>
+      <tr><td>sort</td><td>Ordena el array (modifica el original).</td><td>Ordenar por nombre, precio, fecha</td></tr>
+    </tbody>
+  </table>
+  <p>Ten cuidado con <code>sort</code>: modifica el array original y, por defecto, ordena como texto. Para números usa <code>sort((a, b) =&gt; a - b)</code>.</p>
+
+  <h2>find e includes</h2>
+  <p><code>find</code> devuelve el primer elemento que cumpla la condición; <code>includes</code> comprueba si un valor existe:</p>
+  <pre><code>const productos = [
+  { id: 1, nombre: "Teclado" },
+  { id: 2, nombre: "Ratón" },
+];
+
+const teclado = productos.find((p) =&gt; p.nombre === "Teclado");
+const existe = precios.includes(25);</code></pre>
+
+  <h3>find devuelve undefined si no encuentra nada</h3>
+  <p>Si ninguna condición se cumple, <code>find</code> devuelve <code>undefined</code>. Ese es el momento típico de errores: acceder a <code>producto.precio</code> cuando <code>producto</code> es undefined rompe el código. La corrección es comprobar primero o usar el optional chaining que ves a continuación. Esta combinación de "buscar y comprobar que exista" es el pan de cada día.</p>
+
+  <h2>Optional chaining y nullish coalescing</h2>
+  <p>El optional chaining (<code>?.</code>) evita errores al acceder a propiedades que quizá no existen; el nullish coalescing (<code>??</code>) da un valor por defecto cuando hay <code>null</code> o <code>undefined</code>:</p>
+  <pre><code>const perfil = { nombre: "Ana" };
+
+console.log(perfil.ciudad?.nombre);
+const ciudad = perfil.ciudad?.nombre ?? "Desconocida";</code></pre>
+
+  <h3>Por qué ?? y no ||</h3>
+  <p><code>||</code> devuelve el valor por defecto también para valores falsy como <code>0</code>, <code>""</code> o <code>false</code>, lo que rompe casos como un precio de 0 o un campo vacío legítimo. <code>??</code> solo reacciona a <code>null</code> y <code>undefined</code>, que es casi siempre lo que quieres. Estas dos herramientas, junto con <code>?.()</code> para llamar funciones opcionales, hacen el código de datos mucho más seguro.</p>
+
+  <h3>Ejemplo completo: carrito de compras con datos modernos</h3>
+  <p>Junta const, arrow functions, template literals, destructuring y el trío de arrays en un carrito que se calcula y se muestra solo:</p>
+  <pre><code>const carrito = [
+  { id: 1, nombre: "Teclado", precio: 40, cantidad: 1 },
+  { id: 2, nombre: "Ratón",   precio: 25, cantidad: 2 },
+  { id: 3, nombre: "Auriculares", precio: 60, cantidad: 1 },
+];
+
+const IVA = 1.21;
+
+const linea = ({ nombre, precio, cantidad }) =&gt;
+  `${nombre} x${cantidad}: ${precio * cantidad}€`;
+
+const subtotal = carrito.reduce(
+  (acc, { precio, cantidad }) =&gt; acc + precio * cantidad,
+  0
+);
+const total = subtotal * IVA;
+
+const detalle = carrito.map(linea);
+
+console.log(detalle);
+console.log(`Subtotal: ${subtotal}€`);
+console.log(`Total con IVA: ${total.toFixed(2)}€`);
+
+const teclado = carrito.find((p) =&gt; p.id === 1);
+console.log(teclado?.nombre ?? "Producto no encontrado");</code></pre>
+  <p>Observa la combinación: <code>map</code> convierte cada producto en una línea de texto, <code>reduce</code> suma los subtotales, el template literal construye los mensajes y el optional chaining protege la búsqueda. Es exactamente la forma en que se procesan listas en una app real.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo, estas herramientas aparecen en casi cada archivo. El flujo típico: llega una lista desde la API, la filtras y ordenas con filter y sort, la conviertes en componentes o HTML con map, calculas totales con reduce y muestras valores por defecto con ??. Los equipos también exigen dos hábitos: no mutar los datos originales (usar spread para copiar antes de modificar) y nombres descriptivos en las funciones de callback. Si tu código de arrays se entiende sin comentarios, vas bien.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: encadenar métodos mutando el array original y esperar resultados. Por ejemplo, usar <code>productos.sort()</code> (que modifica el original) dentro de un flujo y luego sorprenderte de que otra parte del código ve la lista reordenada. Corrección: copia antes con <code>[...productos].sort(...)</code> o usa métodos que devuelven arrays nuevos como map y filter. Cada método que muta es una fuente silenciosa de bugs.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Elige siempre <code>const</code> por defecto. Si el intérprete te pide reasignar la variable, entonces usa <code>let</code>. Esto evita errores de reasignación accidental.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> <code>map</code>, <code>filter</code> y <code>reduce</code> no modifican el array original: devuelven uno nuevo. Si esperas cambios en el original, obtendrás <code>undefined</code>.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un array de cinco productos con nombre y precio.</li>
+    <li>Usa <code>filter</code> para quedarte con los que cuestan menos de 50.</li>
+    <li>Aplica <code>map</code> para añadir el IVA a cada precio.</li>
+    <li>Usa <code>reduce</code> para sumar el total del carrito.</li>
+    <li>Busca un producto con <code>find</code> y muestra su nombre con optional chaining.</li>
+    <li>Muestra los resultados en la consola del navegador.</li>
+  </ol>
+  <p>Ya dominas el JavaScript moderno para datos. En la próxima lección lo aplicarás al DOM con técnicas avanzadas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

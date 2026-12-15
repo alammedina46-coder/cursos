@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipado de APIs y formularios - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 8 · TypeScript en React</span>
+</header>
+<main class="lesson-content">
+<h1>Tipado de APIs y formularios</h1>
+<p class="lead">El mayor riesgo de una app React es recibir datos que no coinciden con lo que esperas. En esta lección vas a tipar las respuestas de tus APIs, los servicios de fetch y los formularios con sus valores y errores.</p>
+
+<blockquote>La frontera más peligrosa de una app no está en tu código: está en el límite con el mundo exterior. Todo lo que cruza una API o un formulario llega como texto sin forma, y tu trabajo es darle una forma antes de que toque los componentes.</blockquote>
+
+<h2>Definir el tipo de la respuesta</h2>
+<p>El primer paso es modelar la forma de los datos que llegan del servidor, tal como los devuelve la API.</p>
+<pre><code>interface Producto {
+  id: number;
+  titulo: string;
+  precio: number;
+  stock: number | null;
+  categorias: string[];
+  descuento?: number;
+}
+
+interface Usuario {
+  id: number;
+  nombre: string;
+  email: string;
+  rol: "admin" | "cliente";
+}</code></pre>
+<p>Las propiedades opcionales (?), las uniones (number | null) y los literales (rol) describen con precisión lo que puede llegar del servidor.</p>
+
+<h3>Un modelo por entidad</h3>
+<p>Cada entidad de tu negocio (producto, usuario, pedido) merece su propia interfaz, agrupada en un archivo de tipos. Cuando el backend cambia la forma de una respuesta, ajustas ese archivo y el compilador te muestra todos los lugares que la usan. Ese archivo se convierte en la documentación viva del contrato.</p>
+
+<h3>Qué pasa con los datos reales</h3>
+<table>
+<thead>
+<tr><th>Dato que llega</th><th>Tipo que lo modela</th><th>Ejemplo real</th></tr>
+</thead>
+<tbody>
+<tr><td>Stock sin valor</td><td><code>number | null</code></td><td>Producto agotado en el stock</td></tr>
+<tr><td>Campo que a veces no llega</td><td><code>propiedad?</code></td><td>descuento solo en ofertas</td></tr>
+<tr><td>Lista de valores</td><td><code>string[]</code></td><td>categorías de un producto</td></tr>
+<tr><td>Valor de un set cerrado</td><td>Literales</td><td>rol: "admin" | "cliente"</td></tr>
+</tbody>
+</table>
+
+<h2>Tipar el servicio de fetch</h2>
+<p>El patrón es declarar una función que devuelve Promise con el tipo de la respuesta. Así, quien la use sabe exactamente qué va a recibir.</p>
+<pre><code>async function obtenerProductos(): Promise&lt;Producto[]&gt; {
+  const res = await fetch("/api/productos");
+
+  if (!res.ok) {
+    throw new Error("No se pudieron cargar los productos");
+  }
+
+  return res.json();
+}
+
+async function obtenerProducto(id: number): Promise&lt;Producto&gt; {
+  const res = await fetch(`/api/productos/${id}`);
+  if (!res.ok) throw new Error("Producto no encontrado");
+  return res.json();
+}</code></pre>
+<p>obtenerProductos promete una lista de Producto y obtenerProducto promete un único Producto. El resto del código ya no tiene que adivinar.</p>
+
+<h3>El patrón servicio</h3>
+<p>Los servicios son funciones que hablan con la API y nada más. No renderizan, no guardan estado: reciben datos, llaman a fetch y devuelven una Promise tipada. Ese aislamiento hace que un componente sepa de React y que el servicio sepa de HTTP, y nunca se mezclen. Tu API del curso de backend usa el prefijo <code>/api</code>, así que los endpoints quedan como <code>/api/productos</code>.</p>
+
+<h2>Datos nullable y undefined</h2>
+<p>No todo lo que devuelve una API existe siempre. El stock puede ser null, una respuesta puede llegar vacía y un parámetro de ruta puede faltar.</p>
+<pre><code>const [producto, setProducto] = useState&lt;Producto | null&gt;(null);
+
+if (producto === null) {
+  return &lt;p&gt;Cargando producto...&lt;/p&gt;;
+}
+
+// A partir de aquí TypeScript sabe que producto no es null
+return &lt;h1&gt;{producto.titulo}&lt;/h1&gt;;</code></pre>
+<p>TypeScript te obliga a comprobar el null antes de usar el dato. Esto elimina una familia completa de errores en tiempo de ejecución.</p>
+
+<h3>Guardas de null en el render</h3>
+<p>El patrón de arriba se llama guarda: un <code>if</code> que reduce el tipo para el resto de la función. Es la forma más legible de manejar la carga en React. Si prefieres, el mismo efecto se logra con el operador ternario o con un componente contenedor que separa el estado de carga del render final.</p>
+
+<h2>Tipar formularios con valores y errores</h2>
+<p>Un formulario real tiene dos tipos: el de sus valores y el de sus errores. Ambos se modelan con interfaces.</p>
+<pre><code>interface FormularioProducto {
+  titulo: string;
+  precio: number;
+  descripcion: string;
+}
+
+interface ErroresFormulario {
+  titulo?: string;
+  precio?: string;
+  descripcion?: string;
+}
+
+const [valores, setValores] = useState&lt;FormularioProducto&gt;({
+  titulo: "",
+  precio: 0,
+  descripcion: "",
+});
+
+const [errores, setErrores] = useState&lt;ErroresFormulario&gt;({});
+
+function validar(): boolean {
+  const nuevosErrores: ErroresFormulario = {};
+
+  if (valores.titulo.trim() === "") {
+    nuevosErrores.titulo = "El título es obligatorio";
+  }
+  if (valores.precio &lt;= 0) {
+    nuevosErrores.precio = "El precio debe ser mayor a cero";
+  }
+
+  setErrores(nuevosErrores);
+  return Object.keys(nuevosErrores).length === 0;
+}</code></pre>
+<p>Cada campo de error es opcional porque no siempre hay errores para todos. La función validar construye el objeto y lo asigna al estado.</p>
+
+<h3>Por qué dos interfaces</h3>
+<p>Valores y errores tienen formas distintas: los valores siempre existen con su tipo real, mientras que los errores solo aparecen cuando fallan. Separar las dos interfaces evita mezclar responsabilidades y le da al estado de errores la flexibilidad de estar vacío al inicio.</p>
+
+<h2>Envío tipado del formulario</h2>
+<pre><code>async function enviarProducto(datos: FormularioProducto): Promise&lt;Producto&gt; {
+  const res = await fetch("/api/productos", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+
+  if (!res.ok) {
+    throw new Error("Error al guardar el producto");
+  }
+
+  return res.json();
+}</code></pre>
+<p>Enviar datos tipados garantiza que el cuerpo del request siempre tenga la forma esperada por el backend.</p>
+
+<h3>Manejar el error en el submit</h3>
+<p>El envío se conecta al evento submit del formulario. Si la API responde con un error, el throw se captura y se muestra en el estado de errores generales; si responde bien, se limpia el formulario y se informa al padre con un callback. Tipar el contrato de entrada y de salida hace que ese flujo sea predecible de punta a punta.</p>
+
+<h2>Ejemplo completo: formulario conectado a la API</h2>
+<p>Unamos tipos, validación y envío en un solo flujo real de alta de producto.</p>
+<pre><code>function AltaProducto() {
+  const [valores, setValores] = useState&lt;FormularioProducto&gt;({
+    titulo: "",
+    precio: 0,
+    descripcion: "",
+  });
+  const [errores, setErrores] = useState&lt;ErroresFormulario&gt;({});
+  const [guardando, setGuardando] = useState(false);
+
+  async function manejarEnvio(e: React.FormEvent&lt;HTMLFormElement&gt;) {
+    e.preventDefault();
+    if (!validar()) return;
+    setGuardando(true);
+    try {
+      const creado = await enviarProducto(valores);
+      console.log("Producto creado:", creado);
+    } catch (error) {
+      console.error("Falló el alta:", error);
+    } finally {
+      setGuardando(false);
+    }
+  }
+
+  return (
+    &lt;form onSubmit={manejarEnvio}&gt;
+      &lt;input value={valores.titulo}
+             onChange={(e) =&gt; setValores({ ...valores, titulo: e.target.value })} /&gt;
+      {errores.titulo &amp;&amp; &lt;p className="error"&gt;{errores.titulo}&lt;/p&gt;}
+      &lt;button disabled={guardando}&gt;Guardar producto&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+<p>Cada dato tiene su tipo en cada etapa: los valores del formulario, los errores de validación, el argumento del servicio y su respuesta. Nada cruza una frontera sin forma.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En producción, el contrato de la API se define muchas veces en una herramienta como Swagger y se genera automáticamente el archivo de tipos desde ahí. El frontend importa esos tipos y los usa en servicios, estados y formularios sin copiarlos a mano. Cuando el backend publica una versión nueva, se regeneran los tipos y el compilador marca de inmediato qué componentes hay que adaptar. Ese flujo de "tipos generados del contrato" es el estándar en equipos medianos y grandes.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Empieza tipando el contrato de la API y los formularios de tus proyectos del curso. Son los dos puntos donde más errores silenciosos ocurren en JavaScript.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los tipos no validan datos: si la API devuelve algo distinto a lo tipado, TypeScript no lo detecta en tiempo de ejecución. Complementa con validaciones reales de valores en el formulario.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Un anti-patrón muy común: forzar la respuesta con un cast sin validar. Escribir <code>const data = (await res.json()) as Producto;</code> le dice al compilador "confía en mí" y, si la API devuelve un campo distinto, el error se estalla más tarde en un componente. La corrección es validar la forma mínima de la respuesta (por ejemplo, comprobar que <code>data</code> tenga un array o un id) antes de devolverla como Producto.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una interfaz Producto que coincida con los datos de tu API.</li>
+<li>Tipa el servicio de fetch de tu proyecto para que devuelva Promise&lt;Producto[]&gt;.</li>
+<li>Maneja un estado Producto | null con su comprobación en el render.</li>
+<li>Crea las interfaces de valores y errores de uno de tus formularios.</li>
+<li>Escribe la función de validación y conéctala al evento submit.</li>
+</ol>
+<p class="lesson-end">Con el contrato de la API tipado, tus componentes y formularios se vuelven mucho más predecibles.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

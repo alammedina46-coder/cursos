@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultas, joins y relaciones reales - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>Consultas, joins y relaciones reales</h1>
+<p class="lead">Los datos de una API real casi nunca viven en una sola tabla: un pedido trae su usuario, sus productos y su total. En esta lección aprendés a combinar tablas con JOIN, a hacer agregaciones, a paginar, y a resolver el famoso problema N+1 con Prisma.</p>
+
+<h2>Para qué sirven los JOIN</h2>
+<p>Un JOIN combina filas de dos o más tablas según una condición. El caso clásico: traer cada pedido con el nombre del usuario que lo hizo.</p>
+<blockquote>Un JOIN crea un resultado combinando filas de varias tablas cuando se cumple una condición, típicamente que una clave foránea coincida con una clave primaria.</blockquote>
+
+<h2>INNER JOIN</h2>
+<p>Trae solo las filas que tienen coincidencia en ambas tablas. Los pedidos cuyo usuario existe y los usuarios que tienen pedidos.</p>
+<pre><code>SELECT pedidos.id, pedidos.total, usuarios.nombre
+FROM pedidos
+INNER JOIN usuarios ON pedidos.usuario_id = usuarios.id;</code></pre>
+<p>Salida:</p>
+<pre><code> id | total |  nombre
+----+-------+----------
+  1 | 150.5 | Ana López
+  2 | 89.90 | Carlos Ruiz
+</code></pre>
+<p>Si un usuario no tiene pedidos, no aparece. Si un pedido tiene usuario_id inválido (no debería pasar con claves foráneas), tampoco aparece.</p>
+
+<h2>LEFT JOIN</h2>
+<p>Trae todas las filas de la tabla de la izquierda (la del FROM), aunque no tengan coincidencia. Las que no coinciden quedan con NULL en las columnas de la otra tabla.</p>
+<pre><code>SELECT usuarios.nombre, COUNT(pedidos.id) AS total_pedidos
+FROM usuarios
+LEFT JOIN pedidos ON pedidos.usuario_id = usuarios.id
+GROUP BY usuarios.nombre;</code></pre>
+<p>Este patrón es súper común: "quiero todos los usuarios aunque no hayan pedido nada". La salida muestra a Ana con 2 pedidos y a un usuario sin pedidos con 0.</p>
+
+<h3>LEFT JOIN vs INNER JOIN (resumen)</h3>
+<table>
+<tr><th>JOIN</th><th>Qué trae</th><th>Cuándo</th></tr>
+<tr><td>INNER JOIN</td><td>Solo las coincidencias</td><td>Listados que solo muestran datos relacionados</td></tr>
+<tr><td>LEFT JOIN</td><td>Todo lo de la izquierda + coincidencias</td><td>Contar y listar con o sin relación</td></tr>
+<tr><td>RIGHT JOIN</td><td>Todo lo de la derecha + coincidencias</td><td>Raro; casi siempre se invierte el orden y se usa LEFT</td></tr>
+</table>
+
+<h2>JOIN de varias tablas (pedido → usuario → productos)</h2>
+<p>Con la tabla pivote <code>pedido_productos</code> del modelado de la lección 03-01, armamos la consulta estrella de un e-commerce: todos los productos de un pedido con el nombre del usuario.</p>
+<pre><code>SELECT
+  pedidos.id AS pedido,
+  usuarios.nombre AS usuario,
+  productos.nombre AS producto,
+  pedido_productos.cantidad,
+  productos.precio,
+  pedido_productos.cantidad * productos.precio AS subtotal
+FROM pedidos
+INNER JOIN usuarios ON usuarios.id = pedidos.usuario_id
+INNER JOIN pedido_productos ON pedido_productos.pedido_id = pedidos.id
+INNER JOIN productos ON productos.id = pedido_productos.producto_id
+WHERE pedidos.id = 1;</code></pre>
+<p>Cada JOIN es un paso: de pedidos a usuarios, de pedidos a la pivote, de la pivote a productos. Las consultas de varias tablas se leen así, encadenando relaciones.</p>
+
+<h2>Agregaciones: COUNT, SUM, AVG y GROUP BY</h2>
+<p>Las agregaciones resumen muchas filas en una. Con GROUP BY agrupás los resultados para calcular por grupo.</p>
+<pre><code>-- Cuántos pedidos por estado
+SELECT estado, COUNT(*) AS cantidad
+FROM pedidos
+GROUP BY estado;
+
+-- Total vendido por usuario
+SELECT usuarios.nombre, SUM(pedidos.total) AS total_vendido
+FROM pedidos
+INNER JOIN usuarios ON usuarios.id = pedidos.usuario_id
+GROUP BY usuarios.nombre
+ORDER BY total_vendido DESC;
+
+-- Precio promedio por producto
+SELECT AVG(precio) AS promedio FROM productos;</code></pre>
+<p>Reglas de oro de GROUP BY:</p>
+<ul>
+<li>Toda columna del SELECT que no sea una función agregada (COUNT, SUM, AVG, MIN, MAX) debe estar en el GROUP BY.</li>
+<li>Para filtrar después de agrupar se usa HAVING, no WHERE:</li>
+</ul>
+<pre><code>SELECT usuario_id, COUNT(*) AS cantidad
+FROM pedidos
+GROUP BY usuario_id
+HAVING COUNT(*) &gt; 5;   -- solo usuarios con más de 5 pedidos</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+WHERE filtra filas ANTES de agrupar. HAVING filtra grupos DESPUÉS de agrupar. Usar WHERE con COUNT(*) es un error clásico: no funciona y termina en una consulta rara.
+</div>
+
+<h2>Paginación en SQL con LIMIT y OFFSET</h2>
+<p>Ninguna API devuelve 200.000 registros de golpe: se pagina. El patrón SQL clásico es LIMIT (cuántos) + OFFSET (desde cuál).</p>
+<pre><code>-- Página 1: los primeros 20
+SELECT * FROM productos ORDER BY id LIMIT 20 OFFSET 0;
+
+-- Página 2: del 21 al 40
+SELECT * FROM productos ORDER BY id LIMIT 20 OFFSET 20;
+
+-- Página N: OFFSET = (pagina - 1) * LIMIT</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Siempre paginá con ORDER BY fijo (por id, o por fecha). Sin orden estable, los elementos saltan de una página a otra. Para conjuntos enormes se prefiere cursor-based pagination (basada en el último id), que es más eficiente que OFFSET.
+</div>
+
+<h2>Joins con Prisma: include y select</h2>
+<p>Con Prisma, el JOIN se expresa con <code>include</code> (traer todo del relacionado) o <code>select</code> (elegir campos):</p>
+<pre><code>// Pedidos con su usuario (INNER JOIN automático)
+const pedidos = await prisma.pedido.findMany({
+  include: { usuario: true }
+});
+
+// Solo algunos campos del relacionado
+const pedidos = await prisma.pedido.findMany({
+  select: {
+    id: true,
+    total: true,
+    usuario: { select: { nombre: true, email: true } }
+  }
+});
+
+// Con filtro en el relacionado
+const pedidos = await prisma.pedido.findMany({
+  where: { usuario: { email: { contains: "@gmail" } } },
+  include: { usuario: true }
+});</code></pre>
+
+<h3>Relaciones N a N con Prisma</h3>
+<pre><code>model Pedido {
+  id        Int              @id @default(autoincrement())
+  productos PedidoProducto[]
+}
+
+model Producto {
+  id      Int              @id @default(autoincrement())
+  nombre  String
+  pedidos PedidoProducto[]
+}
+
+model PedidoProducto {
+  pedidoId   Int
+  productoId Int
+  cantidad   Int
+  pedido     Pedido   @relation(fields: [pedidoId], references: [id])
+  producto   Producto @relation(fields: [productoId], references: [id])
+  @@id([pedidoId, productoId])
+}</code></pre>
+<pre><code>const pedido = await prisma.pedido.findUnique({
+  where: { id: 1 },
+  include: {
+    productos: { include: { producto: true } }
+  }
+});</code></pre>
+<p>Como la pivote es un modelo más, se atraviesa en dos niveles: pedido → pedidoProductos → producto.</p>
+
+<h2>El problema N+1 y cómo evitarlo</h2>
+<p>El problema N+1 es uno de los errores de performance más comunes en backends con ORMs. Ocurre cuando hacés una consulta principal y luego UNA consulta extra por cada fila del resultado.</p>
+<pre><code>// MAL: N+1
+const pedidos = await prisma.pedido.findMany();   // 1 consulta
+for (const pedido of pedidos) {
+  await prisma.usuario.findUnique({ where: { id: pedido.usuarioId } }); // N consultas
+}</code></pre>
+<p>Si hay 500 pedidos, son 501 consultas a la base. Lentísimo. La solución es traer todo en una sola consulta con include:</p>
+<pre><code>// BIEN: una sola consulta
+const pedidos = await prisma.pedido.findMany({
+  include: { usuario: true }
+});</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los loops con queries adentro (o los map/forEach que llaman a la base) son la señal típica del N+1. Antes de escribir una query dentro de un loop, preguntate: ¿puedo resolver esto con un include, un where con in, o un solo findMany?
+</div>
+<p>Cuando necesitás traer muchos ids a la vez, se usa el operador <code>in</code>:</p>
+<pre><code>const usuarios = await prisma.usuario.findMany({
+  where: { id: { in: idsDeUsuarios } }   // una consulta con varios ids
+});</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real, las consultas importantes se revisan con EXPLAIN (lección 03-02) y se miden. Los endpoints de listado usan paginación, los detalles usan include con las relaciones justas, y cualquier loop que toque la base se considera una señal de alerta en code review. Las agregaciones pesadas (reportes, dashboards) suelen bajar a SQL a mano o a vistas, porque el ORM a veces genera queries ineficientes para eso.</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Usar INNER JOIN cuando querías todos los registros de una tabla (falta LEFT JOIN).</li>
+<li>Colocar columnas no agregadas fuera del GROUP BY.</li>
+<li>Filtrar con WHERE en vez de HAVING después de agrupar.</li>
+<li>Paginación sin ORDER BY estable.</li>
+<li>El N+1: queries en loops en vez de include.</li>
+<li>Traer 10.000 filas "por si acaso" en vez de paginar.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Con la base de la lección 03-01, escribe un INNER JOIN que liste pedidos con el nombre del usuario.</li>
+<li>Cambia el JOIN a LEFT JOIN y verifica que aparezcan usuarios sin pedidos.</li>
+<li>Escribe una consulta que muestre, por producto, la cantidad total vendida (SUM).</li>
+<li>Haz una consulta que devuelva solo los productos con más de 10 unidades vendidas (HAVING).</li>
+<li>Con Prisma, trae los pedidos con include de usuario y compara el número de queries usando un log de la base.</li>
+<li>Reescribe un loop con queries adentro por una sola consulta con include.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

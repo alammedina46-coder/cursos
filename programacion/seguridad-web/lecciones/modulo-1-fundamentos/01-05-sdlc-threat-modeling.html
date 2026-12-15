@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDLC y threat modeling - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>SDLC y threat modeling</h1>
+<p class="lead">Corregir una vulnerabilidad después de publicarla es caro; encontrarla en el diseño es barato. Por eso la seguridad moderna se piensa en el ciclo de vida del software: el SDLC seguro integra controles en cada fase, y el threat modeling es el ejercicio de anticipar los ataques antes de escribir código. Esta lección te enseña las fases del SDLC seguro, la metodología STRIDE para modelar amenazas y el sistema DREAD para priorizarlas.</p>
+
+<blockquote>
+El threat modeling no predice el futuro: organiza el presente. Al listar qué puede atacar un sistema, cómo y con qué impacto, el equipo decide dónde invertir su presupuesto de seguridad en lugar de apagar incendios después del release.
+</blockquote>
+
+<h2>El SDLC seguro: seguridad en cada fase</h2>
+<p>El <strong>SDLC</strong> (Software Development Life Cycle) es el ciclo completo de una aplicación: requisitos, diseño, desarrollo, testing, despliegue y mantenimiento. Un SDLC <strong>seguro</strong> inserta un control de seguridad en cada fase, en lugar de dejarla "para el final". El objetivo es mover la detección de problemas lo más temprano posible, porque el costo de un error crece con cada fase que pasa sin corregirse.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Control de seguridad</th><th>Si se saltea</th></tr>
+</thead>
+<tbody>
+<tr><td>Requisitos</td><td>Definir requisitos de seguridad y datos</td><td>Se ignora qué proteger</td></tr>
+<tr><td>Diseño</td><td>Threat modeling, revisión de arquitectura</td><td>Errores de diseño carísimos</td></tr>
+<tr><td>Desarrollo</td><td>Buenas prácticas, dependencias vigiladas</td><td>Vulnerabilidades entran en el código</td></tr>
+<tr><td>Testing</td><td>SAST, DAST, pruebas de penetración</td><td>Fallos salen a producción</td></tr>
+<tr><td>Despliegue</td><td>Configuración segura, secretos, monitoreo</td><td>Mal configurado a la vista</td></tr>
+<tr><td>Mantenimiento</td><td>Parches, revisión de dependencias</td><td>Vulnerabilidades conocidas quedan abiertas</td></tr>
+</tbody>
+</table>
+
+<h3>El costo creciente de los errores</h3>
+<p>La misma vulnerabilidad encontrada en diseño cuesta un porcentaje mínimo de lo que cuesta en producción: en diseño es un cambio de diagrama, en producción es un incidente con datos expuestos, parches de urgencia y comunicación con clientes. Esa curva de costo es la justificación económica de todo el SDLC seguro.</p>
+
+<h2>Threat modeling: el ejercicio de anticipar</h2>
+<p>El <strong>threat modeling</strong> (modelado de amenazas) es un proceso sistemático para identificar qué puede salir mal en un sistema, quién podría atacarlo, cómo y con qué consecuencias. El flujo típico tiene cuatro pasos: definir el sistema y sus límites, modelar el flujo de datos, identificar las amenazas y priorizarlas. Es un trabajo de equipo que se hace en el diseño, no después.</p>
+<ol>
+<li><strong>Definir el alcance</strong>: qué sistema, qué datos, quiénes son los usuarios, cuáles son los límites de confianza.</li>
+<li><strong>Modelar el flujo de datos</strong>: dibujar por dónde viaja cada dato, de quién a quién, y qué la atraviesa.</li>
+<li><strong>Identificar amenazas</strong>: aplicar una metodología (STRIDE) sobre cada elemento del diagrama.</li>
+<li><strong>Priorizar y tratar</strong>: decidir qué mitigar primero con criterio de riesgo (DREAD).</li>
+</ol>
+
+<h3>Los diagramas de flujo de datos (DFD)</h3>
+<p>El <strong>diagrama de flujo de datos</strong> es el dibujo que hace el modelado concreto: cajas para los procesos, círculos para las entidades externas (usuarios, servicios), y flechas para los flujos de datos. Cada flecha cruza un "límite de confianza" (por ejemplo la frontera entre el navegador y el servidor, o entre el servidor y la base de datos). Cada cruce de límite es un lugar donde una amenaza puede entrar.</p>
+
+<h2>STRIDE: la lista de amenazas</h2>
+<p><strong>STRIDE</strong> es la metodología clásica de Microsoft para no olvidar ninguna familia de amenazas. Cada letra es una categoría y cada categoría apunta a un elemento del sistema: las primeras tres (Spoofing, Tampering, Repudiation) afectan a entidades y datos; las últimas tres (Information Disclosure, DoS, Elevation of Privilege) a flujos y procesos.</p>
+<table>
+<thead>
+<tr><th>Letra</th><th>Amenaza</th><th>Ejemplo web</th></tr>
+</thead>
+<tbody>
+<tr><td>S</td><td>Spoofing (suplantación)</td><td>Falsificar una identidad o un token</td></tr>
+<tr><td>T</td><td>Tampering (manipulación)</td><td>Modificar un parámetro del request</td></tr>
+<tr><td>R</td><td>Repudiation (no repudio)</td><td>Negar una acción sin logs que lo prueben</td></tr>
+<tr><td>I</td><td>Information Disclosure</td><td>Fuga de datos por error o por falta de control</td></tr>
+<tr><td>D</td><td>Denial of Service</td><td>Saturar el servicio y dejarlo caer</td></tr>
+<tr><td>E</td><td>Elevation of Privilege</td><td>Escalar de usuario a admin</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo aplicar STRIDE sin morir en el intento</h3>
+<p>La regla para no convertir STRIDE en un listado infinito es aplicarlo por elemento del diagrama: para cada flujo de datos, preguntarse si puede ser suplantado, manipulado, negado, leído, agotado o escalado. Los elementos que no manejan datos sensibles producen pocas amenazas; los que cruzan límites de confianza producen muchas. El resultado es una lista priorizada, no un inventario de miedos.</p>
+
+<h2>DREAD: priorizar las amenazas</h2>
+<p><strong>DREAD</strong> es un sistema de puntuación para ordenar las amenazas identificadas. Se puntúa cada una de 1 a 10 en cinco dimensiones y se promedia: <strong>Damage</strong> (daño potencial), <strong>Reproducibility</strong> (facilidad de reproducir), <strong>Exploitability</strong> (facilidad de explotar), <strong>Affected users</strong> (usuarios afectados) y <strong>Discoverability</strong> (facilidad de descubrir). Un promedio alto = riesgo alto = atender primero.</p>
+<pre><code># Ejemplo de puntuación DREAD para dos amenazas
+
+# Amenaza 1: endpoint de perfil sin verificación de propiedad
+# Damage 8, Reproducibility 9, Exploitability 9,
+# Affected 8, Discoverability 7
+# Promedio: (8+9+9+8+7)/5 = 8.2  -> Riesgo alto
+
+# Amenaza 2: falta de límite de subida de archivos
+# Damage 6, Reproducibility 5, Exploitability 6,
+# Affected 5, Discoverability 3
+# Promedio: (6+5+6+5+3)/5 = 5.0  -> Riesgo medio</code></pre>
+
+<h3>Las limitaciones de DREAD</h3>
+<p>DREAD es una heurística, no una ciencia: las puntuaciones dependen de quien las asigna. Su valor está en forzar la discusión y en ordenar el trabajo, no en dar verdades absolutas. En la práctica se usa junto con el contexto del negocio: una amenaza puntuada igual puede tener prioridad distinta si toca datos regulados.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es hacer el threat modeling "de una vez, para el checklist" y no volver a tocarlo: se dibuja el diagrama, se marca STRIDE y se archiva. El modelado muere si no se actualiza con cada cambio de arquitectura y si no alimenta el backlog de seguridad. La corrección: el threat model se revisa en cada cambio relevante y sus amenazas priorizadas se convierten en tareas concretas con responsable.
+</div>
+
+<h2>Ejemplo completo: modelar un login con STRIDE y DREAD</h2>
+<p>Este flujo aplica la metodología a un caso mínimo: el módulo de login de una app web local. Se definen el flujo, las amenazas con STRIDE y la priorización con DREAD.</p>
+<pre><code># 1. Definir el sistema y sus límites de confianza
+#    Navegador |---HTTPS--->| Servidor de login |--->| BD de usuarios |
+#           limite 1               limite 2          limite 3
+
+# 2. Aplicar STRIDE al flujo "navegador -&gt; servidor"
+#  S: suplantar al usuario (fuerza bruta, sesión robada)
+#  T: manipular el POST de login (inyección SQL)
+#  R: negar el login sin logs de intentos
+#  I: el error 500 revela estructura interna
+#  D: saturar el endpoint de login
+#  E: escalar a admin por falta de control de acceso
+
+# 3. Priorizar con DREAD el caso "fuerza bruta al login"
+#  Damage 7, Reproducibility 10, Exploitability 10,
+#  Affected 9, Discoverability 10
+#  Promedio: 9.2 -> riesgo crítico: mitigar primero
+
+# 4. Mitigaciones asociadas
+#  - Rate limiting en el endpoint de login
+#  - Bloqueo temporal tras intentos fallidos
+#  - Logs de autenticación (A09 del Top 10)
+#  - Consultas parametrizadas contra la BD</code></pre>
+<p>En diez líneas, el equipo pasó de "el login existe" a "estas son las amenazas concretas y esta la primera que hay que resolver". Ese es el entregable del threat modeling.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El threat modeling se agenda</strong>: se programa como parte del diseño de cada feature significativo, no como evento único anual.</li>
+<li><strong>Participa el equipo completo</strong>: el diagrama lo arma el que conoce la arquitectura, las amenazas las señala el que conoce el ataque; juntos deciden las mitigaciones.</li>
+<li><strong>Las amenazas van al backlog</strong>: cada amenaza priorizada se convierte en una tarea con severidad, para que el desarrollo la tome como deuda técnica.</li>
+<li><strong>Se re-modela ante cambios</strong>: un nuevo proveedor, un nuevo endpoint o un nuevo flujo de datos reabre el ejercicio de ese módulo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí una función simple de tu laboratorio local (por ejemplo el login de DVWA) y dibujá su diagrama de flujo de datos a mano o en un editor de texto.</li>
+<li>Marcá en el diagrama los límites de confianza que cruza el dato más sensible.</li>
+<li>Aplicá STRIDE sobre el flujo elegido y escribí al menos una amenaza por cada una de las seis letras.</li>
+<li>Puntuá dos de esas amenazas con DREAD y calculá su promedio; ordenalas de mayor a menor riesgo.</li>
+<li>Proponé para la amenaza de mayor puntaje una mitigación concreta y explicá por qué esa, antes que las otras.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya podés sentarte con un equipo de desarrollo y modelar amenazas con método, en vez de opinar.</p>
+<p class="lesson-end">Siguiente lección: OWASP ASVS, el estándar para verificar la seguridad de una aplicación.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

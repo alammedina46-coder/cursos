@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 2 · Limpieza de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 2 · Limpieza de datos</h1>
+<p class="lead">En la vida real, los datos nunca llegan limpios. Llegan con nulos, duplicados, tipos rotos, strings con espacios y valores que dicen "N/A" o "desconocido". La limpieza es la tarea más repetida del oficio, y el que sabe hacerla de forma ordenada y reutilizable se destaca al instante. Este proyecto convierte ese trabajo en un pipeline profesional.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un script de limpieza reutilizable en <code>src/limpieza.py</code> que corrige nulos, duplicados, tipos y strings de forma reproducible; guarda el resultado en <code>data/processed</code>; y genera un reporte de calidad que dice cuántos registros se corrigieron y por qué.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a tomar un dataset deliberadamente sucio, escribir <strong>funciones de limpieza</strong> con nombres claros en <code>src/limpieza.py</code>, ejecutarlas como un pipeline y documentar cada decisión en un <strong>reporte de calidad</strong>. Lo importante no es limpiar un archivo, sino dejar un proceso que se reutiliza cada vez que llegan datos nuevos.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que sabés detectar y corregir nulos, duplicados, tipos y strings sucios.</li>
+<li>Que escribís código modular en funciones reutilizables, no un cuaderno descartable.</li>
+<li>Que documentás cada decisión de limpieza (imputar, dropear, convertir).</li>
+<li>Que generás un reporte de calidad con cifras concretas antes y después.</li>
+<li>Que separás datos crudos de datos procesados, como en un trabajo real.</li>
+</ul>
+
+<h2>El dataset sucio</h2>
+<p>Para este proyecto generamos un dataset con los problemas típicos a propósito, usando <code>np.random</code>. Así no dependés de descargas y sabés exactamente qué hay que corregir. Guardá el generador en <code>scripts/generar_datos_sucios.py</code> para que tu repo sea reproducible:</p>
+<pre><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 1000
+
+df = pd.DataFrame({
+    "cliente_id": range(1, n + 1),
+    "nombre": ["cliente " + str(i) for i in range(n)],
+    "edad": rng.integers(18, 90, n).astype(float),
+    "saldo": np.round(rng.normal(1500, 400, n), 2),
+    "segmento": rng.choice(["premium", "standard", "básico", "desconocido"], n),
+    "email": ["cliente" + str(i) + "@correo.com" for i in range(n)],
+})
+
+df.loc[0:50, "edad"] = np.nan
+df.loc[0:40, "saldo"] = np.nan
+df.loc[60:70, "nombre"] = " desconocido "
+df.loc[80:90, "segmento"] = "basic"
+df["email"] = df["email"].str.replace("correo", " correo ")
+df = pd.concat([df, df.sample(25, random_state=7)], ignore_index=True)
+
+df.to_csv("data/raw/ventas_sucio.csv", index=False)
+print(df.shape)</code></pre>
+<p>Los problemas plantados: 51 nulos en edad, 41 en saldo, valores con espacios, la categoría "basic" escrita distinto, emails con espacios internos y 25 filas duplicadas.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Estructura de carpetas</h3>
+<pre><code>mi-proyecto-limpieza/
+├── data/
+│   ├── raw/           # ventas_sucio.csv (no se toca)
+│   └── processed/     # ventas_limpio.csv (salida)
+├── scripts/
+│   └── generar_datos_sucios.py
+├── src/
+│   └── limpieza.py    # funciones reutilizables
+├── reporte_limpieza.md
+└── requirements.txt</code></pre>
+<p>La separación <code>src/</code> (código reutilizable) de <code>scripts/</code> (pasos de ejecución) es el estándar de cualquier paquete de datos.</p>
+
+<h3>2. Funciones de limpieza en src/limpieza.py</h3>
+<p>Cada problema se resuelve con una función que recibe un DataFrame y devuelve el DataFrame corregido. Así, cada paso se puede probar, documentar y reutilizar por separado:</p>
+<pre><code>import pandas as pd
+
+
+def limpiar_strings(df: pd.DataFrame) -> pd.DataFrame:
+    """Quita espacios y normaliza a minúsculas."""
+    for col in df.select_dtypes(include="object").columns:
+        df[col] = df[col].str.strip().str.lower()
+    return df
+
+
+def corregir_categorias(df: pd.DataFrame) -> pd.DataFrame:
+    """Unifica sinónimos de categorías."""
+    sinonimos = {"basic": "basico", "básico": "basico"}
+    df["segmento"] = df["segmento"].replace(sinonimos)
+    return df
+
+
+def imputar_nulos(df: pd.DataFrame) -> pd.DataFrame:
+    """Imputa numéricas con la mediana (robusta a outliers)."""
+    for col in ["edad", "saldo"]:
+        mediana = df[col].median()
+        df[col] = df[col].fillna(mediana)
+    return df
+
+
+def quitar_duplicados(df: pd.DataFrame) -> pd.DataFrame:
+    """Elimina filas exactamente repetidas."""
+    return df.drop_duplicates()</code></pre>
+<p>La correspondencia entre problema, detección y corrección queda ordenada en esta tabla de referencia, que también podés copiar al README:</p>
+<table>
+<thead>
+<tr><th>Problema</th><th>Cómo se detecta</th><th>Cómo se corrige</th></tr>
+</thead>
+<tbody>
+<tr><td>Nulos</td><td><code>df.isna().sum()</code></td><td>Imputar con mediana o dropear</td></tr>
+<tr><td>Duplicados</td><td><code>df.duplicated().sum()</code></td><td><code>df.drop_duplicates()</code></td></tr>
+<tr><td>Tipos rotos</td><td><code>df.info()</code></td><td><code>df["col"].astype()</code> o <code>to_numeric()</code></td></tr>
+<tr><td>Strings con espacios</td><td>Inspección de valores únicos</td><td><code>str.strip().str.lower()</code></td></tr>
+<tr><td>Categorías con sinónimos</td><td><code>value_counts()</code></td><td><code>replace()</code> con diccionario</td></tr>
+</tbody>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Usar <code>fillna(0)</code> en todo es el anti-patrón más común y el más difícil de defender en una entrevista. El cero distorsiona la media y el modelo aprende que "faltante vale cero". La regla: para numéricas se imputa con la mediana, y solo cuando el faltante es poco. Dropear filas con nulos también es válido si son pocas y lo documentás.
+</div>
+
+<h3>3. Ejecutar el pipeline y guardar en data/processed</h3>
+<p>El script que corre el pipeline lee el crudo, aplica las funciones en orden y guarda el limpio. Orden recomendado: strings primero (afectan la detección de duplicados), categorías después, nulos, y duplicados al final:</p>
+<pre><code>import pandas as pd
+from src.limpieza import (
+    limpiar_strings,
+    corregir_categorias,
+    imputar_nulos,
+    quitar_duplicados,
+)
+
+df = pd.read_csv("data/raw/ventas_sucio.csv")
+df = limpiar_strings(df)
+df = corregir_categorias(df)
+df = imputar_nulos(df)
+df = quitar_duplicados(df)
+
+df.to_csv("data/processed/ventas_limpio.csv", index=False)
+print("Registros finales:", len(df))</code></pre>
+<p>Notá que los datos crudos no se tocaron: el archivo original sigue intacto en <code>data/raw</code>, y el limpio vive en <code>data/processed</code>.</p>
+
+<h3>4. Reporte de calidad</h3>
+<p>El reporte es lo que más valor agrega: dice con números qué se corrigió y cómo. Se puede generar automáticamente comparando antes y después:</p>
+<pre><code>import pandas as pd
+
+sucio = pd.read_csv("data/raw/ventas_sucio.csv")
+limpio = pd.read_csv("data/processed/ventas_limpio.csv")
+
+reporte = {
+    "filas_iniciales": len(sucio),
+    "filas_finales": len(limpio),
+    "duplicados_eliminados": len(sucio) - len(limpio),
+    "nulos_iniciales": int(sucio.isna().sum().sum()),
+    "nulos_finales": int(limpio.isna().sum().sum()),
+    "categorias_unicas_segmento": limpio["segmento"].nunique(),
+}
+
+for clave, valor in reporte.items():
+    print(f"{clave}: {valor}")</code></pre>
+<table>
+<thead>
+<tr><th>Métrica del reporte</th><th>Qué significa</th></tr>
+</thead>
+<tbody>
+<tr><td>filas_iniciales / finales</td><td>Cuánto se redujo la tabla (sobre todo por duplicados)</td></tr>
+<tr><td>duplicados_eliminados</td><td>El impacto de <code>drop_duplicates()</code>, en número y porcentaje</td></tr>
+<tr><td>nulos_iniciales / finales</td><td>Los faltantes antes y después de imputar</td></tr>
+<tr><td>categorias_unicas</td><td>Confirma que los sinónimos se unificaron</td></tr>
+</tbody>
+</table>
+<p>Con esos números escribís <code>reporte_limpieza.md</code> en lenguaje claro, por ejemplo: "Se eliminaron 25 duplicados (2,5%) y se imputaron 92 nulos con la mediana de cada columna".</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Sumale al dataset una columna de fecha con valores mixtos (por ejemplo, <code>"12/05/2024"</code> y <code>"2024-12-05"</code>) y normalizala a un solo formato con <code>pd.to_datetime</code>.</li>
+<li>Agregá una función <code>corregir_tipos()</code> que convierta con <code>to_numeric</code> toda columna numérica que haya quedado como texto.</li>
+<li>Verificá con <code>value_counts()</code> que no quede ningún sinónimo de categoría sin unificar.</li>
+<li>Escribí un párrafo del reporte que explique por qué elegiste imputar y no dropear.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Tres errores que se ven en entrevistas: limpiar sin documentar (nadie puede defender decisiones que no están escritas), mezclar crudo con procesado (si no separás <code>data/raw</code> de <code>data/processed</code>, perdés la fuente de verdad), y copiar el código de limpieza en cada cuaderno (si la limpieza no vive en <code>src/</code>, se repite, se desincroniza y nadie sabe cuál es la versión real).
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La limpieza es la tarea número uno</strong>: en la mayoría de los equipos, más de la mitad del tiempo se va en calidad de datos, no en modelos. Saber hacerlo rápido y ordenado te vuelve imprescindible.</li>
+<li><strong>Cada decisión queda en el reporte</strong>: si mañana alguien pregunta "¿por qué hay ceros acá?", la respuesta tiene que estar escrita. Sin reporte, la decisión no existe.</li>
+<li><strong>Los datos limpios se versionan</strong>: cuando los datos crudos cambian, el pipeline se vuelve a correr y el reporte nuevo se compara contra el anterior. Si el número de filas cambió mucho, algo cambió en la fuente y hay que avisar.</li>
+<li><strong>La limpieza se prueba</strong>: una función de limpieza se testea con un caso pequeño conocido (por ejemplo, un CSV de 10 filas con los problemas típicos) antes de aplicarla a millones de filas.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El dataset final en <code>data/processed</code> tiene 0 nulos y 0 duplicados.</li>
+<li>No queda ningún string con espacios al inicio o al final.</li>
+<li>La columna <code>segmento</code> tiene categorías unificadas y sin sinónimos.</li>
+<li>El script <code>src/limpieza.py</code> se puede importar desde otro script sin ejecutar nada.</li>
+<li>El reporte de calidad incluye las cifras de antes y después.</li>
+<li>El dataset crudo en <code>data/raw</code> quedó intacto.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub con <code>src/limpieza.py</code>, <code>scripts/generar_datos_sucios.py</code> y <code>scripts/ejecutar_limpieza.py</code>.</li>
+<li>El archivo <code>reporte_limpieza.md</code> en la raíz, con cifras y decisiones justificadas.</li>
+<li>El dataset limpio en <code>data/processed</code> (y el generador para reproducirlo).</li>
+<li>Un <code>requirements.txt</code> con <code>pandas</code> y <code>numpy</code>.</li>
+<li>Un README que explique cómo correr el pipeline: <code>python scripts/ejecutar_limpieza.py</code>.</li>
+</ul>
+
+<p class="lesson-end">Ya sabés limpiar como se hace en producción: con funciones, decisiones documentadas y datos separados. Ahora esos datos limpios están listos para el siguiente paso: contarlos visualmente en un dashboard.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

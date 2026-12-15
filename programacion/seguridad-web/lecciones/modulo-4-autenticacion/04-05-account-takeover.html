@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account takeover y reset de contraseñas - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 4 · Autenticación y sesiones</span>
+</header>
+<main class="lesson-content">
+<h1>Account takeover y reset de contraseñas</h1>
+<p class="lead">El account takeover (ATO) es el objetivo final de casi todos los ataques de autenticación: el atacante termina entrando a una cuenta que no es suya. La puerta de entrada favorita no es el login, sino el flujo de recuperación de contraseña, porque casi siempre está menos auditado. Esta lección desarma los vectores de ATO, desde el token adivinable hasta la enumeración de usuarios, y las mitigaciones que los cierran.</p>
+
+<blockquote>
+El flujo de reset de contraseña es el proceso más crítico y el más olvidado de un sistema de autenticación. Nadie lo prueba tanto como el login, y por eso los atacantes lo eligen: los tokens de reset se vuelven adivinables, el rate limiting no existe y la respuesta del sistema le dice al atacante exactamente qué cuentas existen. Un ATO casi nunca empieza con una contraseña robada: empieza con una respuesta demasiado informativa.
+</blockquote>
+
+<h2>El ciclo del account takeover</h2>
+<p>El ATO se compone de pasos que se encadenan: el atacante consigue una lista de correos y nombres de usuario (de filtraciones públicas), determina qué cuentas existen y cuáles tienen credenciales débiles o filtradas, y entra por el eslabón más flojo. Ese eslabón suele ser la recuperación de cuenta: preguntas de seguridad adivinables, tokens de reset cortos, o enlaces que no se invalidan después de usarse. La mitigación empieza por asumir que el atacante ya sabe quién es el usuario.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Qué hace el atacante</th><th>Defensa principal</th></tr>
+</thead>
+<tbody>
+<tr><td>Reconocimiento</td><td>Consigue correos y usuarios</td><td>No exponer qué cuentas existen</td></tr>
+<tr><td>Enumeración</td><td>Prueba qué correos están registrados</td><td>Respuestas uniformes y rate limiting</td></tr>
+<tr><td>Explotación</td><td>Roba o adivina un token de reset</td><td>Tokens largos, aleatorios y de un solo uso</td></tr>
+<tr><td>Consolidación</td><td>Cambia credenciales y borra rastros</td><td>Notificación y revocación de sesiones</td></tr>
+</tbody>
+</table>
+<p>Cada fase tiene su defensa, y la lección es que ninguna funciona sola: un token seguro no sirve si la respuesta del login te dice "el usuario no existe".</p>
+
+<h3>Por qué el vector preferido es el reset</h3>
+<p>El login tiene fricción (CAPTCHA, MFA, bloqueos) pero el reset de contraseña suele estar pelado: sin CAPTCHA, sin rate limiting y con respuestas que distinguen usuarios. Además, un enlace de reset comprometido no levanta sospechas: la víctima solo ve que su contraseña "cambió sola". Por eso los estándares de la WSTG dedican tests específicos a enumeración de usuarios y a la fortaleza de los tokens de recuperación.</p>
+
+<h2>Tokens de reset adivinables</h2>
+<p>Un token de reset es una credencial temporal: sirve para demostrar que controlás el correo de la cuenta. Si el token es un número de 4 dígitos, un timestamp o un incremento, es adivinable. Si es un UUID v1 o un valor derivado del usuario, es predecible. El token correcto tiene al menos 128 bits de entropía, se genera con un CSPRNG, expira en 10-30 minutos y se invalida al primer uso o al cambio de contraseña.</p>
+<pre><code>import secrets
+import datetime
+
+def crear_token_reset(usuario):
+    token = secrets.token_urlsafe(32)
+    expira = datetime.datetime.utcnow() + datetime.timedelta(minutes=20)
+    guardar_token_en_db(usuario.id, token, expira)
+    return token
+
+def usar_token(usuario, token_ingresado):
+    registro = obtener_token_de_db(usuario.id)
+    if registro is None or registro.expiro():
+        return "Token invalido o vencido"
+    if not hmac.compare_digest(registro.token, token_ingresado):
+        return "Token invalido o vencido"
+    invalidar_token(usuario.id)
+    return "Token aceptado"</code></pre>
+<p>Fijate en <code>secrets.token_urlsafe(32)</code>: 32 bytes aleatorios criptográficos, imposibles de adivinar. Y en <code>hmac.compare_digest</code>: la comparación en tiempo constante del token. El token se guarda hasheado en la base (igual que una contraseña) y se usa una sola vez, de modo que ni un atacante con acceso a la base pueda fabricar enlaces de reset.</p>
+<table>
+<thead>
+<tr><th>Característica del token</th><th>Seguro</th><th>Inseguro</th></tr>
+</thead>
+<tbody>
+<tr><td>Entropía</td><td>128+ bits (32 bytes aleatorios)</td><td>6 dígitos, timestamp, contador</td></tr>
+<tr><td>Generación</td><td>CSPRNG (<code>secrets</code>)</td><td><code>random</code>, fecha, ID de usuario</td></tr>
+<tr><td>Vida</td><td>10-30 minutos</td><td>Horas o sin expiración</td></tr>
+<tr><td>Uso</td><td>Una sola vez, se invalida</td><td>Reutilizable sin límite</td></tr>
+<tr><td>Almacenamiento</td><td>Hash del token en DB</td><td>Token en claro en la base</td></tr>
+</tbody>
+</table>
+
+<h2>Rate limiting y enumeración de usuarios</h2>
+<p>El <strong>rate limiting</strong> limita cuántas veces se puede intentar algo por período: por IP, por cuenta y por dispositivo. Sin él, el atacante prueba miles de tokens de 6 dígitos o miles de correos contra el reset. El <strong>enumeración de usuarios</strong> ocurre cuando el sistema responde distinto según exista la cuenta: "correo no registrado" en el login, o "te enviamos el enlace" solo si el correo existe. La corrección es responder idéntico en ambos casos y usar el mismo flujo para login y registro, con rate limit y, cuando el riesgo lo justifica, CAPTCHA.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Un mensaje de reset como "El correo no existe" o "Te enviamos el enlace a tu correo" según el caso es el anti-patrón de enumeración de usuarios: le regala al atacante la lista de cuentas válidas para el siguiente ataque de credential stuffing. La corrección: responder siempre con el mismo texto ("Si el correo está registrado, recibirás un enlace"), aplicar rate limiting por IP y cuenta, y verificar los dos resultados en los logs en lugar de en la respuesta al usuario.
+</div>
+
+<h2>Mitigaciones completas de ATO</h2>
+<p>Las defensas del ATO se apilan: MFA para cuentas sensibles, notificación de cambios (cada reset, cada cambio de contraseña y cada login desde dispositivo nuevo avisan por correo), revocación de todas las sesiones al cambiar la credencial, bloqueo temporal tras fallos repetidos, y uso de listas de credenciales filtradas (<code>Have I Been Pwned</code> o un diccionario propio) para rechazar contraseñas ya comprometidas en el registro y el reset. También conviene exigir la contraseña actual antes de cambiarla, salvo en el flujo de reset donde se demuestra el control del correo.</p>
+<h3>Qué más funciona en el mundo real</h3>
+<p>El rastreo de comportamiento (IP nueva, geografía, velocidad de tipeo) dispara verificación extra, y los logs de login fallido se monitorean para detectar ataques dirigidos a una cuenta específica. Los códigos de recuperación y el "login con correo de enlace" (magic link) reducen la superficie cuando el correo es seguro. La regla final: el costo de un ATO lo paga el usuario, así que el sistema de recuperación merece tanta inversión como el login.</p>
+
+<h2>Credential stuffing y las listas de contraseñas</h2>
+<p>El credential stuffing reutiliza credenciales de filtraciones pasadas contra otras webs: si la clave de un usuario se filtró en un sitio, se prueba en todos los demás. Como las listas de contraseñas filtradas son públicas, la defensa no es esconderlas sino usarlas: al registrar una cuenta o cambiar una contraseña, se compara la clave contra esas listas y se rechaza si ya está comprometida. Ese control convierte el vector más barato del atacante en un callejón sin salida.</p>
+<h3>Cómo se consulta sin filtrar la clave</h3>
+<p>Se puede descargar una lista local (como las de Have I Been Pwned) y consultarla con un hash parcial, o usar la API de rangos k-anónimos que permite preguntar sin enviar la contraseña completa. El patrón es el mismo de la comparación segura: se calcula el hash de la clave, se pregunta por un prefijo y se compara localmente contra las coincidencias, sin que la clave salga nunca del servidor. Con esa consulta en el registro y en el reset, las credenciales más usadas quedan fuera del sistema desde el minuto cero.</p>
+
+<h2>Ejemplo completo: reset con token seguro y notificación</h2>
+<p>El flujo completo de un reset de contraseña en Python, de la solicitud al cambio, con token de un solo uso:</p>
+<pre><code>def solicitar_reset(correo):
+    usuario = buscar_por_correo(correo)
+    if usuario:
+        token = secrets.token_urlsafe(32)
+        guardar_token(usuario.id, hash(token), expira_en_min=20)
+        enviar_correo(correo, "Reinicia tu contrasena", f"http://127.0.0.1:5000/reset?t={token}")
+    return "Si el correo esta registrado, recibiras un enlace"
+
+def completar_reset(token, nueva_clave):
+    registro = buscar_token_hash(hash(token))
+    if not registro or registro.expiro():
+        raise Error("Enlace invalido o vencido")
+    usuario = registro.usuario
+    usuario.clave = bcrypt.hashpw(nueva_clave.encode(), bcrypt.gensalt())
+    invalidar_tokens_reset(usuario.id)
+    revocar_todas_las_sesiones(usuario.id)
+    notificar_cambio(usuario.correo)</code></pre>
+<p>El flujo responde siempre lo mismo (sin enumerar), el token viaja hasheado a la base, se expira, se usa una sola vez y el cambio revoca sesiones y notifica al dueño legítimo. Esos cuatro detalles son los que convierten el reset en un proceso seguro en lugar de una puerta trasera.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Pruebas de la WSTG</strong>: la enumeración de usuarios y el reset se prueban en cada auditoría; los hallazgos de ATO son críticos de alta prioridad en los reportes.</li>
+<li><strong>Rate limiting por múltiples ejes</strong>: IP, cuenta y dispositivo a la vez, con bloqueo temporal y respuesta uniforme, sin sacrificar la usabilidad del flujo.</li>
+<li><strong>Integración con listas de contraseñas filtradas</strong>: el registro y el reset rechazan claves que aparecen en filtraciones conocidas, cortando el credential stuffing de raíz.</li>
+<li><strong>Monitoreo de patrones</strong>: picos de "resets" para una misma cuenta, o muchos resets desde la misma IP, disparan alertas de ATO dirigido.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Entrá al login de DVWA y probá la respuesta al reset con un correo registrado y con uno que no: anotá si la respuesta permite saber cuál existe.</li>
+<li>En Juice Shop, intentá el flujo de reset con un correo que no existe y compará el mensaje con uno que sí existe.</li>
+<li>Generá un token con <code>secrets.token_urlsafe(32)</code> y otro con <code>str(int(time.time()))</code>, y contá cuántos caracteres y cuánta previsibilidad tiene cada uno.</li>
+<li>Escribí en Python un mini rate limiter por IP con un dict simple y una ventana de 5 intentos por minuto.</li>
+<li>Explicá por qué un token de reset de 6 dígitos que expira en 10 minutos se puede romper por fuerza bruta si no hay rate limiting.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya podés auditar el flujo de recuperación de cuenta como lo hace un pentester y blindarlo en tu propio código.</p>
+<p class="lesson-end">Siguiente lección: con el módulo 4 listo, pasamos al hardening del servidor web en el Módulo 5.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

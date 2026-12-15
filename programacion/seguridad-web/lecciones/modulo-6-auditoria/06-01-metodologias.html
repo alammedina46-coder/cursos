@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodologías de pentesting - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>Metodologías de pentesting</h1>
+<p class="lead">Un pentest no es "hackear a ver qué pasa". Es un proceso con contrato, alcance y entregables, que se ejecuta siguiendo una metodología probada. En esta lección vas a entender por qué la metodología importa más que la herramienta, y vas a conocer los tres marcos de referencia que vas a citar en entrevistas y reportes: OWASP WSTG, PTES y OSSTMM.</p>
+
+<blockquote>
+Metodología es lo que separa al profesional del curioso: define qué se puede tocar, en qué orden se prueba, cómo se documenta y cómo se reporta. Sin metodología, un pentest es una lista de comandos al azar que nadie puede repetir ni defender.
+</blockquote>
+
+<h2>Qué es un pentest y qué no es</h2>
+<p>Un <strong>pentest</strong> (prueba de penetración) es una evaluación de seguridad autorizada en la que un probador intenta encontrar y explotar vulnerabilidades dentro de un alcance y un período acordados. Lo que lo distingue de un ataque real es el <strong>permiso por escrito</strong>: el alcance, las reglas de participación y los límites están firmados antes de tocar un solo paquete. Lo que no es un pentest: no es un escaneo de vulnerabilidades (eso solo lista fallas, no demuestra impacto), no es una auditoría de cumplimiento (esa verifica contra estándares) y no es un red team completo (ese prueba personas y procesos además de sistemas).</p>
+<table>
+<thead>
+<tr><th>Actividad</th><th>Qué produce</th><th>Autorización</th></tr>
+</thead>
+<tbody>
+<tr><td>Escaneo de vulnerabilidades</td><td>Lista de CVEs y fallas conocidas</td><td>Genérica, pasiva</td></tr>
+<tr><td>Pentest</td><td>Hallazgos explotados con impacto demostrado</td><td>Contrato y alcance firmados</td></tr>
+<tr><td>Auditoría de cumplimiento</td><td>Verificación contra estándares (ASVS, PCI)</td><td>Mandato normativo</td></tr>
+<tr><td>Red team</td><td>Impacto a nivel organización completo</td><td>Contrato amplio, engaños permitidos</td></tr>
+</tbody>
+</table>
+
+<h3>Los tres tipos de caja</h3>
+<p>El alcance define también cuánta información previa recibe el probador. En <strong>black box</strong> arrancás sin información interna, como un atacante externo: solo una URL o una IP. En <strong>gray box</strong> tenés credenciales de un usuario normal o documentación parcial, que es el caso más común porque refleja el riesgo real de un cliente autenticado. En <strong>white box</strong> tenés código fuente, diagramas y acceso total: el foco pasa de "cómo entro" a "dónde está el bug", y es el más rentable en tiempo para el cliente.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El black box se ve más "hacker", pero en la práctica casi nadie lo contrata: consume el 80% del tiempo en reconocimiento y encuentra menos bugs profundos que el gray box. Si un cliente te dice "hacelo black box para que sea más real", recordale que el valor real está en los hallazgos, no en el drama del descubrimiento.
+</div>
+
+<h2>Las fases de un pentest</h2>
+<p>Casi todas las metodologías comparten el mismo esqueleto, aunque con nombres distintos. Son cinco fases que se recorren en orden, y saltarse una es el error más común de los principiantes:</p>
+<ol>
+<li><strong>Scope y reglas</strong>: definir objetivos, IPs y dominios, horarios, límites de intensidad y contactos de emergencia. Todo por escrito.</li>
+<li><strong>Recolección de información</strong>: reconocimiento pasivo y activo sobre el objetivo.</li>
+<li><strong>Análisis de vulnerabilidades</strong>: escaneo y pruebas para armar un catálogo de fallas candidatas.</li>
+<li><strong>Explotación</strong>: probar las fallas candidatas para confirmar que son explotables y medir impacto.</li>
+<li><strong>Post-explotación y reporte</strong>: documentar evidencias, armar el informe con severidad y remediación, y hacer el cierre.</li>
+</ol>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico: lanzar el escáner de vulnerabilidades y el primer exploit apenas te dan la IP, sin haber hecho scope ni reconocimiento. Resultado: alertas ruidosas, IPs fuera de alcance tocadas (violación de contrato) y cero contexto para el reporte. La corrección es disciplinada: primero el alcance escrito, luego reconocimiento, después escaneo dirigido, y recién al final explotación, validando cada hallazgo a mano antes de reportarlo.
+</div>
+
+<h2>OWASP WSTG: la metodología web por excelencia</h2>
+<p>El <strong>Web Security Testing Guide</strong> de OWASP es el estándar de facto para aplicaciones web. Organiza las pruebas en 12 categorías (Information Gathering, Configuration and Deployment Management, Identity Management, Authentication, Authorization, Session Management, Input Validation, Error Handling, Weak Cryptography, Business Logic, Client-side, API Testing), y dentro de cada una hay casos de prueba con su número (por ejemplo WSTG-CONF-01, WSTG-IDNT-01) que sirven como checklist. Es público, gratuito y es la respuesta correcta a "¿qué metodología usás?" en una entrevista.</p>
+<table>
+<thead>
+<tr><th>Categoría WSTG</th><th>Qué busca</th><th>Ejemplo de prueba</th></tr>
+</thead>
+<tbody>
+<tr><td>Information Gathering</td><td>Superficie de ataque</td><td>Fingerprint del servidor, robots.txt</td></tr>
+<tr><td>Authentication</td><td>Debilidades de login</td><td>Bypass de autenticación, fuerza bruta</td></tr>
+<tr><td>Authorization</td><td>Control de acceso roto</td><td>IDOR, escalada de privilegios</td></tr>
+<tr><td>Input Validation</td><td>Inyecciones</td><td>SQLi, XSS, command injection</td></tr>
+<tr><td>Business Logic</td><td>Fallos de reglas de negocio</td><td>Manipulación de precios, flujos inválidos</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo leer un caso de prueba de la WSTG</h3>
+<p>Cada caso de la WSTG sigue una estructura fija: <em>Summary</em> (qué es el riesgo), <em>Test Objectives</em> (qué querés demostrar), <em>How to Test</em> (los pasos y comandos), y <em>Remediation</em>. Si aprendés a leer esa estructura, no necesitás memorizar ninguna prueba: la abrís, seguís los pasos y adaptás los payloads al sistema. En el trabajo real se usa la WSTG como checklist viva, no como documento decorativo: se tildan las pruebas hechas y se anota la evidencia de cada una.</p>
+
+<h2>PTES y OSSTMM: el resto del ecosistema</h2>
+<p>El <strong>PTES</strong> (Penetration Testing Execution Standard) define las fases del engagement con mucho detalle de pre-engagement: define qué se negocia antes de empezar (equipo, alcance, términos legales, límites) y propone un estándar para medir la calidad de un pentest. El <strong>OSSTMM</strong> (Open Source Security Testing Methodology Manual) es el más académico y cuantitativo: se centra en <em>canales</em> (humano, físico, inalámbrico, telecomunicaciones, datos) y produce un "índice de seguridad" numérico. Son complementarios: WSTG para web, PTES para el proceso del engagement y OSSTMM cuando necesitás rigor metodológico formal o querés evaluar superficies no web.</p>
+<table>
+<thead>
+<tr><th>Marco</th><th>Foco</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td>OWASP WSTG</td><td>Aplicaciones web</td><td>Pentests de apps y APIs</td></tr>
+<tr><td>PTES</td><td>Proceso del engagement</td><td>Definir alcance y fases del contrato</td></tr>
+<tr><td>OSSTMM</td><td>Canales y medición</td><td>Auditorías formales, superficies no web</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: el esqueleto de un engagement</h2>
+<p>Este es el flujo real de un pentest web típico, contra un objetivo de documentación (192.0.2.10) y la app local del laboratorio (http://127.0.0.1/DVWA). Fijate cómo cada fase produce un entregable que se acumula hacia el reporte:</p>
+<pre><code># 1. Scope firmado (extracto)
+#   - Objetivo: 192.0.2.10 y *.dev.local
+#   - Incluye: app web, API /api/v1
+#   - Excluye: infraestructura de pago, L3 dev
+#   - Horario: 9-18 UTC, sin DoS
+
+# 2. Recolección de información (pasiva primero)
+whois 192.0.2.10
+dig A dev.local
+dig ANY dev.local
+
+# 3. Reconocimiento activo (dentro de alcance)
+nmap -sV -sC -p 80,443 192.0.2.10
+gobuster dir -u http://192.0.2.10 -w /usr/share/wordlists/dirb/common.txt
+
+# 4. Enumeración de la app (laboratorio local)
+curl -s http://127.0.0.1/DVWA/login.php
+curl -s -X POST http://127.0.0.1/DVWA/login.php \
+  -d "username=admin&amp;password=password"
+
+# 5. Explotación validada a mano
+#   Se confirma la inyección con payloads de prueba
+#   y se captura evidencia (screenshot, request, respuesta)
+
+# 6. Reporte: hallazgo, severidad (CVSS), evidencia, remediación</code></pre>
+<p>Cada línea de arriba responde a una fase de la metodología. Si un auditor te pregunta "¿por qué corriste eso?", la respuesta siempre es "porque la fase X de la metodología lo pide", no "porque me salió en un video".</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El contrato antes que nada</strong>: se firma un documento de alcance y reglas de participación (rules of engagement). Sin eso, ni el ping inicial es legal.</li>
+<li><strong>Checklist WSTG como instrumento de trabajo</strong>: se arma una planilla con los casos de prueba, se ejecutan y se registran con evidencia. El reporte final referencia esos casos.</li>
+<li><strong>Severidad con CVSS</strong>: cada hallazgo se puntúa con CVSS v3.1 para que el negocio pueda priorizar. La métrica se calcula con el vector completo, no a ojo.</li>
+<li><strong>Re-test</strong>: después de la remediación, se vuelve a probar solo los hallazgos corregidos y se cierra el informe con el estado final.</li>
+<li><strong>Separación de hallazgos</strong>: los problemas se separan en técnicos, de proceso y de configuración, porque cada uno se resuelve en un equipo distinto.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá un documento de alcance de una página para auditar la DVWA local en http://127.0.0.1/DVWA: listá el objetivo, lo que incluís y lo que excluís.</li>
+<li>Elegí tres casos de prueba de la WSTG (buscalos en la guía oficial) y escribí el objetivo de cada uno con tus palabras.</li>
+<li>Clasificá los siguientes escenarios en black, gray o white box: "tengo la URL", "tengo usuario admin de prueba", "tengo el código fuente".</li>
+<li>Explicá qué diferencia hay entre un hallazgo "confirmado" y una "alerta del escáner", y por qué solo se reporta el primero.</li>
+<li>Simulá la decisión de priorización: un cliente solo puede arreglar dos cosas esta semana; ordená por riesgo estos hallazgos: SQLi en login, header X-Frame-Options ausente, TLS 1.0 habilitado, credenciales en logs.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya pensás como quien ejecuta un engagement: con alcance, método y priorización, no con comandos sueltos.</p>
+<p class="lesson-end">Siguiente lección: reconocimiento y OSINT, la primera fase técnica del engagement.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

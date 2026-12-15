@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OIDC, SSO y federación - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 4 · Autenticación y sesiones</span>
+</header>
+<main class="lesson-content">
+<h1>OIDC, SSO y federación</h1>
+<p class="lead">OAuth 2.0 autoriza recursos pero no dice quién es el usuario. OpenID Connect (OIDC) llena ese hueco agregando una capa de identidad encima de OAuth 2.0, y es lo que hace funcionar el SSO entre empresas, escuelas y plataformas. Esta lección explica qué agrega OIDC, cómo circulan las claves públicas para verificar tokens, y los riesgos específicos del inicio de sesión único.</p>
+
+<blockquote>
+El SSO cambia el mapa de ataque: en lugar de diez contraseñas por usuario, hay una. Eso es más cómodo y más riesgoso a la vez, porque el punto único de autenticación se convierte en el objetivo más jugoso para un atacante. La seguridad del SSO se juega en tres lugares: cómo el proveedor verifica al usuario, cómo las apps verifican los tokens, y cómo se cierra la sesión en todos los lados a la vez.
+</blockquote>
+
+<h2>Qué agrega OIDC sobre OAuth 2.0</h2>
+<p>OAuth 2.0 entrega un access token para recursos, pero no garantiza la identidad: cualquier servidor de autorización podría emitir tokens sin probar quién es el usuario. OIDC estandariza la autenticación y agrega el <strong>ID token</strong>, un JWT firmado que contiene claims de identidad verificados (<code>sub</code>, <code>email</code>, <code>name</code>, <code>email_verified</code>). El servidor de autorización pasa a llamarse <strong>Identity Provider (IdP)</strong>, y el cliente puede pedir el perfil con el scope <code>openid</code>.</p>
+<table>
+<thead>
+<tr><th>Capacidad</th><th>OAuth 2.0</th><th>OpenID Connect</th></tr>
+</thead>
+<tbody>
+<tr><td>Qué entrega</td><td>Access token</td><td>Access token + ID token</td></tr>
+<tr><td>Identidad del usuario</td><td>No garantiza</td><td>Verificada y firmada</td></tr>
+<tr><td>Scope para identidad</td><td>No existe</td><td><code>openid</code></td></tr>
+<tr><td>Perfil del usuario</td><td>Solo lo que pida la API</td><td>Claims estándar (<code>sub</code>, <code>email</code>, <code>name</code>)</td></tr>
+</tbody>
+</table>
+<p>En la práctica, "login con Google o con GitHub" es OIDC: tu app envía al usuario al IdP, este lo autentica, y devuelve un ID token que tu backend valida contra las claves públicas del IdP. El access token, en cambio, sirve para llamar a las APIs del proveedor (el perfil, los repos, el correo), no para tus propios endpoints.</p>
+
+<h3>El flujo SSO en el navegador</h3>
+<p>Con SSO, el usuario se autentica una sola vez en el IdP y esa sesión queda abierta. Cuando entra a una segunda app que confía en el mismo IdP, el IdP ve la sesión activa y emite otro código sin volver a pedir la contraseña. Esa es la magia y el riesgo del <strong>session fixation</strong> del IdP: si un atacante consigue fijar la sesión del IdP en la víctima, todas las apps conectadas quedan comprometidas con un solo robo.</p>
+
+<h2>JWKS: las claves públicas de verificación</h2>
+<p>Para validar un ID token, tu app necesita la clave pública del IdP. OIDC publica el conjunto de claves en un endpoint estándar <strong>JWKS</strong> (<code>/.well-known/jwks.json</code> en el dominio del proveedor). Las claves se identifican por su <code>kid</code>, que viaja en el header del JWT, y se rotan de tanto en tanto: la app debe poder refrescar el JWKS para seguir validando después de una rotación.</p>
+<pre><code># Endpoint de descubrimiento estándar de un IdP local
+GET http://127.0.0.1:8080/.well-known/openid-configuration
+
+# Contiene el issuer, los endpoints de authorize/token
+# y el jwks_uri que publica las claves públicas
+GET http://127.0.0.1:8080/.well-known/jwks.json
+{
+  "keys": [
+    {"kty": "RSA", "kid": "clave-activa-01", "use": "sig", "n": "...", "e": "AQAB"}
+  ]
+}</code></pre>
+<p>La verificación del ID token combina la firma (con la clave pública del JWKS) con los claims: <code>iss</code> debe coincidir exactamente con el del IdP configurado, <code>aud</code> con el <code>client_id</code> de tu app y <code>exp</code> con la hora actual. Un ataque típico es validar la firma pero olvidarse del <code>iss</code>: un token de un IdP malicioso firmado con su propia clave pasa la firma si validás contra las claves equivocadas.</p>
+<table>
+<thead>
+<tr><th>Claim</th><th>Qué valida</th><th>Riesgo si se omite</th></tr>
+</thead>
+<tbody>
+<tr><td><code>iss</code></td><td>Quién emitió el token</td><td>Tokens de IdP maliciosos aceptados</td></tr>
+<tr><td><code>aud</code></td><td>Para qué app es</td><td>Tokens robados de otra app reutilizados</td></tr>
+<tr><td><code>exp</code> / <code>iat</code></td><td>Vigencia temporal</td><td>Tokens viejos válidos para siempre</td></tr>
+<tr><td><code>email_verified</code></td><td>Si el correo fue verificado</td><td>Cuentas con correos no confirmados</td></tr>
+</tbody>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Confiar en el ID token sin verificar la firma ni el issuer es el anti-patrón que convierte el SSO en una puerta abierta: cualquier token fabricado con una clave propia, o simplemente un JWT robado de otra aplicación, se acepta como autenticación. La corrección: validar siempre la firma contra el JWKS del IdP, el <code>iss</code> exacto, el <code>aud</code> de tu client_id y la expiración, con la biblioteca del framework. Y el SSO requiere logout en ambos lados: cerrar solo tu sesión sin invalidar la del IdP deja la sesión del proveedor viva para el siguiente acceso.
+</div>
+
+<h2>Riesgos del SSO: session fixation y logout pobre</h2>
+<p>Además del fixation del IdP, el SSO tiene dos riesgos clásicos. El <strong>logout pobre</strong>: si tu app termina su sesión pero el IdP mantiene la suya, quien use el navegador compartido o robado vuelve a entrar sin contraseña; por eso existe el <strong>single logout</strong> (SLO), que propaga el cierre a todas las apps. El otro es la <strong>confusión de tenant</strong> en proveedores multi-tenant: si el validador no distingue estrictamente por <code>iss</code>, un usuario de un cliente del SaaS puede ingresar a la cuenta de otro cliente con su propio token.</p>
+<h3>Mitigaciones del SSO</h3>
+<p>Validación estricta de <code>iss</code> y <code>aud</code>, sesión del IdP con rotación y expiración, SLO bien implementado, y opción de "cerrar sesión en todos los dispositivos". En el lado del IdP, el login debe exigir MFA para roles sensibles, porque el punto único de autenticación merece el factor más fuerte del sistema.</p>
+
+<h2>El descubrimiento dinámico del IdP</h2>
+<p>OIDC estandariza el descubrimiento: el endpoint <code>/.well-known/openid-configuration</code> de un dominio anuncia todos los endpoints (authorize, token, userinfo, jwks_uri) y los algoritmos soportados. Gracias a ese mecanismo, la configuración de tu app se reduce a una URL: el cliente OIDC descarga la metadata, arma las peticiones y valida los tokens sin que un humano copie URLs a mano. Copiar mal un endpoint es un error humano clásico que el descubrimiento elimina.</p>
+<h3>Userinfo vs claims del ID token</h3>
+<p>El ID token ya trae los claims básicos, pero el perfil completo (email, nombre, foto) se pide al endpoint <code>userinfo</code> con el access token. La diferencia práctica: el ID token está firmado y sirve para autenticar; el userinfo sirve para enriquecer el perfil y puede pedirse de nuevo cuando cambia. Verificar el ID token y confiar ciegamente en el userinfo sin comprobar que el token pertenece al mismo subject es otro descuido que se audita en las integraciones federadas.</p>
+
+<h2>Ejemplo completo: verificar un ID token de un IdP local</h2>
+<p>Usando la biblioteca <code>PyJWT</code> para validar un ID token contra un JWKS, como lo haría tu backend con Keycloak o cualquier IdP:</p>
+<pre><code>import jwt
+import requests
+
+jwks_uri = "http://127.0.0.1:8080/.well-known/jwks.json"
+issuer = "http://127.0.0.1:8080/realms/demo"
+client_id = "mi-app-web"
+
+def verificar_id_token(id_token):
+    jwks = requests.get(jwks_uri).json()
+    public_keys = {}
+    for k in jwks["keys"]:
+        public_keys[k["kid"]] = jwt.algorithms.RSAAlgorithm.from_jwk(k)
+    header = jwt.get_unverified_header(id_token)
+    return jwt.decode(
+        id_token, key=public_keys[header["kid"]],
+        algorithms=["RS256"], issuer=issuer, audience=client_id)</code></pre>
+<p>Primero se baja el JWKS, se arma el mapa de claves por <code>kid</code>, se lee el <code>kid</code> del header del token y se valida la firma RSA junto con <code>iss</code> y <code>aud</code>. Con ese flujo, tu app puede aceptar login de cualquier IdP estándar sin implementar criptografía propia. En producción el JWKS se cachea y se refresca cuando el token falla por clave desconocida.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>IdP centralizado</strong>: Keycloak, Okta o Auth0 concentran usuarios, MFA y políticas; las apps solo validan tokens. Para pruebas locales, Keycloak en Docker apunta a 127.0.0.1.</li>
+<li><strong>Biblioteca de cliente OIDC</strong>: <code>authlib</code> en Python o <code>openid-client</code> en Node manejan descubrimiento, JWKS, nonce y validación de claims por vos.</li>
+<li><strong>SLO y revocación</strong>: el logout se propaga al IdP y el token del IdP se revoca; un cambio de contraseña en el IdP invalida todas las sesiones federadas.</li>
+<li><strong>Auditoría de identidad</strong>: cada login, logout y fallo de validación se registra con el <code>sub</code> y el emisor, para reconstruir quién entró a qué app.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá Keycloak local con Docker en 127.0.0.1:8080 y creá un realm y un client de tipo confidential.</li>
+<li>Accedé a <code>/.well-known/openid-configuration</code> y anotá el <code>issuer</code> y el <code>jwks_uri</code>.</li>
+<li>Descargá el JWKS y contá cuántas claves tiene; anotá los <code>kid</code> disponibles.</li>
+<li>Entrá a la consola de administración, logueate y cerrá sesión: observá si la URL de logout invalida la sesión del IdP.</li>
+<li>Explicá qué le pasaría a una app que validara el ID token sin comprobar el <code>aud</code>, usando el token que vos mismo emitiste.</li>
+</ol>
+<p>Si completaste los 5 pasos, sabés montar un IdP local y validar identidades federadas sin abrir la puerta del <code>iss</code> y el <code>aud</code>.</p>
+<p class="lesson-end">Siguiente lección: cómo se roban las cuentas con account takeover y por qué el reset de contraseñas es el vector favorito.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

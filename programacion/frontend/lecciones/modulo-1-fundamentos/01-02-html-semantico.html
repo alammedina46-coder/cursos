@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML semántico y accesibilidad - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>HTML semántico y accesibilidad</h1>
+  <p class="lead">Escribir HTML semántico significa usar la etiqueta correcta para cada parte del contenido. No se trata solo de buenas prácticas: mejora la accesibilidad, el SEO y la facilidad de mantenimiento. Esta lección te enseña la estructura de un documento accesible.</p>
+
+  <blockquote>Las personas que usan lector de pantalla no ven la página: escuchan una lista de títulos y regiones. Si tu HTML está lleno de divs sin significado, esa persona escucha solo "div, div, div". La semántica es la estructura que otros seres humanos y máquinas pueden recorrer.</blockquote>
+
+  <h2>Qué es el HTML semántico</h2>
+  <p>El HTML semántico describe el <strong>significado</strong> del contenido, no solo su apariencia. En lugar de llenarlo todo de <code>&lt;div&gt;</code> y <code>&lt;span&gt;</code>, usas etiquetas que dicen qué es cada bloque.</p>
+
+  <h3>El div no es malo: está mal usado</h3>
+  <p><code>&lt;div&gt;</code> no tiene significado: es un contenedor neutro. Eso lo hace perfecto para agrupar elementos con CSS, pero inútil para describir contenido. La regla práctica es: si un bloque tiene un papel claro (navegación, pie, artículo), existe una etiqueta para ese papel; úsala y deja el div para lo que no tiene papel.</p>
+
+  <h3>Semántica y apariencia van separadas</h3>
+  <p>Un <code>&lt;h1&gt;</code> no se usa "para que se vea grande". El tamaño lo controla CSS. El título dice "esto es el encabezado principal" y el CSS decide cómo pinta. Si eliges etiquetas por cómo se ven, rompes la semántica: la página se ve bien pero los lectores de pantalla y los buscadores entienden otra cosa.</p>
+
+  <h2>Etiquetas de estructura</h2>
+  <p>Un documento típico se divide así:</p>
+  <ul>
+    <li><strong>&lt;header&gt;:</strong> cabecera de la página o de una sección.</li>
+    <li><strong>&lt;nav&gt;:</strong> bloque de navegación con enlaces.</li>
+    <li><strong>&lt;main&gt;:</strong> contenido principal único de la página.</li>
+    <li><strong>&lt;section&gt;:</strong> agrupa contenido relacionado con un tema.</li>
+    <li><strong>&lt;article&gt;:</strong> contenido independiente, como un artículo o tarjeta.</li>
+    <li><strong>&lt;aside&gt;:</strong> contenido complementario, como una barra lateral.</li>
+    <li><strong>&lt;footer&gt;:</strong> pie de página con información secundaria.</li>
+  </ul>
+  <pre><code>&lt;header&gt;
+  &lt;h1&gt;Mi blog&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="index.html"&gt;Inicio&lt;/a&gt;
+    &lt;a href="acerca.html"&gt;Acerca&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Cómo aprender HTML&lt;/h2&gt;
+    &lt;p&gt;Practica todos los días.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;2026 Mi blog&lt;/footer&gt;</code></pre>
+
+  <h3>Cuándo usar section y cuándo article</h3>
+  <p>La diferencia es la independencia. Un <code>&lt;article&gt;</code> tiene sentido por sí solo: si lo mueves a otro sitio, sigue siendo completo. Una <code>&lt;section&gt;</code> agrupa partes que forman un todo con su página: secciones de "Productos", "Equipo" y "Contacto" dentro de una landing. Regla rápida: ¿funcionaría como entrada de un feed o un RSS? Si sí, es un article.</p>
+
+  <h2>Jerarquía de títulos</h2>
+  <p>Los títulos van del <code>&lt;h1&gt;</code> al <code>&lt;h6&gt;</code> y forman un esquema de la página:</p>
+  <ul>
+    <li>Usa un único <code>&lt;h1&gt;</code> por página, que resuma el tema.</li>
+    <li>No te saltes niveles: de un <code>&lt;h2&gt;</code> pasa a <code>&lt;h3&gt;</code>.</li>
+    <li>No uses los títulos solo para que el texto se vea grande.</li>
+  </ul>
+
+  <h3>Por qué no se saltan niveles</h3>
+  <p>Los lectores de pantalla permiten saltar de título en título con un atajo de teclado. Si saltas de un h2 a un h4, ese salto se siente como un documento con partes vacías. Además, los buscadores usan la jerarquía para saber qué es más importante. Un h1 por página, secciones en orden, y listo.</p>
+
+  <h2>Atributos que mejoran la accesibilidad</h2>
+  <ul>
+    <li><strong>lang:</strong> declara el idioma del documento. Ya lo tienes en el ejemplo.</li>
+    <li><strong>alt:</strong> describe una imagen para lectores de pantalla.</li>
+    <li><strong>aria-label:</strong> da un nombre a elementos que no tienen texto visible.</li>
+  </ul>
+  <pre><code>&lt;img src="logo.png" alt="Logo de Mi blog"&gt;
+&lt;button aria-label="Cerrar ventana"&gt;&amp;times;&lt;/button&gt;</code></pre>
+
+  <h3>Qué escribir en el atributo alt</h3>
+  <p>El alt describe la <strong>función</strong> de la imagen, no lo obvio. Para un logo de la empresa, <code>alt="Logo de Mi blog"</code> es correcto. Para un gráfico de ventas, describe el dato: "Ventas de enero a marzo en aumento". Si la imagen es decorativa (una separación visual), usa <code>alt=""</code> para que el lector la ignore. Un alt lleno de texto largo es tan malo como no tenerlo.</p>
+
+  <h3>Focus y navegación con teclado</h3>
+  <p>La accesibilidad no termina en los atributos. Una página accesible se puede usar entera con el teclado: Tab avanza entre enlaces, botones y campos, Enter los activa, y el foco debe ser visible (no ocultes el outline a lo loco). Todo elemento interactivo debe ser alcanzable y operativo sin ratón.</p>
+
+  <h2>Listas y tablas</h2>
+  <p>Usa listas para enumeraciones y tablas para datos en filas y columnas:</p>
+  <pre><code>&lt;ul&gt;
+  &lt;li&gt;Primer paso&lt;/li&gt;
+  &lt;li&gt;Segundo paso&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;table&gt;
+  &lt;caption&gt;Precios&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Plan&lt;/th&gt;&lt;th&gt;Precio&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Básico&lt;/td&gt;&lt;td&gt;10€&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+  <h3>Tabla semántica vs tabla de maquetación</h3>
+  <p>Las tablas son para datos tabulares (precios, horarios, comparativas). Durante años se usaron para maquetar páginas enteras, y esa práctica está descartada: hace el HTML ilegible y el CSS imposible. Si necesitas poner cosas en filas y columnas para el diseño, usa CSS (Grid, que verás más adelante). Si tienes datos relacionados, usa una tabla semántica.</p>
+
+  <h2>Formularios básicos</h2>
+  <p>Cada campo debe ir unido a su etiqueta con <code>&lt;label&gt;</code> para que sea clicable y legible:</p>
+  <pre><code>&lt;form action="/registro" method="post"&gt;
+  &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+  &lt;input type="text" id="nombre" name="nombre" required&gt;
+  &lt;label for="email"&gt;Correo&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+  <h3>El id y el for deben coincidir</h3>
+  <p>El atributo <code>for</code> del label apunta al <code>id</code> del input. Si no coinciden, el lector de pantalla no sabe qué campo describe cada etiqueta, y al pulsar sobre el texto no enfoca el campo. Además, el atributo <code>type</code> correcto (email, password, number) activa el teclado adecuado en el móvil y la validación nativa del navegador.</p>
+
+  <h3>Ejemplo completo: una tarjeta de producto accesible</h3>
+  <p>Junta todo lo aprendido en una tarjeta de producto: estructura con article, título con jerarquía correcta, imagen con alt y botón con aria-label:</p>
+  <pre><code>&lt;article class="producto"&gt;
+  &lt;img src="auriculares.jpg" alt="Auriculares inalámbricos negros sobre fondo gris"&gt;
+  &lt;h2&gt;Auriculares Pro&lt;/h2&gt;
+  &lt;p&gt;Sonido envolvente y 30 horas de batería.&lt;/p&gt;
+  &lt;button aria-label="Añadir Auriculares Pro al carrito"&gt;
+    Añadir al carrito
+  &lt;/button&gt;
+&lt;/article&gt;
+
+.producto {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 320px;
+}
+.producto img {
+  width: 100%;
+  height: auto;
+}</code></pre>
+  <p>Este fragmento es accesible porque cada elemento dice qué es, la imagen explica qué muestra y el botón indica su acción completa. Un lector de pantalla narrará la tarjeta de forma comprensible sin verla.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Valida que el HTML sea correcto en validator.w3.org. Un documento válido es más predecible en todos los navegadores. También puedes probar la accesibilidad con Lighthouse, que da un informe de problemas detectables automáticamente.</div>
+
+  <h2>Por qué importa para SEO y accesibilidad</h2>
+  <p>Los buscadores usan la estructura semántica para entender de qué trata tu página, y los lectores de pantalla la usan para navegar por el contenido. Un HTML semántico mejora tu posicionamiento y permite que más personas usen tu producto.</p>
+
+  <h3>La accesibilidad es un requisito, no un extra</h3>
+  <p>Un sitio accesible lo usan personas con baja visión, con movilidad reducida que navegan por teclado, o personas mayores. Además, la accesibilidad suele ser obligación legal en webs públicas y de grandes empresas. No es un detalle de calidad: es un requisito de producto, igual que "funciona en móvil" o "carga rápido".</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En un equipo real, la accesibilidad se revisa en la fase de diseño, no al final. El desarrollador recibe componentes ya pensados con etiquetas, contrastes y jerarquías, y los convierte en HTML semántico. Los criterios comunes que se exigen en los pull requests son: un h1 por página, navegación real con <code>&lt;nav&gt;</code>, imágenes con alt, formularios con label y foco visible. Herramientas como Lighthouse, axe o el validador de W3C forman parte de la revisión antes de publicar.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: un menú de navegación construido con divs y un <code>onclick</code> de JavaScript "porque se ve igual". El resultado es que Tab no enfoca los enlaces correctamente, un lector de pantalla no reconoce el menú como navegación y el usuario de teclado no puede operarlo. Corrección: usa <code>&lt;nav&gt;</code> con <code>&lt;a&gt;</code> reales y estilízalos con CSS. Lo que se ve igual no siempre funciona igual.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Un botón no es un enlace y un enlace no es un botón. Usa <code>&lt;button&gt;</code> para acciones y <code>&lt;a&gt;</code> para navegar. Esto evita problemas de accesibilidad y comportamientos extraños.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un documento HTML nuevo llamado <code>blog.html</code>.</li>
+    <li>Estructúralo con <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+    <li>Dentro de <code>&lt;main&gt;</code> añade dos <code>&lt;article&gt;</code> con sus títulos.</li>
+    <li>Añade una imagen con atributo <code>alt</code> descriptivo.</li>
+    <li>Añade un formulario con al menos dos campos y sus labels unidos por <code>for</code> e <code>id</code>.</li>
+    <li>Valida el documento en validator.w3.org y corrige los errores que aparezcan.</li>
+  </ol>
+  <p>Ya sabes construir la estructura de una página accesible. En la próxima lección aprenderás a darle estilo con CSS.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

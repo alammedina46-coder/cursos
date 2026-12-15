@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevSecOps y CI/CD seguro - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>DevSecOps y CI/CD seguro</h1>
+<p class="lead">DevSecOps es la respuesta de la industria al problema clásico de la seguridad como etapa final: integrar los controles de seguridad directamente en el pipeline de integración y despliegue continuos. Cada commit corre escaneos, cada build se valida y cada release se audita, sin que un humano tenga que recordar hacerlo. Esta lección te muestra cómo se arma un pipeline seguro, qué corre en cada etapa y cómo se protege el propio pipeline, que es el nuevo objetivo del atacante.</p>
+
+<blockquote>
+El pipeline es la fábrica del software: si alguien la compromete, compromete todos los productos que salen de ella. Por eso DevSecOps no es solo "agregar escáneres al CI", es proteger la cadena completa: el código, las dependencias, las imágenes, los secretos y los derechos de quien despliega.
+</blockquote>
+
+<h2>Qué es DevSecOps y qué agrega al CI/CD clásico</h2>
+<p>El <strong>CI/CD</strong> (integración y despliegue continuos) automatiza el viaje del código: integrar cambios, correr pruebas, construir el artefacto y desplegarlo. El <strong>DevSecOps</strong> inserta seguridad en cada una de esas etapas con el mismo nivel de automatización: los controles no frenan el flujo, lo acompañan. El resultado es que el código inseguro no llega a producción porque el propio pipeline lo detiene, no porque alguien lo recordó.</p>
+<table>
+<thead>
+<tr><th>Etapa del pipeline</th><th>Control de seguridad</th><th>Herramientas típicas</th></tr>
+</thead>
+<tbody>
+<tr><td>Commit / Pull request</td><td>SAST, secretos, licencias, firmas</td><td>Semgrep, gitleaks, Dependabot</td></tr>
+<tr><td>Build</td><td>Imágenes de contenedor, dependencias</td><td>Trivy, build multi-stage</td></tr>
+<tr><td>Deploy a staging</td><td>DAST, escaneo de configuración IaC</td><td>OWASP ZAP, Terrascan/Checkov</td></tr>
+<tr><td>Release a producción</td><td>Firmas, aprobaciones, inmutabilidad</td><td>Cosign, SLSA, gates de aprobación</td></tr>
+<tr><td>Post-deploy</td><td>Monitoreo, verificación de imagen</td><td>Runtime security, SIEM</td></tr>
+</tbody>
+</table>
+<p>El orden es importante: lo que es barato y rápido (SAST, secretos) corre lo antes posible, y lo que necesita la aplicación viva (DAST) corre sobre el despliegue de staging. Cada control tiene su momento, y el pipeline lo sabe.</p>
+
+<h3>El pipeline como objetivo: la cadena de suministro</h3>
+<p>Los ataques modernos no van al código: van al proceso que lo produce. Un atacante que compromete una dependencia popular, una imagen base o un runner del CI entrega su backdoor a todos los que usan ese componente. Por eso el DevSecOps moderno incluye la cadena de suministro de software: verificar dependencias, firmar artefactos y validar la procedencia de todo lo que entra en el build.</p>
+
+<h2>Secretos en el pipeline</h2>
+<p>El pipeline necesita secretos para desplegar, y gestionarlos mal es el error más repetido: claves pegadas en el YAML del workflow, credenciales de producción en variables del CI compartidas y tokens de despliegue con demasiados permisos. La disciplina es la misma que vimos en aplicaciones, aplicada al pipeline: los secretos viven en el gestor del proveedor de CI (o en Vault), rotan, y cada job pide solo el que necesita.</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Un workflow de CI que imprime las variables de entorno para "debuggear" puede filtrar secretos en los logs públicos de un repositorio, y de ahí a internet es un clic. La corrección es triple: usar los secretos gestionados del proveedor (jamás valores literales en el archivo), no loguear variables y escanear los logs del pipeline como parte de la rutina de seguridad.
+</div>
+<p>Además, los derechos del pipeline se recortan: el job de build puede construir pero no desplegar a producción, el job de release puede desplegar pero solo desde un artefacto firmado y verificado, y ninguna etapa corre con la identidad raíz. Cada fase del pipeline es una identidad distinta con su mínimo privilegio.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+"El escaneo se corre al final, antes del release" reproduce en el pipeline el mismo error que en el SDLC: detectar todo tarde, cuando arreglar es caro y nadie tiene tiempo. El resultado es un hallazgo de última hora que se mitiga en el Excel y se despliega igual. La corrección es el modelo por capas de DevSecOps: controles automáticos desde el primer commit, gates con umbrales calibrados, fallos que detienen solo lo que debe detenerse y métricas de remediación que muestran si el programa está mejorando o solo acumulando papel.
+</div>
+
+<h2>Imágenes de contenedor seguras desde el build</h2>
+<p>Una imagen de contenedor es el producto del build, y su seguridad se decide ahí: la imagen base, qué se instala, con qué usuario corre y qué secretos quedan dentro. El patrón de <strong>build multi-stage</strong> es el estándar: una etapa de compilación con las herramientas de desarrollo y una etapa final mínima, con solo lo que la aplicación necesita para correr. La imagen final queda más chica y con mucha menos superficie de ataque.</p>
+<table>
+<thead>
+<tr><th>Decisión en el Dockerfile</th><th>Seguro</th><th>Inseguro</th></tr>
+</thead>
+<tbody>
+<tr><td>Imagen base</td><td>Versión fijada y escaneada</td><td><code>latest</code> sin control</td></tr>
+<tr><td>Usuario</td><td>No root, dedicado</td><td>root por defecto</td></tr>
+<tr><td>Secretos</td><td>Build args, ninguno en la imagen</td><td>Variables pegadas en el ENV</td></tr>
+<tr><td>Etapas</td><td>Multi-stage, final mínima</td><td>Todo en una capa enorme</td></tr>
+</tbody>
+</table>
+<p>El escaneo de la imagen con Trivy corre en el propio build: si la imagen tiene un CVE crítico, el job falla y el artefacto nunca se publica. La imagen resultante se firma y se registra con su hash, y en producción solo se despliegan imágenes firmadas y verificadas.</p>
+
+<h2>La cadena de suministro de software</h2>
+<p>El software moderno no se escribe: se ensambla con cientos de piezas de terceros. Cada dependencia, cada imagen base y cada herramienta del pipeline es un eslabón de la cadena de suministro, y un eslabón comprometido compromete a todos los que lo usan. Por eso el DevSecOps moderno gestiona la cadena con tres prácticas: <strong>SBOM</strong> (inventario de componentes), <strong>verificación de firmas</strong> de artefactos y <strong>políticas de origen</strong> de dependencias e imágenes.</p>
+<table>
+<thead>
+<tr><th>Práctica</th><th>Qué garantiza</th><th>Herramienta</th></tr>
+</thead>
+<tbody>
+<tr><td>SBOM</td><td>Saber qué componentes hay en cada release</td><td>Syft, CycloneDX, SPDX</td></tr>
+<tr><td>Firma de artefactos</td><td>Que el artefacto no fue manipulado</td><td>Cosign, sigstore</td></tr>
+<tr><td>Pin de imágenes base</td><td>Que la base sea exactamente la verificada</td><td>Digest en el Dockerfile</td></tr>
+<tr><td>Verificación de proveniencia</td><td>De dónde viene cada pieza</td><td>SLSA, in-toto</td></tr>
+</tbody>
+</table>
+<p>El SBOM se genera en el build y se archiva con cada release: cuando aparece una vulnerabilidad en una librería, el equipo sabe en qué releases está y puede responder con precisión en horas. La firma garantiza que el artefacto que se despliega es el que se construyó y revisó, no una copia manipulada en el camino.</p>
+<p>Los estándares abiertos (SLSA, in-toto, CycloneDX) son el lenguaje común de la cadena: permiten verificar la proveniencia de un artefacto incluso cuando lo construye un tercero. En el trabajo real, la verificación de firma corre en el mismo pipeline de despliegue: si la imagen no está firmada por el proceso esperado, no se despliega, sin excepciones a mano.</p>
+
+<h3>El principio de mínima confianza en la cadena</h3>
+<p>La mentalidad es la de no confiar ciegamente en ninguna pieza: la imagen base se escanea antes de usarse, el registro de contenedores exige firmas para admitir imágenes, y las dependencias nuevas se revisan antes de entrar. El término <em>supply chain security</em> resume esta actitud: cada pieza que entra al build tiene un origen verificable y un dueño responsable.</p>
+
+<h2>Ejemplo completo: un build multi-stage y su escaneo</h2>
+<p>El Dockerfile de una aplicación en Go, con dos etapas: la primera compila con las herramientas de desarrollo, la segunda copia solo el binario y corre con un usuario sin privilegios. Después, el comando de escaneo con Trivy que se ejecuta en el pipeline.</p>
+<pre><code># Etapa 1: compilación con las herramientas de desarrollo
+FROM golang:1.22-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /app/servidor .
+
+# Etapa 2: imagen final mínima, sin compilador ni red
+FROM scratch
+COPY --from=build /app/servidor /servidor
+EXPOSE 8443
+USER 65534:65534
+ENTRYPOINT ["/servidor"]
+
+# Escaneo de la imagen en el pipeline (Trivy)
+trivy image --severity CRITICAL,HIGH --exit-code 1 mi-registro/servidor:v1.0.0</code></pre>
+<p>La etapa final con <code>FROM scratch</code> no trae ni shell ni compilador: el atacante que logra ejecutar algo dentro del contenedor encuentra un sistema casi vacío. El usuario <code>65534</code> (nobody) evita que la aplicación corra como root. Y el comando de Trivy con <code>--exit-code 1</code> convierte cualquier vulnerabilidad crítica o alta en un fallo del pipeline: la imagen con CVEs no avanza.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El orden del gate es clave: los controles baratos y rápidos corren en el pull request, y los costosos (DAST, escaneo de la imagen completa) corren después del build. Así el equipo recibe feedback en segundos para los errores comunes y en minutos para los profundos, sin que el pipeline se convierta en el cuello de botella que la gente aprende a esquivar.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se empieza por el pipeline de mayor riesgo</strong>: el flujo que despliega a producción se asegura primero, y desde ahí se replica el modelo a los demás flujos.</li>
+<li><strong>Se calibran los umbrales con el equipo</strong>: la severidad que bloquea se decide con desarrolladores, y los falsos positivos se trian para que el gate sea confiable y no ruido.</li>
+<li><strong>Se protegen los secretos del CI</strong>: se gestionan en el proveedor, se rotan y se escanean los logs del pipeline como parte de la rutina.</li>
+<li><strong>Se firman los artefactos</strong>: las imágenes y releases se firman y se verifican antes del despliegue, para que un artefacto manipulado jamás llegue a producción.</li>
+<li><strong>Se monitorea el pipeline mismo</strong>: cambios en los workflows, runners inusuales y accesos a los secretos del CI se auditan como se audita la infraestructura de producción.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá un pipeline de GitHub Actions con tres jobs: lint, build y seguridad (Semgrep + Trivy + gitleaks).</li>
+<li>Agregá un hallazgo de seguridad a propósito (una query concatenada o una clave falsa) y observá en qué job falla el pipeline.</li>
+<li>Escribí el Dockerfile multi-stage de esta lección, buildealo y corré Trivy sobre la imagen final; anotá la diferencia de superficie con una imagen monolitica.</li>
+<li>Configurá un secreto gestionado en tu proveedor de CI y usalo en el workflow, sin que el valor aparezca en ningún archivo.</li>
+<li>Documentá en un párrafo qué harías si un token de despliegue a producción aparece en los logs públicos de un repositorio.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste el DevSecOps funcionando: el pipeline que detecta, bloquea y te enseña la corrección, en lugar de esperar al pentester.</p>
+<p class="lesson-end">Siguiente lección: Kubernetes y contenedores seguros.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

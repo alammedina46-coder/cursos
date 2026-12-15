@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo OSI y TCP/IP - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>Modelo OSI y TCP/IP</h1>
+<p class="lead">Todo incidente de seguridad termina, en algún punto, siendo un problema de red: un paquete que no debía salir, un puerto que quedó abierto, un protocolo mal configurado. El modelo OSI y el modelo TCP/IP son el mapa que usás para ubicar dónde ocurre cada cosa. Esta lección te enseña las siete capas, su correspondencia con el modelo TCP/IP y cómo cada ataque y cada herramienta vive en una capa concreta.</p>
+
+<blockquote>
+En el trabajo real nadie dice "hubo un problema en la capa de sesión" con un cliente. El modelo OSI se usa para razonar y para explicar; el modelo TCP/IP se usa para operar, porque es el que implementan los sistemas. Aprendé a saltar entre los dos sin perderte.
+</blockquote>
+
+<h2>Las siete capas de OSI y la pila TCP/IP</h2>
+<p>El modelo OSI divide la comunicación en siete capas, de lo más abstracto (aplicación) a lo más concreto (físico). Cada capa usa los servicios de la inferior y ofrece servicios a la superior. El modelo TCP/IP lo comprime en cuatro: aplicación, transporte, internet y acceso a red. La correspondencia no es perfecta, pero para el analista de seguridad es la herramienta mental diaria.</p>
+<table>
+<thead>
+<tr><th>Capa OSI</th><th>Capa TCP/IP</th><th>Unidades y ejemplos</th></tr>
+</thead>
+<tbody>
+<tr><td>7 · Aplicación</td><td rowspan="3">Aplicación</td><td>HTTP, HTTPS, DNS, SMTP</td></tr>
+<tr><td>6 · Presentación</td><td>Cifrado, codificación (TLS opera aquí)</td></tr>
+<tr><td>5 · Sesión</td><td>Control de sesiones y diálogos</td></tr>
+<tr><td>4 · Transporte</td><td>Transporte</td><td>TCP, UDP; puertos y segmentos</td></tr>
+<tr><td>3 · Red</td><td>Internet</td><td>IP, ICMP; paquetes y ruteo</td></tr>
+<tr><td>2 · Enlace</td><td rowspan="2">Acceso a red</td><td>Ethernet, ARP; tramas y MAC</td></tr>
+<tr><td>1 · Física</td><td>Señales, voltaje, cables, radio</td></tr>
+</tbody>
+</table>
+
+<h3>El encapsulamiento: cómo viaja un dato</h3>
+<p>Cuando un navegador pide una página, el dato no se manda "suelto": cada capa le agrega una cabecera al dato que viene de la capa superior. Ese proceso se llama <strong>encapsulamiento</strong>. En la capa de aplicación se arma el request HTTP, en transporte se agrega el segmento TCP con los puertos, en red el paquete IP con las direcciones y en enlace la trama Ethernet con las MAC. El receptor lo va desarmando en el orden inverso: <strong>desencapsulamiento</strong>.</p>
+<pre><code># Qué ves al capturar en cada capa (de afuera hacia adentro)
+Ethernet II  - MAC origen y destino (capa 2)
+Internet Protocol - IP origen y destino (capa 3)
+Transmission Control Protocol - puerto origen y destino (capa 4)
+Hypertext Transfer Protocol - GET /index.html HTTP/1.1 (capa 7)</code></pre>
+
+<h2>Dónde vive cada ataque</h2>
+<p>Conocer las capas te permite clasificar un hallazgo y elegir la herramienta correcta. Un ataque que ocurre en la capa 2 no se detiene con reglas de firewall en la capa 3 ni se ve en un log de aplicación. Saber "en qué piso" está el problema es la mitad de la solución.</p>
+<table>
+<thead>
+<tr><th>Capa</th><th>Ataque típico</th><th>Herramienta de análisis</th></tr>
+</thead>
+<tbody>
+<tr><td>2 · Enlace</td><td>ARP spoofing, envenenamiento de MAC</td><td>Wireshark, arpspoof (en lab)</td></tr>
+<tr><td>3 · Red</td><td>IP spoofing, ICMP redirect</td><td>tcpdump, traceroute</td></tr>
+<tr><td>4 · Transporte</td><td>SYN flood, puertos abiertos mal filtrados</td><td>nmap, tcpdump</td></tr>
+<tr><td>7 · Aplicación</td><td>SQL injection, XSS, phishing</td><td>curl, proxies, Wireshark</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué el modelo no es perfecto (y por qué no importa)</h3>
+<p>La correspondencia entre capas no es biunívoca: el TLS que viste en el capítulo anterior opera entre la capa 4 y la capa 7, y no encaja limpio en ninguna casilla. A un analista no le molesta esa imperfección porque el modelo se usa como herramienta de razonamiento, no como ley de la naturaleza. Cuando un compañero dice "eso es un problema de capa 4", está comunicando "mirá los puertos y el transporte antes de la aplicación", y eso acelera el diagnóstico.</p>
+
+<h2>Las cabeceras: qué leés en cada paquete</h2>
+<p>Cuando abrís un paquete en Wireshark, las cabeceras son la ficha del tráfico: te dicen quién habla, con quién, por qué puerto y con qué flags. Para el analista, leerlas es tan importante como leer el payload, porque un ataque se ve primero en la cabecera: flags raros, números de secuencia inusuales, TTLs inconsistentes o puertos que no deberían estar.</p>
+<table>
+<thead>
+<tr><th>Campo TCP</th><th>Qué informa</th><th>Qué sospecha despierta</th></tr>
+</thead>
+<tbody>
+<tr><td>Número de secuencia</td><td>Ordena los segmentos</td><td>Secuencias repetidas o predecibles pueden indicar spoofing</td></tr>
+<tr><td>Número de ACK</td><td>Confirma los datos recibidos</td><td>ACKs sin SYN previo: respuesta a una conexión que no existe</td></tr>
+<tr><td>Flags (SYN, ACK, FIN, RST, PSH, URG)</td><td>Controlan el ciclo de vida de la conexión</td><td>Combinaciones anómalas como SYN+FIN o XMAS scan</td></tr>
+<tr><td>Window</td><td>Espacio de recepción disponible</td><td>Ventanas que cambian de golpe sin explicación</td></tr>
+<tr><td>TTL (capa IP)</td><td>Máximo de saltos antes de descartarse</td><td>TTL distinto al esperado: origen falso o ruteo anómalo</td></tr>
+</tbody>
+</table>
+<p>Un caso clásico de lectura de cabeceras es el <strong>escaneo XMAS</strong>: se envían los flags FIN, PSH y URG encendidos a la vez. Esa combinación no existe en el tráfico legítimo y un sistema de detección que mire cabeceras la marca en milisegundos. Fijarte en los flags no es teoría: es la diferencia entre detectar un escaneo y que pase de largo.</p>
+<pre><code># Filtrar por flags de TCP con tcpdump
+# Ver solo paquetes SYN (flag 2) hacia el puerto 443
+sudo tcpdump -i any "tcp[tcpflags] &amp; tcp-syn != 0" and tcp dst port 443
+
+# Ver solo RST (flag 4): respuestas de puertos cerrados
+sudo tcpdump -i any "tcp[tcpflags] &amp; tcp-rst != 0"</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Cuando te den un log de un firewall o una captura de Wireshark, lo primero que hacés es identificar la capa: si el tráfico ni siquiera llegó a la capa 3, no pierdas tiempo buscando el problema en la aplicación. El modelo te da el orden de descarte.
+</div>
+
+<h2>Las capas que más ves en seguridad</h2>
+<p>Aunque el modelo tiene siete capas, el trabajo diario del analista se concentra en cuatro. La capa 4 define los <strong>puertos</strong>, que son la superficie de ataque que escaneás con nmap. La capa 3 define el <strong>ruteo</strong> y el alcance: qué redes hablan con qué redes, base de la segmentación. La capa 2 es donde vive el ARP, fuente de clásicos ataques en redes locales. Y la capa 7 es donde se juegan la mayoría de los hallazgos de aplicaciones.</p>
+
+<h3>Puertos y sockets: la dirección completa</h3>
+<p>Un <strong>puerto</strong> es un número de 0 a 65535 que identifica un servicio dentro de una máquina. Un <strong>socket</strong> es la combinación IP + puerto, por ejemplo <code>203.0.113.10:443</code>. El analista conoce los puertos comunes de memoria (22 SSH, 80 HTTP, 443 HTTPS, 53 DNS, 25 SMTP, 3389 RDP) pero nunca asume que un servicio corre en su puerto "de manual": se verifica con un escaneo.</p>
+
+<h3>El encapsulamiento en detalle: cada capa agrega su cabecera</h3>
+<p>Cuando tu navegador envía un <code>GET /login</code>, el dato viaja de arriba hacia abajo y cada capa envuelve lo que recibió. La capa de aplicación entrega el request HTTP; la de transporte le agrega la cabecera TCP con los puertos de origen y destino; la de red le suma la cabecera IP con las direcciones; y la de enlace le añade la trama Ethernet con las direcciones MAC. El receptor hace el proceso inverso, quitando cada cabecera en orden. Ese ciclo de <strong>encapsulamiento</strong> y <strong>desencapsulamiento</strong> es la razón por la que una captura de Wireshark muestra el mismo paquete "varias veces": es una sola pieza vista desde cada capa.</p>
+
+<h3>Comparación rápida: IPv4 vs IPv6</h3>
+<p>La capa de red trabaja con dos versiones de IP que conviven en toda red moderna. IPv4 usa direcciones de 32 bits (por ejemplo <code>192.168.1.10</code>) y sigue siendo el estándar en la mayoría de las redes internas. IPv6 usa 128 bits (por ejemplo <code>2001:db8::1</code>), nació para agotar el espacio de direcciones y trae seguridad mejorada en su diseño. El analista debe saber leer ambas, porque un mismo equipo suele tener las dos pilas activas y los filtros se aplican por separado.</p>
+<table>
+<thead>
+<tr><th>Característica</th><th>IPv4</th><th>IPv6</th></tr>
+</thead>
+<tbody>
+<tr><td>Longitud de dirección</td><td>32 bits</td><td>128 bits</td></tr>
+<tr><td>Formato</td><td><code>192.168.1.10</code></td><td><code>2001:db8::1</code></td></tr>
+<tr><td>Direcciones</td><td>~4.300 millones</td><td>Prácticamente ilimitadas</td></tr>
+<tr><td>IPsec</td><td>Opcional</td><td>Diseñado con IPsec</td></tr>
+<tr><td>Seguridad práctica</td><td>NAT usado como "falso firewall"</td><td>Conexión directa: el firewall es imprescindible</td></tr>
+</tbody>
+</table>
+<p>Un error frecuente es olvidar que el equipo habla IPv6 y dejar el firewall solo para IPv4. Muchos hallazgos en auditorías vienen de servicios expuestos únicamente en la pila IPv6: cuando veas <code>ip addr</code>, fijate también en las direcciones con dos puntos.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Un servicio puede correr en cualquier puerto. Que el 443 esté cerrado no significa que el servicio HTTP no exista: puede estar en el 8443, en el 8080 o en un puerto alto. El escaneo de puertos existe precisamente porque la lista "de manual" es solo un punto de partida.
+</div>
+
+<h2>El estado de una conexión TCP</h2>
+<p>Una conexión TCP tiene un <strong>ciclo de vida</strong> con estados que el analista mira en cada investigación: <code>LISTEN</code> (un servicio esperando conexiones), <code>SYN_SENT</code>, <code>ESTABLISHED</code> (conversación activa), <code>FIN_WAIT</code> y <code>CLOSE_WAIT</code>. El comando <code>ss</code> de Linux muestra ese estado en tiempo real, y un SOC lo usa a diario para responder la pregunta clave de un incidente: ¿está hablando con alguien mi equipo?</p>
+<pre><code># Ver todas las conexiones TCP con su estado
+ss -tunap
+
+# Ver solo conexiones establecidas (la pregunta del SOC)
+ss -tunap state established
+
+# Ver qué servicios están escuchando puertos
+ss -tunlp</code></pre>
+<p>Una conexión <code>ESTABLISHED</code> hacia una IP que no debería estar en tu red es un hallazgo. Lo primero que hace un analista ante una sospecha de malware es justamente esto: listar las conexiones activas y cruzar las IPs remotas contra listas de inteligencia de amenazas.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es correr <code>nmap</code> y tcpdump contra redes que no son tuyas "para practicar". Escanear infraestructura ajena sin autorización es un delito en casi todos los países y puede terminar en una demanda o en cargos penales. La corrección: practicá siempre contra tu propio laboratorio (localhost, tus VMs o tu red doméstica), y cuando trabajes en una empresa, solo dentro del alcance de autorización que te firmaron.
+</div>
+
+<h2>Diagnóstico por capas: el método del SOC</h2>
+<p>El método de diagnóstico por capas es el mismo para un tiquete de "no me conecta" que para una investigación de incidente: se descarta de abajo hacia arriba. Si el cable y la tarjeta fallan (capas 1 y 2), no tiene sentido mirar la aplicación; si el paquete llega a la capa 3, el problema puede estar en ruteo; si el puerto responde en la capa 4 pero la página no carga, el problema está en la capa 7. Cada herramienta que viste esta lección responde una pregunta de un piso concreto del modelo.</p>
+<pre><code># El orden del diagnóstico (de abajo hacia arriba)
+# Capa 3: ¿responde la puerta de enlace?
+ping -c 4 192.168.1.1
+
+# Capa 3: ¿llega el paquete hasta el destino?
+traceroute 203.0.113.1
+
+# Capa 4: ¿está abierto el puerto del servicio?
+nc -vz 203.0.113.1 443
+
+# Capa 7: ¿responde la aplicación?
+curl -sI https://203.0.113.1/</code></pre>
+<p>Esa secuencia es la que se usa en todos los SOC del mundo, con variantes según la herramienta de cada empresa. Memorizarla como un reflejo te va a ahorrar horas frente a cualquier problema de conectividad o sospecha de red.</p>
+
+<h2>Ejemplo completo: ubicar el tráfico por capas</h2>
+<p>Este flujo usa herramientas de línea de comandos contra tu propio equipo y contra direcciones locales, sin tocar nada externo. Observá cómo cada herramienta trabaja en una capa distinta del modelo.</p>
+<pre><code># 1. Ver la configuración de red (capa 3) en Linux
+ip addr show
+
+# 2. Ver la tabla de ruteo (capa 3)
+ip route show
+
+# 3. Ver la tabla ARP (capa 2)
+ip neigh show
+
+# 4. Capturar solo tráfico ICMP (capa 3) y hacer un ping a la propia interfaz
+sudo tcpdump -i any icmp &amp; ping -c 3 127.0.0.1
+
+# 5. Escanear los puertos abiertos de localhost (capa 4)
+nmap -sT -p 1-10000 127.0.0.1
+
+# 6. Ver las conexiones TCP actuales (capa 4)
+ss -tunap</code></pre>
+<p>Cada comando responde una pregunta distinta del modelo: qué IP tiene mi equipo, hacia dónde sale el tráfico, qué vecinos conozco en la capa 2, qué puertos tengo abiertos y qué conexiones están activas. Ese orden de análisis es el mismo que usás ante cualquier sospecha de actividad en la red.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se diagnostica de abajo hacia arriba</strong>: primero se confirma la conectividad de red (capas 1 a 3), después el transporte y por último la aplicación. Es el método estándar para tiquetes de "no me conecta".</li>
+<li><strong>Se clasifica cada hallazgo por capa</strong>: en los reportes se indica si un problema es de red, de transporte o de aplicación, porque la responsabilidad y el equipo que lo resuelve cambian.</li>
+<li><strong>Se usa el modelo para documentar arquitectura</strong>: los diagramas de red de un SOC se dibujan pensando en capas: acceso, distribución, DMZ y servidores.</li>
+<li><strong>Se traduce al idioma del negocio</strong>: al cliente se le explica el impacto ("el servidor que vende estaba inalcanzable") y la capa queda para la sección técnica del informe.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es memorizar las siete capas y sus protocolos de memoria, y a la vez no poder explicar qué hace un paquete cuando viaja de su laptop a un servidor. La corrección: aprendé el modelo de forma operativa, trazando un request HTTP de punta a punta en una captura y nombrando la cabecera que se agrega en cada capa. Saberlo operar vale más que saberlo repetir.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Ejecutá <code>ip addr</code> (o <code>ipconfig</code> en Windows) y anotá la IP, la máscara y la dirección MAC de tu interfaz activa.</li>
+<li>Con <code>ip route</code> (o <code>route print</code>), identificá la puerta de enlace por defecto y explicá en qué capa trabaja.</li>
+<li>Capturá con tcpdump un ping a la puerta de enlace y señalá en qué capa aparece el ICMP y qué cabeceras lo rodean.</li>
+<li>Escaneá tus propios puertos con <code>nmap -sT 127.0.0.1</code> y relacioná cada puerto abierto con un servicio de la capa 7.</li>
+<li>Escribí un párrafo en el que expliques, usando el encapsulamiento, el recorrido de un GET de HTTP desde tu navegador hasta un servidor local.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya ubicás cualquier problema en su capa: el fundamento de todo el análisis de red que viene.</p>
+<p class="lesson-end">Siguiente lección: Protocolos: TCP, UDP, DNS y DHCP.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

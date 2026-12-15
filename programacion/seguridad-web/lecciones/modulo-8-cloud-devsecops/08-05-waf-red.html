@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAF y mitigaciones de red - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>WAF y mitigaciones de red</h1>
+<p class="lead">Entre el atacante y tu aplicación hay una capa que puede detener mucho tráfico malicioso antes de que llegue a una línea de código: el firewall de aplicaciones web (WAF) y las mitigaciones de red. Un WAF inspecciona cada petición HTTP y bloquea los patrones conocidos de ataque; el control de red (rate limiting, segmentación, CDN) absorbe el resto: avalanchas, fuerza bruta y denegaciones de servicio. Esta lección te enseña qué bloquea cada capa, cómo se configuran las reglas y por qué ninguna reemplaza a escribir código seguro.</p>
+
+<blockquote>
+El WAF es un guardia en la puerta del edificio: frena a los que traen armas conocidas, pero no puede detener a quien se coló con la identidad de un empleado. Las mitigaciones de red son las puertas de emergencia y los pasillos: cuando todos quieren entrar a la vez, algo tiene que absorber el golpe.
+</blockquote>
+
+<h2>Qué es un WAF y qué hace</h2>
+<p>Un <strong>Web Application Firewall</strong> se sienta delante de la aplicación y filtra las peticiones HTTP en busca de patrones de ataque: inyecciones SQL, XSS, acceso a archivos de configuración, payloads de comando. Funciona con un conjunto de reglas firmadas (managed rules) que los proveedores actualizan constantemente. Lo usan empresas grandes y también se puede montar uno propio: <strong>ModSecurity</strong> con su conjunto de reglas OWASP CRS corre sobre Nginx o Apache en tu servidor, sin pagar licencias.</p>
+<table>
+<thead>
+<tr><th>Solución WAF</th><th>Tipo</th><th>Cuándo elegirla</th></tr>
+</thead>
+<tbody>
+<tr><td>ModSecurity + OWASP CRS</td><td>Open source, autohospedada</td><td>Control total, aprender cómo funcionan las reglas</td></tr>
+<tr><td>Cloudflare WAF</td><td>Gestionada (CDN y WAF)</td><td>Red global, bloquear antes de tu servidor</td></tr>
+<tr><td>AWS WAF</td><td>Gestionada en la nube</td><td>Proteger recursos de AWS con integración directa</td></tr>
+</tbody>
+</table>
+<p>El WAF se evalúa por lo que deja pasar y lo que bloquea: los paneles muestran peticiones bloqueadas, ataques detectados y falsos positivos. Un buen WAF bloquea miles de intentos por día sin que tu aplicación se entere, pero la métrica que importa es el falso positivo: una regla que bloquea a clientes legítimos es más cara que el ataque que evita.</p>
+
+<h3>Cómo se escriben las reglas</h3>
+<p>Las reglas del WAF combinan condiciones: si la petición contiene un patrón de inyección SQL en la query string, o si la IP viene de una lista negra, entonces bloquear. En ModSecurity la lógica se expresa con variables y operadores sobre la petición. La regla de abajo es un ejemplo realista: bloquea si la cadena de consulta contiene la secuencia típica de una inyección a MySQL.</p>
+<pre><code>SecRule REQUEST_URI|ARGS "@rx (union[[:space:]]+select|[';][[:space:]]*--)" \
+  "id:10001,phase:2,deny,status:403,msg:'Inyeccion SQL detectada'"</code></pre>
+<p>La regla inspecciona la URL y los argumentos, busca el patrón de una inyección clásica y responde 403. Se ve la anatomía de toda regla: qué se mira, con qué patrón, qué acción se toma y qué mensaje se loguea. El conjunto OWASP CRS trae cientos de reglas así, probadas por la comunidad, y aprender a leerlas es la mejor escuela de WAF.</p>
+
+<h3>Por qué el WAF no es la solución</h3>
+<p>El WAF es una malla de contención, no una cura: bloquea patrones conocidos, pero no entiende la lógica de tu aplicación. Un IDOR (acceder al recurso de otro usuario cambiando un ID) no tiene un patrón de firma que el WAF pueda detectar: es una decisión de autorización que solo tu código puede tomar. La frase que resume la postura correcta: el WAF gana tiempo y reduce ruido, pero la seguridad real vive en el código y la configuración.</p>
+
+<h2>Rate limiting y protección de fuerza bruta</h2>
+<p>El <strong>rate limiting</strong> limita cuántas peticiones admite un cliente por unidad de tiempo. Es la defensa estándar contra la fuerza bruta en logins, la enumeración de recursos y el scraping agresivo. Se aplica por IP, por cuenta o por combinación de ambos, y se anuncia al cliente con una respuesta 429 Too Many Requests. Un login sin rate limit es una invitación a probar un millón de contraseñas; con límite, el mismo intento tarda meses.</p>
+<table>
+<thead>
+<tr><th>Estrategia</th><th>Qué limita</th><th>Protege contra</th></tr>
+</thead>
+<tbody>
+<tr><td>Por IP</td><td>Peticiones desde una dirección</td><td>Fuerza bruta simple, scraping</td></tr>
+<tr><td>Por cuenta</td><td>Intentos sobre un usuario</td><td>Credential stuffing dirigido</td></tr>
+<tr><td>Por sesión</td><td>Peticiones de una sesión</td><td>Abuso de APIs autenticadas</td></tr>
+<tr><td>Adaptativo</td><td>Se endurece tras fallas</td><td>Distribución lenta de ataques</td></tr>
+</tbody>
+</table>
+<p>El rate limit bien hecho no es un firewall rígido sino adaptativo: se permite a los clientes legítimos pasar, se ralentiza a los sospechosos y se bloquea a los evidentes. El anti-patrón es fijar el límite tan bajo que el propio servicio legítimo (por ejemplo una integración que sincroniza datos) quede bloqueado y rompa la operación.</p>
+
+<h3>Errores y headers del rate limit</h3>
+<p>Una buena implementación responde con el header <code>Retry-After</code> para indicar cuándo el cliente puede reintentar, y con respuestas 429 que se puedan distinguir de los errores de la aplicación. Así el cliente (y tu monitoreo) entienden que no es un bug del servidor sino una política de tráfico. Sin esa distinción, cada rate limit se ve en el equipo como una falla de la aplicación.</p>
+
+<h2>DDoS y la capa de red</h2>
+<p>Un ataque <strong>DDoS</strong> (denegación de servicio distribuida) busca agotar los recursos: millones de peticiones, respuestas amplificadas o conexiones que nunca se cierran. Contra una avalancha así no alcanza el WAF ni el rate limit del servidor: hace falta capacidad de absorción en el borde de la red. Ahí entran los <strong>CDN</strong> (redes de distribución de contenido) y los servicios anti-DDoS, que reparten el tráfico en una red mundial y filtran el volumen malicioso antes de que llegue al origen.</p>
+<pre><code># Netstat como primer vistazo a un posible DDoS local
+netstat -ntu | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -nr | head
+
+# Endurecer el kernel contra SYN flood (ejemplo educativo)
+sudo sysctl -w net.ipv4.tcp_syncookies=1</code></pre>
+<p>El primer comando agrupa las conexiones por IP de origen: si una sola IP concentra miles de conexiones, hay un candidato a bloqueo o a investigación. El segundo activa las cookies SYN del kernel, una mitigación histórica contra los floods de conexiones. En producción, la pelea de volumen se delega a los servicios de borde: la capacidad de un solo servidor nunca gana contra una botnet.</p>
+
+<h3>Segmentación de red</h3>
+<p>La <strong>segmentación</strong> divide la red en zonas con reglas de comunicación: la zona web puede hablar solo con la capa de aplicación, la de aplicación solo con la de datos, y ninguna zona llega a la otra por un camino corto. El beneficio se ve en el incidente: si el atacante compromete el servidor web, la segmentación lo frena en la puerta de la base de datos. Sin segmentación, una sola máquina comprometida es un pasaporte a toda la infraestructura.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es confiar en el WAF como si fuera la seguridad completa: "tenemos Cloudflare, no hace falta validar las entradas". El atacante sofisticado no usa los patrones firmados del WAF: prueba las variantes de inyección que las firmas no cubren, o ataca directamente la lógica (IDOR, autorización, reglas de negocio) que ningún WAF puede ver. La corrección es tratar al WAF como una capa adicional, nunca como reemplazo del input validation, la parametrización y el control de acceso. Además, las reglas del WAF se prueban contra tu propia app para medir falsos positivos.
+</div>
+
+<h2>Ejemplo completo: WAF local + rate limit</h2>
+<p>Un flujo completo de defensa de borde en un servidor propio: se monta ModSecurity delante de una aplicación local, se prueba que bloquea una inyección y se agrega rate limiting con Nginx. Primero se habilita el motor de reglas en la configuración de Nginx.</p>
+<pre><code>location / {
+    ModSecurityEnabled on;
+    ModSecurityConfig /etc/modsecurity/modsecurity.conf;
+    proxy_pass http://127.0.0.1:8080;
+}
+
+limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;</code></pre>
+<p>La primera parte enchufa ModSecurity a la ruta raíz, que procesa cada petición contra el conjunto de reglas CRS antes de reenviarla a la app en el puerto 8080. La segunda define una zona de rate limit: 5 peticiones por minuto por IP, pensada para el endpoint de login. Con estas dos configuraciones, el flujo de una inyección es: llega, ModSecurity la detecta, responde 403 y jamás llega a la aplicación; el de una fuerza bruta: supera las 5 peticiones y Nginx responde 429.</p>
+<pre><code>curl -s -o /dev/null -w "%{http_code}\n" \
+  "http://127.0.0.1/login.php?user=1'%20OR%20'1'='1"
+# 403 (bloqueado por ModSecurity)
+
+for i in $(seq 1 10); do curl -s -o /dev/null -w "%{http_code}\n" \
+  -X POST http://127.0.0.1/login; done
+# 200, 200, 200, 200, 200, 429, 429, 429, 429, 429</code></pre>
+<p>La verificación de punta a punta muestra los dos controles funcionando: el WAF frena el payload de inyección con 403 y el rate limit corta el enésimo intento de login con 429. Ese es el patrón de toda mitigación: configurar, probar, medir y ajustar.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El WAF se actualiza solo</strong>: los servicios gestionados mantienen las firmas al día; con ModSecurity propio hay que actualizar el CRS en cada release, como una dependencia más.</li>
+<li><strong>Se mide el falso positivo</strong>: el panel del WAF se revisa semanalmente y las reglas que bloquean tráfico legítimo se ajustan con excepciones documentadas.</li>
+<li><strong>El rate limit se diseña por endpoint</strong>: el login tiene un límite estricto, las APIs públicas otro, y las integraciones internas uno aparte para no romper sincronizaciones.</li>
+<li><strong>Se prueba en cada deploy</strong>: cada nueva funcionalidad se prueba contra el WAF y el rate limit en staging, para que el bloqueo no sorprenda a la aplicación en producción.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí una regla de ModSecurity que bloquee una petición cuyo argumento contenga la palabra <code>&lt;script&gt;</code>, con mensaje propio.</li>
+<li>Diseñá una política de rate limit para un endpoint de login: límite, ventana de tiempo y respuesta al superarlo.</li>
+<li>Explicá con un ejemplo propio la diferencia entre un ataque que el WAF puede bloquear y otro que solo puede resolver el código.</li>
+<li>Dibujá (en texto) la segmentación de una app de tres capas y señalá qué conversación quedaría prohibida entre zonas.</li>
+<li>Verificá con <code>netstat</code> o con una búsqueda en tus logs si hay alguna IP con más de 100 conexiones, y anotá cómo lo verificarías en un WAF.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés el borde de defensa completo: filtro de patrones, límite de tráfico, absorción de volumen y separación de zonas.</p>
+<p class="lesson-end">Siguiente lección: el rol del analista de seguridad, dónde termina lo técnico y empieza la carrera profesional.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

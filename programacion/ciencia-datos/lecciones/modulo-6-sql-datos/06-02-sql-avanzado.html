@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL avanzado: agregaciones, ventanas y CTEs - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 6 · SQL y bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>SQL avanzado: agregaciones, ventanas y CTEs</h1>
+<p class="lead">Con SELECT y JOIN ya resolvés la mitad de las preguntas de un negocio. La otra mitad necesita comparar filas entre sí, numerar clientes o calcular totales acumulados sin perder el detalle: ahí entran las funciones de ventana, las CTEs y el CASE WHEN.</p>
+
+<blockquote>
+Una función de ventana calcula un valor mirando un grupo de filas (su "ventana") pero devuelve una fila por cada fila original, no una por grupo. Esa es la diferencia clave con GROUP BY: el detalle no se pierde.
+</blockquote>
+
+<h2>Agregaciones que no pierden detalle</h2>
+<p><code>GROUP BY</code> aplasta las filas en resúmenes. Cuando necesitás el total por grupo y también cada fila individual en el mismo resultado, usás funciones de ventana. La sintaxis combina la función con <code>OVER</code>:</p>
+<pre><code>SELECT vendedor, monto,
+       SUM(monto) OVER (PARTITION BY vendedor) AS total_vendedor,
+       ROUND(AVG(monto) OVER (PARTITION BY vendedor), 2) AS promedio_vendedor
+FROM ventas;</code></pre>
+<p><code>PARTITION BY</code> define los grupos dentro de los que se calcula: aquí cada vendedor. Notá que la tabla devuelve todas las ventas y, junto a cada una, el total y el promedio de su vendedor. Eso permite, por ejemplo, comparar cada venta con el promedio de su propio vendedor.</p>
+
+<h3>Ventana vs GROUP BY fila por fila</h3>
+<p>Para ver la diferencia con claridad, compará la misma pregunta con los dos mecanismos. Con <code>GROUP BY</code> obtenés una fila por vendedor; con una ventana obtenés todas las ventas y, al lado de cada una, el total de su grupo:</p>
+<table>
+<thead>
+<tr><th>vendedor</th><th>monto</th><th>SUM(monto) OVER (PARTITION BY vendedor)</th></tr>
+</thead>
+<tbody>
+<tr><td>Ana</td><td>1000</td><td>2500</td></tr>
+<tr><td>Ana</td><td>1500</td><td>2500</td></tr>
+<tr><td>Luis</td><td>800</td><td>800</td></tr>
+</tbody>
+</table>
+<p>La ventana repite el total en cada fila y conserva el detalle. Por eso las ventanas son la herramienta de los dashboards: no tenés que elegir entre el resumen y el detalle.</p>
+
+<table>
+<thead>
+<tr><th>Función</th><th>Qué devuelve</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ROW_NUMBER()</code></td><td>Un número por fila, sin empates</td><td>Seleccionar una fila por grupo</td></tr>
+<tr><td><code>RANK()</code></td><td>Posición, con empates que saltan</td><td>Rankings de ventas</td></tr>
+<tr><td><code>DENSE_RANK()</code></td><td>Posición, con empates que no saltan</td><td>Rankings compactos</td></tr>
+<tr><td><code>SUM / AVG / COUNT OVER</code></td><td>Total, promedio o conteo del grupo</td><td>Comparar fila vs grupo</td></tr>
+<tr><td><code>LAG / LEAD</code></td><td>Valor de la fila anterior / siguiente</td><td>Diferencias entre períodos</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+La diferencia entre <code>RANK</code> y <code>DENSE_RANK</code>: si dos vendedores empatan en el primer puesto, <code>RANK</code> le asigna el tercer número al siguiente (1, 1, 3) y <code>DENSE_RANK</code> el segundo (1, 1, 2). Elegí según si querés conservar los "saltos" de la lista.
+</div>
+
+<h2>ORDER BY dentro de la ventana</h2>
+<p>Agregar <code>ORDER BY</code> dentro del <code>OVER</code> convierte la ventana en un acumulado fila a fila. La consulta clásica del total corrido de ventas por día:</p>
+<pre><code>SELECT fecha, monto,
+       SUM(monto) OVER (ORDER BY fecha) AS acumulado_diario
+FROM ventas
+ORDER BY fecha;</code></pre>
+<p>Sin <code>PARTITION BY</code>, la ventana es toda la tabla; con <code>ORDER BY fecha</code>, cada fila suma solo las anteriores hasta la actual. Si sumás <code>PARTITION BY anio</code>, el acumulado se reinicia en cada año:</p>
+<pre><code>SELECT fecha, monto,
+       SUM(monto) OVER (PARTITION BY strftime('%Y', fecha)
+                        ORDER BY fecha) AS acumulado_anio
+FROM ventas;</code></pre>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: usar funciones de ventana sin <code>ORDER BY</code> dentro del <code>OVER</code> y asumir que las filas tienen un orden natural. Si escribís <code>ROW_NUMBER() OVER (PARTITION BY vendedor)</code> sin orden, la base elige el orden de la primera fila que encuentra, y ese orden puede cambiar entre ejecuciones; <code>LAG</code> sin orden devuelve "una fila cualquiera" como anterior. La corrección es definir siempre el <code>ORDER BY</code> de la ventana, por ejemplo <code>ROW_NUMBER() OVER (PARTITION BY vendedor ORDER BY fecha DESC)</code>, y validar el resultado contra un caso que conozcas.
+</div>
+
+<h2>CTEs: consultas con nombre</h2>
+<p>Una CTE (con <code>WITH</code>) es una consulta nombrada que vivís para el resto del query. Sirve para no repetir lógica y para leer un problema complejo en pasos:</p>
+<pre><code>WITH ventas_por_producto AS (
+    SELECT producto_id,
+           SUM(cantidad * precio) AS ingreso
+    FROM ventas
+    JOIN productos USING (producto_id)
+    GROUP BY producto_id
+)
+SELECT p.nombre, vp.ingreso
+FROM productos AS p
+JOIN ventas_por_producto AS vp
+  ON p.producto_id = vp.producto_id
+ORDER BY vp.ingreso DESC;</code></pre>
+<p>La CTE <code>ventas_por_producto</code> se comporta como si fuera una tabla temporal dentro del query. Podés encadenar varias CTEs separadas por coma, y cada una puede usar las anteriores: es la forma más legible de construir consultas largas.</p>
+
+<h2>Subconsultas</h2>
+<p>La alternativa a las CTEs es anidar la consulta directamente. Funciona, pero se lee peor cuando hay varios niveles:</p>
+<pre><code>SELECT vendedor
+FROM ventas
+WHERE monto &gt; (SELECT AVG(monto) FROM ventas);</code></pre>
+<p>Ese query devuelve las ventas que superan el promedio general. Regla práctica: si la subconsulta es corta, va bien; si empieza a tener dos o tres niveles, convertila en CTE y el código gana claridad.</p>
+
+<h2>LAG y LEAD: mirar filas vecinas</h2>
+<p>Para responder "¿cuánto cambió respecto al día anterior?" necesitás el valor de la fila anterior. <code>LAG</code> trae el valor previo y <code>LEAD</code> el siguiente, dentro de la ventana ordenada:</p>
+<pre><code>SELECT fecha, monto,
+       LAG(monto, 1) OVER (ORDER BY fecha) AS monto_dia_anterior,
+       monto - LAG(monto, 1) OVER (ORDER BY fecha) AS variacion
+FROM ventas
+ORDER BY fecha;</code></pre>
+<p>La primera fila no tiene día anterior, así que <code>LAG</code> devuelve <code>NULL</code>. Es el mecanismo exacto con el que se calculan diferencias entre períodos en los informes de negocio, y combinado con <code>PARTITION BY vendedor</code> compara a cada vendedor con su propio día anterior.</p>
+
+<h2>CASE WHEN: lógica condicional</h2>
+<p><code>CASE</code> evalúa condiciones y devuelve un valor según cuál se cumpla. Es el <code>if / else</code> de SQL y se usa para crear categorías:</p>
+<pre><code>SELECT vendedor,
+       CASE
+           WHEN monto &gt;= 1000 THEN 'alto'
+           WHEN monto &gt;= 500  THEN 'medio'
+           ELSE 'bajo'
+       END AS segmento
+FROM ventas;</code></pre>
+<p>Combinado con agregaciones, es la base de los segmentos de negocio: "¿cuántas ventas fueron altas este trimestre?" se responde contando los <code>CASE</code> que devuelven 'alto'.</p>
+
+<h3>CASE dentro de las agregaciones</h3>
+<p>El <code>CASE</code> se combina con <code>SUM</code> para contar condiciones: en lugar de traer todas las filas y contar en el código, la base cuenta por vos. Este patrón suma 1 por cada venta que cumple la condición:</p>
+<pre><code>SELECT
+    SUM(CASE WHEN monto &gt;= 1000 THEN 1 ELSE 0 END) AS ventas_altas,
+    SUM(CASE WHEN monto &gt;= 500 AND monto &lt; 1000 THEN 1 ELSE 0 END) AS ventas_medias,
+    COUNT(*) AS ventas_totales
+FROM ventas;</code></pre>
+<p>Es el mismo resultado que un <code>GROUP BY segmento</code>, pero entregado en una sola fila de resumen, listo para alimentar una métrica de dashboard.</p>
+
+<h2>¿SQL o pandas?</h2>
+<p>Cuando los datos están en una base, conviene resolver todo lo que se pueda en SQL y traer solo el resultado final. La regla del equipo se resume así:</p>
+<table>
+<thead>
+<tr><th>Situación</th><th>Conviene</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Los datos viven en una base con millones de filas</td><td>SQL</td><td>El filtrado ocurre en el servidor, no en tu memoria</td></tr>
+<tr><td>Necesitás una transformación compleja o iterar</td><td>pandas</td><td>Python ofrece mucha más flexibilidad de código</td></tr>
+<tr><td>Join de varias tablas grandes</td><td>SQL</td><td>La base está optimizada para eso</td></tr>
+<tr><td>Prototipo rápido o datos ya cargados</td><td>pandas</td><td>Menos fricción para explorar</td></tr>
+<tr><td>Resultado que alimenta un modelo</td><td>SQL</td><td>Traés el DataFrame ya limpio y listo</td></tr>
+</tbody>
+</table>
+<p>La postura profesional: SQL para mover y reducir datos, pandas para transformarlos y analizarlos. Si una consulta en pandas te obliga a cargar diez millones de filas solo para filtrar, la respuesta correcta es escribir el filtro en SQL.</p>
+
+<h2>Ejemplo completo: ranking de vendedores por mes</h2>
+<p>El típico ranking mensual que piden las gerencias, resuelto con CTE + ventana:</p>
+<pre><code>WITH mensual AS (
+    SELECT vendedor,
+           strftime('%Y-%m', fecha) AS mes,
+           SUM(monto) AS total
+    FROM ventas
+    GROUP BY vendedor, mes
+)
+SELECT mes, vendedor, total,
+       RANK() OVER (PARTITION BY mes ORDER BY total DESC) AS puesto
+FROM mensual
+ORDER BY mes, puesto;</code></pre>
+<p>La CTE calcula el total mensual por vendedor y la ventana rankea a los vendedores dentro de cada mes. El resultado es una tabla limpia lista para un gráfico o un informe.</p>
+<p>Para ejecutarlo de punta a punta, el query completo corre dentro de SQLite y Python recibe la tabla ya rankeada:</p>
+<pre><code>import sqlite3
+import pandas as pd
+
+con = sqlite3.connect("ventas.db")
+ranking = pd.read_sql("""
+    WITH mensual AS (
+        SELECT vendedor,
+               strftime('%Y-%m', fecha) AS mes,
+               SUM(monto) AS total
+        FROM ventas
+        GROUP BY vendedor, mes
+    )
+    SELECT mes, vendedor, total,
+           RANK() OVER (PARTITION BY mes ORDER BY total DESC) AS puesto
+    FROM mensual
+    ORDER BY mes, puesto
+""", con)
+con.close()
+print(ranking.head())</code></pre>
+<p>La CTE y la ventana corrieron dentro de la base; el DataFrame llega sin filas intermedias y se puede graficar directamente.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las ventanas dominan los dashboards</strong>: "top 10 de productos", "cliente número 1 por región", "total acumulado del mes" son casi siempre funciones de ventana en SQL.</li>
+<li><strong>CTEs como narrativa</strong>: los analistas senior escriben las CTEs con nombres que cuentan la historia (datos_limpios, base_clientes, resumen_final) y la review se entiende sin explicar el código.</li>
+<li><strong>Explorar con ROW_NUMBER</strong>: para traer una fila por cliente (la última compra), el patrón es <code>ROW_NUMBER() OVER (PARTITION BY cliente_id ORDER BY fecha DESC)</code> y filtrar el puesto 1 en una CTE exterior.</li>
+<li><strong>Validar contra resultados simples</strong>: antes de confiar en un acumulado con ventana, comparás la última fila del acumulado con el total general. Si no coinciden, hay un problema de partición u orden.</li>
+<li><strong>Preguntar antes de mover datos</strong>: cuando el dataset es grande, la pregunta en la reunión es "¿podés resolverlo en SQL?" antes de aceptar descargar millones de filas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Calculá con <code>SUM OVER (PARTITION BY vendedor)</code> el total por vendedor sin perder filas.</li>
+<li>Rankeá las ventas por monto con <code>ROW_NUMBER</code> y verificá cómo cambia si usás <code>RANK</code>.</li>
+<li>Armá un total corrido de ventas por día con <code>SUM OVER (ORDER BY fecha)</code>.</li>
+<li>Creá una CTE que calcule el ingreso por producto y unila con la tabla de productos.</li>
+<li>Con <code>CASE WHEN</code>, clasificá cada venta como alta, media o baja y contá cuántas hay de cada segmento.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya dominás las consultas avanzadas que separan al analista junior del senior.</p>
+<p class="lesson-end">Siguiente lección: conectar pandas y SQL para trabajar en ambos mundos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

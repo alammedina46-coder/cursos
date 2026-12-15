@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 5 · Chat en tiempo real con WebSockets - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 5 · Chat en tiempo real con WebSockets</h1>
+<p class="lead">Este proyecto rompe con todo lo anterior: ya no es petición-respuesta. Con WebSockets, el servidor puede empujar datos al cliente sin que nadie pregunte. Es la tecnología detrás de WhatsApp Web, Discord y los chats de soporte, y con socket.io es sorprendentemente accesible.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir un <strong>chat en tiempo real</strong> con salas, historial persistido en PostgreSQL y detección de "quién está escribiendo". El chat funciona desde el navegador con una pequeña página HTML incluida. El proyecto demuestra que dominas:</p>
+<ul>
+<li><strong>WebSockets</strong> con socket.io: eventos <code>emit</code> y <code>on</code>, y <strong>salas (rooms)</strong>.</li>
+<li><strong>Autenticación JWT dentro del WebSocket</strong> (el handshake valida el token).</li>
+<li><strong>Persistencia</strong> del historial de mensajes en PostgreSQL con Prisma.</li>
+<li>Integración de <strong>Express + socket.io</strong> en un solo servidor.</li>
+<li>Manejo de estado en memoria: lista de usuarios conectados por sala.</li>
+</ul>
+
+<blockquote>
+<p>HTTP funciona por petición-respuesta: el cliente pide, el servidor responde. WebSocket abre un canal bidireccional y permanente: el servidor puede enviar mensajes cuando quiera. En un chat, HTTP diría "¿hay algo nuevo?"; WebSocket lo recibe al instante.</p>
+</blockquote>
+
+<h2>Conceptos de socket.io que usarás</h2>
+<table>
+<thead>
+<tr><th>Concepto</th><th>Qué es</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>socket.emit</code></td><td>Envía un evento solo a ese cliente</td><td><code>socket.emit("bienvenida", texto)</code></td></tr>
+<tr><td><code>io.emit</code></td><td>Envía un evento a todos los clientes conectados</td><td><code>io.emit("nuevo-mensaje", msg)</code></td></tr>
+<tr><td><code>socket.on</code></td><td>Escucha un evento de un cliente</td><td><code>socket.on("enviar-mensaje", fn)</code></td></tr>
+<tr><td><code>socket.join("sala:1")</code></td><td>Mete al cliente en una sala</td><td>Solo recibirá eventos de esa sala</td></tr>
+<tr><td><code>io.to("sala:1").emit</code></td><td>Envía a todos los clientes de una sala</td><td>Mensajes del chat grupal</td></tr>
+<tr><td><code>socket.to("sala:1").emit</code></td><td>Envía a la sala excepto al emisor</td><td>Aviso de "está escribiendo"</td></tr>
+<tr><td><code>socket.handshake</code></td><td>Datos de la conexión inicial</td><td>Aquí viaja el token JWT</td></tr>
+</tbody>
+</table>
+
+<h2>Requisitos funcionales</h2>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta / Evento</th><th>Acceso</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/registro</code></td><td>Público</td><td>Registro de usuario</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>Público</td><td>Login con JWT</td></tr>
+<tr><td>GET</td><td><code>/api/salas</code></td><td>Público</td><td>Lista de salas con último mensaje</td></tr>
+<tr><td>POST</td><td><code>/api/salas</code></td><td>Autenticado</td><td>Crea una sala</td></tr>
+<tr><td>GET</td><td><code>/api/salas/:id/mensajes</code></td><td>Público</td><td>Historial de una sala</td></tr>
+<tr><td>socket</td><td><code>unirse-sala</code></td><td>Token</td><td>Entra a la sala y recibe historial</td></tr>
+<tr><td>socket</td><td><code>enviar-mensaje</code></td><td>Token</td><td>Guarda y difunde el mensaje en la sala</td></tr>
+<tr><td>socket</td><td><code>escribiendo</code></td><td>Token</td><td>Avisa a los demás que estás escribiendo</td></tr>
+<tr><td>socket</td><td><code>desconectar</code></td><td>Token</td><td>Actualiza la lista de usuarios conectados</td></tr>
+</tbody>
+</table>
+
+<h2>Stack y estructura de carpetas</h2>
+<ul>
+<li>Node.js + Express</li>
+<li>socket.io</li>
+<li>PostgreSQL + Prisma</li>
+<li>jsonwebtoken, bcryptjs, zod</li>
+</ul>
+
+<pre><code>chat-websockets/
+├── prisma/
+│   ├── schema.prisma
+│   └── seed.js
+├── public/
+│   └── chat.html            # página de prueba para chatear
+├── src/
+│   ├── index.js             # crea el servidor HTTP + socket.io
+│   ├── app.js               # Express (rutas HTTP)
+│   ├── config/
+│   │   └── env.js
+│   ├── lib/
+│   │   └── prisma.js
+│   ├── middlewares/
+│   │   ├── auth.js
+│   │   ├── validar.js
+│   │   ├── notFound.js
+│   │   └── errorHandler.js
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── salas/           # rutas HTTP de salas y mensajes
+│   │   └── chat/
+│   │       └── socket.js    # toda la lógica de WebSockets
+│   └── utils/
+│       └── AppError.js
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+</code></pre>
+
+<h2>Paso a paso</h2>
+
+<h3>1. Preparación</h3>
+<pre><code>docker run --name api-chat-db \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=api_chat \
+  -p 5432:5432 \
+  -d postgres:16
+
+mkdir chat-websockets
+cd chat-websockets
+npm init -y
+npm install express socket.io @prisma/client zod jsonwebtoken bcryptjs cors dotenv
+npm install -D prisma
+</code></pre>
+
+<h3>2. Esquema de Prisma</h3>
+<p>Crea <code>prisma/schema.prisma</code>:</p>
+<pre><code>generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  nombre    String
+  password  String
+  mensajes  Mensaje[]
+  creadoEn  DateTime  @default(now())
+}
+
+model Sala {
+  id       Int       @id @default(autoincrement())
+  nombre   String    @unique
+  mensajes Mensaje[]
+  creadoEn DateTime  @default(now())
+}
+
+model Mensaje {
+  id        Int      @id @default(autoincrement())
+  contenido String   @db.Text
+  salaId    Int
+  usuarioId Int
+  sala      Sala     @relation(fields: [salaId], references: [id], onDelete: Cascade)
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  creadoEn  DateTime @default(now())
+}
+</code></pre>
+
+<pre><code>npx prisma migrate dev --name init
+</code></pre>
+
+<h3>3. Configuración y auth</h3>
+<p>Reutiliza <code>env.js</code>, <code>prisma.js</code>, <code>AppError</code> y los middlewares de los proyectos anteriores. El módulo de auth (<code>registro</code>/<code>login</code>) también es igual; este chat reutiliza su token JWT.</p>
+
+<h3>4. Rutas HTTP de salas</h3>
+<p>Crea <code>src/modules/salas/salas.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+async function listar() {
+  const salas = await prisma.sala.findMany({
+    orderBy: { creadoEn: "asc" },
+    include: {
+      _count: { select: { mensajes: true } }
+    }
+  });
+
+  const ultimos = await prisma.mensaje.findMany({
+    where: { salaId: { in: salas.map((s) =&gt; s.id) } },
+    orderBy: { creadoEn: "desc" },
+    distinct: ["salaId"],
+    include: {
+      usuario: { select: { nombre: true } }
+    }
+  });
+
+  return salas.map((sala) =&gt; {
+    const ultimo = ultimos.find((m) =&gt; m.salaId === sala.id);
+    return { ...sala, ultimoMensaje: ultimo || null };
+  });
+}
+
+async function crear(nombre) {
+  return prisma.sala.create({ data: { nombre } });
+}
+
+async function historial(salaId) {
+  const sala = await prisma.sala.findUnique({ where: { id: salaId } });
+  if (!sala) throw new AppError(404, "Sala no encontrada.");
+
+  return prisma.mensaje.findMany({
+    where: { salaId },
+    orderBy: { creadoEn: "asc" },
+    include: { usuario: { select: { id: true, nombre: true } } }
+  });
+}
+
+module.exports = { listar, crear, historial };
+</code></pre>
+
+<h3>5. La lógica de WebSockets</h3>
+<p>Crea <code>src/modules/chat/socket.js</code>. Aquí vive todo el corazón del chat:</p>
+<pre><code>const jwt = require("jsonwebtoken");
+const prisma = require("../../lib/prisma");
+const env = require("../../config/env");
+
+const usuariosPorSala = new Map(); // salaId -> Set(usuarioId)
+
+const verificarToken = (socket, next) =&gt; {
+  const token = socket.handshake.auth?.token;
+
+  if (!token) {
+    return next(new Error("Token no proporcionado."));
+  }
+
+  try {
+    const payload = jwt.verify(token, env.JWT_SECRET);
+    socket.usuario = payload;
+    next();
+  } catch (error) {
+    next(new Error("Token inválido o expirado."));
+  }
+};
+
+const conectar = (io) =&gt; {
+  io.use(verificarToken);
+
+  io.on("connection", (socket) =&gt; {
+    console.log(`Cliente conectado: ${socket.id}`);
+
+    socket.on("unirse-sala", async (datos, cb) =&gt; {
+      try {
+        const { salaId } = datos;
+        const sala = await prisma.sala.findUnique({ where: { id: salaId } });
+
+        if (!sala) {
+          return cb?.({ error: "Sala no encontrada." });
+        }
+
+        socket.join(`sala:${salaId}`);
+
+        const set = usuariosPorSala.get(salaId) ?? new Set();
+        set.add(socket.usuario.sub);
+        usuariosPorSala.set(salaId, set);
+
+        const historial = await prisma.mensaje.findMany({
+          where: { salaId },
+          orderBy: { creadoEn: "asc" },
+          include: { usuario: { select: { id: true, nombre: true } } }
+        });
+
+        socket.emit("historial", historial);
+        io.to(`sala:${salaId}`).emit("usuarios-conectados", [...set]);
+        cb?.({ ok: true });
+      } catch (error) {
+        cb?.({ error: "No se pudo unir a la sala." });
+      }
+    });
+
+    socket.on("enviar-mensaje", async (datos, cb) =&gt; {
+      try {
+        const { salaId, contenido } = datos;
+
+        if (!contenido || contenido.trim().length === 0) {
+          return cb?.({ error: "El mensaje no puede estar vacío." });
+        }
+
+        const mensaje = await prisma.mensaje.create({
+          data: {
+            salaId,
+            usuarioId: socket.usuario.sub,
+            contenido: contenido.trim()
+          },
+          include: { usuario: { select: { id: true, nombre: true } } }
+        });
+
+        io.to(`sala:${salaId}`).emit("nuevo-mensaje", mensaje);
+        cb?.({ ok: true, mensaje });
+      } catch (error) {
+        cb?.({ error: "No se pudo enviar el mensaje." });
+      }
+    });
+
+    socket.on("escribiendo", ({ salaId, escribiendo }) =&gt; {
+      socket.to(`sala:${salaId}`).emit("alguien-escribe", {
+        usuarioId: socket.usuario.sub,
+        escribiendo: Boolean(escribiendo)
+      });
+    });
+
+    socket.on("disconnect", () =&gt; {
+      for (const [salaId, set] of usuariosPorSala) {
+        if (set.delete(socket.usuario.sub)) {
+          io.to(`sala:${salaId}`).emit("usuarios-conectados", [...set]);
+        }
+      }
+      console.log(`Cliente desconectado: ${socket.id}`);
+    });
+  });
+};
+
+module.exports = { conectar, verificarToken };
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El callback <code>cb</code> (acknowledgement) permite que el cliente sepa si el mensaje se guardó: el servidor responde <code>cb({ ok: true })</code> o <code>cb({ error })</code>. Es la manera de confirmar entrega en socket.io, algo que HTTP hace por naturaleza.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> La lista <code>usuariosPorSala</code> vive solo en memoria. Si el servidor se reinicia, se pierde (la base de datos no, porque los mensajes están persistidos). Para un sistema real usarías Redis como pub/sub si tuvieras varios servidores, ya que cada socket vive en una instancia distinta.</div>
+
+<h3>6. Conectar Express con socket.io</h3>
+<p>Crea <code>src/index.js</code>:</p>
+<pre><code>require("dotenv").config();
+const http = require("http");
+const { Server } = require("socket.io");
+const app = require("./app");
+const env = require("./config/env");
+const { conectar } = require("./modules/chat/socket");
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+  cors: { origin: "*" }
+});
+
+conectar(io);
+
+server.listen(env.PORT, () =&gt; {
+  console.log(`Chat escuchando en http://localhost:${env.PORT}`);
+});
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> socket.io necesita un servidor HTTP real (<code>http.createServer(app)</code>) para funcionar. Si hicieras <code>app.listen()</code> a secas, Express crearía su propio servidor interno y socket.io quedaría desconectado. El orden correcto es: crear <code>http.Server</code>, pasar <code>app</code>, crear <code>Server</code> de socket.io con ese <code>server</code>, y escuchar en el <code>server</code>.</div>
+
+<h3>7. app.js con rutas y página de prueba</h3>
+<pre><code>const path = require("path");
+const express = require("express");
+const cors = require("cors");
+const rutasAuth = require("./modules/auth/auth.routes");
+const rutasSalas = require("./modules/salas/salas.routes");
+const notFound = require("./middlewares/notFound");
+const errorHandler = require("./middlewares/errorHandler");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "..", "public")));
+
+app.get("/health", (req, res) =&gt; res.json({ estado: "ok" }));
+
+app.use("/api/auth", rutasAuth);
+app.use("/api/salas", rutasSalas);
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
+</code></pre>
+
+<h3>8. Seed de salas</h3>
+<p>Crea <code>prisma/seed.js</code>:</p>
+<pre><code>const bcrypt = require("bcryptjs");
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const clave = await bcrypt.hash("clave123", 10);
+
+  const ana = await prisma.usuario.upsert({
+    where: { email: "ana@chat.com" },
+    update: {},
+    create: { email: "ana@chat.com", nombre: "Ana", password: clave }
+  });
+
+  const luis = await prisma.usuario.upsert({
+    where: { email: "luis@chat.com" },
+    update: {},
+    create: { email: "luis@chat.com", nombre: "Luis", password: clave }
+  });
+
+  const general = await prisma.sala.upsert({
+    where: { nombre: "General" },
+    update: {},
+    create: { nombre: "General" }
+  });
+
+  const backend = await prisma.sala.upsert({
+    where: { nombre: "Backend" },
+    update: {},
+    create: { nombre: "Backend" }
+  });
+
+  await prisma.mensaje.create({
+    data: {
+      salaId: general.id,
+      usuarioId: ana.id,
+      contenido: "Bienvenidos al chat"
+    }
+  });
+
+  console.log("Seed completado.");
+}
+
+main()
+  .catch((e) =&gt; { console.error(e); process.exit(1); })
+  .finally(() =&gt; prisma.$disconnect());
+</code></pre>
+
+<h3>9. Página de prueba en el navegador</h3>
+<p>Crea <code>public/chat.html</code>. Esta página registra o inicia sesión, pide un token y chatea en tiempo real:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Probar el chat&lt;/title&gt;
+&lt;script src="https://cdn.socket.io/4.7.5/socket.io.min.js"&gt;&lt;/script&gt;
+&lt;style&gt;
+  body { font-family: system-ui; max-width: 640px; margin: 40px auto; }
+  #mensajes { border: 1px solid #ccc; height: 300px; overflow-y: auto; padding: 10px; }
+  .propio { color: #2563eb; }
+  .aviso { color: #999; font-style: italic; }
+  input, button { padding: 8px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Prueba del chat&lt;/h1&gt;
+
+&lt;div&gt;
+  &lt;input id="email" placeholder="Email" value="ana@chat.com"&gt;
+  &lt;input id="password" type="password" placeholder="Clave" value="clave123"&gt;
+  &lt;button id="login"&gt;Login&lt;/button&gt;
+&lt;/div&gt;
+&lt;hr&gt;
+
+&lt;div&gt;
+  &lt;select id="sala"&gt;&lt;/select&gt;
+  &lt;button id="unirse"&gt;Unirse a la sala&lt;/button&gt;
+  &lt;span id="conectados"&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div id="mensajes"&gt;&lt;/div&gt;
+
+&lt;div&gt;
+  &lt;input id="texto" placeholder="Escribe un mensaje" style="width: 70%"&gt;
+  &lt;button id="enviar"&gt;Enviar&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  let socket = null;
+  let salaActual = null;
+  const $ = (id) =&gt; document.getElementById(id);
+
+  async function cargarSalas(token) {
+    const res = await fetch("/api/salas", { headers: { Authorization: `Bearer ${token}` } });
+    const salas = await res.json();
+    $("sala").innerHTML = salas
+      .map((s) =&gt; `&lt;option value="${s.id}"&gt;${s.nombre}&lt;/option&gt;`)
+      .join("");
+  }
+
+  function conectar(token) {
+    socket = io({ auth: { token } });
+
+    socket.on("historial", (mensajes) =&gt; {
+      $("mensajes").innerHTML = mensajes
+        .map((m) =&gt; `&lt;p&gt;&lt;strong&gt;${m.usuario.nombre}:&lt;/strong&gt; ${m.contenido}&lt;/p&gt;`)
+        .join("");
+    });
+
+    socket.on("nuevo-mensaje", (m) =&gt; {
+      const clase = m.usuario.id === JSON.parse(atob(token.split(".")[1])).sub ? "propio" : "";
+      $("mensajes").innerHTML +=
+        `&lt;p class="${clase}"&gt;&lt;strong&gt;${m.usuario.nombre}:&lt;/strong&gt; ${m.contenido}&lt;/p&gt;`;
+    });
+
+    socket.on("alguien-escribe", (d) =&gt; {
+      $("conectados").textContent = d.escribiendo ? "Alguien está escribiendo..." : "";
+    });
+
+    socket.on("usuarios-conectados", (ids) =&gt; {
+      $("conectados").textContent = `${ids.length} conectados`;
+    });
+  }
+
+  $("login").onclick = async () =&gt; {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("email").value, password: $("password").value })
+    });
+    const datos = await res.json();
+    conectar(datos.token);
+    cargarSalas(datos.token);
+  };
+
+  $("unirse").onclick = () =&gt; {
+    salaActual = Number($("sala").value);
+    socket.emit("unirse-sala", { salaId: salaActual });
+  };
+
+  $("enviar").onclick = () =&gt; {
+    const contenido = $("texto").value;
+    socket.emit("enviar-mensaje", { salaId: salaActual, contenido });
+    $("texto").value = "";
+  };
+
+  $("texto").oninput = () =&gt; {
+    if (salaActual) {
+      socket.emit("escribiendo", { salaId: salaActual, escribiendo: $("texto").value.length &gt; 0 });
+    }
+  };
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Esa página decodifica el JWT en el navegador con <code>atob</code> solo para marcar "mis mensajes". En producción nunca confíes en el token decodificado en el cliente; y además, la autenticación real siempre se valida en el servidor, como hace el middleware <code>io.use(verificarToken)</code>.</div>
+
+<h2>Prueba la API</h2>
+<p>Arranca con <code>npm run dev</code>. Abre dos pestañas del navegador en <code>http://localhost:3000/chat.html</code> (o crea un usuario nuevo en una de ellas):</p>
+<ol>
+<li>Haz login en ambas pestañas (una con <code>ana@chat.com</code>, otra con <code>luis@chat.com</code>; ambas clave <code>clave123</code>).</li>
+<li>Elige la sala "General" y presiona "Unirse a la sala" en las dos.</li>
+<li>Escribe un mensaje en una pestaña: debe aparecer al instante en la otra, sin recargar.</li>
+<li>Mientras escribes en una, la otra muestra "Alguien está escribiendo...".</li>
+<li>Revisa el contador "X conectados".</li>
+<li>Recarga una pestaña y vuelve a unirte: el historial se carga desde la base de datos.</li>
+</ol>
+
+<p>También puedes probar los endpoints HTTP:</p>
+<pre><code>curl http://localhost:3000/api/salas
+curl http://localhost:3000/api/salas/1/mensajes
+</code></pre>
+
+<p>Y crea una sala nueva:</p>
+<pre><code>curl -X POST http://localhost:3000/api/salas \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -d "{\"nombre\": \"Proyectos\"}"
+</code></pre>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Mensajes "vistos":</strong> marcar cuándo un usuario leyó el último mensaje de cada sala.</li>
+<li><strong>Redis como adaptador</strong> de socket.io (<code>@socket.io/redis-adapter</code>) para escalar a varios servidores.</li>
+<li><strong>Rate limiting por socket:</strong> limitar cuántos mensajes por segundo puede enviar un usuario.</li>
+<li><strong>Cola para enviar mensajes:</strong> escribir en PostgreSQL a través de una cola en lugar de en el propio handler.</li>
+<li><strong>Reconexión con backoff:</strong> que el cliente reintente con espera progresiva al caerse.</li>
+<li><strong>Edición y borrado de mensajes</strong> con historial de cambios.</li>
+<li><strong>Pruebas con <code>socket.io-client</code></strong> simulando dos clientes en los tests.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> README.md explicando los eventos de socket.io y cómo ejecutar la página de prueba.</li>
+<li><input type="checkbox" checked> Autenticación JWT validada en el handshake del WebSocket.</li>
+<li><input type="checkbox" checked> Historial persistido en PostgreSQL (verificable con <code>GET /api/salas/:id/mensajes</code>).</li>
+<li><input type="checkbox" checked> Salas con <code>join</code>/<code>to(...)</code> y aislamiento correcto entre salas.</li>
+<li><input type="checkbox" checked> Eventos: unirse-sala, enviar-mensaje, escribiendo, desconectar.</li>
+<li><input type="checkbox" checked> Página <code>public/chat.html</code> funcional.</li>
+<li><input type="checkbox" checked> <code>.env.example</code>, <code>.gitignore</code>, seed y commits claros.</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en Render o Railway con PostgreSQL.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Cuando expliques este proyecto di algo como: "Usé WebSockets porque un chat exige que el servidor empuje mensajes sin que el cliente pregunte; HTTP obligaría a hacer polling cada segundo". Esa es exactamente la respuesta que quieren escuchar.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

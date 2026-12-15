@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashing seguro de contraseñas - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 4 · Autenticación y sesiones</span>
+</header>
+<main class="lesson-content">
+<h1>Hashing seguro de contraseñas</h1>
+<p class="lead">Casi todas las bases de datos filtradas de la historia terminaron en la prensa por la misma razón: las contraseñas estaban guardadas en texto plano o con hashes débiles. Esta lección te enseña la única forma correcta de almacenarlas, con las mismas bibliotecas que usa la industria, y por qué la "criptografía casera" siempre pierde.</p>
+
+<blockquote>
+El objetivo del hashing de contraseñas no es que el servidor pueda "descifrar" tu clave, sino que pueda verificar que la escribiste bien sin conocerla. Por eso se usan funciones lentas a propósito, con sal y parámetros de costo: la lentitud que molesta a tus usuarios es la que hace inviable a un atacante probar miles de millones de combinaciones.
+</blockquote>
+
+<h2>Por qué nunca guardar en texto plano</h2>
+<p>Si una base de datos con contraseñas en texto plano se filtra, el atacante se lleva credenciales utilizables de todos los usuarios sin hacer nada. El problema se agrava por la reutilización: la mayoría de la gente usa la misma clave en muchos sitios, así que una fuga en un sitio compromete la cuenta del usuario en todos los demás. La regla de oro es que ni siquiera vos, el administrador del sistema, deberías poder leer la contraseña de un usuario.</p>
+<table>
+<thead>
+<tr><th>Forma de almacenar</th><th>Qué ve un atacante tras una fuga</th><th>Consecuencia</th></tr>
+</thead>
+<tbody>
+<tr><td>Texto plano</td><td>Las claves tal cual</td><td>Compromiso total e inmediato</td></tr>
+<tr><td>Hash rápido sin sal (MD5, SHA-1)</td><td>Valores que se descifran en segundos</td><td>Tablas rainbow y fuerza bruta trivial</td></tr>
+<tr><td>Hash lento con sal (bcrypt, argon2)</td><td>Valores inútiles aislados</td><td>Cada clave requiere un ataque costoso</td></tr>
+</tbody>
+</table>
+<p>El problema de los hashes rápidos como MD5 o SHA-256 es que se diseñaron para ser veloces. Con GPUs modernas se prueban miles de millones de combinaciones por segundo, así que un hash sin sal de una clave común se "descifra" al instante. Las funciones para contraseñas, en cambio, se diseñan para ser deliberadamente lentas.</p>
+
+<h3>La diferencia entre hash y cifrado</h3>
+<p>El cifrado es reversible: hay una clave que permite volver al texto original, por eso se usa para datos que hay que leer de nuevo (tarjetas, archivos, comunicaciones). El hash es una función de una sola vía: dado el hash es prácticamente imposible volver al original, y esa irreversibilidad es exactamente lo que necesitás para contraseñas. Confundir ambos conceptos lleva a errores graves, como cifrar contraseñas con una clave que después se filtra en el mismo servidor.</p>
+
+<h2>Sal y pepper</h2>
+<p>La <strong>sal</strong> es un valor aleatorio único por usuario que se concatena con la contraseña antes de hashearla, y se guarda junto al hash resultante. Su trabajo es que dos usuarios con la misma clave obtengan hashes distintos, destruyendo las tablas rainbow y el ataque de "hash igual a hash igual". El <strong>pepper</strong> es una clave secreta del servidor que se agrega a todas las contraseñas y que no se guarda en la base de datos: si la base se filtra pero el pepper no, los hashes son inutilizables para el atacante.</p>
+<table>
+<thead>
+<tr><th>Característica</th><th>Sal</th><th>Pepper</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Es aleatoria?</td><td>Sí, única por usuario</td><td>Una sola, igual para todos</td></tr>
+<tr><td>¿Dónde se guarda?</td><td>Junto al hash, en la misma base</td><td>Separada, en el servidor o vault</td></tr>
+<tr><td>¿Se protege del robo de base?</td><td>No del todo, sí de rainbow tables</td><td>Sí, si no se filtra junto con la base</td></tr>
+<tr><td>¿Cómo la agrega la biblioteca?</td><td>Automática en bcrypt y argon2</td><td>Manual, vos la concatenás</td></tr>
+</tbody>
+</table>
+<p>Las bibliotecas modernas como bcrypt y argon2 generan y embeben la sal dentro del propio hash, así que no tenés que administrarla a mano. El pepper es más discutido y opcional, porque su valor real aparece solo en el escenario de fuga de la base sin compromiso del servidor, y agrega la obligación de mantener esa clave extra en secreto.</p>
+
+<h3>Por qué la sal debe ser única por usuario</h3>
+<p>Si reutilizás la misma sal para todos, dos usuarios con la misma clave vuelven a tener el mismo hash, y reaparecen las tablas rainbow contra esa sal común. Además, un atacante que roba la base puede hashear todas las claves candidatas una sola vez y compararlas contra todos los usuarios de una pasada. Con sal por usuario, cada verificación exige un cálculo independiente: el costo se multiplica por cada víctima.</p>
+
+<h2>Algoritmos: bcrypt, argon2 y scrypt</h2>
+<p>Tres algoritmos dominan el panorama real. <strong>bcrypt</strong> es el más extendido y el que vas a encontrar en la mayoría de los frameworks de lenguajes web. <strong>argon2id</strong> ganó el Password Hashing Competition en 2015 y es la recomendación actual del OWASP, resistente a ataques por GPU. <strong>scrypt</strong> destaca porque su costo se configura también en memoria, lo que encarece los ataques por hardware dedicado.</p>
+<table>
+<thead>
+<tr><th>Algoritmo</th><th>Fuerza</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td>bcrypt</td><td>CPU, costo ajustable</td><td>El estándar en PHP, Node, Python</td></tr>
+<tr><td>argon2id</td><td>CPU y memoria</td><td>Recomendado por OWASP, Python argon2</td></tr>
+<tr><td>scrypt</td><td>CPU y memoria</td><td>Alternativa con memoria elevada</td></tr>
+<tr><td>MD5, SHA-1, SHA-256</td><td>Rápidas, sin sal por defecto</td><td>Nunca para contraseñas</td></tr>
+</tbody>
+</table>
+<p>La regla de oro: si tu código llama a <code>hashlib.md5</code> para una contraseña, es un bug de seguridad. Los algoritmos de la familia SHA son excelentes para verificar integridad de archivos o firmas, pero son inapropiados para contraseñas justamente porque son demasiado rápidos.</p>
+
+<h2>El cost factor y la comparación segura</h2>
+<p>El <strong>cost factor</strong> es cuántas iteraciones internas ejecuta la función. Subirlo hace la verificación más lenta para todos, incluido el atacante. El OWASP recomienda 10-12 rondas para bcrypt y parámetros equivalentes para argon2: la balanza es que tu servidor aguante el login en tiempos aceptables (menos de un segundo) mientras el atacante quede fuera de juego. Un hash con cost factor bajo es como un candado que el fabricante dejó entreabierto a propósito.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Verificar una contraseña con <code>==</code> en Python o <code>===</code> en JavaScript es un anti-patrón clásico: la comparación corta en el primer byte distinto y mide el tiempo de respuesta, y un atacante puede usar esas microdiferencias para reconstruir la clave byte por byte (ataque de timing). La corrección: usar la comparación de tiempo constante de la biblioteca, como <code>bcrypt.checkpw</code> o <code>hmac.compare_digest</code>, que siempre tarda lo mismo sin importar en qué punto difieran los valores.
+</div>
+<p>Los ataques de timing por comparación son esquivos pero reales, y se vuelven prácticos cuando el atacante puede medir tiempos sobre la red. La disciplina es simple: jamás compares secretos (contraseñas, tokens, MACs) con operadores normales; siempre usá la función de comparación de tiempo constante que provee tu lenguaje.</p>
+
+<h2>Rehash transparente y verificación multialgoritmo</h2>
+<p>Los sistemas reales crecen y los estándares cambian: una base puede tener cuentas creadas con bcrypt rounds=10 y otras migradas desde un hash viejo. La práctica profesional es que la verificación detecte el formato del hash guardado (la sal y el cost factor vienen embebidos en la cadena) y, si el algoritmo o el factor quedó obsoleto, re-hashee en ese mismo login sin molestar al usuario. Ese patrón se llama rehash en el vuelo y es la forma de migrar millones de cuentas sin forzar un cambio de contraseña masivo.</p>
+<h3>Cómo se identifica el formato del hash</h3>
+<p>Los formatos autodescriptivos llevan el algoritmo en el prefijo: <code>$2b$12$...</code> indica bcrypt con 12 rondas, <code>$argon2id$...</code> indica argon2id con sus parámetros. La verificación lee ese prefijo, aplica la función correcta y decide si conviene subir el costo. Guardar el prefijo es una decisión de diseño, no un accidente: permite que el sistema evolucione sin romper lo que ya está guardado.</p>
+<pre><code>def verificar_y_rehashear(usuario, clave):
+    hash_viejo = usuario.hash
+    if hash_viejo.startswith("$2b$") or hash_viejo.startswith("$2a$"):
+        ok = bcrypt.checkpw(clave.encode("utf-8"), hash_viejo.encode("utf-8"))
+    elif hash_viejo.startswith("$argon2id$"):
+        ok = argon2.PasswordHasher().verify(hash_viejo, clave)
+    else:
+        raise ValueError("formato de hash desconocido")
+    if ok and hash_viejo.startswith("$2a$"):
+        usuario.hash = bcrypt.hashpw(
+            clave.encode("utf-8"), bcrypt.gensalt(rounds=12)
+        ).decode("utf-8")
+        guardar(usuario)
+    return ok</code></pre>
+<p>Ese patrón aparece en los frameworks y en las guías del OWASP: verificar, re-hashear si el formato es viejo y guardar el nuevo sin interrumpir el login. El usuario solo nota que su clave sigue funcionando; el sistema nota que su seguridad subió de nivel.</p>
+
+<h2>Ejemplo completo: registro y login con bcrypt en Python</h2>
+<p>Un flujo de punta a punta usando la biblioteca <code>bcrypt</code> de Python, como se haría en un backend real:</p>
+<pre><code>import bcrypt
+
+def registrar_usuario(nombre, clave):
+    sal = bcrypt.gensalt(rounds=12)
+    hash_clave = bcrypt.hashpw(clave.encode("utf-8"), sal)
+    guardar_en_db(nombre, hash_clave.decode("utf-8"))
+
+def verificar_login(nombre, clave_intentada):
+    hash_guardado = obtener_de_db(nombre).encode("utf-8")
+    if bcrypt.checkpw(clave_intentada.encode("utf-8"), hash_guardado):
+        return "Login correcto"
+    return "Credenciales inválidas"</code></pre>
+<p><code>gensalt</code> genera la sal aleatoria, <code>hashpw</code> produce un hash autosuficiente que incluye la sal y el cost factor, y <code>checkpw</code> re-hashea la clave intentada y compara en tiempo constante. Nunca hay que descifrar nada: solo comparar el resultado de volver a hashear. El hash generado se puede guardar tal cual en la columna <code>VARCHAR</code> de la tabla de usuarios.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Frameworks por defecto</strong>: Django, Laravel, Rails y el hashing de Flask ya usan bcrypt o argon2 por defecto. La tarea real es no desactivarlo y no "mejorarlo" a mano.</li>
+<li><strong>Política de cost factor</strong>: se mide la latencia de login en el hardware real y se ajusta el factor para que quede por debajo del umbral de experiencia del usuario, con una prueba de carga simple.</li>
+<li><strong>Migración de hashes viejos</strong>: al hacer login, se detecta si el hash usa algoritmo o factor obsoleto y se re-hashea en ese mismo momento, migrando cuentas sin pedirle nada al usuario.</li>
+<li><strong>Nunca loguear claves</strong>: ni en logs, ni en excepciones, ni en métricas. Una contraseña filtrada en un log de errores es una filtración que no aparece en ningún reporte de fuga.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá <code>bcrypt</code> con pip y hasheá la clave <code>MiClave123</code> con <code>rounds=4</code> y con <code>rounds=12</code>, y medí con <code>time</code> cuánto tarda cada una.</li>
+<li>Hasheá la misma clave dos veces con la misma función y verificá que los hashes sean distintos: fijate que la sal está embebida en el propio hash.</li>
+<li>Usá <code>bcrypt.checkpw</code> con la clave correcta y con una incorrecta, y anotá la diferencia de comportamiento.</li>
+<li>Guardá el hash en un archivo, borrá la clave original y mostrá que el login funciona leyendo solo el hash.</li>
+<li>Explicá por qué <code>hashlib.sha256(clave)</code> sin sal sería un hallazgo crítico en una auditoría de código, aunque el código funcione.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés implementar el almacenamiento de contraseñas como lo hace la industria, sin inventar criptografía propia.</p>
+<p class="lesson-end">Siguiente lección: cómo agregar MFA y manejar sesiones sin que el secuestro de cookies te arruine el día.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

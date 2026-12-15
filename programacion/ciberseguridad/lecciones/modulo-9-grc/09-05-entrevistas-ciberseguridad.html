@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevistas técnicas de ciberseguridad - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 9 · GRC y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Entrevistas técnicas de ciberseguridad</h1>
+<p class="lead">El conocimiento te consigue la entrevista; comunicarlo bien te consigue el trabajo. Las entrevistas de ciberseguridad evalúan conceptos, experiencia práctica y, sobre todo, cómo razonás frente a un problema abierto. En esta lección vas a ver las preguntas que más se repiten, cómo estructurar una respuesta y cómo presentar tu portafolio en tres minutos.</p>
+
+<blockquote>
+En una entrevista de seguridad no esperan que lo sepas todo: esperan que pienses con orden. Decir "no lo sé exactamente, pero lo resolvería así" vale más que inventar una respuesta. El silencio y la mentira son los únicos errores que no se perdonan.
+</blockquote>
+
+<h2>Preguntas típicas por área</h2>
+<p>Las entrevistas suelen mezclar tres tipos de preguntas: teóricas de conceptos, prácticas de herramientas y de resolución de casos. Esta es la foto de las más frecuentes según el puesto:</p>
+<table>
+<thead>
+<tr><th>Área</th><th>Pregunta típica</th><th>Qué quiere escuchar el entrevistador</th></tr>
+</thead>
+<tbody>
+<tr><td>Redes</td><td>¿Qué pasa cuando escribís una URL?</td><td>Que recorras DNS, TCP, HTTP/TLS en orden</td></tr>
+<tr><td>Defensa (blue team)</td><td>¿Cómo detectarías un movimiento lateral?</td><td>Que menciones logs, SIEM y correlación de eventos</td></tr>
+<tr><td>Sistemas</td><td>¿Qué controles aplicás en un servidor Linux?</td><td>Que listes acceso, parches, firewall, logging</td></tr>
+<tr><td>GRC</td><td>¿Cómo evaluarías un riesgo nuevo?</td><td>Que uses probabilidad x impacto y el ciclo completo</td></tr>
+<tr><td>Ética</td><td>¿Qué harías ante un hallazgo en producción?</td><td>Que priorices reporte, contención y documentación</td></tr>
+</tbody>
+</table>
+<p>La buena noticia: el entrevistador no busca la respuesta perfecta. Busca que conozcas la estructura mental correcta. Si te preguntan por detección de movimiento lateral y mencionás MITRE ATT&CK, logs de autenticación y correlación, ya demostraste lo que importa.</p>
+
+<h2>El método para responder</h2>
+<p>Frente a una pregunta abierta (que es la mayoría en seguridad), la estructura que más puntúa es la de tres tiempos: <strong>contexto, análisis y acción</strong>. No importa si la pregunta es "¿cómo detectás un ransomware?" o "¿cómo protegerías la red de una pyme?": el método es el mismo.</p>
+<ol>
+<li><strong>Contexto</strong>: definí el escenario y hacé las preguntas que faltan. "¿Tenemos SIEM? ¿Qué activos son críticos? ¿De qué presupuesto hablamos?"</li>
+<li><strong>Análisis</strong>: descomponé el problema. Enumerá los puntos de entrada, los controles actuales y las brechas, sin saltear pasos.</li>
+<li><strong>Acción</strong>: proponé medidas concretas y ordenadas por prioridad, explicando el porqué de cada una.</li>
+</ol>
+<p>Para ubicar la pregunta en el proceso, tené en cuenta las etapas típicas de una entrevista de seguridad y qué se juega en cada una:</p>
+<table>
+<thead>
+<tr><th>Fase de la entrevista</th><th>Qué se evalúa</th><th>Cómo prepararse</th></tr>
+</thead>
+<tbody>
+<tr><td>Recursos humanos</td><td>Actitud y comunicación</td><td>Preparar el recorrido de 30 segundos de tu portafolio</td></tr>
+<tr><td>Técnica</td><td>Conceptos y herramientas</td><td>Repasar preguntas del área y el método contexto-análisis-acción</td></tr>
+<tr><td>Caso práctico</td><td>Razonamiento bajo presión</td><td>Practicar casos de ransomware, phishing y acceso no autorizado</td></tr>
+<tr><td>Con el equipo</td><td>Ajuste cultural y colaboración</td><td>Preparar preguntas sobre procesos y herramientas del equipo</td></tr>
+</tbody>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Hacer preguntas de contexto no te resta: te suma. Un analista que pide aclaraciones demuestra que en el trabajo real también lo haría, porque un incidente mal definido se maneja mal. Practicá la frase: "antes de responder, necesito saber un par de cosas: ...".
+</div>
+
+<h3>Casos de defensa y ataque</h3>
+<p>Un formato clásico es el caso: te dan un escenario y te piden el plan. Los más usados son el incidente de ransomware, la detección de phishing, el acceso no autorizado y el red team del puesto (en SOC: análisis de un alerta, triage de un log). Para un caso de ransomware, la respuesta esperada recorre las fases de respuesta a incidentes del Módulo 6: contener (aislar el host), analizar (cómo entró), erradicar (limpiar y parchear), recuperar (restaurar desde backups limpios) y aprender (qué cambia en el futuro). Si mencionás esas fases, ya ganaste la mitad de la entrevista.</p>
+
+<h2>Preguntas de herramientas</h2>
+<p>En los puestos de entrada se valora la experiencia práctica con herramientas concretas. No hace falta ser experto en todas: hace falta haber usado las principales y poder describir un caso real de uso. Las que más se preguntan:</p>
+<ul>
+<li><strong>Wireshark</strong>: cómo capturar y filtrar, qué mirás en un handshake TCP o en un DNS.</li>
+<li><strong>SIEM (Splunk, ELK, Wazuh)</strong>: cómo buscar en logs, qué es una correlación y cómo armás una alerta.</li>
+<li><strong>Linux</strong>: comandos de diagnóstico (logs, procesos, conexiones) y hardening básico.</li>
+<li><strong>Nmap / escaneo</strong>: cómo identificar servicios abiertos y por qué importa conocer tu superficie de ataque.</li>
+<li><strong>Herramientas de gestión</strong>: una matriz de riesgo, un registro de incidentes, un checklist de auditoría.</li>
+</ul>
+<p>Lo que cuenta no es "usé Wireshark en la facultad": es "capturé un handshake, filtré por IP y confirmé que había tráfico en texto claro". Un caso concreto vale por diez menciones.</p>
+
+<h3>Cómo describir tu experiencia</h3>
+<p>Cuando te pregunten por tu experiencia, respondé con el formato <strong>situación-tarea-acción-resultado (STAR)</strong>: qué había que resolver, qué hiciste, qué herramientas usaste y qué aprendiste. Incluso si tu experiencia es del laboratorio del curso, describila como trabajo: "en mi laboratorio local levanté un servidor, le apliqué hardening de SSH, verifiqué con un escaneo y documenté los cambios en un README". Eso es una historia de defensa real.</p>
+
+<h2>Cómo presentar tu portafolio</h2>
+<p>Si tenés proyectos de portafolio (los 7 del curso), vas a tener la oportunidad de mostrarlos. La regla es simple: <strong>no mandes a leer, contá un recorrido</strong>. Prepará una presentación de tres minutos por proyecto con la estructura problema-decisión-resultado:</p>
+<ol>
+<li>Qué problema se planteó y con qué alcance.</li>
+<li>Qué decisión técnica tomaste y qué herramientas usaste (Wireshark, ufw, un SIEM, una matriz de riesgo).</li>
+<li>Qué resultado obtuviste y qué conclusión sacaste para el futuro.</li>
+</ol>
+<p>El reclutador que mira tu repositorio en GitHub quiere ver: un README que explique el proyecto en un minuto, capturas o comandos reales, y una estructura ordenada. Un proyecto documentado con claridad vale más que diez proyectos sin explicar.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No presentes pruebas de intrusión, muestras de malware o capturas de entornos ajenos. En la entrevista se valora la ética tanto como la técnica: mostrar que sabés la diferencia entre un laboratorio propio y un sistema sin autorización es en sí mismo una respuesta correcta a la pregunta de ética.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Jamás inventes experiencia ni muestres información de sistemas que no te pertenecen. Las entrevistas de seguridad se vuelven más estrictas cuanto más importante es el puesto, y una verificación de antecedentes puede contrastar cada afirmación. La honestidad técnica no es opcional en este rubro: es el requisito de entrada.
+</div>
+
+<h2>Preguntas éticas y de actitud</h2>
+<p>Casi toda entrevista de seguridad incluye una pregunta sobre ética, legalidad o decisión difícil. Las variantes clásicas son: "encontraste una vulnerabilidad en un sistema de la empresa, ¿qué hacés?", "un amigo te pide ayuda para acceder a una cuenta ajena", "descubriste que un compañero cometió un error que expuso datos". La respuesta esperada siempre combina tres elementos:</p>
+<ul>
+<li><strong>Reportar</strong>: el hallazgo va al canal correcto (dueño del sistema, jefe, canal de reporte).</li>
+<li><strong>Contener y proteger</strong>: no se explota, no se divulga, se documenta con evidencia.</li>
+<li><strong>Según las reglas</strong>: se respeta la política de divulgación responsable y la ley, con el alcance autorizado.</li>
+</ul>
+<p>Estas preguntas no tienen truco: quieren ver tu juicio. Responder "lo reportaría al responsable y documentaría la evidencia sin explotarlo" es la respuesta madura, y demuestra que entendés los límites del rol.</p>
+
+<h2>Preguntas para hacerle al entrevistador</h2>
+<p>El final de la entrevista casi siempre es "¿tenés preguntas?". No hacer ninguna se lee como desinterés. Buenas preguntas de seguridad son: "¿qué herramientas usa el SOC hoy y cuál es el proceso de un alerta?", "¿cómo manejan el programa de awareness y los simulacros?", "¿cuál fue el incidente más reciente que manejaron y qué aprendieron?", "¿cómo es el proceso de escalado de un incidente?". Preguntar por procesos, no por beneficios, cierra mostrando interés técnico real.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Una respuesta estructurada con el método contexto-análisis-acción para una pregunta clásica de entrevista:</p>
+<pre><code>PREGUNTA: "¿Cómo harías el triage de un alerta de acceso SSH fallido masivo?"
+
+RESPUESTA ESTRUCTURADA
+Contexto:  "Primero necesito saber qué fuente genera el alerta y qué
+           consideramos 'masivo': ¿intentos desde una IP o desde varias?
+           ¿El sistema es expuesto a internet o interno?"
+
+Análisis:  "Reviso en el SIEM la cantidad de intentos por origen, por usuario
+           y por ventana de tiempo. Verifico si hubo algún ingreso exitoso
+           después de los fallidos y si el usuario tiene privilegios."
+
+Acción:    "Si es fuerza bruta desde una IP única: bloqueo en firewall y
+           agrego regla de rate-limiting. Si hubo ingreso exitoso: aíslo el
+           host, giro credenciales y verifico persistencia. Documento en el
+           ticket con evidencia y sugiero MFA si no está activo."
+
+Nota: esta estructura se repite en cualquier caso: preguntar, mirar datos,
+decidir, contener, documentar y mejorar.</code></pre>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las entrevistas tienen varias etapas</strong>: llamada con recursos humanos, entrevista técnica, entrevista con el equipo y a veces una prueba práctica o un caso escrito.</li>
+<li><strong>Se valora la honestidad técnica</strong>: decir "no lo trabajé a fondo, pero lo estudiaría de esta forma" puntúa más que inventar experiencia.</li>
+<li><strong>Los proyectos del curso son tu evidencia</strong>: cada proyecto del portafolio es una historia de defensa real que podés contar con el formato problema-decisión-resultado.</li>
+<li><strong>La actitud se evalúa igual que el conocimiento</strong>: pedir aclaraciones, mantener la calma y reconocer límites son comportamientos de equipo.</li>
+<li><strong>Se aprende en cada entrevista</strong>: anotar las preguntas que no supiste responder y estudiarlas convierte cada rechazo en un plan de estudio.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Anotá cinco preguntas que te intimiden y armá la estructura contexto-análisis-acción para cada una.</li>
+<li>Resolvé en voz alta el caso: "recibís un alerta de un usuario que descargó un ejecutable raro desde un correo".</li>
+<li>Prepará el recorrido de tres minutos de tu proyecto estrella del portafolio.</li>
+<li>Escribí tres preguntas para hacerle al entrevistador sobre el SOC o el equipo de seguridad.</li>
+<li>Armá tu respuesta a la pregunta de ética "encontraste una vulnerabilidad, ¿qué hacés?".</li>
+</ol>
+<p class="lesson-end">Con el Módulo 9 terminado estás listo para el trabajo práctico: los 7 proyectos del portafolio.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

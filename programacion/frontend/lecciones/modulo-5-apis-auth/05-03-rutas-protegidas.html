@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protección de rutas y estados de sesión - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 5 · Consumir APIs y autenticación</span>
+</header>
+<main class="lesson-content">
+  <h1>Protección de rutas y estados de sesión</h1>
+  <p class="lead">Autenticarse contra la API del backend es solo la mitad: ahora tienes que decidir qué rutas se ven sin sesión, cuáles no, y cómo mantener el estado del usuario cuando la página se recarga.</p>
+
+  <blockquote>Hay que distinguir dos responsabilidades. El frontend decide <strong>qué pantallas mostrar</strong> según si hay sesión, y el backend decide <strong>qué peticiones permitir</strong> según el token. Proteger rutas en el frontend es una decisión de experiencia de usuario; proteger endpoints en el backend es una decisión de seguridad. Nunca confundas ambas.</blockquote>
+
+  <h2>El estado de sesión con Context</h2>
+  <p>Un <code>AuthContext</code> guarda el usuario, las funciones de login y logout. Cualquier componente puede consumirlo sin pasar props por toda la aplicación.</p>
+  <pre><code>import { createContext, useContext, useState } from 'react';
+import { api } from './api';
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+
+  const login = async (email, password) =&gt; {
+    const res = await api.post('/auth/login', { email, password });
+    localStorage.setItem('token', res.data.token);
+    setUser(res.data.usuario);
+  };
+
+  const logout = () =&gt; {
+    localStorage.removeItem('token');
+    localStorage.removeItem('usuario');
+    setUser(null);
+  };
+
+  return (
+    &lt;AuthContext.Provider value={{ user, login, logout }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+export function useAuth() {
+  return useContext(AuthContext);
+}</code></pre>
+
+  <h3>¿Por qué Context y no pasar props?</h3>
+  <p>Si el usuario tuviera que viajar como prop desde el App hasta el botón "Salir" del header, tocarías decenas de componentes para un dato que casi todos necesitan. Context entrega el valor a cualquier descendiente sin ese cableado manual.</p>
+
+  <h2>Restaurar la sesión al recargar</h2>
+  <p>Al recargar, React pierde el estado y <code>user</code> vuelve a ser <code>null</code>. En el <code>AuthProvider</code> restauramos la sesión desde <code>localStorage</code> antes de decidir a qué ruta va el usuario.</p>
+  <pre><code>const [loading, setLoading] = useState(true);
+
+useEffect(() =&gt; {
+  const token = localStorage.getItem('token');
+  const guardado = localStorage.getItem('usuario');
+  if (token &amp;&amp; guardado) {
+    setUser(JSON.parse(guardado));
+  }
+  setLoading(false);
+}, []);</code></pre>
+
+  <h3>Verificar el token contra el backend</h3>
+  <p>El dato de localStorage puede estar obsoleto (el token expiró mientras la pestaña estaba cerrada). La forma robusta es comprobar contra un endpoint protegido como <code>GET /api/pedidos</code>: si responde 401, cerramos sesión.</p>
+  <pre><code>api.get('/pedidos')
+  .then((res) =&gt; setUser((u) =&gt; u ?? res.data.usuario))
+  .catch((err) =&gt; {
+    if (err.response?.status === 401) logout();
+  });</code></pre>
+
+  <h2>El componente RequireAuth</h2>
+  <p>Un componente envoltorio revisa si hay sesión y redirige al login con React Router cuando no la hay. También guarda la ruta de origen para volver después de autenticarse.</p>
+  <pre><code>import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+
+export function RequireAuth({ children }) {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) return &lt;p&gt;Cargando sesión...&lt;/p&gt;;
+  if (!user) return &lt;Navigate to="/login" state={{ from: location }} replace /&gt;;
+  return children;
+}</code></pre>
+
+  <h3>El estado loading evita el parpadeo</h3>
+  <p>Mientras restauramos la sesión mostramos un spinner. Si no lo hiciéramos, un usuario con sesión sería mandado al login por un instante y luego redirigido de vuelta: un parpadeo feo y una mala experiencia.</p>
+
+  <h2>Rutas públicas vs privadas</h2>
+  <p>Con React Router envuelves las rutas protegidas con <code>RequireAuth</code>. Las públicas (login, registro, inicio) quedan fuera.</p>
+  <table>
+    <thead>
+      <tr><th>Tipo de ruta</th><th>Ejemplos</th><th>Acceso</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Públicas</td><td>/login, /registro, / (inicio)</td><td>Cualquier visitante</td></tr>
+      <tr><td>Privadas</td><td>/dashboard, /perfil, /pedidos</td><td>Solo con sesión activa</td></tr>
+    </tbody>
+  </table>
+  <pre><code>&lt;Routes&gt;
+  &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+  &lt;Route path="/registro" element={&lt;Registro /&gt;} /&gt;
+  &lt;Route path="/" element={&lt;Inicio /&gt;} /&gt;
+  &lt;Route element={&lt;RequireAuth /&gt;}&gt;
+    &lt;Route path="/pedidos" element={&lt;Pedidos /&gt;} /&gt;
+    &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+
+  <h3>Redirigir de vuelta a la ruta de origen</h3>
+  <p>En el componente Login, después de autenticarse, lees la ruta que RequireAuth guardó en <code>location.state.from</code>:</p>
+  <pre><code>const from = location.state?.from?.pathname ?? '/dashboard';
+navigate(from, { replace: true });</code></pre>
+
+  <h2>El patrón layout protegido con Outlet</h2>
+  <p>Si varias rutas comparten la misma estructura (sidebar, header), usa un componente layout que a la vez verifique la sesión y pinte los elementos comunes con <code>Outlet</code>.</p>
+  <pre><code>import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from './AuthContext';
+
+export function ProtectedLayout() {
+  const { user, loading } = useAuth();
+  if (loading) return &lt;p&gt;Cargando sesión...&lt;/p&gt;;
+  if (!user) return &lt;Navigate to="/login" replace /&gt;;
+  return (
+    &lt;div className="app-shell"&gt;
+      &lt;Sidebar /&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+  <h2>Ejemplo completo: sesión de punta a punta</h2>
+  <p>Juntamos todo en el <code>App</code>: el proveedor envuelve el router y las rutas privadas se protegen con <code>RequireAuth</code>.</p>
+  <pre><code>import { AuthProvider } from './AuthContext';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { RequireAuth } from './RequireAuth';
+import { Login } from './Login';
+import { Dashboard } from './Dashboard';
+import { Pedidos } from './Pedidos';
+
+export default function App() {
+  return (
+    &lt;AuthProvider&gt;
+      &lt;BrowserRouter&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+          &lt;Route path="/" element={&lt;Inicio /&gt;} /&gt;
+          &lt;Route element={&lt;RequireAuth /&gt;}&gt;
+            &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+            &lt;Route path="/pedidos" element={&lt;Pedidos /&gt;} /&gt;
+          &lt;/Route&gt;
+        &lt;/Routes&gt;
+      &lt;/BrowserRouter&gt;
+    &lt;/AuthProvider&gt;
+  );
+}</code></pre>
+  <p>Con esto, un visitante anónimo que entre a <code>/dashboard</code> es enviado al login; al autenticarse, vuelve a <code>/dashboard</code>; y al recargar la página, la sesión se restaura sin pasar por el login.</p>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> La protección de rutas en el frontend solo mejora la experiencia. La seguridad real vive en el backend: verifica siempre el token en cada endpoint protegido, porque cualquier persona puede editar el JavaScript de tu app.</div>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> <strong>Proteger rutas solo en el frontend y creer que tu app es segura.</strong> Redirigir al login no impide que alguien abra las DevTools, copie la URL de la API y llame a <code>GET /api/pedidos</code> directamente con cualquier token. <strong>Corrección:</strong> el backend debe validar el token en cada endpoint protegido y responder 401 si falta o expiró. El frontend solo decide qué mostrar; nunca decide qué está permitido.</div>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En los proyectos de producción verás casi siempre el mismo trío: un <code>AuthContext</code> que expone usuario y acciones, un <code>RequireAuth</code> (o su equivalente) que protege rutas, y un layout protegido que pinta la navegación común. Cuando hay roles (admin, cliente, editor), la protección se complica: además de <code>user</code> se comprueba <code>user.rol</code> en un componente <code>RequireRole</code>. En aplicaciones con Next.js o Remix, esta verificación se hace también en el servidor durante el renderizado. Y no está de más escribir tests que comprueben las cuatro situaciones: sin sesión, con sesión, sesión expirada y sesión recargada.</p>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un <code>AuthProvider</code> con <code>login</code>, <code>logout</code> y estado <code>user</code> usando la clave <code>token</code> de la API.</li>
+    <li>Protege la ruta <code>/dashboard</code> con un componente <code>RequireAuth</code>.</li>
+    <li>Recarga la página con sesión abierta y verifica que el usuario vuelve al dashboard sin pasar por el login.</li>
+  </ol>
+  <p>Con esto tu app distingue contenido público de contenido privado y sobrevive a las recargas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logging y monitoreo - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Logging y monitoreo</h1>
+<p class="lead">Cuando tu API funciona en tu laptop, cualquier error aparece en pantalla. En producción no hay pantalla: la aplicación corre en un servidor remoto y necesitas que cuente su historia. Los logs y el monitoreo son los ojos y oídos de tu sistema, y la primera herramienta que un equipo revisa cuando algo falla.</p>
+
+<h2>Por qué los logs importan en producción</h2>
+<ul>
+<li>Para saber <strong>qué pasó</strong> cuando un usuario reporta un problema.</li>
+<li>Para detectar <strong>tendencias</strong>: ¿suben los errores 500? ¿alguien está abusando de un endpoint?</li>
+<li>Para auditar acciones: quién hizo qué y cuándo.</li>
+<li>Para depurar en un entorno donde no puedes abrir el inspector.</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — Un log es un registro cronológico de eventos de tu aplicación (peticiones, errores, avisos) que queda persistido para revisarse después.
+</blockquote>
+
+<h2>console.log vs librerías (pino / winston)</h2>
+<p><code>console.log</code> funciona para aprender, pero en producción se queda corto:</p>
+<table>
+<tr><th>Problema</th><th>console.log</th><th>pino / winston</th></tr>
+<tr><td>Niveles de severidad</td><td>No distingue info/warn/error</td><td>Niveles estándar y configurables</td></tr>
+<tr><td>Formato</td><td>Solo texto en consola</td><td>JSON estructurado listo para herramientas</td></tr>
+<tr><td>Desempeño</td><td>Ralentiza en picos de tráfico</td><td>Muy optimizado</td></tr>
+<tr><td>Filtrado por entorno</td><td>No</td><td>Muestra más nivel en dev, menos en prod</td></tr>
+<tr><td>Transportes</td><td>Consola o nada</td><td>Consola, archivos, servicios externos</td></tr>
+</table>
+<p>Instalación de pino (el más rápido y popular en Node moderno):</p>
+<pre><code>npm install pino
+npm install pino-pretty   # logs legibles en desarrollo</code></pre>
+
+<h2>Niveles de log</h2>
+<p>Los niveles van de menos a más severo, y suelen filtrarse: en desarrollo ves todo, en producción solo desde <code>info</code> hacia arriba.</p>
+<table>
+<tr><th>Nivel</th><th>Cuándo se usa</th><th>Ejemplo</th></tr>
+<tr><td><code>trace</code> / <code>debug</code></td><td>Detalles finos para depurar en desarrollo</td><td>Variables intermedias, consultas individuales</td></tr>
+<tr><td><code>info</code></td><td>Eventos normales del sistema</td><td>Servidor iniciado, usuario registrado</td></tr>
+<tr><td><code>warn</code></td><td>Situaciones anómalas que no rompen nada</td><td>Login fallido, rate limit alcanzado</td></tr>
+<tr><td><code>error</code></td><td>Fallos que requieren atención</td><td>BD caída, error no controlado en un endpoint</td></tr>
+<tr><td><code>fatal</code></td><td>El proceso no puede continuar</td><td>No se pudo leer una variable de entorno crítica</td></tr>
+</table>
+
+<h2>Configuración básica de pino</h2>
+<pre><code>// logger.js
+import pino from "pino";
+
+const logger = pino({
+  level: process.env.LOG_LEVEL || "info", // info en prod, debug en dev
+  // En desarrollo, formato legible para humanos
+  transport:
+    process.env.NODE_ENV === "development"
+      ? { target: "pino-pretty", options: { colorize: true } }
+      : undefined, // en producción: JSON puro
+});
+
+export default logger;</code></pre>
+<p>Uso:</p>
+<pre><code>import logger from "./logger.js";
+
+logger.info("Servidor iniciado en el puerto 3000");
+logger.warn("Intento de login fallido para el email anonimo@correo.com");
+logger.error({ err }, "Error al conectar con la base de datos");</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En producción usa el formato JSON: herramientas como Datadog, Grafana Loki o Amazon CloudWatch lo leen y filtran automáticamente. Los logs "bonitos" con colores solo sirven en tu terminal de desarrollo.
+</div>
+
+<h2>Request logging con middleware</h2>
+<p>Registrar cada petición con su método, ruta, status y duración es el log más útil de todos:</p>
+<pre><code>// middlewares/requestLogger.js
+import logger from "../logger.js";
+
+export function requestLogger(req, res, next) {
+  const inicio = Date.now();
+
+  // Logueamos cuando la respuesta termina de enviarse
+  res.on("finish", () =&gt; {
+    const duracionMs = Date.now() - inicio;
+    logger.info({
+      method: req.method,
+      url: req.originalUrl,
+      status: res.statusCode,
+      durationMs: duracionMs,
+      ip: req.ip,
+      userAgent: req.get("user-agent"),
+    });
+  });
+
+  next();
+}</code></pre>
+<p>Salida en producción (JSON):</p>
+<pre><code>{"level":30,"time":1734550123456,"method":"GET","url":"/api/usuarios?page=1","status":200,"durationMs":42,"ip":"190.12.3.4"}</code></pre>
+<p>Regístralo en la app, antes de las rutas:</p>
+<pre><code>app.use(express.json());
+app.use(requestLogger); // se aplica a todas las peticiones
+app.use("/api/usuarios", rutasUsuarios);</code></pre>
+
+<h2>No loguear datos sensibles</h2>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Jamás loguees contraseñas, tokens, cookies de sesión, números de tarjeta o bodies completos que puedan contener datos personales. Un log con una contraseña en texto plano es una fuga de seguridad. Si necesitas rastrear un usuario, usa su id, no sus credenciales.
+</div>
+<p>Regla práctica: <strong>loguea la huella, no el contenido</strong>.</p>
+<pre><code>// MAL: filtra el body completo, que puede contener la contraseña
+logger.info({ body: req.body }, "Creando usuario");
+
+// BIEN: solo datos no sensibles y útiles
+logger.info({ userId: nuevoUsuario.id, email: nuevoUsuario.email }, "Usuario creado");</code></pre>
+
+<h2>Salud del servidor: endpoint /health</h2>
+<p>Un endpoint <code>/health</code> (o <code>/healthz</code>) indica si la app está viva y sus dependencias disponibles. Lo usan los orquestadores (Docker, Kubernetes) y los monitores de uptime para decidir si reiniciar un contenedor.</p>
+<pre><code>// routes/health.js
+import { Router } from "express";
+import { PrismaClient } from "@prisma/client";
+
+const router = Router();
+const prisma = new PrismaClient();
+
+router.get("/health", async (req, res) =&gt; {
+  try {
+    // Verifica que la BD responde de verdad
+    await prisma.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: "ok", uptime: process.uptime(), timestamp: new Date().toISOString() });
+  } catch (error) {
+    // Si la BD no responde, la app no está sana aunque el proceso viva
+    res.status(503).json({ status: "degradado", uptime: process.uptime() });
+  }
+});</code></pre>
+
+<h2>Métricas básicas</h2>
+<ul>
+<li><strong>Uptime</strong>: cuánto lleva el proceso corriendo (<code>process.uptime()</code>).</li>
+<li><strong>Tiempo de respuesta</strong>: promedio y percentiles (p50, p95, p99) por endpoint.</li>
+<li><strong>Errores por status</strong>: cuántos 4xx y 5xx por minuto.</li>
+<li><strong>RPM (requests per minute)</strong>: carga del sistema.</li>
+<li><strong>Uso de memoria y CPU</strong> del proceso Node.</li>
+</ul>
+<p>Con Express y pino puedes acumular estas métricas en memoria y exponerlas:</p>
+<pre><code>// metricas.js (contador simple)
+export const metricas = {
+  peticiones: 0,
+  errores5xx: 0,
+  tiempos: [], // últimos tiempos de respuesta
+};
+
+// En el middleware de request logging:
+res.on("finish", () =&gt; {
+  metricas.peticiones++;
+  if (res.statusCode &gt;= 500) metricas.errores5xx++;
+  metricas.tiempos.push(Date.now() - inicio);
+  if (metricas.tiempos.length &gt; 1000) metricas.tiempos.shift();
+});
+
+// Endpoint /metrics (para consumo interno)
+router.get("/metrics", (req, res) =&gt; {
+  const suma = metricas.tiempos.reduce((a, b) =&gt; a + b, 0);
+  res.json({
+    peticiones: metricas.peticiones,
+    errores5xx: metricas.errores5xx,
+    promedioRespuestaMs: metricas.tiempos.length ? Math.round(suma / metricas.tiempos.length) : 0,
+    uptime: process.uptime(),
+  });
+});</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+En un trabajo real no escribes las métricas a mano: se usa Prometheus (que expone métricas en un formato estándar) + Grafana para los dashboards. Lo importante aquí es que entiendas qué se mide y por qué.
+</div>
+
+<h2>Herramientas de monitoreo (explicación)</h2>
+<ul>
+<li><strong>Uptime monitors</strong> (UptimeRobot, Pingdom): hacen ping cada minuto a tu <code>/health</code> y te avisan por correo o Slack si cae.</li>
+<li><strong>Sentry</strong>: captura cada error no controlado en producción con stack trace, contexto y la ruta donde ocurrió. El cliente ve un 500 genérico; tú ves el error real.</li>
+<li><strong>Grafana</strong>: dashboards visuales con tus métricas (CPU, latencia, errores).</li>
+<li><strong>Prometheus</strong>: recolecta las métricas de tus servicios en un formato estándar.</li>
+<li><strong>Centralizadores de logs</strong> (Loki, Datadog, CloudWatch): reciben todos los logs en JSON y permiten buscar por texto, rango de tiempo y nivel.</li>
+</ul>
+<p>Flujo real: la app emite logs JSON y métricas -> Prometheus las recolecta -> Grafana las grafica -> Sentry captura los errores -> un alerta en Slack avisa cuando la tasa de 5xx sube.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Los logs son JSON y centralizados, no "impresiones" sueltas en la consola.</li>
+<li>Hay un endpoint <code>/health</code> y, a menudo, <code>/metrics</code> para Prometheus.</li>
+<li>Los errores no controlados llegan a Sentry con su stack completo.</li>
+<li>Se definen umbrales y alertas: p. ej. "alerta si el p95 de respuesta supera 500 ms durante 5 minutos".</li>
+<li>La información sensible se enmascara o excluye de los logs por política del equipo.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Loguear demasiado</strong>: miles de logs de debug por segundo saturan el almacenamiento y ocultan lo importante.</li>
+<li><strong>Loguear contraseñas o tokens</strong>: fuga de seguridad directa.</li>
+<li><strong>Depender de console.log</strong>: en un servidor sin terminal no ves nada y no hay niveles ni formato.</li>
+<li><strong>No tener /health</strong>: la plataforma no puede saber si tu servicio está sano para reiniciarlo.</li>
+<li><strong>Olvidar loguear el error original</strong>: si solo logueas "algo falló", nadie puede diagnosticar.</li>
+<li><strong>Exponer /metrics sin protección</strong>: cualquiera podría ver tu carga interna; restringe su acceso.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala <code>pino</code> y <code>pino-pretty</code> en tu proyecto y crea <code>logger.js</code> con nivel por variable de entorno.</li>
+<li>Crea el middleware <code>requestLogger</code> que registre método, url, status y duración en cada petición.</li>
+<li>Usa <code>logger.info</code>, <code>logger.warn</code> y <code>logger.error</code> en distintas partes de tu API y observa los niveles en la consola.</li>
+<li>Crea el endpoint <code>GET /health</code> que verifique la base de datos y responda <code>status: "ok"</code> con uptime.</li>
+<li>Lanza tu API, haz varias peticiones con Postman e incluye una ruta que genere un error 500; revisa que el log muestre cada petición con su status.</li>
+<li>Reflexiona: ¿qué dos campos sensibles nunca deberías loguear? Escríbelo como comentario en tu middleware.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebSockets y tiempo real - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>WebSockets y tiempo real</h1>
+<p class="lead">Con HTTP, el servidor nunca puede hablarle primero al cliente: siempre responde a una petición. Pero un chat, una notificación o un tablero en vivo necesitan lo contrario: que el servidor avise cuando algo pasa. Para eso existen los WebSockets, y en esta lección vas a construir tu primer canal de tiempo real con socket.io.</p>
+
+<h2>El límite de HTTP: solo petición-respuesta</h2>
+<p>HTTP funciona como una conversación con turnos estrictos: el cliente pregunta, el servidor responde, y el cliente tiene que volver a preguntar si quiere saber más. El servidor jamás inicia la conversación.</p>
+<blockquote>
+  <p><strong>Polling</strong> es la técnica de preguntar repetidamente ("¿hay algo nuevo?") cada X segundos, porque HTTP no tiene forma de avisarte cuando hay novedades.</p>
+</blockquote>
+<pre><code>// Polling: el cliente pregunta cada 5 segundos
+setInterval(async () =&gt; {
+  const res = await fetch("/api/mensajes/nuevos");
+  const nuevos = await res.json();
+  if (nuevos.length) actualizarChat(nuevos);
+}, 5000);</code></pre>
+<p>Problemas del polling:</p>
+<ul>
+  <li>El servidor recibe miles de peticiones inútiles ("¿hay algo?" "no").</li>
+  <li>La información llega tarde (hasta 5 segundos de retraso).</li>
+  <li>En horas pico, la cantidad de requests se dispara y cuesta dinero.</li>
+</ul>
+
+<h2>Qué son los WebSockets</h2>
+<p>Un <strong>WebSocket</strong> es un canal de comunicación bidireccional y permanente entre el cliente y el servidor. Una vez abierta la conexión, ambos lados pueden enviar mensajes en cualquier momento, sin tener que pedir permiso.</p>
+<blockquote>
+  <p><strong>WebSocket</strong> es un protocolo de comunicación que establece un canal full-duplex sobre una única conexión TCP, permitiendo que cliente y servidor intercambien mensajes en ambas direcciones en tiempo real.</p>
+</blockquote>
+<p>El flujo de vida:</p>
+<ol>
+  <li>El cliente inicia una conexión (una petición HTTP con cabeceras especiales).</li>
+  <li>El servidor acepta y el protocolo "sube de nivel" (handshake).</li>
+  <li>Desde ese momento, ambas partes envían y reciben mensajes libremente.</li>
+  <li>La conexión se mantiene abierta hasta que alguien la cierra.</li>
+</ol>
+
+<h2>socket.io: WebSockets con superpoderes</h2>
+<p><strong>Socket.io</strong> es la librería más usada en Node para tiempo real. Usa WebSockets cuando puede y cae a mecanismos de respaldo si la red no lo permite. Incluye salas, eventos, reconexión automática y sincronización con el cliente (socket.io-client).</p>
+<pre><code>npm install socket.io</code></pre>
+<pre><code>// server.js
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: {
+    origin: process.env.CLIENT_ORIGIN || "http://localhost:5173"
+  }
+});
+
+io.on("connection", (socket) =&gt; {
+  console.log("Cliente conectado:", socket.id);
+
+  socket.on("disconnect", () =&gt; {
+    console.log("Cliente desconectado:", socket.id);
+  });
+});
+
+server.listen(process.env.PORT || 3000, () =&gt; {
+  console.log("Servidor con WebSockets en línea");
+});</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> A diferencia de <code>app.listen()</code>, aquí el servidor HTTP real es <code>server</code> (con Socket.io montado encima) y Express queda como su capa de REST. Puedes tener rutas HTTP y eventos WebSocket en el mismo puerto.</div>
+
+<h2>Eventos: on y emit</h2>
+<p>Toda la comunicación se basa en <strong>eventos</strong>: un nombre y un payload (datos). Emites (<code>emit</code>) para enviar y escuchas (<code>on</code>) para recibir.</p>
+<pre><code>// SERVIDOR: servidor.js (emit y on)
+io.on("connection", (socket) =&gt; {
+  // El cliente emite "chat:message" y nosotros lo escuchamos
+  socket.on("chat:message", (mensaje) =&gt; {
+    console.log("Nuevo mensaje:", mensaje);
+
+    // Reenviamos a TODOS los clientes conectados
+    io.emit("chat:nuevoMensaje", {
+      usuario: mensaje.usuario,
+      texto: mensaje.texto,
+      fecha: new Date().toISOString()
+    });
+  });
+});</code></pre>
+<pre><code>// CLIENTE (en el navegador con socket.io-client)
+// npm install socket.io-client
+import { io } from "socket.io-client";
+
+const socket = io("https://tu-api.com");
+
+// Enviamos un mensaje al servidor
+socket.emit("chat:message", {
+  usuario: "Ana",
+  texto: "Hola a todos"
+});
+
+// Escuchamos cuando llegan mensajes de otros
+socket.on("chat:nuevoMensaje", (msg) =&gt; {
+  agregarMensajeAlChat(msg);
+});</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los nombres de eventos son simples strings: no hay validación automática. Define un esquema de nombres consistente (como <code>recurso:accion</code>) para que el equipo no se pierda. Y nunca confíes en los datos del cliente sin validarlos en el servidor.</div>
+
+<h2>Salas (rooms): comunicación por grupos</h2>
+<p>No siempre quieres mandar el evento a todos. Las <strong>salas</strong> permiten agrupar sockets y emitir solo al grupo.</p>
+<pre><code>// Un cliente entra a la sala de su chat de compra
+socket.join(`sala:pedido:${pedidoId}`);
+
+// Otra parte del sistema emite SOLO a esa sala
+io.to(`sala:pedido:${pedidoId}`).emit("pedido:estado", {
+  pedidoId,
+  estado: "en camino"
+});
+
+// Salir de la sala cuando ya no aplica
+socket.leave(`sala:pedido:${pedidoId}`);</code></pre>
+<pre><code>// También puedes emitir a un socket específico
+io.to(socketIdDestino).emit("notificacion", {
+  tipo: "mensaje",
+  texto: "Tienes un mensaje nuevo"
+});</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Patrón muy común en producción: cuando un job termina (por ejemplo, el PDF está listo en BullMQ), el worker usa el <code>io</code> para emitir a la sala del usuario que lo pidió. Así el frontend se entera al instante sin tener que preguntar.</div>
+
+<h2>Ejemplos reales</h2>
+<h3>1. Chat en vivo</h3>
+<pre><code>// server.js
+socket.on("chat:message", async (mensaje) =&gt; {
+  // 1. Validamos y guardamos en BD (fuente de verdad)
+  const guardado = await guardarMensaje(mensaje);
+
+  // 2. Propagamos a todos
+  io.emit("chat:nuevoMensaje", guardado);
+});</code></pre>
+<h3>2. Notificaciones al usuario</h3>
+<pre><code>// Cuando se crea una notificación en BD (desde cualquier parte)
+async function notificar(usuarioId, contenido) {
+  // Guardamos para que sobreviva a la desconexión
+  await crearNotificacionEnBd(usuarioId, contenido);
+
+  // Y si el usuario está conectado, se lo decimos ya
+  const socketId = conexiones.get(usuarioId); // mapa id-usuario -gt; socketId
+  if (socketId) {
+    io.to(socketId).emit("notificacion", contenido);
+  }
+}</code></pre>
+<h3>3. Tablero en vivo (estadísticas)</h3>
+<pre><code>// Emitimos métricas cada 5 segundos a quienes estén en la sala "dashboard"
+setInterval(async () =&gt; {
+  const stats = await obtenerEstadisticas();
+  io.to("dashboard").emit("stats:update", stats);
+}, 5000);</code></pre>
+
+<h2>Manejo de desconexiones y reconexión</h2>
+<p>Las redes no son fiables: el usuario cierra la pestaña, cambia de WiFi, la conexión se cae. Tu código debe estar preparado:</p>
+<ul>
+  <li>Escuchar <code>disconnect</code> para liberar recursos y sacar al usuario de sus salas.</li>
+  <li>Reconectar automáticamente del lado del cliente (socket.io lo hace por defecto).</li>
+  <li>No asumir que el socket sigue vivo: guarda los mensajes en BD, no solo en memoria.</li>
+</ul>
+<pre><code>// server.js
+const conexiones = new Map(); // userId -gt; socketId
+
+io.on("connection", (socket) =&gt; {
+  socket.on("auth:identificar", (userId) =&gt; {
+    conexiones.set(userId, socket.id);
+    socket.join(`usuario:${userId}`);
+  });
+
+  socket.on("disconnect", () =&gt; {
+    for (const [userId, socketId] of conexiones) {
+      if (socketId === socket.id) {
+        conexiones.delete(userId);
+        console.log(`Usuario ${userId} desconectado`);
+      }
+    }
+  });
+});</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca envíes datos sensibles a un socket sin verificar que pertenece al usuario correcto. Un socket no es un usuario: hay que asociar la identidad (con un token JWT, por ejemplo) antes de emitirle notificaciones o datos privados.</div>
+
+<h2>Cuándo usar WebSockets vs polling vs HTTP</h2>
+<table>
+  <tr>
+    <th>Situación</th>
+    <th>Mejor opción</th>
+    <th>Por qué</th>
+  </tr>
+  <tr>
+    <td>Chat, notificaciones, tablero en vivo</td>
+    <td>WebSockets</td>
+    <td>El servidor necesita avisar al instante</td>
+  </tr>
+  <tr>
+    <td>Datos que cambian poco (estado cada 30 s)</td>
+    <td>Polling (o WebSocket simple)</td>
+    <td>Simple, suficiente, menos infraestructura</td>
+  </tr>
+  <tr>
+    <td>Consultas puntuales (perfil, login)</td>
+    <td>HTTP normal</td>
+    <td>Es una petición-respuesta clásica</td>
+  </tr>
+  <tr>
+    <td>Subida/descarga de archivos</td>
+    <td>HTTP</td>
+    <td>WebSockets no añaden nada útil aquí</td>
+  </tr>
+</table>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los WebSockets mantienen una conexión abierta por usuario: memoria en el servidor, balanceadores que deben soportar conexiones largas y, en muchas PaaS, límites de conexiones. No los uses para todo solo porque "son modernos": usa la herramienta correcta para cada caso.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Instala <code>socket.io</code> y crea un servidor HTTP con Socket.io en el puerto de tu configuración.</li>
+  <li>Crea un evento <code>chat:message</code> que reenvíe el mensaje a todos con <code>io.emit</code>.</li>
+  <li>Conecta un cliente (puedes usar la consola del navegador con socket.io-client) y verifica el envío.</li>
+  <li>Agrega salas: los mensajes de un chat de compra van solo a la sala <code>sala:pedido:&lt;id&gt;</code>.</li>
+  <li>Implementa la identificación por usuario y emite notificaciones solo al socket de ese usuario.</li>
+  <li>Maneja <code>disconnect</code> y verifica en consola que la conexión se cierra correctamente.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

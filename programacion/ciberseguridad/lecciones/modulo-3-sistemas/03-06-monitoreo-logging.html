@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoreo y logging - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Monitoreo y logging</h1>
+<p class="lead">La seguridad no se puede defender a ciegas: sin registros de eventos, un incidente se descubre meses después, cuando el daño ya está hecho y la evidencia se perdió. El monitoreo y el logging son la base de cualquier blue team: qué se registra, dónde se guarda, cuánto tiempo se conserva, quién puede modificarlo y cómo se correlaciona para detectar. En esta lección vas a aprender a montar un pipeline de logs completo, desde la generación de eventos en el sistema hasta su llegada a un SIEM.</p>
+
+<blockquote>
+Un atacante no se puede detectar si lo que hizo no quedó registrado, o si el registro fue sobrescrito por él mismo. El logging es la memoria de la organización: si la memoria no existe, no se pueden reconstruir los hechos, y sin reconstrucción no hay respuesta a incidentes ni hay aprendizaje. La gran mayoría de los incidentes no se detectan por "suerte": se detectan porque alguien miró los logs correctos en el momento correcto. Tu trabajo es asegurarte de que esos logs existan.
+</blockquote>
+
+<h2>Qué registrar y por qué</h2>
+<p>No se registra todo por igual: se registra lo que tiene valor para reconstruir un incidente. La lista mínima de un host incluye inicios de sesión (exitosos y fallidos), cambios de permisos, instalación de software, modificaciones de archivos críticos, conexiones de red y ejecución de comandos privilegiados. En la red, se registran los flujos y las alertas de los sensores. La consigna es simple: si no está registrado, no existe.</p>
+<table>
+<thead>
+<tr><th>Fuente</th><th>Eventos clave</th><th>Por qué importan</th></tr>
+</thead>
+<tbody>
+<tr><td>Sistema Linux</td><td>Autenticación, sudo, cron</td><td>Reconstruir quién hizo qué y cuándo</td></tr>
+<tr><td>Sistema Windows</td><td>Logon, creación de procesos, Sysmon</td><td>Detección de ejecución y movimiento lateral</td></tr>
+<tr><td>Firewall/IDS</td><td>Conexiones bloqueadas, alertas</td><td>Ver intentos de ataque desde la red</td></tr>
+<tr><td>Aplicaciones</td><td>Errores de autenticación, accesos</td><td>Detectar abuso de la aplicación</td></tr>
+</tbody>
+</table>
+<p>El criterio para decidir si un evento se registra es: ¿este evento nos ayudaría a detectar o a reconstruir un incidente? Si la respuesta es sí, se registra con la mayor cantidad de contexto posible: timestamp, usuario, origen, resultado. La hora unificada (NTP) entre todos los sistemas es un requisito: logs con horas distintas vuelven imposible correlacionar.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Definí primero tus casos de uso de detección (los tres más importantes de tu organización) y configurá el logging al revés: desde esos casos hacia atrás, qué eventos necesitás para detectarlos. Empezá chico y con calidad. Un log de más solo por "por si acaso" cuesta plata, llena discos y termina ocultando lo importante.
+</div>
+
+<h3>Syslog y systemd-journald en Linux</h3>
+<p>En Linux, los eventos del sistema se capturan con syslog (tradicional) o con systemd-journald (el registro binario de systemd, que además guarda el output de los servicios). Ambos se pueden enviar de forma remota a un servidor central de logs: la centralización es lo que permite ver los eventos de mil servidores en un solo lugar, cosa imprescindible cuando hay que reconstruir un movimiento lateral.</p>
+
+<h2>Centralización: la arquitectura del pipeline</h2>
+<p>Los logs locales tienen tres problemas: se llenan, los borra el atacante y no permiten correlación. La centralización resuelve los tres: los hosts envían sus eventos a un servidor central (o a un sistema de ingesta como Elastic, Loki, Splunk), donde se almacenan, indexan y consultan. La red de envío se separa de la de datos, y el servidor central se protege como un activo crítico: si el atacante puede borrar los logs centralizados, borra la evidencia de todo el ataque.</p>
+<pre><code># rsyslog: reenviar eventos del host a un servidor central
+# /etc/rsyslog.d/50-forward.conf
+*.* @10.0.1.10:514        # envio por UDP (rapido, no confiable)
+# *.* @@10.0.1.10:514     # TCP: confiable, recomendado para auditoria
+# Restricciones: evitar el envio de mensajes duplicados
+$ActionQueueFileName fwdRule1
+$ActionQueueSaveOnShutdown on</code></pre>
+<p>La elección entre TCP y UDP para reenviar logs es de diseño: UDP es rápido pero puede perder mensajes si el receptor satura, algo inaceptable para auditoría; TCP garantiza entrega pero puede bloquearse si el destino cae. La práctica común es TCP con cola local en disco, para que el host acumule eventos si el destino está caído y los envíe cuando vuelva.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El anti-patrón clásico del logging es registrar todo sin importar el valor ("logs gigantes que nadie consulta") o, al revés, registrar tan poco que un incidente no deja rastro. La corrección es pensar en términos de caso de uso: definir primero qué ataques querés detectar y qué reconstrucciones necesitás, y recién después configurar qué se registra. Los logs se generan, se retienen y se rotan según su valor probado, no según "por las dudas".
+</div>
+
+<h2>Rotación, retención y protección de los logs</h2>
+<p>Los logs crecen sin parar, y sin rotación llenan el disco y dejan de registrarse. La rotación define cuándo se corta un archivo de log y cuántas generaciones se guardan; la retención define cuánto tiempo se conserva en total, a menudo exigido por normativas (6 meses, 12 meses según el marco). Y lo más importante: los logs se escriben en modo anexar, con permisos restrictivos, para que ni un usuario normal ni un proceso comprometido puedan alterar lo ya registrado.</p>
+<pre><code># logrotate: rotar los logs del sistema diariamente y comprimirlos
+# /etc/logrotate.d/security
+/var/log/secure /var/log/auth.log {
+    daily
+    rotate 30
+    compress
+    missingok
+    notifempty
+    create 0600 root root
+}
+# Journal: conservar un año y limitar tamaño
+# /etc/systemd/journald.conf
+Storage=persistent
+SystemMaxUse=2G
+MaxRetentionSec=1year</code></pre>
+<p>La protección de la cadena de custodia es un tema de forensia, no solo de operación: los logs que van a servir de evidencia no se pueden modificar ni después del incidente. Por eso la práctica moderna es el envío inmediato y en tiempo real al servidor central, y en sistemas críticos el uso de registros inmutables o con hash encadenado (como el tamper-evident logging) que detectan cualquier modificación.</p>
+
+<h3>Firmar los logs: detectar manipulación</h3>
+<p>Un atacante sofisticado intenta borrar los rastros de su actividad. Si cada bloque de log lleva un hash que depende del bloque anterior (una cadena), modificar o quitar un bloque rompe la cadena y deja una anomalía detectable. Esta técnica, usada en soluciones de "append-only" y registros distribuidos, convierte la pregunta "¿borraron algo?" en una respuesta comprobable con una verificación matemática.</p>
+<table>
+<thead>
+<tr><th>Propiedad del log</th><th>Qué garantiza</th><th>Cómo se logra</th></tr>
+</thead>
+<tbody>
+<tr><td>Completitud</td><td>Ningún evento se pierde</td><td>Envío TCP con cola en disco</td></tr>
+<tr><td>Integridad</td><td>Nada se modificó</td><td>Hash encadenado o firma digital</td></tr>
+<tr><td>Inmutabilidad</td><td>Nada se puede borrar</td><td>Escritura append-only, respaldo inmutable</td></tr>
+<tr><td>Centralización</td><td>El atacante no los toca</td><td>Servidor de logs en red separada</td></tr>
+</tbody>
+</table>
+<p>Esas cuatro propiedades son las que definen si un registro sirve como evidencia. En un incidente, un log modificable o borrable no prueba nada; un log con las cuatro propiedades, en cambio, se sostiene frente a un auditor o un tribunal.</p>
+
+<h2>Del log a la detección: reglas y SIEM</h2>
+<p>El log que nadie mira es solo un costo. La centralización habilita la detección: se definen reglas que buscan patrones de ataque en los eventos agregados, como cinco fallos de login seguidos, ejecución de comandos sospechosos o conexiones hacia IP conocidas por maliciosas. Las reglas generan alertas, y las alertas se convierten en tickets para el analista. Este es el corazón del trabajo del blue team que vas a profundizar en el módulo 5.</p>
+<pre><code># Ejemplo de regla de detección (pseudocódigo de un SIEM)
+rule:
+  name: "Multiples fallos de autenticacion"
+  when: 5 o mas eventos de login fallido
+  filtro: usuario diferente por origen en 5 minutos
+  accion: alerta de severidad media
+rule:
+  name: "Ejecucion de shell inversa"
+  when: proceso lanza conexion saliente
+  filtro: binario inusual y puerto no estandar
+  accion: alerta de severidad alta</code></pre>
+<p>Las reglas se afinan constantemente: una alerta que se dispara siempre es ruido (falso positivo) y hay que ajustarla, mientras que una que no se dispara nunca puede estar dejando pasar ataques reales. El balance entre detección y ruido es el oficio del analista de seguridad.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón más grave es que el servidor central de logs esté en la misma red y con las mismas credenciales que los sistemas monitoreados: si el atacante entra a un host y el servidor de logs comparte el mismo dominio de administración, borra todo. La corrección: el servidor de logs se aisla en su propia red, usa cuentas dedicadas y de solo escritura para la ingesta, y sus respaldos se separan físicamente del resto.
+</div>
+
+<h2>Ejemplo completo: pipeline de logs de punta a punta</h2>
+<p>El recorrido completo de un evento desde que ocurre hasta que llega a un dashboard central:</p>
+<pre><code># 1. El sistema genera el evento (ej: login fallido)
+#    /var/log/auth.log registra el intento
+# 2. rsyslog lo reenvia al servidor central (TCP, con cola en disco)
+#    /etc/rsyslog.d/50-forward.conf
+# 3. El servidor central lo recibe y lo indexa
+#    (ej: Elasticsearch + Logstash, o journald remoto)
+# 4. Una regla del SIEM detecta el patron (5 fallos en 5 minutos)
+# 5. La alerta llega al ticket del analista
+# 6. El analista revisa el contexto: origen, usuario, hora
+# 7. Se decide: falso positivo, bloqueo, o apertura de incidente
+# 8. Todo queda registrado para la reconstruccion y el informe</code></pre>
+<p>Cada paso tiene su control: el envío confiable (TCP con cola), la indexación (búsqueda en milisegundos), la detección (reglas), el triage (analista) y la evidencia (registro intacto). Si cualquiera de los eslabones falla, el pipeline de seguridad falla en ese punto.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Ingesta centralizada en tiempo real</strong>: todos los sistemas envían logs a un SIEM o a una plataforma de observabilidad (Elastic, Splunk, Loki), con agentes que no dependen de la buena voluntad del operador.</li>
+<li><strong>Retención por normativa</strong>: los tiempos de retención se fijan por requerimiento legal y de negocio (ejemplo: 12 meses para autenticación en marcos PCI e ISO 27001).</li>
+<li><strong>Monitoreo del propio pipeline</strong>: si un host deja de enviar logs, eso es una alerta en sí misma: la ausencia de logs también es un evento que se detecta y se investiga.</li>
+<li><strong>Juegos de datos de detección</strong>: se inyectan eventos simulados (red team o ejercicios de purple team) para confirmar que las reglas siguen detectando lo que deberían detectar.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En tu laboratorio, revisá qué registra tu Linux por defecto en <code>/var/log/auth.log</code> y <code>/var/log/syslog</code>: anotá 5 tipos de eventos que aparecen.</li>
+<li>Generá un evento a propósito (un login fallido) y verificá que quedó registrado con hora, usuario y origen.</li>
+<li>Configurá un reenvío de syslog a un segundo host de tu laboratorio y comprobá que el evento llega.</li>
+<li>Definí una regla de detección en pseudocódigo para un ataque que vos elijas (fuerza bruta, exfiltración, etc.).</li>
+<li>Redactá una política de retención de logs para una empresa imaginaria: qué se guarda, cuánto y por qué.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés montar y evaluar un pipeline de logs, la base de todo trabajo de blue team y de respuesta a incidentes.</p>
+<p class="lesson-end">Siguiente lección: con el Módulo 4 arrancamos el análisis de malware: qué es, cómo se analiza y cómo defenderse.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

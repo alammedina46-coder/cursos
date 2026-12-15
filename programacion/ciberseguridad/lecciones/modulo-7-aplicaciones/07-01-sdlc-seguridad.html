@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en el ciclo de desarrollo (SDLC) - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 7 · Seguridad de aplicaciones</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad en el ciclo de desarrollo (SDLC)</h1>
+<p class="lead">La mayoría de las vulnerabilidades de una aplicación se introducen cuando se escribe el código, no cuando se explotan. Por eso las organizaciones maduras no dejan la seguridad para el final: la integran en cada fase del desarrollo, desde el diseño hasta el despliegue. Esta lección te muestra cómo funciona un ciclo de desarrollo seguro (Secure SDLC), qué se hace en cada etapa y cómo se logra el famoso "shift left".</p>
+
+<blockquote>
+Arreglar una vulnerabilidad en el código cuesta horas; arreglarla en producción cuesta semanas y, a veces, la credibilidad de la empresa. La seguridad integrada al desarrollo no es un freno al equipo, es la forma de que los equipos entreguen rápido sin exportar deuda de seguridad.
+</blockquote>
+
+<h2>Qué es el SDLC y dónde entra la seguridad</h2>
+<p>El <strong>SDLC</strong> (Software Development Life Cycle) es el proceso por el que una idea se convierte en software en producción: requisitos, diseño, desarrollo, pruebas, despliegue y mantenimiento. Un <strong>SDLC seguro</strong> agrega una actividad de seguridad en cada una de esas fases, con el objetivo de detectar y corregir problemas lo antes posible, cuando son baratos de arreglar.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Actividad de seguridad</th><th>Herramienta típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Requisitos</td><td>Definir criterios de aceptación de seguridad y requisitos de protección de datos</td><td>Documento de requisitos, checklist</td></tr>
+<tr><td>Diseño</td><td>Threat modeling y análisis de arquitectura</td><td>STRIDE, diagramas de flujo de datos</td></tr>
+<tr><td>Desarrollo</td><td>Revisión de código y análisis estático</td><td>Semgrep, SonarQube, code review</td></tr>
+<tr><td>Pruebas</td><td>Pruebas dinámicas y de penetración</td><td>OWASP ZAP, Burp Suite</td></tr>
+<tr><td>Despliegue</td><td>Escaneo de infraestructura y secretos</td><td>Trivy, escaneo de dependencias</td></tr>
+<tr><td>Mantenimiento</td><td>Monitoreo, parches y respuesta a incidentes</td><td>SIEM, alertas de vulnerabilidades</td></tr>
+</tbody>
+</table>
+<p>El término <strong>shift left</strong> se refiere a mover las actividades de seguridad hacia el inicio del flujo (la izquierda del diagrama): detectar antes, no después. El corolario es que la seguridad deja de ser un "check" al final y pasa a ser una responsabilidad de todo el equipo de desarrollo.</p>
+
+<h3>El costo creciente de los errores</h3>
+<p>Los estudios de la industria estiman que corregir una vulnerabilidad en producción puede costar entre 30 y 100 veces más que corregirla en el código, sin contar los daños reputacionales y regulatorios. Este costo es el argumento económico del shift left: cada hora de seguridad en desarrollo ahorra días de incidentes en producción.</p>
+
+<h2>Threat modeling: pensar como el atacante antes de escribir</h2>
+<p>El <strong>threat modeling</strong> es el proceso de identificar, en el diseño, quién podría atacar el sistema, por qué y cómo. Se hace con diagramas de flujo de datos (D-F-D), una lista de activos y la pregunta sistemática sobre cada ruta de datos. El marco más usado es <strong>STRIDE</strong>, que clasifica amenazas en seis categorías.</p>
+<table>
+<thead>
+<tr><th>Sigla</th><th>Amenaza</th><th>Pregunta guía</th></tr>
+</thead>
+<tbody>
+<tr><td>S</td><td>Spoofing (suplantación)</td><td>¿Alguien puede hacerse pasar por otro?</td></tr>
+<tr><td>T</td><td>Tampering (manipulación)</td><td>¿Se puede alterar un dato en tránsito?</td></tr>
+<tr><td>R</td><td>Repudiation (negación)</td><td>¿Se puede negar haber hecho algo?</td></tr>
+<tr><td>I</td><td>Information disclosure</td><td>¿Se puede leer información no autorizada?</td></tr>
+<tr><td>D</td><td>Denial of service</td><td>¿Se puede dejar el servicio sin recursos?</td></tr>
+<tr><td>E</td><td>Elevation of privilege</td><td>¿Se puede escalar privilegios?</td></tr>
+</tbody>
+</table>
+<p>El resultado del threat modeling no es una lista infinita de miedos sino un set de decisiones: qué mitigaciones se aplican en el diseño, qué se acepta como riesgo y qué se delega al control de la plataforma. Es el momento más barato para cambiar la arquitectura.</p>
+
+<h2>Los controles del desarrollo: SAST, code review y gate del merge</h2>
+<p>En la fase de desarrollo se aplican dos controles complementarios: el <strong>análisis estático (SAST)</strong>, que escanea el código automáticamente buscando patrones peligrosos, y la <strong>revisión de código humana</strong>, que detecta lo que la herramienta no ve, como lógica de negocio rota o validaciones ausentes. Ambas se integran al repositorio y al pipeline de integración continua.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La práctica profesional es que el escáner no bloquee el merge por cualquier hallazgo: se configura un umbral de severidad y los hallazgos críticos bloquean, mientras que los menores se reportan como deuda a saldar. Si todo bloquea, el equipo aprende a ignorar al escáner; si nada bloquea, el escáner es decoración. El umbral es lo que hace al control útil.
+</div>
+<p>El concepto de <strong>security gate</strong> es ese punto del pipeline donde una condición de seguridad decide si el código avanza o se detiene. El gate típico combina: análisis estático sin hallazgos críticos, dependencias sin vulnerabilidades conocidas y secretos no filtrados en el repositorio.</p>
+<p>La combinación SAST + revisión humana es deliberada: el escáner cubre los cientos de reglas que ningún humano memoriza, y el humano cubre la lógica de negocio que ningún escáner entiende. La revisión de código enfocada en seguridad no mira solo "si funciona": mira si una entrada maliciosa podría llegar a una consulta, si un cambio de rol valida su permiso y si un dato sensible termina en un log. Los equipos maduros tienen una checklist corta de seguridad para el review, no para anotar todo sino para no olvidar lo importante.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+El modelo clásico fallido es "desarrollamos rápido y al final contratamos a un pentester para que revise". El pentester encuentra decenas de hallazgos cuando el producto está listo, el equipo tiene fecha de entrega y nadie tiene presupuesto para rediseñar. El resultado es que las vulnerabilidades se anotan en un Excel y nunca se corrigen. La corrección es invertir el flujo: controles automáticos en cada commit, threat modeling en el diseño y pruebas dinámicas continuas en entornos de integración, para que el pentester valide lo que los controles no pudieron ver en lugar de descubrir todo desde cero.
+</div>
+
+<h3>Secretos en el código</h3>
+<p>El error más común del desarrollo es subir una clave de API o una contraseña al repositorio. Una vez que se publicó, el secreto se considera comprometido para siempre, aunque se borre del commit, porque queda en el historial de git. La corrección es usar un gestor de secretos (como Vault o los secretos del proveedor de CI) y rotar inmediatamente cualquier clave que haya aparecido en el historial.</p>
+
+<h2>Security champions y la cultura del equipo</h2>
+<p>Ninguna herramienta funciona si no hay personas que la hagan vivir. El patrón organizacional estándar es el de <strong>security champions</strong>: desarrolladores con interés en seguridad que actúan como puente entre su equipo y el área de seguridad. No son pentesters, son aliados: revisan los hallazgos de sus compañeros, conocen las guías internas y traducen el lenguaje de seguridad al de su producto.</p>
+<table>
+<thead>
+<tr><th>Rol</th><th>Responsabilidad</th><th>Lo que NO hace</th></tr>
+</thead>
+<tbody>
+<tr><td>Desarrollador</td><td>Escribir código seguro y corregir hallazgos</td><td>No reemplaza al analista de seguridad</td></tr>
+<tr><td>Security champion</td><td>Puente, triaje, guía del equipo</td><td>No es dueño de toda la seguridad</td></tr>
+<tr><td>Equipo AppSec</td><td>Políticas, herramientas, pentest, capacitación</td><td>No revisa cada línea de cada equipo</td></tr>
+</tbody>
+</table>
+<p>La métrica de un programa de seguridad no es cuántas herramientas se instalaron sino cuántos hallazgos se arreglaron a tiempo y cuántos incidentes se evitaron. Un programa con champions, métricas claras y apoyo de la dirección rinde mucho más que uno con diez escáneres y cero proceso.</p>
+
+<h3>Cómo medir el programa</h3>
+<p>Las métricas que se reportan en el trabajo real: tiempo medio de remediación (MTTR), cantidad de hallazgos por release, tasa de falsos positivos, cobertura de escaneo y, sobre todo, la tendencia a lo largo de los trimestres. Una métrica que sube indefinidamente (hallazgos nuevos por mes) puede ser buena señal de detección o mala señal de proceso; la interpretación es parte del trabajo del analista.</p>
+
+<h3>El triaje de hallazgos</h3>
+<p>Entre la herramienta que reporta y el desarrollador que arregla hay un paso que no se puede saltar: el <strong>triaje</strong>. Un analista de seguridad revisa cada hallazgo, confirma que no sea un falso positivo, le asigna severidad y dueño, y decide si bloquea el deploy o entra al backlog. Sin triaje, el escáner genera ruido; con triaje, cada alerta tiene un camino y una fecha. La regla del triaje es que el hallazgo jamás se ignora: se acepta como riesgo, se mitiga o se arregla, y esa decisión queda documentada.</p>
+<p>En equipos chicos, el triaje lo hace la misma persona que mantiene las herramientas; en equipos grandes, hay un área de seguridad de aplicaciones (AppSec) dedicada. En todos los casos, la conversación con el desarrollador es la misma: "esto es real, reproduce, y así se corrige". El tono de esa conversación define si la herramienta se usa o se esquiva.</p>
+
+<h2>Ejemplo completo: gate de seguridad en GitHub Actions</h2>
+<p>Un pipeline real integra varias herramientas. Este flujo corre análisis estático con Semgrep, verifica que no haya secretos y revisa dependencias, y bloquea el merge si aparece un hallazgo de severidad alta. El archivo YAML va en <code>.github/workflows/seguridad.yml</code>.</p>
+<pre><code>name: seguridad
+on: [push, pull_request]
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep
+        uses: returntocorp/semgrep-action@v2
+        with:
+          config: p/owasp-top-ten
+      - name: Escaneo de secretos
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Dependencias
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          exit-code: 1
+          severity: CRITICAL</code></pre>
+<p>Cada paso cumple un rol: Semgrep encuentra patrones de código inseguro con las reglas de OWASP Top 10, gitleaks revisa el historial y el working tree en busca de secretos, y Trivy escanea las dependencias. La opción <code>exit-code: 1</code> hace que el job falle si aparece una vulnerabilidad crítica, y ese fallo es el gate que impide el merge.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Un gate mal configurado genera ruido que destruye la herramienta: si los desarrolladores ven 40 avisos de severidad baja en cada commit, aprenden a aprobar sin mirar. La corrección es calibrar: empezar con solo severidades críticas y altas, auditar cada hallazgo nuevo con un dueño responsable y subir el umbral recién cuando el equipo demuestre que los arregla en tiempo.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte de una política</strong>: el área de seguridad define qué controles son obligatorios por nivel de riesgo del sistema y cuáles son recomendados, y esa matriz se aplica a cada proyecto.</li>
+<li><strong>Se automatiza lo repetitivo</strong>: SAST, escaneo de dependencias y detección de secretos corren en cada pull request, sin intervención humana, para que el gate sea consistente.</li>
+<li><strong>Se hacen threat modeling en las features críticas</strong>: autenticación, pagos, manejo de datos personales, se modelan antes de codificar y se revisan en diseño.</li>
+<li><strong>Se trata la deuda de seguridad como la técnica</strong>: los hallazgos no críticos entran al backlog con prioridad y dueño, y se planifican como cualquier otra tarea.</li>
+<li><strong>Se mide y se comunica</strong>: métricas como tiempo de remediación, cantidad de hallazgos por release y cobertura de análisis se reportan a la dirección como indicadores del programa.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un proyecto de prueba con una página en cualquier lenguaje y subilo a un repositorio de GitHub.</li>
+<li>Agregá el workflow de seguridad de esta lección en <code>.github/workflows/seguridad.yml</code> y mirá qué reporta Semgrep sobre tu código.</li>
+<li>Agregá una dependencia conocida como vulnerable (por ejemplo una versión vieja de un paquete npm o pip) y observá qué detecta Trivy.</li>
+<li>Subí un archivo con una clave falsa tipo <code>API_KEY=hola-secreto-123</code> y observá la alerta de gitleaks antes de publicar nada real.</li>
+<li>Escribí una decisión de threat modeling con STRIDE para el login de una app que tiene email y contraseña: dos amenazas y su mitigación cada una.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya viste en acción el ciclo completo: controles automáticos, detección de secretos, dependencias y diseño contra amenazas.</p>
+<p class="lesson-end">Siguiente lección: OWASP Top 10 y vulnerabilidades web.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

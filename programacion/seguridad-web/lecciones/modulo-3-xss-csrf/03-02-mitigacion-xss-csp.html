@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitigación de XSS y Content Security Policy - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 3 · XSS y CSRF</span>
+</header>
+<main class="lesson-content">
+<h1>Mitigación de XSS y Content Security Policy</h1>
+<p class="lead">El XSS se arregla en dos capas. La primera es el código: escapar el output según el contexto, sanitizar el HTML rico y no escribir el DOM con input. La segunda es el navegador: la Content Security Policy (CSP) le dice al navegador qué puede ejecutar, de modo que aunque un payload entre, no corra. Esta lección arma las dos capas.</p>
+
+<blockquote>
+La CSP no es un "nice to have": es el cinturón de seguridad del XSS. Si el código tiene un hueco, la política evita que el payload ejecute: el navegador recibe una lista de lo que está permitido (scripts, estilos, imágenes, orígenes) y bloquea todo lo demás. Una buena CSP convierte un XSS explotable en un XSS que solo rompe la página y no roba nada.
+</blockquote>
+
+<h2>Escaping contextual</h2>
+<p>El error más común en la mitigación es usar un solo tipo de escape para todos los contextos. El texto que termina dentro de un tag HTML necesita un escape distinto del que termina dentro de un atributo, de un string de JavaScript o de una URL:</p>
+<table>
+<thead>
+<tr><th>Contexto</th><th>Qué se escapa</th><th>Ejemplo de salida</th></tr>
+</thead>
+<tbody>
+<tr><td>HTML (texto)</td><td><code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, comillas</td><td><code>&amp;lt;script&amp;gt;</code></td></tr>
+<tr><td>Atributo HTML</td><td>Comillas y caracteres de tag</td><td><code>&amp;quot;</code> para <code>"</code></td></tr>
+<tr><td>JavaScript</td><td>Caracteres de string JS</td><td>barra y comillas escapadas</td></tr>
+<tr><td>URL</td><td>Esquemas como <code>javascript:</code></td><td>solo protocolos permitidos</td></tr>
+</tbody>
+</table>
+
+<h3>Dejar el escape al framework</h3>
+<p>Las plantillas modernas escapan por defecto: Jinja2 en Flask, las llaves en React (JSX), el doble mustache en Angular y las plantillas de Django. El riesgo aparece cuando se desactiva el escape a propósito: <code>|safe</code> en Jinja, <code>dangerouslySetInnerHTML</code> en React, <code>v-html</code> en Vue, <code>{% autoescape off %}</code> en Django. Cada vez que ves una de esas llamadas, hay un caso de XSS potencial esperando revisión.</p>
+<pre><code># Jinja2: seguro por defecto, la variable se escapa
+&lt;p&gt;Hola, {{ nombre }}&lt;/p&gt;
+
+# Riesgo: el pipe |safe desactiva el escape
+&lt;p&gt;Hola, {{ nombre|safe }}&lt;/p&gt;</code></pre>
+
+<h2>Sanitización del HTML rico</h2>
+<p>Cuando la funcionalidad permite HTML (un editor de texto enriquecido, un newsletter), no se puede escapar todo porque se rompería el formato. La solución es sanitizar: dejar pasar las etiquetas y atributos seguros y eliminar el resto. Nunca con expresiones regulares caseras: se usa una librería probada que parsea el HTML de verdad.</p>
+<table>
+<thead>
+<tr><th>Lenguaje</th><th>Librería</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Python</td><td>Bleach</td><td><code>bleach.clean(html, tags=[...])</code></td></tr>
+<tr><td>Node</td><td>DOMPurify (servidor)</td><td><code>DOMPurify.sanitize(html)</code></td></tr>
+<tr><td>Navegador</td><td>DOMPurify</td><td>Antes de <code>innerHTML</code></td></tr>
+</tbody>
+</table>
+<p>La sanitización se hace siempre en el backend (donde el atacante no controla el proceso), con una allowlist de tags y atributos. Una lista negra de tags "peligrosos" se evade con variantes y atributos inesperados.</p>
+
+<h3>No escribir el DOM con input</h3>
+<p>En el cliente, la regla es que el input nunca llegue a un sink: <code>innerHTML</code>, <code>outerHTML</code>, <code>document.write</code>, <code>eval</code>, <code>setAttribute</code> con atributos de URL. Las APIs que tratan el contenido como texto (<code>textContent</code>, <code>createTextNode</code>) son seguras por diseño y se usan cuando se puede:</p>
+<pre><code>// MAL: el input entra como HTML
+saludo.innerHTML = "Hola, " + nombre;
+
+// BIEN: el input entra como texto
+saludo.textContent = "Hola, " + nombre;</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Sanitizar no es escapar, y escapar no es sanitizar: son defensas para problemas distintos. El escape convierte el texto en contenido inofensivo (ideal para texto plano); la sanitización recorta el HTML dejando lo seguro (ideal para HTML rico). Usar escape sobre HTML rico rompe el diseño, y usar sanitización sobre texto plano deja pasar payloads que el escape habría neutralizado. Cada dato tiene su herramienta.</div>
+
+<h2>Content Security Policy</h2>
+<p>La CSP es un header o meta tag que lista lo que el navegador puede cargar y ejecutar. La directiva central para el XSS es <code>script-src</code>, y la base de todas es <code>default-src</code>. Un ejemplo que solo permite scripts del propio sitio:</p>
+<pre><code>Content-Security-Policy: default-src 'self'; script-src 'self'</code></pre>
+<p>Con esa política, un payload inyectado desde otro origen (un <code>alert(1)</code> inline o un <code>script src="http://evil.com"</code>) no se ejecuta: el navegador lo bloquea y registra el bloqueo en la consola. La CSP funciona como capa de contención, no como reemplazo del escape.</p>
+
+<h3>Directivas principales</h3>
+<table>
+<thead>
+<tr><th>Directiva</th><th>Qué controla</th><th>Valor típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>default-src</code></td><td>Base para el resto</td><td><code>'self'</code></td></tr>
+<tr><td><code>script-src</code></td><td>Scripts ejecutables</td><td><code>'self' 'nonce-abc123'</code></td></tr>
+<tr><td><code>style-src</code></td><td>Hojas de estilo</td><td><code>'self'</code></td></tr>
+<tr><td><code>img-src</code></td><td>Imágenes</td><td><code>'self' data:</code></td></tr>
+<tr><td><code>object-src</code></td><td>Plugins (Flash, etc.)</td><td><code>'none'</code></td></tr>
+</tbody>
+</table>
+
+<h3>Nonces: permitir solo los scripts propios</h3>
+<p>Si el sitio tiene scripts inline (que <code>'self'</code> bloquea), se usa un nonce: un valor aleatorio generado por el servidor en cada respuesta, incluido en la política y en el tag del script que es legítimo. Como el atacante no conoce el nonce de la respuesta, su script inline no pasa el filtro:</p>
+<pre><code>Content-Security-Policy: script-src 'nonce-9f8a7b6c'
+
+&lt;script nonce="9f8a7b6c"&gt;miCodigoLegitimo()&lt;/script&gt;</code></pre>
+<p>El nonce se genera por petición y se usa una sola vez; copiar la política con un nonce fijo del repo no protege nada, porque el atacante lo leería igual que vos.</p>
+
+<h3>Modo reporte: probar sin romper la página</h3>
+<p>Nunca se despliega una CSP nueva directo a producción. El header <code>Content-Security-Policy-Report-Only</code> aplica la política pero sin bloquear: solo registra qué se habría violado. Se deja unas semanas, se revisan los reportes, se corrigen los scripts que dependían de lo bloqueado y recién entonces se activa la política real:</p>
+<pre><code>Content-Security-Policy-Report-Only: default-src 'self'; report-uri /csp-report</code></pre>
+<p>El flujo de despliegue correcto es: report-only, revisar violaciones, arreglar el código, activar la política, monitorear. Saltarse el paso de report-only es la forma más rápida de romper un sitio entero en un viernes.</p>
+
+<h3>Los reportes de violación como señal de ataque</h3>
+<p>Cuando la CSP ya está activa, una violación de <code>script-src</code> que no corresponde a ningún cambio del equipo es una señal de intento de XSS: el navegador bloqueó algo que no debía estar ahí. Por eso los reportes se monitorean y se alertean, no se ignoran: una CSP sin monitoreo es una cámara sin grabación.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es escribir una CSP con <code>script-src 'unsafe-inline'</code> (o peor, <code>'unsafe-eval'</code>) "porque el sitio no funciona sin eso". Eso desactiva exactamente la protección que más importa: permite scripts inline, que es justo el vector del XSS. La corrección es migrar los scripts inline a archivos externos, y los pocos que queden protegerse con nonces. Una CSP con <code>'unsafe-inline'</code> en <code>script-src</code> es, en la práctica, casi no tener CSP.</div>
+
+<h2>Ejemplo completo: sitio con XSS y su defensa en dos capas</h2>
+<p>Un perfil que muestra el nombre del usuario. La versión sin defensa, la versión con escape y la política completa:</p>
+<pre><code>from flask import Flask, request
+from markupsafe import escape
+
+app = Flask(__name__)
+
+@app.route("/perfil")
+def perfil():
+    nombre = request.args.get("nombre", "")
+    # Capa 1: escape contextual en la salida
+    return render_template(
+        "perfil.html",
+        nombre=escape(nombre),
+        nonce=generar_nonce())</code></pre>
+<p>La plantilla aplica la segunda capa: la CSP con nonce para que ningún script inyectado corra:</p>
+<pre><code>&lt;meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'nonce-{{ nonce }}'; object-src 'none'">
+
+&lt;p&gt;Hola, {{ nombre }}&lt;/p&gt;
+&lt;script nonce="{{ nonce }}"&gt;saludar()&lt;/script&gt;</code></pre>
+<p>El payload <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> del atacante se escapa como texto en el <code>p</code>, y aunque algún día entre un payload sin escapar, la CSP bloquea el script porque no tiene el nonce correcto. Con las dos capas, el atacante tiene que romper escape Y política al mismo tiempo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al desplegar CSP</strong>: se empieza en modo reporte (<code>Content-Security-Policy-Report-Only</code>) para ver qué bloquearía antes de aplicarla, y se corrige el código que dependía de scripts inline.</li>
+<li><strong>En el código</strong>: el grep de <code>|safe</code>, <code>innerHTML</code>, <code>v-html</code> y <code>dangerouslySetInnerHTML</code> es parte de la definición de "done" de toda feature que toca input.</li>
+<li><strong>En la auditoría</strong>: se prueba XSS con payloads por contexto y se verifica si la CSP está activa y sin <code>'unsafe-inline'</code> en <code>script-src</code>.</li>
+<li><strong>En el monitoreo</strong>: los reportes de violación de CSP se revisan: una violación frecuente de <code>script-src</code> es un indicador de ataque, no un bug de diseño.</li>
+<li><strong>En la política</strong>: se versiona la CSP en el repositorio y se revisa como cualquier código: un cambio que agrega un origen nuevo a <code>script-src</code> es un cambio de riesgo que necesita revisión de seguridad.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA y confirmá que XSS reflejado funciona en nivel bajo con <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>.</li>
+<li>Agregá al tráfico (con Burp o con el navegador) el header <code>Content-Security-Policy: default-src 'self'</code> y repetí el ataque: anotá qué muestra la consola del navegador.</li>
+<li>Cambiá la política a <code>script-src 'unsafe-inline'</code> y verificá que el alert vuelve a correr: explicá por qué.</li>
+<li>En la consola del navegador, ejecutá <code>saludo.innerHTML = "&lt;img src=x onerror=alert(1)&gt;"</code> sobre un elemento de Juice Shop y compará con usar <code>textContent</code>.</li>
+<li>Escribí la política CSP mínima que usarías para un sitio con un solo script externo propio, sin inline.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés por qué la CSP es el cinturón de seguridad y cómo se degrada cuando se configura mal.</p>
+<p class="lesson-end">Siguiente lección: CSRF, el ataque que usa tus cookies sin que lo sepas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

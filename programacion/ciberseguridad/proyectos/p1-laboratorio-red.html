@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 1 · Laboratorio y postura de red - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 1 · Laboratorio y postura de red</h1>
+<p class="lead">El primer proyecto de tu portafolio es el que justifica todos los demás: un laboratorio propio donde practicar de forma segura, documentado con una estructura profesional y una evaluación de la postura de red. Es el proyecto que le muestra a un reclutador que sabés armar tu propio entorno, algo que en ciberseguridad es tan importante como los conocimientos técnicos.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un laboratorio de ciberseguridad reproducible (máquinas virtuales o Docker, con red aislada) y un informe de postura de red: qué servicios están expuestos, qué puertos hay abiertos y qué riesgos presenta la superficie de ataque, todo documentado en un README.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Levantar un laboratorio aislado del resto de tu red doméstica para practicar sin riesgo.</li>
+<li>Instalar y configurar máquinas virtuales o contenedores con herramientas de análisis.</li>
+<li>Escaneá tu propio entorno para conocer su superficie de ataque.</li>
+<li>Documentar estructura, comandos y conclusiones en un repositorio de GitHub.</li>
+<li>Demostrar criterio ético: todo el trabajo ocurre solo en activos propios.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>El laboratorio vive dentro de una red aislada (por ejemplo, un adaptador de red "host-only" en VirtualBox o una red privada de Docker) para que nada de lo que pruebes pueda llegar a tu red doméstica. Para este proyecto vas a usar: una máquina virtual con Kali Linux o un contenedor con herramientas de red, y una máquina objetivo (Metasploitable 2 como máquina virtual, o una imagen vulnerable como la que usa la plataforma autorizada que elijas).</p>
+<div class="callout danger">
+<strong class="tag">Seguridad</strong>
+Este proyecto y todos los del curso se practican solo en entornos propios, máquinas virtuales o plataformas autorizadas. Escanear redes ajenas, aunque sea "por curiosidad", es ilegal en casi todos los países y no tiene lugar en un portafolio profesional. Tu laboratorio aislado es la prueba de que sabés la diferencia.
+</div>
+
+<h2>Etapa 1 · Estructura del repositorio</h2>
+<p>Un portafolio de ciberseguridad se lee como un expediente: ordenado, documentado y reproducible. Creá la estructura del proyecto:</p>
+<pre><code>lab-ciberseguridad/
+├── README.md              # el informe principal
+├── configuracion/         # scripts y archivos de configuración
+│   ├── red_host_only.md   # cómo se aisló la red
+│   └── setup.sh           # script de preparación del entorno
+├── escaneos/              # resultados de los escaneos
+│   └── 01_superficie.txt
+└── evidencias/            # capturas y pantallas</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Desde el primer proyecto, el README es el entregable que lee el reclutador. Escribilo pensando en alguien que lo abre por primera vez: qué hay, cómo se replica y qué se aprendió. Un README claro multiplica el valor de todo lo demás.
+</div>
+
+<h2>Etapa 2 · Levantar el laboratorio aislado</h2>
+<p>En VirtualBox (o el hipervisor que prefieras), creá dos máquinas: una con Kali Linux y una con Metasploitable 2. Configurá ambas con el adaptador de red en modo <strong>host-only</strong>: así solo se ven entre ellas y con el host, pero no alcanzan internet ni tu red. Si usás Docker, creá una red propia de Docker para los contenedores.</p>
+<pre><code># Ejemplo con VirtualBox (línea de comandos)
+VBoxManage createvm --name "Metasploitable2" --register
+VBoxManage modifyvm "Metasploitable2" \
+  --hostonlyadapter1 vboxnet0 --nic1 hostonly
+VBoxManage startvm "Metasploitable2"
+
+# Verificar que las dos máquinas se ven entre sí (desde Kali)
+ip a                       # ver la IP propia
+ping 192.168.56.101        # alcanzar la máquina objetivo</code></pre>
+<p>La prueba de que la red está bien aislada es simple: el <code>ping</code> a la máquina objetivo responde, pero no tenés salida a internet desde la red del laboratorio. Ese aislamiento es lo que vas a documentar en <code>configuracion/red_host_only.md</code>.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El error típico es montar las VMs en modo "puente" (bridged) porque así tienen internet fácil. Eso conecta tus máquinas de práctica a tu red doméstica real, y cualquier herramienta de escaneo puede alcanzar tus dispositivos personales. La red host-only no da internet, y esa "limitación" es justo la característica de seguridad que estás demostrando.
+</div>
+
+<h2>Etapa 3 · Evaluar la postura de red</h2>
+<p>Con el laboratorio funcionando, hacé una evaluación de la superficie de ataque de la máquina objetivo. El objetivo no es explotar nada (eso es para otro proyecto) sino <strong>conocer</strong>: qué servicios están activos, qué puertos hay abiertos y qué versión de cada servicio corre.</p>
+<pre><code># Desde Kali, escaneá la máquina objetivo
+nmap -sV -p- 192.168.56.101 > escaneos/01_superficie.txt
+
+# Leer el resultado y anotar servicios y versiones
+grep -E "open|Service" escaneos/01_superficie.txt</code></pre>
+<table>
+<thead>
+<tr><th>Servicio abierto</th><th>Puerto</th><th>Riesgo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>HTTP (Apache)</td><td>80</td><td>Versiones viejas con vulnerabilidades conocidas</td></tr>
+<tr><td>SSH</td><td>22</td><td>Fuerza bruta y credenciales débiles</td></tr>
+<tr><td>FTP (vsftpd)</td><td>21</td><td>Tráfico sin cifrar y acceso anónimo</td></tr>
+<tr><td>SMB</td><td>445</td><td>Servicios con exploits públicos históricos</td></tr>
+</tbody>
+</table>
+<p>Anotá cada servicio, su versión y su nivel de riesgo. Ese cuadro es el corazón del informe de postura de red.</p>
+
+<h2>Etapa 4 · Informe de postura</h2>
+<p>El entregable final es el README, donde resumís el trabajo. Estructura mínima del informe:</p>
+<pre><code># Laboratorio de ciberseguridad y postura de red
+
+## Entorno
+- Hipervisor: VirtualBox, red host-only (aislada).
+- Kali Linux (analista) y Metasploitable 2 (objetivo, propia).
+- Sin salida a internet desde la red del laboratorio.
+
+## Postura de red de la máquina objetivo
+| Puerto | Servicio | Versión | Riesgo |
+|--------|----------|---------|--------|
+| 80     | HTTP     | Apache 2.2 | Alto: versiones viejas |
+| 22     | SSH      | OpenSSH 4.7 | Medio: credenciales débiles |
+| 21     | FTP      | vsftpd 2.3.4 | Alto: tráfico sin cifrar |
+| 445    | SMB      | Samba 3.0 | Alto: exploits históricos |
+
+## Riesgos principales
+- Superficie de ataque amplia: 4+ servicios expuestos a la red local.
+- Servicios con versiones muy antiguas, sin parches.
+
+## Conclusión
+- La postura se endurece reduciendo superficie, parcheando y cifrando
+  tráfico. Eso se trabaja en el Proyecto 3 (hardening de Linux).</code></pre>
+<h3>Buenas prácticas del informe</h3>
+<p>En un informe profesional se distingue entre lo que es un hecho (el puerto está abierto) y lo que es una interpretación (el riesgo que eso implica). Usá lenguaje técnico pero claro: "servicio expuesto en la red del laboratorio" no es lo mismo que "servidor vulnerable a exploits remotos" y esa diferencia la nota un reclutador entrenado.</p>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>Repositorio <code>lab-ciberseguridad</code> en GitHub con la estructura de carpetas.</li>
+<li>README con entorno, escaneo, tabla de riesgos y conclusión.</li>
+<li>El resultado del escaneo en <code>escaneos/01_superficie.txt</code>.</li>
+<li>El documento <code>configuracion/red_host_only.md</code> explicando el aislamiento.</li>
+<li>Un .gitignore que excluya archivos pesados o credenciales (aunque no las haya).</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>La presentación del proyecto sigue el formato problema-decisión-resultado: "necesitaba un entorno donde practicar sin exponer mi red (problema), monté dos VMs en una red host-only y escaneé la superficie de ataque (decisión), y documenté que la máquina objetivo expone cuatro servicios con versiones viejas (resultado)". Si te preguntan por el aislamiento, explicá por qué usaste host-only y no una red puente: porque eso demuestra que pensás en el riesgo antes de practicar.</p>
+
+<h3>Criterios de aceptación</h3>
+<p>Antes de dar el proyecto por terminado, verificá que cumplís cada criterio con su evidencia:</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Evidencia requerida</th></tr>
+</thead>
+<tbody>
+<tr><td>Laboratorio aislado</td><td>Ping entre VMs funciona y no hay salida a internet</td></tr>
+<tr><td>Escaneo completo</td><td>Archivo <code>escaneos/01_superficie.txt</code> con servicios detectados</td></tr>
+<tr><td>Riesgos identificados</td><td>Tabla de postura con servicio, versión y nivel de riesgo</td></tr>
+<tr><td>Documentación</td><td>README con entorno, aislamiento y conclusión</td></tr>
+</tbody>
+</table>
+
+<h2>Verificación</h2>
+<pre><code># Desde Kali, dentro del laboratorio
+ip a                          # IP del analista dentro de la red host-only
+ping -c 2 192.168.56.101      # la máquina objetivo responde
+nmap -sV -p- 192.168.56.101   # el escaneo termina y lista puertos
+
+# Desde el host: verificar el aislamiento
+VBoxManage list vms           # las VMs están registradas
+# La red host-only no comparte el adaptador de internet</code></pre>
+<ul>
+<li>El ping a la máquina objetivo funciona y el escaneo lista servicios.</li>
+<li>La red del laboratorio no tiene salida a internet.</li>
+<li>El README documenta entorno, aislamiento, tabla de riesgos y conclusión.</li>
+<li>No hay evidencia ni captura de ninguna red que no sea la tuya.</li>
+</ul>
+
+<p class="lesson-end">Siguiente proyecto: Análisis de tráfico con Wireshark.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

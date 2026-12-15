@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estadística descriptiva - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 5 · Estadística y probabilidad</span>
+</header>
+<main class="lesson-content">
+<h1>Estadística descriptiva</h1>
+<p class="lead">La estadística descriptiva resume cientos o miles de filas en unos pocos números que se pueden comparar y comunicar. Antes de hacer modelos o tests, toda la industria se apoya en estas medidas: cuánto vale en promedio, cuánto varía, dónde está el valor típico. Esta lección te da las definiciones, el porqué de cada una y la herramienta que las calcula todas de una vez.</p>
+
+<blockquote>
+Un resumen estadístico es una compresión de datos: pierde detalle a propósito para ganar entendimiento. El arte está en elegir las medidas correctas para cada distribución. Si tus datos son raros (sesgados, con atípicos), la media te puede mentir y la mediana te salva.
+</blockquote>
+
+<h2>Medidas de tendencia central</h2>
+<p>Responden "¿cuál es el valor típico?" y son tres, con personalidades muy distintas:</p>
+<ul>
+<li><strong>Media</strong>: la suma dividida por la cantidad. Usa todos los datos, pero es sensible a valores extremos.</li>
+<li><strong>Mediana</strong>: el valor que queda en el medio cuando ordenás. Solo mira la posición, por eso resiste atípicos.</li>
+<li><strong>Moda</strong>: el valor que más se repite. Útil para datos categóricos y distribuciones con picos.</li>
+</ul>
+<pre><code>import numpy as np
+
+salarios = np.array([3000, 3200, 3100, 3300, 40000])
+
+media = np.mean(salarios)
+mediana = np.median(salarios)
+print(media, mediana)
+
+from scipy import stats
+moda = stats.mode(salarios)
+print(moda.mode, moda.count)</code></pre>
+<p>Fijate la diferencia enorme: la media da más de 10000 por culpa del sueldo de 40000, mientras la mediana dice 3200, que describe mucho mejor a este grupo. El valor de 40000 arrastra la media aunque sea un solo dato.</p>
+
+<h3>Cuál usar según la situación</h3>
+<p>No hay una medida "mejor" en abstracto: depende de lo que quieras comunicar y de la forma de tus datos. Esta tabla resume el criterio:</p>
+<table>
+<thead>
+<tr><th>Medida</th><th>Usala cuando</th><th>Evitala cuando</th></tr>
+</thead>
+<tbody>
+<tr><td>Media</td><td>Distribución simétrica, sin atípicos</td><td>Hay valores extremos o colas largas</td></tr>
+<tr><td>Mediana</td><td>Hay atípicos o sesgo (sueldos, precios, tiempos)</td><td>Necesitás matemática de suma (totales)</td></tr>
+<tr><td>Moda</td><td>Datos categóricos o distribuciones con picos</td><td>Datos continuos con pocos repetidos</td></tr>
+</tbody>
+</table>
+<p>En un informe de salarios, la mediana es la cifra que se defiende sola; la media, en cambio, se cae en la primera reunión si hay un gerente con un bonus alto.</p>
+
+<h2>Dispersión: cuánto varían los datos</h2>
+<p>La tendencia central sin dispersión no dice nada: "el promedio es 3200" puede esconder un equipo donde todos ganan lo mismo o uno con diferencias enormes. Las medidas de dispersión cuantifican eso:</p>
+<pre><code>edades = np.array([25, 27, 26, 28, 27, 26, 28])
+edades_variadas = np.array([18, 45, 22, 60, 21, 40, 30])
+
+print("rango:", np.ptp(edades), np.ptp(edades_variadas))
+print("varianza:", np.var(edades), np.var(edades_variadas))
+print("desvio:", np.std(edades), np.std(edades_variadas))</code></pre>
+<table>
+<thead>
+<tr><th>Medida</th><th>Qué mide</th><th>Unidades</th></tr>
+</thead>
+<tbody>
+<tr><td>Rango</td><td>Máximo menos mínimo</td><td>Igual que los datos</td></tr>
+<tr><td>Varianza</td><td>Promedio de desvíos al cuadrado</td><td>Datos al cuadrado</td></tr>
+<tr><td>Desvío estándar</td><td>Raíz de la varianza</td><td>Igual que los datos</td></tr>
+</tbody>
+</table>
+<p>El <strong>desvío estándar</strong> es la medida estrella porque queda en las mismas unidades que los datos: un desvío de 3 años es directamente interpretable. La varianza es útil en fórmulas, pero en kilómetros cuadrados no se comunica bien.</p>
+
+<h3>La regla de proporción del desvío estándar</h3>
+<p>El desvío estándar cobra sentido comparado con la media: la proporción <code>desvio / media</code> se llama <strong>coeficiente de variación</strong> y permite comparar la variabilidad relativa de variables que se miden en escalas muy distintas. Una variable con media 1000 y desvío 50 (5%) es mucho más estable que otra con media 10 y desvío 8 (80%), aunque en números crudos 50 sea mayor que 8.</p>
+
+<h2>Cuartiles e IQR</h2>
+<p>Los cuartiles dividen los datos en cuatro partes de igual tamaño. El segundo cuartil es la mediana. La diferencia entre el tercero y el primero es el <strong>rango intercuartílico (IQR)</strong>, que mide dónde está el 50% central de los datos, inmune a los extremos:</p>
+<pre><code>import numpy as np
+
+datos = np.array([10, 12, 14, 15, 16, 18, 20, 25, 40])
+q1 = np.percentile(datos, 25)
+q2 = np.percentile(datos, 50)
+q3 = np.percentile(datos, 75)
+iqr = q3 - q1
+print("Q1:", q1, "Mediana:", q2, "Q3:", q3, "IQR:", iqr)</code></pre>
+<p>La regla clásica para marcar un valor como atípico es <code>q1 - 1.5 * iqr</code> o <code>q3 + 1.5 * iqr</code>. En el ejemplo, todo lo que pase de <code>q3 + 1.5 * iqr</code> sería sospechoso.</p>
+
+<h3>Los cinco números en un solo vistazo</h3>
+<p>Los cuartiles más el mínimo y el máximo forman el <strong>resumen de cinco números</strong>: es exactamente lo que dibuja un boxplot. Cuando leés un boxplot estándar, estás leyendo un resumen estadístico completo sin necesidad de listar los datos. Esa conexión entre el número (IQR) y la figura (boxplot) es la que hace al boxplot tan informativo: mediana, dispersión del 50% central y atípicos en una sola imagen.</p>
+
+<h2>Asimetría</h2>
+<p>La asimetría dice de qué lado se alarga la cola de la distribución. Simétrica (como la normal): media y mediana coinciden. Sesgada a la derecha: pocos valores muy altos empujan la media por encima de la mediana (el caso de los salarios). Sesgada a la izquierda: al revés:</p>
+<pre><code>from scipy import stats
+
+rng = np.random.default_rng(2)
+sesgada = rng.lognormal(0, 0.8, 1000)
+
+print("media:", np.mean(sesgada).round(2))
+print("mediana:", np.median(sesgada).round(2))
+print("asimetria:", stats.skew(sesgada).round(2))</code></pre>
+<p>Cuando la media es mayor que la mediana y la asimetría es positiva, tenés una cola larga a la derecha. Es el patrón típico de ingresos, tiempos de espera y precios: muchos valores bajos y pocos muy altos.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: reportar la media de una variable sesgada y usar eso para tomar decisiones. "El gasto promedio por cliente es 1500" esconde que el 80% gasta menos de 900 y que unos pocos clientes enormes inflan el número. La corrección: mirá primero la forma con un histograma o el <code>describe()</code>. Si media y mediana se separan por más de un 20%, reportá la mediana y el IQR, no la media.
+</div>
+
+<h2>df.describe(): el resumen en una línea</h2>
+<p>En pandas, <code>df.describe()</code> calcula las medidas de todas las columnas numéricas a la vez. Es el primer comando que corre cualquiera que recibe un DataFrame:</p>
+<pre><code>import pandas as pd
+import numpy as np
+
+rng = np.random.default_rng(8)
+df = pd.DataFrame({
+    "edad": rng.normal(38, 9, 200),
+    "ingreso": rng.lognormal(9, 0.5, 200),
+    "hijos": rng.integers(0, 5, 200)
+})
+
+resumen = df.describe()
+print(resumen)</code></pre>
+<p>La tabla sale con count (cuántos datos no faltan), mean, std, min, los tres cuartiles y max. Con mirarla 10 segundos ya sabés: si hay valores faltantes (count menor al esperado), si hay atípicos (max muy lejos del Q3) y cómo se distribuye cada columna.</p>
+
+<h3>Leer el describe() con método</h3>
+<p>No mires la tabla completa: mirá por filas. Primero el <code>count</code> de cada columna (faltantes), después el <code>max</code> y <code>min</code> (rango razonable), después la brecha entre <code>mean</code> y <code>50%</code> (sesgo). Con esa lectura de tres pasos, el describe te da el diagnóstico de toda la base en segundos.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Leé el <code>describe()</code> con sospecha activa. Si el máximo de "edad" es 130 o el mínimo de "ingreso" es negativo, tenés errores de carga. El resumen estadístico también es tu primer control de calidad de datos.
+</div>
+
+<h2>Por qué la mediana resiste outliers</h2>
+<p>La media usa todos los valores; la mediana solo su posición. Cambiá un dato extremo y la media se dispara, pero la mediana queda exactamente igual:</p>
+<pre><code>base = np.array([100, 110, 120, 130, 140, 150, 160])
+
+print("media:", np.mean(base), "mediana:", np.median(base))
+
+con_error = base.copy()
+con_error[0] = 100000
+print("media:", np.mean(con_error), "mediana:", np.median(con_error))</code></pre>
+<p>Un solo error de tipeo transformó la media de 130 a más de 14000, mientras la mediana ni se enteró. Por eso los informes de sueldos, precios de vivienda y tiempos de espera siempre citan la mediana, no la media.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Diagnóstico descriptivo completo de un DataFrame de clientes:</p>
+<pre><code>import pandas as pd
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(21)
+clientes = pd.DataFrame({
+    "monto_compra": rng.lognormal(4, 0.6, 500),
+    "visitas": rng.poisson(6, 500),
+    "anos_cliente": rng.integers(0, 15, 500)
+})
+
+print(clientes.describe().round(2))
+print("Asimetria monto:", stats.skew(clientes["monto_compra"]).round(2))
+
+iqr_monto = (clientes["monto_compra"].quantile(0.75)
+             - clientes["monto_compra"].quantile(0.25))
+limite = clientes["monto_compra"].quantile(0.75) + 1.5 * iqr_monto
+atipicos = clientes[clientes["monto_compra"] &gt; limite]
+print("Clientes atipicos por monto:", len(atipicos))</code></pre>
+<p>El flujo es: resumen global con describe, asimetría para entender cada columna y detección de atípicos con la regla del IQR. Ese es el diagnóstico descriptivo que antecede a todo análisis.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al recibir datos</strong>: corrés <code>describe()</code> y leés columna por columna, anotando cualquier valor raro antes de seguir.</li>
+<li><strong>En informes de métricas</strong>: se reporta mediana e IQR para sueldos y tiempos; la media solo cuando la distribución es simétrica.</li>
+<li><strong>En comparaciones</strong>: "la mediana del equipo A supera a la del B" es una frase que resiste crítica; "el promedio" no, si hay atípicos.</li>
+<li><strong>En calidad de datos</strong>: min y max fuera de rango razonable se marcan como candidatos a error y se investigan con el equipo de negocio.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un array de 50 números con <code>rng.normal(100, 15, 50)</code>.</li>
+<li>Calculá media, mediana y desvío estándar.</li>
+<li>Agregá un valor extremo (5000) y recalcular: ¿qué se movió y qué no?</li>
+<li>Calculá Q1, Q3 e IQR con <code>np.percentile</code>.</li>
+<li>Meté los datos en un DataFrame y verificá tus cálculos con <code>df.describe()</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés resumir datos sin que un valor extremo te mienta.</p>
+<p class="lesson-end">La descriptiva te dice cómo es tu muestra. Para entender por qué se ve así, necesitás la probabilidad y las distribuciones.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

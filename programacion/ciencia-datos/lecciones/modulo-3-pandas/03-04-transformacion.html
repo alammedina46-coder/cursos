@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>groupby, merge y pivot - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>groupby, merge y pivot</h1>
+<p class="lead">Los datos rara vez te llegan en la forma exacta que necesitás para responder la pregunta del negocio: hay que agruparlos, combinarlos con otras tablas o reordenarlos. Estas tres herramientas de pandas (instalado con <code>pip install pandas</code>) son el corazón de la transformación de datos y las vas a usar en cada proyecto.</p>
+
+<blockquote>
+Agrupar, combinar y reorganizar es el idioma del análisis. Si sabés cuándo usar groupby, merge o pivot, podés responder casi cualquier pregunta con los datos que ya tenés, sin pedirle nada nuevo a nadie.
+</blockquote>
+
+<h2>groupby: resumir por categorías</h2>
+<p><code>groupby</code> divide la tabla en grupos según una columna y aplica una operación a cada grupo. La pregunta clásica: "cuánto vendió cada vendedor" se responde así:</p>
+<pre><code>import pandas as pd
+
+ventas = pd.DataFrame({
+    "vendedor": ["Ana", "Luis", "Ana", "Luis", "Ana"],
+    "monto": [1000, 800, 1500, 600, 1200],
+})
+
+total_por_vendedor = ventas.groupby("vendedor")["monto"].sum()
+print(total_por_vendedor)
+# vendedor
+# Ana     3700
+# Luis    1400
+# Name: monto, dtype: int64</code></pre>
+<p>Se lee en tres partes: qué columna agrupa (<code>vendedor</code>), sobre qué columna se opera (<code>monto</code>) y con qué función (<code>sum</code>). Cambiar la función cambia la pregunta:</p>
+<pre><code>print(ventas.groupby("vendedor")["monto"].mean())    # promedio por vendedor
+print(ventas.groupby("vendedor")["monto"].count())   # cantidad de ventas</code></pre>
+<p>Fijate que el resultado de <code>groupby</code> es una Series (cuando operás una columna) cuyo índice son las categorías. Ese resultado se puede volcar a un DataFrame con <code>reset_index()</code> cuando lo quieras exportar:</p>
+<pre><code>resumen_df = ventas.groupby("vendedor")["monto"].sum().reset_index()
+print(resumen_df)</code></pre>
+
+<h2>Varias métricas a la vez con agg</h2>
+<p>Para resumir una columna con varias funciones o varias columnas con funciones distintas, se usa <code>agg</code>. La forma moderna y preferida es el diccionario:</p>
+<pre><code>resumen = ventas.groupby("vendedor")["monto"].agg(["sum", "mean", "count"])
+print(resumen)
+#            sum    mean  count
+# vendedor
+# Ana       3700  1233.3      3
+# Luis      1400   700.0      2
+
+# con diccionario: funciones distintas por columna
+resumen2 = ventas.groupby("vendedor").agg({
+    "monto": ["sum", "max"],
+    "vendedor": "count",
+})</code></pre>
+<p><code>agg</code> es la herramienta de reportes: en una sola línea producís el resumen que antes habrías hecho con tres <code>groupby</code> separados. Las funciones más usadas son <code>sum</code>, <code>mean</code>, <code>count</code>, <code>min</code>, <code>max</code> y <code>nunique</code> (cantidad de valores distintos).</p>
+
+<h2>merge: unir tablas como en SQL</h2>
+<p>Cuando los datos están en dos tablas y necesitás combinarlos por una clave común (por ejemplo, el id de cliente), se usa <code>merge</code>. El parámetro <code>how</code> decide qué pasa con las filas que no tienen correspondencia:</p>
+<pre><code>clientes = pd.DataFrame({
+    "cliente_id": [1, 2, 3],
+    "nombre": ["Ana", "Luis", "Caro"],
+})
+pedidos = pd.DataFrame({
+    "cliente_id": [1, 2, 2, 4],
+    "total": [100, 200, 150, 300],
+})
+
+# inner: solo lo que está en ambas tablas
+inner = pd.merge(clientes, pedidos, on="cliente_id", how="inner")
+print(inner)
+#    cliente_id nombre  total
+# 0           1    Ana    100
+# 1           2   Luis    200
+# 2           2   Luis    150
+
+# left: todo lo de la tabla izquierda, con datos de la derecha si existen
+left = pd.merge(clientes, pedidos, on="cliente_id", how="left")
+print(left)
+#    cliente_id nombre  total
+# 0           1    Ana  100.0
+# 1           2   Luis  200.0
+# 2           2   Luis  150.0
+# 3           3   Caro    NaN</code></pre>
+<table>
+<thead>
+<tr><th>how</th><th>Qué devuelve</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>inner</code></td><td>solo filas con clave en ambas tablas</td><td>necesitás solo lo que está completo</td></tr>
+<tr><td><code>left</code></td><td>todas las filas de la izquierda</td><td>querés conservar todos los clientes, tengan o no pedidos</td></tr>
+<tr><td><code>outer</code></td><td>todas las filas de ambas</td><td>querés ver qué falta en cada lado</td></tr>
+<tr><td><code>right</code></td><td>todas las filas de la derecha</td><td>espejo de left con la otra tabla</td></tr>
+</tbody>
+</table>
+<p>Si las claves se llaman distinto en cada tabla, usás <code>left_on</code> y <code>right_on</code>:</p>
+<pre><code>pd.merge(clientes, pedidos, left_on="cliente_id", right_on="cliente", how="inner")</code></pre>
+
+<h3>El merge que multiplica filas: claves duplicadas</h3>
+<p>Si una clave aparece más de una vez en la tabla de la derecha, el merge repite la fila de la izquierda por cada coincidencia: un cliente con dos pedidos genera dos filas, no una. Eso es correcto, pero si no lo esperás, el resultado parece un bug. La práctica profesional es revisar la cardinalidad de las claves antes de unir:</p>
+<pre><code>print(pedidos["cliente_id"].duplicated().sum())   # 1: hay claves repetidas
+print(clientes["cliente_id"].duplicated().sum())  # 0: claves únicas
+
+# compará el shape antes y después del merge para detectar inflación de filas
+print("Antes:", len(clientes))
+print("Después:", len(inner))</code></pre>
+<p>Cuando veas un shape que explotó, no es magia: es cardinalidad. Entenderla evita entregar reportes con filas fantasma.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: hacer un <code>merge</code> sin revisar si las claves están duplicadas y dar por bueno el shape que sale. Un merge con claves repetidas multiplica filas en silencio, y los totales que entregás después suman de más: cada duplicado cuenta dos veces. La corrección es revisar antes de unir: <code>df["clave"].duplicated().sum()</code> en ambas tablas y comparar <code>len()</code> antes y después del merge. Si el resultado te extraña, no sigas: investigá la clave.
+</div>
+
+<h2>concat: apilar tablas</h2>
+<p><code>concat</code> junta tablas sin clave: sirve para apilar ventas de varios meses o de varias sucursales. La diferencia con merge es conceptual: merge une por columnas en común, concat apila:</p>
+<pre><code>enero = pd.DataFrame({"producto": ["a", "b"], "venta": [10, 20]})
+febrero = pd.DataFrame({"producto": ["b", "c"], "venta": [15, 5]})
+
+todo = pd.concat([enero, febrero], ignore_index=True)
+print(todo)
+#   producto  venta
+# 0        a     10
+# 1        b     20
+# 2        b     15
+# 3        c      5</code></pre>
+<p><code>ignore_index=True</code> reinumera las filas de 0 a 3; sin él, los índices de cada tabla se superponen y quedan duplicados. Si las tablas tienen columnas distintas, <code>concat</code> rellena con <code>NaN</code> las que faltan en cada lado.</p>
+
+<h2>pivot_table: la tabla resumen estilo Excel</h2>
+<p><code>pivot_table</code> combina agrupar y reorganizar en una tabla de dos dimensiones: filas por una categoría, columnas por otra, y en el medio un valor resumido. Es la herramienta más parecida a una tabla dinámica de Excel:</p>
+<pre><code>datos = pd.DataFrame({
+    "región": ["Norte", "Norte", "Sur", "Sur", "Sur"],
+    "producto": ["A", "B", "A", "B", "A"],
+    "monto": [100, 150, 200, 80, 120],
+})
+
+tabla = datos.pivot_table(
+    index="región",
+    columns="producto",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0,
+)
+print(tabla)
+# producto    A    B
+# región
+# Norte     100  150
+# Sur       320   80</code></pre>
+<p>El parámetro <code>fill_value=0</code> evita los <code>NaN</code> de las combinaciones vacías. Sin <code>aggfunc</code>, pandas usa el promedio, que no siempre es lo que querés: explicitá siempre la función.</p>
+
+<h3>groupby o pivot_table: cuál usar</h3>
+<p>Ambos resumen datos por categoría, pero la salida es distinta y conviene elegir por la pregunta:</p>
+<table>
+<thead>
+<tr><th>Necesidad</th><th>Herramienta</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Una sola dimensión de resumen</td><td><code>groupby</code> + <code>agg</code></td><td>Salida simple, fácil de filtrar y exportar</td></tr>
+<tr><td>Dos dimensiones cruzadas</td><td><code>pivot_table</code></td><td>Filas y columnas a la vez, estilo Excel</td></tr>
+<tr><td>Agrupar por fechas o períodos</td><td><code>resample</code> (lección 03-05)</td><td>Reglas temporales integradas</td></tr>
+<tr><td>Valores repetidos en una celda</td><td><code>pivot_table</code> con <code>aggfunc</code></td><td>Agrega en lugar de fallar</td></tr>
+</tbody>
+</table>
+<p>La regla mental: si la tabla de salida tiene una sola fila de encabezado, usás <code>groupby</code>; si necesita encabezado de fila y de columna, <code>pivot_table</code>.</p>
+
+<h2>apply: aplicar funciones a cada fila o columna</h2>
+<p>Cuando la transformación que necesitás no existe como método directo, podés crear tu propia función y aplicarla. <code>apply</code> la corre para cada fila (eje 1) o para cada columna (eje 0):</p>
+<pre><code>def descuento(monto):
+    if monto &gt; 100:
+        return monto * 0.9
+    return monto
+
+datos["monto_descuento"] = datos["monto"].apply(descuento)
+print(datos.head())</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Si podés resolverlo con <code>groupby</code>, <code>agg</code> o los métodos vectorizados (las operaciones sobre columnas completas), preferí eso: <code>apply</code> por fila es más lenta y más propensa a errores. Resérvala para lógica que solo se puede escribir como función.
+</div>
+
+<h2>Ejemplo completo: reporte mensual por región</h2>
+<p>Un flujo de ventas que combina las tres herramientas para armar un reporte mensual por región:</p>
+<pre><code>import pandas as pd
+
+ventas = pd.read_csv("datos/ventas.csv")       # con region y monto
+sucursales = pd.read_csv("datos/sucursales.csv")  # con region y encargado
+
+# enriquecer ventas con el encargado de cada región
+ventas_full = pd.merge(ventas, sucursales, on="region", how="left")
+
+# resumen por región: total y promedio
+resumen = ventas_full.groupby("region")["monto"].agg(["sum", "mean", "count"])
+
+# tabla cruzada de región x producto
+tabla = ventas_full.pivot_table(
+    index="region",
+    columns="producto",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0,
+)
+
+print(resumen)
+print(tabla)</code></pre>
+<p>El flujo es el que vas a repetir en cada proyecto: enriquecer con un <code>merge</code>, resumir con <code>groupby</code> y cruzar con <code>pivot_table</code>. Tres herramientas, una sola historia: transformar datos sueltos en un informe.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las métricas se validan con valores conocidos</strong>: antes de entregar un total por región, se verifica contra el total general. Si la suma de las regiones no da el total, algo se perdió en un merge.</li>
+<li><strong>Los merges se revisan por inflación de filas</strong>: si al unir dos tablas el número de filas explota, hay claves duplicadas: el merge multiplicó filas sin querer. Siempre se compara el shape antes y después.</li>
+<li><strong>El <code>how</code> se elige según la pregunta</strong>: "todos los clientes aunque no hayan comprado" es <code>left</code>; "solo lo que tiene sentido completo" es <code>inner</code>. Preguntate siempre qué filas querés conservar.</li>
+<li><strong>El resumen final se entrega en una tabla</strong>: los reportes de negocio casi siempre terminan en <code>pivot_table</code> o en un <code>groupby</code> ordenado, listos para exportar a Excel.</li>
+</ul>
+<p>Con groupby, merge y pivot podés transformar datos sueltos en respuestas concretas: son las tres habilidades que más se piden en una entrevista técnica de datos con pandas.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un DataFrame de <code>ventas</code> con columnas <code>region</code>, <code>producto</code> y <code>monto</code> (al menos 8 filas).</li>
+<li>Calculá el total vendido por región con <code>groupby</code> y <code>agg</code> (sum, mean, count).</li>
+<li>Creá una tabla <code>sucursales</code> con <code>region</code> y <code>encargado</code>, y unila a ventas con <code>merge</code>.</li>
+<li>Armá una <code>pivot_table</code> de región por producto con la suma de montos y <code>fill_value=0</code>.</li>
+<li>Agregá una columna <code>monto_descuento</code> usando <code>apply</code> con una función propia.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés transformar tablas con las herramientas que se usan todos los días en producción.</p>
+<p class="lesson-end">Siguiente lección: trabajar con fechas y series temporales.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

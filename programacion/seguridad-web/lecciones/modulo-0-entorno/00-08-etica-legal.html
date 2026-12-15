@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética, legalidad y bug bounty - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Ética, legalidad y bug bounty</h1>
+<p class="lead">El conocimiento de seguridad es una herramienta poderosa, y el poder sin límites termina mal. Esta lección cierra el módulo de entorno con la parte que ningún curso técnico debería saltearse: la autorización escrita, las leyes que regulan el acceso no autorizado, la divulgación responsable y los programas de bug bounty donde la práctica se vuelve legal y remunerada. Acá definís la línea que separa al profesional del infractor.</p>
+
+<blockquote>
+La diferencia entre un analista y un delincuente no es la habilidad: es la autorización. El mismo payload que es legal dentro de un contrato de pentest es delito si se ejecuta contra un sistema ajeno sin permiso. La autorización se firma antes, se respeta durante y se cita después.
+</blockquote>
+
+<h2>La autorización escrita: el documento que lo cambia todo</h2>
+<p>Todo trabajo de seguridad ofensivo legítimo empieza con un <strong>contrato o autorización escrita</strong> que define el alcance (scope): qué sistemas, qué técnicas, qué horarios y qué personas están cubiertas. Sin ese documento, las mismas técnicas son actividades ilegales. La regla de oro del oficio: si no está escrito y firmado, no se hace. El alcance se revisa antes de empezar y se respeta al pie de la letra durante el proyecto.</p>
+<table>
+<thead>
+<tr><th>Elemento de la autorización</th><th>Qué define</th><th>Si se omite</th></tr>
+</thead>
+<tbody>
+<tr><td>Alcance (scope)</td><td>Dominios e IPs permitidos</td><td>Se toca lo prohibido sin querer</td></tr>
+<tr><td>Técnicas autorizadas</td><td>Qué tipo de pruebas</td><td>Una técnica fuera del acuerdo es delito</td></tr>
+<tr><td>Ventana de tiempo</td><td>Cuándo se puede probar</td><td>Pruebas fuera de horario rompen el acuerdo</td></tr>
+<tr><td>Contactos de emergencia</td><td>A quién avisar si algo se rompe</td><td>Un incidente no se reporta a tiempo</td></tr>
+</tbody>
+</table>
+
+<h3>El alcance: el documento más leído del proyecto</h3>
+<p>El alcance se lee y se re-lee. Los incidentes graves de pentest casi siempre vienen de una mala lectura del scope: probar sobre el "dominio principal" que en realidad apuntaba a otro ambiente, o ejecutar una técnica de fuerza bruta que no estaba en el acuerdo. El profesional marca el scope en sus herramientas (contexto en ZAP, scope en Burp) y verifica cada objetivo antes de cada prueba.</p>
+<p>Una buena práctica es guardar una copia del alcance firmado en la carpeta del proyecto y citar su fecha en el reporte final. También se documentan los sistemas fuera de alcance que aparecen durante el trabajo (por ejemplo, un subdominio no listado): se anotan, no se tocan, y se informan al cliente. Esa disciplina de "lo veo, no lo pruebo, lo reporto" es una señal de profesionalismo que los clientes notan.</p>
+
+<h2>Las leyes: qué dice la norma en el mundo real</h2>
+<p>La mayoría de los países penaliza el acceso no autorizado a sistemas de computación. En Estados Unidos es la <strong>Computer Fraud and Abuse Act (CFAA)</strong>; en España y América Latina, leyes de delitos informáticos (como el art. 264 del Código Penal argentino o el Código Penal español) castigan acceder, alterar o interferir sistemas ajenos sin autorización. Lo importante no es el nombre local, sino el principio universal: el permiso debe ser explícito, y la intención de "aprender" o "mostrar que se puede" no es defensa legal.</p>
+
+<h3>El consentimiento informado y la analogía de la puerta</h3>
+<p>Una analogía clásica: entrar a una casa con la puerta abierta para "ver qué hay" sigue siendo allanamiento si no es tu casa y no te invitaron. En sistemas funciona igual: que un sitio sea vulnerable o esté mal configurado no lo convierte en terreno libre. La vulnerabilidad del objetivo no cambia el delito; la autorización sí. Por eso este curso entrena en DVWA, Juice Shop y WebGoat, que te invitan a atacarlas.</p>
+
+<h2>Divulgación responsable</h2>
+<p>Cuando encontrás una vulnerabilidad real en un sistema ajeno (y hay un programa que lo permita), la forma correcta de manejarla es la <strong>divulgación responsable</strong>: avisarle al propietario con tiempo, darle detalles suficientes para reproducirla y corregirla, y darle una ventana razonable antes de hacer el hallazgo público. El anti-patrón es publicar el exploit o vender el dato. El profesional reporta, espera, y solo después de que el propietario tuvo su chance (y sin exponer detalles explotables) puede considerarse la divulgación pública.</p>
+<ol>
+<li>Confirmar el hallazgo y reproducirlo con evidencia clara y mínima.</li>
+<li>Contactar al propietario por el canal oficial (security.txt, página de reportes).</li>
+<li>Esperar la respuesta y colaborar durante la corrección.</li>
+<li>No exigir recompensa ni amenazar con publicar.</li>
+<li>Respetar la ventana acordada antes de cualquier divulgación pública.</li>
+</ol>
+
+<h2>Bug bounty: el trabajo legal de cazar bugs</h2>
+<p>Los <strong>programas de bug bounty</strong> son la forma legal y pública de encontrar vulnerabilidades: la empresa autoriza explícitamente a investigadores a probar sus sistemas (dentro de reglas), y paga recompensas por hallazgos válidos. Las plataformas más conocidas (HackerOne, Bugcrowd, YesWeHack) publican el alcance, las reglas y las recompensas de cada programa. Es un camino real para practicar con objetivos de producción, pero con reglas estrictas.</p>
+<table>
+<thead>
+<tr><th>Regla típica de un programa</th><th>Qué implica</th></tr>
+</thead>
+<tbody>
+<tr><td>Alcance limitado a dominios listados</td><td>Fuera de lista, prohibido</td></tr>
+<tr><td>Sin prueba de daño real</td><td>No borrar datos ni agotar recursos</td></tr>
+<tr><td>No usar herramientas automatizadas agresivas</td><td>Muchos programas los prohíben</td></tr>
+<tr><td>Reportar solo hallazgos nuevos</td><td>No re-reportar bugs ya conocidos</td></tr>
+</tbody>
+</table>
+
+<h3>¿Es el bug bounty un buen primer empleo?</h3>
+<p>El bug bounty es excelente para practicar y construir reputación, pero no es un camino lineal: la mayoría de los hallazgos son duplicados o fuera de alcance, y la recompensa es incierta. El consejo profesional es combinarlo con el aprendizaje estructurado (este curso) y con experiencia laboral en entornos autorizados, no dejarlo todo a la suerte de encontrar bugs en la semana.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es razonar "si una empresa no me dio permiso, pero el bug existe, me conviene explotarlo o vendérmelo". Eso es delito y además inútil para la carrera: un historial de acceso no autorizado es causa de despido y de denuncia penal. La corrección: si no hay programa autorizado, se practica en los laboratorios del curso (DVWA, Juice Shop, WebGoat), y los hallazgos de la vida real se reportan solo dentro de programas que lo permitan.
+</div>
+
+<h2>Ejemplo completo: verificar la política de un programa</h2>
+<p>Antes de tocar nada en un programa de bug bounty, el analista lee su política. Este flujo muestra cómo inspeccionar las reglas publicadas (aquí, de forma hipotética y local, la página de un programa de práctica). El patrón es universal: leer el alcance, leer las reglas, guardar evidencia.</p>
+<pre><code># 1. Buscar el archivo security.txt del programa
+curl -s https://ejemplo-practica.local/.well-known/security.txt
+# Contenido: Contact, Scope, Rules, Disclosure
+
+# 2. Leer el alcance (solo dominios listados)
+# Contact: security@empresa.local
+# Scope:
+#   - app.ejemplo-practica.local (en producción)
+#   - api.ejemplo-practica.local
+
+# 3. Verificar las reglas de cada categoría
+# Rules:
+#   - No atacar dominios fuera del scope
+#   - No usar escaneos activos automáticos
+#   - No modificar ni eliminar datos
+#   - Reportar con PoC mínimo
+
+# 4. Anotar la ventana de divulgación
+# Disclosure: 90 días antes de publicar</code></pre>
+<p>Con esa lectura, el analista sabe exactamente qué puede probar, qué herramientas puede usar y cómo debe reportar. Todo lo demás está fuera de límite, aunque técnicamente sea posible.</p>
+<p>La lectura del security.txt se hace antes de cualquier prueba, y se anota la fecha y la versión del documento. Si la política cambia a mitad de trabajo, el alcance nuevo se re-lee y se re-verifica; un hallazgo descubierto bajo una política no se puede reportar bajo otra distinta sin revisar las reglas vigentes.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se firma antes de tocar</strong>: el contrato o la autorización escrita se archiva y se cita en el reporte final ("de acuerdo con el alcance del 05/08/2026").</li>
+<li><strong>Se delimita el alcance en las herramientas</strong>: Burp y ZAP se configuran con scope para que la herramienta misma evite mandar tráfico fuera de lo permitido.</li>
+<li><strong>Se reporta con discreción</strong>: los hallazgos se comunican con evidencia mínima (PoC), sin datos reales de clientes y sin detalles que habiliten abuso.</li>
+<li><strong>Se construye reputación, no caos</strong>: el profesional se conoce por reportes claros y respetuosos, no por "encontrar" y amenazar con publicar.</li>
+<li><strong>La ética se practica en el lab</strong>: los hábitos que se forman atacando DVWA (respetar el alcance, documentar, no romper nada ajeno) son los mismos que se trasladan al trabajo con clientes reales.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Leé la política de un programa público conocido en alguna plataforma de bug bounty y copiá su alcance y sus reglas a un archivo de notas.</li>
+<li>Identificá en esa política tres técnicas que estén explícitamente prohibidas y explicá por qué creés que se prohíben.</li>
+<li>Escribí un párrafo describiendo el flujo correcto si encontraras un hallazgo real dentro de ese alcance.</li>
+<li>Compará ese flujo con lo que harías si el mismo hallazgo estuviera fuera del alcance, y explicá la diferencia legal.</li>
+<li>Redactá un mini "scope" propio de 3 puntos para tu laboratorio local de DVWA, como si le firmaras un contrato a un compañero.</li>
+</ol>
+<p>Si completaste los 5 pasos, cerrás el módulo con la brújula completa: el entorno técnico listo y el marco legal claro.</p>
+<p class="lesson-end">Siguiente lección: el OWASP Top 10, el panorama de las vulnerabilidades más importantes.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

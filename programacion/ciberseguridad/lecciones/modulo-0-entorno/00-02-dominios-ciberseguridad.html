@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dominios de la ciberseguridad - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Dominios de la ciberseguridad</h1>
+<p class="lead">La ciberseguridad no es una sola carrera: es un conjunto de especialidades que conviven y se complementan. En esta lección vas a recorrer los dominios principales —ofensivo, defensivo, forense, GRC y otros—, vas a entender qué hace cada uno y en cuál encaja mejor tu perfil. También vas a ver cómo se relacionan en un equipo de seguridad real.</p>
+
+<blockquote>
+Ningún dominio de la ciberseguridad existe aislado: el ofensivo encuentra fallas, el defensivo las vigila y las cierra, el forense reconstruye lo que pasó y GRC convierte todo eso en política y riesgo. El profesional completo entiende al menos un poquito de todos.
+</blockquote>
+
+<h2>El mapa de los dominios</h2>
+<p>Hay muchas formas de clasificar el campo. Una de las más usadas en la industria separa los dominios según su relación con el atacante y con el ciclo del incidente: algunos buscan anticipar el ataque (ofensivo), otros buscan impedirlo y detectarlo (defensivo), otros llegan después (forense y respuesta) y otros operan en el plano de la gestión (GRC y cumplimiento).</p>
+<table>
+<thead>
+<tr><th>Dominio</th><th>Mentalidad</th><th>Momentos en que actúa</th></tr>
+</thead>
+<tbody>
+<tr><td>Ofensivo / Red Team</td><td>Probar como atacante</td><td>Antes del incidente, en forma planificada</td></tr>
+<tr><td>Defensivo / Blue Team</td><td>Vigilar y contener</td><td>Todo el tiempo, en especial durante el ataque</td></tr>
+<tr><td>Respuesta a incidentes</td><td>Actuar con método</td><td>Durante y después del incidente</td></tr>
+<tr><td>Forense digital</td><td>Reconstruir evidencia</td><td>Después del incidente</td></tr>
+<tr><td>GRC</td><td>Gestionar riesgo y cumplimiento</td><td>De forma continua, transversal</td></tr>
+</tbody>
+</table>
+<p>Estos dominios no son puestos estancos: muchas personas pasan de uno a otro y hay roles híbridos. Pero conocerlos te permite elegir una ruta de aprendizaje y armar un portafolio coherente con el puesto que querés.</p>
+
+<h3>Por qué conviene conocerlos todos aunque elijas uno</h3>
+<p>Cuando un pentester reporta una vulnerabilidad, necesita entender cómo la detectaría el blue team para hacer una recomendación útil. Cuando un analista de SOC analiza una alerta, le sirve saber cómo piensa el ofensivo para entender el patrón del ataque. La especialidad te da profundidad; el panorama te da contexto. Este curso está armado para darte ambos.</p>
+
+<h2>Dominio ofensivo: red team, pentesting y bug bounty</h2>
+<p>El <strong>dominio ofensivo</strong> busca fallas en sistemas, aplicaciones y personas, con autorización previa, para descubrir vulnerabilidades antes que los atacantes reales. Incluye el pentesting (evaluación puntual con un alcance definido), el red teaming (simulación de adversario completa, sin que el blue team sepa exactamente cuándo) y el bug bounty (programas públicos donde empresas pagan por hallazgos válidos).</p>
+<ul>
+<li><strong>Reconocimiento</strong>: recolectar información pública y técnica sobre el objetivo.</li>
+<li><strong>Escaneo y enumeración</strong>: descubrir servicios, versiones, usuarios y rutas.</li>
+<li><strong>Explotación</strong>: demostrar que una vulnerabilidad se puede aprovechar (en laboratorios o sistemas autorizados).</li>
+<li><strong>Post-explotación</strong>: evaluar cuánto acceso se obtiene y qué se puede hacer con él.</li>
+<li><strong>Reporte</strong>: documentar cada hallazgo con evidencia reproducible.</li>
+</ul>
+<p>La clave legal y ética es que todo se hace con permiso escrito. Un pentester sin permiso deja de ser profesional y pasa a ser delincuente, aunque use las mismas herramientas.</p>
+
+<h3>Herramientas típicas del ofensivo</h3>
+<p>El ofensivo vive en Kali Linux (lo vas a ver en la lección 00-04) y usa herramientas como <code>nmap</code> para reconocimiento, <code>Burp Suite</code> o <code>OWASP ZAP</code> para aplicaciones web, <code>Metasploit</code> para explotación y <code>Wireshark</code> para entender el tráfico. Aprendé estas herramientas a fondo antes de sumar decenas de scripts exóticos.</p>
+
+<h2>Dominio defensivo: blue team y SOC</h2>
+<p>El <strong>dominio defensivo</strong> es el que vigila y protege la infraestructura en marcha. El corazón del blue team suele ser el <strong>SOC</strong> (Security Operations Center), un centro donde un equipo revisa alertas, monitorea logs, correlaciona eventos y responde a lo que parece sospechoso. El trabajo incluye el manejo de SIEM (como Splunk o Elastic), la gestión de reglas de detección, el análisis de malware y el hardening de sistemas.</p>
+<p>El analista de SOC pasa el día mirando eventos, descartando falsos positivos y escalando lo que sí parece un ataque. Es un trabajo de método y paciencia, donde la documentación y la comunicación importan tanto como la técnica.</p>
+<table>
+<thead>
+<tr><th>Herramienta defensiva</th><th>Qué hace</th><th>Ejemplo de uso</th></tr>
+</thead>
+<tbody>
+<tr><td>SIEM</td><td>Centraliza y correlaciona logs</td><td>Detectar varios intentos de login fallidos</td></tr>
+<tr><td>IDS / IPS</td><td>Detecta o bloquea tráfico anómalo</td><td>Alertar por patrones de escaneo</td></tr>
+<tr><td>EDR</td><td>Protege endpoints con telemetría</td><td>Ver procesos que intentan persistir</td></tr>
+<tr><td>WAF</td><td>Filtra tráfico hacia la web</td><td>Bloquear intentos de inyección SQL</td></tr>
+</tbody>
+</table>
+
+<h3>De dónde sale la información que analiza el SOC</h3>
+<p>Toda esa visibilidad depende de que los sistemas envíen logs: autenticaciones, conexiones de red, cambios de archivos, ejecución de procesos. Si un sistema no loguea, para el SOC es un punto ciego. Por eso una parte importante del defensivo es garantizar que los logs existan, estén centralizados y tengan retención suficiente. "Sin logs, no hay incidente que demostrar", es una frase que vas a escuchar seguido.</p>
+
+<h2>Forense digital y respuesta a incidentes</h2>
+<p>La <strong>respuesta a incidentes</strong> (IR) es el proceso de contener, erradicar y recuperarse de un ataque, y la <strong>forensia digital</strong> es la disciplina que reconstruye qué pasó a partir de la evidencia: discos, memoria, logs, redes y artefactos de sistema. Son dominios distintos que trabajan juntos: IR actúa para frenar el daño, forense conserva y analiza las pruebas con rigor metodológico.</p>
+<p>La forensia tiene reglas estrictas de manejo de evidencia: nada se altera, todo se copia antes de analizar, cada paso queda registrado (cadena de custodia). En una investigación real, la evidencia puede terminar en un tribunal, así que el rigor es innegociable.</p>
+<ul>
+<li><strong>Adquisición</strong>: hacer copias bit a bit de discos y capturas de memoria, sin modificar el original.</li>
+<li><strong>Análisis</strong>: buscar artefactos como archivos eliminados, historial, procesos y conexiones.</li>
+<li><strong>Correlación</strong>: unir la línea de tiempo de los eventos para reconstruir el ataque.</li>
+<li><strong>Presentación</strong>: explicar los hallazgos a un público técnico y no técnico, a veces en un tribunal.</li>
+</ul>
+<p>Si te atrae la parte de "armar el rompecabezas" y tenés paciencia para el detalle, este dominio es muy gratificante y tiene demanda estable.</p>
+
+<h3>La relación entre IR y forense</h3>
+<p>En la práctica, los equipos de IR usan técnicas forenses para decidir cómo contener: saber qué máquina se comprometió primero, qué herramienta usó el atacante y qué credenciales se movieron. La respuesta a incidentes sin forense es apagar incendios a ciegas; la forense sin respuesta es un análisis de laboratorio que llega tarde.</p>
+
+<h2>GRC: gobernanza, riesgo y cumplimiento</h2>
+<p>El dominio <strong>GRC</strong> (Governance, Risk and Compliance) se ocupa del lado de gestión: políticas de seguridad, evaluación de riesgos, marcos normativos (ISO 27001, NIST), requisitos legales (GDPR en Europa, leyes de protección de datos locales) y auditorías. No es "menos técnico", es técnico de otra manera: hay que entender la infraestructura lo suficiente para evaluar su riesgo y traducirlo a decisiones de negocio.</p>
+<table>
+<thead>
+<tr><th>Área GRC</th><th>Pregunta que responde</th><th>Entregable típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Gobernanza</td><td>¿Quién decide y con qué reglas?</td><td>Políticas, roles, comités</td></tr>
+<tr><td>Riesgo</td><td>¿Qué puede fallar y cuánto cuesta?</td><td>Matrices de riesgo, planes de tratamiento</td></tr>
+<tr><td>Cumplimiento</td><td>¿Estamos cumpliendo la norma?</td><td>Auditorías, evidencias, planes de remediación</td></tr>
+</tbody>
+</table>
+<p>Muchos perfiles de GRC vienen de otras áreas (auditoría, legal, IT) y aprenden seguridad después. Es una ruta muy válida y con salida laboral creciente, sobre todo en bancos, fintech y empresas reguladas.</p>
+
+<h3>El profesional "purple"</h3>
+<p>Existe además la tendencia al <strong>purple team</strong>, donde ofensivo y defensivo trabajan juntos deliberadamente: el red team ataca y el blue team usa esa información para mejorar detecciones, en vez de competir. Si te gusta la colaboración y ver ambos lados, es una meta excelente a mediano plazo.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para elegir dominio, probá un mini proyecto de cada uno antes de decidir: un reconocimiento con nmap en tu laboratorio (ofensivo), una revisión de logs del sistema (defensivo), una recuperación de archivos borrados (forense) y una matriz de riesgo simple (GRC). La afinidad se descubre haciendo, no leyendo listas de puestos.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+No caigas en la trampa de pensar que solo el pentesting "es seguridad". Los roles defensivos, forenses y de GRC tienen tanta demanda y tan buena carrera como el ofensivo, y a menudo más estabilidad. El mercado junior de pentesting está saturado; el de analista de SOC y gestión de vulnerabilidades tiene más vacantes abiertas para gente que recién empieza.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico del principiante: concentrarse solo en "herramientas de ataque" (exploits, payloads) y descuidar el reporte, el alcance y el contexto de negocio. Muchos juniors llegan a una entrevista sabiendo correr Metasploit pero sin poder explicar el impacto de un hallazgo ni redactar un reporte. La corrección: tratá la documentación, la comunicación y el entendimiento del riesgo como habilidades de seguridad de primera clase. En el trabajo real, se valora más al que explica bien un hallazgo menor que al que silencia uno importante con mal reporte.
+</div>
+
+<h2>Ejemplo completo: simular la división de tareas en un incidente</h2>
+<p>Para fijar cómo se conectan los dominios, mirá este mini caso: un analista defensivo detecta una alerta y todos los dominios entran en juego. Los comandos son reales y ejecutables en tu laboratorio local para practicar cada rol.</p>
+<pre><code># Blue team: detectar logins sospechosos en el sistema
+sudo grep "Failed password" /var/log/auth.log | tail -10
+
+# Ofensivo (autorizado, sobre tu propio lab): confirmar puertos expuestos
+nmap -sV 127.0.0.1
+
+# Forense: ver qué procesos corren y qué archivos se modificaron
+ps aux | head -20
+sudo find / -name "*.sh" -newer /etc/hostname 2>/dev/null | head
+
+# GRC: registrar el hallazgo con nivel de riesgo
+# hallazgo: intentos de fuerza bruta sobre SSH
+# impacto: medio (credenciales podrian caer)
+# recomendacion: deshabilitar login por password, usar llaves</code></pre>
+<p>Cada bloque corresponde a un dominio distinto, pero todos analizan el mismo problema desde ángulos complementarios. Cuando en un trabajo real un incidente llega al equipo, esa misma colaboración es la que permite responder bien.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los dominios se coordinan</strong>: el SOC dispara la alerta, IR contiene, forense recolecta evidencia y GRC gestiona la notificación legal y la comunicación.</li>
+<li><strong>El alcance define la línea</strong>: antes de cualquier actividad ofensiva se firma y se revisa el permiso; nadie trabaja fuera de él.</li>
+<li><strong>Se usan playbooks y runbooks</strong>: los procedimientos están documentados y se siguen paso a paso, incluso bajo presión.</li>
+<li><strong>La evidencia se preserva</strong>: en incidentes, primero se conserva lo que se va a analizar; recién después se actúa sobre los sistemas.</li>
+<li><strong>El aprendizaje vuelve al proceso</strong>: después de cada incidente se hace un post-mortem y se mejora la detección, las políticas y la capacitación.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Identificá en tu propia rutina tres datos o sistemas que valdría la pena proteger y anotá quién tiene acceso a cada uno.</li>
+<li>Elegí un dominio (ofensivo, defensivo, forense o GRC) y encontrá tres vacantes reales de analista junior en ese dominio.</li>
+<li>Anotá en las vacantes las cinco habilidades técnicas más pedidas y marcá cuáles ya tenés y cuáles te faltan.</li>
+<li>Buscá en internet una noticia de un incidente de seguridad conocido y clasificá los dominios que debieron participar en la respuesta.</li>
+<li>Escribí un párrafo con tu candidato de dominio favorito, por qué te atrae y qué mini proyecto vas a hacer primero para probarlo.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés dónde estás parado en el mapa de la ciberseguridad y tenés un primer plan para investigar tu dominio candidato.</p>
+<p class="lesson-end">Siguiente lección: Tríada CIA y modelo de riesgo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

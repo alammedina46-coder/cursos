@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardening de Docker y contenedores - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 5 · Hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Hardening de Docker y contenedores</h1>
+<p class="lead">Docker facilitó desplegar aplicaciones y también multiplicó la superficie de ataque: imágenes viejas con vulnerabilidades, procesos corriendo como root, secretos quemados en las capas y red por defecto abierta de par en par. Esta lección cubre los seis frentes del hardening de contenedores, con las herramientas concretas que usa la industria: Trivy para escanear imágenes y reglas de Dockerfile que se revisan en cada auditoría.</p>
+
+<blockquote>
+Un contenedor no es una máquina virtual: comparte el kernel con el host, así que un proceso comprometido dentro del contenedor está a un escape de kernel de convertirse en root del servidor. Cada capa de protección que agregás (usuario no root, filesystem de solo lectura, sin privilegios extra, red acotada) reduce la probabilidad de que ese escape llegue a existir.
+</blockquote>
+
+<h2>El primer error: correr como root</h2>
+<p>Si el <code>Dockerfile</code> no define un usuario, el proceso principal del contenedor corre como <code>root</code> por defecto. Un atacante que explota la aplicación obtiene root dentro del contenedor, y con él, la mejor posición para intentar el escape de kernel o para escalar por la red interna. La corrección es declarar un usuario no privilegiado en el Dockerfile y, si el proceso necesita escribir, montar volúmenes de escritura explícitos y acotados.</p>
+<table>
+<thead>
+<tr><th>Regla</th><th>Qué evita</th><th>Cómo se aplica</th></tr>
+</thead>
+<tbody>
+<tr><td>Usuario no root</td><td>Root dentro del contenedor</td><td><code>USER app</code> en el Dockerfile</td></tr>
+<tr><td>Read-only filesystem</td><td>Escritura de malware en disco</td><td><code>read_only: true</code> + tmpfs</td></tr>
+<tr><td>Sin cap-drop</td><td>Capabilities del kernel</td><td><code>cap_drop: [ALL]</code> + <code>cap_add</code> mínimas</td></tr>
+<tr><td>No privileged</td><td>Acceso total al host</td><td>Nunca <code>--privileged</code></td></tr>
+<tr><td>PID/network namespace</td><td>Visibilidad del host y de pares</td><td><code>pid_mode: host</code> prohibido</td></tr>
+</tbody>
+</table>
+<p>El patrón de las imágenes oficiales de Node y Python es exactamente ese: se copia el código con <code>chown</code> al usuario de la app y se declara <code>USER</code> al final del Dockerfile, porque todo lo que se instala antes (apt, npm) necesita root durante el build, pero en runtime no.</p>
+
+<h3>Read-only filesystem y cap_drop</h3>
+<p>Montar el filesystem del contenedor en solo lectura elimina la capacidad de persistir malware o modificar binarios: cualquier intento de escritura falla. Las áreas que sí necesitan escritura (logs, cache) se montan como <code>tmpfs</code> o volúmenes explícitos. A la vez, se descartan todas las capabilities del kernel con <code>cap_drop: [ALL]</code> y se vuelve a agregar solo la mínima necesaria (por ejemplo, <code>NET_BIND_SERVICE</code> si el proceso quiere el puerto 80). Menos capabilities significa menos superficie para un escape.</p>
+
+<h2>Image scanning: Trivy y docker scout</h2>
+<p>Una imagen se construye sobre una base que puede tener vulnerabilidades conocidas; escanearla es el equivalente a correr el antivirus antes de desplegar. <strong>Trivy</strong> escanea capas de la imagen, dependencias de sistemas operativos y paquetes de lenguajes, y reporta CVEs con severidad. <strong>Docker Scout</strong> integra el análisis en el flujo de Docker Desktop y en CI, mostrando el mismo tipo de resultados. La regla es escanear en cada build y fallar el pipeline si aparece una vulnerabilidad de severidad alta o crítica que no tenga parche.</p>
+<pre><code># Escaneo local con Trivy de la imagen recién construida
+trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed \
+  app-web:latest
+
+# Inspección de capas y secretos con docker scout
+docker scout cves app-web:latest
+
+# Checklist manual rápido de la imagen
+docker history --no-trunc app-web:latest | grep -i secret
+docker inspect app-web:latest | grep -i '"User"'</code></pre>
+<p>Los tres comandos de arriba resumen la disciplina: escaneo de vulnerabilidades con salida no cero si hay críticas, análisis de CVEs con Scout, y la inspección manual que mira si la imagen expone secretos en su historial o corre como root. El <code>docker history</code> es el truco de auditoría: los secretos quemados en un <code>ENV</code> o <code>RUN</code> quedan visibles en las capas para siempre.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Poner secretos como variables de entorno en el Dockerfile (<code>ENV API_KEY=...</code>) o pasarlos por <code>docker run --env</code> es el anti-patrón que convierte cada imagen en una fuga almacenada: las capas quedan quemadas en el registro y cualquiera con acceso al registro o a la imagen descargada los lee con <code>docker history</code>. La corrección: usar los <em>secrets</em> de BuildKit (<code>RUN --mount=type=secret</code>) durante el build y el mecanismo de secrets del orquestador (Docker secrets, Vault, Secrets Manager) en runtime, nunca como variables de entorno visibles en el historial.
+</div>
+
+<h2>No secrets en env ni en args</h2>
+<p>Además del Dockerfile, el patrón se repite en <code>docker run --env</code> y en <code>--build-arg</code> del build: ambos dejan los valores en el historial de la imagen o en el proceso del host. Las variables de entorno del runtime se inyectan desde el orquestador de forma efímera, y lo ideal es montarlas como archivos de secretos con permisos restringidos (los Docker secrets se montan como archivos, no como variables). La regla es una sola: el secreto viaja de un vault al proceso, sin pasar por el Dockerfile, el registro ni los logs del build.</p>
+<table>
+<thead>
+<tr><th>Forma de pasar el secreto</th><th>¿Queda en la imagen?</th><th>¿Segura?</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ENV</code> en Dockerfile</td><td>Sí, en la capa</td><td>No</td></tr>
+<tr><td><code>--build-arg</code></td><td>Sí, en el historial</td><td>No</td></tr>
+<tr><td><code>docker run --env</code></td><td>En el host, no en la imagen</td><td>Mejor, pero efímero</td></tr>
+<tr><td>Docker secrets / vault</td><td>No</td><td>Sí, es la forma correcta</td></tr>
+</tbody>
+</table>
+
+<h2>Red no-default y recursos acotados</h2>
+<p>Docker crea una red <code>bridge</code> por defecto donde los contenedores se ven entre sí sin restricción. En producción se definen redes propias por servicio, y los contenedores que no deben hablar entre sí no comparten red. También se acotan recursos (CPU, memoria) para que un contenedor comprometido no pueda consumir el host, y se restringe el acceso al socket de Docker desde la aplicación, porque ese socket es equivalente a root del host.</p>
+
+<h2>Kubernetes: el mismo hardening a escala</h2>
+<p>En Kubernetes el hardening del contenedor se refuerza desde el orquestador. Los Pod Security Standards definen tres niveles (privileged, baseline, restricted) y el nivel restricted prohíbe justamente lo que viste en esta lección: correr como root, escalar privilegios, montar el filesystem del host y usar hostNetwork. Cuando el controlador lo aplica, un Pod que no cumple no se programa, y la seguridad se vuelve política del clúster en vez de buena voluntad de cada equipo.</p>
+<h3>El securityContext del Pod</h3>
+<p>El <code>securityContext</code> declara por Pod o por contenedor las mismas reglas que vimos en compose: <code>readOnlyRootFilesystem</code>, <code>allowPrivilegeEscalation: false</code>, <code>capabilities.drop: [ALL]</code> y <code>runAsNonRoot: true</code>. Se exige que la imagen tenga un usuario definido, porque sin él el Pod falla al arrancar bajo la política restricted. Así, el escaneo de imágenes y el runtime seguro se combinan en un solo lugar declarativo.</p>
+<pre><code>securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: [ALL]
+  readOnlyRootFilesystem: true</code></pre>
+
+<h2>Ejemplo completo: Dockerfile y compose endurecidos</h2>
+<p>Un servicio Node completo con hardening de principio a fin, del Dockerfile al compose:</p>
+<pre><code>FROM node:20-slim AS builder
+RUN --mount=type=secret,id=api_key \
+    echo "build sin secretos en capas"
+
+FROM node:20-slim
+RUN groupadd -r app && useradd -r -g app -d /app app
+WORKDIR /app
+COPY package.json ./
+RUN npm ci --omit=dev
+COPY --chown=app:app . .
+USER app
+EXPOSE 3000
+CMD ["node", "src/server.js"]</code></pre>
+<pre><code>services:
+  app:
+    build: .
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    networks: [backend]
+    secrets:
+      - api_key
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 512M }
+
+secrets:
+  api_key:
+    file: ./secrets/api_key</code></pre>
+<p>El Dockerfile crea un usuario <code>app</code> y corre como él; el compose monta el filesystem en solo lectura con <code>tmpfs</code> para escrituras efímeras, descarta las capabilities, prohíbe nuevos privilegios, aísla la red y limita los recursos. El secreto viaja como archivo montado y nunca como variable de entorno. Con esa configuración, un compromiso de la app tiene muchísimo menos terreno para correr.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Escaneo en cada push</strong>: Trivy corre en el CI y bloquea el merge si hay CVEs críticos sin parche; las imágenes se firman y se ejecutan solo si la firma es válida.</li>
+<li><strong>Bases de imagen mínimas y actualizadas</strong>: imágenes distroless o <code>-slim</code>, reconstruidas con frecuencia, y dependencias que se renuevan para que el escaneo no acumule deuda.</li>
+<li><strong>Política de runtime</strong>: en Kubernetes el equivalente se fuerza con Pod Security Standards (baseline y restricted), que prohíben root, privileged y hostNetwork.</li>
+<li><strong>Auditoría de capas</strong>: cada imagen del registro se escanea con fecha y se revoca la antigua; los secretos quemados en el historial obligan a reconstruir la imagen, porque no se pueden borrar las capas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Construí una imagen simple sin <code>USER</code> y ejecutá <code>docker inspect</code> para confirmar que el proceso corre como root.</li>
+<li>Agregá el usuario <code>app</code> y <code>USER app</code> al Dockerfile, reconstruí y verificá el cambio con <code>docker inspect</code>.</li>
+<li>Escanéá tu imagen con <code>trivy image</code> y anotá cuántos hallazgos HIGH o CRITICAL aparecen.</li>
+<li>Ejecutá el contenedor con <code>read_only</code> y tmpfs, y probá escribir un archivo en <code>/tmp</code> (debería funcionar) y en el root (debería fallar).</li>
+<li>Usá <code>docker history</code> para inspeccionar tus propias imágenes: explicá por qué un <code>ENV</code> con un secreto sería un hallazgo crítico en una auditoría.</li>
+</ol>
+<p>Si completaste los 5 pasos, endurecés contenedores con las mismas reglas que revisa un equipo de seguridad en cada imagen que llega a producción.</p>
+<p class="lesson-end">Siguiente lección: gestión de secretos y configuración, el tema que cierra el Módulo 5 y todo el pipeline de hardening.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

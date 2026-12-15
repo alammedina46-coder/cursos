@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokens JWT - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>Tokens JWT</h1>
+<p class="lead">JWT (JSON Web Token) es el estándar de autenticación para APIs modernas: SPAs, apps móviles y microservicios lo usan a diario. En esta lección entendés sus tres partes, cómo se firma y verifica, el flujo de acceso + refresh, y los riesgos que tenés que evitar sí o sí.</p>
+
+<h2>Qué es un JWT</h2>
+<blockquote>Un JWT es un token autodescriptivo: contiene datos del usuario en formato JSON, firmado por el servidor. Al verificar la firma, el servidor sabe que el contenido no fue alterado. Como la firma lo protege, no necesita guardar estado en el servidor: es stateless.</blockquote>
+<p>Un JWT se ve así (tres partes separadas por puntos):</p>
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFuYSIsImlhdCI6MTc1MDAwMDAwMCwiZXhwIjoxNzUwMDg2NDAwfQ.firmaFalsaDeEjemplo</code></pre>
+
+<h2>Las tres partes del JWT</h2>
+<h3>1. Header</h3>
+<p>Indica el algoritmo de firma y el tipo. Base64 URL del JSON:</p>
+<pre><code>{"alg":"HS256","typ":"JWT"}</code></pre>
+<h3>2. Payload</h3>
+<p>Los datos (claims). Pueden ser estándar o propios:</p>
+<pre><code>{
+  "sub": "123",        // subject: id del usuario
+  "name": "Ana López",
+  "role": "admin",     // claim propio: rol
+  "iat": 1750000000,   // issued at: cuándo se emitió
+  "exp": 1750086400    // expiration: cuándo expira
+}</code></pre>
+<p>Claims comunes: <code>sub</code>, <code>iat</code>, <code>exp</code>, <code>iss</code> (emisor), <code>aud</code> (audiencia).</p>
+<h3>3. Firma</h3>
+<p>Se calcula hasheando header + payload con un secreto del servidor. Si alguien cambia una letra del payload, la firma deja de validar. El secreto (JWT_SECRET) nunca se comparte.</p>
+<pre><code>firma = HMACSHA256( base64(header) + "." + base64(payload), JWT_SECRET )</code></pre>
+
+<h2>Por qué es "stateless"</h2>
+<p>El servidor no guarda ninguna sesión. El token lleva sus propios datos y su firma. Cualquier servidor que conozca el secreto puede verificar el token sin consultar una base:</p>
+<ul>
+<li>Fácil de escalar horizontalmente (cualquier nodo valida).</li>
+<li>Ideal para APIs consumidas por apps móviles y SPAs.</li>
+<li>Pero: NO se puede revocar al instante. Un token válido es válido hasta que expira.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El payload NO está encriptado: está solo codificado en Base64. Cualquiera puede leerlo. Por eso NUNCA pongas contraseñas ni datos sensibles en un JWT. Solo la firma protege la integridad, no la confidencialidad.
+</div>
+
+<h2>Flujo completo de login con JWT</h2>
+<p>El flujo estándar en el trabajo usa dos tokens:</p>
+<ol>
+<li>El usuario manda email + contraseña a /login.</li>
+<li>El servidor verifica con bcrypt.</li>
+<li>El servidor genera un <strong>access token</strong> (corta duración, 15-60 min) y un <strong>refresh token</strong> (larga duración, días o semanas).</li>
+<li>El cliente guarda el access token y lo manda en el header <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>Cuando el access expira, el cliente usa el refresh token en /refresh para obtener un access nuevo, sin pedir la contraseña otra vez.</li>
+</ol>
+<p>¿Por qué dos tokens? Si roban un access token, expira pronto y el daño es limitado. El refresh token, en cambio, se puede revocar (se guarda en la base o se usa una lista negra) y dura poco. Es el equilibrio entre comodidad y seguridad.</p>
+
+<h2>Implementar login con JWT en Express</h2>
+<pre><code>npm install jsonwebtoken bcryptjs</code></pre>
+<pre><code>const jwt = require("jsonwebtoken");
+
+const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET;
+const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
+const ACCESS_MS = 15 * 60 * 1000;        // 15 minutos
+const REFRESH_MS = 7 * 24 * 60 * 60 * 1000;  // 7 días</code></pre>
+<pre><code>// Firmar tokens (se llama después de verificar la contraseña)
+function firmarTokens(usuario) {
+  const payload = { sub: usuario.id, role: usuario.role };
+
+  const access = jwt.sign(payload, ACCESS_SECRET, { expiresIn: "15m" });
+  const refresh = jwt.sign(payload, REFRESH_SECRET, { expiresIn: "7d" });
+  return { access, refresh };
+}
+
+// Verificar (middleware)
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization;   // "Bearer eyJ..."
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ error: "Token faltante" });
+  }
+
+  const token = header.slice("Bearer ".length);
+  try {
+    const payload = jwt.verify(token, ACCESS_SECRET);
+    req.usuario = { id: payload.sub, role: payload.role };
+    next();
+  } catch {
+    return res.status(401).json({ error: "Token inválido o expirado" });
+  }
+}</code></pre>
+<p>El middleware se usa igual que el de sesiones:</p>
+<pre><code>app.get("/perfil", requireAuth, (req, res) =&gt; {
+  res.json({ usuario: req.usuario });
+});</code></pre>
+
+<h3>Endpoint de refresh</h3>
+<pre><code>app.post("/refresh", (req, res) =&gt; {
+  const { refresh } = req.body;
+
+  try {
+    const payload = jwt.verify(refresh, REFRESH_SECRET);
+    // Nuevo access token con los mismos claims
+    const access = jwt.sign(
+      { sub: payload.sub, role: payload.role },
+      ACCESS_SECRET,
+      { expiresIn: "15m" }
+    );
+    res.json({ access });
+  } catch {
+    return res.status(401).json({ error: "Refresh inválido" });
+  }
+});</code></pre>
+<p>En una app real, el refresh token se guarda además en la base o en una lista para poder revocarlo. Sin eso, no podés "desloguear" a un usuario robado hasta que expire.</p>
+
+<h2>Dónde guardar el token en el cliente</h2>
+<p>Esta es una decisión de seguridad importante:</p>
+<table>
+<tr><th>Dónde</th><th>Riesgo</th><th>Veredicto</th></tr>
+<tr><td>localStorage / sessionStorage</td><td>Accesible a cualquier script (XSS lo roba fácil)</td><td>Evitar para access tokens</td></tr>
+<tr><td>Cookie HttpOnly</td><td>El JS no la lee; mitigas XSS</td><td>Recomendado en navegador</td></tr>
+<tr><td>Memoria (variable JS)</td><td>Se pierde al recargar la página</td><td>Usado en SPAs con refresh</td></tr>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La tendencia moderna: guardar el access token en memoria y el refresh token en una cookie httpOnly+secure+sameSite. El refresh se renueva en /refresh, y si el usuario recarga la página, la app usa el refresh para pedir un access nuevo sin pedir la contraseña.
+</div>
+
+<h2>Riesgos y buenas prácticas</h2>
+<ul>
+<li><strong>Secreto débil</strong>: JWT_SECRET debe ser largo y aleatorio (32+ bytes). Un secreto corto se puede forzar por fuerza bruta.</li>
+<li><strong>Token sin expiración</strong>: siempre usá exp. Si roban un token eterno, el daño es eterno.</li>
+<li><strong>No revocar</strong>: para cuentas comprometidas, mantené una lista negra de tokens o un refresh revocable.</li>
+<li><strong>HTTPS obligatorio</strong>: sin HTTPS, cualquier token que viaja se intercepta en el camino (lección 04-05).</li>
+<li><strong>No bajar el algoritmo</strong>: fijá <code>algorithms: ["HS256"]</code> en jwt.verify para evitar ataques "alg=none" de la vieja escuela.</li>
+<li><strong>No meter datos sensibles</strong> en el payload.</li>
+</ul>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más grave: dejar un JWT_SECRET de ejemplo en el código ("secreto", "changeme"). Cualquiera con el secreto puede firmar tokens y hacerse pasar por cualquier usuario, incluido un admin. El secreto va en el .env (lección 00-08) y se rota si hay sospecha de fuga.
+</div>
+
+<h2>Access + refresh en la práctica</h2>
+<pre><code>// jsonwebtoken verifica la expiración sola
+// No reinventes: no compares fechas a mano, usá expiresIn</code></pre>
+<p>Un truco usado en equipos: verificar el access token en cada request (stateless, rápido), y al detectar expiración, el cliente pide un nuevo access al /refresh. El refresh token, en cambio, se valida contra la base para poder revocarlo si hace falta. Así tenés velocidad de JWT y control de revocación.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En la mayoría de APIs modernas:</p>
+<ol>
+<li>Login devuelve access + refresh (o guarda el refresh en cookie).</li>
+<li>Cada request manda <code>Authorization: Bearer &lt;access&gt;</code>.</li>
+<li>El access expira en minutos; el refresh, en días.</li>
+<li>Se usa HTTPS obligatorio y CORS restringido a los orígenes de la app.</li>
+<li>Los secretos viven en el panel del proveedor de hosting, rotados periódicamente.</li>
+</ol>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Poner el secreto en el código o subirlo a GitHub.</li>
+<li>Tokens sin expiración.</li>
+<li>Guardar el access token en localStorage sin pensar en XSS.</li>
+<li>Leer el payload sin verificar la firma.</li>
+<li>No manejar el error 401 y dejar al usuario "colgado".</li>
+<li>Mezclar refresh y access con el mismo secreto y la misma duración.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala jsonwebtoken y crea un endpoint /login que devuelva access y refresh.</li>
+<li>Configura expiresIn de 15m para access y 7d para refresh, con secretos distintos en el .env.</li>
+<li>Crea el middleware requireAuth y una ruta /perfil protegida.</li>
+<li>Prueba en Postman: login, copiar el access, usarlo en el header Authorization, y ver el 401 al expirar.</li>
+<li>Crea /refresh que devuelva un access nuevo con un refresh válido.</li>
+<li>Escribe un token con el payload cambiado a mano y verifica que la firma lo rechaza.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

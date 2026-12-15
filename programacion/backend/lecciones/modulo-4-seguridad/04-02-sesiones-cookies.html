@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesiones y cookies - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>Sesiones y cookies</h1>
+<p class="lead">HTTP no recuerda nada entre peticiones: es un protocolo sin estado. Para que "recuerde" quién sos, usamos cookies y sesiones. En esta lección vemos cómo funcionan, sus atributos de seguridad y cómo implementar un login con cookie de sesión en Express.</p>
+
+<h2>El problema: HTTP no tiene memoria</h2>
+<p>Cada request es independiente. Cuando entrás a tu cuenta y hacés un request, el servidor no sabe que ya te autenticaste en el anterior. Necesitamos un mecanismo para recordar, en cada petición, quién la está haciendo.</p>
+<blockquote>Una cookie es un pequeño dato que el servidor manda al navegador y el navegador reenvía automáticamente en cada petición al mismo dominio. Con una cookie, el servidor "identifica" al cliente en cada request.</blockquote>
+
+<h2>Cómo funciona el flujo con cookies</h2>
+<ol>
+<li>El usuario manda usuario y contraseña a /login.</li>
+<li>El servidor verifica (bcrypt, lección 04-01) y crea una <strong>sesión</strong>: un registro guardado en el servidor (base de datos o memoria) con el id del usuario.</li>
+<li>El servidor manda una cookie con el id de sesión: <code>Set-Cookie: session=abc123</code>.</li>
+<li>El navegador guarda la cookie y la reenvía en cada request siguiente: <code>Cookie: session=abc123</code>.</li>
+<li>El servidor busca la sesión por ese id, encuentra al usuario, y responde sus datos.</li>
+</ol>
+<p>La clave: el dato sensible (quién es el usuario) vive en el <strong>servidor</strong>. La cookie solo lleva una referencia (el id de sesión).</p>
+
+<h2>Estado en una API: sesiones en el servidor</h2>
+<p>Las sesiones guardadas en el servidor son el modelo clásico. El estado está en el servidor; el cliente solo guarda una llave. Ventaja: podés invalidar una sesión cuando querés (logout, bloqueo, expiración) porque controlás el registro.</p>
+<p>El almacenamiento de sesiones importa:</p>
+<ul>
+<li>En memoria: sirve para desarrollo, pero se pierde al reiniciar el server.</li>
+<li>En base de datos: lo que usan las apps reales, sobrevive reinicios y escala.</li>
+<li>En Redis: para alta concurrencia, sesiones accesibles desde muchos servidores.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si guardás sesiones solo en memoria y tenés dos servidores detrás de un balanceador, un usuario entra al servidor A y su siguiente request va al B, que no tiene su sesión. Por eso en producción las sesiones viven en una base compartida (Postgres, Redis). Sin eso, "no me deja entrar / me saca solo" es el síntoma típico.
+</div>
+
+<h2>Atributos de seguridad de las cookies</h2>
+<p>Las cookies se configuran con atributos. Los tres de seguridad son obligatorios en producción:</p>
+<table>
+<tr><th>Atributo</th><th>Qué hace</th><th>Recomendado</th></tr>
+<tr><td>HttpOnly</td><td>El JavaScript del navegador no puede leer la cookie. Bloquea robo de sesión por XSS.</td><td>Siempre true</td></tr>
+<tr><td>Secure</td><td>La cookie solo viaja por HTTPS.</td><td>Siempre true en prod</td></tr>
+<tr><td>SameSite</td><td>Controla si la cookie viaja en peticiones de otros sitios. Mitiga CSRF.</td><td>Lax o Strict</td></tr>
+</table>
+<pre><code>res.cookie("session", sessionId, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 7 * 24 * 60 * 60 * 1000  // 7 días en milisegundos
+});</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Sin HttpOnly, un script malicioso inyectado en tu página (XSS) puede leer la cookie y robar la sesión. Sin SameSite, otro sitio puede disparar requests usando tu sesión (CSRF). Estas dos configuraciones son lo primero que revisa un auditor.
+</div>
+
+<h2>Implementar login con sesión en Express</h2>
+<p>Vamos a implementarlo paso a paso. Necesitamos cookie-parser y un almacén de sesiones. Para el ejemplo usamos una base Postgres con la tabla sesiones:</p>
+<pre><code>CREATE TABLE sesiones (
+  id TEXT PRIMARY KEY,
+  usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
+  creada_en TIMESTAMPTZ DEFAULT NOW(),
+  expira_en TIMESTAMPTZ NOT NULL
+);</code></pre>
+<pre><code>npm install express cookie-parser bcryptjs pg</code></pre>
+<pre><code>const express = require("express");
+const cookieParser = require("cookie-parser");
+const crypto = require("crypto");
+const bcrypt = require("bcryptjs");
+const { Pool } = require("pg");
+
+const app = express();
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+app.use(express.json());
+app.use(cookieParser());
+
+// LOGIN: verifica credenciales y crea sesión
+app.post("/login", async (req, res) =&gt; {
+  const { email, password } = req.body;
+
+  const resultado = await pool.query(
+    "SELECT * FROM usuarios WHERE email = $1",
+    [email]
+  );
+  const usuario = resultado.rows[0];
+
+  // Mensaje genérico ante cualquier fallo
+  if (!usuario || !(await bcrypt.compare(password, usuario.password_hash))) {
+    return res.status(401).json({ error: "Credenciales inválidas" });
+  }
+
+  // Crear sesión en la base
+  const sessionId = crypto.randomBytes(32).toString("hex");
+  await pool.query(
+    "INSERT INTO sesiones (id, usuario_id, expira_en) VALUES ($1, $2, NOW() + interval '7 days')",
+    [sessionId, usuario.id]
+  );
+
+  // Mandar la cookie segura
+  res.cookie("session", sessionId, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax"
+  });
+
+  res.json({ ok: true, usuario: { id: usuario.id, email: usuario.email } });
+});
+
+// MIDDLEWARE: lee la cookie y carga el usuario
+async function requireAuth(req, res, next) {
+  const sessionId = req.cookies.session;
+  if (!sessionId) return res.status(401).json({ error: "No autenticado" });
+
+  const resultado = await pool.query(
+    `SELECT u.* FROM sesiones s
+     JOIN usuarios u ON u.id = s.usuario_id
+     WHERE s.id = $1 AND s.expira_en &gt; NOW()`,
+    [sessionId]
+  );
+  if (!resultado.rows[0]) return res.status(401).json({ error: "Sesión inválida" });
+
+  req.usuario = resultado.rows[0];
+  next();
+}
+
+// RUTA PROTEGIDA
+app.get("/perfil", requireAuth, (req, res) =&gt; {
+  res.json({ usuario: req.usuario });
+});
+
+// LOGOUT: borra la sesión y la cookie
+app.post("/logout", async (req, res) =&gt; {
+  const sessionId = req.cookies.session;
+  if (sessionId) {
+    await pool.query("DELETE FROM sesiones WHERE id = $1", [sessionId]);
+  }
+  res.clearCookie("session");
+  res.json({ ok: true });
+});
+
+app.listen(3000);</code></pre>
+
+<h2>Explicación del código</h2>
+<ul>
+<li><strong>Login</strong>: busca por email, compara con bcrypt, crea una sesión con un id aleatorio y la guarda con expiración.</li>
+<li><strong>requireAuth</strong>: lee la cookie, busca la sesión viva en la base, y si existe pone <code>req.usuario</code> para que el siguiente middleware use sus datos.</li>
+<li><strong>Logout</strong>: borra la sesión del servidor y limpia la cookie. La sesión muere de verdad, no solo en el cliente.</li>
+</ul>
+<p>Nota: usamos <code>$1</code> en las queries (parámetros) en vez de concatenar strings. Eso previene inyección SQL (lección 04-05).</p>
+
+<h2>Diferencias con JWT</h2>
+<p>Hay dos grandes familias de autenticación. Elegir entre ellas depende del caso:</p>
+<table>
+<tr><th>Criterio</th><th>Sesión con cookie</th><th>JWT (lección 04-03)</th></tr>
+<tr><td>Dónde vive el estado</td><td>En el servidor (BD, Redis)</td><td>En el token que guarda el cliente</td></tr>
+<tr><td>Invalidar al instante</td><td>Sí, borrás la sesión</td><td>Difícil, el token sigue válido hasta expirar</td></tr>
+<tr><td>Escalado horizontal</td><td>Necesita almacén compartido</td><td>No necesita estado (stateless)</td></tr>
+<tr><td>Uso típico</td><td>Web apps clásicas con navegador</td><td>APIs, SPAs, apps móviles, microservicios</td></tr>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Si tu cliente es un navegador y tu app es clásica (server-rendered o SPA con tu propio dominio), las cookies de sesión son más seguras y simples (el navegador las manda solo). Si tenés una API consumida por apps móviles, otras APIs o múltiples dominios, los tokens JWT son más naturales. El tema de JWT en profundidad lo vemos en la próxima lección.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En empresas con muchas sesiones se usa Redis como almacén de sesiones (con la librería connect-redis) y las cookies van con HttpOnly + Secure + SameSite siempre. Además se agregan: rotación del id de sesión al hacer login, expiración renovable ("recuerdame"), y rate limiting en el login. La sesión se borra al cerrar, al expirar o al bloquear una cuenta.</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Guardar sesiones solo en memoria y fallar al escalar.</li>
+<li>Olvidar HttpOnly y exponer la cookie a XSS.</li>
+<li>Olvidar Secure y mandar la cookie por HTTP en producción.</li>
+<li>No verificar expira_en y dejar sesiones eternas.</li>
+<li>Guardar el id de usuario en la cookie en vez de una referencia a la sesión.</li>
+<li>No borrar la sesión en el servidor en el logout.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea la tabla sesiones en tu PostgreSQL.</li>
+<li>Implementa el endpoint /login con cookie httpOnly y la sesión en la base.</li>
+<li>Agrega el middleware requireAuth y una ruta /perfil protegida.</li>
+<li>Prueba en Postman: login, usar la cookie, y acceder a /perfil.</li>
+<li>Implementa /logout y verifica que la cookie ya no sirve.</li>
+<li>Prueba acceder a /perfil sin cookie y confirma el 401.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración segura de frameworks - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 5 · Hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Configuración segura de frameworks</h1>
+<p class="lead">Los frameworks modernos traen seguridad incorporada: CSRF integrado, escape automático de plantillas, parámetros seguros para cookies. El problema nunca es lo que el framework sabe hacer, sino lo que el desarrollador desactiva para que "las cosas funcionen". Esta lección te enseña a sanear Django, Express y Rails: DEBUG apagado, secret keys fuera del código, headers de seguridad y el uso correcto de la protección integrada.</p>
+
+<blockquote>
+Un framework seguro es como un auto con cinturones y airbags: si desactivás las protecciones, no te vas a enterar hasta el accidente. La mayoría de los hallazgos críticos en auditorías de frameworks no son exploits sofisticados, sino switches que quedaron en el modo por defecto inseguro: DEBUG activo en producción, secret key hardcodeada, o CSRF deshabilitado porque "la API no lo necesita".
+</blockquote>
+
+<h2>Los settings por defecto peligrosos</h2>
+<p>Cada framework trae un conjunto de valores que son inseguros fuera del desarrollo. En Django, <code>DEBUG = True</code> expone stack traces, variables de entorno y credenciales en pantalla ante cualquier error. En Express, el error handler por defecto imprime el stack. En Rails, <code>config.force_ssl</code> apagado deja el tráfico en claro. La disciplina es simple: lo que es cómodo en desarrollo debe cambiarse explícitamente en producción, y esos cambios se revisan en el deploy, no en el código.</p>
+<table>
+<thead>
+<tr><th>Framework</th><th>Setting inseguro</th><th>Riesgo</th><th>Valor seguro</th></tr>
+</thead>
+<tbody>
+<tr><td>Django</td><td><code>DEBUG = True</code></td><td>Stack traces y credenciales filtradas</td><td><code>False</code></td></tr>
+<tr><td>Django</td><td><code>SECRET_KEY</code> en código</td><td>Falsificación de sesiones y firmas</td><td>Variable de entorno / vault</td></tr>
+<tr><td>Express</td><td>Error handler por defecto</td><td>Detalles del stack al cliente</td><td>Handler propio sin internals</td></tr>
+<tr><td>Rails</td><td><code>force_ssl = false</code></td><td>Cookies por HTTP plano</td><td><code>true</code></td></tr>
+<tr><td>Rails</td><td><code>secret_key_base</code> en el repo</td><td>Forja de cookies firmadas</td><td>Variables de entorno</td></tr>
+</tbody>
+</table>
+<p>La regla para las secret keys: si aparece en el repositorio, se considera comprometida. Django usa <code>SECRET_KEY</code> para firmar sesiones y tokens CSRF; Rails usa <code>secret_key_base</code> para sus cookies firmadas. En Express no hay una clave única, pero los secretos de sesión de <code>express-session</code> cumplen el mismo papel. Todas deben vivir fuera del código, en el entorno o en un vault.</p>
+
+<h3>DEBUG activo en producción: la fuga silenciosa</h3>
+<p>El caso más común de hallazgo crítico: <code>DEBUG = True</code> en Django expone en la página de error la configuración completa, incluyendo <code>SECRET_KEY</code>, credenciales de base de datos y claves de servicios externos. El atacante solo necesita provocar un error (una ruta inexistente suele bastar) para verlo todo. La corrección es una política de entorno: producción lee <code>DEBUG</code> desde la variable de entorno y el deploy la fuerza a <code>False</code>, con pruebas que fallan si detectan el modo de desarrollo.</p>
+
+<h2>CSRF integrado y su mal uso</h2>
+<p>Django y Rails protegen contra CSRF de fábrica: generan un token por sesión y lo verifican en cada POST. El patrón inseguro es desactivar el middleware con <code>@csrf_exempt</code> o <code>protect_from_forgery skip</code> sin entender por qué. Para APIs que no usan cookies, la alternativa correcta no es desactivar CSRF sino usar autenticación por token con headers que no se envían automáticamente (como <code>Authorization: Bearer</code>), que no tienen el problema del envío automático de cookies del navegador.</p>
+<table>
+<thead>
+<tr><th>Escenario</th><th>Solución correcta</th><th>Solución insegura</th></tr>
+</thead>
+<tbody>
+<tr><td>Formularios HTML con cookies</td><td>Token CSRF del framework</td><td>Desactivar la protección</td></tr>
+<tr><td>API con cookies</td><td>Token CSRF + SameSite</td><td>Confiar solo en SameSite</td></tr>
+<tr><td>API con Bearer token</td><td>Header Authorization, sin cookie</td><td>Cookie de sesión sin CSRF</td></tr>
+</tbody>
+</table>
+<p>El principio detrás de CSRF es que el navegador envía cookies automáticamente con cualquier petición a tu dominio. Si la autenticación vive en un header que JavaScript debe armar, el atacante no puede forzar el envío desde otro sitio. Por eso las APIs modernas prefieren tokens en headers y dejan de pelear con CSRF.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Poner la <code>SECRET_KEY</code> de Django o el <code>secret_key_base</code> de Rails dentro del archivo de configuración que se commitea es el anti-patrón que aparece en el 90% de los repositorios auditados: cualquier colaborador, o cualquiera que acceda al repo, puede forjar sesiones, tokens y cookies. La corrección: leerlos de variables de entorno (<code>os.environ["SECRET_KEY"]</code>), rotarlos al detectar una filtración y nunca mostrarlos en logs ni en pantallas de error.
+</div>
+
+<h2>Headers y cookies seguras en el framework</h2>
+<p>Los frameworks permiten configurar cookies de sesión seguras y emitir los headers de seguridad del módulo 3 sin tocar el servidor web. En Django: <code>SESSION_COOKIE_HTTPONLY = True</code>, <code>SESSION_COOKIE_SECURE = True</code> y <code>CSRF_COOKIE_SECURE</code>. En Rails: <code>config.session_store :cookie_store, secure: true, httponly: true</code>. Y la familia de headers (X-Frame-Options, nosniff, CSP) se emite desde el middleware de cada framework, manteniendo la protección incluso si el servidor web cambia.</p>
+<pre><code># Django settings.py (produccion)
+import os
+SECRET_KEY = os.environ["SECRET_KEY"]
+DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "false"
+ALLOWED_HOSTS = ["ejemplo.local"]
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SECURE_SSL_REDIRECT = True
+SECURE_HSTS_SECONDS = 31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_BROWSER_XSS_FILTER = True</code></pre>
+<p>Ese bloque de settings resume la lección: secretos del entorno, DEBUG controlado por entorno, hosts restringidos, cookies seguras y la familia <code>SECURE_*</code> que produce los headers de seguridad. En Express el equivalente se arma con <code>helmet()</code>, que agrupa los headers en un solo middleware y se configura en una línea.</p>
+
+<h2>La configuración por entorno</h2>
+<p>La seguridad de la configuración depende de que el entorno de producción no sea igual al de desarrollo. La práctica es separar por variables de entorno: DEBUG solo se activa si la variable lo pide explícitamente, los hosts permitidos se definen por entorno y las credenciales viven en el gestor de secretos de ese entorno. Así, copiar la configuración de dev a prod no arrastra el modo inseguro.</p>
+<h3>Falla seguro, no inseguro</h3>
+<p>El principio de fallar seguro aplica a la configuración: si una variable falta o es inválida, el sistema debería negarse a arrancar en lugar de arrancar con valores por defecto inseguros. Por ejemplo, si <code>SECURE_SSL_REDIRECT</code> no está definido en producción, el deploy aborta. Ese comportamiento se logra validando la configuración en el arranque, y es el estándar en las plantillas de los frameworks grandes.</p>
+<pre><code># Django: validar la configuracion al arrancar
+def validar_produccion():
+    if os.environ.get("ENV") != "prod":
+        return
+    assert not DEBUG, "DEBUG prohibido en produccion"
+    assert SECURE_SSL_REDIRECT, "HTTP plano prohibido"
+    assert SESSION_COOKIE_SECURE, "cookies sin Secure prohibidas"
+    print("configuracion valida para produccion")</code></pre>
+
+<h2>Ejemplo completo: Express con helmet y sesiones seguras</h2>
+<p>Un backend Express saneado de punta a punta, con helmet, sesión con cookie segura y error handler sin internals:</p>
+<pre><code>const express = require("express");
+const helmet = require("helmet");
+const session = require("express-session");
+const crypto = require("crypto");
+
+const app = express();
+app.use(helmet());
+app.disable("x-powered-by");
+
+const SECRETO = process.env.SESSION_SECRET;
+if (!SECRETO) throw new Error("SESSION_SECRET no configurado");
+
+app.use(session({
+  secret: SECRETO,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, secure: true, sameSite: "strict", maxAge: 1800000 }
+}));
+
+app.get("/login", (req, res) => {
+  req.session.user = { id: crypto.randomUUID() };
+  res.send("sesion iniciada");
+});
+
+app.use((err, req, res, next) => {
+  console.error("Error interno", err.message);
+  res.status(500).send("Error interno del servidor");
+});</code></pre>
+<p>helmet emite los headers de seguridad, el secret vive en el entorno, la cookie de sesión es <code>httpOnly</code>, <code>secure</code> y <code>sameSite</code>, y el error handler nunca filtra el stack al cliente. Nada de eso es código nuevo: es usar las protecciones que el framework ya ofrece, sin desactivarlas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Checklist de configuración del framework</strong>: DEBUG off, secretos en entorno, hosts acotados, cookies seguras y CSRF activo se revisan en cada auditoría y en el pipeline de CI.</li>
+<li><strong>Falla de deploy segura</strong>: el entorno de producción se levanta con las variables correctas o no se levanta; si <code>DEBUG</code> no está definido, el deploy aborta en vez de arrancar inseguro.</li>
+<li><strong>Escaneo de secretos en el repo</strong>: herramientas como gitleaks o trufflehog corren en cada commit para que ninguna clave llegue al historial de Git.</li>
+<li><strong>Pruebas automáticas de configuración</strong>: tests que asertan que <code>settings.DEBUG</code> es falso en producción y que los headers esperados aparecen en la respuesta de prueba.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una app Django de prueba con <code>DEBUG = True</code>, provocá un error en una ruta y anotá todo lo que muestra la página de error.</li>
+<li>Cambiá <code>DEBUG = False</code> y configurá <code>ALLOWED_HOSTS</code>, y volvé a provocar el error: compará la diferencia.</li>
+<li>Movié la <code>SECRET_KEY</code> a una variable de entorno y verificá que tu app sigue firmando sesiones.</li>
+<li>En una app Express, agregá <code>helmet()</code> y compará los headers de una respuesta con y sin el middleware usando <code>curl -I</code>.</li>
+<li>Escribí un test que verifique que <code>SESSION_COOKIE_HTTPONLY</code> y <code>SESSION_COOKIE_SECURE</code> están activos en el entorno de producción.</li>
+</ol>
+<p>Si completaste los 5 pasos, configurás frameworks con la misma disciplina que un equipo de seguridad, sin depender de la suerte ni de los defaults.</p>
+<p class="lesson-end">Siguiente lección: hardening de bases de datos, el activo que no debería estar nunca al alcance de un web shell.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../assets/js/lesson.js"></script>
+</body>
+</html>
