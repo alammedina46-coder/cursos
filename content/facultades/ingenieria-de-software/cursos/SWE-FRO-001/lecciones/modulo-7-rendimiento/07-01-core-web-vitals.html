@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Web Vitals y medición de rendimiento - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 7 · Rendimiento y calidad</span>
+</header>
+<main class="lesson-content">
+<h1>Core Web Vitals y medición de rendimiento</h1>
+<p class="lead">Antes de optimizar una aplicación hay que poder medirla. En esta lección vas a entender qué son los Core Web Vitals, cómo interpretarlos con Lighthouse y qué causas típicas están detrás de cada métrica.</p>
+
+<blockquote>El rendimiento no es un adorno: es una característica del producto que afecta la conversión, el SEO y la percepción de la marca. Una página lenta pierde usuarios y buscadores antes de que llegue un solo test a descubrirlo.</blockquote>
+
+<h2>Qué son los Core Web Vitals</h2>
+<p>Los Core Web Vitals son un conjunto de métricas oficiales de Google que describen la experiencia real de quien visita tu sitio. Se organizan en tres ejes: velocidad de carga, capacidad de respuesta y estabilidad visual.</p>
+<h3>Las tres métricas oficiales</h3>
+<ul>
+<li><strong>LCP (Largest Contentful Paint):</strong> cuánto tarda en pintarse el contenido más grande y relevante de la página.</li>
+<li><strong>INP (Interaction to Next Paint):</strong> cuánto tarda la interfaz en reaccionar cuando la persona hace clic, toca o escribe.</li>
+<li><strong>CLS (Cumulative Layout Shift):</strong> cuánto se desplaza el contenido de forma inesperada mientras la página carga.</li>
+</ul>
+<h3>Por qué Google las define y las castiga</h3>
+<p>Google usa estas métricas como señal de ranking: un sitio con malos Core Web Vitals pierde posiciones frente a uno con mejor experiencia. Además, el rendimiento tiene efecto directo en el negocio: estudios de la industria muestran que una décima de segundo de mejora se traduce en más conversión y más permanencia.</p>
+
+<h2>Valores que se consideran buenos</h2>
+<p>Google define umbrales claros. Cumplirlos es el objetivo de cualquier optimización seria.</p>
+<h3>Resumen de umbrales</h3>
+<table>
+<thead><tr><th>Métrica</th><th>Qué mide</th><th>Bueno</th><th>Necesita mejora</th><th>Deficiente</th></tr></thead>
+<tbody>
+<tr><td>LCP</td><td>Velocidad de carga del contenido principal</td><td>Menor a 2.5 s</td><td>2.5 a 4 s</td><td>Mayor a 4 s</td></tr>
+<tr><td>INP</td><td>Respuesta a las interacciones</td><td>Menor a 200 ms</td><td>200 a 500 ms</td><td>Mayor a 500 ms</td></tr>
+<tr><td>CLS</td><td>Estabilidad visual</td><td>Menor a 0.1</td><td>0.1 a 0.25</td><td>Mayor a 0.25</td></tr>
+</tbody>
+</table>
+<h3>Laboratorio versus campo</h3>
+<p>Existen dos formas de medir: la de <strong>laboratorio</strong> (Lighthouse sobre una URL, en condiciones controladas) y la de <strong>campo</strong> (datos reales de usuarios, vía el reporte de CrUX en PageSpeed Insights). La de campo es la verdad; la de laboratorio es una aproximación útil para iterar rápido.</p>
+
+<h2>Cómo se miden con Lighthouse</h2>
+<p>Lighthouse es la herramienta de auditoría que viene dentro de Chrome DevTools. Se abre con F12, se va a la pestaña Lighthouse y se ejecuta sobre la URL. También funciona sobre un servidor local y desde el panel de PageSpeed Insights.</p>
+<pre><code>DevTools &gt; pestaña Lighthouse
+&gt; Categoría: Performance
+&gt; Ejecutar auditoría</code></pre>
+<p>Lighthouse genera un puntaje de 0 a 100 por categoría y señala oportunidades concretas, como eliminar recursos que bloquean el renderizado o reducir el tamaño de las imágenes.</p>
+<h3>Condiciones para que las mediciones sean comparables</h3>
+<ul>
+<li>Usa siempre el mismo dispositivo y la misma conexión emulada.</li>
+<li>Desactiva las extensiones del navegador antes de medir.</li>
+<li>Mide siempre la misma URL, incluida la ruta interna que te importa.</li>
+</ul>
+
+<h2>Causas típicas de un mal LCP</h2>
+<ul>
+<li><strong>Servidor lento:</strong> respuesta tardía del backend o del hosting.</li>
+<li><strong>CSS y JavaScript que bloquean el render:</strong> el navegador no pinta nada hasta procesarlos.</li>
+<li><strong>Imagen principal demasiado grande:</strong> el LCP suele ser la imagen hero de la portada.</li>
+<li><strong>Poca caché:</strong> los recursos se vuelven a descargar en cada visita.</li>
+</ul>
+<h3>Cómo atacar la causa correcta</h3>
+<p>El navegador pinta el LCP solo después de recibir el HTML y renderizarlo. Si tu problema es el servidor, optimizar imágenes no te sirve. Por eso el orden profesional es: medir con el árbol de recursos, ver qué tarda más (respuesta del servidor, CSS, imagen) y atacar ese eslabón.</p>
+
+<h2>Causas típicas de un mal INP</h2>
+<ul>
+<li><strong>Tareas largas en el hilo principal:</strong> un script pesado bloquea la respuesta a los clics.</li>
+<li><strong>Demasiado trabajo en cada interacción:</strong> renders grandes o lógica costosa en cada tecla.</li>
+<li><strong>Librerías muy pesadas:</strong> cargar algo enorme solo para usar una función pequeña.</li>
+</ul>
+<h3>El hilo principal y las tareas largas</h3>
+<p>El navegador ejecuta JavaScript en un solo hilo. Una tarea que dura más de 50 milisegundos bloquea la interfaz: el clic queda esperando. El objetivo es fragmentar el trabajo en trozos pequeños o moverlo fuera del hilo (a un worker) para que las interacciones respondan siempre.</p>
+
+<h2>Causas típicas de un mal CLS</h2>
+<ul>
+<li><strong>Imágenes sin dimensiones:</strong> si no se declaran alto y ancho, el navegador reserva espacio al cargar y el contenido salta.</li>
+<li><strong>Contenido inyectado encima:</strong> banners, avisos o anuncios que aparecen después del render.</li>
+<li><strong>Fuentes que cambian de tamaño:</strong> la tipografía carga y empuja el texto de lugar.</li>
+</ul>
+<pre><code>&lt;img src="producto.webp" width="800" height="600" alt="Fotografía del producto"&gt;</code></pre>
+<p>Declarar las dimensiones de las imágenes es la solución más simple contra el CLS.</p>
+<h3>Reservar espacio para lo que aparece después</h3>
+<p>Cada banner, aviso o componente inyectado debe tener un contenedor con tamaño reservado. Si no sabes cuánto ocupará, usa un ratio de aspecto conocido: el navegador calcula la altura a partir del ancho y evita el salto.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Mide siempre en las mismas condiciones: mismo dispositivo, misma conexión y una pestaña sin extensiones. Así los resultados son comparables entre semanas.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Lighthouse simula una conexión lenta, no mide exactamente lo que siente tu usuario real. Combínalo con medición de campo, por ejemplo con el panel de Search Console de Google, antes de tomar decisiones.</div>
+
+<h2>Cómo leer un reporte de Lighthouse</h2>
+<p>El reporte de rendimiento se divide en tres bloques. Primero el puntaje general. Después las métricas (LCP, INP, CLS, FCP y TBT). Por último las oportunidades y los diagnósticos, que son sugerencias accionables con el ahorro estimado.</p>
+<h3>Los tres bloques del reporte</h3>
+<ul>
+<li><strong>Oportunidades:</strong> cambios concretos con impacto medible, como redimensionar imágenes o precargar fuentes.</li>
+<li><strong>Diagnósticos:</strong> problemas generales, como tener demasiados scripts o una página muy pesada.</li>
+<li><strong>Análisis del árbol de recursos:</strong> muestra el peso y el tiempo de cada archivo para encontrar el cuello de botella.</li>
+</ul>
+<p>El flujo de trabajo profesional es siempre el mismo: medir, priorizar la causa de mayor impacto, aplicar la corrección y volver a medir.</p>
+
+<h2>Ejemplo completo: diagnóstico y mejora paso a paso</h2>
+<p>Tomemos una portada real con LCP de 4.8 segundos y veamos el proceso completo de mejora.</p>
+<h3>Paso 1: identificar la causa con el árbol de recursos</h3>
+<p>El reporte de Lighthouse señala que el elemento LCP es la imagen hero y que llega en el 60 por ciento del tiempo total. El servidor responde en 300 ms, así que el problema no está en el hosting.</p>
+<h3>Paso 2: aplicar las correcciones en orden de impacto</h3>
+<pre><code># 1. Convertir la hero a WebP con compresion fuerte (1.2 MB -&gt; 180 KB).
+# 2. Agregar preload para que el navegador la pida antes del CSS.
+# 3. Lazy loading de las imagenes que estan fuera de la primera pantalla.
+# 4. Declarar width y height en todas las imagenes.</code></pre>
+<h3>Paso 3: volver a medir</h3>
+<p>El LCP baja de 4.8 a 1.9 segundos y el CLS de 0.28 a 0.03. El puntaje pasa de 41 a 96. El cambio completo tomó menos de una hora porque se atacó la causa con medición, no con suposiciones.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo profesional el rendimiento se vela en el ciclo completo de desarrollo: el CI puede bloquear un PR si la puntuación de Lighthouse baja por debajo de un umbral (por ejemplo 90), y las métricas de campo se revisan mensualmente en Search Console o en un dashboard de monitorización. Cuando una métrica se degrada en producción, se abre un ticket de rendimiento como cualquier bug, con el reporte adjunto y la causa del cambio reciente que lo provocó.</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error más común es optimizar sin medir antes: "el sitio carga lento, debo comprimir imágenes". Si tu LCP en realidad es un CSS que bloquea el render o un servidor lento, estás gastando horas en el lugar equivocado. La regla profesional: nunca cambies una sola línea de rendimiento sin un reporte de Lighthouse o de campo que te diga dónde está la causa.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abre tu proyecto del curso en el servidor de desarrollo.</li>
+<li>Ejecuta una auditoría de Performance en Lighthouse y anota el puntaje.</li>
+<li>Identifica la causa principal de cada métrica: LCP, INP y CLS.</li>
+<li>Aplica una corrección sencilla, por ejemplo declarar las dimensiones de las imágenes.</li>
+<li>Vuelve a ejecutar Lighthouse y compara los resultados antes y después.</li>
+</ol>
+<p class="lesson-end">Con tus mediciones en mano ya estás listo para aprender a optimizar cada parte de la aplicación.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

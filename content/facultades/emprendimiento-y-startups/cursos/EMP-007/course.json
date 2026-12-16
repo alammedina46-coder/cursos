@@ -1,0 +1,144 @@
+{
+  "id": "EMP-007",
+  "slug": "emp-007",
+  "titulo": "Lanzamiento de Producto",
+  "facultad": "EMP",
+  "departamento": "EMP-GEN",
+  "descripcion": "Cómo lanzar un producto al mercado: estrategia de go-to-market, precios de lanzamiento, canales de adquisición y medir los primeros resultados. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de lanzamiento de producto"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de lanzamiento de producto en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EMP-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Estrategia de lanzamiento",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es un go-to-market strategy",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Definir tu segmento inicial",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Posicionamiento de lanzamiento",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Precios de lanzamiento",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Canales de adquisición de usuarios",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ejecutar el lanzamiento",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Beta pública vs lanzamiento suave",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Lanzamiento en Product Hunt y comunidades",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Relaciones de prensa para startups",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Marketing de lanzamiento",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Primeros 100 clientes",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Medir resultados",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Métricas de lanzamiento (activación, retención)",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Iterar basado en datos reales",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Corregir lo que no funciona",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Planificar el siguiente hito",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/emprendimiento-y-startups/cursos/EMP-007/config.js",
+  "rutaIndex": "content/facultades/emprendimiento-y-startups/cursos/EMP-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#10b981"
+}

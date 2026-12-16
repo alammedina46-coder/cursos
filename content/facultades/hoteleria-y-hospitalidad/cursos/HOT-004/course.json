@@ -1,0 +1,143 @@
+{
+  "id": "HOT-004",
+  "slug": "hot-004",
+  "titulo": "Revenue Management Hotelero",
+  "facultad": "HOT",
+  "departamento": "HOT-GEN",
+  "descripcion": "Estrategias de fijación de precios, gestión de ocupación, overbooking controlado, segmentación de mercado, canales de distribución y optimización de ingresos por habitación disponible. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de revenue management hotelero"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de revenue management hotelero en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HOT-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de revenue management",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es el revenue management",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "RevPAR, ADR y ocupación",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Segmentación de mercado hotelero",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Estrategias de precios dinámicos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de inventario de habitaciones",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Canales de distribución",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "OTA y canales online",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Reservas directas vs. terceros",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de comisiones",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Metabuscadores y publicidad",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Distribución global (GDS)",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Optimización de ingresos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Overbooking estratégico",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Up-selling y cross-selling",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Paquetes y promociones",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Análisis de desempeño de ingresos",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-004/config.js",
+  "rutaIndex": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e17055"
+}

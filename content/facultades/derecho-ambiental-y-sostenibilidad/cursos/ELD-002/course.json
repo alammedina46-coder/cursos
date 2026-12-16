@@ -1,0 +1,150 @@
+{
+  "id": "ELD-002",
+  "slug": "eld-002",
+  "titulo": "Cambio Climático y Políticas Públicas",
+  "facultad": "ELD",
+  "departamento": "ELD-GEN",
+  "descripcion": "Marco legal del cambio climático, acuerdos internacionales, políticas de mitigación y adaptación, y gobernanza climática.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de cambio climático y políticas públicas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de cambio climático y políticas públicas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ELD-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Marco Legal del Clima",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Convención Marco de las Naciones Unidas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Acuerdo de París",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Protocolos y enmiendas",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Políticas de Mitigación",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reducción de emisiones de gases de efecto invernadero",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Energías renovables y regulación",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Eficiencia energética",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Políticas de Adaptación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Vulnerabilidad y resiliencia climática",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planes nacionales de adaptación",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Financiamiento climático",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Gobernanza Climática",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gobernanza multinivel del clima",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Monitoreo, reporte y verificación",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-002/config.js",
+  "rutaIndex": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#16a34a"
+}

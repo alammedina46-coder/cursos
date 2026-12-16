@@ -1,0 +1,143 @@
+{
+  "id": "HOT-006",
+  "slug": "hot-006",
+  "titulo": "Gestión de Calidad y Servicio al Cliente",
+  "facultad": "HOT",
+  "departamento": "HOT-GEN",
+  "descripcion": "Estándares de calidad hotelera, medición de satisfacción del huésped, quejas y reclamaciones, programas de fidelidad, servicio de lujo y excelencia en la atención al cliente. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de calidad y servicio al cliente"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de calidad y servicio al cliente en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HOT-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Estándares de calidad hotelera",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Certificaciones de calidad (ISO, AAA, etc.)",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estándares de servicio de lujo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Auditorías de calidad interna",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Mistery shopper y evaluación externa",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Indicadores de calidad (KPIs)",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Satisfacción del huésped",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Medición de satisfacción (encuestas, NPS)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Reseñas online y reputación",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Respuesta a quejas y reclamaciones",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Recuperación del servicio",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Análisis de feedback del huésped",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Programas de fidelidad y servicio premium",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Programas de lealtad hotelera",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Servicio de conserjería",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Atención a VIP y huéspedes especiales",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Experiencia del huésped omnicanal",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-006/config.js",
+  "rutaIndex": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e17055"
+}

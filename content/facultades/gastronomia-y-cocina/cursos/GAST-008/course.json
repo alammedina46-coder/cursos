@@ -1,0 +1,144 @@
+{
+  "id": "GAST-008",
+  "slug": "gast-008",
+  "titulo": "Barra y Coctelería",
+  "facultad": "GAST",
+  "departamento": "GAST-GEN",
+  "descripcion": "Operaciones de bar: coctelería clásica y contemporánea, manejo de licores, técnicas de mezclado, decoración de cócteles, servicio de bar y gestión de inventarios de bebidas alcohólicas. Nivel L3-L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de barra y coctelería"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de barra y coctelería en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_GAST-008.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de coctelería",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Historia de la coctelería",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Tipos de licores y destilados",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Herramientas y equipamiento de bar",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Técnicas de mezclado (shaker, mezclado directo)",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Copa y cristalería para cócteles",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Cócteles clásicos y contemporáneos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cócteles clásicos (martini, mojito, daiquiri)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cócteles contemporáneos y de autor",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cócteles sin alcohol (mocktails)",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Decorado y presentación de cócteles",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Maridaje de cócteles con alimentos",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Gestión de bar",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Inventarios y control de bebidas",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Servicio en barra y atención al cliente",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Responsabilidad en servicio de alcohol",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Rentabilidad del bar y costos de bebidas",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/gastronomia-y-cocina/cursos/GAST-008/config.js",
+  "rutaIndex": "content/facultades/gastronomia-y-cocina/cursos/GAST-008/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#fd79a8"
+}

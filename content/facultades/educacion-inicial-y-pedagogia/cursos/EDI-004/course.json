@@ -1,0 +1,150 @@
+{
+  "id": "EDI-004",
+  "slug": "edi-004",
+  "titulo": "Educación Artística y Expresiva",
+  "facultad": "EDI",
+  "departamento": "EDI-GEN",
+  "descripcion": "Arte, música, movimiento y expresión corporal en la primera infancia: actividades creativas, desarrollo sensorial y expresión emocional.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de educación artística y expresiva"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de educación artística y expresiva en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EDI-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Arte Visual en la Primera Infancia",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "El arte como lenguaje infantil",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pintura, dibujo y modelado",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Exposición y apreciación artística",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Música y Movimiento",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Música para la primera infancia",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ritmo, canción y danza",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Expresión corporal y movimiento",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Teatro y Narración",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Juegos dramáticos y de roles",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cuentacuentos y narración oral",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Títeres y marionetas",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Proyecto Expresivo",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planificación de actividad artística",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Muestra artística infantil",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-004/config.js",
+  "rutaIndex": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#059669"
+}

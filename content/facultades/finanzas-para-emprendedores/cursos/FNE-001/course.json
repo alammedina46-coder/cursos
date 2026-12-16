@@ -1,0 +1,144 @@
+{
+  "id": "FNE-001",
+  "slug": "fne-001",
+  "titulo": "Finanzas Personales para Emprendedores",
+  "facultad": "FNE",
+  "departamento": "FNE-GEN",
+  "descripcion": "Fundamentos de finanzas personales aplicadas al emprendimiento: presupuesto, ahorro, manejo de deudas, separación de finanzas personales y del negocio, y salud financiera del emprendedor. Curso de nivel L0 para personas sin experiencia financiera.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de finanzas personales para emprendedores"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de finanzas personales para emprendedores en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FNE-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos financieros personales",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué son las finanzas personales",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ingresos, gastos y ahorro",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Presupuesto personal básico",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Fondo de emergencia",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Salud financiera del emprendedor",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Manejo de deudas y crédito",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de deuda (buena vs mala)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Manejar tarjetas de crédito",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Pagar deudas estratégicamente",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Historial crediticio y score",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evitar el sobreendeudamiento",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Separar finanzas personales y del negocio",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Por qué separar las finanzas",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cuenta bancaria para el negocio",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Pagarte un salario como emprendedor",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Registrar gastos del negocio",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/finanzas-para-emprendedores/cursos/FNE-001/config.js",
+  "rutaIndex": "content/facultades/finanzas-para-emprendedores/cursos/FNE-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0369a1"
+}

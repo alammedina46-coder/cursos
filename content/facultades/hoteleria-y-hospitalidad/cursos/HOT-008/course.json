@@ -1,0 +1,144 @@
+{
+  "id": "HOT-008",
+  "slug": "hot-008",
+  "titulo": "Sostenibilidad Hotelera",
+  "facultad": "HOT",
+  "departamento": "HOT-GEN",
+  "descripcion": "Prácticas sostenibles en hotelería: eficiencia energética, gestión del agua, reducción de residuos, abastecimiento local, certificaciones verdes y responsabilidad social corporativa en la industria hotelera. Nivel L3-L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sostenibilidad hotelera"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sostenibilidad hotelera en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HOT-008.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Eficiencia energética y agua",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión de energía en hoteles",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Consumo y ahorro de agua",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Energías renovables en hotelería",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Iluminación y climatización eficiente",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Monitoreo y reporte de consumo",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Gestión de residuos y abastecimiento",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reducción y gestión de residuos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Plástico cero y economía circular",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Abastecimiento local y sostenible",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Menús sostenibles y KM 0",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de alimentos sobrantes",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Certificaciones y RSC hotelera",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Certificaciones verdes (LEED, Green Key)",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Responsabilidad social corporativa",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Impacto comunitario y local",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Reporte de sostenibilidad hotelera",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-008/config.js",
+  "rutaIndex": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-008/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e17055"
+}

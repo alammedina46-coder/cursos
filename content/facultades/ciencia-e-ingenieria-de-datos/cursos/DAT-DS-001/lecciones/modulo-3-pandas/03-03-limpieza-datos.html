@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limpieza de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Limpieza de datos</h1>
+<p class="lead">En el mundo real, los datos llegan sucios: con celdas vacías, filas duplicadas, textos con espacios raros y columnas numéricas que quedaron como texto. Estimar que el 80% del tiempo de un analista se va en preparar datos no es una exageración. Esta lección (con pandas, instalado con <code>pip install pandas</code>) te da las herramientas para ordenar esa casa antes de analizar.</p>
+
+<blockquote>
+Los datos sucios no dan error: te dan resultados incorrectos que parecen correctos. Por eso la limpieza no es un paso opcional: es la garantía de que cada número que entregues sea confiable.
+</blockquote>
+
+<h2>Primero, detectar: valores faltantes</h2>
+<p>Un valor faltante es una celda vacía: pandas la representa como <code>NaN</code> (no es un string, es un valor especial). Lo primero es saber cuántos hay y dónde, con <code>isna()</code> y su resumen <code>sum()</code>:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("datos/clientes.csv")
+
+print(df.isna())
+#       nombre   ciudad  edad
+# 0      False    False   False
+# 1      False     True   False
+# 2      False    False    True
+
+print(df.isna().sum())      # faltantes por columna
+# nombre    0
+# ciudad    1
+# edad      1</code></pre>
+<p>Hay una variante casi gemela, <code>isnull()</code>, que hace exactamente lo mismo. Usá la que te resulte más legible, pero no mezcles: son intercambiables.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: correr <code>df.dropna()</code> como primer paso "para sacar todo lo que esté vacío". Ese comando elimina cualquier fila con un solo faltante en cualquier columna, y puede tirar el 40% de tus datos o eliminar columnas enteras sin que te des cuenta. La corrección es siempre detectar antes de decidir: primero <code>df.isna().sum()</code> para ver cuántos faltantes hay por columna, y recién ahí elegir <code>dropna</code>, <code>fillna</code> o ninguna de las dos, columna por columna.
+</div>
+
+<h2>Decidir qué hacer con los faltantes</h2>
+<p>Tenés dos caminos grandes: eliminar las filas con faltantes (<code>dropna</code>) o completarlas con un valor (<code>fillna</code>). La elección depende del contexto:</p>
+<pre><code># eliminar filas con cualquier valor faltante
+df_sin_faltantes = df.dropna()
+
+# eliminar solo si faltan datos en columnas específicas
+df_parcial = df.dropna(subset=["email"])
+
+# completar con un valor fijo
+df["ciudad"] = df["ciudad"].fillna("Desconocida")
+
+# completar con el promedio de la columna (solo numérico)
+df["edad"] = df["edad"].fillna(df["edad"].mean())</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Completar valores faltantes con un promedio, la mediana o un valor fijo es inventar datos. A veces es la mejor opción, pero nunca es neutral: cada decisión de este tipo hay que documentarla. La regla general: si son pocos faltantes, eliminar; si son muchos, completar con criterio y avisar.</div>
+
+<h2>Duplicados: encontrar y eliminar</h2>
+<p>Las filas duplicadas inflan tus conteos y tus promedios sin que lo notes. Primero se detectan y se cuentan, luego se eliminan:</p>
+<pre><code>print(df.duplicated().sum())        # cuántas filas duplicadas hay
+print(df[df.duplicated()])          # ver cuáles son
+
+df_limpio = df.drop_duplicates()                       # elimina filas 100% iguales
+df_parcial = df.drop_duplicates(subset=["email"])      # elimina según una columna</code></pre>
+<p>El parámetro <code>subset</code> es clave en el trabajo real: dos clientes pueden ser "iguales" aunque cambie una dirección, pero dos con el mismo email son casi seguro la misma persona. Elegí las columnas que definen la unicidad según el negocio.</p>
+
+<h2>Tipos incorrectos: astype y to_numeric</h2>
+<p>Cuando un archivo tiene valores como <code>"1.200"</code> o <code>"$50"</code>, pandas carga la columna como texto (<code>object</code>) y las sumas fallan o dan resultados absurdos. La solución pasa por convertirlas a número:</p>
+<pre><code># convertir texto a número entero (si el formato es limpio)
+df["edad"] = df["edad"].astype(int)
+
+# convertir con control de errores: los que no se pueden, quedan NaN
+df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+print(df["ingreso"].isna().sum())   # cuántos valores no pudieron convertirse</code></pre>
+<p><code>errors="coerce"</code> es tu mejor amiga: en lugar de romper el script ante un valor raro, lo convierte en <code>NaN</code> para que después lo trates como faltante. Con <code>errors="raise"</code> (el comportamiento por defecto en algunas versiones) cualquier texto raro tira error y corta todo.</p>
+
+<h3>El object: el tipo trampa</h3>
+<p>Cuando una columna de números aparece como <code>object</code> (texto), casi siempre hay una causa escondida: un espacio, un punto de miles, un signo de moneda o una letra en una celda. Por eso <code>astype(int)</code> falla y <code>to_numeric</code> con <code>errors="coerce"</code> no: la primera exige que todo sea convertible, la segunda convierte lo que puede y marca el resto. La técnica de diagnóstico:</p>
+<pre><code>print(df["ingreso"].unique()[:10])       # ver valores raros de un vistazo
+print(df["ingreso"].astype(str).str.contains("[^0-9.]").sum())  # celdas con caracteres raros</code></pre>
+<p>Encontrar el carácter problemático es resolver la mitad del problema: la otra mitad es decidir si esa celda es un error (y se vuelve <code>NaN</code>) o un dato válido (y se corrige).</p>
+
+<h2>Limpiar texto: strip y lower</h2>
+<p>Los textos llegan con espacios de más, mayúsculas mezcladas y tildes inconsistentes. Si no los normalizás, un <code>groupby</code> por ciudad va a tratar "Lima", " lima" y "LIMA" como tres categorías distintas:</p>
+<pre><code>df["ciudad"] = df["ciudad"].str.strip()          # saca espacios de los bordes
+df["ciudad"] = df["ciudad"].str.lower()          # todo en minúsculas
+df["ciudad"] = df["ciudad"].str.replace("n.a.", "No disponible")
+
+# encadená las transformaciones de una vez
+df["nombre"] = df["nombre"].str.strip().str.title()</code></pre>
+<p>Fijate el patrón <code>.str.</code>: es el prefijo que usa pandas para las operaciones de texto de una columna. Sin él, <code>strip</code> no existe como método directo de la Series.</p>
+
+<h2>Renombrar columnas</h2>
+<p>Los nombres de columna suelen venir del sistema original y no siempre son cómodos. Renombrarlos al inicio del análisis te ahorra escribir nombres largos o con espacios todo el tiempo:</p>
+<pre><code>df = df.rename(columns={
+    "Cliente_Nombre": "nombre",
+    "Ingreso_Anual_USD": "ingreso",
+    "Edad (años)": "edad",
+})
+
+# también se puede cambiar todas de una vez si tenés la lista completa
+df.columns = ["nombre", "ciudad", "edad", "ingreso"]</code></pre>
+
+<h2>Valores atípicos básicos</h2>
+<p>Un valor atípico (outlier) puede ser un error de tipeo (una edad de 450) o un dato real pero extremo. La detección básica mira estadísticos y filtra lo evidente:</p>
+<pre><code>print(df.describe())                     # rango de cada numérica
+print(df["ingreso"].max(), df["ingreso"].min())
+
+# filtrar valores que no tienen sentido en el negocio
+df = df[df["edad"] &gt;= 0]
+df = df[df["edad"] &lt;= 120]
+
+# el filtro por percentil descarta los extremos extremos
+limite = df["ingreso"].quantile(0.99)
+df = df[df["ingreso"] &lt;= limite]</code></pre>
+<p>La regla de oro con outliers: no los eliminés sin entenderlos primero. Si un monto de 10 millones parece imposible, preguntate si es un error del sistema o una venta corporativa real antes de tirar la fila.</p>
+
+<h3>Atípico o error: cómo decidir</h3>
+<p>La diferencia entre un dato extremo legítimo y un error no la resuelve pandas: la resuelve el contexto del negocio. La técnica que separa a los analistas con experiencia es cruzar cada outlier con el resto de la fila antes de decidir:</p>
+<pre><code># ver el contexto completo del outlier antes de eliminarlo
+print(df.loc[df["edad"] &gt; 120])
+print(df.loc[df["ingreso"] == df["ingreso"].max()])
+# si el valor no tiene sentido (edad 450 con nacimiento en 1900), es un error de carga</code></pre>
+<table>
+<thead>
+<tr><th>Señal</th><th>Lectura</th><th>Acción típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Imposible físicamente</td><td>Edad de 450 años</td><td>Eliminar: es un error</td></tr>
+<tr><td>Posible pero extremo</td><td>Venta corporativa de 10 millones</td><td>Conservar y marcar</td></tr>
+<tr><td>Repetido en varias columnas</td><td>Todo el registro es raro</td><td>Revisar la carga del archivo</td></tr>
+<tr><td>Aislado en una celda</td><td>Un solo número disparatado</td><td>Corregir o convertir en NaN</td></tr>
+</tbody>
+</table>
+<p>La pregunta que siempre te tenés que hacer es: "¿este número puede ser cierto en el mundo real?". Si la respuesta es no, es un error de datos.</p>
+
+<h2>Ejemplo completo: limpieza de un archivo de clientes</h2>
+<p>Un flujo de limpieza típico de punta a punta sobre un archivo de clientes:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("datos/clientes.csv", encoding="utf-8")
+
+# 1) detectar problemas
+print(df.info())
+print("Faltantes:\n", df.isna().sum())
+print("Duplicados:", df.duplicated().sum())
+
+# 2) normalizar texto
+df["nombre"] = df["nombre"].str.strip().str.title()
+df["ciudad"] = df["ciudad"].str.strip().str.lower()
+
+# 3) corregir tipos
+df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+
+# 4) manejar faltantes
+df["ciudad"] = df["ciudad"].fillna("desconocida")
+df = df.dropna(subset=["email"])
+
+# 5) eliminar duplicados y valores sin sentido
+df = df.drop_duplicates(subset=["email"])
+df = df[df["edad"] &lt;= 120]
+
+print(df.shape)
+print(df.head())</code></pre>
+<p>Mirá el orden de los pasos: primero se detecta todo, después se normaliza texto, se corrigen tipos, se manejan faltantes y al final se eliminan duplicados y outliers. Ese orden no es casual: cada paso resuelve un problema para que el siguiente no falle.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La limpieza se repite y se versiona</strong>: los scripts de limpieza viven en el repo y se vuelven a correr cuando llegan datos nuevos, no se hacen a mano cada vez.</li>
+<li><strong>Cada decisión se documenta</strong>: "eliminé 34 duplicados por email", "completé ciudad faltante con desconocida". Esas notas van en el código o en la documentación del dataset.</li>
+<li><strong>Se comparan los tamaños</strong>: el equipo controla cuántas filas había y cuántas quedaron tras cada paso. Si se elimina el 40%, algo raro está pasando con el origen de los datos.</li>
+<li><strong>Los datos originales nunca se modifican</strong>: la limpieza siempre crea un DataFrame nuevo; el archivo crudo queda intacto para poder volver a empezar.</li>
+</ul>
+<p>La limpieza es la habilidad que más se usa en cualquier puesto de datos: un analista que domina estos pasos entrega números confiables, y eso vale más que cualquier modelo sofisticado.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un CSV con 10 filas de clientes que incluya intencionalmente: una fila duplicada, dos celdas vacías, una edad con texto (<code>"45 años"</code>) y nombres con espacios de más.</li>
+<li>Cargalo y mostrá cuántos faltantes y duplicados hay por columna.</li>
+<li>Normalizá nombres y ciudades con <code>str.strip</code> y <code>str.lower</code>.</li>
+<li>Convertí la columna de edad a número con <code>pd.to_numeric(..., errors="coerce")</code> y completá los faltantes con la mediana.</li>
+<li>Eliminá los duplicados por email y guardá el resultado con <code>index=False</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés preparar un archivo sucio para el análisis: faltantes, duplicados, tipos y textos bajo control.</p>
+<p class="lesson-end">Siguiente lección: transformar datos con groupby, merge y pivot_table.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

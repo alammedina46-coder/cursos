@@ -1,0 +1,144 @@
+{
+  "id": "FIN-002",
+  "slug": "fin-002",
+  "titulo": "Finanzas Corporativas",
+  "facultad": "FIN",
+  "departamento": "FIN-GEN",
+  "descripcion": "Gestión financiera empresarial, presupuesto de capital, estructura de capital, costo del capital, dividendos y valoración de empresas. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de finanzas corporativas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de finanzas corporativas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FIN-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gestión financiera empresarial",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Objetivos financieros corporativos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de capital de trabajo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tesorería corporativa",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Relaciones con inversionistas",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gobierno corporativo financiero",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Presupuesto de capital",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "VAN y TIR",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Payback y método de contabilidad",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de proyectos de inversión",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Riesgo en proyectos de capital",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Decisiones de inversión",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Estructura de capital",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Costo del capital",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Endeudamiento y apalancamiento",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Política de dividendos",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Valoración de empresas",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/finanzas-y-fintech/cursos/FIN-002/config.js",
+  "rutaIndex": "content/facultades/finanzas-y-fintech/cursos/FIN-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0284c7"
+}

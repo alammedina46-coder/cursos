@@ -1,0 +1,194 @@
+{
+  "id": "SWE-BAC-003",
+  "slug": "swe-bac-003",
+  "titulo": "FastAPI",
+  "facultad": "SWE",
+  "departamento": "SWE-GEN",
+  "descripcion": "FastAPI, Python, creación de APIs REST rápidas, validación de datos con Pydantic, documentación automática (Swagger), manejo de dependencias, pruebas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fastapi"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fastapi en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SWE-BAC.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Introducción a FastAPI",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es FastAPI",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Instalación y entorno",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tu primera API",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Servidor de desarrollo",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Rutas y métodos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Rutas con path parameters",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Métodos HTTP",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Query parameters",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L009.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Validación con Pydantic",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelos Pydantic",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Validación de datos",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Campos opcionales y por defecto",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L013.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Documentación automática",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Swagger UI",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "ReDoc",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Personalización de docs",
+          "archivo": "L016.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L017.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Dependencias y pruebas",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Inyección de dependencias",
+          "archivo": "L018.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pruebas de endpoints",
+          "archivo": "L019.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: API de libros con FastAPI",
+          "archivo": "L020.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-003/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 20,
+  "proyectos": 0,
+  "color": "#14b8a6"
+}

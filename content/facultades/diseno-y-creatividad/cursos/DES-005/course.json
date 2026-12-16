@@ -1,0 +1,193 @@
+{
+  "id": "DES-005",
+  "slug": "des-005",
+  "titulo": "Diseño editorial",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Diseño de publicaciones, libros, revistas, periódicos, diseño de página, cuadrículas, tipografía editorial, flujo de trabajo editorial, preparación para impresión.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de diseño editorial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de diseño editorial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-005.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Diseño de publicaciones",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Libros y revistas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Periódicos y boletines",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estructura de publicaciones",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Cuadrículas",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sistemas de cuadrícula",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Columnas y márgenes",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Aplicación de cuadrículas",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Tipografía editorial",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipografía para publicaciones",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Jerarquía tipográfica editorial",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Combinación de fuentes",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Flujo de trabajo editorial",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Proceso editorial",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Colaboración en diseño editorial",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Control de versiones",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Preparación para impresión",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Archivos para imprenta",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Color de impresión",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Acabados y encuadernación",
+          "archivo": "L019.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Diseño de una revista",
+          "archivo": "L020.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-005/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 20,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

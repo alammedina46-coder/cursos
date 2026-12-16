@@ -1,0 +1,151 @@
+{
+  "id": "BIF-007",
+  "slug": "bif-007",
+  "titulo": "Biología de Sistemas y Modelado",
+  "facultad": "BIF",
+  "departamento": "BIF-GEN",
+  "descripcion": "Modelado de sistemas biológicos, redes de regulación génica, vías metabólicas, simulación de sistemas biológicos y biología sintética computacional.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de biología de sistemas y modelado"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de biología de sistemas y modelado en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIF-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Sistemas Biológicos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Biología de sistemas: introducción",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Redes de regulación génica",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Vías metabólicas",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Modelado Matemático",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ecuaciones diferenciales ordinarias",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Modelado determinista y estocástico",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Parámetros y sensibilización",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Simulación y Análisis",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Simulación de redes biológicas",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Análisis de estabilidad",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Bifurcaciones y comportamiento dinámico",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Biología Sintética",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de circuitos génicos",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Biología sintética computacional",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/bioinformatica/cursos/BIF-007/config.js",
+  "rutaIndex": "content/facultades/bioinformatica/cursos/BIF-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#059669"
+}

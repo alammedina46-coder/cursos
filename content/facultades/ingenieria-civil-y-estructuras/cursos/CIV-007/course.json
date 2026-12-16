@@ -1,0 +1,150 @@
+{
+  "id": "CIV-007",
+  "slug": "civ-007",
+  "titulo": "Ingeniería de Caminos",
+  "facultad": "CIV",
+  "departamento": "CIV-GEN",
+  "descripcion": "Diseño y construcción de carreteras: trazado, pavimentación, drenaje de vías, señalización y mantenimiento de infraestructura vial.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ingeniería de caminos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ingeniería de caminos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CIV-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Trazado de Carreteras",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Geometría de trazado vial",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Alineación horizontal y vertical",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Secciones transversales",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Pavimentación",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de pavimento (rígido y flexible)",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diseño de capas de pavimento",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Materiales para pavimentación",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Drenaje y Señalización Vial",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sistemas de drenaje de carreteras",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Señalización y marcaje vial",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Seguridad vial",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Mantenimiento Vial",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Mantenimiento de carreteras",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Diseño de tramo carretero",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-007/config.js",
+  "rutaIndex": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#b45309"
+}

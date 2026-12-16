@@ -1,0 +1,176 @@
+{
+  "id": "ENV-001",
+  "slug": "env-001",
+  "titulo": "Introducción a las Ciencias Ambientales",
+  "facultad": "ENV",
+  "departamento": "ENV-GEN",
+  "descripcion": "Conceptos fundamentales de ecología, medio ambiente, recursos naturales, contaminación, cambio climático, desarrollo sostenible y relaciones entre sociedad y naturaleza.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a las ciencias ambientales"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a las ciencias ambientales en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ENV-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "El Medio Ambiente y sus Componentes",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es el medio ambiente?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Biosfera, atmósfera, hidrosfera y litosfera",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Interacciones entre componentes ambientales",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ecología y Ecosistemas",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conceptos básicos de ecología",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cadenas y redes tróficas",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Biomas y ecosistemas del mundo",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Recursos Naturales",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Recursos renovables y no renovables",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Agua, suelo y biodiversidad",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión sostenible de recursos",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Contaminación Ambiental",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de contaminación: aire, agua, suelo",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Impactos de la contaminación en la salud",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Medidas de prevención y control",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Sostenibilidad y Proyecto Inicial",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Desarrollo sostenible y ODS",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Diagnóstico ambiental de mi comunidad",
+          "archivo": "L017.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-001/config.js",
+  "rutaIndex": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#0d9488"
+}

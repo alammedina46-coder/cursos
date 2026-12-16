@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autorización y control de acceso - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>Autorización y control de acceso</h1>
+<p class="lead">La autenticación confirma quién sos; la autorización decide qué podés hacer. La vulnerabilidad de seguridad web más reportada de los últimos años, el broken access control (A01 del OWASP Top 10), ocurre cuando esa segunda parte falla: el servidor confía en que el usuario "no va a pedir lo que no debe" en lugar de verificarlo. Esta lección te enseña los patrones de fallo (IDOR, escalada de privilegios) y los modelos que los previenen (RBAC, ABAC).</p>
+
+<blockquote>
+El control de acceso roto no es una falla técnica elegante: es una falla de diseño. El servidor muestra datos que no debería, y no porque un payload lo engañó, sino porque nadie le dijo que verificara a quién le estaba sirviendo.
+</blockquote>
+
+<h2>Autenticación vs autorización</h2>
+<p>Dos preguntas distintas, dos verificaciones distintas. La <strong>autenticación</strong> responde "¿quién es el usuario?"; la <strong>autorización</strong> responde "¿puede este usuario hacer esto?". El error clásico es hacer la primera y asumir la segunda: si el usuario está logueado, "ya está". Un endpoint que devuelve el perfil completo solo porque el request trae una sesión válida (sin verificar a quién pertenece el dato) es autorización rota.</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Mecanismo</th><th>Fallo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Quién sos?</td><td>Login, token, MFA</td><td>Credenciales débiles, sesión robada</td></tr>
+<tr><td>¿Podés ver esto?</td><td>Chequeo de propiedad y rol</td><td>IDOR: ver datos ajenos</td></tr>
+<tr><td>¿Podés hacer esto?</td><td>Chequeo de permiso por acción</td><td>Funciones de admin accesibles por todos</td></tr>
+</tbody>
+</table>
+
+<h3>El modelo mental del acceso</h3>
+<p>Para pensar bien la autorización hay que separar tres preguntas que la app debe responder en cada request sensible: ¿está autenticado? ¿es el dueño del recurso? ¿tiene el permiso para esta acción? Si la app responde solo la primera, el resto está roto aunque "funcione" en la práctica diaria.</p>
+<p>Ese modelo de tres preguntas también explica por qué los fallos de autorización se encuentran tan tarde: el flujo normal de un usuario nunca pide recursos ajenos, así que la app "anda perfecto" hasta que alguien cambia un ID. La prueba del analista consiste justamente en hacer esas preguntas incómodas que el flujo normal no hace, y comprobar si el servidor tiene respuestas.</p>
+
+<h2>IDOR: el fallo de autorización más común</h2>
+<p><strong>IDOR</strong> (Insecure Direct Object Reference) ocurre cuando la app usa un identificador directo del recurso (un ID numérico, un nombre de archivo) para acceder a él, y confía en que el usuario solo va a pedir los suyos. El ejemplo canónico: el endpoint <code>/perfil/123</code> devuelve el perfil del usuario 123 sin verificar que el request pertenece a ese usuario. Cambiando el número, se leen perfiles ajenos.</p>
+<pre><code># El endpoint de perfil por ID, sin verificación de propiedad
+GET /api/perfil/1 HTTP/1.1
+Host: 127.0.0.1
+Authorization: Bearer token_del_usuario_1
+
+# Cambiar el ID a otro usuario
+GET /api/perfil/2 HTTP/1.1
+# -> Si devuelve el perfil del usuario 2, hay IDOR</code></pre>
+
+<h3>Vertical vs horizontal: escalar o cambiar de vecino</h3>
+<p>El control de acceso tiene dos direcciones de fallo. El <strong>acceso horizontal</strong> es entre iguales: un usuario normal accede a datos de otro usuario normal. El <strong>acceso vertical</strong> es entre niveles: un usuario normal ejecuta una acción de administrador. Ambos son broken access control, pero se prueban y se reportan distinto: el horizontal se detecta cambiando IDs, el vertical probando endpoints de admin sin el rol.</p>
+<p>El vertical es a menudo más grave (permite tomar control total), pero el horizontal es más común y más fácil de encontrar en volumen. En un reporte se separan las dos clases, porque la corrección también difiere: el horizontal se corrige validando la propiedad del recurso, el vertical se corrige exigiendo el rol en cada endpoint administrativo. Mezclarlos en un solo hallazgo confunde al equipo que tiene que remediarlos.</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Quién a quién</th><th>Cómo se prueba</th><th>Corrección típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Horizontal</td><td>Usuario a usuario igual</td><td>Cambiar IDs de recursos</td><td>Verificar la propiedad</td></tr>
+<tr><td>Vertical</td><td>Usuario a nivel superior</td><td>Probar endpoints de admin</td><td>Exigir rol en el servidor</td></tr>
+</tbody>
+</table>
+
+<h2>Modelos de control de acceso</h2>
+<p>Los modelos son las recetas para implementar la autorización. Los tres que importan en la práctica web son <strong>RBAC</strong> (control por roles), <strong>ABAC</strong> (control por atributos) y la combinación con <strong>propiedad de recursos</strong>. RBAC asigna permisos a roles ("admin", "editor") y roles a usuarios; ABAC decide según atributos del usuario, del recurso y del contexto (por ejemplo "solo de 9 a 18" o "solo su propia sede").</p>
+<table>
+<thead>
+<tr><th>Modelo</th><th>Decide según</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>RBAC</td><td>El rol del usuario</td><td>Solo "editor" puede publicar</td></tr>
+<tr><td>ABAC</td><td>Atributos del usuario y del contexto</td><td>Solo su propio expediente, en horario laboral</td></tr>
+<tr><td>Propiedad</td><td>Que el recurso pertenezca al usuario</td><td>Un usuario solo ve sus propias órdenes</td></tr>
+</tbody>
+</table>
+
+<h3>Cuándo usar cada modelo</h3>
+<p>RBAC es el punto de partida estándar: simple, comprensible y suficiente para la mayoría de las apps. ABAC agrega flexibilidad cuando las reglas dependen del contexto, pero suma complejidad. La propiedad de recursos (verificar que el ID pedido sea del solicitante) es la regla que faltaba en la mayoría de los IDOR: aunque RBAC exista, hay que validar que el recurso es del usuario.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es ocultar los elementos de administración en la interfaz y creer que eso es seguridad: si el botón no se muestra, pero el endpoint existe, cualquiera puede llamarlo. Un usuario normal que "no tiene el botón" no está protegido: la protección está en que el servidor rechace la llamada sin el rol. La corrección: la seguridad de la interfaz es solo estética; la autorización se valida en el servidor, en cada endpoint sensible.
+</div>
+
+<h2>Ejemplo completo: detectar y confirmar un IDOR</h2>
+<p>Este flujo muestra la detección clásica de IDOR contra un servicio local: dos cuentas, un endpoint por ID, y la prueba de que la app no verifica la propiedad.</p>
+<pre><code># 1. Login con la cuenta A y guardar su token
+TOKEN_A=$(curl -s -X POST http://127.0.0.1:3000/login \
+  -d '{"email":"a@juice.local","password":"aaa111"}' | jq -r .token)
+
+# 2. Login con la cuenta B
+TOKEN_B=$(curl -s -X POST http://127.0.0.1:3000/login \
+  -d '{"email":"b@juice.local","password":"bbb222"}' | jq -r .token)
+
+# 3. Con la cuenta A, pedir el perfil que NO es suyo
+curl -s http://127.0.0.1:3000/rest/user/profile/2 \
+  -H "Authorization: Bearer $TOKEN_A"
+# -> Si devuelve datos del usuario 2: IDOR confirmado
+
+# 4. Probar lo mismo con un recurso propio para comparar
+curl -s http://127.0.0.1:3000/rest/user/profile/1 \
+  -H "Authorization: Bearer $TOKEN_A"
+# -> 200 con datos propios: el control no existe
+
+# 5. Reportar: el endpoint no verifica la propiedad del recurso</code></pre>
+<p>El patrón es siempre el mismo: dos identidades, un recurso ajeno, y la pregunta "¿me deja?". Si la respuesta es sí, hay broken access control, sin importar cuántos botones ocultos tenga la interfaz.</p>
+<p>Si no tenés <code>jq</code> instalado, el paso 1 se puede hacer sin él: guardá la respuesta completa en un archivo y extraé el token con <code>grep</code> y corte de texto. Lo que importa no es la herramienta, sino el patrón de dos cuentas y el uso del token de una para pedir datos de la otra.</p>
+<p>Una variante que suele escaparse es la <strong>escalada por métodos</strong>: el mismo recurso con <code>GET</code> puede ser visible para todos, pero su versión con <code>POST</code> o <code>DELETE</code> debería estar protegida. Se prueba el mismo endpoint con distintos métodos y con distintos roles para ver dónde aparece la fuga. Esa matriz (recurso × método × rol) es la plantilla profesional de la prueba de autorización.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se prueban los dos sentidos</strong>: horizontal (usuario a usuario) y vertical (usuario a admin), en cada endpoint sensible.</li><li><strong>Se usa la enumeración de IDs con criterio</strong>: en lab se puede barrer IDs; en un programa real se respeta el límite del alcance y el impacto del tráfico.</li>
+<li><strong>Se revisa también lo que se recibe</strong>: un endpoint que devuelve datos de más (por ejemplo todo el listado en una respuesta de "mi perfil") también es un hallazgo de control de acceso.</li>
+<li><strong>Se reporta con dos cuentas</strong>: la evidencia más clara de un IDOR es mostrar la cuenta A leyendo datos de la B con los dos requests capturados.</li>
+<li><strong>Se documenta la matriz de acceso</strong>: en el reporte se presenta una tabla de endpoints por rol, marcando cuáles deberían estar restringidos y cuáles están abiertos; es la forma de demostrar el problema de raíz y no solo un caso puntual.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá dos cuentas en Juice Shop local (por ejemplo registrándolas por la API) y capturá los tokens de ambas.</li>
+<li>Identificá en el tráfico de la app un endpoint que use un ID directo (perfil, pedido, review).</li>
+<li>Con el token de la cuenta A, pedí un recurso de la cuenta B y documentá la respuesta exacta.</li>
+<li>Repetí la prueba al revés (cuenta B pidiendo recursos de A) y compará: ¿es simétrico el fallo?</li>
+<li>Escribí un párrafo explicando qué modelo de autorización aplicaría (RBAC, ABAC o propiedad) para corregir el hallazgo y por qué.</li>
+</ol>
+<p>Si querés completar la matriz de acceso, probá además el mismo recurso con métodos distintos (GET, POST, DELETE) usando la cuenta sin permiso y anotá cuál responde 200.</p>
+<p>Si completaste los 5 pasos, ya detectás y confirmás el fallo de autorización más común de la web: la base de buena parte del oficio.</p>
+<p class="lesson-end">Siguiente lección: criptografía aplicada, las herramientas que protegen los datos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

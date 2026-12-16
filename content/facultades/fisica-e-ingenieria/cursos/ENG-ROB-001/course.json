@@ -1,0 +1,188 @@
+{
+  "id": "ENG-ROB-001",
+  "slug": "eng-rob-001",
+  "titulo": "Robótica",
+  "facultad": "PHY",
+  "departamento": "PHY-GEN",
+  "descripcion": "Cinemática directa e inversa, dinámica de robots, sensores robóticos, actuadores, planificación de trayectorias, control de brazos robóticos, introducción a ROS.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de robótica"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de robótica en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PHY-ROB.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Cinemática de robots",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cinemática directa",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cinemática inversa",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Dinámica robótica",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ecuaciones de movimiento de robots",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Dinámica de brazos robóticos",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Sensores y actuadores",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sensores robóticos",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Actuadores (motores, servos)",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Planificación de trayectorias",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Trayectorias en el espacio articulado",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trayectorias en el espacio cartesiano",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Control de brazos robóticos",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Control de posición",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Control de fuerza",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Introducción a ROS",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Robot Operating System",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Nodos y tópicos en ROS",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Brazo robótico controlado",
+          "archivo": "L018.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/fisica-e-ingenieria/cursos/ENG-ROB-001/config.js",
+  "rutaIndex": "content/facultades/fisica-e-ingenieria/cursos/ENG-ROB-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 18,
+  "proyectos": 0,
+  "color": "#1e40af"
+}

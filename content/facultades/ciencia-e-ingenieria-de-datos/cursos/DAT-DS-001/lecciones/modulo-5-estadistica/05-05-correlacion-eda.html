@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correlación y análisis exploratorio - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 5 · Estadística y probabilidad</span>
+</header>
+<main class="lesson-content">
+<h1>Correlación y análisis exploratorio</h1>
+<p class="lead">La correlación mide si dos variables se mueven juntas, y es la herramienta que más se usa para decidir qué columnas alimentarán un modelo. Pero es también la más malinterpretada: correlación no es causalidad. Esta lección cierra el módulo con el cálculo de Pearson, la matriz de correlación y un EDA estadístico completo de un DataFrame.</p>
+
+<blockquote>
+La correlación de Pearson va de -1 a 1. El signo dice la dirección (positiva: a más de una, más de la otra; negativa: al revés) y el valor absoluto dice la fuerza (cerca de 1 es fuerte, cerca de 0 es débil o inexistente). Pero mide relación lineal, nada más: dos variables pueden estar perfectamente relacionadas en forma de U y dar correlación casi nula.
+</blockquote>
+
+<h2>Correlación de Pearson: valor y signo</h2>
+<p>La fórmula combina los z-scores de las dos variables: el promedio del producto de los z-scores. Si una variable sube y la otra también, el producto es positivo; si suben en direcciones opuestas, es negativo:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(17)
+
+horas = rng.normal(5, 1.5, 200)
+nota = 6 + 0.5 * horas + rng.normal(0, 0.6, 200)
+frio = rng.normal(18, 5, 200)
+helados = 10 - 0.4 * frio + rng.normal(0, 1, 200)
+
+print("Corr(horas, nota):", round(np.corrcoef(horas, nota)[0, 1], 3))
+print("Corr(frio, helados):", round(np.corrcoef(frio, helados)[0, 1], 3))
+print("Corr(horas, frio):", round(np.corrcoef(horas, frio)[0, 1], 3))</code></pre>
+<p>Horas y nota se mueven juntas (positiva), frío y helados en direcciones opuestas (negativa), y horas con frío no tienen relación (cerca de 0). Fijate que el signo y la fuerza son dos informaciones separadas que conviven en un solo número.</p>
+
+<h3>Por qué la correlación es el producto de z-scores</h3>
+<p>Al estandarizar ambas variables (llevarlas a media 0 y desvío 1), cada observación queda como "cuántos desvíos por encima o debajo de su media". Si ambas quedan del mismo lado (ambas arriba o ambas abajo), el producto es positivo y suma a favor de la correlación; si quedan en lados opuestos, el producto es negativo. Promediar esos productos da el coeficiente. Por eso Pearson no cambia si transformás una variable con una operación lineal (multiplicar por 100, sumar una constante): el z-score las deja en la misma escala.</p>
+
+<h2>Interpretar la fuerza con ojo crítico</h2>
+<table>
+<thead>
+<tr><th>Valor |r|</th><th>Fuerza</th><th>Interpretación práctica</th></tr>
+</thead>
+<tbody>
+<tr><td>0.00 a 0.19</td><td>Muy débil</td><td>No lineal: no sirve para predecir</td></tr>
+<tr><td>0.20 a 0.39</td><td>Débil</td><td>Se percibe, poca utilidad predictiva</td></tr>
+<tr><td>0.40 a 0.59</td><td>Moderada</td><td>Útil para explorar más</td></tr>
+<tr><td>0.60 a 0.79</td><td>Fuerte</td><td>Buena candidata para el modelo</td></tr>
+<tr><td>0.80 a 1.00</td><td>Muy fuerte</td><td>Mirá si no son la misma variable</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Una correlación altísima (0.95 o más) entre dos variables no es un regalo: es una alerta de colinealidad. Las dos columnas probablemente miden lo mismo (edad y años de experiencia, precio y costo), y tener ambas en un modelo lineal genera redundancia e inestabilidad. En el heatmap, esos pares son rojo furioso y hay que elegir una sola.
+</div>
+
+<h3>La correlación no es la pendiente</h3>
+<p>Correlación alta no significa pendiente empinada: una relación suave pero consistente (sube poquito, pero siempre) puede dar un <code>r</code> de 0.9, mientras una pendiente violenta pero con mucho ruido da un <code>r</code> bajo. La correlación mide la consistencia de la relación, no su intensidad. Para la intensidad necesitás la pendiente de la recta, que se calcula en la regresión y no en el coeficiente.</p>
+
+<h2>corr() y la matriz de correlación</h2>
+<p>Con pandas, <code>df.corr()</code> calcula la correlación de todos los pares de columnas numéricas de una vez. La diagonal es siempre 1 (cada variable se correlaciona perfectamente consigo misma) y la matriz es simétrica:</p>
+<pre><code>import pandas as pd
+import numpy as np
+
+rng = np.random.default_rng(20)
+df = pd.DataFrame({
+    "edad": rng.normal(38, 9, 300),
+    "experiencia": 10 + 0.4 * rng.normal(38, 9, 300) + rng.normal(0, 3, 300),
+    "salario": 2000 + 120 * (rng.normal(38, 9, 300)) + rng.normal(0, 200, 300),
+    "hijos": rng.poisson(1.4, 300)
+})
+
+matriz = df.corr()
+print(matriz.round(2))</code></pre>
+<p>Leé la fila de la variable objetivo y buscá los valores altos: esas son las columnas que más relación tienen con lo que querés predecir. En el ejemplo, experiencia y salario deberían saltar a la vista.</p>
+
+<h3>Cómo leer una matriz de correlación</h3>
+<p>Una matriz de 10 columnas tiene 45 pares que mirar, y la lectura tiene truco. Empezá por la fila (o columna) de la variable objetivo y marcá los valores por encima de 0.6. Después buscá pares redundantes (ambos por encima de 0.8 entre sí) que puedan duplicar información. Por último, los valores que esperabas altos y salieron bajos también son hallazgos: a veces la ausencia de correlación es la noticia.</p>
+
+<h2>Heatmap de correlaciones</h2>
+<p>La matriz en texto es difícil de leer con 10 columnas. El heatmap la convierte en color:</p>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(7, 6))
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm",
+            fmt=".2f", square=True,
+            cbar_kws={"label": "Correlación de Pearson"})
+ax.set_title("Matriz de correlación del DataFrame")
+plt.show()</code></pre>
+<p><code>annot=True</code> escribe el valor en cada celda, <code>cmap="coolwarm"</code> pinta rojo los positivos y azul los negativos, y <code>square=True</code> fuerza celdas cuadradas. Con un vistazo identificás los pares fuertes y los pares redundantes.</p>
+
+<h3>Personalizar el heatmap para informes</h3>
+<p>Cuando el heatmap va a un informe, los detalles importan. Podés elegir un rango fijo de colores con <code>vmin=-1, vmax=1</code> para que el rojo y el azul signifiquen siempre lo mismo entre gráficos, recortar columnas irrelevantes antes de graficar y ordenar las filas por similitud. El objetivo es que el lector compare un heatmap con otro sin re-aprender la escala.</p>
+
+<h2>Correlación no implica causalidad</h2>
+<p>El ejemplo clásico: las ventas de helados y los ahogamientos suben juntos en verano. No es que el helado ahogue a nadie: hay una tercera variable, la temperatura, que los mueve a ambos. Tres razones típicas por las que dos variables se correlacionan sin causarse:</p>
+<ul>
+<li><strong>Causa común</strong>: una tercera variable explica a las dos (temperatura).</li>
+<li><strong>Dirección al revés</strong>: B causa A y no al revés (la gente compra seguros después de enfermarse).</li>
+<li><strong>Casualidad</strong>: con muchas variables, algún par correlaciona por puro azar (ventas de queso y muertes por estrangulamiento).</li>
+</ul>
+<pre><code># Dos series independientes que "correlacionan" por casualidad
+rng = np.random.default_rng(22)
+x = rng.normal(0, 1, 100)
+y = rng.normal(0, 1, 100)
+
+print("Correlacion espuria:", round(np.corrcoef(x, y)[0, 1], 3))</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+"Correlación no implica causalidad" no es una frase para repetir: es una disciplina. Si un análisis de datos dice "el uso de la app causa más retención" solo porque correlacionan, el argumento se cae en la primera revisión. Para hablar de causalidad necesitás un experimento (asignación aleatoria) o un diseño que descarte las alternativas.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Un EDA completo de correlaciones con pandas + seaborn: matriz, heatmap y verificación con el scatter del par más fuerte.</p>
+<pre><code>import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(33)
+empleados = pd.DataFrame({
+    "antiguedad": rng.integers(0, 25, 400),
+    "evaluacion": rng.normal(75, 12, 400),
+    "salario": 3000 + 250 * rng.integers(0, 25, 400) + rng.normal(0, 300, 400),
+    "ausencias": rng.poisson(4, 400),
+    "area": rng.choice(["TI", "Ventas", "Operaciones"], 400)
+})
+
+# Paso 1: resumen descriptivo
+print(empleados.describe().round(1))
+print(empleados.groupby("area")[["salario", "ausencias"]].median().round(1))
+
+# Paso 2: la matriz de correlación en texto
+corr = empleados[["antiguedad", "evaluacion", "salario", "ausencias"]].corr()
+print(corr.round(2))
+
+# Paso 3: el heatmap
+sns.set_theme(style="whitegrid")
+fig, ax = plt.subplots(figsize=(7, 6))
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm",
+            square=True, ax=ax)
+ax.set_title("Matriz de correlación: empleados")
+plt.show()
+
+# Paso 4: verificar el par más fuerte con su scatter
+sns.scatterplot(data=empleados, x="antiguedad", y="salario", hue="area")
+plt.title("Antiguedad vs salario: el par de mayor correlación")
+plt.show()
+
+# Paso 5: distribución por grupo de la variable objetivo
+sns.boxplot(data=empleados, x="area", y="salario")
+plt.title("Salario por area: mediana e IQR")
+plt.show()</code></pre>
+<p>En una sola pasada respondés: cómo se distribuye el salario (mediana, no media), si difiere por área, si la antigüedad lo explica y qué variables se relacionan entre sí. El paso 4 cierra el círculo: el número dice "correlación fuerte" y el scatter lo confirma a ojo, porque el número solo no muestra la forma de la relación. Eso es el EDA estadístico completo que se espera de cualquier analista.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al elegir features</strong>: la matriz de correlación se usa para descartar columnas redundantes y destacar las que más se asocian a la variable objetivo.</li>
+<li><strong>En presentaciones</strong>: el heatmap es el gráfico estrella de los informes de análisis exploratorio: condensa muchísima información en un vistazo.</li>
+<li><strong>En defensa del análisis</strong>: ante un hallazgo, el primer filtro del equipo es "¿es causal o solo correlacional?". Si no hay experimento, se habla de asociación.</li>
+<li><strong>En reportes de negocio</strong>: "la correlación entre fidelidad y gasto es 0.7" se acompaña con el scatter, porque el número solo no muestra la forma de la relación.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>sns.load_dataset("tips")</code> y calculá <code>df.corr()</code>.</li>
+<li>Mostrá la matriz con <code>sns.heatmap(annot=True)</code>.</li>
+<li>Identificá el par con mayor correlación y el par con menor.</li>
+<li>Dibujá el scatter de ese par con <code>sns.scatterplot</code> y verificá a ojo lo que dice el número.</li>
+<li>Escribí una frase que distinga correlación de causalidad para ese par.</li>
+</ol>
+<p>Si completaste los 5 pasos, cerrás el módulo con la caja de herramientas estadística completa: describir, muestrear, inferir y correlacionar.</p>
+<p class="lesson-end">Con la estadística descriptiva, la probabilidad, la inferencia y la correlación, estás listo para el machine learning: el próximo módulo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

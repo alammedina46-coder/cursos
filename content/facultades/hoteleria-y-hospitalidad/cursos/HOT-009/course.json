@@ -1,0 +1,143 @@
+{
+  "id": "HOT-009",
+  "slug": "hot-009",
+  "titulo": "Liderazgo y Gestión de Equipos Hoteleros",
+  "facultad": "HOT",
+  "departamento": "HOT-GEN",
+  "descripcion": "Liderazgo en la industria hotelera, gestión de equipos multidisciplinarios, capacitación continua, desarrollo de habilidades blandas, resolución de conflictos y cultura organizacional hotelera. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de liderazgo y gestión de equipos hoteleros"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de liderazgo y gestión de equipos hoteleros en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HOT-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Liderazgo en hotelería",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estilos de liderazgo hotelero",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Liderazgo por el ejemplo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Toma de decisiones en operaciones",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Comunicación de visión y valores",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Desarrollo de líderes emergentes",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Gestión de equipos y capital humano",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reclutamiento y selección hotelera",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Capacitación y desarrollo del personal",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación de desempeño",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Motivación y reconocimiento",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Retención de talento hotelero",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Cultura organizacional y conflictos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cultura de servicio hotelero",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Resolución de conflictos internos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de crisis de personal",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Legado y sucesión en liderazgo hotelero",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-009/config.js",
+  "rutaIndex": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e17055"
+}

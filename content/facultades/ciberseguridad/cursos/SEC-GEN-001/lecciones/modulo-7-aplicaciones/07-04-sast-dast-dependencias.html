@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAST, DAST y análisis de dependencias - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 7 · Seguridad de aplicaciones</span>
+</header>
+<main class="lesson-content">
+<h1>SAST, DAST y análisis de dependencias</h1>
+<p class="lead">Las pruebas de seguridad de aplicaciones se dividen en tres grandes familias que se complementan: el análisis estático (SAST) lee el código fuente, el análisis dinámico (DAST) ataca la aplicación en ejecución y el análisis de dependencias revisa las bibliotecas de terceros que usás sin escribirlas vos. Ninguna de las tres alcanza sola; juntas cubren la mayor parte del mapa de riesgo de una aplicación.</p>
+
+<blockquote>
+El SAST te dice qué escribiste mal, el DAST te dice qué desplegaste mal y el análisis de dependencias te dice qué usaste mal sin saberlo. Una organización madura no pregunta cuál de las tres usa: integra las tres al pipeline y trata sus resultados como una sola conversación de riesgo.
+</blockquote>
+
+<h2>Análisis estático (SAST): el código como texto</h2>
+<p>El <strong>SAST</strong> (Static Application Security Testing) analiza el código fuente sin ejecutarlo. Busca patrones conocidos de inseguridad: concatenación de SQL, funciones criptográficas débiles, comparaciones inseguras, uso de deserialización peligrosa. Herramientas como <strong>Semgrep</strong> y <strong>SonarQube</strong> permiten escribir reglas propias y correr miles de reglas de la comunidad. Su fortaleza es la velocidad: se integra en cada commit y detecta problemas en segundos.</p>
+<table>
+<thead>
+<tr><th>Característica</th><th>SAST</th><th>DAST</th></tr>
+</thead>
+<tbody>
+<tr><td>Qué analiza</td><td>Código fuente</td><td>Aplicación en ejecución</td></tr>
+<tr><td>Cuándo corre</td><td>En cada commit o merge</td><td>En staging o sobre build desplegado</td></tr>
+<tr><td>Qué encuentra mejor</td><td>Inyección, crypto débil, malas prácticas</td><td>Misconfiguración, headers, exposición, lógica</td></tr>
+<tr><td>Limitación</td><td>Falsos positivos y no ve runtime</td><td>No ve código que no se ejecuta</td></tr>
+<tr><td>Ejemplos</td><td>Semgrep, SonarQube, CodeQL</td><td>OWASP ZAP, Burp Suite, Arachni</td></tr>
+</tbody>
+</table>
+<p>La limitación del SAST es que trabaja sin contexto de ejecución: puede marcar como vulnerable algo que en el runtime está saneado, y puede perder una falla que solo aparece con datos reales. Por eso el resultado del SAST se tria: un analista decide qué es hallazgo real y qué es falso positivo, y la regla se ajusta para no repetir el ruido.</p>
+
+<h3>Cómo se escriben reglas propias</h3>
+<p>Las reglas de Semgrep son patrones de código con nombres de variables comodín. La comunidad publica packs (como <code>p/owasp-top-ten</code> o <code>p/python</code>), y los equipos agregan reglas internas para sus propios anti-patrones: "no usar esta función de logging con datos sensibles", "no desactivar la verificación TLS". Ese catálogo propio es donde la herramienta se vuelve específica de tu empresa.</p>
+
+<h2>Análisis dinámico (DAST): la aplicación en marcha</h2>
+<p>El <strong>DAST</strong> (Dynamic Application Security Testing) ataca la aplicación como lo haría un atacante externo: envía peticiones HTTP, fuzzing y payloads maliciosos, y observa las respuestas. OWASP ZAP y Burp Suite son las herramientas de referencia. El DAST no necesita el código fuente, así que funciona también contra aplicaciones de terceros (con autorización), y detecta problemas que el SAST jamás ve: headers de seguridad faltantes, cookies sin flags, endpoints que responden con datos de más.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El DAST no adivina: recorre. Un escaneo de ZAP sobre la app mapea rutas, parámetros, métodos y formularios, y sobre ese mapa lanza sus pruebas. Cuanto mejor mapeada esté la aplicación (por ejemplo con un archivo de OpenAPI importado), mejores resultados y menos falsos positivos. Importar el spec de tu API es la forma profesional de dirigir el escaneo.
+</div>
+<p>En el pipeline, el DAST corre después del despliegue en staging, no antes del merge: necesita una aplicación levantada. Los hallazgos típicos son configuración: cabeceras ausentes, puertos expuestos, respuestas de error con stack traces, cifrados débiles en TLS.</p>
+
+<h2>Análisis de dependencias: el software que no escribiste</h2>
+<p>Una aplicación moderna usa cientos de bibliotecas de terceros, y cada una es una superficie de ataque. El <strong>análisis de composición de software (SCA)</strong> compara las versiones instaladas contra bases de datos de vulnerabilidades conocidas (CVE) y alerta sobre las versiones afectadas. Herramientas: <strong>Trivy</strong>, <strong>OWASP Dependency-Check</strong>, <strong>Dependabot</strong> de GitHub, entre otras.</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Tipo</th><th>Qué escanea</th></tr>
+</thead>
+<tbody>
+<tr><td>Trivy</td><td>SCA + imágenes</td><td>Dependencias, imágenes de contenedor, IaC</td></tr>
+<tr><td>Dependabot</td><td>SCA integrado a GitHub</td><td>Manifiestos y lockfiles, abre PRs</td></tr>
+<tr><td>Dependency-Check</td><td>SCA de OWASP</td><td>Manifiestos y compilados, base NVD</td></tr>
+<tr><td>Semgrep (Supply Chain)</td><td>SCA + SAST</td><td>Locks y reachability del código</td></tr>
+</tbody>
+</table>
+<p>El hallazgo de una dependencia vulnerable se escribe como CVE con severidad (CVSS). La disciplina es no actualizar "todo lo que salga" sino priorizar por lo que realmente toca tu código: una vulnerabilidad en una librería que usás en una sola función de bajo riesgo merece otra respuesta que una en la biblioteca de autenticación.</p>
+
+<h3>Reachability: la vulnerabilidad que realmente te afecta</h3>
+<p>Las herramientas modernas suman el análisis de <em>reachability</em>: no solo si la versión tiene un CVE, sino si tu código llama al código vulnerable. Un CVE en una función que jamás se invoca tiene prioridad baja; uno en la ruta de login es crítica. Esta información transforma la lista de dependencias en una lista priorizada de trabajo real.</p>
+
+<h2>El escaneo de la infraestructura como código</h2>
+<p>El código no termina en la aplicación: la infraestructura también se escribe (Terraform, CloudFormation, Kubernetes manifests) y también se escanea. Las herramientas de escaneo de IaC detectan configuraciones inseguras antes de que se desplieguen: buckets abiertos, security groups con puertos expuestos, contenedores con privilegios, secretos hardcodeados en los templates. Herramientas como <strong>Checkov</strong> y <strong>Terrascan</strong> son el SAST de la infraestructura.</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Familia</th><th>Entrada</th></tr>
+</thead>
+<tbody>
+<tr><td>Checkov</td><td>IaC + Kubernetes</td><td>Terraform, CloudFormation, Helm, Dockerfile</td></tr>
+<tr><td>Terrascan</td><td>IaC</td><td>Terraform, Kubernetes, Dockerfile</td></tr>
+<tr><td>kube-bench</td><td>Postura del cluster</td><td>Checks del CIS Kubernetes</td></tr>
+<tr><td>gitleaks / trufflehog</td><td>Secretos</td><td>Git history y working tree</td></tr>
+</tbody>
+</table>
+<p>El patrón completo del DevSecOps: SAST y SCA en el commit, escaneo de IaC antes del apply, DAST sobre el staging y verificación de la postura del cluster después del deploy. Cada capa escanea una superficie distinta, y la cadena entera cierra el mapa de riesgo.</p>
+<p>La integración con el repositorio es la clave del flujo: cada pull request abre un reporte, cada fix se verifica en el mismo PR y el historial de hallazgos queda como evidencia del programa. Las herramientas modernas también "abren issues" automáticamente: la detección llega al mismo canal donde el equipo ya trabaja, sin paneles paralelos que nadie mira.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+"Instalamos SonarQube y listo, ya estamos cubiertos" es la frase de un programa de seguridad que no existe. El SAST solo no ve configuraciones del runtime, el DAST solo no ve el código que no se ejecuta, y el análisis de dependencias no ve nada de lo que escribió tu equipo. Las tres familias detectan cosas distintas y sus ciegos no se superponen. La corrección es el conjunto mínimo: SAST en cada commit, escaneo de dependencias en cada merge, DAST sobre cada despliegue de staging y una persona o equipo que trie y priorice el resultado combinado.
+</div>
+
+<h2>Ejemplo completo: configuración de una regla SAST con Semgrep</h2>
+<p>Las reglas de Semgrep se escriben en YAML y se versionan en el repo. Este ejemplo detecta un anti-patrón típico de Python: usar la concatenación de cadenas para armar un query de SQL. La regla marca el patrón, la variable comodín <code>$q</code> captura cualquier consulta concatenada y el mensaje explica la corrección.</p>
+<pre><code>rules:
+  - id: sql-concatenacion
+    patterns:
+      - pattern-either:
+          - pattern: cursor.execute("SELECT ..." + $q)
+          - pattern: cursor.execute("SELECT ... %s" % $q)
+    message: &gt;
+      Query SQL armado por concatenación. Usá parametrización:
+      cursor.execute("SELECT ... WHERE id = %s", (id,))
+    languages: [python]
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89"</code></pre>
+<p>Cuando esta regla corre en el pipeline, cualquier código que concatene una query falla el gate con un mensaje que le dice al desarrollador la corrección exacta. Ese es el objetivo: no solo marcar el error sino educar con el fix. El campo <code>metadata.cwe</code> mapea la regla al catálogo de Common Weakness Enumeration para reportar de forma estandarizada.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Las tres herramientas generan falsos positivos y falsos negativos: un SAST sin triar inunda al equipo y lo acostumbra a ignorar alertas; un DAST que no conoce la app se pierde en la superficie. La corrección es el flujo de triaje: cada hallazgo tiene severidad, evidencia de reproducción y un dueño que decide arreglar, aceptar o mitigar, y las reglas se calibran con la tasa de falsos positivos real.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se construye el pipeline en capas</strong>: SAST y SCA en el pull request (rápidos, sin despliegue), DAST después del deploy a staging (necesita la app viva).</li>
+<li><strong>Se tria lo que reportan las herramientas</strong>: el analista de aplicación (AppSec) revisa los hallazgos, descarta falsos positivos y reasigna los reales con severidad y dueño.</li>
+<li><strong>Se prioriza por riesgo real</strong>: un CVE en una dependencia no alcanza con el CVSS: se pondera por reachability, exposición del sistema y criticidad del dato.</li>
+<li><strong>Se miden las métricas del programa</strong>: tiempo medio de remediación, hallazgos por release, tasa de falsos positivos y cobertura de escaneo alimentan la mejora continua.</li>
+<li><strong>Se capacita al desarrollador</strong>: el mensaje de cada regla explica la corrección, y los hallazgos recurrentes se convierten en documentación y reglas nuevas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá Semgrep con pip y corré <code>semgrep --config p/python</code> sobre un proyecto de prueba con alguna concatenación de SQL.</li>
+<li>Escribí la regla de concatenación SQL de esta lección como archivo <code>.yml</code> y corré Semgrep con <code>--config tu-regla.yml</code> para verla activarse.</li>
+<li>Desplegá una app simple y corré un escaneo de OWASP ZAP en modo automatizado; anotá los hallazgos de configuración que aparezcan.</li>
+<li>Instalá Trivy y escaneá una imagen de contenedor que uses en tu laboratorio con <code>trivy image</code> y buscá vulnerabilidades de severidad alta.</li>
+<li>Revisá en tu proyecto favorito cuántas dependencias directas y transitivas tiene, y escribí en un párrafo por qué una cadena de dependencias larga es un riesgo.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste las tres familias funcionando y sabés qué parte del mapa de riesgo cubre cada una.</p>
+<p class="lesson-end">Siguiente lección: Seguridad en APIs.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

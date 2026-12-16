@@ -1,0 +1,143 @@
+{
+  "id": "DEP-004",
+  "slug": "dep-004",
+  "titulo": "Entrenamiento Funcional y Movimiento",
+  "facultad": "DEP",
+  "departamento": "DEP-GEN",
+  "descripcion": "Entrenamiento basado en patrones de movimiento natural, movilidad articular, estabilidad del core, ejercicios funcionales para la vida diaria y prevención de lesiones. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de entrenamiento funcional y movimiento"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de entrenamiento funcional y movimiento en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DEP-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Patrones de movimiento",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sentadilla, flexión, tracción y empuje",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Rotación y movimiento en 3 planos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Movilidad articular (caderas, hombros, tobillos)",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Estabilidad del core y zona media",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Equilibrio y propriocepción",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ejercicios funcionales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ejercicios con kettlebell y mancuernas",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ejercicios con bandas elásticas",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Medicine ball y ejercicios explosivos",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Entrenamiento en suspensión (TRX)",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Movimiento natural y parkour básico",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Prevención de lesiones y rehabilitación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Lesiones comunes en el entrenamiento",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ejercicios de prevención y prehabilitación",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Movilidad para sedentarismo",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Retorno al entrenamiento post-lesión",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-004/config.js",
+  "rutaIndex": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00b894"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "FAR-005",
+  "slug": "far-005",
+  "titulo": "Biotecnología Farmacéutica",
+  "facultad": "FAR",
+  "departamento": "FAR-GEN",
+  "descripcion": "Fármacos biotecnológicos, anticuerpos monoclonales, vacunas, terapia génica, producción de biológicos, biofármacos y biosimilares. Nivel L2-L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de biotecnología farmacéutica"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de biotecnología farmacéutica en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FAR-005.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fármacos biotecnológicos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Biológicos vs productos químicos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proteínas terapéuticas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Anticuerpos monoclonales",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Vacunas",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Terapia génica y celular",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Producción de biológicos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cultivo de células y microorganismos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Fermentación y bioreactores",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Purificación de proteínas",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Control de calidad de biológicos",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Estabilidad de productos biotecnológicos",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Biosimilares y futuro",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Biosimilares y bioequivalencia",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Regulación de biológicos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Nuevas modalidades terapéuticas",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Futuro de la biotecnología farmacéutica",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-005/config.js",
+  "rutaIndex": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#86198f"
+}

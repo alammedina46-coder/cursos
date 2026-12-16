@@ -1,0 +1,151 @@
+{
+  "id": "EDU-005",
+  "slug": "edu-005",
+  "titulo": "Tecnología Educativa",
+  "facultad": "EDU",
+  "departamento": "EDU-GEN",
+  "descripcion": "Uso de tecnología educativa en el aula, creación de recursos digitales, gestión de plataformas LMS, gamificación educativa, contenido multimedia.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de tecnología educativa"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de tecnología educativa en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EDU-005.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Tecnología en la Enseñanza",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Herramientas digitales educativas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "LMS y plataformas virtuales",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Recursos Digitales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Creación de contenido multimedia",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Recursos educativos abiertos",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Gamificación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gamificación educativa",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Juegos serios y simulación",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Aula Digital",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de aula digital",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto final: curso en plataforma",
+          "archivo": "L011.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Proyecto Tecnológico",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Recurso multimedia educativo",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto final: aula digital completa",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/educacion/cursos/EDU-005/config.js",
+  "rutaIndex": "content/facultades/educacion/cursos/EDU-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#059669"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "ART-004",
+  "slug": "art-004",
+  "titulo": "Escultura y Volumen",
+  "facultad": "ART",
+  "departamento": "ART-GEN",
+  "descripcion": "Técnicas de escultura en diferentes materiales: arcilla, yeso, madera, metal, modelado, tallado, ensamblaje y arte tridimensional contemporáneo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de escultura y volumen"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de escultura y volumen en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ART-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Introducción a la Escultura",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Historia de la escultura",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Materiales y herramientas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Modelado en Arcilla y Yeso",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Técnicas de modelado",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Relieve y escultura en redondo",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Moldeo y vaciado",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Tallado y Ensamblaje",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tallado en madera y piedra",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Escultura ensamblada y found object",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Soldadura y metales",
+          "archivo": "L010.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L011.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Proyecto Escultórico",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Proyecto: Escultura de pequeño formato",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Instalación escultórica",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/artes-y-creatividad/cursos/ART-004/config.js",
+  "rutaIndex": "content/facultades/artes-y-creatividad/cursos/ART-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

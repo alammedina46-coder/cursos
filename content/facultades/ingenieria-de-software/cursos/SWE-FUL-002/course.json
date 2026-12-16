@@ -1,0 +1,187 @@
+{
+  "id": "SWE-FUL-002",
+  "slug": "swe-ful-002",
+  "titulo": "Desarrollo full-stack",
+  "facultad": "SWE",
+  "departamento": "SWE-GEN",
+  "descripcion": "Integración frontend y backend, autenticación end-to-end, despliegue de aplicaciones full-stack, variables de entorno, CI/CD para full-stack, monitoreo de aplicación completa.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de desarrollo full-stack"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de desarrollo full-stack en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SWE-FUL.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Integración frontend-backend",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conectar frontend y backend",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "CORS",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proxy de desarrollo",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Autenticación end-to-end",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Login y registro",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Sesiones y tokens",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Protección de rutas",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Despliegue de aplicaciones full-stack",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Build de producción",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Servidor de producción",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Variables de entorno",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "CI/CD para full-stack",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Pipeline full-stack",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Despliegue automatizado",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Rollback",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Monitoreo de aplicación completa",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Monitoreo frontend y backend",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Error tracking",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Aplicación full-stack de gestión de proyectos",
+          "archivo": "L019.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-002/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 19,
+  "proyectos": 0,
+  "color": "#14b8a6"
+}

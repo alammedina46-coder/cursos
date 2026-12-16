@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deserialización insegura - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>Deserialización insegura</h1>
+<p class="lead">La serialización convierte un objeto en bytes para guardarlo o mandarlo; la deserialización lo reconstruye. El riesgo aparece cuando el formato de serialización permite ejecutar código al reconstruir, o cuando se deserializa input que no es confiable. Esta lección explica por qué pickle de Python es peligroso, qué son las gadget chains, y cómo blindar el manejo de datos serializados en Python y en formatos JSON.</p>
+
+<blockquote>
+No todo deserializar es inseguro: deserializar JSON de un cliente es normal. El riesgo es deserializar <em>formatos de objeto nativo</em> (pickle, joblib, Java ObjectInputStream) con input del usuario, porque esos formatos pueden ejecutar código durante el proceso de reconstrucción. La regla es simple: nunca deserialices input no confiable con formatos nativos.
+</blockquote>
+
+<h2>Qué es deserializar y cuándo es peligroso</h2>
+<p>La <strong>serialización</strong> transforma un objeto en una representación que se puede guardar o transmitir (bytes en pickle, texto en JSON). La <strong>deserialización</strong> hace el camino inverso. El peligro depende del formato: los formatos <strong>nativos de objeto</strong> (pickle, joblib, PyYAML con unsafe, Java serialization) guardan el objeto y sus métodos, y al reconstruirlo pueden invocar código; los formatos de <strong>datos</strong> (JSON, YAML seguro, XML con parseadores seguros) solo transportan datos, y no ejecutan nada si se parsean bien. La regla de oro: si podés elegir, JSON; si heredaste pickle, no lo expongas a input externo jamás.</p>
+<table>
+<thead>
+<tr><th>Formato</th><th>Tipo</th><th>Riesgo de RCE</th></tr>
+</thead>
+<tbody>
+<tr><td>JSON (con json)</td><td>Datos</td><td>Bajo (solo datos)</td></tr>
+<tr><td>YAML con safe_load</td><td>Datos</td><td>Bajo (parseo seguro)</td></tr>
+<tr><td>pickle / joblib</td><td>Objeto nativo</td><td>Alto (RCE en deserializacion)</td></tr>
+<tr><td>PyYAML load (unsafe)</td><td>Objeto nativo</td><td>Alto (RCE)</td></tr>
+<tr><td>Java ObjectInputStream</td><td>Objeto nativo</td><td>Alto (gadget chains)</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué pickle ejecuta código</h3>
+<p>pickle es un formato de <em>instrucciones</em>: al deserializar, Python ejecuta una mini máquina de operaciones que reconstruye el objeto, y entre esas operaciones puede llamar funciones globales por su nombre. Un pickle malicioso puede contener la instrucción "llamar a <code>os.system</code> con este argumento" y, al hacer <code>pickle.loads(data)</code>, tu servidor ejecuta el comando. El JSON no tiene esa capacidad: solo describe datos, y no existe una instrucción de pickle en JSON que ejecute código.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: "es una app interna, nadie me va a mandar pickle". Falso: cualquier ruta que reciba input del usuario (un archivo subido, un body de API, un valor de cola de mensajes) puede terminar en un <code>pickle.loads</code>. El error real es usar pickle o joblib para transportar datos entre servicios o recibirlos de un cliente. La corrección: para transporte de datos se usa JSON validado; pickle queda reservado para datos que genera y consume el mismo proceso, sin tocar la red.
+</div>
+
+<h2>Gadget chains: el concepto detrás del RCE</h2>
+<p>Cuando no podés ejecutar directamente <code>os.system</code> en el objeto serializado (porque la librería restringe llamadas), el atacante encadena <strong>gadgets</strong>: clases que ya existen en la aplicación y que, al deserializarse en el orden correcto, terminan llamando a algo peligroso. Cada gadget hace un paso inocente; la <em>cadena</em> conecta varios hasta alcanzar ejecución de código o acceso a archivos. Es el mecanismo de los famosos exploits de Java (ysoserial) y también aplica a Python: el atacante no necesita código en tu servidor, necesita que <code>pickle.loads</code> reconstruya sus objetos en el orden justo.</p>
+<pre><code># Concepto: un "gadget" es una clase presente en la app
+# que al reconstruirse hace algo util para el atacante
+class Objetivo:
+    def __reduce__(self):
+        # pickle guarda esta instruccion; al cargarla
+        # se ejecuta el comando en el servidor
+        import os
+        return (os.system, ('id > /tmp/pwned',))</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No hace falta entender cómo se arma una gadget chain para defenderse: la defensa no es "escribir gadgets mejores", es no deserializar. La posición segura es que el formato nativo nunca toque input externo, y que el parseo de datos externos use formatos sin ejecución. Entender las chains sirve para evaluar el riesgo cuando sí o sí tenés que deserializar algo heredado, y ahí el control es la allowlist de clases, que veremos abajo.
+</div>
+
+<h2>Mitigaciones: allowlist de clases y formatos seguros</h2>
+<p>Las mitigaciones van en orden de preferencia:</p>
+<ol>
+<li><strong>No deserializar input no confiable</strong>: usar JSON validado (con esquema) para todo lo que cruza la red.</li>
+<li><strong>Allowlist de clases</strong>: si tenés que deserializar con pickle/Java, se configura un filtro que solo acepta las clases permitidas de la aplicación y rechaza todo lo demás.</li>
+<li><strong>Verificar integridad antes de cargar</strong>: firmar el payload serializado (HMAC) y verificar la firma antes de deserializar; así un atacante sin la clave no puede inyectar su payload.</li>
+<li><strong>Aislar el proceso</strong>: si la deserialización es ineludible, corre en un proceso con permisos mínimos (sandbox, sin acceso a la red interna, sin secretos).</li>
+</ol>
+<table>
+<thead>
+<tr><th>Control</th><th>Qué bloquea</th><th>Dónde aplica</th></tr>
+</thead>
+<tbody>
+<tr><td>JSON + esquema</td><td>RCE de formato</td><td>APIs y transporte de datos</td></tr>
+<tr><td>Allowlist de clases</td><td>Gadgets fuera de la lista</td><td>Deserializacion nativa heredada</td></tr>
+<tr><td>HMAC + firma</td><td>Payload forjado</td><td>Cache y colas propias</td></tr>
+<tr><td>Sandbox de proceso</td><td>Impacto de un RCE</td><td>Procesadores de archivos</td></tr>
+</tbody>
+</table>
+
+<h3>Python: pickle, joblib y la librería de ML</h3>
+<p><strong>joblib</strong> (usada para guardar modelos de machine learning) usa pickle internamente, así que comparte el riesgo: nunca cargues un modelo <code>.joblib</code> que no generó tu equipo. La regla en proyectos de ML: el modelo se entrena en tu pipeline, se guarda en tu infraestructura, se firma, y se carga desde tu almacenamiento; los archivos que sube un usuario se validan como datos, jamás se cargan como modelo. Además, a veces se usan alternativas como cargar el modelo desde un formato seguro (ONNX) o verificar checksum antes de cargar.</p>
+
+<h2>Ejemplo completo: blindar una carga de modelo en Python</h2>
+<p>El flujo de punta a punta para aceptar archivos de un usuario sin caer en deserialización insegura. La decisión clave está en el paso 2 y en el 5:</p>
+<pre><code># 1. Mala practica (NUNCA):
+# import pickle
+# modelo = pickle.loads(archivo)  # RCE si el archivo es malicioso
+
+# 2. Formato de datos en vez de objeto nativo
+import json
+from flask import request
+
+@app.route('/api/v1/config', methods=['POST'])
+def cargar_config():
+    datos = request.get_json()        # solo JSON
+    esquema = {"modelo": str, "umbral": float}
+    # 3. Validar esquema antes de usar
+    if not all(key in esquema for key in datos):
+        return "422", 422
+    return json.dumps(datos), 200
+
+# 4. Si el equipo DEBE cargar modelos nativos generados
+#    por su pipeline: firma + checksum antes de cargar
+import hashlib, hmac
+firma = request.headers.get("X-Checksum")
+calculo = hashlib.sha256(archivo_bytes).hexdigest()
+if not hmac.compare_digest(firma, calculo):
+    return "firma invalida", 403
+
+# 5. Y la carga nativa (si existe) en proceso aislado
+#    con allowlist de clases y sin red ni secretos</code></pre>
+<p>El patrón completo: todo lo que entra por la red es JSON validado; lo nativo (pickle/joblib) solo viene de tu propio pipeline y con verificación de integridad; y si algo nativo se carga, se hace en un proceso aislado con allowlist.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se inventa el transporte de datos</strong>: antes de firmar código nuevo se pregunta "¿por dónde viaja esto y en qué formato?". Si la respuesta es pickle entre servicios, se cambia a JSON antes de que exista el problema.</li>
+<li><strong>Se audita el código heredado</strong>: se busca <code>pickle.loads</code>, <code>joblib.load</code>, <code>yaml.load</code> sin safe y <code>ObjectInputStream</code> en el codebase, y se clasifica cuál toca input externo.</li>
+<li><strong>Se verifica la procedencia del payload</strong>: en caches y colas propias, el payload serializado se firma con HMAC y la clave vive en el gestor de secretos, no en el código.</li>
+<li><strong>El proceso se aísla</strong>: los deserializadores nativos corren en un servicio separado con permisos mínimos, sin acceso a la base principal; un RCE ahí no es el final del juego.</li>
+<li><strong>Se reporta el riesgo con impacto</strong>: un hallazgo de deserialización insegura se reporta como RCE potencial con la evidencia de que un archivo cargado por el usuario llega a un <code>pickle.loads</code> sin firma ni allowlist, que es el impacto completo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un script Python con una clase <code>Pwned</code> cuyo <code>__reduce__</code> ejecute un comando inocuo (por ejemplo <code>whoami</code>) al deserializar.</li>
+<li>Serializá un objeto con pickle, cargalo con <code>pickle.loads</code> y verificá en la terminal que el comando se ejecutó.</li>
+<li>Reemplazá el transporte por JSON: serializá los mismos datos con <code>json.dumps</code> y demostrá que al cargarlos no se ejecuta ningún código.</li>
+<li>Simulá la mitigación de firma: agregá un HMAC al payload y verificá que un payload modificado se rechace.</li>
+<li>Escribí una entrada de hallazgo: "deserialización insegura en /api/v1/upload" con severidad, evidencia y remediación, usando el formato de la lección 06-06.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste con tus propios ojos cómo un pickle ejecuta código y cómo JSON y la firma lo neutralizan. Ese experimento es la base para explicar el riesgo en cualquier entrevista.</p>
+<p class="lesson-end">Siguiente lección: vulnerabilidades de lógica de negocio, donde el fallo no está en el formato sino en las reglas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

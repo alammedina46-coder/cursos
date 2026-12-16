@@ -1,0 +1,37 @@
+{
+  "id": "BIO-004",
+  "slug": "bio-004",
+  "titulo": "Microbiología",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Microorganismos (bacterias, virus, hongos, parásitos), cultivos microbianos, identificación, control microbiano, inmunología básica, microbiología aplicada.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de microbiología"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de microbiología en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-004.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-004/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 16,
+  "proyectos": 1,
+  "color": "#059669"
+}

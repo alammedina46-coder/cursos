@@ -1,0 +1,151 @@
+{
+  "id": "EDI-001",
+  "slug": "edi-001",
+  "titulo": "Desarrollo Infantil 0-6 Años",
+  "facultad": "EDI",
+  "departamento": "EDI-GEN",
+  "descripcion": "Etapas del desarrollo infantil temprano: físico, cognitivo, emocional y social, y cómo apoyar el crecimiento saludable en la primera infancia.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de desarrollo infantil 0-6 años"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de desarrollo infantil 0-6 años en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EDI-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos del Desarrollo Infantil",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es el desarrollo infantil temprano?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Teorías del desarrollo (Piaget, Vygotsky, Erikson)",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Factores que influyen en el desarrollo",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Desarrollo Físico y Motor",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Crecimiento y desarrollo motriz grueso",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Desarrollo motriz fino",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Salud y nutrición infantil",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Desarrollo Cognitivo y Lenguaje",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Desarrollo cognitivo en la primera infancia",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Adquisición del lenguaje",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Juego y aprendizaje",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Desarrollo Emocional y Social",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Apego y relaciones emocionales",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Desarrollo de la autonomía y la identidad",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-001/config.js",
+  "rutaIndex": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#059669"
+}

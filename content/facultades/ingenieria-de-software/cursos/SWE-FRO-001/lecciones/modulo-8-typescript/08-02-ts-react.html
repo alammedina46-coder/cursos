@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript con React: props, eventos y estados - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 8 · TypeScript en React</span>
+</header>
+<main class="lesson-content">
+<h1>TypeScript con React: props, eventos y estados</h1>
+<p class="lead">Ya sabes escribir componentes en JavaScript. Ahora vas a darle tipos a las props, a los eventos y a los estados para que el compilador te avise antes de que los errores lleguen a la pantalla.</p>
+
+<blockquote>Los componentes React son funciones: sus props son los parámetros y su estado es la memoria. Tipar esos tres puntos convierte a cada componente en una caja que exige las entradas correctas y no puede romperse en silencio.</blockquote>
+
+<h2>Tipar las props con interface Props</h2>
+<p>La convención es declarar una interfaz Props con la forma del componente y usarla como tipo de sus parámetros.</p>
+<pre><code>interface Props {
+  titulo: string;
+  precio: number;
+  disponible: boolean;
+  onComprar: (id: number) =&gt; void;
+}
+
+function Producto({ titulo, precio, disponible, onComprar }: Props) {
+  return &lt;button onClick={() =&gt; onComprar(1)} disabled={!disponible}&gt;Comprar&lt;/button&gt;;
+}</code></pre>
+<p>Ahora si un padre pasa un string donde se espera un número, o se olvida una prop obligatoria, el compilador lo marca al instante.</p>
+
+<h3>La convención del nombre Props</h3>
+<p>En equipos que usan TypeScript, el nombre <code>Props</code> para la interfaz de un componente es un estándar tácito: cualquiera que abra el archivo sabe dónde buscar la forma del componente. Si el componente recibe muchas props, puedes agruparlas con <code>interface Props</code> y exportarla cuando otro componente necesita el mismo contrato.</p>
+
+<h3>Funciones como props</h3>
+<p>Las props no solo son datos: también pueden ser funciones, como el callback <code>onComprar</code>. Tiparlas con su firma completa <code>(id: number) =&gt; void</code> garantiza que el padre invoque el callback con los argumentos que el hijo espera.</p>
+
+<h2>Tipos de eventos</h2>
+<p>Los eventos de React se tipan con los tipos ChangeEvent, FormEvent y MouseEvent, indicando el elemento HTML que los produce.</p>
+<pre><code>const handleChange = (e: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
+  setValor(e.target.value);
+};
+
+const handleSubmit = (e: React.FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+  e.preventDefault();
+  enviarDatos();
+};
+
+const handleClick = (e: React.MouseEvent&lt;HTMLButtonElement&gt;) =&gt; {
+  console.log(e.currentTarget.dataset.id);
+};</code></pre>
+<p>El tipo te garantiza que e.target tenga las propiedades correctas, como value en un input o currentTarget en un botón.</p>
+
+<h3>El mapa de eventos más comunes</h3>
+<table>
+<thead>
+<tr><th>Evento JSX</th><th>Tipo en TypeScript</th><th>Elemento típico</th></tr>
+</thead>
+<tbody>
+<tr><td>onChange</td><td>React.ChangeEvent</td><td>HTMLInputElement, HTMLSelectElement</td></tr>
+<tr><td>onSubmit</td><td>React.FormEvent</td><td>HTMLFormElement</td></tr>
+<tr><td>onClick</td><td>React.MouseEvent</td><td>HTMLButtonElement</td></tr>
+<tr><td>onFocus / onBlur</td><td>React.FocusEvent</td><td>HTMLInputElement</td></tr>
+<tr><td>onKeyDown</td><td>React.KeyboardEvent</td><td>HTMLInputElement</td></tr>
+</tbody>
+</table>
+<p>Si alguna vez no recuerdas el tipo exacto, deja el evento sin anotar, pasa el mouse sobre el parámetro y el editor te mostrará el tipo que React infiere. Copiar esa firma es válido y muy común.</p>
+
+<h2>useState con tipos y genéricos</h2>
+<p>useState infiere el tipo del estado inicial. Cuando el estado es más complejo, se pasa el tipo como genérico.</p>
+<pre><code>const [busqueda, setBusqueda] = useState("");
+
+const [contador, setContador] = useState(0);
+
+interface Producto {
+  id: number;
+  titulo: string;
+}
+
+const [producto, setProducto] = useState&lt;Producto | null&gt;(null);</code></pre>
+<p>El estado null se tipa como Producto o null. TypeScript te obligará a comprobar que producto exista antes de acceder a sus propiedades.</p>
+
+<h3>Estados que todavía no existen</h3>
+<p>El patrón <code>Producto | null</code> es el más usado para datos que vienen de una API: arranca sin dato y se llena después. La alternativa <code>Producto | undefined</code> funciona igual. La ventaja es que el compilador no te deja leer <code>producto.titulo</code> sin antes verificar que no sea null, eliminando una familia entera de errores en tiempo de ejecución.</p>
+
+<h2>Tipar un objeto de formulario</h2>
+<p>Un formulario con varios campos se modela con una interfaz y se inicia con su valor vacío.</p>
+<pre><code>interface Formulario {
+  titulo: string;
+  precio: number;
+  categoria: string;
+}
+
+const [form, setForm] = useState&lt;Formulario&gt;({
+  titulo: "",
+  precio: 0,
+  categoria: "",
+});
+
+function actualizarCampo(campo: keyof Formulario, valor: string | number) {
+  setForm((anterior) =&gt; ({ ...anterior, [campo]: valor }));
+}</code></pre>
+<p>keyof Formulario limita el campo a los nombres reales de la interfaz. Si escribes un campo inexistente, el compilador lo rechaza.</p>
+
+<h3>El operador keyof</h3>
+<p><code>keyof Formulario</code> produce la unión de las claves de la interfaz: <code>"titulo" | "precio" | "categoria"</code>. Es la forma de escribir funciones genéricas de formulario que solo aceptan campos que existen. Escribir <code>actualizarCampo("descripcion", "...")</code> cuando Formulario no tiene esa clave es un error de compilación inmediato.</p>
+
+<h2>Componentes con children</h2>
+<p>Para que un componente acepte children se usa el tipo React.ReactNode.</p>
+<pre><code>interface CardProps {
+  titulo: string;
+  children: React.ReactNode;
+}
+
+function Card({ titulo, children }: CardProps) {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{titulo}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+
+// Uso
+&lt;Card titulo="Ofertas"&gt;
+  &lt;p&gt;Envío gratis en pedidos mayores a 50€&lt;/p&gt;
+&lt;/Card&gt;</code></pre>
+<p>Si children debe ser opcional, se marca con el signo de interrogación: children?: React.ReactNode.</p>
+
+<h3>ReactNode y sus alternativas</h3>
+<p><code>React.ReactNode</code> acepta cualquier cosa que React pueda renderizar: texto, elementos, fragmentos o null. Si solo quieres aceptar otro componente específico, puedes tipar children con un componente concreto; pero la gran mayoría de los casos usa ReactNode por ser lo más flexible.</p>
+
+<h2>Ejemplo completo: tarjeta de producto con estado</h2>
+<p>Unamos props, eventos y estado en un componente completo que tipa cada frontera.</p>
+<pre><code>interface Producto {
+  id: number;
+  titulo: string;
+  precio: number;
+}
+
+interface Props {
+  producto: Producto;
+  onComprar: (id: number) =&gt; void;
+}
+
+function ProductoCard({ producto, onComprar }: Props) {
+  const [cantidad, setCantidad] = useState(1);
+
+  const handleCambio = (e: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
+    setCantidad(Number(e.target.value));
+  };
+
+  const handleCompra = () =&gt; {
+    onComprar(producto.id);
+  };
+
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{producto.titulo}&lt;/h3&gt;
+      &lt;p&gt;{producto.precio}€&lt;/p&gt;
+      &lt;input type="number" value={cantidad} onChange={handleCambio} /&gt;
+      &lt;button onClick={handleCompra}&gt;Agregar&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+<p>Cada parte tiene su tipo: las props describen el contrato con el padre, el estado define qué guarda el componente y los eventos saben exactamente qué elemento los produce.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, las props se tipan desde el primer commit y son parte del contrato visual del producto. Cuando el diseño cambia, se actualiza la interfaz Props y el compilador recorre todos los usos mostrando dónde falta adaptar el código. Los code reviews de TypeScript se centran más en la lógica que en "¿qué pasa si me llega undefined?", porque el compilador ya respondió esa pregunta por todos.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Si un proyecto viene en JavaScript, no hace falta reescribirlo. Se van tipando los componentes de a uno: primero las props, después los estados y al final los servicios. El compilador va marcando lo que falta.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No uses any para escapar de los tipos. any desactiva la comprobación justo donde más la necesitas. Prefiere tipos concretos o, si no conoces la forma, uniones y genéricos.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Un error real en proyectos migrados: tipar las props de un componente y dejar que los padres sigan pasando <code>any</code>. Ejemplo: <code>&lt;ProductoCard producto={resultado as any} /&gt;</code>. Ese cast esconde el error: el compilador ya no valida la forma de <code>resultado</code> y el bug vuelve a aparecer en pantalla. La corrección es tipar la fuente del dato en el padre (el servicio o el estado), no silenciar el problema en cada uso.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Toma un componente de tu proyecto que reciba props y crea su interfaz Props.</li>
+<li>Tipa un formulario con su objeto de estado y su evento de submit.</li>
+<li>Agrega tipos a un onChange de un input.</li>
+<li>Convierte un componente contenedor a TypeScript usando React.ReactNode para children.</li>
+<li>Verifica que el compilador te marque al menos un error y corrígelo.</li>
+</ol>
+<p class="lesson-end">Con props, eventos y estados tipados, tus componentes ya se defienden solos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

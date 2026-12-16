@@ -1,0 +1,157 @@
+{
+  "id": "ENV-002",
+  "slug": "env-002",
+  "titulo": "Ecología y Ecosistemas",
+  "facultad": "ENV",
+  "departamento": "ENV-GEN",
+  "descripcion": "Estudio de ecosistemas, biodiversidad, interacciones ecológicas, ciclos biogeoquímicos, sucesión ecológica, conservación y restauración de hábitats naturales.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ecología y ecosistemas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ecología y ecosistemas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ENV-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Principios de Ecología",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ecología como ciencia",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Niveles de organización ecológica",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ciclos Biogeoquímicos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ciclo del agua",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ciclos del carbono y el nitrógeno",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Interacciones Ecológicas",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Competencia, depredación y mutualismo",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Simbiosis y coacción",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Biodiversidad y Conservación",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Niveles de biodiversidad",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Áreas protegidas y corredores biológicos",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Proyecto Ecológico",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Inventario de biodiversidad local",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Plan de conservación de un ecosistema",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-002/config.js",
+  "rutaIndex": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0d9488"
+}

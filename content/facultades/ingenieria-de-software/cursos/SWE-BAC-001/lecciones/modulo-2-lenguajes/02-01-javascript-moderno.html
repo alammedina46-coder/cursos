@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript moderno para backend - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>JavaScript moderno para backend</h1>
+<p class="lead">Node.js llevó JavaScript al servidor, y con ello cambió la forma de escribir backend. En esta lección aprenderás las piezas del JavaScript moderno que usas a diario como backend developer: módulos, promesas, async/await y el modelo de un solo hilo.</p>
+
+<h2>JavaScript en el servidor: Node.js</h2>
+<p>Node.js es un entorno de ejecución que corre JavaScript fuera del navegador. ¿Por qué importa para el backend? Porque permite usar el mismo lenguaje en todo el stack, y porque su modelo asíncrono es muy eficiente para servidores que manejan muchas peticiones a la vez.</p>
+
+<p>Para esta lección, asume que tienes Node instalado. Puedes verificar con:</p>
+<pre><code>node --version
+</code></pre>
+<p>Y probar código rápidamente con <code>node archivo.js</code> o con la consola interactiva <code>node</code>.</p>
+
+<h2>El modelo de un solo hilo</h2>
+<p>Esta es la idea central que explica casi todo en Node: el proceso de Node corre en <strong>un solo hilo</strong>. No hay "un hilo por petición" como en otros servidores. En lugar de eso, Node usa un <strong>bucle de eventos (event loop)</strong>.</p>
+
+<blockquote>
+<p>Un hilo es la unidad que ejecuta código. Node tiene un solo hilo principal, pero eso no significa que haga una cosa a la vez: mientras espera una operación lenta (una consulta a base de datos, una petición a otra API), no se queda bloqueado, sino que sigue atendiendo otras peticiones y vuelve cuando la operación terminó.</p>
+</blockquote>
+
+<p>La clave está en usar <strong>operaciones asíncronas</strong>. Cuando haces algo lento, le dices a Node "avísame cuando termines", y mientras tanto sigues trabajando en lo demás. La promesa es la herramienta para expresar ese "avísame".</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Si en Node haces una operación <strong>síncrona</strong> pesada (por ejemplo, leer un archivo gigante con <code>readFileSync</code>, o hashear una contraseña sin async), bloqueas el único hilo: todas las demás peticiones quedan en pausa hasta que termine. Por eso en Node "sincrónico" es casi un insulto.</div>
+
+<h2>Promesas: el "avísame cuando termines"</h2>
+<p>Una <strong>promesa</strong> representa un valor que aún no existe, pero que llegará (o fallará) en el futuro. Es como pedir comida en un restaurante: te dan una "nota" (la promesa) y te llaman cuando el pedido está listo.</p>
+
+<pre><code>const promesa = new Promise((resolver, rechazar) =&gt; {
+  const exito = true;
+
+  setTimeout(() =&gt; {
+    if (exito) {
+      resolver("pedido listo");   // cumple la promesa
+    } else {
+      rechazar(new Error("se cayó la cocina")); // la rompe
+    }
+  }, 1000);
+});
+
+promesa
+  .then((resultado) =&gt; console.log(resultado)) // pedido listo
+  .catch((error) =&gt; console.error(error));
+</code></pre>
+
+<p>En el backend rara vez creas promesas a mano: las <strong>devuelven las APIs</strong>. La base de datos devuelve promesas, <code>fetch</code> devuelve una promesa, las operaciones de archivos devuelven promesas.</p>
+
+<h2>async/await: promesas sin anidamiento</h2>
+<p><code>await</code> hace que tu código espere la promesa como si fuera síncrono, pero sin bloquear el hilo. Solo puede usarse dentro de funciones marcadas con <code>async</code>.</p>
+
+<pre><code>function esperarMs(milisegundos) {
+  return new Promise((resolver) =&gt; setTimeout(resolver, milisegundos));
+}
+
+async function prepararCafe() {
+  console.log("Moliendo granos...");
+  await esperarMs(1000);          // espera sin bloquear
+  console.log("Café listo");
+}
+
+prepararCafe();
+console.log("Esto se imprime mientras el café se prepara");
+</code></pre>
+
+<p>Compara el mismo código con <code>.then()</code> y con <code>await</code>:</p>
+
+<pre><code>// Con .then(): se anida y cuesta leer
+obtenerUsuario(1)
+  .then((usuario) =&gt; obtenerPedidos(usuario.id))
+  .then((pedidos) =&gt; console.log(pedidos))
+  .catch((error) =&gt; console.error(error));
+
+// Con async/await: se lee de arriba a abajo
+async function verPedidos() {
+  try {
+    const usuario = await obtenerUsuario(1);
+    const pedidos = await obtenerPedidos(usuario.id);
+    console.log(pedidos);
+  } catch (error) {
+    console.error(error);
+  }
+}
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Cuando varias promesas son independientes, no las esperes una tras otra: lánzalas en paralelo con <code>Promise.all</code>. Es una optimización gratis muy común en el backend.</div>
+
+<pre><code>async function resumenDeUsuario(id) {
+  const [usuario, pedidos, facturas] = await Promise.all([
+    obtenerUsuario(id),
+    obtenerPedidos(id),
+    obtenerFacturas(id)
+  ]);
+  return { usuario, pedidos, facturas };
+}
+</code></pre>
+
+<h2>Manejo de errores con try/catch</h2>
+<p>En el backend, "algo salió mal" es la norma: bases de datos caídas, APIs lentas, datos inválidos. Todo el código asíncrono debe protegerse:</p>
+
+<pre><code>async function consultarProducto(id) {
+  try {
+    const respuesta = await fetch(`https://api.miapp.com/productos/${id}`);
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status}`);
+    }
+    return await respuesta.json();
+  } catch (error) {
+    console.error("Falló la consulta del producto:", error.message);
+    throw new Error("producto_inaccesible"); // relanzamos con mensaje limpio
+  }
+}
+</code></pre>
+
+<p>Observa el patrón: capturas, registras el detalle en logs, y relanzas un error con un mensaje que tu API pueda traducir a una respuesta HTTP adecuada.</p>
+
+<h2>fetch: pedir datos a otras APIs</h2>
+<p>Node trae <code>fetch</code> integrado desde la versión 18. Es la forma moderna de hacer peticiones HTTP desde tu servidor (por ejemplo, consumir una pasarela de pagos o un servicio externo).</p>
+
+<pre><code>async function crearPedidoExterno(datos) {
+  const respuesta = await fetch("https://api.proveedor.com/pedidos", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer token-secreto"
+    },
+    body: JSON.stringify(datos)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error(`El proveedor respondió ${respuesta.status}`);
+  }
+
+  return respuesta.json();
+}
+</code></pre>
+
+<h2>Módulos: import y export</h2>
+<p>Un backend real está repartido en muchos archivos. Los <strong>módulos ES (ESM)</strong> permiten dividir el código y compartir piezas:</p>
+
+<pre><code>// archivo: servicios/usuarios.js
+export async function listarUsuarios() {
+  // ...
+}
+
+export async function buscarUsuario(id) {
+  // ...
+}
+</code></pre>
+
+<pre><code>// archivo: controladores/usuarios.js
+import { listarUsuarios, buscarUsuario } from "../servicios/usuarios.js";
+
+console.log(await listarUsuarios());
+</code></pre>
+
+<h3>ES modules vs CommonJS</h3>
+<p>Node soporta dos sistemas de módulos:</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>ES Modules (ESM)</th><th>CommonJS (CJS)</th></tr>
+</thead>
+<tbody>
+<tr><td>Sintaxis</td><td><code>import</code> / <code>export</code></td><td><code>require</code> / <code>module.exports</code></td></tr>
+<tr><td>Extensión recomendada</td><td><code>.js</code> con <code>"type": "module"</code> en package.json</td><td><code>.js</code> por defecto</td></tr>
+<tr><td>Estándar</td><td>Es el estándar del lenguaje, es el futuro</td><td>Sistema histórico de Node</td></tr>
+<tr><td>Async</td><td>Soporta importaciones asíncronas nativas</td><td>Carga síncrona</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> En proyectos nuevos, usa ES Modules: pon <code>"type": "module"</code> en tu <code>package.json</code> y escribe <code>import</code>/<code>export</code>. Aún verás mucho código legacy con <code>require</code>; debes poder leerlo, aunque no lo escribas.</div>
+
+<h2>Funciones flecha (arrow functions)</h2>
+<p>Las <strong>arrow functions</strong> son una forma corta de escribir funciones, omnipresente en el backend moderno:</p>
+
+<pre><code>// Función tradicional
+function duplicar(numero) {
+  return numero * 2;
+}
+
+// Arrow function equivalente
+const duplicar = (numero) =&gt; numero * 2;
+
+// Sin parámetros
+const saludar = () =&gt; "Hola";
+
+// Con varios parámetros y cuerpo con llaves
+const sumar = (a, b) =&gt; {
+  const total = a + b;
+  return total;
+};
+</code></pre>
+
+<p>Su uso más común en backend: callbacks en rutas y middlewares.</p>
+<pre><code>app.get("/usuarios", async (req, res) =&gt; {
+  const usuarios = await listarUsuarios();
+  res.json(usuarios);
+});
+</code></pre>
+
+<h2>Destructuring: extraer datos limpios</h2>
+<p>El <strong>destructuring</strong> extrae valores de objetos y arreglos con una sintaxis corta. Es fundamental cuando trabajas con cuerpos de peticiones y respuestas de APIs.</p>
+
+<pre><code>// De un objeto: por nombre de propiedad
+const usuario = { id: 42, nombre: "Ana", email: "ana@correo.com" };
+const { id, nombre } = usuario;
+console.log(id, nombre); // 42 Ana
+
+// De un arreglo: por posición
+const [primero, segundo] = ["a", "b", "c"];
+console.log(primero, segundo); // a b
+
+// En parámetros de funciones
+function mostrarDatos({ nombre, email }) {
+  console.log(`${nombre} (${email})`);
+}
+</code></pre>
+
+<h2>Spread y rest: expandir y reunir</h2>
+<p>El operador <code>...</code> tiene dos usos:</p>
+<pre><code>// SPREAD: expande elementos (copiar, combinar)
+const base = { color: "rojo", talla: "M" };
+const copia = { ...base, stock: 10 };     // copia + propiedad nueva
+const numeros = [1, 2, 3];
+const masNumeros = [...numeros, 4, 5];    // [1,2,3,4,5]
+
+// REST: reúne el resto de los valores en un arreglo
+function sumarTodos(...valores) {
+  return valores.reduce((total, valor) =&gt; total + valor, 0);
+}
+console.log(sumarTodos(1, 2, 3, 4)); // 10
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El spread es la forma idiomática de copiar objetos sin mutar el original: <code>const actualizado = { ...usuario, nombre: "Ana María" }</code>. En el backend, no mutar datos que llegan por parámetro evita bugs difíciles de rastrear.</div>
+
+<h2>Template literals: texto con variables</h2>
+<p>Los <strong>template literals</strong> (comillas invertidas) permiten interpolar variables y crear textos multilínea:</p>
+
+<pre><code>const nombre = "Ana";
+const saludo = `Hola, ${nombre}!`;
+console.log(saludo); // Hola, Ana!
+
+const resumen = `
+Usuario: ${nombre}
+Estado: activo
+Página: ${1 + 1}
+`;
+</code></pre>
+
+<p>Son ideales para armar mensajes de error, URLs y logs con contexto.</p>
+
+<h2>Métodos de arreglos que usarás a diario</h2>
+<pre><code>const usuarios = [
+  { id: 1, nombre: "Ana", activo: true },
+  { id: 2, nombre: "Luis", activo: false },
+  { id: 3, nombre: "Rosa", activo: true }
+];
+
+// map: transformar cada elemento
+const nombres = usuarios.map((u) =&gt; u.nombre);
+// ["Ana", "Luis", "Rosa"]
+
+// filter: quedarse con los que cumplen una condición
+const activos = usuarios.filter((u) =&gt; u.activo);
+// [{id:1,...},{id:3,...}]
+
+// find: el primer elemento que cumple la condición
+const luis = usuarios.find((u) =&gt; u.nombre === "Luis");
+
+// some / every: ¿algún / todos cumplen?
+const hayAlgunInactivo = usuarios.some((u) =&gt; !u.activo); // true
+
+// reduce: resumir la colección a un valor
+const totalIds = usuarios.reduce((acc, u) =&gt; acc + u.id, 0); // 6
+</code></pre>
+
+<h2>process y variables de entorno</h2>
+<p><code>process</code> es el objeto que representa el proceso de Node. Lo que más usarás:</p>
+<pre><code>console.log(process.pid);          // id del proceso
+console.log(process.platform);     // sistema operativo
+
+// Variables de entorno: config sin meter secretos en el código
+const puerto = process.env.PORT || 3000;
+const claveJwt = process.env.JWT_SECRET;
+
+// Salir del proceso con un código de error
+if (!claveJwt) {
+  console.error("Falta JWT_SECRET en el entorno");
+  process.exit(1);
+}
+</code></pre>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca escribas secretos (contraseñas, tokens de API, claves) en el código. Se leen de variables de entorno o de archivos como <code>.env</code> que no se suben al repositorio. Esto lo veremos a fondo en la lección de estructura de proyecto.</div>
+
+<h2>Streams básicos: datos en pedazos</h2>
+<p>Los <strong>streams</strong> procesan datos en fragmentos en lugar de cargar todo en memoria. Son la base de subir archivos grandes, transmitir videos o procesar logs.</p>
+
+<pre><code>import { createReadStream } from "node:fs";
+import { createWriteStream } from "node:fs";
+
+// Copia un archivo grande por fragmentos, sin cargar todo en RAM
+const origen = createReadStream("grande.txt");
+const destino = createWriteStream("copia.txt");
+
+origen.pipe(destino);
+
+origen.on("end", () =&gt; {
+  console.log("Copiado completo, fragmento a fragmento");
+});
+</code></pre>
+
+<p>No necesitas dominar streams ahora, pero debes saber que existen: en el trabajo los verás en la subida de archivos y en el procesamiento de datos masivos.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Bloquear el event loop:</strong> usar operaciones síncronas pesadas en un servidor con tráfico. Siempre la versión async.</li>
+<li><strong>Olvidar el <code>await</code>:</strong> <code>const x = algunaPromesa()</code> sin await te da una promesa, no el valor. Es el bug asíncrono más común.</li>
+<li><strong>Mezclar ESM y CommonJS:</strong> importar con <code>import</code> un módulo que exporta con <code>module.exports</code> causa errores raros. Mantén un solo sistema por proyecto.</li>
+<li><strong>No manejar errores en async:</strong> un <code>await</code> sin try/catch dentro de una ruta puede tirar la petición. En Express usaremos un patrón para capturarlos en el siguiente módulo.</li>
+<li><strong>Mutar objetos que recibes:</strong> modificar <code>req.body</code> o datos compartidos genera efectos colaterales inesperados.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Escribe un archivo <code>ejercicio-moderno.js</code> y haz los pasos:</p>
+<ol>
+<li>Crea un arreglo de 4 productos (id, nombre, precio) y usa <code>map</code> para obtener un arreglo de nombres.</li>
+<li>Usa <code>filter</code> para quedarte con los productos de precio menor a 100.</li>
+<li>Escribe una función <code>async</code> llamada <code>simularConsulta</code> que devuelva una promesa que se resuelve después de 500 ms con un mensaje. Cámbiala a <code>async/await</code> y manéjala con try/catch.</li>
+<li>Usa destructuring para extraer <code>nombre</code> y <code>email</code> del objeto <code>{ id: 1, nombre: "Ana", email: "ana@correo.com", rol: "admin" }</code>.</li>
+<li>Usa <code>Promise.all</code> para resolver dos promesas independientes en paralelo e imprimir ambos resultados.</li>
+<li>Usa template literals para generar un texto de log como: <code>[2026-08-05] Usuario Ana consultó 3 productos</code>.</li>
+</ol>
+<p>Ejecuta tu archivo con <code>node ejercicio-moderno.js</code>. Si todo imprime correctamente, ya tienes las bases de JavaScript para seguir con Node y Express.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

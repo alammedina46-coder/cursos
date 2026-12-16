@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSRF: peticiones del lado del servidor - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 2 · Inyección</span>
+</header>
+<main class="lesson-content">
+<h1>SSRF: peticiones del lado del servidor</h1>
+<p class="lead">El SSRF (Server-Side Request Forgery) convierte a tu propio servidor en un navegador que el atacante maneja. Ocurre cuando la aplicación recibe una URL del usuario y la pide ella misma: la app accede a recursos que el atacante no podría alcanzar directamente, como la red interna o los metadatos del cloud. Es la inyección favorita de los ataques a infraestructura moderna.</p>
+
+<blockquote>
+La razón por la que el SSRF es tan peligroso es el firewall: el atacante no puede llegar a la red interna, pero el servidor de la aplicación sí. Si el servidor hace una petición a una URL que el atacante controla, se vuelve un proxy para mirar adentro: <code>file://</code> para leer archivos, <code>http://169.254.169.254</code> para robar credenciales de cloud.
+</blockquote>
+
+<h2>Qué es el SSRF y dónde vive</h2>
+<p>Cualquier funcionalidad que reciba una URL o un host del usuario y lo pida del lado del servidor puede ser SSRF: previsualización de enlaces, importación de imágenes, webhooks de pago, generadores de PDF que cargan una URL, validadores de URLs, proxies de búsqueda. El patrón vulnerable en código:</p>
+<pre><code>import requests
+
+url = request.args.get("url")
+resp = requests.get(url)          # VULNERABLE
+return resp.content</code></pre>
+<p>El servidor pide lo que el usuario le indique. El atacante no tiene que estar dentro de la red: usa al servidor como intermediario con privilegios.</p>
+
+<h3>Funcionalidades que suelen esconder SSRF</h3>
+<p>La lista de funciones que piden URLs es larga, y el SSRF se esconde en cualquiera de ellas:</p>
+<table>
+<thead>
+<tr><th>Funcionalidad</th><th>Por qué pide URLs</th><th>Riesgo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Generador de PDF</td><td>Convierte una URL en documento</td><td><code>file://</code> y red interna</td></tr>
+<tr><td>Importador de imágenes</td><td>Descarga recursos remotos</td><td>Metadatos del cloud</td></tr>
+<tr><td>Webhooks de pago</td><td>Notifica a una URL del cliente</td><td>Barrido de servicios internos</td></tr>
+<tr><td>Proxy de búsqueda</td><td>Consulta sitios por el usuario</td><td>Lectura de la red interna</td></tr>
+</tbody>
+</table>
+
+<h3>File:// para leer archivos locales</h3>
+<p>El esquema <code>file://</code> hace que la librería de HTTP lea un archivo del disco del servidor en vez de una página remota. Si la app no valida el esquema de la URL, una petición así devuelve el archivo de contraseñas o el código fuente de la propia aplicación:</p>
+<pre><code>curl -s "http://127.0.0.1:5000/fetch?url=file:///etc/passwd"
+curl -s "http://127.0.0.1:5000/fetch?url=file:///etc/nginx/nginx.conf"</code></pre>
+
+<h3>http://169.254.169.254: los metadatos del cloud</h3>
+<p>Los proveedores de cloud (AWS, Azure, GCP) exponen los metadatos de la instancia en una IP de link-local: <code>169.254.169.254</code>. Ahí viven las credenciales temporales de la instancia (el famoso "token IMDS"). Si la app corre en la nube y el SSRF no filtra IPs privadas, este payload entrega las credenciales de la máquina:</p>
+<pre><code>curl -s "http://127.0.0.1:5000/fetch?url=http://169.254.169.254/latest/meta-data/"
+curl -s "http://127.0.0.1:5000/fetch?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/"</code></pre>
+<p>Con esas credenciales el atacante puede asumir los permisos de la instancia contra los servicios de la nube: una sola URL sin filtrar se vuelve el inicio de un compromiso de toda la cuenta.</p>
+
+<h3>Blind SSRF: cuando la respuesta no vuelve</h3>
+<p>A veces la app pide la URL pero no muestra la respuesta (por ejemplo, un webhook que solo valida). La petición igual se ejecuta, así que se explota en modo ciego: el atacante hace que el servidor llame a un listener propio y mide si llegó, o combina SSRF con un error de autenticación que sí se muestra (como pedir una URL y leer el código de error de un servicio interno). Cada respuesta, aunque no sea "la página", es información.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Bloquear solo el esquema <code>file://</code> no alcanza. El SSRF se evade con redirecciones (la URL final es interna pero el servidor la sigue), con DNS rebinding (un dominio que responde distinto a la primera consulta que a las siguientes) y con formatos de IP alternativos como decimal o hexa. La lista negra de "URLs malas" pierde siempre contra la creatividad; se necesita una lista blanca, no una negra.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es pedir la URL "después de validar que empiece con https". Esa validación se evita de tres formas: con <code>http://</code> que redirige a <code>file://</code> (si la librería sigue redirecciones), con una IP en decimal que el parser no reconoce como IP, y con credenciales en la URL tipo <code>http://evil@127.0.0.1</code>. La corrección es la inversa: permitir solo un conjunto fijo de dominios (allowlist), resolver el host, verificar que la IP resuelta no sea privada ni de link-local, y desactivar las redirecciones o validar la URL final.
+</div>
+
+<h2>Vectores y técnicas de evasión</h2>
+<p>El SSRF se mitiga bloqueando esquemas y rangos de IP, pero el atacante tiene una caja de trucos para saltarse esas reglas. Conocerlas es parte del oficio: la defensa se evalúa por lo que aguanta, no por lo que parece bloquear.</p>
+
+<h3>Redirecciones: la URL interna detrás de una externa</h3>
+<p>Si la librería sigue redirecciones (<code>allow_redirects=True</code>), el atacante apunta a un dominio propio que responde con un <code>302 Location: http://169.254.169.254</code>. La validación inicial ve un dominio "público y aprobado"; la petición real termina en los metadatos. La mitigación: desactivar las redirecciones o volver a validar la URL final después de cada salto.</p>
+
+<h3>DNS rebinding: el mismo dominio, dos respuestas</h3>
+<p>El atacante registra un dominio que resuelve a una IP pública la primera vez (pasa la validación) y a una IP interna en las consultas siguientes (cuando la librería hace la petición real). El DNS responde distinto según el momento o el consultante. Se mitiga validando en el mismo paso que se hace la petición y descartando el caché del lookup.</p>
+
+<h3>Formatos alternativos de IP y credenciales en la URL</h3>
+<p>Una IP se puede escribir en decimal (<code>2130706433</code> es 127.0.0.1), en hexa, en octal o mezclando notaciones, y muchos parsers no la reconocen como IP al validar pero el sistema operativo sí la resuelve. Además, <code>http://user:pass@host</code> confunde a las validaciones que miran solo el comienzo de la URL. La defensa es normalizar la URL y resolver el host real antes de decidir.</p>
+<table>
+<thead>
+<tr><th>Esquema / técnica</th><th>Qué permite</th><th>Mitigación</th></tr>
+</thead>
+<tbody>
+<tr><td><code>file://</code></td><td>Leer archivos locales</td><td>Allowlist de esquemas</td></tr>
+<tr><td><code>http://</code> + redirect</td><td>Terminar en red interna</td><td>Desactivar redirecciones</td></tr>
+<tr><td>IP decimal / hexa</td><td>Evadir filtros de IP</td><td>Normalizar y resolver el host</td></tr>
+<tr><td>DNS rebinding</td><td>Pasar la validación y cambiar el destino</td><td>Validar y pedir en el mismo paso</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: generador de imágenes vulnerable y seguro</h2>
+<p>Un servicio que genera un PDF o previsualiza una imagen a partir de una URL que el usuario provee. Versión vulnerable:</p>
+<pre><code>import requests
+
+@app.route("/fetch")
+def fetch():
+    url = request.args.get("url")
+    if not url.startswith("https"):
+        return "solo https", 400
+    resp = requests.get(url, allow_redirects=True)   # VULNERABLE
+    return Response(resp.content, content_type="image/png")</code></pre>
+<p>La validación <code>startswith("https")</code> parece defensa pero se rompe con una URL de metadatos que redirige, o simplemente pidiendo el DNS interno con un nombre que resuelva a la IP correcta. Prueba real:</p>
+<pre><code>curl -s "http://127.0.0.1:5000/fetch?url=https://169.254.169.254/latest/meta-data/"</code></pre>
+<p>La versión segura usa una allowlist de dominios y resuelve y verifica la IP final:</p>
+<pre><code>import ipaddress
+import socket
+
+ALLOWED = {"img.banco.com", "cdn.banco.com"}
+
+@app.route("/fetch")
+def fetch():
+    url = request.args.get("url")
+    host = urlparse(url).hostname
+    if host not in ALLOWED:
+        return "dominio no permitido", 400
+    ip = socket.gethostbyname(host)
+    if ipaddress.ip_address(ip).is_private:
+        return "ip interna bloqueada", 400
+    resp = requests.get(url, allow_redirects=False)
+    return Response(resp.content, content_type="image/png")</code></pre>
+<p>Con la allowlist, la app solo pide los dominios que el equipo decidió; un host que no está en la lista se rechaza antes de tocar la red, y una IP privada o de link-local se bloquea por más que el host "parezca" externo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al mapear la app</strong>: se buscan endpoints que reciban <code>url</code>, <code>target</code>, <code>redirect</code>, <code>destino</code> o <code>callback</code> y que hagan una petición saliente.</li>
+<li><strong>Al probar</strong>: primero <code>file:///etc/passwd</code> (si el esquema pasa), luego IPs internas conocidas y por último los metadatos del cloud, siempre en un ambiente autorizado y aislado.</li>
+<li><strong>En la nube</strong>: además de la mitigación en código, se bloquea IMDS v1 y se fuerza IMDSv2 con token, porque el SSRF no se resuelve solo con WAF.</li>
+<li><strong>En la infraestructura</strong>: se restringe la salida de red de los pods y funciones con políticas de egress, de modo que un SSRF tenga poco que alcanzar aunque ocurra.</li>
+<li><strong>En el informe</strong>: el SSRF se reporta con la URL de prueba, el recurso alcanzado y una captura de la evidencia (respuesta de metadatos, archivo leído), porque sin esa prueba el hallazgo se discute, no se acepta.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá WebGoat en Docker y entrá a la lección SSRF en <code>http://127.0.0.1:8081</code>.</li>
+<li>Ejecutá los pasos guiados que piden leer archivos locales con <code>file://</code> y anotá qué recurso se obtiene.</li>
+<li>Probá pedir una IP privada de tu propia red Docker (por ejemplo <code>http://172.17.0.2/</code>) y observá si el servidor responde algo distinto.</li>
+<li>Levantá un listener con <code>nc -lvnp 9000</code> en tu host y hacé que el servidor pida <code>http://127.0.0.1:9000/hola</code>: verificá en el listener que la petición llegó.</li>
+<li>Explicá, para cada prueba, qué validación de la app faltaba y qué regla la habría bloqueado.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya entendés por qué el SSRF se llama "el nuevo camino al cloud" y qué reglas lo cierran.</p>
+<p class="lesson-end">Siguiente lección: la mitigación estrella de toda esta familia de inyecciones, las consultas parametrizadas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

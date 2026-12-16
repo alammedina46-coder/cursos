@@ -1,0 +1,151 @@
+{
+  "id": "MSC-001",
+  "slug": "msc-001",
+  "titulo": "Introducción a la Ciencia de Materiales",
+  "facultad": "MSC",
+  "departamento": "MSC-GEN",
+  "descripcion": "Fundamentos de la ciencia de materiales: estructura, propiedades, clasificación, procesamiento y relación estructura-propiedad-procesamiento-performance.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la ciencia de materiales"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la ciencia de materiales en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MSC-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de la Ciencia de Materiales",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es la ciencia de materiales?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Clasificación de materiales",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tetraedro estructura-propiedad-procesamiento-performance",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estructura Atómica y Cristalina",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estructura atómica y enlaces químicos",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estructuras cristalinas y sistemas de redes",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Defectos cristalográficos",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Propiedades de los Materiales",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Propiedades mecánicas",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Propiedades térmicas y eléctricas",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Propiedades magnéticas y ópticas",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Procesamiento y Aplicaciones",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Métodos de procesamiento de materiales",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Selección de materiales para aplicaciones",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-001/config.js",
+  "rutaIndex": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

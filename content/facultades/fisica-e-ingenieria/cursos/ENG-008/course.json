@@ -1,0 +1,194 @@
+{
+  "id": "ENG-008",
+  "slug": "eng-008",
+  "titulo": "Sistemas de energía",
+  "facultad": "PHY",
+  "departamento": "PHY-GEN",
+  "descripcion": "Generación de energía eléctrica, transmisión y distribución, sistemas de potencia, energía renovable (solar, eólica), almacenamiento de energía, redes inteligentes (smart grids).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sistemas de energía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sistemas de energía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PHY-008.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Generación de energía",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Centrales de generación",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Generadores eléctricos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Transmisión y distribución",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Líneas de transmisión",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Subestaciones",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Redes de distribución",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Sistemas de potencia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Análisis de sistemas de potencia",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Flujos de potencia",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L010.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Energía renovable (solar, eólica)",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Energía solar fotovoltaica",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Energía eólica",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L013.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Almacenamiento de energía",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Baterías y almacenamiento",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Otras tecnologías de almacenamiento",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L016.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Redes inteligentes (smart grids)",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conceptos de redes inteligentes",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Medición avanzada y automatización",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Diseño de un sistema solar residencial",
+          "archivo": "L019.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/fisica-e-ingenieria/cursos/ENG-008/config.js",
+  "rutaIndex": "content/facultades/fisica-e-ingenieria/cursos/ENG-008/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 19,
+  "proyectos": 0,
+  "color": "#1e40af"
+}

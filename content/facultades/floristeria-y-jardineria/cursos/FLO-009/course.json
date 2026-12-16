@@ -1,0 +1,143 @@
+{
+  "id": "FLO-009",
+  "slug": "flo-009",
+  "titulo": "Gestión de Negocio Floral",
+  "facultad": "FLO",
+  "departamento": "FLO-GEN",
+  "descripcion": "Administración de negocio floral: planificación financiera, marketing para floristerías, ventas por temporada (Día de las Madres, San Valentín), gestión de personal y estrategia de crecimiento. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de negocio floral"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de negocio floral en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FLO-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Finanzas y planificación",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estado de resultados de una floristería",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Costeo de arreglos y servicios",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Planificación financiera anual",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Flujos de caja y capital de trabajo",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Análisis de rentabilidad por producto",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Marketing y ventas estacionales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ventas por temporada (San Valentín, Día de las Madres)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Marketing para floristerías",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Redes sociales y e-commerce floral",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Programas corporativos y contratos con empresas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Servicios de suscripción floral",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Crecimiento y estrategia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión de personal y equipos",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Expansión y nuevas ubicaciones",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Franquicias y modelos de negocio floral",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: plan de negocio floral completo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/floristeria-y-jardineria/cursos/FLO-009/config.js",
+  "rutaIndex": "content/facultades/floristeria-y-jardineria/cursos/FLO-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00cec9"
+}

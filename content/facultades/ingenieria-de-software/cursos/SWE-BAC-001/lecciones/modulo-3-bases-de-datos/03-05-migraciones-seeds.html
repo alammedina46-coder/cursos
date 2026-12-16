@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migraciones y seeds - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>Migraciones y seeds</h1>
+<p class="lead">Cuando trabajás en equipo, el esquema de la base de datos no se cambia a mano: se cambia con migraciones. Y para desarrollar rápido, necesitás datos de prueba realistas: los seeds. En esta lección aprendés el flujo profesional de gestión del esquema con Prisma.</p>
+
+<h2>Qué es una migración</h2>
+<blockquote>Una migración es un archivo que describe un cambio del esquema de la base de datos: crear una tabla, agregar una columna, cambiar un tipo. Cada migración queda guardada y versionada, y se puede aplicar (o revertir) en cualquier ambiente.</blockquote>
+<p>Imaginá que agregás la columna <code>telefono</code> a la tabla usuarios. Si lo hacés con un ALTER a mano, tu base local cambia pero:</p>
+<ul>
+<li>Tu compañera no sabe qué cambió.</li>
+<li>Producción no se entera.</li>
+<li>No hay historial de "por qué existe esto".</li>
+</ul>
+<p>Con migraciones, el cambio es un archivo más del repo. Cualquiera lo revisa en el pull request, y cada ambiente (dev, staging, prod) lo aplica cuando toca deploy.</p>
+
+<h2>Cómo funciona el flujo de migraciones</h2>
+<p>El ciclo típico con Prisma:</p>
+<ol>
+<li>Cambiás el modelo en <code>prisma/schema.prisma</code>.</li>
+<li>Corrés <code>prisma migrate dev --name descripcion_del_cambio</code>.</li>
+<li>Prisma genera una carpeta de migración con el SQL real y la aplica a tu base local.</li>
+<li>Subís el cambio (schema + carpeta de migración) en un pull request.</li>
+<li>En el deploy, se corre <code>prisma migrate deploy</code> para aplicar todo en producción.</li>
+</ol>
+
+<h2>Crear la primera migración</h2>
+<p>Partimos de un schema simple:</p>
+<pre><code>// prisma/schema.prisma
+model Usuario {
+  id       Int    @id @default(autoincrement())
+  nombre   String
+  email    String @unique
+}</code></pre>
+<p>Aplicamos la primera migración:</p>
+<pre><code>npx prisma migrate dev --name crear_usuarios</code></pre>
+<p>Qué pasó por debajo:</p>
+<ul>
+<li>Prisma comparó el schema con la base (que está vacía) y generó el SQL para crearla.</li>
+<li>Guardó la migración en <code>prisma/migrations/</code>.</li>
+<li>La aplicó a tu base local.</li>
+</ul>
+<p>Vamos a ver el SQL que se generó:</p>
+<pre><code>-- prisma/migrations/XXXX_crear_usuarios/migration.sql
+CREATE TABLE "Usuario" (
+  "id" SERIAL NOT NULL,
+  "nombre" TEXT NOT NULL,
+  "email" TEXT NOT NULL,
+  CONSTRAINT "Usuario_pkey" PRIMARY KEY ("id")
+);</code></pre>
+<p>Leer el SQL generado es una buena costumbre: así sabés exactamente qué va a pasar en producción.</p>
+
+<h2>Agregar una columna con una nueva migración</h2>
+<pre><code>model Usuario {
+  id       Int     @id @default(autoincrement())
+  nombre   String
+  email    String  @unique
+  activo   Boolean @default(true)
+}</code></pre>
+<pre><code>npx prisma migrate dev --name agregar_activo</code></pre>
+<p>El SQL generado será algo como:</p>
+<pre><code>ALTER TABLE "Usuario" ADD COLUMN "activo" BOOLEAN NOT NULL DEFAULT true;</code></pre>
+
+<h2>prisma migrate status y deploy</h2>
+<p>Para saber si el esquema está al día con las migraciones:</p>
+<pre><code>npx prisma migrate status</code></pre>
+<p>Te dirá si todas las migraciones se aplicaron o si hay pendientes. Ese comando se usa en CI y antes de un deploy para no romper nada.</p>
+<p>En producción NO se usa <code>migrate dev</code> (que borra datos y resetea). Se usa:</p>
+<pre><code>npx prisma migrate deploy</code></pre>
+<p>Este comando aplica las migraciones pendientes de forma segura, sin resetear datos.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+NUNCA corras <code>prisma migrate reset</code> o <code>migrate dev</code> contra una base de producción: borran datos. En producción solo <code>migrate deploy</code>. Y antes de un deploy, hacé un backup de la base.
+</div>
+
+<h2>Manejo de migraciones en equipo</h2>
+<p>Cuando dos personas tocan el schema a la vez, pueden aparecer conflictos de migraciones. Las reglas de oro:</p>
+<ul>
+<li>Una migración por pull request, con un nombre claro.</li>
+<li>Nunca edites una migración que ya fue aplicada y subida: creá una nueva.</li>
+<li>Cuando tiremos del repo y nuestra base local esté desactualizada, correr <code>prisma migrate dev</code> aplica las migraciones que faltan.</li>
+<li>Si Prisma detecta un esquema "divergente", es hora de detenerse y revisar, no de forzar.</li>
+</ul>
+
+<h2>Seeds: datos de prueba realistas</h2>
+<p>Un seed es un script que llena la base con datos de prueba. Se usa para tener un ambiente de desarrollo listo con un comando. Configúralo en Prisma:</p>
+<pre><code>// package.json
+"prisma": {
+  "seed": "tsx prisma/seed.ts"
+}</code></pre>
+<pre><code>// prisma/seed.ts
+import { PrismaClient } from "@prisma/client";
+const prisma = new PrismaClient();
+
+async function main() {
+  // Borrar en orden por las relaciones
+  await prisma.pedido.deleteMany();
+  await prisma.usuario.deleteMany();
+
+  const ana = await prisma.usuario.create({
+    data: { nombre: "Ana López", email: "ana@correo.com" }
+  });
+
+  await prisma.pedido.create({
+    data: {
+      total: 150.5,
+      usuarioId: ana.id
+    }
+  });
+
+  console.log("Seed completado");
+}
+
+main()
+  .finally(() =&gt; prisma.$disconnect());</code></pre>
+<p>Para ejecutarlo:</p>
+<pre><code>npx prisma db seed</code></pre>
+
+<h2>Usar datos realistas, no "lorem ipsum"</h2>
+<p>Los datos de prueba realistas mejoran la calidad del desarrollo:</p>
+<ul>
+<li>Emails con dominios de verdad (gmail, outlook, corporativos).</li>
+<li>Fechas variadas (no todas la misma fecha) para probar ordenamientos.</li>
+<li>Casos límite a propósito: un usuario sin pedidos, un pedido vacío, precios con centavos.</li>
+<li>Cantidades grandes de datos cuando querés probar índices y paginación (generar 10.000 filas con un loop).</li>
+</ul>
+<pre><code>// Generar 500 usuarios de prueba con un loop
+const nombres = ["Ana", "Carlos", "María", "Luis", "Sofía"];
+const registros = Array.from({ length: 500 }, (_, i) =&gt; ({
+  nombre: `${nombres[i % nombres.length]} Test ${i}`,
+  email: `usuario${i}@test.com`
+}));
+
+await prisma.usuario.createMany({ data: registros });</code></pre>
+
+<h2>Cómo se hace en el trabajo: dev/test/prod</h2>
+<p>En una empresa real hay tres ambientes con reglas distintas:</p>
+<table>
+<tr><th>Ambiente</th><th>Migraciones</th><th>Seeds</th></tr>
+<tr><td>Desarrollo (local)</td><td><code>migrate dev</code> (puede resetear)</td><td>Sí, datos falsos realistas</td></tr>
+<tr><td>Test (CI)</td><td><code>migrate deploy</code> sobre una base limpia</td><td>Datos mínimos para cada prueba</td></tr>
+<tr><td>Producción</td><td>Solo <code>migrate deploy</code>, jamás reset</td><td>NO. Jamás datos falsos en prod</td></tr>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Una regla que usan los equipos senior: las migraciones son el "git del esquema". Si un cambio de schema no está en una migración versionada, no existe. Y el seed nunca corre contra producción.
+</div>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Editar migraciones ya aplicadas (rompe el historial de otros).</li>
+<li>Correr migrate dev/reset en producción y perder datos.</li>
+<li>Subir seeds con datos personales reales (PII) o contraseñas reales.</li>
+<li>No versionar la carpeta prisma/migrations en el repo.</li>
+<li>Olvidar reordenar los deleteMany en seeds con claves foráneas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un schema Prisma con Usuario y Pedido (relación 1 a N).</li>
+<li>Genera la primera migración con <code>prisma migrate dev --name init</code>.</li>
+<li>Agrega el campo <code>estado</code> al Pedido y crea una segunda migración.</li>
+<li>Ejecuta <code>prisma migrate status</code> y confirma que todo esté aplicado.</li>
+<li>Configura el seed en package.json y crea 20 usuarios y 40 pedidos realistas.</li>
+<li>Corre <code>prisma db seed</code> y verifica los datos en psql.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

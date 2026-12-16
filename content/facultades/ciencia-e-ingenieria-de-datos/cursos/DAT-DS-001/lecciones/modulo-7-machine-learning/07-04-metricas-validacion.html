@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Métricas y validación cruzada - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Métricas y validación cruzada</h1>
+<p class="lead">Entrenar un modelo es fácil; saber si sirve, no tanto. La exactitud es la métrica más famosa y la más engañosa, sobre todo cuando una clase es mucho más común que la otra. En esta lección aprendés a medir de verdad y a validar de verdad, con un ejemplo que te va a servir siempre: el fraude.</p>
+
+<blockquote>
+Si el 99% de las operaciones son legítimas, un modelo que siempre dice "legítimo" tiene 99% de exactitud y no detecta ni un fraude. La exactitud premia la clase mayoritaria; precision, recall y F1 te cuentan qué pasa con la clase que de verdad te importa.
+</blockquote>
+
+<h2>Los límites de la exactitud</h2>
+<p>La exactitud es la proporción de predicciones correctas: <code>(verdaderos positivos + verdaderos negativos) / total</code>. Suena razonable hasta que las clases están <strong>desbalanceadas</strong>. Con un 1% de fraude, un modelo inútil que nunca marca fraude obtiene 99% de exactitud. La exactitud no distingue entre "acertó donde importaba" y "acertó porque casi todo es de la misma clase".</p>
+<pre><code>from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+X, y = make_classification(
+    n_samples=1000, weights=[0.97, 0.03], random_state=42
+)
+print("Fraudes en el dataset:", y.sum(), "de", len(y))
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+modelo = LogisticRegression()
+modelo.fit(X_train, y_train)
+print("Exactitud:", modelo.score(X_test, y_test))</code></pre>
+<p>Probablemente la exactitud ronde el 97% aunque el modelo apenas marque fraudes. La exactitud te dice "acertaste casi todo"; no te dice "encontraste los fraudes". Son preguntas distintas.</p>
+
+<h3>¿Cuándo la exactitud sí es útil?</h3>
+<p>La exactitud no es inútil: es la métrica correcta cuando las clases están balanceadas y los dos errores cuestan igual. Por ejemplo, clasificar la especie de una flor entre tres clases parejas, o etiquetar el tipo de producto de una tienda. Ahí un 95% de exactitud es una frase honesta. El problema no es la métrica, es usarla sin preguntarse si las clases y los costos la hacen interpretable.</p>
+<table>
+<thead>
+<tr><th>Situación</th><th>¿Exactitud sirve?</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Clases balanceadas, errores iguales</td><td>Sí</td><td>Acertar cada clase pesa igual</td></tr>
+<tr><td>Clases desbalanceadas</td><td>No</td><td>Premia a la clase mayoritaria</td></tr>
+<tr><td>Un error cuesta más que el otro</td><td>No</td><td>No distingue el costo de los errores</td></tr>
+</tbody>
+</table>
+
+<h2>Precision, recall y F1</h2>
+<p>Para la clase positiva (la que importa) se definen dos preguntas complementarias. <strong>Precision</strong>: de lo que marcaste como positivo, ¿cuánto fue de verdad positivo? <strong>Recall</strong>: de los positivos reales, ¿cuántos encontraste? Siempre hay tensión entre ambas: si marcás todo como fraude, tenés recall perfecto y precision baja.</p>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Pregunta</th><th>Cuándo importa más</th></tr>
+</thead>
+<tbody>
+<tr><td>Precision</td><td>¿Me equivoco mucho al marcar?</td><td>Cuando un falso positivo es caro (marcar a un cliente bueno como deudor)</td></tr>
+<tr><td>Recall</td><td>¿Se me escapan positivos?</td><td>Cuando un falso negativo es caro (dejar pasar un fraude)</td></tr>
+<tr><td>F1</td><td>Equilibrio de ambas</td><td>Cuando no sabés cuál priorizar</td></tr>
+</tbody>
+</table>
+<pre><code>from sklearn.metrics import precision_score, recall_score, f1_score, confusion_matrix
+
+predicciones = modelo.predict(X_test)
+
+print("Precision:", precision_score(y_test, predicciones))
+print("Recall:", recall_score(y_test, predicciones))
+print("F1:", f1_score(y_test, predicciones))</code></pre>
+
+<h3>Precision vs recall: un sube, el otro baja</h3>
+<p>El trade-off entre precision y recall es una de las leyes del trabajo con datos desbalanceados. Si bajás el umbral para marcar más casos, encontrás más fraudes (recall sube) pero te llueven falsas alarmas (precision baja). Si lo subís, casi todo lo que marcas es fraude real (precision alta) pero te escapan casos (recall baja). El F1 es el promedio armónico de ambas: penaliza quedarse flojo en cualquiera de las dos, y sirve como nota única cuando el negocio no sabe cuál priorizar.</p>
+
+<h2>La matriz de confusión</h2>
+<p>La matriz de confusión pone las cuatro combinaciones en una tabla: filas = real, columnas = predicho. En la diagonal están los aciertos; fuera de ella, los errores. Con la matriz ves exactamente cómo se equivoca el modelo, no solo cuánto.</p>
+<pre><code>from sklearn.metrics import confusion_matrix
+import numpy as np
+
+matriz = confusion_matrix(y_test, predicciones)
+print(matriz)
+# filas: real (0 no fraude, 1 fraude); columnas: predicho
+# esquina inferior derecha: fraudes bien detectados</code></pre>
+<ul>
+<li><strong>Verdaderos negativos</strong>: real negativo, predicho negativo. Acierto.</li>
+<li><strong>Verdaderos positivos</strong>: real positivo, predicho positivo. El acierto que importa.</li>
+<li><strong>Falsos positivos</strong>: predicho fraude, real legítimo. Falsa alarma.</li>
+<li><strong>Falsos negativos</strong>: predicho legítimo, real fraude. El que más duele.</li>
+</ul>
+
+<h3>Leer la matriz en una pasada</h3>
+<p>La matriz se lee de afuera hacia adentro. Primero mirá la columna de la clase positiva: cuántos marcó de verdad (verdaderos positivos) y cuántos inventó (falsos positivos); eso te cuenta la precision. Después mirá la fila de la clase positiva: cuántos encontró de los que existían (recall). Y el falso negativo, el que más duele en fraude, es el número que queda abajo a la izquierda: fraudes que el modelo dejó pasar. Si ese número es alto, ninguna exactitud del mundo te salva.</p>
+
+<h2>Validación cruzada (cross_val_score)</h2>
+<p>Un solo train/test depende de qué 20% te tocó en el sorteo. La <strong>validación cruzada</strong> reparte el dataset en <code>k</code> pedazos (folds) y entrena <code>k</code> veces, usando cada vez un pedazo distinto como test. El resultado es una distribución de exactitudes, mucho más honesta que un número solo.</p>
+<pre><code>from sklearn.model_selection import cross_val_score
+
+puntajes = cross_val_score(modelo, X, y, cv=5, scoring="f1")
+print("F1 por fold:", puntajes)
+print("Promedio:", puntajes.mean())</code></pre>
+<p><code>cv=5</code> hace 5 folds: 5 entrenamientos y 5 evaluaciones. El promedio y la desviación te dicen no solo cuánto anda el modelo sino si es estable entre distintas particiones.</p>
+
+<h3>Por qué importa la desviación</h3>
+<p>El promedio es solo la mitad de la historia. Si el F1 promedio es 0.80 pero cada fold da 0.95, 0.60, 0.85, 0.70, 0.90, el modelo es inestable: anda bien o mal según qué datos le toquen. Esa inestabilidad se ve en la desviación estándar, y es una señal de que el modelo depende demasiado de detalles del sorteo. En el trabajo real, dos modelos con el mismo promedio se eligen por estabilidad: el más parejo gana, porque en producción no vas a controlar qué le toca.</p>
+
+<h2>Train, validation y test</h2>
+<p>Si la validación cruzada ya te da una nota confiable, ¿para qué un tercer pedazo? Porque elegir el mejor modelo mirando el test es trampa (lo viste en la lección 07-01). El orden correcto es: entrenás y ajustás hiperparámetros mirando <strong>validation</strong>, y solo al final, una única vez, tocás el <strong>test</strong> para tener la nota final honesta. En la práctica la validación cruzada cumple el papel de validation, y el test queda congelado hasta el final.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Si tocás el test muchas veces, estás memorizando el test, no midiendo. Es el mismo problema del overfitting pero a escala de proyecto: el equipo termina con un número lindo que no se sostiene en producción. El test se usa una vez, como examen final, no como herramienta de tuning. La corrección: toda la experimentación se hace con la validación cruzada (o el validation set), y el test se reserva, se congela y se toca una sola vez para reportar la nota final.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Comparar dos clasificadores en datos desbalanceados mirando precision, recall, F1 y validación cruzada, y entender cuál conviene para fraude.</p>
+<pre><code>from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import f1_score
+from sklearn.model_selection import cross_val_score
+
+X, y = make_classification(n_samples=2000, weights=[0.98, 0.02], random_state=42)
+
+modelos = {
+    "Logística": LogisticRegression(max_iter=500),
+    "Random Forest": RandomForestClassifier(n_estimators=100, random_state=42),
+}
+for nombre, modelo in modelos.items():
+    puntajes = cross_val_score(modelo, X, y, cv=5, scoring="f1")
+    print(f"{nombre}: F1 promedio {puntajes.mean():.3f} (+- {puntajes.std():.3f})")</code></pre>
+<p>Con <code>scoring="f1"</code> la validación cruzada ya devuelve la métrica que importa en desbalance, no la exactitud. El modelo con mayor promedio <em>y</em> menor desviación es el que se lleva a producción.</p>
+
+<h2>Cuándo importa cada métrica</h2>
+<p>Ninguna métrica es universal: cada problema tiene un error que duele más. Antes de entrenar nada, conviene preguntarse qué pasa cuando el modelo se equivoca hacia cada lado, porque esa respuesta define la métrica que vas a reportar y a optimizar.</p>
+<table>
+<thead>
+<tr><th>Problema</th><th>Error más caro</th><th>Métrica a mirar</th></tr>
+</thead>
+<tbody>
+<tr><td>Detección de fraude</td><td>Dejar pasar un fraude (falso negativo)</td><td>Recall</td></tr>
+<tr><td>Filtro de spam</td><td>Mandar a spam un mail importante</td><td>Precision</td></tr>
+<tr><td>Churn: quién se va</td><td>No retener al que se iba a ir</td><td>Recall sobre la clase que se va</td></tr>
+<tr><td>Diagnóstico médico</td><td>No detectar una enfermedad</td><td>Recall</td></tr>
+<tr><td>Problema balanceado</td><td>Ninguno en especial</td><td>Accuracy o F1</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: si el costo de los dos errores es distinto, la exactitud no es tu métrica. Y la métrica que elegís para comparar modelos tiene que ser la misma para todos, si no, el ranking no significa nada.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La métrica la define el negocio</strong>: en fraude, un falso negativo cuesta plata real y un falso positivo solo una revisión manual. Si el costo de cada error es distinto, la métrica que maximizás no puede ser la exactitud.</li>
+<li><strong>Se reporta la matriz</strong>: en las presentaciones de resultados, el equipo muestra la matriz de confusión y el recall sobre la clase positiva, no un porcentaje global.</li>
+<li><strong>Validación cruzada en el pipeline</strong>: los hiperparámetros se eligen con cross_val_score y el test se toca al final, una vez, para reportar la nota final.</li>
+<li><strong>Mismo criterio, mismo scoring</strong>: todos los experimentos del equipo usan la misma métrica con el mismo <code>scoring</code>, si no, dos personas comparan naranjas con manzanas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá datos desbalanceados con <code>make_classification(weights=[0.95, 0.05])</code>.</li>
+<li>Entrená una <code>LogisticRegression</code> y calculá exactitud, precision, recall y F1 sobre test.</li>
+<li>Armá e imprimí la matriz de confusión: ¿cuántos falsos negativos hay?</li>
+<li>Corré <code>cross_val_score</code> con <code>cv=5</code> y <code>scoring="f1"</code> y anotá promedio y desviación.</li>
+<li>Si un falso negativo cuesta 100 y un falso positivo cuesta 1, ¿qué métrica reportarías al negocio y por qué?</li>
+</ol>
+<p>Si completaste los 5 pasos, ya medís modelos con honestidad: ni exactitud de cartón, ni validación de un solo sorteo.</p>
+<p class="lesson-end">Siguiente lección: los modelos que casi siempre ganan, los ensambles.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

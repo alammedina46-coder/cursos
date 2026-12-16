@@ -1,0 +1,150 @@
+{
+  "id": "BLC-010",
+  "slug": "blc-010",
+  "titulo": "Proyecto Integrador Blockchain",
+  "facultad": "BLC",
+  "departamento": "BLC-GEN",
+  "descripcion": "Desarrollo de un proyecto integral de blockchain: definición del problema, arquitectura, desarrollo de contratos inteligentes, despliegue, pruebas de seguridad y presentación de resultados.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de proyecto integrador blockchain"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de proyecto integrador blockchain en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BLC-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Definición del Proyecto",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planteamiento del problema blockchain",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Objetivos y alcances del proyecto",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Plan de trabajo y cronograma",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Arquitectura y Desarrollo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de arquitectura blockchain",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Desarrollo de contratos inteligentes",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Integración con frontend",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Pruebas y Despliegue",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Pruebas de seguridad y funcionalidad",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Despliegue en red blockchain",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Auditoría del proyecto",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Presentación Final",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Informe técnico del proyecto",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Defensa del proyecto blockchain",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-010/config.js",
+  "rutaIndex": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#f59e0b"
+}

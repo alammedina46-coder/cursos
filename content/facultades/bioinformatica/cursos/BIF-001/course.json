@@ -1,0 +1,151 @@
+{
+  "id": "BIF-001",
+  "slug": "bif-001",
+  "titulo": "Introducción a la Bioinformática",
+  "facultad": "BIF",
+  "departamento": "BIF-GEN",
+  "descripcion": "Fundamentos de bioinformática: bases de datos biológicas, secuencias de ADN/ARN/proteínas, alineamiento de secuencias básico y herramientas computacionales para biología molecular. Curso de nivel L0 para personas sin conocimientos previos de bioinformática.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la bioinformática"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la bioinformática en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIF-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de Bioinformática",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es la Bioinformática?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Historia y evolución del campo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Moléculas biológicas: ADN, ARN, proteínas",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Bases de Datos Biológicas",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "GenBank y bases de datos de secuencias",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "UniProt y bases de datos de proteínas",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "PDB y estructuras tridimensionales",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Formato de Archivos Biológicos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "FASTA y FASTQ",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "GenBank y archivos de anotación",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "PDB y archivos de estructura",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Alineamiento de Secuencias Básico",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Alineamiento par a par",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Puntuación y matrices de sustitución",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/bioinformatica/cursos/BIF-001/config.js",
+  "rutaIndex": "content/facultades/bioinformatica/cursos/BIF-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#059669"
+}

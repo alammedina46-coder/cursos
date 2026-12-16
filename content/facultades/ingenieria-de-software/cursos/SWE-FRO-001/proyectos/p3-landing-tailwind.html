@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 3 · Landing page responsive con Tailwind - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 3 · Landing page responsive con Tailwind</h1>
+<p class="lead">Casi todo negocio necesita una página de aterrizaje. Aquí vas a construir la de un producto ficticio con Tailwind CSS: navbar responsive con menú móvil, hero impactante, features en grid, testimonios y footer. Sin escribir casi CSS, verás lo rápido que se diseña con utilidades.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir una <strong>landing page</strong> para un producto o servicio ficticio (por ejemplo, una app de productividad llamada "PomoFlow") usando <strong>Tailwind CSS</strong>. El proyecto demuestra que dominas utilidades de Tailwind, grids responsive, navegación con anclas, estados <code>hover</code> y menús móviles con estado de React.</p>
+<p>Usa aquí la lección del Módulo 4 de Tailwind CSS y retoma componentes, props y estado del Módulo 3, además de responsive design del Módulo 1.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Navbar fija con el logo, enlaces a secciones con ID y botón de llamada a la acción.</li>
+<li>Menú hamburguesa que abre/cierra un menú vertical en pantallas pequeñas.</li>
+<li>Hero con título, subtítulo y botón principal.</li>
+<li>Sección de features en grid que se reacomoda por pantalla.</li>
+<li>Sección de testimonios con tarjetas.</li>
+<li>Footer con columnas de enlaces y copyright.</li>
+<li>Animaciones al hover (escala, cambio de color y sombras).</li>
+<li>Todo el estilado con clases de Tailwind, sin CSS escrito a mano.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Crea la app y agrega Tailwind</h3>
+<p>Crea el proyecto con Vite + React y luego instala Tailwind con el plugin oficial de Vite:</p>
+<pre><code>npm create vite@latest landing-pomoflow
+
+# Elige: React y JavaScript
+cd landing-pomoflow
+npm install
+npm install tailwindcss @tailwindcss/vite</code></pre>
+<p>Configura el plugin en <code>vite.config.js</code>:</p>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()]
+});</code></pre>
+<p>Reemplaza el contenido de <code>src/index.css</code> por esta sola línea:</p>
+<pre><code>@import "tailwindcss";</code></pre>
+<p>Ahora cada clase que escribas en el JSX estará disponible. Ejecuta <code>npm run dev</code>.</p>
+<div class="callout tip"><strong class="tag">Tip</strong> Para prototipar al instante también existe el CDN de Tailwind (un <code>&lt;script&gt;</code> en el HTML), ideal para pruebas rápidas. En producción y en este proyecto usamos la instalación por npm, que genera solo las clases que realmente usas.</div>
+
+<h3>2. Navbar responsive con menú móvil</h3>
+<p>Crea <code>src/components/Navbar.jsx</code>. Con <code>useState</code> controlas el menú móvil y con <code>md:</code> los breakpoints:</p>
+<pre><code>import { useState } from "react";
+
+const enlaces = [
+  { texto: "Inicio", id: "inicio" },
+  { texto: "Funciones", id: "funciones" },
+  { texto: "Testimonios", id: "testimonios" }
+];
+
+export default function Navbar() {
+  const [abierto, setAbierto] = useState(false);
+
+  return (
+    &lt;header className="sticky top-0 z-10 bg-white shadow-sm"&gt;
+      &lt;nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3"&gt;
+        &lt;a href="#inicio" className="text-lg font-bold text-indigo-600"&gt;PomoFlow&lt;/a&gt;
+        &lt;button
+          onClick={() =&gt; setAbierto(!abierto)}
+          className="rounded border px-3 py-1 md:hidden"
+        &gt;Menú&lt;/button&gt;
+        &lt;ul className="hidden gap-6 md:flex"&gt;
+          {enlaces.map((e) =&gt; (
+            &lt;li key={e.id}&gt;
+              &lt;a href={"#" + e.id} className="transition hover:text-indigo-600"&gt;{e.texto}&lt;/a&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      {abierto &amp;&amp; (
+        &lt;ul className="flex flex-col gap-2 px-4 pb-3 md:hidden"&gt;
+          {enlaces.map((e) =&gt; (
+            &lt;li key={e.id}&gt;
+              &lt;a href={"#" + e.id} onClick={() =&gt; setAbierto(false)}&gt;{e.texto}&lt;/a&gt;
+            &lt;/li&gt;
+          ))}
+        &lt;/ul&gt;
+      )}
+    &lt;/header&gt;
+  );
+}</code></pre>
+
+<h3>3. App con hero, features y testimonios</h3>
+<p>Crea <code>src/App.jsx</code>. Las features se generan con un array y <code>map</code>, y los grids cambian con <code>sm:</code>, <code>md:</code> y <code>lg:</code>:</p>
+<pre><code>import Navbar from "./components/Navbar";
+
+const features = [
+  "Temporizadores Pomodoro personalizables",
+  "Estadísticas de tu semana de estudio",
+  "Metas diarias con recordatorios",
+  "Modo foco que bloquea distracciones"
+];
+
+const testimonios = [
+  { nombre: "Ana", texto: "Terminé mi tesis a tiempo gracias a los pomodoros." },
+  { nombre: "Luis", texto: "Simple, rápida y bonita. La uso todos los días." },
+  { nombre: "Carmen", texto: "El modo foco cambió mi forma de trabajar." }
+];
+
+export default function App() {
+  return (
+    &lt;div className="min-h-screen bg-slate-50 text-slate-900"&gt;
+      &lt;Navbar /&gt;
+      &lt;main&gt;
+        &lt;section id="inicio" className="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-24 text-center text-white"&gt;
+          &lt;h1 className="text-4xl font-extrabold md:text-5xl"&gt;Organiza tu día con PomoFlow&lt;/h1&gt;
+          &lt;p className="mx-auto mt-4 max-w-xl text-lg"&gt;Foco, descanso y constancia: la técnica Pomodoro hecha app.&lt;/p&gt;
+          &lt;a href="#funciones" className="mt-8 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-indigo-700 shadow-md transition hover:scale-105"&gt;
+            Empieza gratis
+          &lt;/a&gt;
+        &lt;/section&gt;
+
+        &lt;section id="funciones" className="mx-auto max-w-5xl px-4 py-16"&gt;
+          &lt;h2 className="text-center text-3xl font-bold"&gt;Funciones&lt;/h2&gt;
+          &lt;div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"&gt;
+            {features.map((f) =&gt; (
+              &lt;div key={f} className="rounded-xl bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"&gt;
+                {f}
+              &lt;/div&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;section id="testimonios" className="mx-auto max-w-5xl px-4 py-16"&gt;
+          &lt;h2 className="text-center text-3xl font-bold"&gt;Quiénes nos usan&lt;/h2&gt;
+          &lt;div className="mt-8 grid gap-6 md:grid-cols-3"&gt;
+            {testimonios.map((t) =&gt; (
+              &lt;blockquote key={t.nombre} className="rounded-xl bg-white p-6 shadow-sm"&gt;
+                &lt;p&gt;"{t.texto}"&lt;/p&gt;
+                &lt;footer className="mt-3 font-semibold text-indigo-600"&gt;- {t.nombre}&lt;/footer&gt;
+              &lt;/blockquote&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/main&gt;
+      &lt;footer className="bg-slate-900 px-4 py-10 text-slate-300"&gt;
+        &lt;div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3"&gt;
+          &lt;div&gt;PomoFlow&lt;/div&gt;
+          &lt;div&gt;Producto &lt;a href="#funciones" className="hover:text-white"&gt;Funciones&lt;/a&gt;&lt;/div&gt;
+          &lt;div&gt;Soporte contacto@pomoflow.com&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p className="mt-8 text-center text-sm"&gt;© 2026 PomoFlow&lt;/p&gt;
+      &lt;/footer&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los breakpoints de Tailwind son <code>mobile-first</code>: escribes el estilo base para celular y usas <code>sm:</code>, <code>md:</code> y <code>lg:</code> para crecer. Si escribes <code>hidden md:flex</code>, en celular el menú está oculto y solo aparece en pantallas medianas o mayores.</div>
+
+<h2>Verificación</h2>
+<ul>
+<li>La landing carga con estilos de Tailwind aplicados.</li>
+<li>Los enlaces de la navbar llevan a cada sección con ID.</li>
+<li>En pantalla pequeña aparece el botón Menú y abre el menú vertical.</li>
+<li>El grid de features pasa de 1 a 2 y a 4 columnas según el ancho.</li>
+<li>Las tarjetas y botones reaccionan al hover con escala, sombra o color.</li>
+<li>El hero y el footer se ven correctos en celular, tablet y escritorio.</li>
+<li>No escribiste CSS a mano: todo es con clases utilitarias.</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Dark mode con la clase <code>dark</code> de Tailwind.</li>
+<li>Sección de precios con tarjetas y plan destacado.</li>
+<li>Formulario de "espera de lanzamiento" que valide el email.</li>
+<li>Animación de aparición al hacer scroll con IntersectionObserver.</li>
+<li>Favicon, Open Graph y meta description para el SEO.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>App creada con Vite + React y Tailwind instalado con el plugin de Vite.</li>
+<li>Navbar fija con menú móvil funcional.</li>
+<li>Hero, features, testimonios y footer en secciones con ID.</li>
+<li>Grids responsive verificados en tres tamaños de pantalla.</li>
+<li>Animaciones al hover en al menos tres elementos.</li>
+<li>Sin CSS personalizado: solo utilidades de Tailwind.</li>
+<li>Repositorio en GitHub y enlace desde tu página personal.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

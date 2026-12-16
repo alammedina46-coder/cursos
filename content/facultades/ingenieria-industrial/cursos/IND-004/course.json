@@ -1,0 +1,144 @@
+{
+  "id": "IND-004",
+  "slug": "ind-004",
+  "titulo": "Ergonomía y Seguridad Industrial",
+  "facultad": "IND",
+  "departamento": "IND-GEN",
+  "descripcion": "Ergonomía física y cognitiva, diseño de puestos de trabajo, prevención de riesgos, equipos de protección, normativa de seguridad y gestión de emergencias. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ergonomía y seguridad industrial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ergonomía y seguridad industrial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IND-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Ergonomía",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ergonomía física",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ergonomía cognitiva",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Diseño de puestos de trabajo",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Antropometría",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Riesgos ergonómicos",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Seguridad industrial",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Prevención de riesgos laborales",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Equipos de protección personal (EPP)",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Identificación de peligros",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación de riesgos",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Medidas de control",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Normativa y emergencias",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Normativa de seguridad industrial",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planes de emergencia",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Investigación de accidentes",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Cultura de seguridad",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-industrial/cursos/IND-004/config.js",
+  "rutaIndex": "content/facultades/ingenieria-industrial/cursos/IND-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#a16207"
+}

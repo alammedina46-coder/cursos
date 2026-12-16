@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL: consultas y joins - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 6 · SQL y bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>SQL: consultas y joins</h1>
+<p class="lead">Los datos no viven en una sola tabla: viven repartidos entre clientes, productos, ventas y pedidos, y para responder preguntas necesitás unirlos. SQL es el idioma que las bases de datos entienden, y las consultas con JOIN son el corazón de todo análisis de datos del mundo real.</p>
+
+<blockquote>
+SQL es declarativo: vos describís qué resultado querés (qué columnas, de qué tablas, con qué filtro) y la base se encarga de cómo conseguirlo. No le decís a la base cómo iterar fila por fila: le decís qué necesitás.
+</blockquote>
+
+<h2>La estructura básica de una consulta</h2>
+<p>Toda consulta empieza con <code>SELECT</code> para elegir columnas, <code>FROM</code> para la tabla de origen, y opcionalmente <code>WHERE</code> para filtrar filas. El orden en el que se ejecutan es distinto del orden en el que se escriben: primero se lee de la tabla, luego se filtra, y al final se proyectan las columnas.</p>
+<pre><code>SELECT nombre, precio
+FROM productos
+WHERE categoria = 'electronica'
+ORDER BY precio DESC
+LIMIT 10;</code></pre>
+<p>Ese bloque lee la tabla <code>productos</code>, se queda solo con los de la categoría electrónica, los ordena por precio de mayor a menor y entrega los diez primeros. Sin <code>LIMIT</code>, una tabla con millones de filas devolvería todo y eso casi nunca es lo que querés en un análisis.</p>
+
+<table>
+<thead>
+<tr><th>Cláusula</th><th>Qué hace</th><th>Orden lógico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>SELECT</code></td><td>Elige columnas del resultado</td><td>3º (después de agrupar)</td></tr>
+<tr><td><code>FROM</code></td><td>Indica la tabla o tablas</td><td>1º</td></tr>
+<tr><td><code>WHERE</code></td><td>Filtra filas crudas</td><td>2º</td></tr>
+<tr><td><code>GROUP BY</code></td><td>Agrupa filas en categorías</td><td>3º</td></tr>
+<tr><td><code>HAVING</code></td><td>Filtra grupos ya formados</td><td>4º</td></tr>
+<tr><td><code>ORDER BY</code></td><td>Ordena el resultado final</td><td>5º</td></tr>
+<tr><td><code>LIMIT</code></td><td>Corta la cantidad de filas</td><td>6º</td></tr>
+</tbody>
+</table>
+
+<h2>Contar y agrupar</h2>
+<p>Cuando la pregunta es "¿cuántos?" o "¿cuánto por categoría?", entra <code>COUNT</code> y <code>GROUP BY</code>. Agrupar convierte filas individuales en resúmenes por grupo:</p>
+<pre><code>SELECT categoria, COUNT(*) AS total_productos
+FROM productos
+GROUP BY categoria;</code></pre>
+<p>El <code>AS</code> crea un <strong>alias</strong>: le pone nombre a la columna calculada. Sin alias, la columna se llamaría <code>COUNT(*)</code>, que es incómodo para trabajar después.</p>
+
+<h3>COUNT(*) vs COUNT(columna)</h3>
+<p>La diferencia parece menor pero cambia resultados: <code>COUNT(*)</code> cuenta filas, mientras que <code>COUNT(columna)</code> cuenta solo las filas donde esa columna no es <code>NULL</code>. Si una tabla tiene 100 ventas y en 5 el vendedor quedó sin cargar, <code>COUNT(*) = 100</code> pero <code>COUNT(vendedor) = 95</code>. En un join, esa distinción separa "veces que apareció el producto" de "veces que se vendió de verdad".</p>
+<table>
+<thead>
+<tr><th>Expresión</th><th>Qué cuenta</th></tr>
+</thead>
+<tbody>
+<tr><td><code>COUNT(*)</code></td><td>Todas las filas, aunque todas sus columnas sean NULL</td></tr>
+<tr><td><code>COUNT(columna)</code></td><td>Solo las filas con valor en esa columna (los NULL quedan fuera)</td></tr>
+<tr><td><code>COUNT(DISTINCT columna)</code></td><td>Valores únicos distintos de esa columna</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+<code>WHERE</code> filtra filas antes de agrupar; <code>HAVING</code> filtra grupos después. Si querés categorías con más de 20 productos, el filtro va en <code>HAVING</code>, no en <code>WHERE</code>: probá moverlo y vas a ver el error de sintaxis.
+</div>
+
+<pre><code>SELECT categoria, COUNT(*) AS total
+FROM productos
+GROUP BY categoria
+HAVING COUNT(*) &gt; 20
+ORDER BY total DESC;</code></pre>
+
+<h2>Joins: unir tablas</h2>
+<p>El join une filas de dos tablas cuando coinciden en una clave compartida. Las dos tablas de este módulo son <code>ventas</code> y <code>productos</code>, que comparten la columna <code>producto_id</code>:</p>
+<table>
+<thead>
+<tr><th>ventas</th><th>productos</th></tr>
+</thead>
+<tbody>
+<tr><td>id, fecha, producto_id, cantidad</td><td>producto_id, nombre, precio, categoria</td></tr>
+</tbody>
+</table>
+<p>Sin join, la tabla de ventas solo tiene un número de producto: para saber el nombre tenés que mirar la tabla de productos. La consulta más común de este módulo es:</p>
+<pre><code>SELECT v.fecha, p.nombre, v.cantidad, p.precio
+FROM ventas AS v
+JOIN productos AS p
+  ON v.producto_id = p.producto_id;</code></pre>
+<p>Los alias <code>v</code> y <code>p</code> acortan el código y aclaran de qué tabla sale cada columna. La condición <code>ON</code> dice cómo se conectan las filas.</p>
+
+<h3>Los cuatro tipos de join</h3>
+<table>
+<thead>
+<tr><th>Join</th><th>Qué conserva</th></tr>
+</thead>
+<tbody>
+<tr><td><code>INNER JOIN</code></td><td>Solo filas que coinciden en ambas tablas</td></tr>
+<tr><td><code>LEFT JOIN</code></td><td>Todo lo de la tabla izquierda, aunque no tenga par</td></tr>
+<tr><td><code>RIGHT JOIN</code></td><td>Todo lo de la tabla derecha, aunque no tenga par</td></tr>
+<tr><td><code>FULL JOIN</code></td><td>Todo lo de ambas, coincidan o no</td></tr>
+</tbody>
+</table>
+<p>El <code>INNER JOIN</code> es el que se asume por defecto cuando escribís solo <code>JOIN</code>: devuelve únicamente los pares que existen en ambas tablas. Si un producto figura en la tabla de productos pero nunca aparece en ventas, ese producto queda fuera del <code>INNER JOIN</code>; recién aparece si lo consultás con <code>LEFT JOIN</code>.</p>
+<p>El caso más usado es <code>LEFT JOIN</code>: te quedás con todo lo de la tabla principal y traés datos extra de la otra cuando existen. Los productos sin ventas quedan con <code>NULL</code> en las columnas de ventas:</p>
+<pre><code>SELECT p.nombre, COUNT(v.id) AS veces_vendido
+FROM productos AS p
+LEFT JOIN ventas AS v
+  ON p.producto_id = v.producto_id
+GROUP BY p.nombre;</code></pre>
+<p>Fijate en el <code>COUNT(v.id)</code>: cuenta solo ventas reales, no los <code>NULL</code> de los productos que nunca se vendieron.</p>
+<p>Un detalle que confunde al principio: si contás con <code>COUNT(*)</code> en un <code>LEFT JOIN</code>, cada fila coincide y obtendrás el total de filas resultantes; con <code>COUNT(v.id)</code> en cambio solo contás las que tienen venta. Esa elección cambia completamente el número, así que revisá siempre qué estás contando cuando hay <code>NULL</code> de por medio.</p>
+
+<h2>Filtrar con WHERE y operadores</h2>
+<p><code>WHERE</code> acepta comparaciones, rangos y listas. Algunos operadores estándar:</p>
+<pre><code>SELECT nombre, precio
+FROM productos
+WHERE precio &gt;= 5000
+  AND categoria IN ('electronica', 'computacion')
+  AND nombre LIKE '%ultra%'
+ORDER BY precio;</code></pre>
+<ul>
+<li><code>&gt;=</code>, <code>&gt;</code>, <code>&lt;</code>: comparaciones numéricas.</li>
+<li><code>IN (...)</code>: el valor está en la lista.</li>
+<li><code>BETWEEN a AND b</code>: rango inclusive.</li>
+<li><code>LIKE '%texto%'</code>: búsqueda parcial de texto (con <code>%</code> como comodín).</li>
+<li><code>IS NULL</code>: filas sin valor (no usás <code>= NULL</code>, nunca funciona).</li>
+</ul>
+
+<h3>El NULL nunca se compara con =</h3>
+<p>En SQL, <code>NULL</code> no es un valor: es la ausencia de valor. Por eso <code>precio = NULL</code> nunca devuelve filas, ni siquiera cuando la columna es NULL. Las dos formas correctas son <code>IS NULL</code> e <code>IS NOT NULL</code>. Y cuando un join deja filas huérfanas, decidir si querés verlas o no es exactamente la diferencia entre <code>INNER</code> y <code>LEFT</code>.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Si en el resultado de un join aparece de golpe muchísima más cantidad de filas de la que esperabas, sospechá un join que multiplica filas: dos filas de la tabla izquierda coinciden con dos de la derecha y el resultado se duplica. Revisá la clave del <code>ON</code> antes de culpar a los datos.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: filtrar en <code>WHERE</code> sobre una columna de la tabla derecha de un <code>LEFT JOIN</code>, como <code>WHERE p.precio &gt; 5000</code>. Ese filtro descarta las filas con <code>NULL</code> que el <code>LEFT JOIN</code> acababa de crear y el resultado se convierte en un <code>INNER JOIN</code> silencioso: perdés los productos sin ventas que creías estar conservando. La corrección es mover la condición al <code>ON</code> del join (<code>ON p.producto_id = v.producto_id AND p.precio &gt; 5000</code>), o filtrar en una subconsulta si la lógica es compleja.
+</div>
+
+<h2>Ejemplo completo: informe de ventas por producto</h2>
+<p>El informe que pide cualquier negocio: qué producto vendió cuánto, ordenado por ingreso total.</p>
+<pre><code>SELECT p.nombre,
+       p.categoria,
+       SUM(v.cantidad * p.precio) AS ingreso_total,
+       COUNT(*) AS cantidad_ventas
+FROM ventas AS v
+JOIN productos AS p
+  ON v.producto_id = p.producto_id
+GROUP BY p.nombre, p.categoria
+HAVING ingreso_total &gt; 50000
+ORDER BY ingreso_total DESC;</code></pre>
+<p>Nota: en PostgreSQL podés usar el alias <code>ingreso_total</code> directamente en <code>HAVING</code> y <code>ORDER BY</code>; en algunas versiones de SQLite tenés que repetir la expresión completa. Cuando el código compile en ambos, el resultado es idéntico.</p>
+<p>Para correrlo de punta a punta desde Python, conectá la base SQLite y dejá que el motor resuelva el join y el agrupado antes de que el DataFrame llegue a tu memoria:</p>
+<pre><code>import sqlite3
+import pandas as pd
+
+con = sqlite3.connect("ventas.db")
+informe = pd.read_sql("""
+    SELECT p.nombre, p.categoria,
+           SUM(v.cantidad * p.precio) AS ingreso_total,
+           COUNT(*) AS cantidad_ventas
+    FROM ventas AS v
+    JOIN productos AS p ON v.producto_id = p.producto_id
+    GROUP BY p.nombre, p.categoria
+    HAVING SUM(v.cantidad * p.precio) &gt; 50000
+    ORDER BY ingreso_total DESC
+""", con)
+con.close()
+print(informe.head())</code></pre>
+<p>La consulta viaja íntegra a la base y Python recibe solo el informe ya ordenado: join, agrupado y filtro ocurren en SQL, y el DataFrame llega listo para graficar o exportar.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Antes de un join</strong>: verificás la cardinalidad. Corré un <code>SELECT COUNT(DISTINCT producto_id)</code> de cada tabla para saber si hay duplicados que puedan inflar el resultado.</li>
+<li><strong>Los alias no son opcionales</strong>: en tablas grandes, escribir <code>v.</code> y <code>p.</code> en cada columna es lo que permite leer la consulta en una reunión.</li>
+<li><strong>El informe se pregunta primero</strong>: "¿ingreso por producto o por categoría?" define el <code>GROUP BY</code>. Cambiar el <code>GROUP BY</code> es la decisión más frecuente en las reviews de dashboards.</li>
+<li><strong>Limit siempre para explorar</strong>: antes de exportar, corrés la consulta con <code>LIMIT 100</code> para validar columnas, luego quitas el límite para el entregable.</li>
+<li><strong>Guardar la consulta</strong>: todo análisis reproducible se guarda como <code>.sql</code> en el repo, con un comentario de qué pregunta responde.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí una consulta que devuelva el nombre y precio de los productos de la categoría <code>'hogar'</code> ordenados por precio descendente.</li>
+<li>Contá cuántos productos hay por categoría usando <code>GROUP BY</code> y un alias con <code>AS</code>.</li>
+<li>Usá <code>HAVING</code> para quedarte solo con categorías que tengan más de 5 productos.</li>
+<li>Uní <code>ventas</code> y <code>productos</code> con <code>JOIN</code> y mostrá fecha, nombre de producto y cantidad.</li>
+<li>Cambiá el join a <code>LEFT JOIN</code> y contá cuántos productos no tienen ninguna venta (quedan con <code>NULL</code>).</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés consultar, agrupar y unir tablas: las tres operaciones que repetís todos los días en el trabajo.</p>
+<p class="lesson-end">Siguiente lección: agregaciones, ventanas y CTEs para consultas avanzadas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

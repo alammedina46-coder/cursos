@@ -1,0 +1,38 @@
+{
+  "id": "BIO-001",
+  "slug": "bio-001",
+  "titulo": "Biología celular",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Estructura y función de la célula, orgánulos, membrana celular, transporte, respiración celular, fotosíntesis y división celular.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de biología celular"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de biología celular en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-001/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 24,
+  "proyectos": 1,
+  "color": "#059669"
+}

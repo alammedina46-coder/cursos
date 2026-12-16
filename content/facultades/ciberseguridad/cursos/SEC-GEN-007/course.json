@@ -1,0 +1,208 @@
+{
+  "id": "SEC-GEN-007",
+  "slug": "sec-gen-007",
+  "titulo": "Ethical Hacking",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Hacking ético, fases de un test de penetración, reconocimiento, escaneo, enumeración, explotación, post-explotación, reportes, marcos legales y éticos, laboratorios autorizados.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ethical hacking"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ethical hacking en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Hacking ético y legalidad",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Marco legal",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ética en hacking",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Fases de pentesting",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Metodología",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planificación",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Reconocimiento",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reconocimiento pasivo",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Reconocimiento activo",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Escaneo y enumeración",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Escaneo de puertos",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Enumeración de servicios",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Explotación",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Técnicas de explotación",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Metasploit",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Post-explotación",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Mantenimiento de acceso",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Limpieza",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L018.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Reportes de seguridad",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estructura de reporte",
+          "archivo": "L019.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Test de penetración autorizado a una aplicación de prueba",
+          "archivo": "L020.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-007/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 20,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

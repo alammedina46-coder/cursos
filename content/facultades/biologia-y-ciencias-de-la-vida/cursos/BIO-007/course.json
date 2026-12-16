@@ -1,0 +1,38 @@
+{
+  "id": "BIO-007",
+  "slug": "bio-007",
+  "titulo": "Neurociencia",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Sistema nervioso, neuronas, potenciales de acción, sinapsis, neurotransmisores, sistemas sensoriales y motores, cerebro y comportamiento, trastornos neurológicos (intro).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de neurociencia"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de neurociencia en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-007.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-007/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 19,
+  "proyectos": 1,
+  "color": "#059669"
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node.js, npm, Python y pip - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Node.js, npm, Python y pip</h1>
+<p class="lead">En este curso usarás principalmente <strong>Node.js</strong> (JavaScript en el servidor) y también verás <strong>Python</strong> con FastAPI. Esta lección te deja funcionales ambos entornos, con sus gestores de paquetes.</p>
+
+<h2>Instalar Node.js</h2>
+<p>Node.js te permite ejecutar JavaScript fuera del navegador. Ve a <code>nodejs.org</code> y descarga la versión <strong>LTS</strong> (Long Term Support), que es la estable y la que usan las empresas.</p>
+<p>Verifica la instalación:</p>
+<pre><code>node -v     # versión de Node
+npm -v      # versión de npm (Node Package Manager)</code></pre>
+
+<h2>npm: el gestor de paquetes</h2>
+<p>npm instala librerías (paquetes) que otros desarrolladores publican. Para instalar algo en tu proyecto:</p>
+<pre><code>npm init -y            # crea package.json con los datos del proyecto
+npm install express    # instala express como dependencia
+npm install -D vitest  # instala como dependencia de desarrollo (-D)
+npm install            # instala TODO lo que dice package.json
+npm uninstall express  # quita un paquete
+npm run dev            # ejecuta el script "dev" del package.json
+npm audit              # revisa vulnerabilidades de seguridad</code></pre>
+<p>El <code>package.json</code> guarda la lista de dependencias y los scripts:</p>
+<pre><code>{
+  "name": "mi-api",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0"
+  }
+}</code></pre>
+<p>El <code>package-lock.json</code> fija versiones exactas: súbelo al repositorio (nunca a .gitignore). Y <code>node_modules</code> NO se sube: cualquier persona lo regenera con <code>npm install</code>.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En Node moderno usa <code>node --watch</code> para que tu servidor se reinicie solo al guardar. Es el reemplazo moderno de <code>nodemon</code>.
+</div>
+
+<h2>Instalar Python</h2>
+<p>Descarga Python desde <code>python.org</code> y <strong>marca la casilla "Add python.exe to PATH"</strong> durante la instalación. Verifica:</p>
+<pre><code>python --version
+pip --version</code></pre>
+
+<h2>Entornos virtuales y pip</h2>
+<p>Un entorno virtual aísla las dependencias de cada proyecto (nunca instales paquetes "globales" si puedes evitarlo):</p>
+<pre><code>python -m venv venv            # crear entorno virtual llamado "venv"
+venv\Scripts\activate          # activarlo (Windows PowerShell)
+source venv/bin/activate       # activarlo (Linux/Mac/WSL)
+deactivate                     # desactivarlo</code></pre>
+<p>Luego instalas librerías dentro de ese entorno:</p>
+<pre><code>pip install fastapi
+pip install "uvicorn[standard]"
+pip freeze &gt; requirements.txt   # guardar la lista de dependencias
+pip install -r requirements.txt # instalar todo desde la lista</code></pre>
+
+<h2>npx: ejecutar sin instalar</h2>
+<p><code>npx</code> ejecuta paquetes sin instalarlos en tu proyecto. Es ideal para herramientas de una sola vez:</p>
+<pre><code>npx prisma init
+npx create-next-app@latest</code></pre>
+
+<h2>Problemas comunes y soluciones</h2>
+<table>
+<tr><th>Problema</th><th>Solución</th></tr>
+<tr><td>"npm: no se reconoce como comando"</td><td>Reinstala Node y reinicia el terminal.</td></tr>
+<tr><td>Puerto ocupado al arrancar</td><td>Busca y mata el proceso con <code>netstat</code> + <code>Stop-Process</code> (lección 00-01).</td></tr>
+<tr><td>Error de permisos con npm</td><td>No uses <code>sudo</code>. Es preferible un gestor de versiones como <strong>nvm-windows</strong> (que además te permite cambiar de versión de Node).</td></tr>
+<tr><td>"python no se reconoce"</td><td>Agregar Python al PATH o reinstalar marcando la casilla.</td></tr>
+</table>
+
+<h2>Gestión de versiones (lo que usan los senior)</h2>
+<ul>
+<li><strong>nvm-windows</strong>: cambia entre versiones de Node con <code>nvm install 20</code> / <code>nvm use 20</code>.</li>
+<li><strong>pyenv</strong>: lo mismo para Python.</li>
+<li>Los equipos serios fijan la versión en archivos como <code>.nvmrc</code> o <code>package.json</code>.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una carpeta <code>mi-primer-api</code> e inicializa un proyecto Node (<code>npm init -y</code>).</li>
+<li>Instala <code>express</code>.</li>
+<li>Abre <code>package.json</code> y agrega un script <code>"dev": "node --watch index.js"</code>.</li>
+<li>Verifica que aparece la carpeta <code>node_modules</code>.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

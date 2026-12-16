@@ -1,0 +1,144 @@
+{
+  "id": "FIN-004",
+  "slug": "fin-004",
+  "titulo": "Análisis de Inversiones",
+  "facultad": "FIN",
+  "departamento": "FIN-GEN",
+  "descripcion": "Análisis fundamental y técnico, valoración de activos, carteras de inversión, gestión de portafolios, rendimiento y riesgo. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de análisis de inversiones"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de análisis de inversiones en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FIN-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Análisis fundamental",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Análisis de empresas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Valoración por flujos de caja",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Múltiplos de valoración",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Análisis de sectores",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Análisis macroeconómico",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Análisis técnico",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gráficos y patrones",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Indicadores técnicos",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de tendencias",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Volumen y liquidez",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Señales de compra y venta",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Gestión de portafolios",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diversificación",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Asignación de activos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Riesgo y rendimiento",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Rebalanceo de cartera",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/finanzas-y-fintech/cursos/FIN-004/config.js",
+  "rutaIndex": "content/facultades/finanzas-y-fintech/cursos/FIN-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0284c7"
+}

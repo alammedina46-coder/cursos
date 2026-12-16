@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 5 · Tienda conectada al backend e-commerce - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 5 · Tienda conectada al backend e-commerce</h1>
+<p class="lead">Hasta ahora tus interfaces usaban datos falsos. Este proyecto te hace dar el salto real: un frontend de tienda que consume la API de e-commerce del curso de backend. Productos desde el servidor, carrito con estado y checkout que crea pedidos. Cuando un entrevistador ve esto, no tiene dudas de que sabes trabajar con una API REST de verdad.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir el <strong>frontend de una tienda</strong> que consume la API de e-commerce del <strong>Proyecto 3 del curso de backend</strong>. Cargas la lista de productos con <code>GET /api/productos</code>, administras el carrito con estado de React y envías la orden con <code>POST /api/pedidos</code> (un endpoint que exige autenticación, así que primero iniciamos sesión para obtener el token). Este proyecto demuestra consumo real de una API REST completa y el manejo de los estados de carga, error y vacío.</p>
+<p>Usa aquí las lecciones del Módulo 5: estados de carga, error y vacío, y fetch/axios avanzado; y del Módulo 3: hooks, listas y formularios. Necesitas tener <strong>corriendo el backend del curso</strong> en <code>http://localhost:3000</code> con sus datos de ejemplo.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Lista de productos cargada desde <code>GET /api/productos</code>.</li>
+<li>Estado de carga mientras llegan los datos y estado de error si falla la petición.</li>
+<li>Estado vacío cuando el catálogo no tiene productos.</li>
+<li>Carrito con estado: agregar, cambiar cantidad y quitar productos.</li>
+<li>Total del carrito calculado con precisión de dos decimales.</li>
+<li>Checkout que envía la orden con <code>POST /api/pedidos</code> (con token) y confirma el pedido.</li>
+<li>Botón de compra deshabilitado cuando el carrito está vacío.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Crea la app y estructura</h3>
+<pre><code>npm create vite@latest tienda-frontend
+
+# Elige: React y JavaScript
+cd tienda-frontend
+npm install
+npm run dev</code></pre>
+<p>Antes de codear, verifica que la API responde. Abre en el navegador o con una herramienta como Postman:</p>
+<pre><code>GET http://localhost:3000/api/productos</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> El backend del curso ya tiene CORS habilitado, así que el navegador permitirá las peticiones desde <code>http://localhost:5173</code>. Si algún día tu API no lo tuviera, verás errores de CORS en la consola del navegador, no del servidor.</div>
+
+<h3>2. Autenticación y carga de productos</h3>
+<p>Como el endpoint de pedidos exige autenticación, primero obtenemos el token con un login contra <code>POST /api/auth/login</code> (guarda la clave <code>token</code> de la respuesta). Después cargamos los productos manejando los tres estados: carga, error y vacío:</p>
+<pre><code>import { useEffect, useState } from "react";
+
+const API = "http://localhost:3000/api";
+
+export default function App() {
+  const [token, setToken] = useState(() =&gt; localStorage.getItem("accessToken"));
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+  const [carrito, setCarrito] = useState([]);
+  const [enviando, setEnviando] = useState(false);
+  const [pedido, setPedido] = useState(null);
+
+  const iniciarSesion = async (e) =&gt; {
+    e.preventDefault();
+    setError("");
+    try {
+      const res = await fetch(API + "/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const datos = await res.json();
+      if (!res.ok) throw new Error(datos.mensaje || "No se pudo iniciar sesión.");
+      localStorage.setItem("accessToken", datos.token);
+      setToken(datos.token);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  useEffect(() =&gt; {
+    const cargar = async () =&gt; {
+      try {
+        const res = await fetch(API + "/productos");
+        if (!res.ok) throw new Error("No se pudieron cargar los productos.");
+        const datos = await res.json();
+        const lista = Array.isArray(datos) ? datos : datos.productos || [];
+        setProductos(lista);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setCargando(false);
+      }
+    };
+    cargar();
+  }, []);
+
+  if (!token) {
+    return (
+      &lt;form onSubmit={iniciarSesion} className="estado login-tienda"&gt;
+        &lt;h1&gt;Inicia sesión para comprar&lt;/h1&gt;
+        &lt;input value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="Email" /&gt;
+        &lt;input type="password" value={password} onChange={(e) =&gt; setPassword(e.target.value)} placeholder="Contraseña" /&gt;
+        {error &amp;&amp; &lt;p className="estado error"&gt;{error}&lt;/p&gt;}
+        &lt;button&gt;Entrar&lt;/button&gt;
+      &lt;/form&gt;
+    );
+  }
+
+  if (cargando) return &lt;p className="estado"&gt;Cargando productos...&lt;/p&gt;;
+  if (error) return &lt;p className="estado error"&gt;{error}&lt;/p&gt;;
+  if (productos.length === 0) return &lt;p className="estado"&gt;No hay productos disponibles.&lt;/p&gt;;
+
+  return &lt;p className="estado"&gt;Listo para armar el carrito.&lt;/p&gt;;
+}</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> La respuesta de una API puede ser un array o un objeto con la lista dentro (por ejemplo <code>{ productos: [...] }</code>). No asumas el formato: normalízalo con <code>Array.isArray(datos) ? datos : datos.productos || []</code>. Así tu código no se rompe si el backend cambia su estructura.</div>
+
+<h3>3. Lógica del carrito</h3>
+<p>Agrega las funciones de carrito usando siempre copias del estado. El precio del backend suele venir como texto (<code>"89.99"</code>), así que conviértelo con <code>Number()</code> al calcular:</p>
+<pre><code>  const agregar = (producto) =&gt; {
+    setCarrito((actual) =&gt; {
+      const existente = actual.find((item) =&gt; item.id === producto.id);
+      if (existente) {
+        return actual.map((item) =&gt;
+          item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item
+        );
+      }
+      return [...actual, { ...producto, cantidad: 1 }];
+    });
+  };
+
+  const quitar = (id) =&gt; {
+    setCarrito((actual) =&gt; actual.filter((item) =&gt; item.id !== id));
+  };
+
+  const total = carrito.reduce(
+    (suma, item) =&gt; suma + Number(item.precio) * item.cantidad,
+    0
+  );</code></pre>
+
+<h3>4. Checkout que crea el pedido</h3>
+<p>La orden se envía con <code>POST /api/pedidos</code>, que está protegido: por eso viaja con el token en el header <code>Authorization</code>. Al confirmar, se limpia el carrito y se muestra el número del pedido:</p>
+<pre><code>  const finalizar = async () =&gt; {
+    setEnviando(true);
+    setError("");
+    try {
+      const res = await fetch(API + "/pedidos", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token
+        },
+        body: JSON.stringify({ items: carrito })
+      });
+      if (!res.ok) throw new Error("No se pudo crear el pedido.");
+      const creado = await res.json();
+      setPedido(creado);
+      setCarrito([]);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setEnviando(false);
+    }
+  };</code></pre>
+<p>La estructura del cuerpo que espera la API puede variar entre backends. Revisa el README o la documentación (Swagger en <code>/api-docs</code>) del Proyecto 3 del curso de backend y ajusta el <code>JSON.stringify</code> si hace falta.</p>
+
+<h3>5. Interfaz completa</h3>
+<p>Termina el JSX con el catálogo y el panel del carrito:</p>
+<pre><code>  return (
+    &lt;main className="tienda"&gt;
+      &lt;h1&gt;Mi tienda&lt;/h1&gt;
+      {error &amp;&amp; &lt;p className="estado error"&gt;{error}&lt;/p&gt;}
+      &lt;section className="grid-productos"&gt;
+        {productos.map((p) =&gt; (
+          &lt;article key={p.id} className="producto"&gt;
+            &lt;h2&gt;{p.nombre}&lt;/h2&gt;
+            &lt;p&gt;${Number(p.precio).toFixed(2)}&lt;/p&gt;
+            &lt;p&gt;Stock: {p.stock}&lt;/p&gt;
+            &lt;button onClick={() =&gt; agregar(p)}&gt;Agregar al carrito&lt;/button&gt;
+          &lt;/article&gt;
+        ))}
+      &lt;/section&gt;
+
+      &lt;aside className="carrito"&gt;
+        &lt;h2&gt;Carrito ({carrito.length})&lt;/h2&gt;
+        {carrito.length === 0 &amp;&amp; &lt;p&gt;Tu carrito está vacío.&lt;/p&gt;}
+        {carrito.map((item) =&gt; (
+          &lt;div key={item.id}&gt;
+            &lt;span&gt;{item.nombre} x {item.cantidad}&lt;/span&gt;
+            &lt;button onClick={() =&gt; quitar(item.id)}&gt;Quitar&lt;/button&gt;
+          &lt;/div&gt;
+        ))}
+        &lt;p className="total"&gt;Total: ${total.toFixed(2)}&lt;/p&gt;
+        {pedido &amp;&amp; &lt;p className="ok"&gt;Pedido #{pedido.id} creado.&lt;/p&gt;}
+        &lt;button onClick={finalizar} disabled={carrito.length === 0 || enviando}&gt;
+          {enviando ? "Enviando..." : "Finalizar compra"}
+        &lt;/button&gt;
+      &lt;/aside&gt;
+    &lt;/main&gt;
+  );</code></pre>
+<p>Puedes separar la tarjeta de producto en un componente <code>ProductoCard</code> que reciba <code>producto</code> y <code>onAgregar</code> como props, igual que hiciste en el Proyecto 2.</p>
+<div class="callout tip"><strong class="tag">Tip</strong> En la API del curso de backend, crear un pedido exige autenticación: por eso pedimos el token con el login y lo enviamos en el header <code>Authorization</code>. El carrito y los pedidos quedan asociados a tu usuario. Comprueba en Swagger qué endpoints son públicos y cuáles están protegidos.</div>
+
+<h2>Verificación</h2>
+<ul>
+<li>Con el backend corriendo, el catálogo muestra los productos del seed.</li>
+<li>Al cargar la página se ve el estado de carga antes de mostrar los productos.</li>
+<li>Si apagas el backend, la interfaz muestra el error de forma amigable.</li>
+<li>Agregar productos incrementa el contador del carrito y el total.</li>
+<li>Quitar un producto lo elimina y el total se recalcula.</li>
+<li>Finalizar la compra crea un pedido en el backend y vacía el carrito.</li>
+<li>Con el carrito vacío, el botón de compra está deshabilitado.</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Buscador y filtro por categoría usando los parámetros de la API.</li>
+<li>Cambiar la cantidad desde el carrito (no solo quitar).</li>
+<li>Paginación o infinite scroll para catálogos grandes.</li>
+<li>Persistir el carrito en <code>localStorage</code>.</li>
+<li>Diseño con Tailwind para una tienda más profesional.</li>
+<li>Confirmación de pedido con toasts o una página de éxito.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>App creada con Vite + React.</li>
+<li>Catálogo consumido desde <code>GET /api/productos</code>.</li>
+<li>Estados de carga, error y vacío implementados.</li>
+<li>Carrito con agregar y quitar, y total calculado.</li>
+<li>Login que obtiene el token de <code>/api/auth/login</code>.</li>
+<li>Checkout con <code>POST /api/pedidos</code> (con token) que confirma la orden.</li>
+<li>Manejo del cuerpo y headers que pide tu backend real.</li>
+<li>README que explica cómo levantar el backend y el frontend.</li>
+<li>Repositorio en GitHub enlazado desde tu página personal.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

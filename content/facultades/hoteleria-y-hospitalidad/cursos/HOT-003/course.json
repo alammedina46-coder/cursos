@@ -1,0 +1,144 @@
+{
+  "id": "HOT-003",
+  "slug": "hot-003",
+  "titulo": "Limpieza y Mantenimiento de Habitaciones",
+  "facultad": "HOT",
+  "departamento": "HOT-GEN",
+  "descripcion": "Operaciones de limpieza de habitaciones, pisos públicos, lavandería, control de inventarios de amenities, manejo de equipos de limpieza y estándares de calidad en limpieza hotelera. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de limpieza y mantenimiento de habitaciones"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de limpieza y mantenimiento de habitaciones en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HOT-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Limpieza de habitaciones",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estándares de limpieza hotelera",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Procedimiento de limpieza de habitación",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cambio de ropa de cama y toallas",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Limpieza de baños",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Amenities y abastecimiento",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Áreas públicas y lavandería",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Limpieza de pisos públicos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Operaciones de lavandería",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de uniformes y lencería",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Control de inventarios de limpieza",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Mantenimiento de equipos de limpieza",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Calidad y seguridad en limpieza",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Inspección de calidad de limpieza",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Seguridad del personal de limpieza",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Productos y químicos de limpieza",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Sostenibilidad en limpieza hotelera",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-003/config.js",
+  "rutaIndex": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e17055"
+}

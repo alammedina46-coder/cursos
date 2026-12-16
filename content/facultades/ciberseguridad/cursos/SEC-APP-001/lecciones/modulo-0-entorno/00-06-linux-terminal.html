@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux y terminal para seguridad - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Linux y terminal para seguridad</h1>
+<p class="lead">Las herramientas de seguridad nacieron en la terminal de Linux, y ahí siguen viviendo: curl, nmap, grep, find, sqlmap, nikto. El analista que no domina la terminal pierde la mitad de sus herramientas y la capacidad de encadenarlas. Esta lección te enseña los comandos esenciales, los pipes que convierten comandos sueltos en flujos de análisis y por qué la terminal es la base de todo el oficio.</p>
+
+<blockquote>
+La terminal no es una forma más de hacer las cosas: es la forma original. Cuando el navegador y el clic te dan una vista, la terminal te da el control: podés filtrar, combinar, repetir y automatizar lo que un clic jamás podría.
+</blockquote>
+
+<h2>Por qué Linux para seguridad</h2>
+<p>La mayoría de los servidores web del planeta corren Linux, y las distribuciones de pentesting (Kali, Parrot) vienen preinstaladas con el kit completo de herramientas de seguridad. Además, la filosofía de Linux se alinea con el trabajo del analista: programas pequeños que hacen una cosa bien y que se combinan con pipes. No hace falta "aprender Linux entero" para empezar: hace falta un conjunto de comandos que se repiten en cada proyecto.</p>
+<table>
+<thead>
+<tr><th>Filosofía</th><th>En Linux</th><th>En el trabajo del analista</th></tr>
+</thead>
+<tbody>
+<tr><td>Programas pequeños</td><td>cada comando hace una tarea</td><td>cada paso del análisis es un comando</td></tr>
+<tr><td>Composición</td><td>pipes que unen comandos</td><td>filtros y pipelines de evidencia</td></tr>
+<tr><td>Todo es texto</td><td>logs, configs, respuestas HTTP</td><td>grep sobre cualquier salida</td></tr>
+<tr><td>Automatización</td><td>scripts y crontab</td><td>reescanear, re-extraer, reportar</td></tr>
+</tbody>
+</table>
+
+<h3>¿Windows o Linux?</h3>
+<p>No es una religión: es una decisión de trabajo. Si usás Windows, WSL2 (Subsistema de Windows para Linux) te da una terminal Linux real sin salir de Windows, y es el camino más rápido para el curso. Si preferís una máquina virtual o un pendrive con Kali, también funciona. Lo importante no es el sistema, sino que tu terminal tenga bash o zsh y los comandos clásicos disponibles.</p>
+
+<h2>Los comandos esenciales del analista</h2>
+<p>Estos comandos son el vocabulario básico. No hay que memorizarlos de memoria pura, sino entender qué hace cada uno para saber cuándo llamarlo. El analista los combina todo el tiempo.</p>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th><th>Uso en seguridad</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ls</code>, <code>cd</code>, <code>pwd</code></td><td>Navegar y listar archivos</td><td>Recorrer el sistema y los resultados</td></tr>
+<tr><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code></td><td>Leer archivos</td><td>Ver logs y salidas largas</td></tr>
+<tr><td><code>grep</code></td><td>Buscar texto en archivos o salidas</td><td>Filtrar respuestas y logs</td></tr>
+<tr><td><code>find</code></td><td>Buscar archivos por nombre y tipo</td><td>Localizar configs y backups</td></tr>
+<tr><td><code>curl</code></td><td>Enviar peticiones HTTP</td><td>Interactuar con el objetivo</td></tr>
+<tr><td><code>nmap</code></td><td>Escaneo de puertos</td><td>Descubrir servicios</td></tr>
+<tr><td><code>whois</code>, <code>dig</code></td><td>Consultar dominios y DNS</td><td>Reconocimiento pasivo</td></tr>
+</tbody>
+</table>
+
+<h3>grep: el filtro del analista</h3>
+<p><code>grep</code> busca patrones de texto y es la herramienta más usada del oficio: se filtra una respuesta HTTP para quedarse con el header relevante, se busca un error en mil líneas de log o se extraen todas las URLs de una página. Con <code>-i</code> ignora mayúsculas, con <code>-r</code> busca recursivo en carpetas y con <code>-E</code> usa expresiones regulares. Dominar grep es dominar el volumen: en vez de leer todo, leés solo lo que importa.</p>
+
+<h2>Pipes: encadenar comandos</h2>
+<p>El <strong>pipe</strong> (<code>|</code>) toma la salida de un comando y la pasa como entrada del siguiente. Es el poder real de la terminal: un solo pipeline puede escanear, filtrar y contar en una línea. El analista construye pipelines de análisis como se arma una oración: comando, filtro, procesamiento.</p>
+<pre><code># Ejemplos de pipelines de análisis
+
+# Ver solo los headers de una respuesta
+curl -sI http://127.0.0.1:8080/login.php | grep -i "server\|set-cookie"
+
+# Contar cuántas líneas tiene una lista de URLs
+curl -s http://127.0.0.1:8080/sitemap.xml | grep -o "http://[^\"]*" | wc -l
+
+# Ver los puertos abiertos del localhost
+nmap -p- 127.0.0.1 | grep "open"
+
+# Buscar errores en el log de acceso de Apache
+grep -i "error\|500" /var/log/apache2/access.log | tail -n 20</code></pre>
+
+<h3>Redirección y salida</h3>
+<p>Además de los pipes, la terminal ofrece <strong>redirección</strong>: <code>&gt;</code> escribe la salida en un archivo (sobrescribiendo) y <code>&gt;&gt;</code> la agrega al final. Guardar evidencias en archivos es parte del oficio: cada hallazgo se guarda, se referencia en el reporte y se puede reproducir. Un flujo típico es guardar la salida completa y después grep sobre el archivo para no perder contexto.</p>
+
+<h2>curl: la herramienta que habla HTTP</h2>
+<p>curl es el "Burp Suite de la terminal": envía peticiones HTTP con control total sobre método, headers, body, cookies y certificados. Es la pieza que une todo el trabajo, porque la mayoría de los payloads se prueban primero con curl y después se validan con el proxy gráfico.</p>
+<ul>
+<li><code>-X</code>: método (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>).</li>
+<li><code>-d</code>: body de formulario (<code>a=1&amp;b=2</code>).</li>
+<li><code>-H</code>: cabecera personalizada (<code>-H "Authorization: Bearer x"</code>).</li>
+<li><code>-b</code>/<code>-c</code>: enviar/guardar cookies (cookie jar).</li>
+<li><code>-o</code>: salida a archivo; <code>-i</code>: incluir headers en la salida.</li>
+<li><code>-s</code>: silencioso (sin barra de progreso) para pipelines.</li>
+</ul>
+
+<h3>Seguridad con curl: verificar el destino</h3>
+<p>Antes de lanzar cualquier comando de red conviene preguntarse a quién se apunta: en este curso siempre es <code>127.0.0.1</code> o los contenedores locales. Un curl a un dominio real con payloads de ataque es, de nuevo, actividad no autorizada. La disciplina de verificar el host en cada comando separa al profesional del que "apunta y reza".</p>
+<p>También hay buenas costumbres de la propia herramienta: el flag <code>-L</code> sigue redirecciones (útil cuando un login responde 302), <code>--max-time</code> evita que un comando cuelgue la terminal, y guardar el historial con cuidado evita que un payload quede en el archivo <code>.bash_history</code> de una máquina compartida. Pequeños hábitos que en un lab se ven menores y en un entorno real evitan dolores de cabeza.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es copiar comandos de blogs o foros sin saber qué hacen, y ejecutarlos contra un objetivo real. Un pipeline inocente de "prueba" puede ser una inyección o un escaneo masivo contra un tercero. La corrección: leer cada comando antes de ejecutarlo, entender qué ataca, y solo usarlo contra los laboratorios locales del curso. Si un comando no se entiende, no se ejecuta.
+</div>
+
+<h2>Ejemplo completo: un mini reconocimiento local</h2>
+<p>Este flujo combina todo lo visto: escaneo del localhost, detección del servicio, interacción con curl y filtrado de resultados con grep. Corre solo contra el lab local.</p>
+<pre><code># 1. Ver qué servicios escuchan en el host local
+nmap -sV 127.0.0.1 -p 8080,3000,8081
+
+# 2. Consultar el servidor web y ver sus headers
+curl -sI http://127.0.0.1:8080/login.php
+
+# 3. Guardar el body de la página de login
+curl -s http://127.0.0.1:8080/login.php -o login.html
+
+# 4. Extraer los formularios y sus acciones
+grep -o "&lt;form[^&gt;]*&gt;" login.html
+
+# 5. Buscar comentarios y datos interesantes
+grep -i "todo\|admin\|token" login.html
+
+# 6. Contar recursos de la página
+grep -c "src=\|href=" login.html</code></pre>
+<p>Con seis comandos encadenados, un analista pasó del "no sé qué hay aquí" a un mapa inicial: puertos, tecnologías, formularios y pistas. Ese es exactamente el patrón del trabajo real, a escala mínima.</p>
+<p>Fijate cómo cada comando es una pieza reutilizable: <code>curl</code> produce la materia prima, <code>grep</code> la filtra, <code>wc -l</code> la cuenta y <code>|</code> las une. Si mañana el objetivo cambia de puerto, cambia un número y el pipeline sigue funcionando. Esa composición es la diferencia entre "correr comandos" y "construir análisis".</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se trabaja en pipelines reproducibles</strong>: los comandos se guardan en scripts o en el historial para que el mismo análisis se pueda repetir y verificar.</li>
+<li><strong>Se documenta cada salida</strong>: los resultados se guardan en archivos fechados (por ejemplo <code>recon-2026-08-05.txt</code>) y se referencian en el reporte.</li>
+<li><strong>Se usa el poder de los filtros</strong>: en lugar de leer diez mil líneas de log, se filtran por severidad, por IP o por endpoint con grep, awk y sort.</li>
+<li><strong>Se automatiza lo repetitivo</strong>: un bucle <code>for</code> en bash puede probar cien payloads contra un endpoint en segundos, dejando el trabajo fino manual para los casos complejos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abrí la terminal (WSL2 si estás en Windows) y recorré el sistema con <code>pwd</code>, <code>ls</code> y <code>cd</code> hasta llegar a una carpeta con archivos de log o configuración.</li>
+<li>Usá <code>grep</code> sobre un archivo de texto para filtrar líneas que contengan la palabra "error", primero sin <code>-i</code> y luego con <code>-i</code>.</li>
+<li>Construí un pipeline que cuente cuántas líneas contiene ese archivo (<code>grep -c</code> o <code>wc -l</code>).</li>
+<li>Levantá DVWA y usá <code>curl -sI http://127.0.0.1:8080</code> para ver sus headers; filtrá con grep la cabecera Server.</li>
+<li>Guardá la salida de un curl en un archivo con <code>&gt;</code> y después buscá en él una palabra con grep; escribí qué comando completo usaste.</li>
+</ol>
+<p>Si completaste los 5 pasos, la terminal dejó de ser intimidante y empezó a ser tu filtro: podés navegar, buscar y encadenar análisis.</p>
+<p class="lesson-end">Siguiente lección: Docker y el laboratorio local con todos los entornos a la vez.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

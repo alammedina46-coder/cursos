@@ -1,0 +1,145 @@
+{
+  "id": "MSC-009",
+  "slug": "msc-009",
+  "titulo": "Proyecto de Materiales Integrador",
+  "facultad": "MSC",
+  "departamento": "MSC-GEN",
+  "descripcion": "Desarrollo de un proyecto completo en ciencia de materiales: selección, procesamiento, caracterización, informe y presentación.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de proyecto de materiales integrador"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de proyecto de materiales integrador en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MSC-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Diseño del Proyecto",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Selección del material y aplicación objetivo",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Objetivos y metodología",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Procesamiento y Caracterización",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Procesamiento del material",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Caracterización estructural y propiedades",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de resultados",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Informe y Presentación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Redacción del informe técnico",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Visualización de datos de materiales",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Conclusiones y recomendaciones",
+          "archivo": "L010.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L011.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Defensa del Proyecto",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Preparación de la defensa",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Defensa del proyecto de materiales",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-009/config.js",
+  "rutaIndex": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

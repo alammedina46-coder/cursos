@@ -1,0 +1,177 @@
+{
+  "id": "SEC-APP-005",
+  "slug": "sec-app-005",
+  "titulo": "Auditoría de aplicaciones",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Auditoría de aplicaciones de software, revisión de código, pruebas de penetración a aplicaciones, revisión de arquitectura de seguridad, documentación de auditoría, reporte de hallazgos, remediación.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de auditoría de aplicaciones"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de auditoría de aplicaciones en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-APP.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Auditoría de aplicaciones",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Metodología de auditoría",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Revisión de código",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Revisión manual y automática",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L004.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Pruebas de penetración a aplicaciones",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Pentesting de aplicaciones",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L006.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Revisión de arquitectura de seguridad",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Análisis de arquitectura",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L008.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Documentación de auditoría",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Informes de auditoría",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L010.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Reporte de hallazgos",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Hallazgos y recomendaciones",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L012.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Remediación",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Plan de remediación",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Seguimiento",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Auditoría completa de una aplicación web",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-APP-005/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-APP-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 15,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

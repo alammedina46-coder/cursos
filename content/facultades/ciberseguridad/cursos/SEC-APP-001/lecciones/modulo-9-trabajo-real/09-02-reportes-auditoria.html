@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escritura de reportes de auditoría - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 9 · Trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Escritura de reportes de auditoría</h1>
+<p class="lead">El hallazgo más grave del mundo no sirve de nada si el cliente no lo entiende. El reporte de auditoría es el producto final del trabajo de seguridad: lo que el cliente paga, lo que el equipo técnico lee y lo que la dirección usa para decidir. Un buen reporte convierte un descubrimiento técnico en una decisión de negocio: severidad clara, evidencia reproducible y remediación accionable. Esta lección te enseña la estructura completa y el criterio para priorizar hallazgos como un profesional.</p>
+
+<blockquote>
+El reporte no es el resumen de lo que encontraste: es la conversación que el cliente tiene con sus jefes. Si tu hallazgo no puede defenderse ante una mesa directiva, no se va a corregir, y todo el trabajo técnico anterior se pierde. Escribir bien es parte del pentest.
+</blockquote>
+
+<h2>La estructura completa de un reporte</h2>
+<p>Los reportes profesionales siguen una estructura que se repite con pequeñas variaciones en todas las consultoras: <strong>resumen ejecutivo, alcance, metodología, hallazgos, evidencia y remediación</strong>. El orden no es casual: va de lo que la dirección necesita decidir (resumen) a lo que el técnico necesita reproducir (evidencia y remediación). Cada sección tiene una audiencia distinta.</p>
+<table>
+<thead>
+<tr><th>Sección</th><th>Audiencia</th><th>Qué responde</th></tr>
+</thead>
+<tbody>
+<tr><td>Resumen ejecutivo</td><td>Dirección</td><td>¿Cuál es el riesgo general?</td></tr>
+<tr><td>Alcance y metodología</td><td>Auditores, legal</td><td>¿Qué se probó y cómo?</td></tr>
+<tr><td>Hallazgos</td><td>Equipo técnico</td><td>¿Qué está mal y qué tan grave?</td></tr>
+<tr><td>Evidencia</td><td>Desarrollo, defensa</td><td>¿Cómo se reproduce?</td></tr>
+<tr><td>Remediación</td><td>Desarrollo, dirección</td><td>¿Qué se hace y cuándo?</td></tr>
+</tbody>
+</table>
+<p>El resumen ejecutivo no es un resumen de hallazgos técnicos: es una foto del riesgo para alguien que no codea. Una página, sin siglas sin explicar, con la cantidad de hallazgos por severidad, los dos o tres riesgos que merecen atención inmediata y el tono del estado general: "la autenticación está sólida, la API necesita trabajo". Si esa página no se entiende, el resto del reporte no se lee.</p>
+
+<h3>Alcance: qué se probó y qué no</h3>
+<p>La sección de alcance fija los límites legales y técnicos del trabajo: qué dominios, qué aplicaciones, qué período, qué técnicas se usaron y qué quedó fuera. Esta sección protege a las dos partes: al cliente, que sabe exactamente qué cubre el informe, y al auditor, que no responde por lo que no se probó. Un reporte sin alcance es un reporte que después genera discusiones caras.</p>
+
+<h3>Metodología y herramientas</h3>
+<p>La metodología dice cómo se trabajó: se siguió la guía de pruebas de OWASP (WSTG), se combinó escaneo automatizado con pruebas manuales, y se listan las herramientas usadas con sus versiones (Burp Suite, ZAP, nmap, scripts propios). La metodología da credibilidad: un hallazgo vale más si está claro que se llegó a él con un proceso reconocido y reproducible, no con un golpe de suerte.</p>
+
+<h2>Hallazgos: severidad y CVSS</h2>
+<p>Cada hallazgo se presenta con la misma plantilla: <strong>título, severidad, CVSS, descripción, evidencia y remediación</strong>. La severidad se calcula con el <strong>CVSS</strong> (Common Vulnerability Scoring System), un estándar que asigna un puntaje de 0 a 10 a partir de factores como el acceso necesario, la complejidad del ataque y el impacto. El puntaje CVSS no es un número mágico: es una justificación escrita de por qué algo es crítico o bajo.</p>
+<table>
+<thead>
+<tr><th>Severidad</th><th>Rango CVSS</th><th>Qué implica para el negocio</th></tr>
+</thead>
+<tbody>
+<tr><td>Crítico</td><td>9.0 - 10.0</td><td>Acción inmediata, riesgo de compromiso total</td></tr>
+<tr><td>Alto</td><td>7.0 - 8.9</td><td>Corregir en el próximo ciclo urgente</td></tr>
+<tr><td>Medio</td><td>4.0 - 6.9</td><td>Corregir planificado, sin bloqueo</td></tr>
+<tr><td>Bajo</td><td>0.1 - 3.9</td><td>Mejorar en mantenimiento</td></tr>
+</tbody>
+</table>
+<p>El título de un hallazgo se escribe como lo describiría el negocio: "Acceso a datos de otros usuarios por parámetro de ID manipulable", no "IDOR en /api/v2/users/:id". La descripción explica el impacto con una frase para no técnicos y una para técnicos. La severidad la pone el contexto: un IDOR en un foro público no es lo mismo que el mismo IDOR en un panel de pagos, y el reporte lo dice.</p>
+
+<h3>La evidencia reproducible</h3>
+<p>La evidencia es la sección que separa al profesional del aficionado: pasos exactos (request, respuesta, payload) que cualquier desarrollador puede ejecutar para ver el problema con sus propios ojos. Un hallazgo sin evidencia reproducible es un rumor; con evidencia, es una tarea de corrección con fecha. Se incluyen capturas y los snippets de la petición, sin datos sensibles reales.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón clásico del reporte es el "síndrome del cazador": listar treinta hallazgos del mismo tipo sin priorizar, sin impacto explicado y con severidades infladas ("todo es alto"). Ese reporte agota al equipo de desarrollo, que no sabe por dónde empezar, y destruye la credibilidad del auditor: cuando todo es urgente, nada es urgente. La corrección es agrupar hallazgos repetidos en uno solo, calibrar la severidad con CVSS justificado y ordenar la lista por riesgo real, con un top 3 que la dirección pueda atender ya.
+</div>
+
+<h2>Remediación: cómo se arregla</h2>
+<p>Cada hallazgo termina con una remediación concreta y, cuando es posible, una referencia a la buena práctica estándar. "Validar el ID contra la sesión del usuario" es mejor que "arreglar la autorización", porque el primer enunciado se puede implementar y el segundo no. Las remediaciones se pueden agrupar en las familias que viste en el curso: validación de entrada, control de acceso, configuración de cabeceras, hardening y monitoreo.</p>
+<pre><code># Hallazgo 1: IDOR en descarga de facturas
+# Severidad: Alta (CVSS 7.5)
+# Descripcion: el endpoint /facturas/:id devuelve la factura
+# de cualquier usuario sin verificar la propiedad.
+# Evidencia: GET /facturas/42 devuelve 200 con datos ajenos.
+# Remediacion: verificar en el controlador que la factura
+# pertenezca al usuario de la sesion antes de responder.</code></pre>
+<p>El ejemplo de arriba es la plantilla completa de un hallazgo bien escrito: título, severidad con puntaje, descripción breve, evidencia mínima y remediación accionable. Ese formato, repetido para cada hallazgo y ordenado por severidad, es el 90% del trabajo de un reporte. El 10% restante es la honestidad técnica: si un hallazgo no se pudo confirmar del todo, se reporta con su nivel de confianza, y si una tecnología quedó fuera del alcance, se dice. Un reporte que oculta dudas pierde credibilidad mucho más rápido que uno que las declara.</p>
+<p>La sección de remediación también debe indicar el esfuerzo relativo de cada corrección: algunos fixes son de una línea (agregar un atributo a la cookie) y otros son de semanas (rediseñar la autorización). Combinar severidad con esfuerzo es lo que permite al cliente armar su plan: primero lo crítico y barato, después lo alto, y lo que pide rediseño se agenda con su equipo. Esa conversación entre severidad y esfuerzo es el puente entre el hallazgo técnico y la decisión de gestión.</p>
+
+<h2>Ejemplo completo: de los hallazgos a la priorización</h2>
+<p>Un flujo real de priorización: tras una auditoría de una tienda en línea de prueba, quedaron cinco hallazgos. La priorización para el cliente no es "de mayor CVSS a menor" a secas: es combinar severidad, explotabilidad, datos en riesgo y esfuerzo de corrección.</p>
+<pre><code># Priorizacion para el cliente (orden de remediacion)
+# 1. IDOR en facturas (Alta) - datos de clientes - corregir ya
+# 2. Sin rate limit en login (Alta) - fuerza bruta - corregir ya
+# 3. Cookies sin HttpOnly (Media) - robo de sesion - este ciclo
+# 4. Version de servidor expuesta (Baja) - info para atacar - planificar
+# 5. Headers de seguridad ausentes (Media) - defensa en profundidad - planificar</code></pre>
+<p>El orden del ejemplo no sigue el CVSS literal: los dos primeros son urgentes porque exponen datos o permiten comprometer cuentas; los dos últimos se planifican porque mejoran la defensa pero no son explotables por sí solos. Ese criterio (probabilidad por impacto, con el negocio en el centro) es el que el cliente espera de un profesional: no una lista técnica, una hoja de ruta de riesgo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El reporte se escribe para tres lectores</strong>: una página para la dirección, una versión técnica para desarrollo y la evidencia para auditoría; la misma información con distinta profundidad.</li>
+<li><strong>Se valida cada hallazgo dos veces</strong>: antes de incluir un hallazgo se reproduce dos veces y se descarta lo que no se puede confirmar; un falso positivo en el reporte derrumba la credibilidad de los demás.</li>
+<li><strong>Se discute con el cliente antes de entregar</strong>: el auditor presenta los hallazgos en una reunión, escucha el contexto del cliente y ajusta severidades que el negocio conoce mejor que el CVSS.</li>
+<li><strong>Se entrega con remediación y seguimiento</strong>: el reporte cierra con un plan de remediación con fechas y un mecanismo de re-test para verificar que los fixes funcionaron.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí el resumen ejecutivo de una página para una auditoría ficticia de una app de prueba, con dos hallazgos altos y un tono claro.</li>
+<li>Redactá un hallazgo completo con la plantilla de la lección: título, severidad con CVSS aproximado, descripción, evidencia y remediación.</li>
+<li>Tomá tres hallazgos de severidad distinta y ordenalos para un cliente explicando el criterio en una línea cada uno.</li>
+<li>Convertí un hallazgo técnico ("SQLi en el parámetro de búsqueda") en una frase que entienda la dirección, sin siglas.</li>
+<li>Escribí la sección de alcance de una auditoría sobre tu propio laboratorio local, definiendo qué se probó y qué no.</li>
+</ol>
+<p>Si completaste los 5 pasos, convertiste el descubrimiento técnico en producto profesional: el reporte que el cliente lee, entiende y usa para decidir.</p>
+<p class="lesson-end">Siguiente lección: bug bounty y divulgación responsable, el laboratorio del mundo real con reglas claras.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

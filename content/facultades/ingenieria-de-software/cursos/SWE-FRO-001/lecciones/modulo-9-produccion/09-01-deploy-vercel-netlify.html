@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deploy en Vercel y Netlify - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Deploy en Vercel y Netlify</h1>
+<p class="lead">Tu aplicación ya funciona en tu computadora. En esta lección vas a aprender a publicarla en internet con Vercel o Netlify, conectarla a GitHub y configurar los despliegues automáticos que se usan en el trabajo real.</p>
+
+<blockquote>Publicar no es "subir un archivo": es conectar tu repositorio a una plataforma que construye, publica y actualiza tu app por cada cambio. El deploy automático es la puerta de entrada a la integración continua.</blockquote>
+
+<h2>Build estático vs server</h2>
+<p>Antes de desplegar hay que entender qué produce tu proyecto.</p>
+<ul>
+<li><strong>Build estático:</strong> Vite genera archivos HTML, CSS y JS listos para servirse. Cualquier hosting puede servirlos. Es lo que produce tu app de React con npm run build.</li>
+<li><strong>Server (SSR):</strong> el servidor renderiza en cada petición. Lo usan apps con Next.js o con backend propio. Necesitan un servidor que ejecute código.</li>
+</ul>
+<p>Vercel y Netlify soportan ambos, pero tu proyecto del curso es estático: se convierte a archivos y se suben.</p>
+
+<h3>Por qué importa saber cuál eres</h3>
+<p>La diferencia define qué configuración pones en la plataforma. Un proyecto estático solo necesita el comando de build y la carpeta de salida. Un proyecto con SSR necesita además un entorno que ejecute código en el servidor. Elegir la configuración equivocada es la causa más común de un deploy que "funciona local pero no en la nube".</p>
+
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Estático</th><th>Server (SSR)</th></tr>
+</thead>
+<tbody>
+<tr><td>Qué se publica</td><td>HTML, CSS y JS fijos</td><td>App que se renderiza en cada petición</td></tr>
+<tr><td>Comando de build</td><td>npm run build</td><td>Depende del framework</td></tr>
+<tr><td>Carpeta de salida</td><td>dist</td><td>El servidor expone la app</td></tr>
+<tr><td>Tu proyecto del curso</td><td>Sí</td><td>No</td></tr>
+</tbody>
+</table>
+
+<h2>Conectar el repositorio de GitHub</h2>
+<p>El flujo estándar empieza en Git. Tu proyecto debe estar en un repositorio de GitHub con el código subido.</p>
+<pre><code>git init
+git add .
+git commit -m "Primera versión de la app"
+git branch -M main
+git remote add origin https://github.com/tu-usuario/mi-app.git
+git push -u origin main</code></pre>
+<p>Con el repositorio creado, el siguiente paso es importarlo desde la plataforma.</p>
+
+<h3>El .gitignore evita el desorden</h3>
+<p>Antes de hacer el primer push, revisa que el archivo <code>.gitignore</code> excluya <code>node_modules</code> y <code>dist</code>. Esas carpetas se regeneran solas: subirlas al repo hace el historial pesado, rompe las revisiones y puede filtrar configuraciones. La plantilla de Vite ya viene con estas líneas; solo asegúrate de no eliminarlas.</p>
+
+<h2>Configurar el deploy en Vercel</h2>
+<ol>
+<li>Entra a vercel.com y crea una cuenta con tu usuario de GitHub.</li>
+<li>Pulsa Add New Project y elige tu repositorio.</li>
+<li>Vercel detecta Vite y rellena la configuración automáticamente.</li>
+<li>Verifica el build command (npm run build) y el output directory (dist).</li>
+<li>Pulsa Deploy. En minutos tu app queda publicada.</li>
+</ol>
+
+<h3>Qué hace Vercel detrás de escena</h3>
+<p>Vercel clona tu repositorio en la nube, ejecuta <code>npm install</code>, corre <code>npm run build</code> y sirve la carpeta <code>dist</code> a través de su red de distribución. Todo ocurre en cada push: el deploy de producción y los de vista previa por cada pull request.</p>
+
+<h2>Configurar el deploy en Netlify</h2>
+<ol>
+<li>Entra a netlify.com y crea una cuenta desde GitHub.</li>
+<li>Pulsa Add new site y elige Import from Git.</li>
+<li>Selecciona el repositorio y configura: build command npm run build y publish directory dist.</li>
+<li>Pulsa Deploy site y obtienes tu URL gratuita.</li>
+</ol>
+
+<h3>Vercel vs Netlify: la elección</h3>
+<p>Para un proyecto estático del curso, cualquiera de los dos funciona idéntico. Vercel es muy popular en el ecosistema React y Next.js; Netlify destaca por su panel de formularios y funciones serverless. Puedes desplegar el mismo proyecto en ambas para comparar. No existe "el mejor": existe el que se adapta a tu equipo.</p>
+
+<h2>Dominio gratuito y dominio propio</h2>
+<p>Ambas plataformas asignan un dominio gratuito con tu nombre de usuario.</p>
+<ul>
+<li><strong>Dominio gratuito:</strong> vercel.app o netlify.app. Perfecto para mostrar tus proyectos del curso.</li>
+<li><strong>Dominio propio:</strong> compras un dominio (por ejemplo, mi-app.com) y lo conectas en el panel. Puedes apuntar el dominio principal y subdominios como www.</li>
+</ul>
+
+<h3>Cómo se conecta un dominio propio</h3>
+<p>Al comprar un dominio en cualquier registrador, agregas registros DNS en su panel: un registro A que apunte a la IP de la plataforma o un registro CNAME para el subdominio www. La plataforma te da los valores exactos. El cambio tarda de minutos a un par de horas en propagarse; no es un error de tu código.</p>
+
+<h2>Deploy automático por push</h2>
+<p>La ventaja de conectar GitHub es que el deploy se dispara solo. Cada vez que haces push a la rama principal, la plataforma construye el proyecto y publica la nueva versión en minutos.</p>
+<pre><code>git add .
+git commit -m "Nueva sección de ofertas"
+git push origin main
+# Vercel o Netlify reconstruyen y publican automáticamente</code></pre>
+<p>Esto se llama integración continua y es el estándar en cualquier equipo.</p>
+
+<h3>El estado del deploy</h3>
+<p>En el panel de cada plataforma ves el historial de deploys con su estado: en cola, en build, listo o fallido. Si un build falla, el error aparece en los logs del mismo panel. La versión anterior publicada sigue en línea: tu usuario nunca ve un sitio a medias, solo ve la última versión que sí compiló.</p>
+
+<h2>Preview deployments con pull requests</h2>
+<p>Además de publicar main, las plataformas crean una URL de vista previa por cada pull request. Así revisas una rama de cambios en internet antes de fusionarla.</p>
+<ul>
+<li>Creas una rama y abres un pull request.</li>
+<li>La plataforma genera un link de preview único.</li>
+<li>Compartes ese link con quien revisa, sin tocar la versión publicada.</li>
+<li>Al fusionar el pull request, el preview desaparece y main se actualiza.</li>
+</ul>
+
+<h3>El flujo completo en el trabajo</h3>
+<p>Este es el corazón del trabajo real: código en una rama, pull request, URL de preview, review con comentarios, correcciones y fusión. La persona que revisa abre el preview en su navegador y prueba la funcionalidad nueva antes de aprobar. Si algo falla, se corrige en la rama y el preview se regenera. Nada de esto toca la versión en producción.</p>
+
+<h2>Ejemplo completo: deploy de tu proyecto del curso</h2>
+<p>Vamos a recorrer el flujo completo de punta a punta, como lo harías en un trabajo.</p>
+<ol>
+<li>Creas el repositorio y subes el código con los comandos de git del inicio.</li>
+<li>Importas el repositorio en Vercel con build <code>npm run build</code> y salida <code>dist</code>.</li>
+<li>Obtienes la URL gratuita <code>tu-app.vercel.app</code> y la abres en el navegador.</li>
+<li>Creas una rama <code>feature/ofertas</code>, agregas la nueva sección y abres un pull request.</li>
+<li>La plataforma genera una URL de preview; la abres y compruebas la sección nueva.</li>
+<li>Fusionas el pull request y esperas el deploy automático de main.</li>
+<li>Recargas la URL principal y ves la nueva versión publicada.</li>
+</ol>
+<p>Con ese flujo, el mismo mecanismo que usas en tus proyectos es el que usan los equipos para publicar el producto real de una empresa.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En una empresa, el deploy automático está conectado a la rama principal y, a veces, a una rama de producción aparte con pasos extra: correr tests, ejecutar el build con variables de producción y esperar una aprobación manual. Los previews por pull request son obligatorios y cada cambio pasa por review antes de publicarse. El frontend junior no publica a producción: propone cambios y aprende del pipeline.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Sube primero tu peor proyecto del curso a Vercel. Verlo publicado te da el mismo flujo de trabajo real y el link queda para mostrarlo en tu portfolio.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Un deploy estático sirve archivos tal cual: los datos vienen de tu API o de variables de entorno. No pongas secretos ni contraseñas en el código: se publican con la app.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error clásico de quien empieza es subir la carpeta <code>dist</code> o <code>node_modules</code> al repositorio "para que la plataforma tenga los archivos". Eso es un anti-patrón: esas carpetas se regeneran con el build, ensucian el repo y hacen que cada cambio se convierta en una guerra de conflictos. La corrección es mantener el <code>.gitignore</code> con esas carpetas y dejar que la plataforma ejecute el build siempre desde el código fuente.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Sube tu proyecto del curso a un repositorio de GitHub.</li>
+<li>Conéctalo a Vercel o Netlify con la configuración de build y dist.</li>
+<li>Comparte la URL gratuita en una pestaña nueva y ábrela.</li>
+<li>Haz un cambio pequeño, haz push y espera el deploy automático.</li>
+<li>Abre un pull request y revisa su URL de preview.</li>
+</ol>
+<p class="lesson-end">Con tu app en internet ya tienes un producto real que cualquiera puede usar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

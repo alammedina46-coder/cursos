@@ -1,0 +1,171 @@
+{
+  "id": "SEC-AI-001",
+  "slug": "sec-ai-001",
+  "titulo": "Seguridad de sistemas de IA",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Seguridad de modelos de IA, ataques adversariales a modelos de ML, envenenamiento de datos, extracción de modelos, inferencia de membresía, alineación de modelos, gobernanza de IA segura.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de seguridad de sistemas de ia"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de seguridad de sistemas de ia en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-AI.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Seguridad de modelos de IA",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Vulnerabilidades de modelos ML",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ataques adversariales a ML",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ejemplos adversariales",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L004.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Envenenamiento de datos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Data poisoning",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L006.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Extracción de modelos",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Model extraction",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L008.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Inferencia de membresía",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Membership inference",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L010.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Alineación de modelos",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Alignement de IA",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L012.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Gobernanza de IA segura",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Frameworks de gobernanza",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Evaluación de seguridad de un modelo de ML",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-AI-001/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-AI-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

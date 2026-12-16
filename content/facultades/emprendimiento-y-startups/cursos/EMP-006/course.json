@@ -1,0 +1,143 @@
+{
+  "id": "EMP-006",
+  "slug": "emp-006",
+  "titulo": "Financiamiento para Startups",
+  "facultad": "EMP",
+  "departamento": "EMP-GEN",
+  "descripcion": "Fuentes de financiamiento para emprendimientos: bootstrap, amigos y familia, inversionistas ángeles, capital de riesgo, crowdfunding y fondos gubernamentales. Nivel L2-L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de financiamiento para startups"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de financiamiento para startups en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EMP-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Tipos de financiamiento",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Bootstrap y autofinanciamiento",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Amigos, familiares y tontos (FFF)",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Inversionistas ángeles",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Capital de riesgo (VC)",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Crowdfunding y mecenas",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Preparar la ronda",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cuándo buscar financiamiento externo",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cuánto dinero necesitas realmente",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Valuación de tu startup",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Preparar tu material de inversión",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Buscar y contactar inversionistas",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Términos y acuerdos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Term sheet y acuerdos de inversión",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Dilución y participación accionaria",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cláusulas clave de inversión",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Gestionar la relación con inversionistas",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/emprendimiento-y-startups/cursos/EMP-006/config.js",
+  "rutaIndex": "content/facultades/emprendimiento-y-startups/cursos/EMP-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#10b981"
+}

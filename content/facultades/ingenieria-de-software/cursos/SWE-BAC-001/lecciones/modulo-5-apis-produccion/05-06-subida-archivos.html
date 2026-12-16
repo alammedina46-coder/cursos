@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subida de archivos con multer - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Subida de archivos con multer</h1>
+<p class="lead">Avatares, fotos de productos, documentos, CVs: cualquier app real sube archivos. Esta lección te enseña a recibir archivos en Express con multer de forma segura, servirlos y, como se hace en producción, subirlos a un almacenamiento externo (Cloudinary/S3).</p>
+
+<h2>De dónde viene el archivo: multipart/form-data</h2>
+<p>Los archivos no viajan como JSON. El navegador los envía con el Content-Type <code>multipart/form-data</code>, que parte la petición en campos de texto y archivos:</p>
+<pre><code>POST /api/perfiles/yo/foto
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryABC
+
+------WebKitFormBoundaryABC
+Content-Disposition: form-data; name="nombre"
+Ana
+------WebKitFormBoundaryABC
+Content-Disposition: form-data; name="foto"; filename="ana.png"
+Content-Type: image/png
+... bytes de la imagen ...
+------WebKitFormBoundaryABC--</code></pre>
+<p>Express por sí solo no entiende multipart. Por eso se usa <strong>multer</strong>, que parsea el body y deja los archivos listos.</p>
+
+<h2>Instalar y configurar multer</h2>
+<pre><code>npm install multer</code></pre>
+<pre><code>// src/middlewares/upload.js
+import multer from "multer";
+import path from "path";
+import crypto from "crypto";
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) =&gt; cb(null, "uploads/"),
+  filename: (req, file, cb) =&gt; {
+    // NUNCA uses el nombre original del cliente: inventa uno
+    const ext = path.extname(file.originalname).toLowerCase();
+    cb(null, crypto.randomUUID() + ext);
+  }
+});
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 2 * 1024 * 1024 },          // 2 MB máximo
+  fileFilter: (req, file, cb) =&gt; {
+    const permitidos = ["image/png", "image/jpeg", "image/webp"];
+    if (permitidos.includes(file.mimetype)) cb(null, true);
+    else cb(new Error("Formato no permitido"));
+  }
+});
+
+export default upload;</code></pre>
+
+<h2>Endpoint que recibe la foto</h2>
+<pre><code>// src/routes/perfil.js
+import upload from "../middlewares/upload.js";
+
+// "foto" es el nombre del campo en el form-data
+app.post("/api/perfiles/:id/foto", requireAuth, upload.single("foto"), async (req, res) =&gt; {
+  if (!req.file) {
+    return res.status(400).json({ error: "Envíame el campo 'foto'." });
+  }
+
+  await prisma.usuario.update({
+    where: { id: req.params.id },
+    data: { fotoUrl: `/uploads/${req.file.filename}` }
+  });
+
+  res.status(201).json({ fotoUrl: `/uploads/${req.file.filename}` });
+});</code></pre>
+
+<h2>Servir los archivos subidos</h2>
+<pre><code>import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));</code></pre>
+<p>Con esto, <code>/uploads/abc-123.png</code> responde el archivo. Sirve para desarrollo; en producción los archivos van a Cloudinary/S3 (abajo).</p>
+
+<h2>Seguridad: lo que NO debes hacer jamás</h2>
+<ul>
+<li><strong>Usar el nombre original del cliente</strong> para guardar: permite sobrescribir archivos (<code>../</code>) o inyectar ejecutables. Siempre genera tu propio nombre.</li>
+<li><strong>Confiar solo en la extensión</strong>: valida el <code>mimetype</code> Y la extensión, o verifica el contenido real de la imagen.</li>
+<li><strong>Aceptar cualquier formato</strong>: restringe a una lista blanca (png, jpeg, webp, pdf...). Nunca permitas ejecutables.</li>
+<li><strong>Sin límite de tamaño</strong>: define <code>limits.fileSize</code> o un atacante llenará tu disco.</li>
+<li><strong>Servir archivos ejecutables</strong> en la misma ruta que tu API: mantenlos fuera del directorio de código y usa un middleware de saneamiento si sirves archivos.</li>
+</ul>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Guardar <code>file.originalname</code> directamente en el sistema de archivos permite path traversal (<code>../../etc/passwd</code>). Multer ya normaliza algo, pero la regla de oro es: nombre de archivo siempre generado por ti con <code>crypto.randomUUID()</code>.
+</div>
+
+<h2>Varias imágenes a la vez y otros campos</h2>
+<pre><code>// Varios archivos en el mismo campo
+app.post("/api/galeria", upload.array("imagenes", 5), (req, res) =&gt; {
+  res.json({ archivos: req.files.map(f =&gt; f.filename) });
+});
+
+// Varios campos con archivo + texto
+app.post("/api/productos", upload.fields([{ name: "imagen", maxCount: 1 }]), (req, res) =&gt; {
+  const { nombre, precio } = req.body;   // campos de texto
+  const archivo = req.files["imagen"][0]; // el archivo
+});</code></pre>
+
+<h2>Producción real: Cloudinary / Amazon S3</h2>
+<p>En un servidor de producción los archivos NO se guardan en el disco de la app: se guardan en un almacenamiento de objetos (S3) o en un servicio de imágenes (Cloudinary), y en la base solo se guarda la URL. Ventajas:</p>
+<ul>
+<li>Escala sin llenar el disco del servidor.</li>
+<li>CDN global: las imágenes llegan rápido a cualquier país.</li>
+<li>Cloudinary además redimensiona y optimiza imágenes por ti.</li>
+</ul>
+<p>Con multer, la diferencia es usar <code>memoryStorage</code> (el archivo llega en memoria) y de ahí subirlo al servicio:</p>
+<pre><code>// src/middlewares/upload.js (variante para memoria)
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024 } });</code></pre>
+<pre><code>// src/controllers/perfil.js
+import { v2 as cloudinary } from "cloudinary";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET
+});
+
+app.post("/api/perfiles/:id/foto", requireAuth, upload.single("foto"), async (req, res) =&gt; {
+  const resultado = await new Promise((resolve, reject) =&gt; {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder: "avatares", transformation: { width: 400, height: 400, crop: "fill" } },
+      (error, res) =&gt; (error ? reject(error) : resolve(res))
+    );
+    stream.end(req.file.buffer);
+  });
+
+  await prisma.usuario.update({
+    where: { id: req.params.id },
+    data: { fotoUrl: resultado.secure_url }
+  });
+
+  res.status(201).json({ fotoUrl: resultado.secure_url });
+});</code></pre>
+<p>El <code>api_secret</code> de Cloudinary va SIEMPRE en variables de entorno, nunca en el código.</p>
+
+<h2>Validación de imágenes a nivel contenido</h2>
+<p>El <code>mimetype</code> lo envía el cliente y puede ser falso. Para validar el contenido real se lee la "magic number" del archivo. Una librería como <code>file-type</code> lo hace por ti:</p>
+<pre><code>import { fileTypeFromBuffer } from "file-type";
+
+// en el middleware, después de recibir el buffer:
+const tipo = await fileTypeFromBuffer(req.file.buffer);
+if (!tipo || !["png", "jpeg", "webp"].includes(tipo.ext)) {
+  return res.status(400).json({ error: "El archivo no es una imagen válida." });
+}</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agrega multer a tu proyecto de blog (Proyecto 2) y crea el endpoint <code>POST /api/perfiles/yo/foto</code>.</li>
+<li>Guarda el archivo con nombre generado por ti, límite de 2 MB y solo imágenes.</li>
+<li>Sírvete los archivos con <code>express.static</code> y prueba subir con Postman (pestaña Body → form-data).</li>
+<li>Sube una foto a Cloudinary (cuenta gratuita) desde memoria y guarda la URL en la BD.</li>
+<li>Prueba que un archivo con extensión falsa (p. ej. .exe) sea rechazado.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inyección en NoSQL y ORMs - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 2 · Inyección</span>
+</header>
+<main class="lesson-content">
+<h1>Inyección en NoSQL y ORMs</h1>
+<p class="lead">La inyección no murió con SQL: vive en MongoDB, en Elasticsearch y en el 90% de los ORMs mal usados. Cambia la sintaxis (operadores como <code>$ne</code> y <code>$gt</code> en vez de comillas), pero el principio es el mismo: input del usuario que termina siendo código. Y el ORM, usado mal, te da una falsa sensación de seguridad que se rompe la primera vez que escribís una query en texto plano.</p>
+
+<blockquote>
+Un ORM no es una vacuna: es una herramienta que te obliga a usar placeholders cuando la usás como corresponde. El momento en que concatenás una variable dentro de <code>text()</code> o de <code>$queryRaw</code>, vuelve a existir la inyección con toda su fuerza. La seguridad la pone la costumbre, no la librería.
+</blockquote>
+
+<h2>Qué es la inyección NoSQL</h2>
+<p>En MongoDB la consulta no es un string con comillas: es un objeto BSON con campos y operadores. La inyección ocurre cuando el input del usuario se mete dentro de ese objeto como valor, y el atacante logra que se interprete como un operador. El ejemplo más clásico es el login:</p>
+<pre><code>const query = {
+  usuario: req.body.usuario,
+  password: req.body.password
+};
+const user = await db.collection("users").findOne(query);</code></pre>
+<p>Si el servidor pasa el JSON del cliente directamente a la consulta, el atacante manda un objeto en vez de un string:</p>
+<pre><code>{"usuario": {"$ne": null}, "password": {"$ne": null}}</code></pre>
+<p><code>$ne</code> significa "distinto de", así que la consulta busca cualquier documento cuyo usuario no sea null y cuya contraseña no sea null: devuelve el primer usuario y el login se abre sin saber la contraseña. El mismo principio de siempre: <strong>lo que el atacante controla termina siendo código</strong>, no dato.</p>
+
+<h3>Operadores que rompen logins y filtros</h3>
+<p>Los operadores de comparación son las armas de la inyección NoSQL. <code>$ne</code> (distinto de), <code>$gt</code> (mayor que) y <code>$where</code> (código JavaScript dentro de la query) permiten saltarse validaciones y extraer datos cuando la consulta no está bien construida.</p>
+<table>
+<thead>
+<tr><th>Operador</th><th>Significado</th><th>Ataque típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>$ne</code></td><td>Distinto de</td><td><code>{"password": {"$ne": null}}</code> salta el login</td></tr>
+<tr><td><code>$gt</code></td><td>Mayor que</td><td><code>{"edad": {"$gt": 0}}</code> salta un rango de edad</td></tr>
+<tr><td><code>$where</code></td><td>JavaScript en la query</td><td>Ejecución de lógica arbitraria en el motor</td></tr>
+</tbody>
+</table>
+
+<h3>Inyección con $where</h3>
+<p>El operador <code>$where</code> ejecuta JavaScript dentro del motor de la base de datos, lo que lo convierte en la inyección más peligrosa: permite mucho más que leer datos. En aplicaciones donde el driver concatena el input dentro del string del <code>$where</code>, el atacante escapa del string y ejecuta funciones del motor. La regla es clara: <code>$where</code> se usa solo con valores fijos escritos por el desarrollador, nunca con input.</p>
+
+<h3>La inyección en Elasticsearch y otras bases NoSQL</h3>
+<p>El principio se repite en otros motores. En Elasticsearch, la consulta es un JSON de DSL que admite condiciones, y un input que entra a un campo de búsqueda sin tipar puede terminar como un objeto <code>query_string</code> con lógica del atacante. En Redis, la inyección aparece en los comandos que concatenan input en operaciones de scripting tipo <code>EVAL</code>. El patrón es el mismo en todas: el input entra como estructura y el servidor lo interpreta como instrucción. La defensa, también la misma: validar tipos y prohibir que el cuerpo del cliente llegue directo a la capa de datos.</p>
+<table>
+<thead>
+<tr><th>Motor</th><th>Forma de la consulta</th><th>Vector típico</th></tr>
+</thead>
+<tbody>
+<tr><td>MongoDB</td><td>Objeto BSON</td><td>Operadores <code>$ne</code>, <code>$gt</code>, <code>$where</code></td></tr>
+<tr><td>Elasticsearch</td><td>DSL JSON</td><td>Input dentro de <code>query_string</code></td></tr>
+<tr><td>Redis</td><td>Comandos + scripting</td><td>Concatenación en <code>EVAL</code></td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se detecta en una auditoría de APIs</h3>
+<p>La señal más clara es un endpoint que acepta JSON, lo deserializa y lo usa para filtrar sin transformarlo: la respuesta cambia según los operadores que el atacante mande. La prueba clásica es enviar el mismo campo como string y como objeto: si el segundo devuelve más datos, la consulta está interpretando la estructura. Ese comportamiento no aparece en un escáner automático común; lo detecta una persona que entiende cómo viajan los datos de la API a la base.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Que la app reciba datos como JSON no significa que los procese como objeto. Muchas veces el servidor convierte el JSON a string antes de armar la query y la inyección de operadores no funciona. La regla práctica: si el código toma <code>req.body</code> o <code>req.json()</code> y lo usa directo en la consulta, es vulnerable; si lo valida y lo convierte a tipo primitivo, no. Hay que leer el código, no adivinar.
+</div>
+
+<h2>Los errores típicos con ORMs</h2>
+<p>Un ORM (SQLAlchemy en Python, Prisma en Node, Hibernate en Java) existe para que no escribas SQL a mano. Pero todos tienen una puerta de escape hacia SQL crudo para los casos complejos, y ahí reaparece la inyección si concatenás. Los errores clásicos:</p>
+<ul>
+<li><strong>Concatenar en SQL crudo</strong>: <code>text(f"SELECT ... WHERE id = {id}")</code> en SQLAlchemy es un SQLi clásico.</li>
+<li><strong>Concatenar en raw query</strong>: <code>$queryRaw("SELECT ... WHERE id = " + id)</code> en Prisma es igual de vulnerable.</li>
+<li><strong>Malinterpretar el placeholder</strong>: escribir <code>?</code> pero interpolando el valor por la app es no entender nada de cómo funciona la base.</li>
+</ul>
+
+<h3>SQLAlchemy: text() bien y mal usado</h3>
+<p>La consulta cruda de SQLAlchemy se escribe con <code>text()</code>. La versión mala concatena la variable; la buena usa bind parameters con dos puntos:</p>
+<pre><code># MAL: inyección SQL clásica
+result = conn.execute(text(
+    "SELECT * FROM users WHERE name = '" + name + "'"))
+
+# BIEN: bind parameter :name
+result = conn.execute(
+    text("SELECT * FROM users WHERE name = :name"),
+    {"name": name})</code></pre>
+
+<h3>Prisma: $queryRaw con template string</h3>
+<p>En Prisma la versión segura de <code>$queryRaw</code> es usar <code>Prisma.sql</code>, que escapa los valores como parámetros. La versión mala, concatenar con el operador <code>+</code> o con plantillas de string, vuelve a abrir la puerta:</p>
+<pre><code>// MAL: concatenación vulnerable
+const rows = await prisma.$queryRawUnsafe(
+  "SELECT * FROM users WHERE id = " + req.params.id)
+
+// BIEN: Prisma.sql escapa el valor
+const rows = await prisma.$queryRaw(
+  Prisma.sql`SELECT * FROM users WHERE id = ${req.params.id}`)</code></pre>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es creer que "uso ORM, estoy seguro" y bajar la guardia. El ORM protege solo su API de alto nivel; el día que escribís una raw query, una migración con datos dinámicos o un <code>execute</code> para una tabla calculada, la inyección vuelve con todas las técnicas del módulo. La corrección es aplicar las mismas reglas del SQLi a cualquier string que termine siendo SQL: si el string se arma con datos del usuario, es vulnerable, uses SQLAlchemy, Prisma o un simple <code>sqlite3</code>.
+</div>
+
+<h2>Ejemplo completo: buscador en MongoDB vulnerable y seguro</h2>
+<p>Un buscador de productos en Node.js con MongoDB que filtra por nombre. Primero la versión vulnerable:</p>
+<pre><code>// VULNERABLE: el input entra directo al objeto de la consulta
+app.get("/productos", async (req, res) =&gt; {
+  const filtro = { nombre: req.query.nombre };
+  const docs = await db.collection("productos").find(filtro).toArray();
+  res.json(docs);
+});</code></pre>
+<p>El atacante manda un <code>$gt</code> para listar todos los productos cuyo nombre sea mayor que un string vacío:</p>
+<pre><code>curl -s "http://127.0.0.1:3000/productos?nombre[%24gt]="</code></pre>
+<p>La versión segura convierte el input a un tipo primitivo y valida el operador antes de tocar la base:</p>
+<pre><code>// SEGURO: se valida el tipo antes de construir la consulta
+app.get("/productos", async (req, res) =&gt; {
+  const nombre = String(req.query.nombre).slice(0, 80);
+  const docs = await db.collection("productos")
+    .find({ nombre: { $regex: "^" + nombre, $options: "i" } })
+    .toArray();
+  res.json(docs);
+});</code></pre>
+<p>El filtro pasa de depender del JSON del cliente (que podía traer operadores) a ser un string fijo dentro de <code>$regex</code>, escapado por el driver. La validación de entrada es la defensa que cierra el agujero de punta a punta.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al revisar código</strong>: se buscan <code>find()</code>, <code>findOne()</code>, <code>updateMany()</code> y cualquier raw query que use directamente <code>req.body</code>, <code>req.query</code> o <code>req.params</code>.</li>
+<li><strong>Al probar</strong>: se manda JSON con operadores (<code>$ne</code>, <code>$gt</code>, <code>$where</code>) en campos que luego se filtran, sobre todo en logins, buscadores y endpoints de listado.</li>
+<li><strong>En APIs JSON</strong>: la deserialización automática del body es el vector: el cuerpo llega como objeto y viaja directo a la consulta.</li>
+<li><strong>En la corrección</strong>: se fuerza la conversión de tipos, se valida contra un allowlist de operadores permitidos y se prohíbe <code>$where</code> en producción.</li>
+<li><strong>En el informe</strong>: la inyección NoSQL se reporta con el JSON exacto que la disparó y la diferencia de respuesta contra el input normal, porque esa comparación es la evidencia de que el operador se interpretó.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá OWASP Juice Shop en Docker y entrá a <code>http://127.0.0.1:3000</code>.</li>
+<li>En la pantalla de login, interceptá la petición con Burp Suite o con las herramientas de desarrollo del navegador.</li>
+<li>Cambiá el body del login por <code>{"email": {"$ne": null}, "password": {"$ne": null}}</code> y observá qué devuelve la API.</li>
+<li>Repetí el intento con <code>{"email": {"$regex": ".*@.*"}, "password": {"$ne": null}}</code> y compará el resultado con el paso anterior.</li>
+<li>Explicá con tus palabras por qué el servidor interpretó esos operadores y cómo lo evitarías en el código del backend.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste que la inyección NoSQL se explota cambiando el tipo de dato que viaja en el body, no con comillas como en SQL.</p>
+<p class="lesson-end">Siguiente lección: inyección de comandos del sistema y de plantillas del servidor (SSTI).</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

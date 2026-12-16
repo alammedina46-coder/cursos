@@ -1,0 +1,188 @@
+{
+  "id": "PHY-004",
+  "slug": "phy-004",
+  "titulo": "Trabajo y energía",
+  "facultad": "PHY",
+  "departamento": "PHY-GEN",
+  "descripcion": "Trabajo realizado por fuerzas, energía cinética y potencial, conservación de energía, potencia, máquinas simples, eficiencia energética.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de trabajo y energía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de trabajo y energía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PHY-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Trabajo realizado",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Trabajo de una fuerza constante",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trabajo de una fuerza variable",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Energía cinética y potencial",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Energía cinética",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Energía potencial gravitatoria",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Energía potencial elástica",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Conservación de energía",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principio de conservación",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Sistemas conservativos",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L010.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Potencia",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Potencia instantánea y media",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Unidades de potencia",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L013.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Máquinas simples",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Palancas y poleas",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planos inclinados y cuñas",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L016.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Eficiencia energética",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Rendimiento de máquinas",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Análisis de eficiencia de una polea",
+          "archivo": "L018.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/fisica-e-ingenieria/cursos/PHY-004/config.js",
+  "rutaIndex": "content/facultades/fisica-e-ingenieria/cursos/PHY-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 18,
+  "proyectos": 0,
+  "color": "#1e40af"
+}

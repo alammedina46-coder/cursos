@@ -1,0 +1,224 @@
+{
+  "id": "DES-010",
+  "slug": "des-010",
+  "titulo": "Figma",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Figma como herramienta de diseño, frames, componentes, variantes, auto-layout, prototipado, colaboración en tiempo real, entrega a desarrollo (handoff).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de figma"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de figma en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Figma básico",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a Figma",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Interfaz de Figma",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Navegación en Figma",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Frames y componentes",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Frames y artboards",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Componentes básicos",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Instancias de componentes",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Variantes",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Creación de variantes",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de variantes",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Propiedades de variantes",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Auto-layout",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Auto-layout básico",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Anidamiento de auto-layout",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Responsive design con auto-layout",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Prototipado",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Prototipos en Figma",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Interacciones de prototipo",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Compartir prototipos",
+          "archivo": "L019.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L020.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Colaboración y handoff",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Colaboración en tiempo real",
+          "archivo": "L021.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Comentarios y revisión",
+          "archivo": "L022.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Handoff a desarrollo",
+          "archivo": "L023.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Prototipo de aplicación en Figma",
+          "archivo": "L024.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-010/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 24,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

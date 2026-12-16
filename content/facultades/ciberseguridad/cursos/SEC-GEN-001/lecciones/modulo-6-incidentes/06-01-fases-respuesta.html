@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fases de la respuesta a incidentes - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 6 · Respuesta a incidentes y forense</span>
+</header>
+<main class="lesson-content">
+<h1>Fases de la respuesta a incidentes</h1>
+<p class="lead">Cuando una alerta se confirma, empieza la respuesta a incidentes: un proceso estructurado para contener el daño, eliminar la amenaza y aprender de lo ocurrido. En esta lección vas a aprender el ciclo de vida que define el NIST SP 800-61, el estándar que usan la mayoría de los equipos del mundo.</p>
+<blockquote>La regla de oro de la respuesta a incidentes: "el que improvisa, pierde". No improvisás en pleno incidente, ejecutás lo que ya practicaste y documentaste antes. La respuesta empieza mucho antes de que ocurra el ataque.</blockquote>
+
+<h2>El ciclo de vida del NIST SP 800-61</h2>
+<p>El NIST SP 800-61 organiza la respuesta en cuatro fases grandes que se repiten: Preparación, Detección y Análisis, Contención/Erradicación/Recuperación, y Actividad posterior al incidente. No es una línea recta: muchas veces vuelve a la fase de análisis porque durante la contención aparece evidencia nueva.</p>
+<p>La gente que no está en seguridad cree que la respuesta empieza cuando se detecta el ataque. En realidad empieza meses antes, en la preparación: sin playbooks, sin roles y sin herramientas, la fase de detección se convierte en un caos de decisiones apuradas.</p>
+<p>El estándar además distingue entre "evento" e "incidente": un evento es cualquier cosa observable que se registra, y un incidente es un evento que afecta la confidencialidad, integridad o disponibilidad. Saber clasificar es el primer paso del triage.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Objetivo</th><th>Entregable</th></tr>
+</thead>
+<tbody>
+<tr><td>Preparación</td><td>Estar listo antes del ataque</td><td>Playbooks, herramientas, equipo formado</td></tr>
+<tr><td>Detección y análisis</td><td>Confirmar el incidente y entender su alcance</td><td>Timeline, host afectados, vector</td></tr>
+<tr><td>Contención, erradicación y recuperación</td><td>Detener el daño y volver a operar</td><td>Hosts aislados, malware eliminado</td></tr>
+<tr><td>Actividad posterior</td><td>Aprender y mejorar</td><td>Informe final y lecciones aprendidas</td></tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr><th>Fase</th><th>Duración típica</th><th>Actividad principal</th></tr>
+</thead>
+<tbody>
+<tr><td>Preparación</td><td>Continua</td><td>Playbooks, simulacros, kit</td></tr>
+<tr><td>Detección y análisis</td><td>Horas a días</td><td>Triage, timeline, alcance</td></tr>
+<tr><td>Contención, erradicación y recuperación</td><td>Horas a semanas</td><td>Aislamiento, limpieza, restauración</td></tr>
+<tr><td>Actividad posterior</td><td>Días a semanas</td><td>Informe y lecciones aprendidas</td></tr>
+</tbody>
+</table>
+
+<h3>Preparación: la fase que casi nadie quiere hacer</h3>
+<p>La preparación es aburrida y no da titulares, pero define si el incidente se resuelve en horas o en semanas. Incluye escribir playbooks, tener canales de comunicación definidos, herramientas disponibles y un equipo con roles claros y entrenado.</p>
+<p>Un entregable central es el runbook: el documento que dice, paso a paso, qué hacer ante un ransomware, una filtración de datos o un host comprometido. Sin runbook, cada incidente es una improvisación a las 3 de la mañana.</p>
+<p>La preparación también incluye el "inventario de crisis": saber qué hay en tu red, qué es crítico y quién lo mantiene. No podés contener un incidente si no sabés qué sistema maneja los pagos y quién lo conoce.</p>
+<p>Las señales típicas de detección son: alertas de SIEM confirmadas, reportes de usuarios (correos raros, equipos lentos), avisos de proveedores de seguridad y hallazgos de threat hunting. Cada una entra por un canal distinto, pero todas terminan en el mismo lugar: el triage del equipo de respuesta.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los playbooks se prueban, no se escriben y se olvidan. La práctica de respuesta a incidentes (tabletop exercise) es un simulacro donde se recorre un escenario de ataque en una sala. Es lo más cercano al trabajo real sin que pase nada real, y es una pregunta clásica de entrevista: "¿hiciste tabletop exercises?".
+</div>
+
+<h3>Detección y análisis</h3>
+<p>Acá se confirma que hay un incidente y se determina el alcance. Las preguntas guía son: ¿qué pasó?, ¿cuándo?, ¿qué sistemas están afectados?, ¿qué datos estuvieron expuestos? y ¿qué técnicas usó el atacante? Cada respuesta se registra en un timeline para no perder el hilo.</p>
+<p>La señal más valiosa en esta fase es la primaria: los logs originales del host y de la red, con la fecha y hora exactas. Si se contamina o se borra, la investigación pierde la evidencia más importante.</p>
+<p>El timeline es la línea de tiempo del incidente: cada evento con su hora, fuente y evidencia. Se arma desde la primera sospecha y se mantiene durante toda la respuesta. Es el documento que más preguntas contesta y el que más se echa en falta cuando no existe.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El timeline del incidente es sagrado. Si cada integrante del equipo guarda datos en su propia hoja de cálculo, el informe final queda incompleto. Se usa una sola fuente compartida donde todos registran hora, evento, fuente y quién lo vio.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Ante la confirmación de un ransomware, el administrador "apaga el servidor para que no se propague", borrando la memoria volátil y los procesos en ejecución que servirían para identificar el malware y su origen.
+<strong class="tag">Corrección</strong>
+Antes de apagar, se captura la evidencia volátil (memoria con un volcado, procesos, conexiones activas). Si el daño es crítico y hay que aislar, se desconecta de la red pero se preserva el disco para el análisis forense posterior.
+</div>
+
+<h3>Contención, erradicación y recuperación</h3>
+<p>La contención frena la propagación (aislar el host, revocar credenciales, bloquear IPs de C2). La erradicación elimina la causa: borrar el malware, cerrar la puerta que usó el atacante. La recuperación devuelve el servicio con el sistema limpio y monitoreado.</p>
+<p>Una decisión clásica es si reconstruir desde imagen limpia o intentar limpiar el host. La respuesta profesional suele ser: reconstruir. Limpiar a mano un sistema comprometido es lento y rara vez deja garantías de que no quedó nada.</p>
+<p>El monitoreo posterior no es opcional: un atacante que invirtió en persistencia puede volver. Los primeros días después de la recuperación se vigilan los indicadores que dejó el incidente y sus vecinos de red.</p>
+
+<h3>Actividad posterior al incidente</h3>
+<p>El incidente no termina cuando el sistema vuelve a funcionar: termina con el informe y las lecciones aprendidas. Se revisa qué funcionó, qué falló y qué se cambia para la próxima. Ese aprendizaje realimenta la fase de preparación y cierra el ciclo.</p>
+<p>Las lecciones aprendidas se escriben con la estructura: "qué pasó, qué hicimos, qué salió bien, qué salió mal, qué cambiamos". Sin esa última parte, el incidente fue solo un gasto.</p>
+<p>El cierre también incluye actualizar los playbooks con lo aprendido: la próxima vez, el proceso ya viene mejorado. Un equipo que no actualiza sus playbooks después de un incidente está condenado a repetirlo.</p>
+
+<h3>La respuesta como proceso, no como evento</h3>
+<p>La respuesta a incidentes es un proceso continuo: cada fase alimenta a la siguiente, y la última alimenta a la primera. Por eso se llama ciclo de vida y no secuencia. Un equipo que piensa en fases aisladas pierde las conexiones: la lección aprendida de hoy es la regla de detección de mañana.</p>
+<p>Esa circularidad también se ve en la gestión del conocimiento: los playbooks se actualizan con cada incidente, las métricas se revisan en cada cierre y el equipo se entrena con los escenarios que ya vivió. El ciclo no es un diagrama de manual, es la forma real de trabajar.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un runbook de respuesta a ransomware, como el que tendrías en un trabajo real, ejecuta las fases en orden:</p>
+<pre><code>PLAYBOOK: RANSOMWARE
+
+1. CONFIRMACION
+   - Verificar pantalla de cifrado o extensiones de archivos.
+   - Registrar hora de deteccion y nombre del host.
+
+2. CONTENCION (primeros 30 minutos)
+   - Aislar el host de red (desconectar cable / regla de firewall).
+   - No apagar: preservar la evidencia volátil.
+   - Bloquear en el proxy los dominios conocidos de C2.
+
+3. ESCALAMIENTO
+   - Avistar al Incident Commander antes de 1 hora.
+   - Si hay datos personales: notificar a legal.
+
+4. ERADICACION Y RECUPERACION
+   - Reconstruir el host desde imagen limpia.
+   - Restaurar desde respaldo sin cifrar, verificado.
+   - Rotar todas las credenciales del host afectado.
+
+5. ACTIVIDAD POSTERIOR
+   - Informe final y lecciones aprendidas en 7 dias.</code></pre>
+<p>Notá cómo cada paso del runbook corresponde a una fase del NIST: el paso 1 es Detección y Análisis, el 2 y el 3 son Contención y Escalamiento, el 4 es Erradicación y Recuperación, y el 5 es Actividad posterior. Un runbook bien escrito es el puente entre el estándar y la práctica.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La comunicación sigue un plan</strong>: quién avisa a quién, en qué orden y por qué canal, definido de antemano y sin saltarse niveles.</li>
+<li><strong>Se preserva la evidencia</strong>: desde el primer momento se piensa en que lo que se vea puede servir en un proceso legal o en una auditoría.</li>
+<li><strong>Se prioriza la continuidad</strong>: la decisión de apagar un servicio afecta a usuarios reales; se consulta antes de tirar abajo sistemas críticos.</li>
+<li><strong>Se actualiza el runbook con cada incidente</strong>: la versión 2 siempre es mejor que la versión 1 porque aprende de lo vivido.</li>
+<li><strong>Se entrena al resto</strong>: el equipo de respuesta capacita a toda la organización para que detecte y reporte antes, reduciendo el MTTD.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá el ciclo de vida del NIST SP 800-61 en una hoja con las cuatro fases y un entregable por fase.</li>
+<li>Elegí un escenario de incidente (por ejemplo, phishing con robo de credenciales).</li>
+<li>Escribí 3 pasos concretos de contención para ese escenario.</li>
+<li>Definí 3 pasos de erradicación y 3 de recuperación, anotando quién los ejecuta.</li>
+<li>Redactá una "lección aprendida" con el formato: qué pasó, qué salió bien, qué salió mal, qué cambiamos.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Preparación y equipo de respuesta.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

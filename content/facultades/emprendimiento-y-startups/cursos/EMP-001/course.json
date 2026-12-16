@@ -1,0 +1,144 @@
+{
+  "id": "EMP-001",
+  "slug": "emp-001",
+  "titulo": "Introducción al Emprendimiento",
+  "facultad": "EMP",
+  "departamento": "EMP-GEN",
+  "descripcion": "Fundamentos del emprendimiento: qué es un emprendedor, tipos de negocios, validación de ideas, modelo de negocio básico y primeros pasos para lanzar tu propio proyecto. Curso de nivel L0 para personas sin experiencia emprendedora.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción al emprendimiento"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción al emprendimiento en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_EMP-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Qué es emprender",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Definición de emprendimiento",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Emprendedor vs dueño de negocio",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tipos de emprendimiento",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Mitos del emprendimiento",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "El ecosistema emprendedor",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Validar tu idea",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Generar ideas de negocio",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Identificar problemas que resolver",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Validar tu idea con clientes potenciales",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "MVP: producto mínimo viable",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Iterar basado en feedback",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Primeros pasos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelo de negocio simplificado",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Definir tu propuesta de valor",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tu público objetivo inicial",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Lanzar tu primer proyecto",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/emprendimiento-y-startups/cursos/EMP-001/config.js",
+  "rutaIndex": "content/facultades/emprendimiento-y-startups/cursos/EMP-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#10b981"
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumplimiento: ASVS, PCI-DSS y normativa - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 9 · Trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cumplimiento: ASVS, PCI-DSS y normativa</h1>
+<p class="lead">La seguridad tiene una dimensión que no depende de la técnica sino de la ley y los contratos: el cumplimiento. Procesar tarjetas exige seguir PCI-DSS, operar con datos personales de europeos obliga al RGPD, y muchas empresas adoptan estándares como ISO 27001 para demostrar que se toman la seguridad en serio. Para el analista, el cumplimiento traduce requisitos abstractos en listas concretas de verificación: saber cuáles aplican y cómo se auditan es una skill laboral directa.</p>
+
+<blockquote>
+El cumplimiento no es seguridad de segunda: es seguridad con fecha y con firma. Una vulnerabilidad es un problema; una vulnerabilidad en un sistema que debía cumplir un estándar y no lo cumple es un problema con multa, contrato roto o reporte a la autoridad.
+</blockquote>
+
+<h2>OWASP ASVS: el estándar de verificación de aplicaciones</h2>
+<p>El <strong>ASVS</strong> (Application Security Verification Standard) de OWASP es una lista de requisitos de seguridad para aplicaciones web, organizada en categorías (autenticación, gestión de sesiones, validación de entrada, criptografía, lógica de negocio y más) y en <strong>niveles de verificación</strong>. A diferencia de una auditoría libre, ASVS da un número: "esta aplicación cumple el nivel 2". Por eso es el estándar que las empresas usan para exigir un mínimo a sus proveedores.</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Para quién</th><th>Qué cubre</th></tr>
+</thead>
+<tbody>
+<tr><td>Nivel 1</td><td>Toda aplicación</td><td>Controles básicos, defensa contra el OWASP Top 10</td></tr>
+<tr><td>Nivel 2</td><td>Apps con datos sensibles</td><td>Controles profundos, la mayoría de los requisitos</td></tr>
+<tr><td>Nivel 3</td><td>Apps de alto valor</td><td>Seguridad avanzada, verificación por diseño</td></tr>
+</tbody>
+</table>
+<p>El nivel 1 se consigue corrigiendo lo más básico: autenticación sana, sesiones con atributos seguros, validación de entrada y salida, cabeceras de seguridad. El nivel 2 agrega profundidad: controles criptográficos, gestión de sesiones exigente y verificación de lógica. El nivel 3 apunta a aplicaciones de misión crítica y exige prueba de cada requisito. Para el analista, ASVS es también una guía de auditoría: cada requisito se puede marcar como conforme, no conforme o no aplicable.</p>
+
+<h3>ASVS como checklist de auditoría</h3>
+<p>La herramienta oficial de OWASP incluye una hoja de cálculo (spreadsheet) con todos los requisitos y columnas para registrar el estado y la evidencia de cada uno. Auditar contra ASVS significa recorrer esa lista y marcar con evidencia qué se verificó. Esa mecánica (requisito, estado, evidencia) es la misma que vas a ver en PCI-DSS y en ISO, y aprenderla con ASVS te sirve para todos los marcos.</p>
+
+<h2>PCI-DSS: la seguridad del pago con tarjeta</h2>
+<p>El <strong>PCI-DSS</strong> (Payment Card Industry Data Security Standard) es obligatorio para cualquier organización que almacene, procese o transmita datos de tarjetas de pago. Se organiza en doce requisitos agrupados en seis objetivos: red segura, protección de datos, gestión de vulnerabilidades, control de acceso, monitoreo y política de seguridad. La violación no es un riesgo teórico: puede significar multas, pérdida de la capacidad de procesar pagos y costos de respuesta a incidentes.</p>
+<table>
+<thead>
+<tr><th>Objetivo</th><th>Requisito clave</th><th>Ejemplo concreto</th></tr>
+</thead>
+<tbody>
+<tr><td>Red segura</td><td>Requisito 1: firewall y segmentación</td><td>El procesador de pagos aislado de internet</td></tr>
+<tr><td>Protección de datos</td><td>Requisito 3: no almacenar datos innecesarios</td><td>Nunca guardar el CVV</td></tr>
+<tr><td>Gestión de vulnerabilidades</td><td>Requisito 6: mantener el software al día</td><td>Parches y escaneos periódicos</td></tr>
+<tr><td>Control de acceso</td><td>Requisito 7: acceso mínimo</td><td>Solo pocas personas tocan los datos de pago</td></tr>
+<tr><td>Monitoreo</td><td>Requisito 10: registrar y vigilar</td><td>Logs de acceso al entorno de tarjetas</td></tr>
+<tr><td>Política</td><td>Requisito 12: política de seguridad</td><td>Documentación y revisión anual</td></tr>
+</tbody>
+</table>
+<p>El principio más importante de PCI para el analista web es la reducción del alcance: si tu aplicación nunca toca los datos de tarjeta (porque el pago lo procesa un tercero con su propio entorno), el alcance de cumplimiento se achica enormemente. La arquitectura es una decisión de cumplimiento, no solo de negocio.</p>
+
+<h3>El CVV que no se guarda</h3>
+<p>El ejemplo clásico de requisito simple y crítico es el CVV: el estándar prohíbe almacenarlo después de la transacción. Un equipo que guarda el CVV "por si hay que reembolsar" no solo viola PCI-DSS: convierte cada fuga de base de datos en un riesgo directo de fraude. La regla se cumple en el código: el CVV se usa en la llamada al procesador y se descarta.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico del cumplimiento es el "papel sin evidencia": declarar en la política que se cumplen los requisitos pero no tener registros que lo demuestren, porque el auditor externo (de PCI o ISO) va a pedir pruebas, no promesas. La corrección es documentar en el momento: cada control cumplido se acompaña de su evidencia (una captura de la configuración, un log, un checklist firmado), y esa evidencia se guarda junto con la fecha en que se verificó. Si no hay evidencia, el requisito no cuenta como cumplido.
+</div>
+
+<h2>RGPD y la protección de datos personales</h2>
+<p>El <strong>RGPD</strong> (Reglamento General de Protección de Datos de la Unión Europea) protege los datos personales de los ciudadanos europeos y se aplica a cualquier organización que los procese, esté donde esté. Sus principios rectores son la <strong>minimización</strong> (solo los datos necesarios), la <strong>finalidad</strong> (para qué se usan), el <strong>consentimiento</strong> y los <strong>derechos de los titulares</strong> (acceder, rectificar, borrar). Para el analista web, se traduce en decisiones concretas: no loguear más datos de los necesarios y notificar en plazo una brecha de datos personales.</p>
+<pre><code># Mal: loguear datos personales de más "por si acaso"
+logger.info("Login del usuario %s con IP %s y email %s",
+            usuario.id, ip, usuario.email)
+
+# Bien: minimizacion, solo lo necesario
+logger.info("Login del usuario %s desde %s", usuario.id, ip)</code></pre>
+<p>El ejemplo muestra la minimización en la práctica: el primer log registra el email del usuario aunque la operación no lo necesita; el segundo registra solo el identificador y la IP. La diferencia es una decisión de cumplimiento y de seguridad: cada dato de más en los logs es una fuga más grande cuando los logs se filtran.</p>
+
+<h3>El aviso de brecha</h3>
+<p>El RGPD obliga a notificar a la autoridad (y a los afectados, en casos de alto riesgo) una brecha de datos personales dentro de un plazo. Para el analista, esa obligación cambia el playbook de incidentes del Módulo 8: la pregunta "¿esta fuga contiene datos personales?" define si además del incidente técnico hay una obligación legal con fecha límite.</p>
+
+<h2>ISO 27001: el sistema de gestión de seguridad</h2>
+<p>El <strong>ISO 27001</strong> no es una lista técnica sino un sistema de gestión: define cómo una organización planifica, implementa, revisa y mejora sus controles de seguridad. Se certifica con una auditoría externa que verifica procesos (políticas, gestión de riesgo, respuesta a incidentes, formación) más que configuraciones puntuales. La certificación comunica al mercado: "esta empresa tiene procesos de seguridad auditados".</p>
+<table>
+<thead>
+<tr><th>Marco</th><th>Qué es</th><th>Qué exige demostrar</th></tr>
+</thead>
+<tbody>
+<tr><td>ASVS</td><td>Estándar técnico de aplicaciones</td><td>Requisitos de la app verificados</td></tr>
+<tr><td>PCI-DSS</td><td>Estándar de datos de pago</td><td>Controles sobre tarjetas</td></tr>
+<tr><td>RGPD</td><td>Reglamento de datos personales</td><td>Procesos legales y técnicos</td></tr>
+<tr><td>ISO 27001</td><td>Sistema de gestión</td><td>Procesos y mejora continua</td></tr>
+</tbody>
+</table>
+<p>Para el analista junior, ISO 27001 se vuelve relevante como contexto: cuando una empresa dice "somos ISO 27001", sus procesos (incluyendo los tuyos de desarrollo) tienen que generar evidencia: políticas documentadas, revisiones periódicas, registro de cambios. El cumplimiento es un trabajo de papeles bien hechos y evidencias que se pueden mostrar en una auditoría.</p>
+
+<h2>Ejemplo completo: cómo se audita el cumplimiento</h2>
+<p>Un flujo real de auditoría de cumplimiento de una app: se elige el marco que aplica, se recorre la lista de requisitos, se marca con evidencia y se genera el plan de remediación. El ejemplo usa ASVS nivel 1 sobre una app de prueba propia, que es lo que cualquier analista puede hacer en su laboratorio.</p>
+<pre><code># Checklist ASVS nivel 1 (fragmento) - app de prueba
+# V2 Autenticacion:
+#   [PASA] V2.1.1 No hay passwords por defecto
+#   [PASA] V2.2.1 Mitigacion de fuerza bruta (rate limit)
+#   [FALLA] V2.3.1 Salida de sesion en el servidor
+# V3 Sesiones:
+#   [PASA] V3.1.1 Cookie con atributo Secure y HttpOnly
+#   [FALLA] V3.3.1 Renovacion de sesion tras el login
+# V5 Validacion:
+#   [PASA] V5.1.1 Validacion de entrada por lista blanca
+# Plan: corregir las dos fallas y re-testear en la proxima iteracion</code></pre>
+<p>La mecánica es la que se repite en todos los marcos: requisito, verificación, estado y evidencia. Las dos fallas del ejemplo (sesión no invalidada en el servidor al cerrar, y sesión no renovada tras autenticarse) son hallazgos clásicos que ya viste en el Módulo 4. El informe de cumplimiento entrega ese checklist completo con evidencia y un plan con fechas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se identifica qué marcos aplican</strong>: el primer paso es saber si la app toca tarjetas (PCI), datos personales (RGPD) o exige demostrar procesos (ISO); no todos los marcos aplican a todos.</li>
+<li><strong>Se audita contra una lista, no de memoria</strong>: los requisitos se recorren con la hoja oficial (ASVS, el checklist de PCI) y se marca cada uno con evidencia reproducible.</li>
+<li><strong>Se separa el cumplimiento del riesgo</strong>: un requisito fallado no es automáticamente una emergencia; se califica su impacto y se prioriza con el negocio.</li>
+<li><strong>Se deja evidencia para el auditor externo</strong>: en ISO y PCI un auditor externo revisa los papeles; cada control tiene que poder mostrarse con su registro.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí cinco requisitos del nivel 1 de ASVS y marcalos como pasa, falla o no aplicable para una app de prueba tuya.</li>
+<li>Redactá la evidencia que mostrarías para el requisito "la cookie de sesión tiene los atributos Secure y HttpOnly" (pista: una captura de la respuesta HTTP).</li>
+<li>Listá tres decisiones de código que acercan una app a PCI-DSS sin tocarla: por ejemplo, delegar el pago a un tercero.</li>
+<li>Reescribí un log que incluya el email del usuario para que cumpla minimización, justificando qué campo quitaste.</li>
+<li>Explicá en un párrafo la diferencia entre una auditoría de cumplimiento (ASVS) y una de gestión (ISO 27001).</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés el cumplimiento como lo entiende un auditor: listas verificadas, evidencia y marcos elegidos según el negocio.</p>
+<p class="lesson-end">Siguiente lección: entrevistas técnicas de seguridad, cómo mostrar todo esto frente a un entrevistador.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

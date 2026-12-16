@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS Code y extensiones - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>VS Code y extensiones</h1>
+<p class="lead">Visual Studio Code es el editor más usado en backend. No por su instalación, sino por las extensiones y los atajos que te hacen escribir código más rápido y con menos errores.</p>
+
+<h2>Instalación y configuración inicial</h2>
+<p>Descarga VS Code desde <code>code.visualstudio.com</code>. Sugerencias de configuración (ícono de engranaje → Settings, o <code>Ctrl+,</code>):</p>
+<pre><code>// settings.json (Ctrl+Shift+P → "Open Settings JSON")
+{
+  "editor.fontSize": 14,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "files.autoSave": "onFocusChange",
+  "terminal.integrated.defaultProfile.windows": "PowerShell"
+}</code></pre>
+
+<h2>Atajos que debes dominar</h2>
+<table>
+<tr><th>Atajo</th><th>Qué hace</th></tr>
+<tr><td>Ctrl+P</td><td>Abrir archivo escribiendo su nombre</td></tr>
+<tr><td>Ctrl+Shift+F</td><td>Buscar en todo el proyecto</td></tr>
+<tr><td>Ctrl+Shift+P</td><td>Paleta de comandos (todo se hace ahí)</td></tr>
+<tr><td>F12</td><td>Ir a la definición de una función</td></tr>
+<tr><td>Alt+F12</td><td>Ver definición sin salir del lugar</td></tr>
+<tr><td>Ctrl+`</td><td>Abrir/cerrar terminal integrado</td></tr>
+<tr><td>Ctrl+B</td><td>Mostrar/ocultar barra lateral</td></tr>
+<tr><td>F5</td><td>Iniciar depuración (debug)</td></tr>
+<tr><td>Ctrl+Shift+K</td><td>Borrar la línea completa</td></tr>
+<tr><td>Alt+Flecha</td><td>Mover una línea hacia arriba/abajo</td></tr>
+</table>
+
+<h2>Extensiones imprescindibles para backend</h2>
+<ul>
+<li><strong>ESLint</strong>: detecta errores y malas prácticas en JavaScript/TypeScript al escribir.</li>
+<li><strong>Prettier</strong>: formatea el código automáticamente (con <code>formatOnSave</code>).</li>
+<li><strong>GitLens</strong>: historial y autor de cada línea de código, quicks, blame.</li>
+<li><strong>Thunder Client</strong> o <strong>REST Client</strong>: probar APIs sin salir de VS Code.</li>
+<li><strong>SQLTools</strong>: conectar a tus bases de datos desde el editor.</li>
+<li><strong>Docker</strong>: ver contenedores y build de imágenes desde el editor.</li>
+<li><strong>Error Lens</strong>: muestra los errores en la misma línea.</li>
+<li><strong>Rename Symbol</strong> (F2): renombrar variables en todo el proyecto con seguridad.</li>
+<li>Para Python: <strong>Python</strong> y <strong>Pylance</strong> (Microsoft).</li>
+</ul>
+
+<h2>Debug en Node.js con VS Code</h2>
+<p>El debug integrado es más útil que <code>console.log</code> para casos complejos:</p>
+<ol>
+<li>Haz clic en el margen izquierdo (al lado del número de línea) para poner un <strong>breakpoint</strong>.</li>
+<li>F5 → elige <strong>Node.js</strong>.</li>
+<li>Cuando tu código llegue a ese punto, se detiene. Puedes ver el valor de las variables en el panel de la izquierda.</li>
+</ol>
+<p>El archivo <code>.vscode/launch.json</code> te permite configurar el arranque (por ejemplo, con variables de entorno):</p>
+<pre><code>{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Arrancar API",
+      "program": "${workspaceFolder}/src/index.js",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}</code></pre>
+
+<h2>Flujo de trabajo profesional</h2>
+<ul>
+<li><strong>Un workspace = un proyecto</strong>: abres la carpeta raíz de cada proyecto.</li>
+<li><strong>Archivos de configuración del proyecto</strong>: guarda el formato del equipo en <code>.editorconfig</code>, <code>.prettierrc</code> y la config de ESLint. Así todos escriben igual.</li>
+<li><strong>Extensiones recomendadas del proyecto</strong>: un archivo <code>.vscode/extensions.json</code> sugiere extensiones a quien clone el repo.</li>
+<li><strong>Multi-cursor</strong> (Alt+clic): editar varias líneas a la vez. Cambia tu velocidad para siempre.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala ESLint y Prettier en tu proyecto de práctica (<code>npm install -D eslint prettier</code>).</li>
+<li>Configura el auto-formato al guardar.</li>
+<li>Crea un archivo con código "feo" (sin espacios, líneas largas) y guarda: mira cómo se formatea solo.</li>
+<li>Pon un breakpoint en tu servidor y depúralo con F5.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

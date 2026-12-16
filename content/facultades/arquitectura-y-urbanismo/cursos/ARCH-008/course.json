@@ -1,0 +1,144 @@
+{
+  "id": "ARCH-008",
+  "slug": "arch-008",
+  "titulo": "Arquitectura Sostenible y Bioclimática",
+  "facultad": "ARCH",
+  "departamento": "ARCH-GEN",
+  "descripcion": "Arquitectura bioclimática, diseño pasivo, eficiencia energética, materiales sostenibles, energía renovable en edificios, huella de carbono y certificación ambiental.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de arquitectura sostenible y bioclimática"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de arquitectura sostenible y bioclimática en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ARCH-008.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Arquitectura Bioclimática",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principios bioclimáticos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Orientación y forma del edificio",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Diseño Pasivo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Calefacción y refrigeración pasiva",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Iluminación natural",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Ventilación natural",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Materiales Sostenibles",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Materiales de bajo impacto",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ciclo de vida de materiales",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Construcción en seco y modular",
+          "archivo": "L010.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L011.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Proyecto Sostenible",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de vivienda bioclimática",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Edificio sostenible certificado",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-008/config.js",
+  "rutaIndex": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-008/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#b45309"
+}

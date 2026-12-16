@@ -1,0 +1,144 @@
+{
+  "id": "FRE-003",
+  "slug": "fre-003",
+  "titulo": "Plataformas de Trabajo Independiente",
+  "facultad": "FRE",
+  "departamento": "FRE-GEN",
+  "descripcion": "Análisis de las principales plataformas de freelance, cómo funcionar sus algoritmos, estrategias para destacar en cada una y diversificar tus fuentes de ingresos. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de plataformas de trabajo independiente"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de plataformas de trabajo independiente en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FRE-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Plataformas globales",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Upwork, Fiverr y Freelancer.com",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Toptal y plataformas de elite",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cómo funcionan los algoritmos de asignación",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Sistemas de puntuación y niveles",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Comisiones y modelos de pago",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estrategias por plataforma",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Optimizar para Upwork",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estrategias para Fiverr (gigs)",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Plataformas en español (Workana, etc.)",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Plataformas nicho (diseño, programación, escritura)",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Cuándo usar cada plataforma",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Diversificación de ingresos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "No depender de una sola plataforma",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Clientes directos vs plataformas",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Red de contactos y referidos",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Estrategia multi-canal de captación",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-003/config.js",
+  "rutaIndex": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#a855f7"
+}

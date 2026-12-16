@@ -1,0 +1,37 @@
+{
+  "id": "SWE-BAC-001",
+  "slug": "backend",
+  "titulo": "Curso Completo de Backend",
+  "facultad": "SWE",
+  "departamento": "SWE-GEN",
+  "descripcion": "Todo el backend: herramientas, HTTP, lenguajes y frameworks, bases de datos, seguridad, APIs de producción, testing, deploy y arquitectura. Incluye proyectos guiados para tu portafolio.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de curso completo de backend"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de curso completo de backend en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SWE-BAC.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 9,
+  "leccionesTotales": 56,
+  "proyectos": 7,
+  "color": "#14b8a6"
+}

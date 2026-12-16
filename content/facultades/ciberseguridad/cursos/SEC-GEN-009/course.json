@@ -1,0 +1,195 @@
+{
+  "id": "SEC-GEN-009",
+  "slug": "sec-gen-009",
+  "titulo": "Análisis de malware",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Tipos de malware, análisis estático, análisis dinámico, ingeniería inversa básica, sandboxing, detección de malware, respuesta ante incidentes de malware, herramientas de análisis (IDA Pro, Ghidra, Wireshark).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de análisis de malware"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de análisis de malware en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Tipos de malware",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Virus y gusanos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Troyanos y ransomware",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Análisis estático",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Análisis de archivos",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Strings y hexdump",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Análisis dinámico",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ejecución controlada",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Monitoreo de comportamiento",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Ingeniería inversa básica",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Desensambladores",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "IDA Pro y Ghidra",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Sandboxing",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Entornos aislados",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Detección de malware",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Firmas y heurística",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L016.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Respuesta ante incidentes de malware",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Contención y erradicación",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Análisis de una muestra de malware",
+          "archivo": "L018.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-009/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 18,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

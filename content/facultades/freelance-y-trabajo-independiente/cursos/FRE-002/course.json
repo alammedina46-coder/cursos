@@ -1,0 +1,143 @@
+{
+  "id": "FRE-002",
+  "slug": "fre-002",
+  "titulo": "Perfil y Portafolio Freelance",
+  "facultad": "FRE",
+  "departamento": "FRE-GEN",
+  "descripcion": "Cómo crear un perfil atractivo, construir un portafolio que venda, presentar casos de éxito y optimizar tu presencia en plataformas de trabajo independiente. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de perfil y portafolio freelance"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de perfil y portafolio freelance en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FRE-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Perfil que convierte",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Foto y titular de perfil efectivos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Resumen profesional que vende",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Habilidades y certificaciones clave",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Palabras clave para ser encontrado",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Llamado a la acción en tu perfil",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Construcción de portafolio",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué incluir en tu portafolio",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Presentar proyectos sin experiencia previa",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Casos de éxito y testimonios",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Herramientas para crear portafolio",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Mantener tu portafolio actualizado",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Optimización de presencia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "SEO para perfiles freelance",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "LinkedIn como canal de captación",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Sitio web personal vs plataformas",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Medir y mejorar tu visibilidad",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-002/config.js",
+  "rutaIndex": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#a855f7"
+}

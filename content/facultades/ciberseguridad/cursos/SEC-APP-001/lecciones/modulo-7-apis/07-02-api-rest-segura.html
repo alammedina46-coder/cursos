@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en APIs REST - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad en APIs REST</h1>
+<p class="lead">Con el mapa del API Security Top 10 en la cabeza, esta lección construye el lado defensivo: cómo se diseña una API REST segura. Autenticación (API keys, OAuth, JWT), rate limiting, validación de entrada, versionado, logging y los casos concretos en FastAPI, Django REST Framework y Express. El objetivo no es memorizar recetas, sino entender qué decide cada control.</p>
+
+<blockquote>
+Una API segura no es la que tiene más middleware: es la que sabe responder tres preguntas por cada request: quién es (autenticación), qué puede hacer (autorización) y cuánto puede consumir (límites). Si alguna de las tres se responde en el frontend, la API es insegura por diseño.
+</blockquote>
+
+<h2>Autenticación en APIs: API keys vs OAuth vs JWT</h2>
+<p>La autenticación en APIs tiene tres modelos que no compiten entre sí: responden a clientes distintos. La <strong>API key</strong> es un identificador de largo plazo que identifica al consumidor (una app de terceros, un servicio interno); se manda en un header (<code>X-API-Key</code>) y es la más simple de implementar, pero al ser un secreto de larga vida, es la más riesgosa de robar. <strong>OAuth 2.0</strong> permite a un usuario delegar acceso a una aplicación sin entregarle su contraseña (flujo de authorization code con PKCE). El <strong>JWT</strong> es el formato de token que las APIs usan para transportar claims firmados; no es autenticación en sí, es el vehículo.</p>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Identifica a</th><th>Vida del secreto</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td>API key</td><td>Consumidor (app/tercero)</td><td>Larga, hasta rotación</td><td>Integraciones internas y de socios</td></tr>
+<tr><td>OAuth 2.0 + PKCE</td><td>Usuario delegando a una app</td><td>Access token corto + refresh</td><td>Apps de terceros en nombre del usuario</td></tr>
+<tr><td>JWT (access token)</td><td>Sesión/claims firmados</td><td>Corta, con expiración</td><td>Microservicios y sesiones sin estado</td></tr>
+</tbody>
+</table>
+<h3>La cadena correcta con JWT</h3>
+<p>La cadena segura con JWT: el cliente recibe un access token de vida corta (15-30 minutos) y un refresh token de vida larga pero revocable; cada request manda el access token en el header <code>Authorization: Bearer</code>; la API valida firma, expiración e issuer. El refresh token se rota y se revoca en logout. Los errores clásicos son: token con expiración larga (30 días), token sin validar expiración, y JWT que se guarda en localStorage expuesto a XSS.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: guardar el JWT en <code>localStorage</code> del navegador. Un XSS (incluso pequeño) lee el token y lo manda a su servidor, y como el token es firmado, el servidor confía ciegamente. Resultado: sesión robada con un solo payload. La corrección: cookies HttpOnly con SameSite para el navegador, o en su defecto memoria + refresh token; y en todos los casos el token con expiración corta, porque el daño de un token robado se limita a los minutos que dura.
+</div>
+
+<h2>Rate limiting y consumo controlado</h2>
+<p>El <strong>rate limiting</strong> limita cuántos requests por ventana acepta la API por cliente, IP o token. Es el control que convierte el API4 (Unrestricted Resource Consumption) en no-issue: sin límites, un atacante (o un cliente con un bug) puede agotar CPU, memoria, cuota de terceros o generar costos. Los límites se devuelven en headers estándar para que el cliente se autorregule:</p>
+<pre><code># Respuesta tipica de una API con rate limit
+HTTP/1.1 200 OK
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 97
+X-RateLimit-Reset: 1728
+
+# Cuando se supera la ventana
+HTTP/1.1 429 Too Many Requests
+Retry-After: 60</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El rate limiting no se limita a "por IP": en APIs el mismo atacante cambia de IP, pero no de token. El control real se hace por token de consumidor y por usuario autenticado, con límites separados (por app, por usuario, por endpoint). Limitar solo por IP da una falsa sensación de seguridad y rompe a los clientes legítimos que comparten NAT.
+</div>
+
+<h2>Validación de entrada, versionado y logging</h2>
+<p>La <strong>validación de entrada</strong> es la primera línea contra inyección: cada campo se valida contra su tipo, rango y formato esperado, y se rechaza lo que no encaja en vez de procesarlo. En el ecosistema REST moderno, los frameworks traen validadores de esquema (Pydantic en FastAPI, serializers en DRF, Joi/Zod en Node) que centralizan la regla. El <strong>versionado</strong> (en la URL <code>/api/v2</code> o en header <code>Accept</code>) permite romper el contrato sin romper a los consumidores: la versión vieja se mantiene un tiempo, se depreca y se elimina. El <strong>logging</strong> registra quién pidió qué y cuándo, sin datos sensibles: se loguea el id de usuario, la ruta y el código de respuesta, nunca contraseñas, tokens ni datos personales.</p>
+<table>
+<thead>
+<tr><th>Control</th><th>Qué resuelve</th><th>Framework de ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Validación de esquema</td><td>Inyección y datos malformados</td><td>Pydantic (FastAPI)</td></tr>
+<tr><td>Versionado</td><td>Romper el contrato con seguridad</td><td>/api/v1 vs /api/v2</td></tr>
+<tr><td>Rate limiting</td><td>DoS y costos</td><td>Middleware de la API</td></tr>
+<tr><td>Logging sin sensibles</td><td>Auditoría y detección</td><td>Logger estructurado JSON</td></tr>
+</tbody>
+</table>
+
+<h3>El caso FastAPI, Django REST y Express</h3>
+<p>Los tres frameworks principales tienen controles equivalentes con nombres distintos. En <strong>FastAPI</strong> se usa Pydantic para validar (y devolver 422 en vez de procesar basura), <code>Depends</code> para inyectar autenticación y las dependencias de seguridad de FastAPI para OAuth2/JWT. En <strong>Django REST Framework</strong> los serializers validan, <code>IsAuthenticated</code> y los permisos por objeto controlan autorización, y <code>throttling</code> limita consumo. En <strong>Express</strong> la validación se hace con middleware (celebrate/Joi o Zod), el auth con middleware de verificación de JWT, y el rate limit con <code>express-rate-limit</code>.</p>
+
+<h2>Ejemplo completo: una API REST segura en Express</h2>
+<p>Un endpoint mínimo pero con los controles de la lección: auth por token, rate limiting, validación de entrada y logging sin datos sensibles. Flujo de punta a punta:</p>
+<pre><code>const express = require('express');
+const rateLimit = require('express-rate-limit');
+
+const app = express();
+app.use(express.json());
+
+// 1. Rate limiting por token e IP
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+});
+app.use('/api/', apiLimiter);
+
+// 2. Middleware de autenticacion por JWT
+function auth(req, res, next) {
+  const token = req.headers.authorization?.split(' ')[1];
+  // validar firma, expiracion e issuer (jose/jsonwebtoken)
+  req.user = jwt.verify(token, process.env.JWT_SECRET);
+  next();
+}
+
+// 3. Validacion de entrada antes de procesar
+function validateOrder(req, res, next) {
+  const { id, quantity } = req.body;
+  if (!Number.isInteger(quantity) || quantity &lt; 1) {
+    return res.status(422).json({ error: 'quantity invalida' });
+  }
+  req.body.userId = req.user.sub; // nunca confiar en el body
+  next();
+}
+
+// 4. Endpoint protegido, validado y logueado
+app.post('/api/v1/orders', auth, validateOrder, (req, res) => {
+  console.log(JSON.stringify({ user: req.user.sub,
+    route: '/api/v1/orders', status: 201 }));
+  res.status(201).json({ ok: true });
+});
+
+// 5. Error handler sin stack traces (API8)
+app.use((err, req, res, next) =&gt; {
+  res.status(500).json({ error: 'error interno' });
+});
+
+app.listen(3000);</code></pre>
+<p>Cada bloque responde a una categoría del Top 10: el limiter al API4, el auth al API2, la validación a inyección, el error handler al API8 y el logging sin sensibles a la auditoría.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La seguridad de la API se diseña, no se agrega</strong>: en el diseño del contrato se define autenticación, límites y validación; agregar auth a una API ya desplegada y consumida por 5 integradores es un proyecto, no un cambio.</li>
+<li><strong>Secretos fuera del código</strong>: la API key, el secreto JWT y las credenciales viven en variables de entorno o en un gestor de secretos, nunca en el repositorio.</li>
+<li><strong>Se prueban dos cuentas y dos roles</strong>: en revisión de código, la autorización se verifica en el backend por objeto y por función, no por lo que oculta el frontend.</li>
+<li><strong>Los consumidores se auditan</strong>: se sabe quién consume la API y con qué versión, porque un integrador con una key robada o una versión vieja es un riesgo de API9/API2 en vivo.</li>
+<li><strong>Métricas de uso para detectar abuso</strong>: picos anómalos de un token o de un endpoint son la señal más temprana de una API comprometida; el logging estructurado los hace visibles.</li>
+<li><strong>Pruebas de la API con la misma lente del pentest</strong>: la API se prueba con los flujos del API Security Top 10 (BOLA, auth por función, consumo ilimitado) porque un bug en una API nueva es diez veces más barato de corregir que en una con integradores atados.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una API Express (o FastAPI) local en 127.0.0.1:3000 con un endpoint /api/v1/health que responda 200.</li>
+<li>Agregale un middleware de auth que valide un header <code>Authorization: Bearer TOKEN_PRUEBA</code> y probalo con curl con y sin el header.</li>
+<li>Agregale validación de entrada: un POST a /api/v1/orders debe rechazar un <code>quantity</code> negativo con 422.</li>
+<li>Hacé 50 requests seguidas con un bucle de curl y contá cuántas pasan el rate limit (código 200 vs 429).</li>
+<li>Escribí en el código un log JSON que registre usuario, ruta y status, y verificá que no aparezca la contraseña ni el token en la salida.</li>
+</ol>
+<p>Si completaste los 5 pasos, construiste una API con los controles básicos de producción: auth, validación, límites y logging, probados con curl como lo haría un atacante.</p>
+<p class="lesson-end">Siguiente lección: deserialización insegura, donde el formato de datos es la vulnerabilidad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

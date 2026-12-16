@@ -1,0 +1,224 @@
+{
+  "id": "HUM-005",
+  "slug": "hum-005",
+  "titulo": "Ética",
+  "facultad": "HUM",
+  "departamento": "HUM-GEN",
+  "descripcion": "Teorías éticas principales (utilitarismo, deontología, ética de las virtudes), ética aplicada básica, toma de decisiones éticas, relativismo vs objetivismo moral, ética en la vida cotidiana.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ética"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ética en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HUM-005.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Utilitarismo",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Bentham y el utilitarismo",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Mill y el utilitarismo cualitativo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cálculo utilitario",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Deontología",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Kant y el imperativo categórico",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Deber y obligación moral",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Derechos y deberes",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Ética de las virtudes",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Aristóteles y la ética de las virtudes",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Virtudes y carácter",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Eudaimonía y florecimiento",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Ética aplicada básica",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ética y decisiones cotidianas",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Dilemas morales comunes",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Aplicación de teorías éticas",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Toma de decisiones éticas",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Proceso de decisión ética",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Marco para decisiones éticas",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Consecuencias de las decisiones",
+          "archivo": "L019.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L020.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Relativismo vs objetivismo moral y ética en la vida cotidiana",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Relativismo moral",
+          "archivo": "L021.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Objetivismo moral",
+          "archivo": "L022.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Ética en la vida cotidiana",
+          "archivo": "L023.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Análisis ético de un dilema",
+          "archivo": "L024.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades/cursos/HUM-005/config.js",
+  "rutaIndex": "content/facultades/humanidades/cursos/HUM-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 24,
+  "proyectos": 0,
+  "color": "#7c3aed"
+}

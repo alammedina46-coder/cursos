@@ -1,0 +1,143 @@
+{
+  "id": "GAST-010",
+  "slug": "gast-010",
+  "titulo": "Gestión Avanzada de Operaciones Gastronómicas",
+  "facultad": "GAST",
+  "departamento": "GAST-GEN",
+  "descripcion": "Gestión corporativa de restaurantes y cadenas de alimentos: expansión, franquicias, control de calidad en múltiples ubicaciones, estrategia de marca gastronómica y liderazgo de equipos de cocina y sala. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión avanzada de operaciones gastronómicas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión avanzada de operaciones gastronómicas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_GAST-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gestión de operaciones gastronómicas",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Operaciones de restaurantes y cadenas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Control de calidad en múltiples sedes",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estándares operativos (SOP) en gastronomía",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Auditorías de operación",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Mejora continua en operaciones",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Expansión y franquicias",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelo de franquicia gastronómica",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Expansión de marcas de restaurantes",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Selección de ubicaciones y locales",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Contratos y acuerdos de franquicia",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de redes de restaurantes",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Estrategia y liderazgo gastronómico",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Marca y posicionamiento gastronómico",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Innovación en concepto de restaurante",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Liderazgo de equipos de cocina y sala",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Estrategia corporativa gastronómica",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/gastronomia-y-cocina/cursos/GAST-010/config.js",
+  "rutaIndex": "content/facultades/gastronomia-y-cocina/cursos/GAST-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#fd79a8"
+}

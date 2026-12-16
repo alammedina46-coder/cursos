@@ -1,0 +1,157 @@
+{
+  "id": "ENV-010",
+  "slug": "env-010",
+  "titulo": "Sostenibilidad y ODS",
+  "facultad": "ENV",
+  "departamento": "ENV-GEN",
+  "descripcion": "Objetivos de Desarrollo Sostenible de la ONU, gobernanza sostenible, reporte de sostenibilidad, huella ecológica, ciudades sostenibles, consumo responsable, alianzas para los ODS.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sostenibilidad y ods"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sostenibilidad y ods en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ENV-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Los Objetivos de Desarrollo Sostenible",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Agenda 2030 y los 17 ODS",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "ODS ambientales y sociales",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Huella Ecológica y Carbono",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Huella ecológica y hídrica",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Huella de carbono organizacional",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Ciudades y Consumo Sostenible",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ciudades sostenibles y comunidades",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Producción y consumo responsable",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Reporte y Gobernanza",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reporte de sostenibilidad (GRI)",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gobernanza y alianzas para los ODS",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Proyecto de Sostenibilidad",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Plan de sostenibilidad personal",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Estrategia de sostenibilidad institucional",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-010/config.js",
+  "rutaIndex": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0d9488"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "LNG-ESP-001",
+  "slug": "lng-esp-001",
+  "titulo": "Español: escritura y gramática",
+  "facultad": "LNG",
+  "departamento": "LNG-GEN",
+  "descripcion": "Reglas de ortografía, acentuación, puntuación, estructura de la oración, partes del discurso y redacción de textos académicos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de español: escritura y gramática"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de español: escritura y gramática en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LNG-ESP.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ESP-001/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ESP-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 30,
+  "proyectos": 1,
+  "color": "#0f766e"
+}

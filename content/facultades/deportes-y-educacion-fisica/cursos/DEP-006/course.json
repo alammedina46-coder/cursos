@@ -1,0 +1,143 @@
+{
+  "id": "DEP-006",
+  "slug": "dep-006",
+  "titulo": "Entrenamiento Personal y Coaching Deportivo",
+  "facultad": "DEP",
+  "departamento": "DEP-GEN",
+  "descripcion": "Entrenamiento personal individualizado: evaluación de condición física, diseño de programas personalizados, coaching motivacional, seguimiento de progreso y atención al cliente en entrenamiento personal. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de entrenamiento personal y coaching deportivo"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de entrenamiento personal y coaching deportivo en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DEP-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Evaluación y diagnóstico",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Evaluación de condición física inicial",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pruebas de fuerza, resistencia y flexibilidad",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de composición corporal",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Entrevista y establecimiento de metas",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Diseño de programas personalizados",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Coaching y motivación",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Coaching deportivo y motivación",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Comunicación efectiva con clientes",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Superación de barreras y excusas",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Seguimiento y ajuste de programas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Retención de clientes en entrenamiento personal",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Negocio de entrenamiento personal",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelo de negocio de entrenador personal",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Precios y paquetes de servicios",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Marketing para entrenadores personales",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Gestión de agenda y clientes",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-006/config.js",
+  "rutaIndex": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00b894"
+}

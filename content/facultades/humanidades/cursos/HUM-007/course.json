@@ -1,0 +1,38 @@
+{
+  "id": "HUM-007",
+  "slug": "hum-007",
+  "titulo": "Lógica formal",
+  "facultad": "HUM",
+  "departamento": "HUM-GEN",
+  "descripcion": "Lógica proposicional, lógica de predicados, cuantificadores, reglas de inferencia, demostraciones formales y falacias lógicas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de lógica formal"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de lógica formal en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HUM-007.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades/cursos/HUM-007/config.js",
+  "rutaIndex": "content/facultades/humanidades/cursos/HUM-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

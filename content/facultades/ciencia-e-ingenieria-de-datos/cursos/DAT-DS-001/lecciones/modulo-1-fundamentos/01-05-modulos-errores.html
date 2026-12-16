@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulos, paquetes y manejo de errores - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>Módulos, paquetes y manejo de errores</h1>
+<p class="lead">Ningún proyecto de datos es un solo archivo: las librerías se importan, el código se organiza en módulos y, sobre todo, los datos llegan rotos, vacíos o con formatos inesperados. Esta lección te da las dos muletas del día a día: saber importar código ajeno y propio, y saber que un error no es el fin del programa, sino un caso que se maneja.</p>
+
+<blockquote>
+El traceback no es tu enemigo: es el mensaje de diagnóstico más preciso que vas a tener. Un analista senior no evita los errores; los entiende. Y el código que no se rompe ante un dato feo es el código que llega a producción.
+</blockquote>
+
+<h2>Importar módulos y paquetes</h2>
+<p>Un módulo es un archivo <code>.py</code> con código reutilizable; un paquete es una carpeta con varios módulos. Se importan con <code>import</code> y se usan con el prefijo del módulo, o con <code>from ... import</code> para traer nombres sueltos:</p>
+<pre><code>import math
+print(math.sqrt(81))          # 9.0
+
+from math import sqrt, pi
+print(sqrt(25))               # 5.0
+print(pi)                     # 3.141592653589793
+
+import numpy as np            # alias estándar de la industria
+import pandas as pd</code></pre>
+<p>Los alias <code>np</code> y <code>pd</code> son convención universal: cualquier persona de datos los reconoce. Nunca importes con <code>*</code> en código de datos (trae todos los nombres al espacio actual y pisa variables tuyas sin aviso).</p>
+<table>
+<thead>
+<tr><th>Forma</th><th>Qué importa</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td><code>import math</code></td><td>El módulo completo</td><td>Siempre que uses varias funciones</td></tr>
+<tr><td><code>from math import sqrt</code></td><td>Un nombre suelto</td><td>Uso puntual y frecuente</td></tr>
+<tr><td><code>import numpy as np</code></td><td>Módulo con alias</td><td>Convención de la industria</td></tr>
+<tr><td><code>from mod import *</code></td><td>Todo, sin prefijo</td><td>Evitar en datos: pisa nombres</td></tr>
+</tbody>
+</table>
+<p>La regla de los alias: se usan para librerías grandes y conocidas (<code>np</code>, <code>pd</code>, <code>plt</code>). Para tu propio código, importá los nombres que necesitás y mantené el resto prefijado.</p>
+
+<h3>Estructura de un paquete</h3>
+<p>Un paquete es una carpeta con un <code>__init__.py</code> que Python lee al importar. Un proyecto típico de análisis se organiza así:</p>
+<pre><code>mi_proyecto/
+├── __init__.py
+├── limpieza.py
+├── metricas.py
+└── reporte.py</code></pre>
+<pre><code># en limpieza.py
+def normalizar_texto(valor):
+    return valor.strip().lower()
+
+# en reporte.py
+from limpieza import normalizar_texto
+print(normalizar_texto("  VENTAS  "))   # "ventas"</code></pre>
+<p>Separar el código en módulos por responsabilidad (limpieza, métricas, reporte) es la base de todo proyecto de datos mantenible. Más adelante vas a armar tus propios paquetes con funciones de análisis.</p>
+
+<h2>La guardia __name__</h2>
+<p>Todo módulo tiene la variable mágica <code>__name__</code>: vale <code>"__main__"</code> cuando se ejecuta directo, y el nombre del módulo cuando se importa. Eso permite tener código de demostración que solo corre si ejecutás el archivo:</p>
+<pre><code># modulo_practica.py
+def doble(x):
+    return x * 2
+
+if __name__ == "__main__":
+    print(doble(21))   # solo corre al ejecutar este archivo</code></pre>
+<p>Si importás este módulo desde otro archivo, <code>doble()</code> queda disponible pero el <code>print</code> no se ejecuta. Es la práctica estándar para que los módulos sean reutilizables sin efectos secundarios al importarlos.</p>
+
+<h2>Manejo de errores: try / except</h2>
+<p>Cuando un bloque puede fallar (leer un archivo, convertir un valor, llamar a una API), lo protegés con <code>try/except</code>. Capturar excepciones específicas es la clave:</p>
+<pre><code>valores = ["123", "abc", "45.5"]
+
+for v in valores:
+    try:
+        numero = float(v)
+        print(f"{v} → {numero}")
+    except ValueError:
+        print(f"{v} → no es numérico, se ignora")
+
+# 123 → 123.0
+# abc → no es numérico, se ignora
+# 45.5 → 45.5</code></pre>
+<p>Capturar <code>ValueError</code> específico, y no un <code>except</code> pelado, hace que el manejo sea intencional. Un <code>except:</code> general esconde errores reales (como un <code>NameError</code>) y te hace perder horas de debug.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Nunca escribas un <code>except Exception</code> (o peor, <code>except:</code>) sin más. El programa sigue, pero todo error de programación queda silenciado: el modelo corre con datos basura, el reporte dice "éxito" y nadie se entera. Si lo usás, por lo menos registrá el error con <code>except Exception as e: print(f"error: {e}")</code>.
+</div>
+
+<h2>Excepciones comunes en datos</h2>
+<p>Hay cinco errores que vas a ver una y otra vez. Reconocerlos por nombre es la mitad del trabajo:</p>
+<table>
+<thead>
+<tr><th>Excepción</th><th>Significa</th><th>Escenario típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ValueError</code></td><td>Valor inválido para la conversión</td><td><code>float("abc")</code></td></tr>
+<tr><td><code>KeyError</code></td><td>La clave no existe en el dict</td><td><code>cliente["email"]</code> sin esa clave</td></tr>
+<tr><td><code>IndexError</code></td><td>Índice fuera de rango</td><td><code>lista[10]</code> con 5 elementos</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>No encontró el archivo</td><td><code>open("datos.csv")</code> con ruta mala</td></tr>
+<tr><td><code>ZeroDivisionError</code></td><td>Dividió por cero</td><td>Promedio de una lista vacía</td></tr>
+</tbody>
+</table>
+<p>El <code>KeyError</code> merece un truco: cuando leés configuraciones o respuestas de API, usá <code>dict.get()</code> con valor por defecto para no depender de que la clave exista.</p>
+
+<h2>else y finally</h2>
+<p><code>try/except</code> acepta dos bloques más: <code>else</code> corre si no hubo error, y <code>finally</code> corre siempre, haya o no error. Sirven para limpiar recursos y cerrar archivos:</p>
+<pre><code>archivo = None
+try:
+    archivo = open("ventas.csv", encoding="utf-8")
+    contenido = archivo.read()
+except FileNotFoundError:
+    print("No existe el archivo. Verificá la ruta.")
+else:
+    print(f"Leídos {len(contenido)} caracteres")
+finally:
+    if archivo:
+        archivo.close()</code></pre>
+<p>En la práctica, con archivos se usa mejor el contexto <code>with open(...)</code>, que cierra solo. Pero <code>finally</code> sigue siendo la herramienta correcta para "pase lo que pase, tengo que liberar esto" en conexiones a bases de datos o archivos.</p>
+
+<h2>Leer un traceback</h2>
+<p>Un traceback se lee de abajo hacia arriba: la última línea dice la excepción y su mensaje; el bloque superior muestra el archivo y la línea exacta que la lanzó:</p>
+<pre><code>datos = {"clientes": ["ana", "luis"]}
+
+try:
+    region = datos["region"]
+except KeyError as e:
+    print(f"Clave faltante: {e}")
+    region = "desconocida"
+
+print(region)   # desconocida</code></pre>
+<p>La variable <code>e</code> captura la excepción y podés imprimirla. Al leer un traceback ajeno: buscá la línea del error real (no el inicio de la cadena de llamadas) y preguntate qué tipo de dato esperaba esa operación.</p>
+
+<h2>Lanzar tus propias excepciones: raise</h2>
+<p>Cuando tu función detecta una condición inválida, podés crearla vos mismo con <code>raise</code>. Es la forma de validar entradas antes de seguir:</p>
+<pre><code>def calcular_roi(inversion, ganancia):
+    if inversion &lt;= 0:
+        raise ValueError("La inversión debe ser mayor a cero")
+    return ganancia / inversion
+
+print(calcular_roi(1000, 200))      # 0.2
+try:
+    calcular_roi(0, 200)
+except ValueError as e:
+    print(f"Validación atrapada: {e}")</code></pre>
+<p>Validar con <code>raise</code> hace que el error aparezca en el punto correcto, con un mensaje útil, en vez de dar un resultado sin sentido 30 líneas más abajo.</p>
+
+<h3>Encadenar errores: raise ... from</h3>
+<p>Cuando atrapás un error y lanzás otro más descriptivo para quien llama, el <code>from</code> conserva el traceback original para el debugging:</p>
+<pre><code>def convertir_monto(valor):
+    try:
+        return float(valor)
+    except ValueError as error_original:
+        raise ValueError(f"El valor '{valor}' no es numérico") from error_original
+
+try:
+    convertir_monto("abc")
+except ValueError as e:
+    print(e)   # El valor 'abc' no es numérico</code></pre>
+<p>El mensaje nuevo es el que ve el usuario final, pero el traceback completo (el original) queda disponible para quien debugea. Encadenar errores le da contexto a los errores sin perder la causa raíz.</p>
+
+<h2>Ejemplo completo: cargar un archivo que puede no existir</h2>
+<p>Flujo de producción: cargar un CSV de configuración, tolerar la ausencia del archivo, y si hay un valor corrupto, marcarlo y seguir:</p>
+<pre><code>import os
+
+def cargar_config(ruta):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            lineas = [l.strip() for l in f if l.strip()]
+        config = {}
+        for linea in lineas:
+            clave, valor = linea.split("=")
+            config[clave] = valor
+        return config
+    except FileNotFoundError:
+        print(f"Sin archivo en {ruta}, uso valores por defecto")
+        return {"umbral": "1000"}
+    except ValueError as e:
+        print(f"Formato inválido: {e}")
+        raise
+
+config = cargar_config("settings.txt")
+print(config.get("umbral"))   # 1000 (o el valor del archivo)</code></pre>
+<p>El archivo se abre con contexto (<code>with</code>), se ignoran líneas vacías y el <code>FileNotFoundError</code> tiene una salida controlada con valores por defecto. Un módulo así se reutiliza en cualquier pipeline.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>El manejo de errores y la modularización definen el carácter de un pipeline en producción:</p>
+<ul>
+<li><strong>En jobs programados</strong>: un pipeline diario que muere por un CSV que un día llegó vacío se vuelve un ticket a las 3 AM. Con <code>try/except</code> bien ubicado, el job avisa y sigue.</li>
+<li><strong>En integraciones</strong>: llamar a una API externa puede fallar por red, por formato o por límites. Cada caso se captura por separado y se decide si reintentar o abortar.</li>
+<li><strong>En validación</strong>: las funciones de negocio validan sus entradas con <code>raise ValueError</code> con mensajes claros, para que el error llegue con contexto a quien lo revisa.</li>
+<li><strong>En el repo</strong>: el código se divide en módulos (<code>limpieza.py</code>, <code>metricas.py</code>) que cada persona del equipo usa como librería interna.</li>
+</ul>
+<p>Un analista que domina esto es el que nadie llama de madrugada: sus scripts se caen con gracia, avisan qué pasó y dejan los datos en un estado seguro para el día siguiente.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un archivo <code>utilidades.py</code> con una función <code>porcentaje(parte, total)</code> y usala desde otro archivo con <code>from utilidades import</code>.</li>
+<li>Convertí <code>["1", "x", "3"]</code> a floats con un <code>try/except ValueError</code> que imprima cuál falló.</li>
+<li>Capturá un <code>KeyError</code> al leer un dict sin una clave y resolvelo con <code>get</code> y valor por defecto.</li>
+<li>Escribí una función que levante <code>ValueError</code> si su argumento es negativo y probala dentro de un <code>try/except</code>.</li>
+<li>Poné el código de prueba de un módulo dentro de <code>if __name__ == "__main__":</code> y verificá que no corre al importarlo.</li>
+</ol>
+<p>Si completaste los 5 pasos, organizás código en módulos y escribís programas que sobreviven a los datos feos con diagnóstico claro.</p>
+<p class="lesson-end">Importar es cómo se arma el rompecabezas; manejar errores es cómo el rompecabezas no se rompe cuando llega una pieza que no esperabas. Con esto, ya tenés Python sólido para entrar a NumPy.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

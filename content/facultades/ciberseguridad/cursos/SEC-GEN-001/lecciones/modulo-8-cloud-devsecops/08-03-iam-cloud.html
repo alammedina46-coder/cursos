@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAM en la nube - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>IAM en la nube</h1>
+<p class="lead">La identidad y el acceso (IAM) es el control más importante de toda la nube: decide quién puede entrar a tu cuenta y qué puede hacer cada identidad con cada recurso. Un error de IAM no es una vulnerabilidad local: es una llave maestra para el atacante. Esta lección te enseña los conceptos comunes de IAM en AWS, Azure y GCP, el principio de mínimo privilegio y los patrones que separan una cuenta segura de una cuenta comprometible.</p>
+
+<blockquote>
+En la nube no hay perímetro: hay identidad. El atacante que consigue una credencial con permisos de más no necesita explotar nada más: ya es vos. Por eso IAM no es un "servicio más", es la base de toda la seguridad en la nube.
+</blockquote>
+
+<h2>Los tres conceptos que ordenan todo IAM</h2>
+<p>Todo IAM de la nube se apoya en tres piezas: la <strong>identidad</strong> (quién actúa: una persona o un servicio), el <strong>permiso</strong> (qué acción se permite sobre qué recurso) y el <strong>contexto</strong> (condiciones como desde dónde o a qué hora). Las políticas son las declaraciones que unen estas piezas, y aunque la sintaxis cambia entre proveedores, la lógica es la misma.</p>
+<table>
+<thead>
+<tr><th>Pieza</th><th>AWS</th><th>Azure</th><th>GCP</th></tr>
+</thead>
+<tbody>
+<tr><td>Identidad de persona</td><td>Usuario IAM</td><td>Entra ID user</td><td>Cuenta Google / identidad</td></tr>
+<tr><td>Identidad de servicio</td><td>Rol IAM / Instance Profile</td><td>Managed Identity</td><td>Service Account</td></tr>
+<tr><td>Permiso</td><td>Policy JSON</td><td>Role Definition</td><td>IAM Role / Custom role</td></tr>
+<tr><td>Asignación</td><td>Attach policy al rol</td><td>Role assignment al scope</td><td>Bind role al miembro</td></tr>
+<tr><td>Acceso a máquinas</td><td>SSM, keys rotadas</td><td>VM + managed identity</td><td>OS Login / keys</td></tr>
+</tbody>
+</table>
+<p>El resultado de cualquier política es una respuesta a la pregunta: ¿esta identidad, sobre este recurso, con estas condiciones, puede hacer esta acción? Si la respuesta es sí, la acción se permite; todo lo demás se deniega por defecto.</p>
+
+<h3>La cuenta raíz: el riesgo máximo</h3>
+<p>La cuenta raíz (AWS root, tenant global de Azure, super admin de GCP) concentra todos los permisos. La práctica estándar es: activarle MFA obligatorio, no usarla para el trabajo diario y guardarla para emergencias y operaciones limitadas de cuenta. El atacante que compromete la raíz no necesita escalar: ya está arriba de todo.</p>
+
+<h2>El principio de mínimo privilegio</h2>
+<p>El <strong>mínimo privilegio</strong> dice: cada identidad recibe exactamente los permisos que necesita para su función y nada más. Una aplicación que solo lee de un bucket recibe solo <code>s3:GetObject</code> sobre ese bucket; un desarrollador junior recibe permisos de su entorno, no de producción. Parece simple, pero se viola todos los días por comodidad: "más vale que funcione, pongo permisos de administrador".</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El anti-patrón "permisos de administrador para que ande" es la causa número uno de escaladas de privilegios en la nube: una sola credencial con permisos amplios comprometida entrega toda la cuenta. La corrección es estructural: el administrador se otorga por tiempo limitado y bajo demanda (JIT), el resto de las identidades tiene permisos mínimos, y las políticas se revisan con herramientas que detectan permisos excesivos y no usados.
+</div>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Compartir la cuenta o una access key entre varias personas es el fin de la auditoría: si algo pasa, nadie sabe quién lo hizo, y la credencial circula por chats, documentos y laptops ajenas. La corrección es identidad por persona (usuarios individuales con MFA), identidad por servicio (roles con permisos mínimos) y federación con el directorio corporativo para que entrar a la nube sea como entrar a la oficina: con tu identidad, tus permisos y tu historial. Las claves compartidas se eliminan, no se documentan.
+</div>
+<p>El mínimo privilegio no se logra de una vez: es un proceso. Se empieza estricto, se observa qué permisos se necesitan de verdad (los logs de denegación lo cuentan) y se ajusta. La herramienta <strong>Access Analyzer</strong> de AWS y las equivalentes de Azure y GCP detectan recursos expuestos y permisos sin uso.</p>
+
+<h2>MFA, roles y credenciales temporales</h2>
+<p>Las personas se autentican con contraseña más <strong>MFA</strong> (multi-factor), obligatorio para toda identidad con poder real. Los servicios, en cambio, no tienen "contraseña": usan <strong>roles</strong> que el servicio asume y que le entregan credenciales temporales que expiran solas. Ese patrón elimina el problema de las claves estáticas que quedan en archivos: no hay clave permanente que robar.</p>
+<table>
+<thead>
+<tr><th>Escenario</th><th>Patrón correcto</th><th>Patrón erróneo</th></tr>
+</thead>
+<tbody>
+<tr><td>Persona accede</td><td>Usuario + MFA, sesión con expiración</td><td>Usuario sin MFA y con permisos amplios</td></tr>
+<tr><td>App en una máquina</td><td>Rol asumido con credenciales temporales</td><td>Access keys pegadas en un archivo</td></tr>
+<tr><td>Pipeline despliega</td><td>Identidad federada con permisos mínimos</td><td>Secretos de cuenta en variables del CI</td></tr>
+<tr><td>Emergencia</td><td>Acceso elevado por tiempo limitado (JIT)</td><td>Admin permanente "por si acaso"</td></tr>
+</tbody>
+</table>
+<p>El patrón de <strong>acceso justo a tiempo (JIT)</strong> es el estándar moderno para los roles poderosos: el permiso se pide, se aprueba, dura una ventana corta y se revoca solo. Reduce la superficie sin molestar al equipo: cuando necesitás el poder, lo tenés, pero no vive en tu cuenta todo el día.</p>
+
+<h3>La rotación de credenciales</h3>
+<p>Las claves de acceso estáticas que inevitablemente existen (para integraciones puntuales) se rotan con calendario: el riesgo de una clave sin rotar crece con cada día que pasa. Las herramientas de postura marcan las claves viejas, y la política de la organización define una antigüedad máxima. Una clave de hace dos años es, con casi toda seguridad, una clave filtrada en algún lado.</p>
+
+<h2>Federación y single sign-on</h2>
+<p>Crear usuarios dentro de la nube uno por uno es frágil: cuando alguien se va de la empresa, su usuario de la nube queda vivo si nadie lo borra. La solución profesional es la <strong>federación</strong>: la identidad vive en el directorio corporativo (Entra ID, Okta, LDAP) y la nube confía en él mediante SSO (SAML u OIDC). Entrar a la nube se vuelve "entrar como en el trabajo", y cuando la persona se va, se va de todos lados a la vez.</p>
+<table>
+<thead>
+<tr><th>Modelo</th><th>Dónde vive la identidad</th><th>Riesgo</th></tr>
+</thead>
+<tbody>
+<tr><td>Usuarios nativos en la nube</td><td>En cada cuenta/proveedor</td><td>Usuarios huérfanos cuando alguien se va</td></tr>
+<tr><td>Federación con SSO</td><td>En el directorio corporativo</td><td>Dependencia de la disponibilidad del IdP</td></tr>
+<tr><td>Máquinas y servicios</td><td>Roles y cuentas de servicio</td><td>Permisos mal mínimos o sin rotar</td></tr>
+</tbody>
+</table>
+<p>La federación no elimina el IAM de la nube: lo complementa. La persona se autentica en el directorio, pero los permisos dentro de la nube se asignan con roles y políticas, siempre por el principio de mínimo privilegio. El directorio responde "¿quién sos?", y el IAM de la nube responde "¿qué podés hacer acá?".</p>
+
+<h3>El identity provider como nuevo punto único</h3>
+<p>Si todo el acceso pasa por el directorio corporativo, el IdP se convierte en el objetivo más valioso: comprometerlo es comprometer todas las aplicaciones conectadas. Por eso el IdP recibe el mismo tratamiento que la cuenta raíz: MFA obligatorio, monitoreo de inicios de sesión anómalos y sesiones de corta duración. La federación centraliza el acceso y también centraliza el riesgo, así que se protege en consecuencia.</p>
+<p>El monitoreo del IdP es parte del SOC moderno: alertas por inicios de sesión desde ubicaciones nuevas, por factor fallado en cadena o por tokens de una sola aplicación en racha. La combinación de MFA, condiciones de acceso y revisión de actividad es lo que convierte al directorio en una frontera real y no en una puerta decorada.</p>
+
+<h2>Ejemplo completo: una política de mínimo privilegio en AWS</h2>
+<p>Una política JSON de AWS que permite solo leer objetos de un bucket específico y nada más. Este es el tipo de documento que se versiona con la infraestructura y se revisa en pull requests, no algo que se pega en la consola sin pensar.</p>
+<pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": [
+        "arn:aws:s3:::reportes-produccion",
+        "arn:aws:s3:::reportes-produccion/*"
+      ]
+    }
+  ]
+}
+
+# AWS: crear el rol y asignarlo a una máquina
+aws iam create-role --role-name app-reportes --assume-role-policy-document file://trust.json
+aws iam attach-role-policy --role-name app-reportes --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess</code></pre>
+<p>La política limita la acción a dos operaciones de lectura y a un solo bucket: si la máquina queda comprometida, el atacante puede leer reportes, pero no borrar, no escribir en otros buckets y no tocar otros servicios. El comando de la CLI muestra el patrón de crear un rol y asignarle una política gestionada, y el documento <code>trust.json</code> define quién puede asumir ese rol.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+La forma de detectar permisos de más es mirar los logs de denegación: cada acción que una identidad intentó y no pudo por falta de permiso queda registrada. Los reportes de "permisos no usados" que generan AWS y Azure usan esa información para sugerir recortes. Es el ciclo del mínimo privilegio: observar, recortar, repetir.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se empieza por el inventario de identidades</strong>: saber cuántos usuarios, roles y cuentas de servicio existen, cuáles están en uso y cuáles quedaron huérfanos.</li>
+<li><strong>Se exige MFA y federación</strong>: el acceso se integra al directorio corporativo (SSO), con MFA obligatorio y sesiones de vida corta.</li>
+<li><strong>Se aplica mínimo privilegio con JIT</strong>: los permisos amplios se otorgan por tiempo limitado y se registran, y el resto de las identidades vive con permisos mínimos.</li>
+<li><strong>Se automatiza la detección de abuso</strong>: permisos no usados, roles sin rotación de claves y accesos inusuales se monitorean con las herramientas de postura del proveedor.</li>
+<li><strong>Se revisan las políticas en el pipeline</strong>: cualquier cambio de IAM pasa por revisión y queda versionado con la infraestructura como código, no se toca a mano en la consola.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En tu cuenta de prueba de AWS, creá un usuario IAM con permisos mínimos (solo S3 ReadOnly) y verificá con la CLI que no puede crear ni borrar recursos.</li>
+<li>Activale MFA a ese usuario y simulá el ingreso con y sin el segundo factor, anotando la diferencia.</li>
+<li>Creá un rol que una máquina pueda asumir y probá que el acceso se hace con credenciales temporales y no con una clave pegada.</li>
+<li>Usá Access Analyzer (o el equivalente de tu proveedor) y anotá qué expone detecta en tu cuenta.</li>
+<li>Escribí un párrafo explicando por qué un usuario con permisos de administrador permanente es un riesgo, aunque "todos en el equipo confían en él".</li>
+</ol>
+<p>Si completaste los 5 pasos, ya manejás los conceptos de IAM con la herramienta real y entendés el patrón de identidad que esperan los equipos de seguridad de la nube.</p>
+<p class="lesson-end">Siguiente lección: DevSecOps y CI/CD seguro.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

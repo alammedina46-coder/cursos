@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciclo de vida de una petición - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos del backend</span>
+</header>
+<main class="lesson-content">
+<h1>Ciclo de vida de una petición</h1>
+<p class="lead">Cuando el usuario hace clic en "Iniciar sesión", ocurren decenas de cosas en milisegundos. Entender ese viaje completo —desde el navegador hasta tu base de datos y de vuelta— es lo que separa a quien "arma endpoints" de quien entiende el backend.</p>
+
+<h2>El recorrido completo: de un vistazo</h2>
+<pre><code>  [Usuario] hace clic
+       │
+       ▼
+[Navegador]  → resuelve DNS → abre TCP → envía HTTP
+       │
+       ▼
+[Servidor web / Load balancer]
+       │
+       ▼
+[Framework] → enrutador → middlewares → controlador
+       │
+       ▼
+[Capa de servicios] → [Base de datos] → se forma la respuesta
+       │
+       ▼
+  [Respuesta HTTP] sube por el mismo camino → el navegador pinta el resultado
+</code></pre>
+
+<p>Vamos a recorrer cada etapa con detalle.</p>
+
+<h2>Etapa 1: el cliente decide llamar</h2>
+<p>Todo empieza en el cliente (el navegador, la app, o un script). Para hacer una petición necesita una <strong>URL</strong>. La URL tiene partes que conviene leer:</p>
+
+<pre><code>https://api.miapp.com:443/v1/usuarios/42?incluir=pedidos
+└─────┘ └──────────┘ └─┘ └──────────┘ └──────┘
+esquema   dominio      puerto   ruta        query
+</code></pre>
+
+<ul>
+<li><strong>Esquema:</strong> <code>https</code> — el canal cifrado.</li>
+<li><strong>Dominio:</strong> <code>api.miapp.com</code> — el nombre "humano" del servidor.</li>
+<li><strong>Puerto:</strong> <code>443</code> — HTTPS por defecto; <code>80</code> para HTTP.</li>
+<li><strong>Ruta:</strong> <code>/v1/usuarios/42</code> — el recurso que se pide.</li>
+<li><strong>Query:</strong> <code>?incluir=pedidos</code> — opciones extra.</li>
+</ul>
+
+<h2>Etapa 2: DNS — traducir el nombre a una dirección</h2>
+<p>Las máquinas no se hablan por nombres; se hablan por <strong>direcciones IP</strong>. La resolución DNS convierte <code>api.miapp.com</code> en algo como <code>104.18.2.123</code>. Ese nombre vive en un sistema de "directorios telefónicos" distribuido, y el resultado se guarda en caché local para no preguntar siempre.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Los problemas de DNS son clásicos: "a mí no me carga, pero en mi teléfono sí". Por eso las herramientas de diagnóstico empiezan siempre por <code>nslookup api.miapp.com</code> o <code>ping api.miapp.com</code>.</div>
+
+<h2>Etapa 3: TCP — establecer el canal</h2>
+<p>HTTP viaja sobre TCP, un protocolo confiable que garantiza que los datos lleguen completos y en orden. Antes de enviar cualquier cosa, cliente y servidor hacen el famoso <strong>three-way handshake</strong>:</p>
+
+<pre><code>Cliente                     Servidor
+   │── SYN ──────────────────▶│  "¿estás ahí?"
+   │◀──────────── SYN-ACK ────│  "sí, ¿y tú?"
+   │── ACK ──────────────────▶│  "listo, hablamos"
+</code></pre>
+
+<p>Con HTTPS, además, se negocia el cifrado (TLS): se intercambian certificados y llaves antes de que fluya la primera letra de tu petición. Ese es el "candado" del navegador.</p>
+
+<h2>Etapa 4: se envía la petición HTTP</h2>
+<p>El cliente arma la petición y la manda. En el camino puede encontrarse con:</p>
+<ul>
+<li><strong>CDN:</strong> si el contenido es estático, puede servirse desde un servidor cercano sin tocar tu API.</li>
+<li><strong>Load balancer:</strong> si hay varios servidores, reparte la carga.</li>
+<li><strong>Proxy reverso / API Gateway:</strong> puede encargarse de TLS, autenticación básica, rate limiting y enrutado hacia el servidor correcto.</li>
+</ul>
+<p>Para esta lección, digamos que la petición llega directo al proceso de tu API.</p>
+
+<h2>Etapa 5: el servidor y el framework</h2>
+<p>Tu servidor (el proceso Node.js, Python, etc.) está <strong>escuchando en un puerto</strong>. En el momento en que llega la petición, la entrega al framework:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  // aquí comienza el trabajo de tu aplicación
+  res.end("Hola");
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("Escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>El framework no es magia: es código que desarma la petición cruda y te la presenta como un objeto (en Node, <code>req</code>) con propiedades como <code>req.method</code>, <code>req.url</code> y <code>req.headers</code>.</p>
+
+<h2>Etapa 6: el enrutador</h2>
+<p>El enrutador compara <code>req.method</code> + <code>req.url</code> con las rutas que definiste y decide <strong>qué función debe atenderla</strong>.</p>
+
+<pre><code>// Esto, en Express:
+app.post("/login", controladorDeLogin);
+
+// Se traduce en: si el método es POST y la ruta es /login,
+// llama a la función controladorDeLogin(req, res)
+</code></pre>
+
+<p>Si no encuentra coincidencia, el enrutador responde un <code>404 Not Found</code>.</p>
+
+<h2>Etapa 7: los middlewares</h2>
+<p>Antes de llegar al controlador, la petición pasa por una cadena de <strong>middlewares</strong>: funciones que la observan, la modifican o la rechazan. Ejemplos típicos en orden:</p>
+
+<pre><code>app.use(express.json());      // 1. parsear el cuerpo JSON
+app.use(logger);              // 2. registrar la petición en logs
+app.use(autenticar);          // 3. validar el token
+app.post("/login", login);    // 4. recién aquí el controlador
+</code></pre>
+
+<p>Cada middleware decide: continuar con el siguiente, responder él mismo (por ejemplo, un 401 si el token es inválido) o lanzar un error.</p>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> El <strong>orden</strong> de los middlewares importa. Si pones el middleware de autenticación después de la ruta <code>/login</code>, esa ruta no quedará protegida. Y si el parser de JSON va después de una ruta que lee el cuerpo, esa ruta verá <code>undefined</code>.</div>
+
+<h2>Etapa 8: el controlador</h2>
+<p>El controlador es la función que "recibe" la petición lista para usar. Su trabajo: extraer los datos (parámetros, query, cuerpo), llamar a la capa que hace el trabajo real y armar la respuesta.</p>
+
+<pre><code>async function controladorDeLogin(req, res) {
+  const { email, password } = req.body;   // datos del cliente
+
+  const usuario = await servicioDeLogin(email, password); // trabajo real
+
+  res.json({ token: usuario.token });     // arma la respuesta
+}
+</code></pre>
+
+<p>Nota importante: el controlador es <strong>delgado</strong>. La lógica pesada vive en la capa de servicios (lo veremos en profundidad en el Módulo 2).</p>
+
+<h2>Etapa 9: la capa de servicios y la base de datos</h2>
+<p>La capa de servicios ejecuta la <strong>lógica de negocio</strong>. En un login:</p>
+<ol>
+<li>Busca al usuario por email en la base de datos.</li>
+<li>Verifica que la contraseña cifrada coincida.</li>
+<li>Genera un token de sesión.</li>
+<li>Devuelve el resultado al controlador.</li>
+</ol>
+
+<pre><code>// Ejemplo conceptual (Node + una base de datos)
+async function servicioDeLogin(email, password) {
+  const usuario = await db.usuarios.buscarPorEmail(email);
+  if (!usuario) throw new Error("credenciales_invalidas");
+
+  const coincide = await verificarPassword(password, usuario.hash);
+  if (!coincide) throw new Error("credenciales_invalidas");
+
+  return { token: generarToken(usuario.id) };
+}
+</code></pre>
+
+<p>La base de datos es normalmente el <strong>cuello de botella</strong> del sistema: es la etapa más lenta del viaje. Cada milisegundo ahorrado en consultas SQL se siente en toda la app.</p>
+
+<h2>Etapa 10: se forma y se envía la respuesta</h2>
+<p>Con el resultado, el servidor arma la respuesta: código de estado, cabeceras y cuerpo JSON, y la envía de vuelta por el mismo camino. El cliente la recibe, la procesa y actualiza la pantalla.</p>
+
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"token":"eyJhbGciOiJIUzI1NiJ9..."}
+</code></pre>
+
+<h2>Un ejemplo completo: login paso a paso</h2>
+<p>Recorrido completo de <code>POST /login</code>:</p>
+<ol>
+<li>El usuario escribe email y contraseña y hace clic.</li>
+<li>El navegador resuelve el dominio por DNS (si no está en caché).</li>
+<li>Negocia TCP y TLS con el servidor.</li>
+<li>Envía la petición: <code>POST /login</code> con <code>Content-Type: application/json</code> y el cuerpo con las credenciales.</li>
+<li>El load balancer recibe y reenvía a un servidor disponible.</li>
+<li>El framework entrega la petición a Express, que la pasa por <code>express.json()</code> para leer el cuerpo.</li>
+<li>Un middleware de rate limiting verifica que el usuario no haya intentado muchas veces.</li>
+<li>El enrutador encuentra la ruta y llama al controlador de login.</li>
+<li>El controlador extrae <code>email</code> y <code>password</code> y llama al servicio.</li>
+<li>El servicio consulta la base de datos, verifica la contraseña cifrada y genera el token.</li>
+<li>El controlador responde <code>200 OK</code> con el token en JSON.</li>
+<li>El navegador recibe la respuesta, guarda el token y muestra "Bienvenida, Ana".</li>
+</ol>
+
+<h2>Latencia y medición</h2>
+<p>El tiempo total de ese viaje es la <strong>latencia</strong>. Se mide típicamente con estas métricas:</p>
+<ul>
+<li><strong>Tiempo de respuesta total:</strong> desde que se envía la petición hasta que llega la respuesta completa.</li>
+<li><strong>p50 / p95 / p99:</strong> el percentil. p95 = "el 95% de las peticiones responden en X milisegundos". El p99 importa más que el promedio: un promedio bajo puede esconder picos lentos.</li>
+<li><strong>RPS (requests per second):</strong> cuántas peticiones procesa el servidor por segundo.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Medir con <code>curl</code> te da el tiempo total, pero no distingue etapas. Para eso se usan herramientas como el profiler del framework, tracing distribuido (OpenTelemetry) y logs con tiempos por capa. En proyectos pequeños, un buen log de cada petición ya es oro.</div>
+
+<h2>Errores comunes en el flujo</h2>
+<ul>
+<li><strong>El controlador con toda la lógica:</strong> consultas SQL, validaciones y formateo de respuesta todo junto. Imposible de probar y de mantener.</li>
+<li><strong>Olvidar el orden de middlewares:</strong> rutas que quedan sin protección o cuerpos sin parsear.</li>
+<li><strong>Bloquear el proceso con operaciones lentas:</strong> en Node, una tarea síncrona pesada (como un hash de contraseña sin async) detiene <em>todas</em> las demás peticiones.</li>
+<li><strong>Hacer N consultas en vez de una:</strong> el clásico problema N+1 que multiplica la latencia de la base de datos.</li>
+<li><strong>No cerrar las respuestas:</strong> un <code>res.end()</code> olvidado deja al cliente esperando hasta el timeout.</li>
+<li><strong>Ignorar la capa de red:</strong> una "API lenta" que en realidad es DNS lento, una VPN, o un servidor en otra región.</li>
+</ul>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Cualquier excepción no capturada en esta cadena puede dejar la petición colgada o responder un 500 genérico. En un trabajo real, el framework configura un <em>middleware de errores</em> final que captura todo lo que se escape y responde con un JSON de error correcto. Lo implementaremos en el Módulo 2.</div>
+
+<h2>Mini ejercicio</h2>
+<p>Vamos a hacer un "viaje de la petición" a mano, con una app que ya conoces.</p>
+<ol>
+<li>Elige una acción de una app (por ejemplo, "buscar vuelos" o "publicar una foto").</li>
+<li>Escribe la URL completa de la petición que haría el cliente, con esquema, dominio, puerto, ruta y query params.</li>
+<li>Describe qué pasos de red ocurren ANTES de que el servidor procese la petición (DNS, TCP, TLS).</li>
+<li>Enumera los middlewares que crees que la petición debería atravesar antes de llegar al controlador, en orden.</li>
+<li>Describe qué hace el controlador, qué hace la capa de servicios y qué consulta hace la base de datos para responder.</li>
+<li>Si esa petición tardara 800 ms, propón 3 hipótesis de dónde se estaría gastando el tiempo y cómo las verificarías.</li>
+</ol>
+<p>Cuando completes el ejercicio, tendrás la costumbre mental de "seguir la petición", la habilidad más útil para depurar cualquier backend.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+{
+  "id": "SEC-GEN-003",
+  "slug": "sec-gen-003",
+  "titulo": "Linux para seguridad",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Linux desde perspectiva de seguridad, permisos de archivos, usuarios y grupos, SSH, cortafuegos (iptables, nftables), servicios, hardening básico de Linux, auditoría de logs.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de linux para seguridad"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de linux para seguridad en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Linux y seguridad",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a Linux",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Distribuciones para seguridad",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Permisos y usuarios",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Usuarios y grupos",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Permisos de archivos",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Sudo y privilegios",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "SSH",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Configuración SSH",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Claves SSH",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Hardening de SSH",
+          "archivo": "L010.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L011.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Cortafuegos (iptables, nftables)",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "iptables básico",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "nftables",
+          "archivo": "L013.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Reglas de firewall",
+          "archivo": "L014.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L015.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Servicios y hardening",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Servicios innecesarios",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Hardening básico",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L018.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Auditoría de logs",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Logs del sistema",
+          "archivo": "L019.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Auditoría con auditd",
+          "archivo": "L020.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Hardening de un servidor Linux",
+          "archivo": "L021.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-003/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 21,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

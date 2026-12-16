@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIEM: correlación de eventos - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 5 · Blue team y SOC</span>
+</header>
+<main class="lesson-content">
+<h1>SIEM: correlación de eventos</h1>
+<p class="lead">Un SIEM (Security Information and Event Management) es el cerebro del SOC: recolecta logs de toda la organización, los normaliza y los correlaciona para encontrar patrones que un evento solo no mostraría. En esta lección vas a aprender cómo funciona por dentro y cómo escribir búsquedas que sirvan para investigar de verdad.</p>
+<blockquote>Un evento aislado casi nunca significa nada. La correlación es lo que convierte millones de logs en una alerta accionable: "10 logins fallidos + 1 login exitoso desde la misma IP = posible fuerza bruta exitosa".</blockquote>
+
+<h2>Qué hace un SIEM</h2>
+<p>El SIEM hace cuatro cosas centrales: recibe eventos de múltiples fuentes, los normaliza a un formato común, los almacena para búsqueda histórica y aplica reglas de correlación para generar alertas. Las fuentes típicas son Sysmon, firewalls, proxies, servidores de aplicación, Active Directory y cloud.</p>
+<p>La normalización es clave: un login fallido llega como EventCode 4625 en Windows, pero como "Failed password" en el log de ssh de Linux. El SIEM mapea ambos al mismo campo, por ejemplo <code>dest_user</code>, para que puedas buscar igual sin importar la fuente.</p>
+<p>También hay una función operativa que se subestima: la retención. El SIEM es la memoria de la organización, y si la retención es corta, un incidente de hace dos meses ya no se puede investigar. Decidir cuánto guardar, qué guardar en caliente y qué archivar en frío es parte del diseño del sistema y del presupuesto.</p>
+
+<h3>Componentes de un stack SIEM</h3>
+<table>
+<thead>
+<tr><th>Componente</th><th>Función</th><th>Ejemplo real</th></tr>
+</thead>
+<tbody>
+<tr><td>Forwarder / Agent</td><td>Envía logs desde cada host</td><td>Universal Forwarder de Splunk, Beats de Elastic</td></tr>
+<tr><td>Recolector</td><td>Recibe y normaliza eventos</td><td>Logstash, Indexer de Splunk</td></tr>
+<tr><td>Motor de búsqueda</td><td>Consulta el historial almacenado</td><td>SPL en Splunk, Query DSL en Elastic</td></tr>
+<tr><td>Motor de correlación</td><td>Detecta patrones y dispara alertas</td><td>Saved Searches, EQL, ElastAlert</td></tr>
+<tr><td>Dashboard y ticketing</td><td>Visualiza y genera tickets</td><td>Kibana, Phantom, TheHive</td></tr>
+</tbody>
+</table>
+<p>Estos componentes se pueden comprar como producto cerrado (Splunk, QRadar) o armarse como stack open source (Elasticsearch + Logstash/Kibana, Wazuh). Las dos rutas son válidas en el mercado, y saber las dos te da flexibilidad laboral.</p>
+
+<h2>Correlación: de eventos a alertas</h2>
+<p>La correlación combina eventos separados en el tiempo o el espacio. Hay varias estrategias, y un buen SOC las mezcla:</p>
+<ul>
+<li><strong>Umbrales</strong>: más de N eventos en un rango de tiempo (fuerza bruta).</li>
+<li><strong>Secuencias</strong>: evento A seguido de evento B (crear cuenta + usarla para acceder).</li>
+<li><strong>Enriquecimiento</strong>: cruzar con listas de IPs maliciosas o geolocalización.</li>
+<li><strong>Análisis de comportamiento</strong>: desviarse de la línea base del usuario o del host.</li>
+</ul>
+<p>La clave está en el diseño de la regla: un umbral demasiado bajo genera ruido, y uno demasiado alto deja pasar el ataque. Por eso las reglas se ajustan con datos reales y se revisan periódicamente, en un proceso que nunca termina mientras exista el SOC.</p>
+
+<h3>Enriquecimiento de eventos</h3>
+<p>Un evento sin contexto es un número. El enriquecimiento agrega valor: geolocalizar una IP, saber si está en una lista de reputación, mapear el usuario a su departamento o marcar la hora local del destino. El enriquecimiento transforma "la IP 203.0.113.7 hizo login" en "una IP extranjera, en lista de phishing, accedió desde la cuenta del área de pagos a las 3 AM".</p>
+<p>El enriquecimiento se hace en dos momentos: al ingreso (cuando el log se normaliza) o al momento de la alerta (cuando el motor lo necesita). Hacerlo al ingreso acelera las búsquedas, pero encarece el almacenamiento; hacerlo al alertar ahorra espacio pero suma latencia. La decisión depende del volumen y del presupuesto.</p>
+
+<h3>Reglas de correlación: umbral y secuencia</h3>
+<p>Las reglas de umbral cuentan eventos en una ventana de tiempo: "5 logins fallidos en 10 minutos desde la misma IP". Las de secuencia encadenan eventos con un orden: "se creó una cuenta Y después esa cuenta inició sesión". Cada estilo detecta cosas distintas, y las alertas más fuertes combinan los dos.</p>
+<p>La ventaja de la secuencia es que elimina el ruido: no te alerta por cualquier login fallido, sino solo cuando la historia completa coincide. La desventaja es que necesita más datos de contexto y es más difícil de escribir y de explicar. Por eso las reglas nuevas de secuencia se documentan con un ejemplo real de lo que detectan.</p>
+
+<h3>Retención y archivado</h3>
+<p>El SIEM almacena la data en capas: los logs recientes en almacenamiento rápido (caliente) y los viejos en archivo frío, más barato. Definir la política de retención es una decisión de negocio: cuánto tiempo necesitás mirar atrás, cuánto cuesta guardarlo y qué exige la regulación. Sin esa política, el SIEM guarda de más y encarece, o guarda de menos y te deja ciego.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para practicar correlación sin pagar licencias, montá ELK (Elasticsearch + Logstash + Kibana) en Docker con tu lab local. Generá logs con una VM de prueba y escribí tus primeras búsquedas en Kibana con Query DSL.
+</div>
+
+<h2>Búsquedas SIEM que vas a usar todos los días</h2>
+<p>En Splunk el lenguaje es SPL (Search Processing Language); en Elastic usás la Query DSL o KQL. Las búsquedas más comunes son: filtrar por fuente y tiempo, agrupar por campo, y detectar desvíos.</p>
+<table>
+<thead>
+<tr><th>Operación</th><th>SPL (Splunk)</th><th>KQL (Elastic)</th></tr>
+</thead>
+<tbody>
+<tr><td>Filtrar por campo</td><td>Campo=valor</td><td>Campo: valor</td></tr>
+<tr><td>Agrupar y contar</td><td>stats count by Campo</td><td>agg terms=Campo</td></tr>
+<tr><td>Ventana temporal</td><td>earliest=-24h</td><td>range @timestamp &gt;= now-24h</td></tr>
+<tr><td>Ordenar</td><td>sort - count</td><td>order by _count desc</td></tr>
+</tbody>
+</table>
+<pre><code>index=windows sourcetype=WinEventLog:Security EventCode=4625
+| timechart span=1h count by Account</code></pre>
+<pre><code>index=proxy src_ip=10.0.0.0/8
+| stats count by url
+| sort - count
+| head 20</code></pre>
+<p>La regla de oro: siempre acotá el índice, el tiempo y los campos. Buscar <code>index=*</code> sobre toda la data es lento, caro y difícil de interpretar.</p>
+<p>También vas a reutilizar un puñado de patrones: buscar un mismo campo en varias fuentes, agrupar por usuario para ver su historia completa, y comparar el comportamiento de un host con el del resto. Dominar esos tres patrones cubre la mayoría de los casos del día a día, y de ahí en más cada búsqueda nueva se arma con piezas conocidas.</p>
+
+<h3>Cómo piensa una búsqueda de investigación</h3>
+<p>Una búsqueda de investigación arranca con una pregunta, no con un comando. "¿Qué pasó con esta cuenta el martes a la madrugada?" se traduce en: filtrar por cuenta y rango de horas, listar los eventos cronológicamente y después agruparlos por tipo. Si no tenés la pregunta clara, la búsqueda te da una pared de datos.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Las búsquedas que corren en el historial completo consumen mucha CPU y pueden afectar a otros analistas. En producción se usan "saved searches" programadas y se acota el time range al necesario. Si tu búsqueda tarda demasiado, primero afiná los filtros.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Copiar y pegar una búsqueda de internet que no entendés, correrla contra producción y "confirmar" un incidente porque dio resultados. Muchas búsquedas públicas tienen filtros pensados para otro contexto y generan falsos positivos peligrosos.
+<strong class="tag">Corrección</strong>
+Leé cada campo de la búsqueda antes de correrla, adaptala a tus índices y nombres de campos, y validá los resultados contra un caso conocido. Si no podés explicar qué hace cada línea, primero investigá, no la ejecutes en producción.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Investigación de un posible compromiso de credenciales. El analista corre esta secuencia en Splunk:</p>
+<pre><code>index=windows EventCode=4625 (Account!=triage OR NOT Account=*$)
+| stats count by IpAddress
+| where count &gt;= 5
+| sort - count
+
+index=windows EventCode=4624 IpAddress=&lt;IP_SOSPECHOSA&gt;
+| stats count by dest_user, WorkstationName
+| sort - count</code></pre>
+<p>Primero agrupa los fallidos por IP, después verifica si esa misma IP logró un login exitoso. Si el segundo query devuelve filas, hay que escalar: un atacante que entró suele seguir con movimientos laterales y exfiltración, así que la investigación continúa buscando ejecución de procesos y transferencias de archivos.</p>
+<p>El siguiente paso es construir el perfil del usuario comprometido: dónde inició sesión, qué aplicaciones usó y si hubo accesos desde ubicaciones nuevas. Esa foto completa es lo que se entrega al equipo de respuesta cuando se escala el incidente, junto con las búsquedas usadas para que puedan reproducirlas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los índices se nombran por fuente</strong>: cada tipo de log tiene su índice (windows, proxy, firewall) para buscar rápido y sin ruido; además, un índice por fuente facilita el control de costos.</li>
+<li><strong>Se versionan las reglas</strong>: un cambio en una regla de correlación se prueba en un entorno de test y se documenta, porque afecta a todo el equipo y a las métricas del SOC.</li>
+<li><strong>Se usan dashboards compartidos</strong>: los paneles de "logins fallidos por hora" o "top destinos de exfiltración" se revisan todos los días en la reunión de turno.</li>
+<li><strong>Se validan con historial</strong>: una regla nueva se corre contra los últimos 30 días para medir cuántos falsos positivos generaría antes de activarla.</li>
+<li><strong>Se colabora con el equipo de respuesta</strong>: cuando una alerta escala a incidente, el analista del SIEM entrega el timeline completo con las búsquedas usadas.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá ELK o usá un entorno de práctica online para cargar logs de prueba de Windows y Linux.</li>
+<li>Escribí una búsqueda que liste los 10 usuarios con más logins fallidos en las últimas 24 horas, y guardala como saved search.</li>
+<li>Creá una regla de correlación que alerte cuando una IP tenga más de 5 fallidos y luego un exitoso.</li>
+<li>Validá tu regla contra datos históricos y contá cuántos falsos positivos produjo; ajustá el umbral si hace falta.</li>
+<li>Documentá en un ticket el procedimiento de triage de esa alerta, como si la hubieras atendido en el SOC.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: IDS, IPS y detección de intrusos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

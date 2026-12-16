@@ -1,0 +1,143 @@
+{
+  "id": "DEP-009",
+  "slug": "dep-009",
+  "titulo": "Gestión de Gimnasios y Centros Deportivos",
+  "facultad": "DEP",
+  "departamento": "DEP-GEN",
+  "descripcion": "Administración de gimnasios y centros deportivos: operaciones diarias, gestión de personal, membresías, marketing deportivo, mantenimiento de equipos y experiencia del socio. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de gimnasios y centros deportivos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de gimnasios y centros deportivos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DEP-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Operaciones de gimnasio",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Operaciones diarias de un gimnasio",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de membresías y ventas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Atención al socio y experiencia del cliente",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Mantenimiento de equipos y maquinaria",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Limpieza e higiene en centros deportivos",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Gestión de personal y marketing",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Contratación y capacitación de instructores",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Marketing y captación de socios",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Redes sociales y presencia digital",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Eventos y promociones en gimnasios",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Retención y fidelización de socios",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Finanzas y estrategia de centros deportivos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estado de resultados de un gimnasio",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Análisis de rentabilidad por servicio",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estrategia de expansión y nuevas ubicaciones",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Liderazgo en gestión deportiva",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-009/config.js",
+  "rutaIndex": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00b894"
+}

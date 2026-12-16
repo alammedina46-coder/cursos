@@ -1,0 +1,236 @@
+{
+  "id": "DAT-DS-002",
+  "slug": "dat-ds-002",
+  "titulo": "Python para análisis de datos",
+  "facultad": "DAT",
+  "departamento": "DAT-GEN",
+  "descripcion": "Uso de Python para manipulación de datos, estructuras de datos, funciones, librerías estándar para análisis, introducción a NumPy y pandas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de python para análisis de datos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de python para análisis de datos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DAT-DS.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Estructuras de datos en Python",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Listas y tuplas en Python",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diccionarios y sets",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Comprensión de listas y diccionarios",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Manipulación de colecciones",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Funciones para análisis",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Definición de funciones",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Argumentos y parámetros",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Funciones lambda",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Funciones de orden superior",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Introducción a NumPy",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es NumPy?",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Instalación y arrays básicos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Operaciones con arrays",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Introducción a pandas",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es pandas?",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Series y DataFrames",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Carga de datos con pandas",
+          "archivo": "L017.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L018.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Manejo de archivos CSV y Excel",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Lectura de archivos CSV",
+          "archivo": "L019.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Lectura de archivos Excel",
+          "archivo": "L020.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Exportación de datos",
+          "archivo": "L021.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L022.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Análisis exploratorio básico",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Inspección de DataFrames",
+          "archivo": "L023.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estadísticas descriptivas con pandas",
+          "archivo": "L024.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Filtrado de datos básicos",
+          "archivo": "L025.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Análisis de un dataset de ventas",
+          "archivo": "L026.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-002/config.js",
+  "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 26,
+  "proyectos": 0,
+  "color": "#f59e0b"
+}

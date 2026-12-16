@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Postman e Insomnia para APIs - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Postman e Insomnia para APIs</h1>
+<p class="lead">Como backend developer pasas mucho tiempo probando tus propias APIs antes de que exista la interfaz visual. Postman (y su alternativa gratuita Insomnia) es el "navegador para desarrolladores": te deja enviar peticiones HTTP y ver las respuestas.</p>
+
+<h2>Para qué sirve</h2>
+<ul>
+<li>Probar endpoints (GET, POST, PUT, DELETE) sin escribir una interfaz.</li>
+<li>Enviar cabeceras, tokens, body JSON y archivos.</li>
+<li>Guardar las peticiones en <strong>colecciones</strong> y reutilizarlas.</li>
+<li>Organizar variables (URL base, token de autenticación).</li>
+<li>Generar documentación y hasta tests automáticos de respuesta.</li>
+</ul>
+
+<h2>Primeros pasos en Postman</h2>
+<ol>
+<li>Descarga Postman (postman.com) o Insomnia (insomnia.rest).</li>
+<li>Crea una <strong>colección</strong> llamada "Mi API" (Botón New → Collection).</li>
+<li>Crea una petición GET a una API pública para probar, por ejemplo <code>https://jsonplaceholder.typicode.com/users</code>.</li>
+<li>Haz clic en <strong>Send</strong> y mira la respuesta en la pestaña Body.</li>
+</ol>
+
+<h2>Las partes de una petición</h2>
+<pre><code>GET https://mi-api.com/api/usuarios?page=2
+   |       |                    |
+ método  URL                   query (parámetros)
+</code></pre>
+<ul>
+<li><strong>Method</strong>: GET (leer), POST (crear), PUT/PATCH (actualizar), DELETE (borrar).</li>
+<li><strong>Headers</strong>: información extra, como <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li><strong>Body</strong>: el contenido que envías, casi siempre JSON.</li>
+<li><strong>Params</strong>: los parámetros de la URL (<code>?page=2&amp;filtro=nuevo</code>).</li>
+</ul>
+
+<h2>Enviar JSON en el body</h2>
+<p>Para un POST, en la pestaña Body elige <strong>raw</strong> → <strong>JSON</strong> y escribe:</p>
+<pre><code>{
+  "nombre": "Ana",
+  "email": "ana@correo.com",
+  "edad": 28
+}</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El JSON válido usa comillas dobles, no simples, y no tolera comas finales. Un error de sintaxis hace que el servidor te devuelva "invalid JSON".
+</div>
+
+<h2>Variables y autenticación</h2>
+<p>Las variables evitan repetir datos. Define una variable <code>baseUrl</code> con el valor <code>http://localhost:3000</code> y una variable <code>token</code>:</p>
+<pre><code>{{baseUrl}}/api/usuarios
+Authorization: Bearer {{token}}</code></pre>
+<p>Puedes llenar el token automáticamente con un <strong>script</strong> en la petición de login:</p>
+<pre><code>// pestaña "Tests" de la petición de login
+const respuesta = pm.response.json();
+pm.environment.set("token", respuesta.token);</code></pre>
+
+<h2>Prueba con tu propia API (proyecto de práctica)</h2>
+<ol>
+<li>Arranca tu servidor Node/Express en <code>http://localhost:3000</code>.</li>
+<li>Configura la variable <code>baseUrl = http://localhost:3000</code>.</li>
+<li>Crea una petición GET a <code>{{baseUrl}}/</code> y envíala.</li>
+<li>Agrega la colección a tu repositorio (Postman permite exportar colecciones en JSON y los equipos las comparten).</li>
+</ol>
+
+<h2>Alternativa: curl desde el terminal</h2>
+<p>A veces es más rápido probar desde el terminal. curl hace lo mismo que Postman:</p>
+<pre><code>curl http://localhost:3000/usuarios
+curl -X POST http://localhost:3000/usuarios -H "Content-Type: application/json" -d "{\"nombre\":\"Ana\"}"</code></pre>
+
+<h2>Lo que importa para el trabajo</h2>
+<ul>
+<li>Saber armar una petición completa: método, headers, body, params.</li>
+<li>Guardar flujos en colecciones organizadas (Auth, Usuarios, Productos).</li>
+<li>Usar variables para el token y la URL base.</li>
+<li>Interpretar códigos de respuesta: 200 OK, 201 Creado, 400 Mal pedido, 401 No autorizado, 404 No encontrado, 500 Error interno.</li>
+</ul>
+<p>En el Módulo 6 aprenderás a convertir estas peticiones en pruebas automáticas.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una colección "Práctica" con una variable <code>baseUrl</code>.</li>
+<li>Haz GET a <code>https://jsonplaceholder.typicode.com/posts</code> y guarda una de las respuestas.</li>
+<li>Crea un POST a <code>https://jsonplaceholder.typicode.com/posts</code> con un JSON de prueba y verifica que responde 201.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

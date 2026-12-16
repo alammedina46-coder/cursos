@@ -1,0 +1,243 @@
+{
+  "id": "SWE-FRO-002",
+  "slug": "swe-fro-002",
+  "titulo": "HTML y CSS",
+  "facultad": "SWE",
+  "departamento": "SWE-GEN",
+  "descripcion": "Estructura HTML, semántica, CSS básico, selectores, caja (box model), posicionamiento, flexbox, diseño responsivo básico.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de html y css"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de html y css en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SWE-FRO.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "HTML semántico",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estructura de HTML",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Elementos semánticos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Formularios HTML",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tablas y multimedia",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Accesibilidad básica",
+          "archivo": "L005.html",
+          "orden": 5
+        },
+        {
+          "id": "L006",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L006.html",
+          "orden": 6
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "CSS básico",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a CSS",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Selectores y propiedades",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Colores y fuentes",
+          "archivo": "L009.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Modelo de caja",
+          "archivo": "L010.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L011.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Selectores y caja",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Selectores avanzados",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pseudo-clases y pseudo-elementos",
+          "archivo": "L013.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Box-sizing y bordes",
+          "archivo": "L014.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L015.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Posicionamiento",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Posicionamiento estático y relativo",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Posicionamiento absoluto y fijo",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Z-index y contexto de apilamiento",
+          "archivo": "L018.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L019.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Flexbox",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conceptos de Flexbox",
+          "archivo": "L020.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Contenedor flex",
+          "archivo": "L021.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Ítems flexibles",
+          "archivo": "L022.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L023.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Diseño responsivo básico",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Media queries",
+          "archivo": "L024.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Breakpoints",
+          "archivo": "L025.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Imágenes responsivas",
+          "archivo": "L026.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Página de presentación personal",
+          "archivo": "L027.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-002/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 27,
+  "proyectos": 0,
+  "color": "#14b8a6"
+}

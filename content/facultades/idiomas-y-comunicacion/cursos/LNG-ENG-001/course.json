@@ -1,0 +1,38 @@
+{
+  "id": "LNG-ENG-001",
+  "slug": "lng-eng-001",
+  "titulo": "Inglés inicial A1-A2",
+  "facultad": "LNG",
+  "departamento": "LNG-GEN",
+  "descripcion": "Gramática básica, vocabulario esencial, pronunciación, comprensión auditiva y expresión oral en nivel A1-A2 del Marco Común Europeo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de inglés inicial a1-a2"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de inglés inicial a1-a2 en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LNG-ENG.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-001/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 28,
+  "proyectos": 1,
+  "color": "#0f766e"
+}

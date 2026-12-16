@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS avanzado: variables, animaciones y pseudo-elementos - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 4 · Estilos modernos</span>
+</header>
+<main class="lesson-content">
+<h1>CSS avanzado: variables, animaciones y pseudo-elementos</h1>
+<p class="lead">Con lo básico de CSS ya maquetas, pero el nivel laboral requiere <strong>sistemas de diseño</strong>: variables reutilizables, transiciones suaves, animaciones con keyframes y trucos con pseudo-elementos. Hoy dominas las herramientas que separan una interfaz estática de una profesional.</p>
+
+<blockquote>
+El CSS moderno no se trata solo de propiedades: se trata de construir sistemas. Las variables son tus tokens, las transiciones tu lenguaje de feedback y los pseudo-elementos tu capa de decoración sin tocar el HTML.
+</blockquote>
+
+<h2>CSS custom properties (variables)</h2>
+<p>Las variables guardan valores reutilizables y se definen normalmente en <code>:root</code> para estar disponibles en toda la página. Cambiar una variable en un lugar actualiza todos los usos:</p>
+<pre><code>:root {
+  --color-primary: #2563eb;
+  --color-bg: #f8fafc;
+  --radius: 8px;
+  --spacing: 16px;
+}
+
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: var(--spacing);
+}
+</code></pre>
+<p>Además, las variables <strong>se heredan</strong>: puedes redefinirlas en un bloque y sus hijos las verán. Es la base de los temas, como verás en la lección de dark mode.</p>
+
+<h3>Variables con fallback</h3>
+<p><code>var(--color, #ffffff)</code> usa el valor por defecto solo si la variable no está definida o es inválida. Ese fallback protege componentes reutilizados fuera del contexto donde se declaró la variable.</p>
+
+<h3>Variables por contexto</h3>
+<pre><code>.boton {
+  --color-acento: #16a34a;   /* el botón redefine la variable local */
+  background: var(--color-acento);
+}
+
+.boton-peligro {
+  --color-acento: #dc2626;
+}
+</code></pre>
+<p>Con esa técnica, una misma clase de componente se recolorea en cada contexto sin duplicar reglas: solo cambias la variable que el componente lee.</p>
+
+<h2>Transiciones</h2>
+<p><code>transition</code> anima los cambios de una propiedad cuando algo dispara el cambio (por ejemplo, un <code>:hover</code>):</p>
+<pre><code>.boton {
+  background: #2563eb;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La transición no se aplica si el elemento no cambia de valor inicial a final. Por eso siempre necesitas dos estados (normal y hover, por ejemplo). Y no transiciones propiedades como <code>width</code> con valores a auto: no hay un punto intermedio que animar.
+</div>
+
+<h3>Propiedades de una transición</h3>
+<table>
+<thead>
+<tr><th>Propiedad</th><th>Qué controla</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>transition-property</code></td><td>Qué propiedades se animan</td><td><code>background, transform</code></td></tr>
+<tr><td><code>transition-duration</code></td><td>Cuánto dura</td><td><code>0.2s</code></td></tr>
+<tr><td><code>transition-timing-function</code></td><td>La curva de velocidad</td><td><code>ease</code>, <code>linear</code>, <code>ease-in-out</code></td></tr>
+<tr><td><code>transition-delay</code></td><td>Espera antes de empezar</td><td><code>0.1s</code></td></tr>
+</tbody>
+</table>
+
+<h2>Keyframes y animation</h2>
+<p>Para animaciones continuas o con varios pasos usa <code>@keyframes</code>, que define los estados, y la propiedad <code>animation</code> que los aplica:</p>
+<pre><code>@keyframes latido {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.corazon {
+  animation: latido 1s ease-in-out infinite;
+}
+</code></pre>
+
+<h3>Transición vs. animación</h3>
+<p>La transición necesita un disparador (hover, foco, clase) y va del estado A al B. La animación corre por sí sola, define sus propios pasos con keyframes y puede repetirse. Regla práctica: <strong>interacción</strong> con transición, <strong>movimiento constante o de varios pasos</strong> con animación.</p>
+
+<h2>Pseudo-clases</h2>
+<p>Seleccionan estados o posiciones de los elementos:</p>
+<pre><code>.enlace:hover { color: #2563eb; }        /* al pasar el cursor */
+.input:focus { border-color: #2563eb; }   /* al recibir foco */
+.lista li:nth-child(odd) { background: #f1f5f9; }  /* impares */
+.mensaje:not(.exitoso) { color: #dc2626; }  /* todo menos .exitoso */
+</code></pre>
+<ul>
+<li><code>:hover</code> y <code>:focus</code>: interacción.</li>
+<li><code>:nth-child</code>: posición entre hermanos, con valores como <code>odd</code>, <code>even</code> o <code>3n</code>.</li>
+<li><code>:not()</code>: invierte un selector.</li>
+</ul>
+
+<h3>Accesibilidad con :focus-visible</h3>
+<p><code>:focus-visible</code> aplica el anillo de foco solo cuando el usuario navega con teclado, no cuando hace clic con el mouse. Es la forma moderna de mostrar el foco para accesibilidad sin molestar al ratón:</p>
+<pre><code>.boton:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+</code></pre>
+
+<h2>Pseudo-elementos</h2>
+<p>Generan contenido o partes del elemento con <code>::before</code> y <code>::after</code>. Son ideales para decoraciones sin tocar el HTML:</p>
+<pre><code>.precio::after {
+  content: " USD";
+  font-size: 0.8em;
+  color: #64748b;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 6px;
+}
+</code></pre>
+
+<h3>Pseudo-clases vs. pseudo-elementos</h3>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Sintaxis</th><th>Qué selecciona</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Pseudo-clase</td><td>Dos puntos simples</td><td>Un estado o posición del elemento</td><td><code>:hover</code>, <code>:focus</code>, <code>:nth-child</code></td></tr>
+<tr><td>Pseudo-elemento</td><td>Dos pares de puntos</td><td>Una parte o un hijo virtual del elemento</td><td><code>::before</code>, <code>::after</code>, <code>::placeholder</code></td></tr>
+</tbody>
+</table>
+<p>Los pseudo-elementos con <code>content</code> requieren esa propiedad aunque el valor sea vacío (<code>content: ""</code>), y por defecto se comportan como elementos <em>inline</em>: para darles tamaño necesitas <code>display: block</code> o <code>inline-block</code>.</p>
+
+<h2>transform</h2>
+<p><code>transform</code> mueve, rota, escala o inclina un elemento sin afectar el flujo de la página:</p>
+<pre><code>.tarjeta {
+  transition: transform 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: scale(1.03) rotate(1deg);
+}
+</code></pre>
+
+<h3>Funciones de transform</h3>
+<ul>
+<li><code>translate(x, y)</code>: mueve el elemento.</li>
+<li><code>scale(n)</code>: agranda o encoge.</li>
+<li><code>rotate(deg)</code>: rota.</li>
+<li><code>skew(deg)</code>: inclina.</li>
+</ul>
+
+<h2>Botón animado completo</h2>
+<p>Un ejemplo que junta variables, transición, pseudo-elemento y transform:</p>
+<pre><code>:root {
+  --color-primary: #2563eb;
+  --color-hover: #1e40af;
+}
+
+.boton {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover {
+  background: var(--color-hover);
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+</code></pre>
+
+<h3>Botón con brillo con ::after</h3>
+<pre><code>.boton {
+  position: relative;
+  overflow: hidden;
+}
+
+.boton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.4s ease;
+}
+
+.boton:hover::after {
+  left: 100%;
+}
+</code></pre>
+<p>El brillo es un pseudo-elemento que se desliza por encima del botón al pasar el cursor: sin tocar el HTML, solo CSS.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Anima propiedades "baratas" (<code>transform</code> y <code>opacity</code>) siempre que puedas: el navegador las procesa en la GPU y la animación se siente fluida. Animar <code>top</code> o <code>margin</code> recalculando el layout es más costoso.
+</div>
+
+<h2>Ejemplo completo: tarjeta de producto viva</h2>
+<p>Todo junto en una pieza profesional: variables de tema, hover con transform, pulso de un indicador y decoración con pseudo-elementos:</p>
+<pre><code>:root {
+  --color-primary: #2563eb;
+  --color-bg: #ffffff;
+  --radius: 12px;
+  --space: 16px;
+}
+
+.tarjeta-producto {
+  background: var(--color-bg);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: var(--space);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-producto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.precio {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.precio::after {
+  content: " USD";
+  font-size: 0.8em;
+  color: #64748b;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #16a34a;
+}
+
+.estado::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: pulso 1.5s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.6; }
+}
+</code></pre>
+<p>Un solo archivo CSS produce una tarjeta que se eleva al hover, muestra el precio con sufijo y un indicador de stock que pulsa. Todo sin un solo cambio en el HTML.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: <strong>animar propiedades de layout</strong> como <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code> o <code>margin</code> en cada frame. El navegador debe recalcular la geometría de la página en cada paso (layout y paint), y la animación se traba o parpadea, sobre todo en móviles. La corrección: anima <code>transform</code> y <code>opacity</code>, que se procesan en la capa de composición (GPU). Para "deslizar" un panel, mueve con <code>translateX</code> en vez de cambiar <code>left</code>.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real el CSS avanzado no se escribe al azar: los valores viven en un <strong>design system</strong> con tokens (colores, radios, espaciados) que se comparten entre diseño y desarrollo, normalmente en Figma y en variables CSS. Las animaciones se revisan con <strong>prefers-reduced-motion</strong> para desactivarlas si el usuario lo pide en su sistema operativo, y se usa <code>will-change</code> con moderación. Además, los equipos miden el rendimiento con DevTools (pestaña Rendering y Performance) y evitan animar cientos de elementos a la vez. El respeto por <code>prefers-reduced-motion</code> es señal de un senior:</p>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definir tres variables en <code>:root</code> (color primario, radio y espaciado) y usarlas en una tarjeta.</li>
+<li>Agregar una transición de fondo y <code>transform</code> al hover de un botón.</li>
+<li>Crear un <code>@keyframes</code> que pulse un elemento y aplicarlo con <code>infinite</code>.</li>
+<li>Usar <code>::after</code> para añadir un sufijo al precio y <code>:nth-child</code> para colorear filas alternas.</li>
+<li>Combinar todo en un botón animado con estados hover y active.</li>
+<li>Agregar el brillo con <code>::after</code> al botón y probar el <code>prefers-reduced-motion</code> con el emulador de DevTools.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

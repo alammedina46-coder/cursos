@@ -1,0 +1,38 @@
+{
+  "id": "LNG-ENG-002",
+  "slug": "lng-eng-002",
+  "titulo": "Inglés A2",
+  "facultad": "LNG",
+  "departamento": "LNG-GEN",
+  "descripcion": "Continuación del nivel A1. Vocabulario ampliado, gramática elemental, conversación básica y comprensión de textos simples.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de inglés a2"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de inglés a2 en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LNG-ENG.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-002/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 2,
+  "leccionesTotales": 20,
+  "proyectos": 1,
+  "color": "#0f766e"
+}

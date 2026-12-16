@@ -1,0 +1,207 @@
+{
+  "id": "DAT-DE-004",
+  "slug": "dat-de-004",
+  "titulo": "Big Data",
+  "facultad": "DAT",
+  "departamento": "DAT-GEN",
+  "descripcion": "Big Data, volumen, velocidad, variedad, veracidad, Hadoop, MapReduce, Spark, computación distribuida, almacenamiento distribuido, procesamiento en streaming.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de big data"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de big data en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DAT-DE.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Conceptos de Big Data",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Las 5 V del Big Data",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Desafíos del Big Data",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Hadoop y HDFS",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a Hadoop",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "HDFS",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "MapReduce",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelo MapReduce",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Map y Reduce",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Apache Spark",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a Spark",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Arquitectura de Spark",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Computación distribuida",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cluster computing",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Particionamiento de datos",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Procesamiento en streaming",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Procesamiento por lotes vs streaming",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Sistemas de streaming",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L018.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Aplicaciones de Big Data",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Casos de uso de Big Data",
+          "archivo": "L019.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Análisis de logs de servidor con Spark",
+          "archivo": "L020.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-004/config.js",
+  "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 20,
+  "proyectos": 0,
+  "color": "#f59e0b"
+}

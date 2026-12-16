@@ -1,0 +1,189 @@
+{
+  "id": "SEC-APP-004",
+  "slug": "sec-app-004",
+  "titulo": "Secure coding",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Programación segura, validación de entrada, manejo de errores seguro, almacenamiento seguro de secretos, prevención de vulnerabilidades comunes, revisión de código seguro, estándares de codificación segura (CERT, OWASP).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de secure coding"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de secure coding en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-APP.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Programación segura",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principios de código seguro",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Validación de entrada",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Validar todo lo que entra",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L004.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Manejo de errores seguro",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "No filtrar información",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L006.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Almacenamiento de secretos",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Variables de entorno",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Secret managers",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Prevención de vulnerabilidades",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Buffer overflow",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Race conditions",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Revisión de código seguro",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Code review de seguridad",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Estándares de codificación (CERT, OWASP)",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "CERT secure coding",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "OWASP secure coding",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Revisión de código segura",
+          "archivo": "L017.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-APP-004/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-APP-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

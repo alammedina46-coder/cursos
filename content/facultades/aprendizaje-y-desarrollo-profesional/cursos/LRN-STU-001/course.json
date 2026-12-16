@@ -1,0 +1,37 @@
+{
+  "id": "LRN-STU-001",
+  "slug": "lrn-stu-001",
+  "titulo": "Técnicas de estudio y aprendizaje",
+  "facultad": "LRN",
+  "departamento": "LRN-GEN",
+  "descripcion": "Técnicas de estudio, memoria, concentración, toma de notas, lectura académica, preparación para exámenes y gestión del tiempo de estudio.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0",
+  "nivelesProfundidad": [
+    "L0"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de técnicas de estudio y aprendizaje"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de técnicas de estudio y aprendizaje en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LRN-STU.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-STU-001/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-STU-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 25,
+  "proyectos": 1,
+  "color": "#059669"
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript + Vite y buenas prácticas - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 8 · TypeScript en React</span>
+</header>
+<main class="lesson-content">
+<h1>TypeScript + Vite y buenas prácticas</h1>
+<p class="lead">En esta lección vas a crear un proyecto Vite con la plantilla de TypeScript, entender los archivos .ts y .tsx, activar el strict mode y aprender a migrar paso a paso un proyecto que ya escribiste en JavaScript.</p>
+
+<blockquote>TypeScript no se adopta de golpe: se adopta en pedazos. La clave profesional no es reescribir todo, sino encender el compilador y dejar que te guíe mientras migras archivo por archivo.</blockquote>
+
+<h2>Crear un proyecto Vite con TypeScript</h2>
+<p>Vite tiene plantillas listas. Se crea el proyecto y se eligen las opciones en la terminal.</p>
+<pre><code>npm create vite@latest mi-proyecto
+# Elegir la opción React
+# Luego elegir la variante TypeScript</code></pre>
+<p>También se puede indicar todo en un solo comando:</p>
+<pre><code>npm create vite@latest mi-proyecto -- --template react-ts</code></pre>
+<p>Después de crear la carpeta, se instalan las dependencias con npm install y se levanta el servidor con npm run dev.</p>
+
+<h3>La plantilla react-ts</h3>
+<p>La plantilla <code>react-ts</code> llega con lo mínimo funcionando: un <code>tsconfig.json</code> con strict activado, el plugin de React para TypeScript y ejemplos de componentes en <code>.tsx</code>. Es el esqueleto oficial para empezar cualquier proyecto nuevo y también la base para migrar uno viejo.</p>
+
+<h3>Scripts que ya vienen</h3>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>npm run dev</code></td><td>Servidor de desarrollo con recarga en caliente</td></tr>
+<tr><td><code>npm run build</code></td><td>Compila TypeScript y genera la carpeta dist</td></tr>
+<tr><td><code>npm run preview</code></td><td>Sirve la carpeta dist como si fuera producción</td></tr>
+</tbody>
+</table>
+
+<h2>Archivos .ts y .tsx</h2>
+<p>La extensión indica qué contiene cada archivo.</p>
+<ul>
+<li><strong>.ts:</strong> archivos que solo tienen lógica, como servicios, hooks y utilidades. No contienen JSX.</li>
+<li><strong>.tsx:</strong> archivos con JSX, como componentes y páginas. También pueden contener lógica.</li>
+</ul>
+<p>Si pones JSX en un archivo .ts, TypeScript lo rechaza. La regla es simple: componentes en .tsx, lógica pura en .ts.</p>
+
+<h3>Por qué existe esa separación</h3>
+<p>El compilador de TypeScript debe saber si un archivo puede tener JSX para usar la sintaxis correcta. La extensión no es un capricho: le indica al compilador qué esperar. Un hook que devuelve JSX o usa elementos de React también debe ir en <code>.tsx</code>, aunque su función principal sea lógica.</p>
+
+<h2>tsconfig y strict mode</h2>
+<p>El archivo tsconfig.json configura el comportamiento del compilador. El proyecto React-ts de Vite viene con strict activado, que es la opción recomendada en producción.</p>
+<pre><code>{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": ["src"]
+}</code></pre>
+<ul>
+<li><strong>strict:</strong> activa todas las comprobaciones estrictas, incluido el manejo de null y undefined.</li>
+<li><strong>noUnusedLocals y noUnusedParameters:</strong> marcan variables y parámetros que sobran, y fuerzan código limpio.</li>
+</ul>
+
+<h3>Qué comprueba strict en la práctica</h3>
+<p>Con strict activado, el compilador asume que <code>null</code> y <code>undefined</code> pueden estar en cualquier lugar y te obliga a comprobarlos antes de usarlos. Es la comprobación que más incomoda al principio y la que más bugs evita. Los errores que ves al migrar no son errores nuevos: son bugs latentes de tu código JavaScript que TypeScript recién ahora puede señalar.</p>
+
+<h2>Cómo migrar un proyecto React JS a TypeScript</h2>
+<p>No se migra todo de una vez. El flujo profesional es progresivo:</p>
+<ol>
+<li>Crea un nuevo proyecto con react-ts y copia tus componentes y estilos.</li>
+<li>Cambia la extensión de los archivos con JSX a .tsx y los demás a .ts.</li>
+<li>Empieza tipando los servicios que hablan con la API.</li>
+<li>Tipa después las props y estados de los componentes.</li>
+<li>Deja el compilador encendido (npm run build) y resuelve los errores de a uno.</li>
+</ol>
+<p>Vite compila en cada build y muestra los errores de tipos en la terminal y en el editor, así el proceso se guía solo.</p>
+
+<h3>El orden correcto: de los datos hacia la pantalla</h3>
+<p>Se empieza por los servicios porque ahí viven los tipos más valiosos: los del contrato con la API. Una vez que los servicios están tipados, los estados de los componentes heredan esos tipos, y las props se tipan casi solas. Si empiezas al revés, por los componentes visuales, arrastras <code>any</code> desde el origen y reaparecen los errores en cada esquina.</p>
+
+<h2>Buenas prácticas de tipado</h2>
+<ul>
+<li><strong>Evita any:</strong> desactiva la protección justo donde más la necesitas.</li>
+<li><strong>Nombra las interfaces según su propósito:</strong> Props, FormularioProducto, ErroresFormulario.</li>
+<li><strong>Prefiere tipos explícitos en los límites:</strong> parámetros de funciones, props y valores de retorno.</li>
+<li><strong>Usa uniones en vez de inventar:</strong> el estado de un pedido es "pendiente" | "enviado" | "entregado", no un string suelto.</li>
+<li><strong>No exportes todo:</strong> exporta solo los tipos que otros archivos necesitan.</li>
+</ul>
+
+<h3>Señales de que estás tipando mal</h3>
+<p>Si aparece <code>any</code> en una prop, en un parámetro o en un <code>as</code> cada pocas líneas, algo en el origen de los datos no está tipado. La solución nunca es silenciar con cast; es ir hacia atrás hasta la fuente (el servicio, la API o el estado) y tipar ahí. Cuando el origen está bien tipado, el resto del código fluye sin forzar nada.</p>
+
+<h2>Ejemplo completo: migrar un servicio y un componente</h2>
+<p>Veamos la migración de un archivo real del curso, paso a paso.</p>
+<pre><code>// Antes, en JavaScript
+export async function obtenerProductos() {
+  const res = await fetch("/api/productos");
+  return res.json();
+}</code></pre>
+<pre><code>// Después, en TypeScript
+export interface Producto {
+  id: number;
+  titulo: string;
+  precio: number;
+}
+
+export async function obtenerProductos(): Promise&lt;Producto[]&gt; {
+  const res = await fetch("/api/productos");
+  if (!res.ok) throw new Error("No se pudieron cargar los productos");
+  return res.json();
+}</code></pre>
+<p>El componente que consume el servicio ahora hereda el tipo:</p>
+<pre><code>const [productos, setProductos] = useState&lt;Producto[]&gt;([]);
+
+useEffect(() =&gt; {
+  obtenerProductos().then(setProductos);
+}, []);</code></pre>
+<p>El mismo código que ya tenías, con una interfaz, un Promise tipado y un estado que sabe qué contiene. No hubo que reescribir la lógica.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En los equipos, TypeScript suele estar activo desde el primer commit de un proyecto nuevo. En proyectos heredados de JavaScript, la migración se planifica en tareas: "tipar módulo de productos" es un ticket con su pull request, igual que cualquier otra tarea. Mientras tanto, el build corre con <code>checkJs</code> o con reglas laxas en las carpetas viejas, y cada semana el porcentaje de archivos tipados sube. Nadie apaga la app para migrarla de golpe.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> La mayoría de tus proyectos del curso están en JavaScript. Elige uno, créale un esqueleto react-ts y migra componentes de a uno. La mezcla de JS y TS funciona bien mientras migras.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Al migrar verás errores de null y undefined por todos lados. No los silencies con ! o any: cada uno marca un lugar donde tu código JavaScript asumía datos que podían no existir.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El reflejo más dañino en una migración es silenciar errores con el operador <code>!</code> o con <code>as any</code> para que el build quede verde rápido. Ejemplo: <code>usuario!.nombre</code> le dice al compilador "confía, nunca es null", y la primera vez que realmente sea null la app se rompe en producción. La corrección es lenta pero sana: escribir la guarda <code>if (usuario === null)</code> y dejar que el tipo se reduzca. Verde a toda costa no es el objetivo; correcto sí lo es.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un proyecto nuevo con la plantilla react-ts.</li>
+<li>Revisa el tsconfig.json y comprueba que strict esté activo.</li>
+<li>Copia un componente sencillo de un proyecto JS y pasa su extensión a .tsx.</li>
+<li>Tipa sus props y estados y ejecuta npm run build.</li>
+<li>Resuelve todos los errores de tipos que aparezcan y deja el build verde.</li>
+</ol>
+<p class="lesson-end">Con el build compilando sin errores, tu proyecto ya es TypeScript de verdad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

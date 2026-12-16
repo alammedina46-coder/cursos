@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Top 10 y vulnerabilidades web - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 7 · Seguridad de aplicaciones</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP Top 10 y vulnerabilidades web</h1>
+<p class="lead">El OWASP Top 10 es el documento más citado de la seguridad de aplicaciones: un ranking de los riesgos web más comunes, actualizado cada pocos años a partir de datos reales de la industria. No es una lista exhaustiva de fallas sino un catálogo de prioridades: si arreglás estos diez, eliminás la mayoría de los incidentes reales. Esta lección recorre los riesgos clave del ranking y cómo se detectan y corrigen.</p>
+
+<blockquote>
+El OWASP Top 10 no es un checklist de certificación sino una herramienta de conversación: le permite al desarrollador, al pentester y al líder técnico hablar el mismo idioma sobre qué vale la pena arreglar primero. Memorizarlo no sirve si no entendés la mecánica del riesgo detrás de cada categoría.
+</blockquote>
+
+<h2>Qué es el OWASP y cómo se construye el ranking</h2>
+<p>El <strong>Open Worldwide Application Security Project (OWASP)</strong> es una fundación sin fines de lucro que publica guías, herramientas y estándares gratuitos de seguridad de aplicaciones. Su documento más famoso, el <strong>Top 10</strong>, se arma combinando datos de encuestas a empresas, datos de herramientas comerciales y aportes de la comunidad, y se publica con un enfoque en el <em>riesgo</em>: no solo cuán común es la falla sino cuánto daño puede causar.</p>
+<table>
+<thead>
+<tr><th>Categoría 2021</th><th>En pocas palabras</th><th>Tipo de control</th></tr>
+</thead>
+<tbody>
+<tr><td>Broken Access Control</td><td>Permisos mal validados</td><td>Autorización por defecto</td></tr>
+<tr><td>Crypto Failures</td><td>Datos sin cifrar o cifrado débil</td><td>Criptografía en reposo y tránsito</td></tr>
+<tr><td>Injection</td><td>Código interpretado como datos</td><td>Queries parametrizadas</td></tr>
+<tr><td>Insecure Design</td><td>Flujo de negocio sin protección</td><td>Threat modeling y diseño</td></tr>
+<tr><td>Security Misconfiguration</td><td>Configuración por defecto o expuesta</td><td>Hardening y revisión continua</td></tr>
+<tr><td>Vulnerable Components</td><td>Dependencias con CVEs</td><td>Gestión de dependencias</td></tr>
+<tr><td>Auth Failures</td><td>Identidad y sesiones débiles</td><td>MFA y sesiones seguras</td></tr>
+<tr><td>Software and Data Integrity</td><td>Actualizaciones y deserialización insegura</td><td>Firmas, pipelines seguros</td></tr>
+<tr><td>Logging and Monitoring</td><td>No hay evidencia de ataques</td><td>Logs y alertas</td></tr>
+<tr><td>SSRF</td><td>El servidor pide a recursos internos</td><td>Validación de URLs y red</td></tr>
+</tbody>
+</table>
+<p>Fijate el orden: en 2021 el primer puesto no fue injection sino <strong>broken access control</strong>. El dato esconde una lección: la mayoría de las filtraciones masivas recientes no explotaron trucos de SQL sino decisiones de autorización mal tomadas, como endpoints que confían en que el usuario "no va a pedir otra cosa".</p>
+
+<h3>Cómo leer el ranking</h3>
+<p>El Top 10 agrupa muchas vulnerabilidades concretas bajo una categoría. Por ejemplo, <em>Injection</em> incluye SQL, comandos de sistema, LDAP y XPath; <em>Crypto Failures</em> incluye tanto hashes de contraseñas débiles como datos sensibles sin cifrado. Cuando un reporte dice "falló OWASP A02", está hablando de una categoría, y el hallazgo concreto viene con su CWE asociado.</p>
+<p>Otra clave de lectura es que el ranking mide <em>riesgo</em>, no frecuencia pura: una vulnerabilidad rara pero catastrófica puede estar arriba de una común pero menor. El documento incluye además los CWE más ligados a cada categoría, y con esa referencia cruzada el reporte de un escáner se puede mapear al Top 10 de forma automática, que es lo que hacen los paneles de los equipos de seguridad.</p>
+
+<h2>Las dos fallas que explican la mayoría de los incidentes</h2>
+<p>Sin desmerecer al resto, dos categorías concentran la atención en el trabajo real: <strong>broken access control</strong> y <strong>injection</strong>. La primera es puramente de lógica de la aplicación: el servidor no valida si el usuario tiene derecho a hacer lo que pide. La segunda es de interpretación: el servidor confunde los datos de entrada con instrucciones.</p>
+<table>
+<thead>
+<tr><th>Fallos de autorización</th><th>Fallos de inyección</th></tr>
+</thead>
+<tbody>
+<tr><td>IDOR: cambiar un id en la URL y ver datos ajenos</td><td>SQL injection: romper una query con comillas</td></tr>
+<tr><td>Subir privilegios cambiando un rol en la petición</td><td>Command injection: ejecutar comandos del SO</td></tr>
+<tr><td>Métodos HTTP habilitados de más (PUT, DELETE)</td><td>XSS: inyectar script que el navegador ejecuta</td></tr>
+<tr><td>Referencias directas a archivos (path traversal)</td><td>XXE: leer archivos con XML mal formado</td></tr>
+</tbody>
+</table>
+<p>Ambas comparten un remedio filosófico: nunca confiar en lo que el cliente envía. La autorización se decide en el servidor a partir de la sesión autenticada, nunca del valor que viene en la petición; y las entradas se tratan como datos puros, nunca como código.</p>
+
+<h2>Insecure design y el resto del ranking</h2>
+<p>La categoría <strong>Insecure Design</strong> es la más difícil de automatizar: son fallas en el flujo de negocio que un escáner no distingue porque la aplicación "funciona". Pagar sin autenticación de la orden, restablecer contraseña por un correo que se puede interceptar, o permitir recuperar la sesión sin verificar el factor de segundo paso. Se detectan con threat modeling y con pruebas manuales guiadas por la lógica, no con payloads automáticos.</p>
+<table>
+<thead>
+<tr><th>Ejemplo de diseño inseguro</th><th>Por qué es vulnerable</th><th>Diseño seguro</th></tr>
+</thead>
+<tbody>
+<tr><td>El precio viaja en el formulario</td><td>El cliente lo puede cambiar</td><td>El precio se calcula en el servidor</td></tr>
+<tr><td>El cambio de email no pide contraseña</td><td>Cuenta robable en una sesión abierta</td><td>Reautenticación para cambios sensibles</td></tr>
+<tr><td>La contraseña se recupera por pregunta "secreta"</td><td>Los datos personales se investigan</td><td>Enlace de un solo uso con expiración</td></tr>
+</tbody>
+</table>
+<p>Estos errores conviven en la base del Top 10: no se arreglan con una biblioteca sino con decisiones de diseño tomadas antes de codificar. Por eso la categoría apareció en el ranking con fuerza en la edición 2021: la industria aprendió que muchas fallas graves son estructurales, no de implementación.</p>
+<p>Dos categorías más que los equipos subestiman porque no parecen "técnicas": <strong>security misconfiguration</strong> (cabeceras faltantes, páginas de error con información, cifrado desactivado, cuentas por defecto) y <strong>vulnerable components</strong> (bibliotecas con CVE conocidos, versiones viejas de frameworks). La primera se detecta con un escaneo de cabeceras y una revisión de configuración; la segunda con el análisis de dependencias que viste en la lección anterior.</p>
+<table>
+<thead>
+<tr><th>Hallazgo típico</th><th>Categoría</th><th>Fix rápido</th></tr>
+</thead>
+<tbody>
+<tr><td>Cabecera X-Frame-Options ausente</td><td>Misconfiguration</td><td>Agregarla en el servidor web</td></tr>
+<tr><td>Mensajes de error con stack trace</td><td>Misconfiguration</td><td>Log detallado, respuesta genérica</td></tr>
+<tr><td>Framework cuatro versiones atrás</td><td>Vulnerable components</td><td>Actualizar y correr pruebas</td></tr>
+<tr><td>Directorios con listado de archivos activo</td><td>Misconfiguration</td><td>Desactivar el autoindex del servidor</td></tr>
+</tbody>
+</table>
+<p>La lección compartida: el Top 10 no es un examen de trucos de hacker, es un mapa de hábitos de construcción. La mayoría de sus categorías se resuelven con configuración correcta y dependencias actualizadas, no con código ingenioso.</p>
+
+<h2>Detectarlas con herramientas y a mano</h2>
+<p>Las vulnerabilidades del Top 10 se encuentran con tres aproximaciones complementarias: <strong>análisis estático</strong> (SAST) que revisa el código fuente, <strong>análisis dinámico</strong> (DAST) que prueba la aplicación en ejecución, y <strong>pruebas manuales</strong> con proxy, donde un humano explora la lógica de negocio que las herramientas no entienden. En la práctica se usan las tres.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+OWASP ZAP es la puerta de entrada perfecta para el análisis dinámico: es gratis, tiene un escáner automático de un clic y un modo de proxy para pruebas manuales. Correlo solo contra aplicaciones propias, laboratorios o entornos con autorización explícita. El proyecto OWASP mantiene además el Juice Shop, una aplicación deliberadamente vulnerable para practicar sin arriesgar nada ajeno.
+</div>
+<p>En el trabajo real, el flujo suele ser: el SAST corre en cada commit y detecta la inyección estática; el DAST corre en el entorno de integración y encuentra configuraciones y fallas de exposición; y el pentester humano caza los IDOR y los problemas de lógica, que son los que más aparecen en el Top 10 actual y los que menos detectan las herramientas.</p>
+
+<h3>Un hallazgo de acceso roto en el reporte</h3>
+<p>El ejemplo clásico de IDOR es un endpoint de perfil que recibe el identificador por URL: <code>/api/usuarios/42/perfil</code>. Si el servidor no valida que la sesión corresponda al usuario 42, cualquier usuario autenticado puede leer el perfil de todos los demás iterando el número. La corrección no es "ocultar el id" sino validar la propiedad del recurso en el servidor, en cada endpoint.</p>
+<p>El mismo patrón se repite en la subida de privilegios: un endpoint de administración que confía en que "solo los admin llegan hasta acá" desde la interfaz. Como el atacante puede construir la petición directamente, la única defensa es una verificación de rol en el servidor. Los escáneres automáticos encuentran muchas de estas fallas, pero las de lógica (como "comprar un producto y pagar cero porque el precio viaja en el formulario") solo las ve la prueba manual.</p>
+
+<h2>Ejemplo completo: el fallo de autorización y su corrección</h2>
+<p>Primero, el patrón vulnerable en un endpoint de una API, donde el servidor usa el id de la petición sin verificar la sesión. Después, la corrección con una validación de propiedad del recurso.</p>
+<pre><code># Vulnerable: confía en el id que envía el cliente
+@app.get("/api/usuarios/{usuario_id}/perfil")
+def ver_perfil(usuario_id):
+    perfil = db.query("SELECT * FROM perfiles WHERE id = ?", usuario_id)
+    return perfil
+
+# Corregido: valida que el recurso pertenezca a la sesión
+@app.get("/api/usuarios/{usuario_id}/perfil")
+def ver_perfil(usuario_id):
+    sesion = obtener_sesion(request.headers.get("Authorization"))
+    if sesion.usuario_id != usuario_id:
+        return {"error": "sin permiso"}, 403
+    perfil = db.query("SELECT * FROM perfiles WHERE id = ?", usuario_id)
+    return perfil</code></pre>
+<p>La diferencia está en una línea de decisión: si la sesión autenticada no es dueña del recurso pedido, la respuesta es 403. Sin esa línea, el endpoint es un agujero de acceso abierto para cualquiera con una cuenta. Nótese además que la query usa el placeholder <code>?</code>, que la parametriza y neutraliza la inyección SQL al mismo tiempo.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El acceso roto también aparece en el front: ocultar un botón o un menú en el cliente no es autorización. El usuario siempre puede leer el código JavaScript y construir la petición que quiera con curl o un proxy. La autorización real se verifica en el servidor, en cada operación, y nunca depende de lo que la interfaz "deja ver".
+</div>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+"La URL es larga, nadie la va a adivinar" o "el id se genera aleatorio, es suficiente" son frases que aparecen en el análisis de casi toda filtración. Los atacantes no adivinan: enumeran. Si el servidor no valida la autorización, el atacante itera ids, prueba roles, cambia métodos y cuenta con que la confianza del servidor sea mayor que la suya. La corrección es sistemática: autorización por defecto (denegar todo lo que no se permite explícitamente), validación de propiedad del recurso en cada endpoint y pruebas específicas de acceso horizontal y vertical en el ciclo de pruebas.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se usa el Top 10 como mapa</strong>: las guías internas de desarrollo de la empresa se organizan por las categorías del ranking, con ejemplo vulnerable y corregido para cada una.</li>
+<li><strong>Se corre SAST en cada merge</strong>: el análisis estático detecta las variantes de inyección y de crypto débil antes de que lleguen a un entorno compartido.</li>
+<li><strong>Se escanea dinámicamente en integración</strong>: OWASP ZAP corre sobre la versión desplegada en staging y reporta misconfiguración, headers ausentes y exposición de datos.</li>
+<li><strong>Se prueba la autorización a mano</strong>: el tester o el pentester prueba acceso horizontal (usuario A ve datos de B) y vertical (usuario común hace cosas de admin) con cuentas de prueba.</li>
+<li><strong>Se reporta por severidad y CWE</strong>: cada hallazgo se documenta con su categoría OWASP, su CWE y su reproducción, para que el equipo técnico pueda arreglarlo y verificar el fix.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Desplegá OWASP Juice Shop (la app vulnerable de práctica) en tu máquina con Docker y abrila en el navegador.</li>
+<li>Con la consola del navegador, explorá las peticiones de red y buscá endpoints que devuelvan datos de otros usuarios con solo cambiar un número.</li>
+<li>Usá OWASP ZAP como proxy contra el Juice Shop y corré el escaneo automático; anotá qué hallazgos aparecen y a qué categoría del Top 10 corresponden.</li>
+<li>Buscá en el código del Juice Shop un endpoint con IDOR documentado en su wiki y explicá en un párrafo la corrección que aplicarías.</li>
+<li>Escribí una query parametrizada en el lenguaje que prefieras para un login y contrastala con la versión concatenada que permite inyección.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya viste el Top 10 en acción sobre una aplicación real (aunque deliberadamente vulnerable), y sabés explicar sus dos protagonistas: la autorización rota y la inyección.</p>
+<p class="lesson-end">Siguiente lección: Autenticación y sesiones seguras.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

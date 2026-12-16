@@ -1,0 +1,143 @@
+{
+  "id": "COM-010",
+  "slug": "com-010",
+  "titulo": "Diplomacia y Protocolo Empresarial",
+  "facultad": "COM",
+  "departamento": "COM-GEN",
+  "descripcion": "Cómo manejar situaciones diplomáticas en los negocios, etiqueta profesional, protocolo en reuniones y eventos, y negociar en contextos sensibles. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de diplomacia y protocolo empresarial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de diplomacia y protocolo empresarial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_COM-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Etiqueta empresarial",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es el protocolo empresarial",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Etiqueta en reuniones de negocios",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Vestimenta y apariencia profesional",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Saludos y presentaciones formales",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Tarjetas de presentación y networking",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Diplomacia en negocios",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es la diplomacia empresarial",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Manejar situaciones sensibles",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Negociar en contextos políticos o culturales",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Construir alianzas estratégicas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Resolver disputas diplomáticamente",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Eventos y ceremonias",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Organizar eventos empresariales",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Protocolo en cenas y eventos formales",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Recibir visitas internacionales",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tu imagen como diplomático empresarial",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-010/config.js",
+  "rutaIndex": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0f766e"
+}

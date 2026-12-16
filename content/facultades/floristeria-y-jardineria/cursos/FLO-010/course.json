@@ -1,0 +1,143 @@
+{
+  "id": "FLO-010",
+  "slug": "flo-010",
+  "titulo": "Terapia Floral y Bienestar con Plantas",
+  "facultad": "FLO",
+  "departamento": "FLO-GEN",
+  "descripcion": "Uso terapéutico de flores y plantas: hortiterapia, aromaterapia con flores, talleres de bienestar floral, jardines terapéuticos y aplicaciones del contacto con la naturaleza para la salud mental. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de terapia floral y bienestar con plantas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de terapia floral y bienestar con plantas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_FLO-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Terapia floral y hortiterapia",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es la hortiterapia",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Beneficios terapéuticos de plantas y flores",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Talleres de bienestar floral",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Jardines terapéuticos y sensoriales",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Aplicaciones en salud mental y bienestar",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Aromaterapia y flores",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Aromaterapia con flores y esencias",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Aceites esenciales florales",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Rituales de cuidado personal con flores",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Spas y centros de bienestar floral",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Productos de bienestar con flores",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Programas de bienestar",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de programas de terapia floral",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Facilitación de talleres grupales",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación de impacto en bienestar",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: programa de bienestar floral completo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/floristeria-y-jardineria/cursos/FLO-010/config.js",
+  "rutaIndex": "content/facultades/floristeria-y-jardineria/cursos/FLO-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00cec9"
+}

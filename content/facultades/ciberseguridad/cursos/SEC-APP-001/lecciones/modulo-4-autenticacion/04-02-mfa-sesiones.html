@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MFA y gestión de sesiones - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 4 · Autenticación y sesiones</span>
+</header>
+<main class="lesson-content">
+<h1>MFA y gestión de sesiones</h1>
+<p class="lead">La contraseña ya no alcanza: los ataques de phishing y credential stuffing la roban en masa. El MFA agrega una segunda prueba de identidad, y la gestión de sesiones decide cuánto vive esa prueba antes de volverse un riesgo. Esta lección cubre TOTP, WebAuthn, rotación y detección de sesiones secuestradas, que es el corazón de cualquier sistema de autenticación profesional.</p>
+
+<blockquote>
+El MFA no protege porque el segundo factor sea irrompible, sino porque cambia el modelo del atacante: robar la contraseña ya no basta, y la mayoría de los ataques automáticos abandona el intento cuando aparece una pantalla de segundo factor. La sesión, por su parte, es la puerta que queda abierta después del login: hay que cerrarla cuando no se usa y reemplazarla cuando se sospecha de ella.
+</blockquote>
+
+<h2>Qué es el MFA y por qué importa</h2>
+<p>La autenticación de múltiples factores exige pruebas de al menos dos categorías distintas: algo que sabés (la contraseña), algo que tenés (un teléfono, una llave de seguridad) o algo que sos (biometría). La clave es la mezcla de categorías: un atacante que te robó la contraseña por phishing no tiene tu teléfono, y el ataque se detiene ahí. La autenticación de dos factores con dos contraseñas distintas no es MFA, es simplemente pedir dos veces lo mismo.</p>
+<table>
+<thead>
+<tr><th>Factor</th><th>Ejemplo</th><th>Cómo se roba</th></tr>
+</thead>
+<tbody>
+<tr><td>Algo que sabés</td><td>Contraseña, PIN</td><td>Phishing, fuerza bruta, reutilización</td></tr>
+<tr><td>Algo que tenés</td><td>TOTP, llave hardware, SMS</td><td>SIM swapping, robo físico, malware</td></tr>
+<tr><td>Algo que sos</td><td>Huella, rostro</td><td>Fotografías, datos biométricos filtrados</td></tr>
+</tbody>
+</table>
+<p>Los tres se pueden atacar, pero atacarlos a todos a la vez es un trabajo de orden de magnitud mayor. Por eso las plataformas grandes empujan el MFA por defecto, y por eso las normativas de cumplimiento lo exigen para administradores.</p>
+
+<h3>Los problemas del SMS como segundo factor</h3>
+<p>El SMS es el MFA más cómodo y el más atacado: un atacante puede engañar a la operadora para portar tu número (SIM swapping) y recibir los códigos él mismo. OWASP lo considera el peor de los factores "algo que tenés". Si lo ofrecés, ofrecelo como opción de último recurso y privilegiá las aplicaciones autenticadoras o las llaves hardware.</p>
+
+<h2>TOTP y HOTP: los códigos de tiempo</h2>
+<p><strong>HOTP</strong> (HMAC One-Time Password) genera códigos basados en un contador compartido: cada código vale una sola vez y el contador avanza en ambos lados. <strong>TOTP</strong> es HOTP con un reloj en lugar de un contador: el código cambia cada 30 segundos y sirve durante esa ventana. Lo que ves en Google Authenticator, Authy o las apps de banco es TOTP, que se implementa con el estándar RFC 6238.</p>
+<table>
+<thead>
+<tr><th>Propiedad</th><th>HOTP</th><th>TOTP</th></tr>
+</thead>
+<tbody>
+<tr><td>Base del código</td><td>Contador incremental</td><td>Hora actual</td></tr>
+<tr><td>Ventana de validez</td><td>Hasta que se use</td><td>30 segundos</td></tr>
+<tr><td>Uso típico</td><td>Dispositivos offline, backups</td><td>Apps de autenticación</td></tr>
+<tr><td>Riesgo</td><td>Desincronización del contador</td><td>Replay dentro de la ventana</td></tr>
+</tbody>
+</table>
+<p>La implementación es sorprendentemente corta gracias a las bibliotecas: el secreto TOTP se guarda en el servidor cifrado y en el dispositivo del usuario, y ambos derivan el mismo código. El servidor acepta el código si coincide dentro de una pequeña tolerancia de ventanas para cubrir la deriva del reloj del teléfono.</p>
+
+<h3>U2F y WebAuthn: el factor de hardware</h3>
+<p><strong>WebAuthn</strong> (del W3C) es el estándar moderno que reemplaza a U2F: usa criptografía de clave pública donde el dispositivo guarda la clave privada y el servidor solo la pública, eliminando el secreto compartido del servidor. Contra phishing, WebAuthn es superior al TOTP porque vincula la credencial al origen del sitio: la llave no firma para un dominio falso aunque le pidan. Cada vez más apps lo ofrecen como "passkey".</p>
+
+<h2>Gestión de sesiones</h2>
+<p>La sesión es el estado que el servidor mantiene entre el login y el logout. Una sesión mal administrada es un secuestro esperando pasar: si el atacante consigue el identificador de sesión (la cookie de sesión), se convierte en el usuario sin necesidad de conocer su contraseña. Las reglas básicas son cookie con <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>, identificador largo e impredecible, y rotación tras eventos sensibles.</p>
+<table>
+<thead>
+<tr><th>Práctica</th><th>Qué evita</th><th>Dónde se configura</th></tr>
+</thead>
+<tbody>
+<tr><td><code>HttpOnly</code></td><td>Que JavaScript lea la cookie</td><td>Set-Cookie del servidor</td></tr>
+<tr><td><code>Secure</code></td><td>Que viaje por HTTP plano</td><td>Set-Cookie del servidor</td></tr>
+<tr><td><code>SameSite</code></td><td>Envío cruzado en CSRF</td><td>Set-Cookie del servidor</td></tr>
+<tr><td>Rotación de sesión</td><td>Session fixation</td><td>Al hacer login y al cambiar privilegios</td></tr>
+<tr><td>Expiración</td><td>Reuso de sesiones robadas</td><td>Tiempo de vida y de inactividad</td></tr>
+</tbody>
+</table>
+<p>La <strong>rotación de sesión</strong> es la pieza que más se olvida: al autenticarse, se genera un ID de sesión nuevo y se descarta el que traía el usuario de la fase de login. Sin esa rotación, un atacante que fijó una sesión en el usuario (session fixation) se queda con la sesión autenticada cuando el usuario completa el login.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Generar el ID de sesión con <code>Math.random()</code>, <code>rand()</code> o un timestamp es un anti-patrón fatal: esos valores son predecibles o tienen poca entropía, y un atacante puede adivinar la sesión de otro usuario por fuerza bruta. La corrección: usar siempre el generador criptográficamente seguro del framework (<code>secrets.token_urlsafe</code> en Python, <code>crypto.randomBytes</code> en Node) y dejar que la cookie sea solo un puntero opaco a un registro en el servidor.
+</div>
+
+<h2>Expiración y detección de secuestro</h2>
+<p>Una sesión eterna es una bomba de tiempo: la cookie robada sirve indefinidamente. La expiración por inactividad (30 minutos suele ser un buen punto de partida) corta el reuso de sesiones robadas en reposo, y la expiración absoluta (8 horas) limita incluso al usuario legítimo que dejó el navegador abierto. Para detectar el secuestro se comparan huellas: dirección IP, User-Agent y geolocalización razonable; un cambio brusco de IP con una actividad normal es señal de alerta.</p>
+<pre><code>def crear_sesion(usuario, request):
+    sid = secrets.token_urlsafe(32)
+    sesion = {
+        "uid": usuario.id,
+        "created": time.time(),
+        "last_seen": time.time(),
+        "ip": request.remote_addr,
+        "ua": request.user_agent,
+    }
+    guardar_en_cache(sid, sesion, ttl=1800)
+    return sid</code></pre>
+<p>Ese código muestra la esencia: identificador impredecible de 32 bytes, expiración por TTL del caché y datos de contexto para detectar anomalías. En un sistema real esa lógica la provee el framework, pero entenderla te deja auditar si lo hace bien.</p>
+
+<h2>Los atributos de la cookie de sesión en detalle</h2>
+<p>Cada atributo de la cookie responde a una amenaza distinta, y el orden en que se configuran importa. <code>HttpOnly</code> cierra la puerta a que un script del navegador (un XSS) lea el valor. <code>Secure</code> impide que la cookie viaje por HTTP plano, donde un atacante en la misma red la captura. <code>SameSite</code> controla si la cookie se envía en peticiones que vienen de otros sitios, y con valor <code>Strict</code> bloquea el envío en navegación cruzada, matando gran parte del CSRF.</p>
+<h3>SameSite: Lax vs Strict</h3>
+<p><code>SameSite=Lax</code> permite la cookie en navegaciones normales (hacer clic en un enlace) pero la bloquea en subrequests de otros orígenes; <code>SameSite=Strict</code> la bloquea incluso en la navegación por clic, lo que molesta la usabilidad de los enlaces de confirmación que llegan por correo. La regla pragmática: <code>Strict</code> para la sesión principal y <code>Lax</code> si la app depende de enlaces externos. El dominio restringido y el prefijo <code>__Host-</code> (que exige <code>Secure</code> y rechaza el dominio padre) completan una cookie a prueba de balas.</p>
+
+<h2>Ejemplo completo: TOTP con la biblioteca pyotp</h2>
+<p>La generación y verificación de TOTP en Python usando <code>pyotp</code>, el patrón típico de registro del segundo factor:</p>
+<pre><code>import pyotp
+
+secreto = pyotp.random_base32()
+totp = pyotp.TOTP(secreto)
+
+print("Secret (guardar cifrado):", secreto)
+print("Codigo actual:", totp.now())
+
+def verificar(codigo_ingresado):
+    return totp.verify(codigo_ingresado, valid_window=1)
+
+print("Codigo correcto?", verificar(totp.now()))
+print("Codigo invalido?", verificar("000000"))</code></pre>
+<p><code>random_base32</code> genera el secreto que se le muestra al usuario como QR para cargar en su app autenticadora. <code>totp.now</code> calcula el código de los 30 segundos actuales y <code>verify</code> lo valida con una ventana de tolerancia. En producción el secreto se guarda cifrado en el servidor, nunca en claro en la base.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>MFA escalonado</strong>: contraseña primero, TOTP después; WebAuthn se ofrece a usuarios avanzados y admin. Los códigos de recuperación se muestran una vez al registrar el factor.</li>
+<li><strong>Rotación y revocación</strong>: al cambiar la contraseña o el MFA se invalidan todas las sesiones activas y se notifica por correo. Al reportar un dispositivo perdido se revoca su sesión y su factor.</li>
+<li><strong>Detector de anomalías</strong>: logins desde IP nueva o país distinto disparan verificación extra; la sesión se revoca al detectar la huella cambiada.</li>
+<li><strong>Auditoría de sesión</strong>: se registra creación, rotación, expiración y cierre de cada sesión, porque sin ese log no se puede reconstruir un incidente de secuestro.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá <code>pyotp</code> y generá un secreto con <code>pyotp.random_base32()</code>.</li>
+<li>Mostrá el código actual con <code>totp.now()</code> y comprobá que cambia a los 30 segundos.</li>
+<li>Verificá un código correcto y uno incorrecto con <code>verify</code>, y probá un código de la ventana anterior.</li>
+<li>Simulá un login en la app de DVWA: entrá a la página de sesión y fijate si el ID de sesión cambia después de autenticarte (eso es la rotación).</li>
+<li>Explicá qué pasaría en tu flujo si la cookie de sesión no tuviera <code>HttpOnly</code> y un XSS le robara el valor.</li>
+</ol>
+<p>Si completaste los 5 pasos, sabés implementar un segundo factor y auditar que una sesión viva el tiempo justo, con rotación y detección de robo.</p>
+<p class="lesson-end">Siguiente lección: qué son los JWT y cómo el flujo de OAuth 2.0 delega la autenticación sin exponer contraseñas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

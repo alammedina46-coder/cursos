@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP, HTTPS y TLS - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 1 · Redes y protocolos</span>
+</header>
+<main class="lesson-content">
+<h1>HTTP, HTTPS y TLS</h1>
+<p class="lead">El protocolo que transporta casi todo lo que hacés online es HTTP, y su versión cifrada HTTPS viaja sobre TLS. Para el analista de seguridad, leer un request y un response con fluidez es tan básico como sumar: cada vulnerabilidad de aplicación se materializa en una petición HTTP. Esta lección te enseña la estructura del protocolo, las cabeceras clave y la capa de cifrado que protege el tráfico en tránsito.</p>
+
+<blockquote>
+HTTP es un protocolo de texto: podés leer, copiar, modificar y reenviar cada petición con herramientas como curl, netcat o un proxy. Por eso el analista trabaja siempre sobre el tráfico crudo, y por eso todo lo que viaja sin TLS es legible para cualquiera que esté en el medio.
+</blockquote>
+
+<h2>La anatomía de un request y un response</h2>
+<p>Un <strong>request</strong> HTTP tiene cuatro partes: la <strong>línea de petición</strong> (método, ruta y versión), las <strong>cabeceras</strong>, la <strong>línea en blanco</strong> que separa cabeceras del cuerpo, y el <strong>cuerpo</strong> opcional. Un <strong>response</strong> tiene la misma estructura pero arranca con la <strong>línea de estado</strong>, que incluye el código numérico y su mensaje.</p>
+<pre><code># Request
+GET /login HTTP/1.1
+Host: 127.0.0.1:8080
+User-Agent: Mozilla/5.0
+Accept: text/html
+Cookie: sessionid=abc123
+
+# Response
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 5120
+Set-Cookie: sessionid=new456; HttpOnly; Secure; SameSite=Lax</code></pre>
+
+<h3>Códigos de estado que tenés que conocer de memoria</h3>
+<p>Los códigos se agrupan por centenas y funcionan como diagnóstico. Un <code>302</code> inesperado puede revelar un control de acceso que redirige, un <code>403</code> es la barrera que hay que intentar cruzar de forma legítima, y un <code>500</code> puede filtrar detalles del servidor en el body.</p>
+<table>
+<thead>
+<tr><th>Código</th><th>Clase</th><th>Qué significa para el analista</th></tr>
+</thead>
+<tbody>
+<tr><td>200</td><td>Éxito</td><td>El recurso se sirvió con normalidad</td></tr>
+<tr><td>301/302</td><td>Redirección</td><td>Se movió el recurso; hay que seguir el flujo</td></tr>
+<tr><td>401</td><td>No autenticado</td><td>Falta credencial o token</td></tr>
+<tr><td>403</td><td>Prohibido</td><td>Autenticado pero sin permiso</td></tr>
+<tr><td>404</td><td>No encontrado</td><td>El recurso no existe</td></tr>
+<tr><td>500</td><td>Error interno</td><td>Error del servidor; puede filtrar detalles</td></tr>
+</tbody>
+</table>
+
+<h3>Métodos HTTP y el flujo de una petición</h3>
+<p>La forma más rápida de ver el protocolo en acción es con <code>curl -v</code>: esa opción muestra cada paso del intercambio, desde la resolución DNS hasta el código de respuesta, incluidas las cabeceras que viajan en ambos sentidos. Leer esa salida con fluidez es una habilidad de analista que se usa todos los días.</p>
+<pre><code># Ver el intercambio HTTP completo contra un servicio local
+curl -v http://127.0.0.1:8080/
+
+# Solo las cabeceras de respuesta (HEAD)
+curl -sI http://127.0.0.1:8080/
+
+# Mostrar el request y response completos
+curl -si http://127.0.0.1:8080/</code></pre>
+<p>En la salida de <code>curl -v</code>, lo que comienza con <code>&gt;</code> es lo que envía tu cliente (el request) y lo que comienza con <code>&lt;</code> es la respuesta del servidor. Saber distinguir ambos lados es el primer paso para leer cualquier conversación HTTP.</p>
+
+<h2>Métodos HTTP y cabeceras críticas</h2>
+<p>Cada método expresa una intención: <code>GET</code> lee, <code>POST</code> envía datos, <code>PUT</code> reemplaza, <code>PATCH</code> actualiza, <code>DELETE</code> borra, <code>OPTIONS</code> consulta métodos permitidos. En seguridad el método importa porque define dónde viajan los datos: lo que va por GET queda en la URL, en logs y en el historial.</p>
+<table>
+<thead>
+<tr><th>Método</th><th>Intención</th><th>Riesgo / uso en seguridad</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td>Leer un recurso</td><td>Datos en la URL: quedan en logs</td></tr>
+<tr><td>POST</td><td>Enviar datos</td><td>Envío de credenciales y formularios</td></tr>
+<tr><td>PUT</td><td>Reemplazar un recurso</td><td>Subida de archivos sin control</td></tr>
+<tr><td>DELETE</td><td>Borrar un recurso</td><td>Abuso si falta control de acceso</td></tr>
+<tr><td>OPTIONS</td><td>Consultar métodos permitidos</td><td>Reconocimiento del servidor</td></tr>
+</tbody>
+</table>
+<p>Un análisis de aplicaciones arranca mapeando qué métodos acepta cada endpoint: un <code>DELETE</code> o un <code>PUT</code> expuesto sin autenticación es un hallazgo crítico, y un servidor que responde a <code>OPTIONS</code> con métodos de más te delata superficie de ataque.</p>
+<table>
+<thead>
+<tr><th>Cabecera</th><th>Qué hace</th><th>Relevancia en seguridad</th></tr>
+</thead>
+<tbody>
+<tr><td>Host</td><td>Dominio solicitado</td><td>Base de ataques de host header</td></tr>
+<tr><td>Cookie / Set-Cookie</td><td>Mantiene la sesión</td><td>Atributos HttpOnly, Secure, SameSite</td></tr>
+<tr><td>Content-Type</td><td>Formato del cuerpo</td><td>Su interpretación incorrecta causa inyecciones</td></tr>
+<tr><td>Authorization</td><td>Token en APIs</td><td>Generalmente esquema Bearer</td></tr>
+<tr><td>Referer</td><td>Página de origen</td><td>Filtra información y alimenta ataques</td></tr>
+</tbody>
+</table>
+
+<h3>Las cabeceras de seguridad que debe mandar el servidor</h3>
+<p>Las respuestas HTTP deberían traer cabeceras de seguridad que endurecen la aplicación: <code>Strict-Transport-Security</code> (HSTS) obliga a usar HTTPS, <code>Content-Security-Policy</code> (CSP) limita qué recursos puede cargar la página, <code>X-Frame-Options</code> bloquea el clickjacking y <code>X-Content-Type-Options</code> evita que el navegador "adivine" el tipo de contenido. En una auditoría, la ausencia de estas cabeceras se reporta como hallazgo de configuración.</p>
+
+<h3>Leer una cookie con ojo crítico</h3>
+<p>La cabecera <code>Set-Cookie</code> puede traer atributos de seguridad: <code>HttpOnly</code> (inaccesible desde JavaScript), <code>Secure</code> (solo viaja por HTTPS) y <code>SameSite</code> (controla el envío entre sitios). Una cookie de sesión sin <code>HttpOnly</code> y sin <code>Secure</code> es un hallazgo inmediato en cualquier revisión.</p>
+
+<h2>HTTPS y TLS: el cifrado en tránsito</h2>
+<p><strong>HTTP</strong> en claro es como una postal abierta. <strong>TLS</strong> (Transport Layer Security) envuelve ese tráfico en un canal cifrado y autenticado, y eso es lo que llamamos <strong>HTTPS</strong>. TLS garantiza tres propiedades: confidencialidad (nadie lee el contenido), integridad (nadie lo modifica sin detectarse) y autenticación del servidor (el cliente habla realmente con el sitio esperado, mediante certificados).</p>
+
+<h3>El handshake TLS simplificado</h3>
+<p>El <strong>handshake</strong> es la negociación inicial: el cliente saluda indicando versiones y suites de cifrado, el servidor responde con su certificado, el cliente verifica ese certificado contra una autoridad de confianza y ambas partes derivan la clave de sesión. A partir de ahí el tráfico se cifra con cifrado simétrico, que es mucho más rápido.</p>
+<table>
+<thead>
+<tr><th>Paso</th><th>Quién</th><th>Qué ocurre</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Cliente</td><td>ClientHello: versiones y cifrados soportados</td></tr>
+<tr><td>2</td><td>Servidor</td><td>ServerHello + certificado + elige suite</td></tr>
+<tr><td>3</td><td>Cliente</td><td>Verifica el certificado contra una CA</td></tr>
+<tr><td>4</td><td>Ambos</td><td>Intercambio de claves y arranque del canal cifrado</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Para ver el handshake TLS en vivo, agregá la opción <code>-t</code> a <code>openssl s_client</code> o abrí una captura de Wireshark de una conexión HTTPS y filtrá por <code>tls.handshake.type == 1</code> para ver el ClientHello. Ver esos paquetes una sola vez hace más claro el mecanismo que cualquier diagrama.
+</div>
+
+<h3>SNI, HTTP/2 y HTTP/3: el HTTP moderno</h3>
+<p>El <strong>SNI</strong> (Server Name Indication) es un campo del handshake TLS que dice al servidor qué dominio se está pidiendo, permitiendo que un mismo servidor albergue muchos sitios con certificados distintos. <strong>HTTP/2</strong> multiplexa varias peticiones en una sola conexión y <strong>HTTP/3</strong> corre sobre UDP (QUIC) para reducir la latencia. Para el analista importan porque cambian qué esperás ver en una captura: el tráfico HTTP/2 y HTTP/3 no se ve como líneas HTTP legibles de la misma forma que HTTP/1.1.</p>
+<table>
+<thead>
+<tr><th>Versión</th><th>Transporte</th><th>Qué cambia para el análisis</th></tr>
+</thead>
+<tbody>
+<tr><td>HTTP/1.1</td><td>TCP</td><td>Tráfico legible en claro si no hay TLS</td></tr>
+<tr><td>HTTP/2</td><td>TCP + TLS (ALPN)</td><td>Multiplexado; frames, no líneas</td></tr>
+<tr><td>HTTP/3</td><td>UDP (QUIC)</td><td>No corre sobre TCP; Wireshark lo muestra distinto</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Que un sitio "tenga HTTPS" no garantiza que la conexión sea segura: hay que verificar el certificado. Un certificado emitido para otro dominio, un certificado caducado o un aviso del navegador que ignorás son señales de una posible intercepción de tráfico (man-in-the-middle).
+</div>
+
+<h2>Autenticación HTTP y sesiones</h2>
+<p>El protocolo HTTP no tiene memoria: cada request es independiente. Para que una aplicación recuerde quién sos, se usan <strong>cookies de sesión</strong> o <strong>tokens</strong>: el servidor entrega un identificador al autenticarte y tu cliente lo reenvía en cada petición. Por eso la cabecera <code>Cookie</code> y <code>Authorization</code> son tan sensibles: quien las roba, roba tu sesión. La autenticación HTTP básica (<code>Authorization: Basic base64(usuario:clave)</code>) es un método antiguo que, si no va sobre HTTPS, envía las credenciales en claro en cada petición.</p>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Cómo viaja</th><th>Riesgo</th></tr>
+</thead>
+<tbody>
+<tr><td>Cookie de sesión</td><td>Cabecera Cookie</td><td>Robo de cookie = robo de sesión</td></tr>
+<tr><td>Bearer token (API)</td><td>Cabecera Authorization</td><td>Token expuesto en logs o en claro</td></tr>
+<tr><td>Basic auth</td><td>Base64 en Authorization</td><td>En claro si no hay TLS</td></tr>
+<tr><td>Token en la URL</td><td>Parámetro de query</td><td>Queda en historial y en logs de proxy</td></tr>
+</tbody>
+</table>
+<p>La regla que se repite en toda auditoría: los secretos de autenticación viajan en cabeceras y jamás en la URL. Un token en la query string es un hallazgo, porque los logs del servidor y del proxy lo guardan sin cifrar.</p>
+
+<h2>Ejemplo completo: inspeccionar tráfico HTTP y TLS</h2>
+<p>Este flujo usa <code>curl</code> y <code>openssl</code> contra localhost y contra un sitio HTTPS conocido, para ver la diferencia entre HTTP en claro y el canal cifrado.</p>
+<pre><code># 1. Ver cabeceras de respuesta de un servicio local en claro
+curl -sI http://127.0.0.1:8080/
+
+# 2. Enviar un POST y ver la respuesta completa
+curl -s -X POST http://127.0.0.1:8080/login \
+  -d "username=admin&amp;password=prueba" -i | head -n 20
+
+# 3. Ver la cadena de certificados de un sitio HTTPS
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  2&gt;/dev/null | openssl x509 -noout -text | head -n 30
+
+# 4. Ver qué versión de TLS y qué suite de cifrado negocia el sitio
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  2&gt;/dev/null | grep -E "Protocol|Cipher"</code></pre>
+<p>El primer comando muestra el tráfico en claro que cualquiera podría leer en la red. El segundo muestra cómo se envían credenciales en un login. Los dos últimos verifican la identidad y el cifrado negociado, algo que el analista revisa en cada evaluación.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se empieza por el flujo normal</strong>: antes de buscar fallos, se analiza el tráfico de la aplicación con curl o un proxy para mapear endpoints, métodos y parámetros.</li>
+<li><strong>Se verifica TLS antes de confiar</strong>: en auditorías se revisa la cadena de certificados, la versión de TLS habilitada y la presencia de cifrados débiles o protocolos antiguos (TLS 1.0, 1.1).</li>
+<li><strong>Se guarda la evidencia del request</strong>: cada hallazgo se documenta con el request y el response completos, porque un reporte sin reproducibilidad no sirve.</li>
+<li><strong>Se comprueba que nada sensible viaje en claro</strong>: credenciales, tokens y cookies por HTTP en claro son hallazgos críticos en cualquier evaluación.</li>
+<li><strong>Se revisan las cabeceras de seguridad</strong>: la presencia o ausencia de HSTS, CSP y otras cabeceras se reporta como parte del estado de la aplicación.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es desactivar la verificación de certificados "para que funcione más rápido" o "porque es un entorno de prueba": en curl la opción <code>-k</code> y en muchos clientes "aceptar el certificado de todas formas". Esa costumbre llevada a producción permite que un atacante en el medio lea todo el tráfico sin que nadie se entere. La corrección: jamás desactivar la verificación fuera de un laboratorio local aislado, y en el lab solo sobre tu propia infraestructura.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abrí la pestaña Network de las herramientas de desarrollador y recargá un sitio HTTPS que uses a diario.</li>
+<li>Seleccioná la petición del documento principal y copiá la línea de petición y las cabeceras de respuesta.</li>
+<li>Identificá el método, el código de estado y al menos tres cabeceras de seguridad presentes o su ausencia.</li>
+<li>Con <code>echo | openssl s_client -connect ejemplo.com:443</code>, anotá la versión de TLS y la suite de cifrado negociadas.</li>
+<li>Escribí un párrafo explicando qué garantiza TLS sobre la tríada CIA y qué pasaría con las credenciales si el login viajara en claro.</li>
+</ol>
+<p>Si completaste los 5 pasos, leés un request, un response y una negociación TLS con fluidez: la base del análisis de tráfico con Wireshark.</p>
+<p class="lesson-end">Siguiente lección: Análisis de tráfico con Wireshark.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

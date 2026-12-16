@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitigación: consultas parametrizadas - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 2 · Inyección</span>
+</header>
+<main class="lesson-content">
+<h1>Mitigación: consultas parametrizadas</h1>
+<p class="lead">La consulta parametrizada (prepared statement) es la corrección definitiva de la inyección SQL: el input jamás se pega al SQL, viaja aparte y la base de datos lo trata como dato. Esta lección te enseña el patrón correcto en Python, Node y con ORMs, y por qué la validación de entrada, aunque no reemplaza a la parametrización, es la segunda capa que un trabajo real siempre pide.</p>
+
+<blockquote>
+Parametrizar no es "una técnica más": es cambiar la arquitectura de la consulta. El SQL se envía una vez con huecos (<code>?</code> o <code>:nombre</code>) y los valores se envían por un canal separado. Como los valores nunca se mezclan con el texto de la consulta, no hay nada que inyectar: el payload <code>' OR '1'='1</code> queda literalmente en el campo, y se busca un usuario que se llame así.
+</blockquote>
+
+<h2>El patrón correcto en Python</h2>
+<p>Tanto <code>sqlite3</code> como <code>psycopg2</code> soportan placeholders. La diferencia está en el estilo: <code>sqlite3</code> usa <code>?</code> y <code>psycopg2</code> usa <code>%s</code>. La idea es idéntica, y el código inseguro también lo es:</p>
+<pre><code># MAL: concatenación vulnerable
+cur.execute("SELECT * FROM users WHERE email = '" + email + "'")
+
+# BIEN: sqlite3 con placeholder ?
+cur.execute("SELECT * FROM users WHERE email = ?", (email,))
+
+# BIEN: psycopg2 con placeholder %s
+cur.execute("SELECT * FROM users WHERE email = %s", (email,))</code></pre>
+<p>El argumento extra es una tupla con los valores. Cada placeholder toma su posición y el driver escapa el valor antes de mandarlo al motor. No se trata de "sanear": se trata de que el valor ni siquiera participa del texto SQL.</p>
+
+<h3>Placeholders para cada lenguaje</h3>
+<table>
+<thead>
+<tr><th>Lenguaje / driver</th><th>Placeholder</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Python sqlite3</td><td><code>?</code></td><td><code>cur.execute("... WHERE id = ?", (id,))</code></td></tr>
+<tr><td>Python psycopg2</td><td><code>%s</code></td><td><code>cur.execute("... WHERE id = %s", (id,))</code></td></tr>
+<tr><td>Node node-postgres</td><td><code>$1</code>, <code>$2</code></td><td><code>client.query("... WHERE id = $1", [id])</code></td></tr>
+<tr><td>PHP PDO</td><td><code>?</code> o <code>:nombre</code></td><td><code>$stmt-&gt;execute([$id])</code></td></tr>
+</tbody>
+</table>
+
+<h3>Lo que los placeholders NO arreglan</h3>
+<p>Hay un caso que la parametrización no cubre: cuando el input tiene que ser identificador (nombre de tabla, nombre de columna, ORDER BY) y no valor. <code>ORDER BY $columna</code> no se puede parametrizar porque el motor necesita el texto del identificador. Para eso la única defensa es un allowlist: comparar el input contra una lista fija de columnas permitidas y rechazar cualquier otra cosa. Esta distinción entre "valor" y "identificador" es la pregunta clásica de entrevistas.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La parametrización no elimina la necesidad de pensar: un <code>LIKE</code> parametrizado sigue permitiendo comodines (<code>%</code>) que filtran de más, y un campo que legítimamente es un identificador no se parametriza. La consulta es segura, pero el resultado puede seguir siendo incorrecto. Parametrizar elimina la inyección, no los bugs de lógica.</div>
+
+<h2>Node con node-postgres</h2>
+<p>En Node, el driver <code>pg</code> usa placeholders posicionales con <code>$</code> y un array de valores. La versión vulnerable concatena; la segura pasa el array:</p>
+<pre><code>// MAL
+const res = await client.query(
+  "SELECT * FROM users WHERE email = '" + email + "'");
+
+// BIEN
+const res = await client.query(
+  "SELECT * FROM users WHERE email = $1", [email]);</code></pre>
+
+<h3>ORM seguro: dejar que el ORM haga su trabajo</h3>
+<p>Los ORMs parametrizan por diseño: SQLAlchemy con el query builder, Prisma con <code>findMany</code>, Sequelize con <code>where</code>. El problema nunca es el ORM, es la puerta de escape al SQL crudo mal usada. Si tenés que escribir raw SQL, aplicá las mismas reglas:</p>
+<pre><code># SQLAlchemy query builder (seguro por diseño)
+users = session.query(User).filter(User.email == email).all()
+
+# SQLAlchemy raw con bind (seguro si se usa el bind)
+users = session.execute(
+    text("SELECT * FROM users WHERE email = :email"),
+    {"email": email})</code></pre>
+<p>La regla de oro: si en tu código se ve una variable dentro de un string que termina en SQL, asumí que es un hallazgo hasta demostrar lo contrario.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es tratar la validación de entrada como el sustituto de la parametrización: "valido que el input sea alfanumérico y listo". Eso falla por dos lados: las reglas de validación se escriben mal o se olvidan en un endpoint nuevo, y la validación correcta hoy no garantiza nada cuando mañana alguien agrega un campo nuevo sin regla. La corrección es usar ambas capas con roles distintos: la parametrización elimina la clase entera de bug (defensa estructural), y la validación solo ordena el negocio (defensa de profundidad). Nunca una en lugar de la otra.</div>
+
+<h2>Validación de entrada: la segunda capa</h2>
+<p>La validación no reemplaza a la parametrización, pero en el trabajo real se exige igual: limita el daño cuando la parametrización falla por un caso exótico y, sobre todo, hace el código más predecible. La diferencia de mentalidad es clave: la validación se aplica en el borde (al entrar el dato) y la parametrización en la consulta (al salir hacia la base). Son capas distintas de la misma defensa en profundidad.</p>
+
+<h3>Validar en el borde, no en la consulta</h3>
+<p>Lo correcto es que el endpoint valide el tipo, el largo y el rango del dato antes de llegar a la capa de datos: un email que no es email se rechaza al entrar, no se "arregla" al construir la consulta. La validación temprana también mejora el negocio (errores claros al usuario) y deja el SQL limpio, sin condiciones de escape a mitad de camino:</p>
+<pre><code>import re
+
+def validar_email(email):
+    if len(email) &gt; 254 or not re.match(r"[^@]+@[^@]+\.[^@]+", email):
+        raise ValueError("email invalido")
+    return email
+
+email = validar_email(request.args.get("email"))
+cur.execute("SELECT * FROM users WHERE email = ?", (email,))</code></pre>
+
+<h3>La regla de los identificadores en acción</h3>
+<p>El caso que ninguna parametrización cubre: ordenar o filtrar por columna. La solución es comparar el input contra la lista fija de columnas que el equipo definió y rechazar lo demás. Nunca se "limpia" un identificador para que pase: se permite solo lo que está en la lista:</p>
+<pre><code>COLUMNAS = {"usuario", "email", "fecha_alta"}
+
+orden = request.args.get("orden", "usuario")
+if orden not in COLUMNAS:
+    orden = "usuario"   # valor por defecto, nunca el input
+cur.execute(f"SELECT * FROM users ORDER BY {orden}")</code></pre>
+<p>Fijate que acá el <code>f-string</code> es correcto: la variable ya fue contrastada contra un conjunto cerrado de valores permitidos, así que el SQL solo recibe una de tres palabras que el propio equipo escribió.</p>
+
+<table>
+<thead>
+<tr><th>Capa</th><th>Qué resuelve</th><th>Dónde se aplica</th></tr>
+</thead>
+<tbody>
+<tr><td>Parametrización</td><td>Elimina la inyección SQL</td><td>En toda consulta con datos</td></tr>
+<tr><td>Allowlist de identificadores</td><td>Elimina la inyección en ORDER BY / nombres</td><td>En consultas dinámicas</td></tr>
+<tr><td>Validación de entrada</td><td>Limita el daño y ordena el negocio</td><td>En el borde del endpoint</td></tr>
+<tr><td>Mínimo privilegio de la DB</td><td>Contiene el impacto de un error residual</td><td>En la infraestructura</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: consulta parametrizada de punta a punta</h2>
+<p>Un endpoint en Flask que busca un usuario por email con sqlite3. La versión vulnerable y la segura, ambas listas para correr:</p>
+<pre><code>import sqlite3
+from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/user")
+def user():
+    email = request.args.get("email", "")
+
+    # VULNERABLE
+    cur = db.execute(
+        "SELECT * FROM users WHERE email = '" + email + "'")
+
+    # SEGURO
+    cur = db.execute(
+        "SELECT * FROM users WHERE email = ?", (email,))
+    fila = cur.fetchone()
+    return {"email": fila[1] if fila else None}</code></pre>
+<p>Probás el payload sobre la versión segura y el resultado es el que corresponde a un dato, no a una instrucción:</p>
+<pre><code>curl -s "http://127.0.0.1:5000/user?email=' OR '1'='1"
+curl -s "http://127.0.0.1:5000/user?email=admin@banco.com"</code></pre>
+<p>La primera devuelve <code>null</code> (no hay ningún usuario con ese email literal); la segunda devuelve el usuario real. El mismo payload que en la lección 02-01 abría el login, acá solo busca un nombre de email que no existe.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Estándar del equipo</strong>: las reglas de revisión de código exigen placeholders en toda consulta; el linting (como bandit en Python o eslint-plugin-security) marca concatenaciones automáticamente.</li>
+<li><strong>En los repositorios</strong>: el grep de <code>execute(f</code> o <code>query(" +</code> se corre en cada pull request, y un hallazgo bloquea el merge.</li>
+<li><strong>En la auditoría</strong>: la parametrización se verifica en el código, no en el informe de una herramienta: un SAST puede dar falsos negativos si no entiende el flujo del input.</li>
+<li><strong>En el hardening</strong>: además de parametrizar, se usa una cuenta de base de datos con mínimos privilegios para la app, de modo que un error residual no pueda borrar tablas.</li>
+<li><strong>En las pruebas</strong>: se agrega un caso de test automático que envía payloads de inyección a cada endpoint, para que un futuro "arreglo" que reintroduzca concatenación falle en el CI antes de llegar a producción.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una base <code>lab.db</code> con sqlite3 en tu terminal y una tabla <code>users</code> con dos filas de prueba.</li>
+<li>Escribí un script Python que haga <code>SELECT * FROM users WHERE email = ?</code> con un email tomado de <code>input()</code>.</li>
+<li>Enviá el payload <code>' OR '1'='1</code> y confirmá que la consulta devuelve cero filas (no hay email con ese texto).</li>
+<li>Modificá el script para concatenar (la versión MAL) y repetí el paso 3: anotá qué devuelve ahora.</li>
+<li>Compará los dos resultados y escribí en una línea por qué la parametrización cambió el comportamiento sin tocar la lógica de negocio.</li>
+</ol>
+<p>Si completaste los 5 pasos, viste con tus propios ojos el principio que mata a la inyección: código y datos viajan por canales separados.</p>
+<p class="lesson-end">Siguiente módulo: el lado del navegador, empezando por los tres tipos de XSS.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REST: recursos, rutas y buenas prácticas - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos del backend</span>
+</header>
+<main class="lesson-content">
+<h1>REST: recursos, rutas y buenas prácticas</h1>
+<p class="lead">Ya sabes qué es HTTP y cómo se ve el JSON. Ahora viene el arte del diseño: convertir las necesidades de una aplicación en rutas claras, coherentes y mantenibles. Eso es REST, el estilo de API más usado en el mundo.</p>
+
+<h2>¿Qué es REST y qué significa RESTful?</h2>
+<p>REST (Representational State Transfer) es un estilo arquitectónico para diseñar APIs que fue descrito por Roy Fielding en el año 2000. No es un protocolo ni una librería: es un conjunto de <strong>principios y convenciones</strong> apoyados sobre HTTP.</p>
+
+<blockquote>
+<p>En REST, todo gira alrededor de los <strong>recursos</strong>: las cosas que tu sistema maneja (usuarios, pedidos, productos). Cada recurso tiene una URL y se manipula con los métodos HTTP. Una API que sigue estos principios se llama <strong>RESTful</strong>.</p>
+</blockquote>
+
+<p>Los principios esenciales:</p>
+<ul>
+<li>Identificación de recursos por URL.</li>
+<li>Manipulación de recursos mediante los métodos HTTP (GET, POST, PUT, PATCH, DELETE).</li>
+<li>Respuestas con estado: cada respuesta informa si fue éxito, error, etc.</li>
+<li>Representaciones: el servidor envía una <em>representación</em> del recurso (JSON), no su estructura interna.</li>
+<li>Sin estado: cada petición es independiente y contiene toda la información necesaria.</li>
+</ul>
+
+<h2>Recursos y pluralización</h2>
+<p>La primera decisión de diseño: los nombres. La convención estándar es usar <strong>sustantivos en plural</strong> para nombrar los recursos.</p>
+
+<table>
+<thead>
+<tr><th>Recurso</th><th>URL</th></tr>
+</thead>
+<tbody>
+<tr><td>Usuarios</td><td><code>/usuarios</code></td></tr>
+<tr><td>Pedidos</td><td><code>/pedidos</code></td></tr>
+<tr><td>Productos</td><td><code>/productos</code></td></tr>
+<tr><td>Facturas</td><td><code>/facturas</code></td></tr>
+</tbody>
+</table>
+
+<p>Reglas de oro para los nombres:</p>
+<ul>
+<li>Usa <strong>plural</strong>: <code>/usuarios</code>, no <code>/usuario</code>.</li>
+<li>Usa <strong>sustantivos, nunca verbos</strong>: <code>POST /pedidos</code> significa "crear un pedido". El verbo ya lo aporta el método HTTP.</li>
+<li>Usa <strong>kebab-case o snake_case</strong> para nombres compuestos: <code>/datos-de-facturacion</code> o <code>/datos_de_facturacion</code>. Elige uno y sé consistente.</li>
+<li>Sin mayúsculas ni espacios: <code>/usuarios/42</code>, nunca <code>/Usuarios/42</code>.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No pongas verbos en las URLs de CRUD (<code>GET /obtener-usuarios</code>, <code>POST /crear-usuario</code>). El método HTTP ya dice la acción. Las URLs con verbo aparecen cuando la operación no es un CRUD simple (como <code>POST /login</code>); ahí sí es aceptable.</div>
+
+<h2>Las operaciones de un CRUD en REST</h2>
+<p>El CRUD (Create, Read, Update, Delete) se mapea naturalmente a las rutas:</p>
+
+<pre><code>GET    /usuarios          → listar todos los usuarios
+POST   /usuarios          → crear un usuario
+GET    /usuarios/:id      → obtener un usuario
+PUT    /usuarios/:id      → reemplazar un usuario completo
+PATCH  /usuarios/:id      → actualizar parte de un usuario
+DELETE /usuarios/:id      → eliminar un usuario
+</code></pre>
+
+<p>Observa el patrón: el recurso <em>colección</em> (<code>/usuarios</code>) sirve para listar y crear; el recurso <em>individual</em> (<code>/usuarios/:id</code>) sirve para leer, actualizar y borrar. El <code>:id</code> es un parámetro de ruta que se sustituye por el valor real: <code>/usuarios/42</code>.</p>
+
+<h3>Status codes según la operación</h3>
+<table>
+<thead>
+<tr><th>Operación</th><th>Éxito</th><th>Fallo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>GET colección</td><td>200 con arreglo</td><td>—</td></tr>
+<tr><td>POST crear</td><td>201 + recurso creado</td><td>422 si no valida, 409 si hay conflicto (email duplicado)</td></tr>
+<tr><td>GET individual</td><td>200 con el recurso</td><td>404 si no existe</td></tr>
+<tr><td>PATCH / PUT</td><td>200 con el recurso actualizado</td><td>404 si no existe, 422 si no valida</td></tr>
+<tr><td>DELETE</td><td>204 sin cuerpo</td><td>404 si no existe</td></tr>
+</tbody>
+</table>
+
+<h2>Subrecursos y relaciones</h2>
+<p>Cuando un recurso pertenece a otro, se modela como subrecurso:</p>
+
+<pre><code>GET    /usuarios/42/pedidos       → los pedidos del usuario 42
+POST   /usuarios/42/pedidos       → crear un pedido para el usuario 42
+GET    /usuarios/42/pedidos/7     → el pedido 7 del usuario 42
+PATCH  /usuarios/42/pedidos/7     → actualizar ese pedido
+</code></pre>
+
+<p>La regla: anida solo un nivel cuando la relación es de pertenencia real (el pedido no existe sin el usuario). Si la relación es "también", usa un parámetro de filtro:</p>
+
+<pre><code>GET /pedidos?usuario_id=42   → los pedidos del usuario 42 (sin anidar)
+GET /pedidos?estado=enviado  → filtrado por estado
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Ante la duda entre anidar o filtrar, piensa en la identidad: ¿el pedido 7 existe por sí solo? Sí. Entonces <code>GET /pedidos/7</code> debe funcionar. El anidado <code>/usuarios/42/pedidos/7</code> es una "vista" conveniente, no la identidad real del recurso.</div>
+
+<h2>Filtros, paginación y ordenamiento</h2>
+<p>En un trabajo real, <code>GET /usuarios</code> no devuelve todos los registros. Se filtran, se ordenan y se paginan. Todo eso va en <strong>query params</strong>:</p>
+
+<pre><code>GET /productos?categoria=libros&amp;precio_max=50&amp;orden=precio&amp;pagina=2&amp;limite=10
+</code></pre>
+
+<ul>
+<li><code>categoria</code> y <code>precio_max</code>: filtros.</li>
+<li><code>orden</code>: criterio de ordenamiento.</li>
+<li><code>pagina</code> y <code>limite</code>: paginación (página 2, 10 por página).</li>
+</ul>
+
+<p>La respuesta de una lista paginada suele incluir metadatos:</p>
+<pre><code>{
+  "pagina": 2,
+  "limite": 10,
+  "total": 137,
+  "total_paginas": 14,
+  "items": [ ... ]
+}
+</code></pre>
+
+<h2>Versionado de APIs</h2>
+<p>Cuando tu API ya está en uso, cambiar rutas o formatos rompe a los clientes. Por eso se <strong>versiona</strong>. Los enfoques comunes:</p>
+<ul>
+<li><strong>En la URL:</strong> <code>/v1/usuarios</code>, <code>/v2/usuarios</code>. Es el más simple y transparente.</li>
+<li><strong>En la cabecera:</strong> <code>Accept: application/vnd.miapp.v2+json</code>. Más elegante, menos visible.</li>
+<li><strong>En el subdominio:</strong> <code>v1.api.miapp.com</code>.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Empieza siempre con <code>/v1</code>. Aunque hoy seas el único cliente, mañana habrá varios, y agregar una versión después es doloroso. Cambiar de v1 a v2 es mucho más fácil que explicar por qué no existe v1.</div>
+
+<h2>Diseño de endpoints para una app real</h2>
+<p>Pongamos todo junto. Imagina una app de comercio: usuarios, productos, carrito y pedidos.</p>
+
+<pre><code># Autenticación
+POST   /v1/registro                  → crear cuenta
+POST   /v1/login                     → iniciar sesión (devuelve token)
+POST   /v1/logout                    → cerrar sesión
+
+# Usuarios
+GET    /v1/usuarios/me               → mi perfil
+PATCH  /v1/usuarios/me               → actualizar mi perfil
+
+# Productos (público)
+GET    /v1/productos                 → listar con filtros y paginación
+GET    /v1/productos/:id             → detalle de un producto
+
+# Carrito
+GET    /v1/carrito                   → mi carrito
+POST   /v1/carrito/items             → agregar un producto
+PATCH  /v1/carrito/items/:id         → cambiar cantidad
+DELETE /v1/carrito/items/:id         → quitar del carrito
+
+# Pedidos
+POST   /v1/pedidos                   → confirmar compra del carrito
+GET    /v1/pedidos                   → mis pedidos
+GET    /v1/pedidos/:id               → detalle de un pedido
+</code></pre>
+
+<p>Observa las buenas prácticas aplicadas:</p>
+<ul>
+<li><code>/usuarios/me</code> evita que el cliente envíe su propio id en la URL (el token identifica al usuario).</li>
+<li>El carrito se anida bajo el recurso <code>items</code> porque los items no tienen identidad propia fuera del carrito.</li>
+<li>Ninguna URL usa verbos, excepto las acciones reales (<code>login</code>, <code>logout</code>, <code>registro</code>) que no son CRUD.</li>
+<li>Todo está versionado con <code>/v1</code>.</li>
+</ul>
+
+<h2>Los límites de REST</h2>
+<p>REST no es perfecto y no es la respuesta para todo:</p>
+<ul>
+<li><strong>Respuestas sobre o sub-dimensionadas:</strong> el cliente recibe campos que no usa, o tiene que hacer varias peticiones para armar una pantalla (problema N+1). Ahí entra GraphQL.</li>
+<li><strong>Comunicación bidireccional:</strong> REST no sirve para el tiempo real (el servidor no empuja datos). Ahí van WebSockets.</li>
+<li><strong>Operaciones complejas con efectos múltiples:</strong> una transferencia bancaria toca varios recursos; modelarla como CRUD puro es forzado. A veces conviene un endpoint de acción (<code>POST /transferencias</code>).</li>
+<li><strong>RPC puro:</strong> cuando la lógica no se parece a recursos (por ejemplo, "calcular precio", "enviar email"), algunas APIs prefieren un estilo RPC. RPC sigue siendo válido si es coherente.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> REST es una guía, no una religión. Lo que los equipos valoran es la coherencia: decide tus convenciones, documéntalas y aplícalas igual en toda la API. Una API RESTful "imperfecta" pero consistente gana siempre a una "perfecta" pero caótica.</div>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Verbos en las URLs</strong> para CRUD (<code>/get-usuarios</code>).</li>
+<li><strong>Singular y plural mezclados:</strong> <code>/usuario/1</code> y <code>/usuarios/2</code> en la misma API.</li>
+<li><strong>Anidar recursos demasiado profundo:</strong> <code>/a/1/b/2/c/3</code> es casi imposible de mantener.</li>
+<li><strong>GET con efectos secundarios:</strong> un GET que modifica datos viola la semántica y rompe el cacheo.</li>
+<li><strong>Método incorrecto por operación:</strong> usar POST para todo ("porque es más fácil"). La semántica de los métodos es parte del contrato.</li>
+<li><strong>Status codes aleatorios:</strong> devolver 200 para errores, o 500 para validaciones de cliente.</li>
+<li><strong>No paginar listas:</strong> <code>GET /usuarios</code> que devuelve 2 millones de registros tumba el servidor.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Diseña la API REST completa de una app sencilla: una aplicación de tareas con usuarios.</p>
+<ol>
+<li>Lista todos los recursos de la app (piensa en usuarios, tareas y tal vez listas). Anota su nombre en plural.</li>
+<li>Escribe las rutas REST para hacer CRUD de tareas, usando <code>:id</code> donde corresponda.</li>
+<li>Define las rutas para que el usuario 42 pueda ver solo sus tareas. Decide si lo anidas (<code>/usuarios/42/tareas</code>) o lo filtras (<code>/tareas?usuario_id=42</code>) y justifica tu elección en una línea.</li>
+<li>Agrega query params de paginación y filtro a <code>GET /tareas</code> (por ejemplo, filtrar por estado y paginar).</li>
+<li>Para cada una de las 6 operaciones de tu CRUD, indica el código de estado de éxito y el de error más probable.</li>
+<li>Elige una operación "no CRUD" de la app (por ejemplo, "completar una tarea") y decide cómo la modelarías: ¿un PATCH al estado o un endpoint de acción? Explica tu decisión.</li>
+</ol>
+<p>Con este ejercicio habrás diseñado tu primera API completa, igual que se hace en un trabajo real antes de programar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

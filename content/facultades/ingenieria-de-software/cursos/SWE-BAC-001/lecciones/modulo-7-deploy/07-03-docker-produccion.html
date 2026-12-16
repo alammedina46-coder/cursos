@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker para producción - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 7 · Deploy y producción</span>
+</header>
+<main class="lesson-content">
+<h1>Docker para producción</h1>
+<p class="lead">En la lección anterior publicaste tu API en una PaaS que "lo hace todo por ti". Pero en el mundo real muchos equipos empaquetan sus aplicaciones en contenedores: imagenes inmutables que corren igual en la laptop de un desarrollador que en un servidor en otro continente. En esta lección vas a aprender Docker a fondo y a crear imágenes seguras, pequeñas y listas para producción.</p>
+
+<h2>¿Qué es un contenedor y qué es una imagen?</h2>
+<p>Una <strong>imagen</strong> es un paquete inmutable que contiene tu código, Node.js, las dependencias y la configuración necesaria para ejecutarlo. Un <strong>contenedor</strong> es una imagen en ejecución, aislada del resto del sistema.</p>
+<blockquote>
+  <p><strong>Docker</strong> es una plataforma que permite empaquetar una aplicación y sus dependencias en una imagen estandarizada, que puede ejecutarse de forma aislada en cualquier sistema con Docker instalado.</p>
+</blockquote>
+<p>¿Por qué te importa esto como backend? Porque "en mi máquina funciona" deja de ser una excusa: si corre en el contenedor, corre en todos lados.</p>
+<ul>
+  <li>Mismo entorno en desarrollo, staging y producción.</li>
+  <li>Rápido de levantar y destruir.</li>
+  <li>Escalable: puedes correr múltiples copias de tu servicio.</li>
+  <li>No contaminas tu sistema con instalaciones.</li>
+</ul>
+
+<h2>Dockerfile multietapa: pequeño, seguro y rápido</h2>
+<p>Un <strong>Dockerfile multietapa</strong> usa dos fases: una <em>fase de build</em> donde compilas (y que tira mucha basura de compilación) y una <em>fase de runtime</em> donde solo copias lo que necesitas. El resultado es una imagen mucho más chica y con menos superficie de ataque.</p>
+<pre><code># ============ ETAPA 1: BUILD ============
+FROM node:20-alpine AS build
+WORKDIR /app
+
+# Copiamos package.json primero para aprovechar el caché de capas
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+# ============ ETAPA 2: RUNTIME ============
+FROM node:20-alpine
+
+# Un usuario sin privilegios por seguridad
+RUN addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup
+
+WORKDIR /app
+USER appuser
+
+# Copiamos SOLO node_modules y el código fuente
+COPY --from=build /app/node_modules ./node_modules
+COPY . .
+
+ENV NODE_ENV=production
+EXPOSE 3000
+
+CMD ["node", "server.js"]</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> La base <code>alpine</code> es una distro Linux ultraligera (varios MB en lugar de cientos). Las imágenes con Node + Alpine pueden bajar de 100 MB, frente a más de 1 GB de las imágenes base completas.</div>
+<p>¿Por qué <code>npm ci --omit=dev</code> en el build? Porque instala las dependencias de producción sin las de desarrollo (como <code>nodemon</code> o librerías de test), reduciendo tamaño y riesgos.</p>
+
+<h3>Si usas TypeScript o un frontend incluido</h3>
+<pre><code># ETAPA 1: compila TypeScript
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# ETAPA 2: runtime con solo lo compilado
+FROM node:20-alpine
+RUN addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup
+WORKDIR /app
+USER appuser
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+ENV NODE_ENV=production
+EXPOSE 3000
+CMD ["node", "dist/server.js"]</code></pre>
+
+<h2>Non-root user: no ejecutes como administrador</h2>
+<p>Por defecto, un contenedor corre como <code>root</code>. Si tu app se vulnera, el atacante obtiene control total del contenedor. La práctica recomendada es correr como un usuario sin privilegios.</p>
+<pre><code># En imágenes Alpine (Linux)
+RUN addgroup -S appgroup &amp;&amp; adduser -S appuser -G appgroup
+USER appuser
+
+# En imágenes basadas en Debian/Ubuntu
+# RUN useradd -r -u 1000 appuser
+# USER appuser</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> No uses <code>latest</code> como tag de tu imagen: no sabes qué versión vas a desplegar mañana. Usa versiones fijas (<code>node:20-alpine</code>) y, para tus propias imágenes, etiqueta con número de versión o el SHA del commit.</div>
+
+<h2>.dockerignore: qué no entra al contenedor</h2>
+<p>Así como <code>.gitignore</code> evita subir basura a git, <code>.dockerignore</code> evita mandarla al contexto de build. Sin esto, podrías copiar <code>node_modules</code>, <code>.env</code> o <code>.git</code> dentro de la imagen.</p>
+<pre><code># .dockerignore
+node_modules/
+.git
+.env
+.env.*
+*.log
+dist/
+coverage/
+npm-debug.log*</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Si tu <code>.env</code> entra a la imagen, tus secretos quedan dentro de la imagen que subes a Docker Hub. El <code>.dockerignore</code> es tu primera línea de defensa, pero además define secretos siempre con variables de entorno al ejecutar, nunca dentro de la imagen.</div>
+
+<h2>docker-compose: app + base de datos juntas</h2>
+<p>Docker Compose te permite declarar todos los servicios de tu proyecto en un solo archivo y levantarlos con un comando. Este es el estándar para desarrollo local y también se usa para desplegar en servidores.</p>
+<pre><code># docker-compose.yml
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://appuser:apppassword@db:5432/appdb
+      JWT_SECRET: cambiar-en-produccion
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppassword
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:</code></pre>
+<pre><code># Levantar todo: build + arranque en background
+docker compose up --build -d
+
+# Ver logs de la API
+docker compose logs -f api
+
+# Detener y borrar contenedores
+docker compose down</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Dentro de la red de Compose, los servicios se llaman por su nombre: tu app se conecta a la BD con el host <code>db</code> (no <code>localhost</code>). El puerto 5432 de dentro del contenedor no necesita publicarse porque la API llega a él por la red interna.</div>
+
+<h2>Healthchecks y restart policies</h2>
+<p>En producción, tus contenedores deben auto-repararse. La <em>restart policy</em> decide qué hacer si el proceso se cae, y el <em>healthcheck</em> le dice a Compose y a orquestadores si el servicio está realmente listo.</p>
+<pre><code># healthcheck para tu API dentro del docker-compose
+services:
+  api:
+    build: .
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped</code></pre>
+<p>Valores típicos de <code>restart</code>:</p>
+<table>
+  <tr>
+    <th>Política</th>
+    <th>Comportamiento</th>
+  </tr>
+  <tr>
+    <td><code>no</code></td>
+    <td>No reinicia nunca (por defecto)</td>
+  </tr>
+  <tr>
+    <td><code>on-failure</code></td>
+    <td>Reinicia solo si el proceso termina con error</td>
+  </tr>
+  <tr>
+    <td><code>unless-stopped</code></td>
+    <td>Reinicia salvo que lo detengas manualmente (el más común en producción)</td>
+  </tr>
+  <tr>
+    <td><code>always</code></td>
+    <td>Reinicia siempre, incluso tras reiniciar el Docker daemon</td>
+  </tr>
+</table>
+
+<h2>Publicar tu imagen en un registry</h2>
+<p>Un <strong>registry</strong> (o registro de imágenes) es un repositorio donde se guardan las imágenes, como GitHub pero para imágenes de Docker. Docker Hub es el más popular; también existen GHCR (GitHub Container Registry) y AWS ECR.</p>
+<pre><code># 1. Construir la imagen con un tag de usuario
+docker build -t tunombreusuario/mi-api:1.0.0 .
+
+# 2. Iniciar sesión en Docker Hub
+docker login
+
+# 3. Subir la imagen
+docker push tunombreusuario/mi-api:1.0.0</code></pre>
+<pre><code># Bajar y correr la imagen en cualquier servidor
+docker pull tunombreusuario/mi-api:1.0.0
+docker run -d -p 3000:3000 --env-file .env tunombreusuario/mi-api:1.0.0</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Docker Hub tiene repositorios públicos por defecto. Si tu imagen contiene código propietario o secretos, configura el repositorio como privado (la cuenta gratuita permite algunos privados) o usa un registry privado de tu proveedor.</div>
+
+<h2>Desplegar tu imagen en un VPS o una plataforma</h2>
+<p>Con tu imagen en un registry, tienes tres caminos:</p>
+<ol>
+  <li><strong>VPS propio:</strong> instalas Docker en tu servidor, haces <code>docker pull</code> y <code>docker run</code>. Máximo control, tú administras todo.</li>
+  <li><strong>PaaS con soporte Docker:</strong> Railway y Render detectan tu <code>Dockerfile</code> y lo construyen solos al hacer push a GitHub, sin necesidad de registry.</li>
+  <li><strong>Plataformas de contenedores:</strong> servicios como Fly.io o Google Cloud Run desplegar tu imagen publicada directamente.</li>
+</ol>
+<div class="callout tip"><strong class="tag">Tip</strong> Si tu repositorio tiene un <code>Dockerfile</code> en la raíz, Railway y Render lo priorizan sobre el <code>package.json</code>. Eso te permite replicar exactamente el entorno que probaste localmente.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Crea un <code>Dockerfile</code> multietapa para tu API Express usando la base <code>node:20-alpine</code>, con usuario no-root.</li>
+  <li>Escribe un <code>.dockerignore</code> que excluya <code>node_modules</code>, <code>.env</code> y <code>.git</code>.</li>
+  <li>Crea un <code>docker-compose.yml</code> con tu API y una base de datos PostgreSQL con healthcheck.</li>
+  <li>Levanta todo con <code>docker compose up --build -d</code> y verifica que <code>/health</code> responde.</li>
+  <li>Publica tu imagen en Docker Hub con un tag de versión y <code>docker push</code>.</li>
+  <li>Detén todo, elimina los contenedores y vuelve a levantarlos solo con la imagen publicada.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

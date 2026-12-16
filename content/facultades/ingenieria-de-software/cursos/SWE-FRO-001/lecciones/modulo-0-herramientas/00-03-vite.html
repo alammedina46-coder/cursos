@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Node.js, npm y Vite - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Node.js, npm y Vite</h1>
+<p class="lead">Los navegadores ejecutan HTML, CSS y JavaScript, pero para desarrollar apps modernas necesitas Node.js (que ejecuta JS fuera del navegador), npm (que instala paquetes) y Vite (el servidor de desarrollo y constructor de proyectos más usado hoy). Con estas tres herramientas creas una app de React en segundos.</p>
+
+<blockquote>
+Node.js, npm y Vite forman el "taller" del frontend moderno: Node ejecuta tu JavaScript fuera del navegador, npm trae las herramientas y librerías, y Vite te da un servidor instantáneo que reconstruye todo cuando guardás.
+</blockquote>
+
+<h2>Node.js y npm</h2>
+<p><strong>Node.js</strong> es un motor de JavaScript fuera del navegador. No lo necesitas para que corra tu app final, pero lo usas para: instalar paquetes, ejecutar scripts, correr tests y construir el proyecto.</p>
+<p><strong>npm</strong> (Node Package Manager) es la tienda de paquetes. Se instala junto con Node.</p>
+<pre><code>node -v          # versión de Node instalada
+npm -v           # versión de npm</code></pre>
+
+<h3>Qué es un "paquete"</h3>
+<p>Un paquete es una librería de código lista para usar que alguien publicó y compartió. En vez de escribir de cero un formulario complejo o un manejador de fechas, instalás el paquete y lo importás. npm guarda todo lo que instala en una carpeta <code>node_modules</code> y registra las versiones en <code>package.json</code>. Esa carpeta se regenera en cualquier máquina con <code>npm install</code>.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Si tienes Node, usa la extensión <strong>nvm-windows</strong> (Node Version Manager) para instalar varias versiones y cambiar entre ellas: proyectos distintos piden versiones distintas.
+</div>
+
+<h2>¿Qué es Vite?</h2>
+<p>Vite es el <strong>servidor de desarrollo y bundler</strong> recomendado para React y Vue. Hace dos cosas:</p>
+<ul>
+<li><strong>En desarrollo</strong>: te da un servidor en <code>http://localhost:5173</code> con recarga instantánea (Hot Module Replacement). Guardas el archivo y el navegador se actualiza solo, sin recargar la página.</li>
+<li><strong>En producción</strong>: construye (build) tu proyecto: junta, minifica y optimiza los archivos en una carpeta <code>dist/</code> lista para subir a internet.</li>
+</ul>
+
+<h3>Por qué se llama "Hot Module Replacement"</h3>
+<p>Sin HMR, cada cambio te obligaría a recargar la página, y al recargar perdés el estado de la app (lo que escribiste en un formulario, por ejemplo). Vite reemplaza solo el módulo que cambió y conserva el resto. Eso explica el "recarga en caliente": la página no se reinicia, solo se actualiza la parte modificada. Cuando guardas y la app se ve distinta al instante, eso es Vite trabajando.</p>
+
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Para qué sirve</th><th>Dónde vive</th></tr>
+</thead>
+<tbody>
+<tr><td>Node.js</td><td>Ejecutar JS fuera del navegador</td><td>Instalada en tu sistema</td></tr>
+<tr><td>npm</td><td>Instalar y gestionar paquetes</td><td>Viene con Node</td></tr>
+<tr><td>Vite</td><td>Servidor de desarrollo y build</td><td>Como dependencia del proyecto</td></tr>
+<tr><td>node_modules</td><td>Carpeta con los paquetes instalados</td><td>Dentro del proyecto</td></tr>
+</tbody>
+</table>
+
+<h2>Crear tu primera app con Vite</h2>
+<pre><code>npm create vite@latest mi-app
+# Elige framework: React
+# Elige variante: JavaScript (o TypeScript)</code></pre>
+<p>Eso te crea un proyecto listo. Luego:</p>
+<pre><code>cd mi-app
+npm install        # instala las dependencias
+npm run dev        # arranca el servidor de desarrollo</code></pre>
+<p>Abre <code>http://localhost:5173</code>. Ya tienes una app de React corriendo.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Siempre ejecuta <code>npm install</code> después de clonar un repo o de crear uno. Sin esto, no existe la carpeta <code>node_modules</code> y <code>npm run dev</code> fallará con "no such file".
+</div>
+
+<h3>Qué hace exactamente npm install</h3>
+<p><code>npm install</code> lee el <code>package.json</code>, descarga cada dependencia listada y las guarda en <code>node_modules</code>. Como <code>node_modules</code> no se sube a GitHub, cada persona que clona el proyecto tiene que correr <code>npm install</code> una vez. Si el archivo <code>package-lock.json</code> está en el repo, npm instala versiones exactas y todos los equipos quedan con el mismo entorno.</p>
+
+<h2>Los scripts principales</h2>
+<p>En <code>package.json</code> encontrarás la sección <code>scripts</code>:</p>
+<pre><code>"scripts": {
+  "dev": "vite",            // desarrollo: recarga en caliente
+  "build": "vite build",    // producción: genera dist/
+  "preview": "vite preview",// probar el build localmente
+  "lint": "eslint ."        // revisar estilo del código
+}</code></pre>
+<p>Ejecutas cualquier script con <code>npm run nombre</code>. <code>npm run build</code> genera la carpeta <code>dist/</code>: ese contenido es lo que subes a Vercel, Netlify o GitHub Pages.</p>
+
+<h3>La diferencia entre dev y build</h3>
+<p><code>npm run dev</code> prioriza la velocidad: ni minifica ni optimiza, porque mientras desarrollás querés ver los cambios ya. <code>npm run build</code> prioriza la producción: minifica el JS, compacta el CSS y renombra los archivos para que el navegador los descargue rápido. Por eso el build tarda más: está haciendo un trabajo de "empacar la maleta" que solo se hace una vez.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: editar archivos dentro de <code>node_modules</code> para "arreglar" un paquete que falla. Funciona un rato, pero cualquier <code>npm install</code> o <code>npm run build</code> regenera la carpeta desde cero y tus cambios desaparecen sin aviso, rompiendo todo en silencio. La corrección: nunca toques <code>node_modules</code>. Si un paquete necesita un cambio, usá un <em>patch</em> con <code>patch-package</code>, o mejor, reportá el problema en el repo del paquete y trabajá con un workaround en tu código mientras tanto.
+</div>
+
+<h2>Ejemplo completo: una app que usa variables de entorno</h2>
+<p>Vamos a armar un flujo que une Vite, npm y una variable de entorno de punta a punta:</p>
+<pre><code>npm create vite@latest mi-app
+cd mi-app
+npm install
+echo "VITE_API_URL=https://api.ejemplo.com" &gt; .env
+npm run dev</code></pre>
+<p>En <code>src/App.jsx</code>, agregá esta línea para leer la variable:</p>
+<pre><code>const apiUrl = import.meta.env.VITE_API_URL
+console.log(apiUrl)</code></pre>
+<p>En la consola del navegador verás la URL. Después corre <code>npm run build</code> y abrí <code>dist/index.html</code>: la app construida ya tiene esa URL incrustada. Ese es el ciclo completo de una app: desarrollo con Vite, configuración con npm y .env, y build listo para producción.</p>
+
+<h2>La estructura de un proyecto Vite + React</h2>
+<pre><code>mi-app/
+  index.html          # el HTML raíz (Vite lo usa como entrada)
+  package.json        # dependencias y scripts
+  vite.config.js      # configuración de Vite (plugins, base, proxy)
+  public/             # archivos estáticos (favicon, imágenes)
+  src/
+    main.jsx          # punto de entrada de React
+    App.jsx           # componente raíz
+    App.css           # estilos del componente
+    index.css         # estilos globales
+    assets/           # imágenes y archivos que importas
+  node_modules/       # dependencias (no se sube a GitHub)</code></pre>
+
+<h2>Dependencias: dependencies vs devDependencies</h2>
+<ul>
+<li><strong>dependencies</strong>: paquetes que necesita la app para funcionar en producción (React, axios).</li>
+<li><strong>devDependencies</strong>: solo herramientas de desarrollo (Vite, ESLint, Vitest).</li>
+</ul>
+<p>Instalar un paquete:</p>
+<pre><code>npm install axios              # va a dependencies
+npm install -D vitest          # va a devDependencies
+npm uninstall axios            # desinstalar</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+<code>package-lock.json</code> fija las versiones exactas. Commitea este archivo siempre: garantiza que todo el equipo instale las mismas versiones.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, Node, npm y Vite no son un trámite: son el flujo de cada día. Las prácticas estándar son:</p>
+<ul>
+<li><strong>Nunca se commitea <code>node_modules</code></strong>: cada dev corre <code>npm install</code> al clonar.</li>
+<li><strong>Las versiones se fijan</strong>: el <code>package-lock.json</code> va siempre al repo para que todos usen las mismas versiones de todo.</li>
+<li><strong>Los scripts se documentan</strong>: si el equipo tiene un comando especial, se explica en el <code>README.md</code> para que un dev nuevo sepa qué correr.</li>
+<li><strong>El build se prueba antes de desplegar</strong>: <code>npm run build</code> + <code>npm run preview</code> local, y recién ahí se sube <code>dist/</code>.</li>
+</ul>
+<p>Cuando una dependencia rompe algo (lo llamamos "breaking change"), el equipo no adivina: revisa las notas de la versión y a veces congela la versión exacta con el lockfile. Por eso entendés de verdad estas herramientas cuando ves cómo un equipo las protege.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear una app con <code>npm create vite@latest mi-primer-app</code> eligiendo React y JavaScript.</li>
+<li>Ejecutar <code>npm install</code> y <code>npm run dev</code>, y abrir <code>http://localhost:5173</code>.</li>
+<li>Editar <code>src/App.jsx</code>, cambiar el texto y ver la recarga en caliente.</li>
+<li>Ejecutar <code>npm run build</code> y explorar la carpeta <code>dist/</code> generada.</li>
+<li>Iniciar un repo Git en la carpeta y subirlo a GitHub (recuerda el <code>.gitignore</code> de Vite).</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes levantar un proyecto, desarrollarlo y prepararlo para producción.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

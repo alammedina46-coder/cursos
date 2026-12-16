@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo funciona la web y qué hace un frontend developer - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>Cómo funciona la web y qué hace un frontend developer</h1>
+  <p class="lead">Antes de escribir la primera línea de código necesitas entender qué ocurre cuando abres el navegador y escribes una dirección. Esta lección te da el mapa completo: qué es un cliente y un servidor, cómo viaja la información por HTTP y qué rol juega cada tecnología en la pantalla que ves.</p>
+
+  <blockquote>Si no entiendes cómo viaja la información de un servidor a tu navegador, no entenderás por qué un sitio tarda en cargar, por qué da error 404 o por qué a veces el frontend no recibe los datos que espera. Todo el resto del curso se apoya en este mapa.</blockquote>
+
+  <h2>Cliente y servidor</h2>
+  <p>En internet conviven dos actores que se comunican entre sí:</p>
+  <ul>
+    <li><strong>Cliente:</strong> el navegador de la persona usuaria. Envía peticiones y muestra los resultados.</li>
+    <li><strong>Servidor:</strong> una computadora remota que almacena datos y responde a esas peticiones.</li>
+  </ul>
+  <p>El flujo siempre es el mismo: el cliente pide, el servidor responde y el navegador interpreta la respuesta para dibujar la página.</p>
+
+  <h3>Qué significa "dirección" de una web</h3>
+  <p>Cuando escribes una URL, el navegador necesita saber a qué servidor conectarse. Esa dirección se resuelve en dos pasos: un <strong>DNS</strong> traduce el nombre amigable (como <code>ejemplo.com</code>) a una dirección IP, y después el navegador abre una conexión con esa IP. Solo entonces empieza el intercambio de peticiones y respuestas.</p>
+
+  <h3>Qué viaja en cada sentido</h3>
+  <p>El cliente envía la petición con datos como el método, la ruta y cabeceras (headers) con información adicional: el idioma, el navegador o cookies. El servidor responde con el código de estado, cabeceras y el cuerpo de la respuesta, que suele ser HTML, JSON, CSS o imágenes.</p>
+
+  <h2>HTTP: el idioma de la web</h2>
+  <p>El protocolo HTTP define las reglas de esa conversación. Cada petición lleva un <strong>método</strong> y cada respuesta un <strong>código de estado</strong>:</p>
+  <ul>
+    <li><strong>GET:</strong> pide datos al servidor. Es el método que usas al navegar.</li>
+    <li><strong>POST:</strong> envía datos al servidor, por ejemplo al rellenar un formulario.</li>
+    <li><strong>200 OK:</strong> la petición tuvo éxito.</li>
+    <li><strong>404 Not Found:</strong> el recurso solicitado no existe.</li>
+    <li><strong>500 Internal Server Error:</strong> algo falló dentro del servidor.</li>
+  </ul>
+
+  <h3>Los códigos de estado que verás a diario</h3>
+  <p>Los códigos se agrupan en familias. Aprender a leer la familia te dice el problema de un vistazo:</p>
+  <table>
+    <thead>
+      <tr><th>Familia</th><th>Significado</th><th>Ejemplos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1xx</td><td>Informativa: la petición sigue en curso.</td><td>101 Switching Protocols</td></tr>
+      <tr><td>2xx</td><td>Éxito: la petición funcionó.</td><td>200 OK, 201 Created</td></tr>
+      <tr><td>3xx</td><td>Redirección: el recurso está en otra dirección.</td><td>301 Moved, 304 Not Modified</td></tr>
+      <tr><td>4xx</td><td>Error del cliente: la petición estaba mal formada.</td><td>400 Bad Request, 401, 403, 404</td></tr>
+      <tr><td>5xx</td><td>Error del servidor: falló quien responde.</td><td>500, 502 Bad Gateway, 503</td></tr>
+    </tbody>
+  </table>
+  <p>En tu trabajo verás 404 y 500 a diario, pero el 304 es igual de importante: significa que el navegador tiene una copia en caché y el servidor le dice que no es necesario descargar otra vez.</p>
+
+  <h2>HTML, CSS y JavaScript: los tres pilares</h2>
+  <p>Una página web se construye con tres tecnologías, cada una con un trabajo distinto:</p>
+  <ul>
+    <li><strong>HTML:</strong> estructura y contenido. Define qué hay en la página.</li>
+    <li><strong>CSS:</strong> presentación. Define cómo se ve la página.</li>
+    <li><strong>JavaScript:</strong> comportamiento. Define qué hace la página al interactuar.</li>
+  </ul>
+  <p>Un documento mínimo que conecta las tres capas se ve así:</p>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button id="saludar"&gt;Saludar&lt;/button&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h3>Cada capa falla de forma distinta</h3>
+  <p>Estas tres tecnologías no se mezclan: cada una se encarga de una cosa. Un fallo de CSS desordena el diseño pero el contenido sigue ahí; un fallo de HTML rompe la estructura; un fallo de JavaScript deja la página "muda", sin interacción pero visible. Saber separar qué capa falla acelera mucho las correcciones.</p>
+
+  <h2>Qué hace el navegador al renderizar</h2>
+  <p>El navegador lee el HTML y construye el <strong>DOM</strong>, un árbol en memoria con todos los elementos de la página. Después aplica el CSS para darle forma y ejecuta el JavaScript para añadir interacción. El orden importa: un fallo de CSS desordena el diseño, un fallo de JavaScript rompe la interacción.</p>
+
+  <h3>Por qué se ve una página en blanco un instante</h3>
+  <p>El navegador no pinta la página de golpe. Primero recibe el HTML, después va descargando el CSS y el JavaScript que encuentra en el camino, y solo entonces pinta. Si un archivo CSS tarda, la pantalla queda en blanco. Si el HTML es enorme, la persona usuaria ve contenido a medias mientras descarga el resto. Ese es el origen del concepto de <strong>rendimiento de carga</strong>: lo que se ve antes de que todo termine.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Usa las DevTools del navegador (F12) para inspeccionar el DOM en tiempo real. Verás el HTML, los estilos aplicados y los errores de consola. En la pestaña Network puedes ver cada petición, su código de estado y el tiempo que tardó.</div>
+
+  <h2>Responsabilidades de un frontend developer</h2>
+  <p>Tu trabajo como frontend developer es convertir diseños en interfaces funcionales. En resumen, tus tareas son:</p>
+  <ul>
+    <li><strong>Maquetar:</strong> construir la estructura con HTML semántico.</li>
+    <li><strong>Estilar:</strong> aplicar CSS siguiendo el diseño proporcionado.</li>
+    <li><strong>Lógica de UI:</strong> programar interacciones, validaciones y estados.</li>
+    <li><strong>Consumir APIs:</strong> pedir y mostrar datos de servicios externos.</li>
+    <li><strong>Accesibilidad:</strong> asegurar que cualquier persona pueda usar el producto.</li>
+    <li><strong>Rendimiento:</strong> optimizar imágenes, código y tiempos de carga.</li>
+  </ul>
+
+  <h3>El frontend developer también lee diseño y API</h3>
+  <p>Un frontend no espera a que le pasen todo resuelto: interpreta un diseño (Figma, por ejemplo), extrae colores, tamaños y distancias, y convierte esos valores en CSS. También lee la documentación de la API para saber qué respuestas llegan y qué campos mostrar. Es un trabajo de traducción continua entre diseño, datos y código.</p>
+
+  <h2>Diferencias con el backend</h2>
+  <p>El <strong>backend</strong> vive en el servidor: maneja bases de datos, autenticación, lógica de negocio y seguridad. El <strong>frontend</strong> vive en el navegador: muestra la interfaz y se comunica con el backend mediante peticiones HTTP. Ambos se necesitan, pero son mundos separados.</p>
+
+  <h3>Ejemplo completo: un login con tres actores</h3>
+  <p>Imagina una pantalla de inicio de sesión. El HTML dibuja el formulario, el CSS lo estila y el JavaScript recoge los datos del campo, los envía por POST al backend y muestra el resultado. En una pieza se ve el flujo completo de cliente, petición y servidor:</p>
+  <pre><code>&lt;form id="login"&gt;
+  &lt;input type="email" id="correo" placeholder="Correo"&gt;
+  &lt;input type="password" id="clave" placeholder="Clave"&gt;
+  &lt;button type="submit"&gt;Entrar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="estado"&gt;&lt;/p&gt;
+
+const formulario = document.querySelector("#login");
+const estado = document.querySelector("#estado");
+
+formulario.addEventListener("submit", async (event) =&gt; {
+  event.preventDefault();
+  estado.textContent = "Enviando...";
+  const cuerpo = {
+    correo: document.querySelector("#correo").value,
+    clave: document.querySelector("#clave").value
+  };
+  const respuesta = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(cuerpo)
+  });
+  estado.textContent = respuesta.ok ? "Entraste" : "Datos incorrectos";
+});</code></pre>
+  <p>Fíjate en que el frontend solo muestra el resultado: quien valida la contraseña y consulta la base de datos es el backend. El navegador nunca debería tener que decidir si una contraseña es válida.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En una empresa el frontend no trabaja solo. El flujo habitual es: el diseño llega en Figma, el backend publica una API documentada (normalmente con Swagger o una colección de Postman), y el frontend consume esa API desde el navegador. Antes de escribir código se acuerdan los <strong>campos de la respuesta</strong>, los <strong>códigos de error</strong> y el <strong>tiempo máximo de carga</strong>. Es habitual hablar de "el contrato de la API": la forma exacta en que frontend y backend intercambian datos.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón típico: dejar la clave de una API de pagos en el código del frontend para que la llamada "funcione". El navegador envía todo el JavaScript al cliente y cualquiera puede abrir DevTools y leerla. La clave debe vivir en el backend y el frontend solo debe pedir datos. La regla es simple: si el navegador lo descarga, el mundo puede leerlo.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Todo lo que envías al navegador es legible por cualquier persona. Nunca pongas contraseñas, claves de API ni lógica sensible en el frontend.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Abre cualquier sitio web y presiona F12 para abrir DevTools.</li>
+    <li>Ve a la pestaña Network y recarga la página.</li>
+    <li>Busca la petición de tipo document y anota su código de estado.</li>
+    <li>Clasifica los recursos cargados según su tipo: HTML, CSS o JS.</li>
+    <li>Encuentra al menos una respuesta con código 200 y explica qué descargó exactamente.</li>
+    <li>Escribe en un archivo las tres responsabilidades de HTML, CSS y JavaScript y qué pasa si falla cada una.</li>
+  </ol>
+  <p>Ya tienes el mapa de la web. En la siguiente lección construirás HTML semántico.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

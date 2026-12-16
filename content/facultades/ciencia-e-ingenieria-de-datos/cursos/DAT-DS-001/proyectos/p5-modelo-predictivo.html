@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 5 · Modelo predictivo - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 5 · Modelo predictivo</h1>
+<p class="lead">Este es el proyecto que abre las puertas del puesto de científico de datos. Acá dejás de describir el pasado y empezás a predecir el futuro: un modelo entrenado, evaluado con honestidad y guardado para reutilizarse. Y ojo: lo que entrena este proyecto lo sirve el siguiente con FastAPI, así que es el corazón de tu portafolio.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un modelo predictivo completo y reproducible: separación train/test, pipeline de preprocesamiento y modelo, métricas apropiadas (MAE, RMSE, R2), validación cruzada, importancia de features, y el modelo guardado con joblib listo para el Proyecto 6.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a construir un <strong>modelo de regresión</strong> que predice la progresión de la diabetes a partir de indicadores médicos, usando el dataset real <code>load_diabetes</code> de scikit-learn. Vas a entrenar con validación cruzada, reportar métricas honestas sobre datos no vistos, identificar qué features importan más y guardar el pipeline con <code>joblib</code> en <code>modelos/</code>.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que definís el problema y la métrica correcta antes de entrenar.</li>
+<li>Que separás train/test y evaluás sobre datos no vistos.</li>
+<li>Que armás un pipeline de preprocesamiento + modelo, no un modelo pelado.</li>
+<li>Que usás validación cruzada para estimar la calidad sin autoengañarte.</li>
+<li>Que guardás el modelo de forma reproducible con joblib.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Estructura y carga de datos</h3>
+<pre><code>mi-modelo-predictivo/
+├── data/            # dataset (si lo copiás a CSV)
+├── modelos/         # acá vive el .pkl
+├── notebooks/
+│   └── 01_experimentos.ipynb
+├── scripts/
+│   └── entrenar.py  # entrenamiento reproducible
+└── README.md        # documenta métricas y decisión</code></pre>
+<p>El dataset viene incluido en scikit-learn. Explorá un instante y separá features del target:</p>
+<pre><code>from sklearn.datasets import load_diabetes
+
+datos = load_diabetes()
+print(datos.feature_names)
+print(datos.data.shape, datos.target.shape)</code></pre>
+<p>Tiene 442 pacientes y 10 variables médicas normalizadas. El target es un número continuo (progresión de la enfermedad): es un problema de <strong>regresión</strong>.</p>
+
+<h3>2. Separación train/test</h3>
+<p>Antes de cualquier transformación, separá el 20% para test con semilla fija. La semilla hace el experimento reproducible, que es lo que exige cualquier review:</p>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+
+X = pd.DataFrame(datos.data, columns=datos.feature_names)
+y = datos.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+print("Train:", X_train.shape, "Test:", X_test.shape)</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Las transformaciones (escalar, imputar, codificar) se ajustan SOLO con el train y luego se aplican al test. Si escalás con las estadísticas del dataset completo, filtrás información del test hacia el modelo y tus métricas son mentirosas. El pipeline resuelve esto automáticamente, por eso es obligatorio.
+</div>
+
+<h3>3. Pipeline de preprocesamiento + modelo</h3>
+<p>Armá un <code>Pipeline</code> que escale con <code>StandardScaler</code> (las variables de diabetes ya vienen normalizadas, pero lo dejamos por robustez y para mostrar el patrón) y entrene un <code>RandomForestRegressor</code>. Entrenar y predecir son dos pasos sobre la misma pieza:</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestRegressor
+
+pipeline = Pipeline([
+    ("escalar", StandardScaler()),
+    ("modelo", RandomForestRegressor(n_estimators=200, random_state=42)),
+])
+
+pipeline.fit(X_train, y_train)
+predicciones = pipeline.predict(X_test)
+print("Primeras predicciones:", predicciones[:5])</code></pre>
+
+<h3>4. Métricas apropiadas para regresión</h3>
+<p>En regresión no existe "exactitud". Las métricas correctas miden el error en la misma unidad que el target (MAE, RMSE) o el porcentaje de varianza explicada (R2):</p>
+<pre><code>from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+mae = mean_absolute_error(y_test, predicciones)
+rmse = mean_squared_error(y_test, predicciones) ** 0.5
+r2 = r2_score(y_test, predicciones)
+
+print(f"MAE: {mae:.2f}")
+print(f"RMSE: {rmse:.2f}")
+print(f"R2: {r2:.3f}")</code></pre>
+<p>Interpretación: MAE de 45 significa que, en promedio, el modelo se equivoca en 45 puntos de progresión. Un R2 de 0,4 dice que el modelo explica el 40% de la variabilidad. No es magia, es un error medible.</p>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Qué mide</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td>MAE</td><td>Error promedio en la unidad del target</td><td>Para explicar al negocio: "nos equivocamos en promedio X"</td></tr>
+<tr><td>RMSE</td><td>Error que penaliza los errores grandes</td><td>Cuando un error grande es grave</td></tr>
+<tr><td>R2</td><td>Porcentaje de varianza explicada</td><td>Para comparar modelos y resumir en una línea</td></tr>
+</tbody>
+</table>
+
+<h3>5. Validación cruzada</h3>
+<p>El split único depende del azar. La validación cruzada repite el entrenamiento en 5 particiones distintas y promedia: te da una estimación más honesta de cómo se comportará el modelo con datos futuros:</p>
+<pre><code>from sklearn.model_selection import cross_val_score
+
+puntajes = cross_val_score(pipeline, X_train, y_train, cv=5, scoring="r2")
+print("R2 por pliegue:", puntajes.round(3))
+print("R2 promedio (cv):", puntajes.mean().round(3))</code></pre>
+<p>Si el promedio de CV está lejos del R2 del test, algo anda mal (sobreajuste o fuga de datos). Que estén cerca es la señal de un modelo sano.</p>
+
+<h3>6. Línea base: el modelo que hay que superar</h3>
+<p>Antes de celebrar un R2, compará contra una línea base tonta: predecir siempre el promedio. Si tu modelo no la supera con claridad, algo está mal. scikit-learn la arma con <code>DummyRegressor</code>:</p>
+<pre><code>from sklearn.dummy import DummyRegressor
+
+dummy = DummyRegressor(strategy="mean")
+dummy.fit(X_train, y_train)
+base = dummy.predict(X_test)
+print("MAE línea base:", mean_absolute_error(y_test, base).round(2))
+print("MAE modelo:", round(mae, 2))</code></pre>
+<p>Reportar la comparación contra la línea base en el README demuestra madurez: un modelo vale si supera lo trivial, no si "da números".</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cuando el modelo base funcione, probá una búsqueda simple de hiperparámetros con <code>GridSearchCV</code>: <code>GridSearchCV(pipeline, {"modelo__n_estimators": [100, 200, 300]}, cv=5)</code> y entrená con <code>.fit(X_train, y_train)</code>. Buscar más de un parámetro a la vez explota en combinaciones: empezá de a uno.
+</div>
+
+<h3>7. Importancia de features</h3>
+<p>Con un modelo de árbol podés ver qué variables pesan más. Esto es oro en una entrevista: convierte al modelo en una historia de negocio ("el indicador que más predice es el azúcar en sangre"):</p>
+<pre><code>import pandas as pd
+
+modelo = pipeline.named_steps["modelo"]
+importancias = pd.Series(
+    modelo.feature_importances_,
+    index=X.columns,
+).sort_values(ascending=False)
+
+print(importancias.round(3))
+
+import matplotlib.pyplot as plt
+importancias.plot(kind="barh", figsize=(8, 4))
+plt.title("Importancia de features")
+plt.tight_layout()
+plt.savefig("imagenes/importancias.png")
+plt.show()</code></pre>
+
+<h3>8. Guardar el modelo con joblib</h3>
+<p>Guardá el pipeline completo (transformaciones + modelo) en <code>modelos/modelo_diabetes_v1.pkl</code>. Guardar el pipeline, y no solo el modelo, garantiza que en producción se hagan exactamente las mismas transformaciones:</p>
+<pre><code>import joblib
+
+joblib.dump(pipeline, "modelos/modelo_diabetes_v1.pkl")
+print("Modelo guardado.")
+
+cargado = joblib.load("modelos/modelo_diabetes_v1.pkl")
+print("Predicción de prueba:", cargado.predict(X_test.head(1)))</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El <code>.pkl</code> guarda objetos de Python con versiones de librerías. Si mañana instalás una versión nueva de scikit-learn, el archivo puede no cargar. Guardá un <code>requirements.txt</code> con las versiones exactas (<code>pip freeze</code>) y documentá la versión de Python. Sin eso, tu modelo es un archivo que no corre en ningún lado.
+</div>
+
+<h3>9. Documentá las métricas en el README</h3>
+<p>El README del proyecto es tu carta de presentación técnica. Incluí el problema, el flujo y las métricas finales:</p>
+<pre><code># Modelo predictivo de progresión de diabetes
+
+## Problema
+Predecir la progresión de la diabetes a partir de 10 indicadores médicos (regresión).
+
+## Flujo
+1. train_test_split (20% test, random_state=42)
+2. Pipeline: StandardScaler + RandomForestRegressor(200 árboles)
+3. Validación cruzada 5 pliegues
+4. Guardado con joblib en modelos/modelo_diabetes_v1.pkl
+
+## Métricas finales (test)
+- MAE: 45,2
+- RMSE: 59,3
+- R2: 0,41
+- R2 promedio en CV: 0,39
+
+## Features más importantes
+- bmi, bp, s5 (documentá cuál lidera y por qué)</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Entrená una <code>LinearRegression</code> con el mismo split y compará su MAE contra el RandomForest.</li>
+<li>Probá cambiar <code>n_estimators</code> a 100 y a 300 y registrá cómo cambia el R2 de CV.</li>
+<li>Probá un modelo de clasificación con <code>load_iris</code> y reportá su exactitud sobre test.</li>
+<li>Escribí en el README la diferencia entre MAE y RMSE con tus palabras.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Los tres errores que más se ven: ajustar transformaciones sobre todo el dataset (fuga de datos), evaluar solo sobre train (notas mentirosas), y guardar el modelo sin <code>requirements.txt</code> (un .pkl que no corre en ningún lado). El pipeline, el split y el freeze de versiones son la defensa contra los tres.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La métrica la define el negocio, no el modelo</strong>: para una empresa, un error de 45 puede ser caro o barato según el caso. Se acuerda la métrica con quien toma la decisión antes de entrenar.</li>
+<li><strong>El modelo se compara contra lo que ya existe</strong>: en producción no hay "mejor modelo posible", hay "mejor que el actual". La línea base y el modelo vigente son los puntos de comparación.</li>
+<li><strong>Los experimentos se registran</strong>: cada corrida (parámetros, métricas, fecha) se anota. Es lo que después permite decir "este modelo está en producción porque ganó así".</li>
+<li><strong>La explicabilidad es parte del entregable</strong>: las importancias y el análisis de errores viajan con el modelo. Un modelo que nadie puede explicar no se aprueba.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El script <code>scripts/entrenar.py</code> corre de punta a punta sin errores.</li>
+<li>El modelo carga con <code>joblib.load</code> en una sesión nueva y predice.</li>
+<li>Hay métricas reportadas de MAE, RMSE, R2 y CV en el README.</li>
+<li>El R2 de test y el R2 promedio de CV están razonablemente cerca.</li>
+<li>El gráfico de importancias se guardó y se referencia en el README.</li>
+<li>Existe <code>requirements.txt</code> con las versiones exactas de las librerías.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub con <code>scripts/entrenar.py</code> y el notebook de experimentos.</li>
+<li>El modelo <code>modelos/modelo_diabetes_v1.pkl</code> y su <code>requirements.txt</code>.</li>
+<li>El README con problema, flujo, métricas e importancias.</li>
+<li>El gráfico de importancias en <code>imagenes/</code>.</li>
+<li>El link del repo en tu perfil: este proyecto es el que más suelen mirar.</li>
+</ul>
+
+<p class="lesson-end">Tu modelo entrena, evalúa y guarda bien. Ahora el desafío es servirlo: convertirlo en una API real que responda predicciones por HTTP, que es exactamente el Proyecto 6.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

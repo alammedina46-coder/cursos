@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distribución normal y muestreo - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 5 · Estadística y probabilidad</span>
+</header>
+<main class="lesson-content">
+<h1>Distribución normal y muestreo</h1>
+<p class="lead">La campana de Gauss está en todos lados: pesos, alturas, mediciones de error, notas de exámenes. Pero su poder real no es que los datos sean normales, sino que las medias de las muestras se vuelven normales aunque la población no lo sea. Ese es el Teorema Central del Límite, y es lo que hace posible inferir con muestras chicas.</p>
+
+<blockquote>
+La distribución normal se define con dos números: su media (mu), que fija el centro, y su desvío estándar (sigma), que fija el ancho. La regla empírica: el 68% de los datos cae a un desvío de la media, el 95% a dos y el 99.7% a tres.
+</blockquote>
+
+<h2>La distribución normal y sus parámetros</h2>
+<p>Con <code>scipy.stats.norm</code> calculás probabilidades bajo la campana. <code>norm.cdf</code> acumula desde menos infinito hasta un valor; <code>norm.ppf</code> hace lo inverso (dado un porcentaje, devuelve el valor):</p>
+<pre><code>from scipy.stats import norm
+
+# Alturas de un grupo: media 170, desvio 10
+media = 170
+desvio = 10
+
+# Probabilidad de medir menos de 180
+p = norm.cdf(180, loc=media, scale=desvio)
+print("P(altura &lt; 180):", round(p, 3))
+
+# El valor que deja el 95% por debajo
+valor = norm.ppf(0.95, loc=media, scale=desvio)
+print("El 95% mide menos de:", round(valor, 1))</code></pre>
+<p>Fijate la convención de scipy: <code>loc</code> es la media y <code>scale</code> el desvío estándar. <code>ppf</code> es la función inversa de <code>cdf</code>: con <code>cdf</code> vas de valor a probabilidad, con <code>ppf</code> de probabilidad a valor.</p>
+
+<h3>Las cuatro funciones de norm</h3>
+<p>Como todas las distribuciones de scipy, <code>norm</code> trae cuatro herramientas y conviene saberlas de una vez:</p>
+<table>
+<thead>
+<tr><th>Función</th><th>Qué hace</th><th>Pregunta que responde</th></tr>
+</thead>
+<tbody>
+<tr><td><code>norm.pdf(x)</code></td><td>Altura de la campana en un punto</td><td>¿Cuánto vale la densidad ahí?</td></tr>
+<tr><td><code>norm.cdf(x)</code></td><td>Probabilidad acumulada hasta x</td><td>¿Qué fracción queda por debajo?</td></tr>
+<tr><td><code>norm.ppf(p)</code></td><td>El valor que deja p por debajo</td><td>¿Qué valor deja el 95% abajo?</td></tr>
+<tr><td><code>norm.rvs(size=)</code></td><td>Simula valores normales</td><td>¿Cómo se ven en la práctica?</td></tr>
+</tbody>
+</table>
+<p>Con estas cuatro cubrís todo el trabajo con la normal: describir, acumular, invertir y simular.</p>
+
+<h2>Z-scores: estandarizar</h2>
+<p>El z-score te dice cuántos desvíos estándar está un valor de la media: <code>z = (x - mu) / sigma</code>. Estandarizar es llevar cualquier normal a la normal estándar (media 0, desvío 1), para comparar variables que se miden en escalas distintas:</p>
+<pre><code>import numpy as np
+
+# Examen de matemática: media 60, desvio 15. Sacaste 75.
+z_mate = (75 - 60) / 15
+print("Z en mate:", round(z_mate, 2))
+
+# Examen de lengua: media 50, desvio 5. Sacaste 58.
+z_lengua = (58 - 50) / 5
+print("Z en lengua:", round(z_lengua, 2))</code></pre>
+<p>Aunque en lengua sacaste menos puntos (58 vs 75), tu z-score es mayor: estás más lejos de la media de tu grupo. Los z-scores permiten comparar cosas incomparables en bruto, y por eso se usan para detectar atípicos (<code>|z| &gt; 3</code> es sospechoso).</p>
+
+<h3>Estandarizar con pandas</h3>
+<p>En un DataFrame con columnas en escalas distintas, estandarizarlas todas de una vez es una operación de una línea con pandas. El patrón se usa antes de alimentar muchos modelos:</p>
+<pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    "ingreso": [1200, 3000, 500, 9500, 2100],
+    "visitas": [3, 20, 1, 40, 12]
+})
+
+z = (df - df.mean()) / df.std()
+print(z.round(2))</code></pre>
+<p>Ahora cada columna tiene media 0 y desvío 1, y un valor de "ingreso" se puede comparar directamente con uno de "visitas" en la misma unidad: desvíos de su propia media.</p>
+
+<h2>Teorema Central del Límite</h2>
+<p>Este es el teorema más importante para trabajar con datos reales. Dice: si tomás muestras repetidas de cualquier distribución y promediás cada muestra, los promedios se distribuyen de forma aproximadamente normal cuando la muestra es suficientemente grande. Y la dispersión de esos promedios (el error estándar) es <code>sigma / sqrt(n)</code>:</p>
+<pre><code># Poblacion con forma RARA: exponencial (cola larga)
+rng = np.random.default_rng(4)
+poblacion = rng.exponential(2, 100000)
+
+# Promediar muchas muestras de tamano 30
+promedios = [poblacion[rng.integers(0, 100000, 30)].mean() for _ in range(10000)]
+print("Media de promedios:", round(np.mean(promedios), 3))
+print("Error estandar teorico:", round(2 / np.sqrt(30), 3))</code></pre>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot(poblacion, bins=60, color="gray", alpha=0.4, label="Poblacion")
+sns.histplot(promedios, bins=40, color="crimson", label="Promedios de muestras")
+plt.legend()
+plt.show()</code></pre>
+<p>La población es una curva que cae en picada (nada normal), pero los promedios de 30 datos forman una campana perfecta. Eso explica por qué la normal aparece en todos lados: la naturaleza constantemente promedia cosas.</p>
+
+<h3>El error estándar: la incertidumbre de una muestra</h3>
+<p>El <strong>error estándar</strong> es la medida de cuánto confiar en un promedio muestral: es el desvío de los promedios que obtendrías repitiendo el muestreo. La fórmula <code>sigma / sqrt(n)</code> tiene un mensaje enorme: para reducir a la mitad la incertidumbre necesitás cuadruplicar la muestra. Por eso los tamaños de muestra crecen lento: pasar de 100 a 400 clientes duplica precisión, y de 400 a 1600 la vuelve a duplicar. Cada vez cuesta más caro.</p>
+
+<h2>Muestra vs población</h2>
+<p>La <strong>población</strong> es todo el conjunto que te interesa; la <strong>muestra</strong> es el subconjunto que medís. Las fórmulas cambian un detalle: la varianza muestral divide por <code>n - 1</code> en vez de <code>n</code>, porque con la muestra subestimás levemente la variabilidad real:</p>
+<pre><code>muestra = poblacion[:30]
+
+print("np.var (divide por n):", round(np.var(muestra), 3))
+print("np.var(ddof=1) (divide por n-1):", round(np.var(muestra, ddof=1), 3))
+print("varianza de la poblacion:", round(np.var(poblacion), 3))</code></pre>
+<p>El parámetro <code>ddof=1</code> (grados de libertad) es la versión muestral. Por eso, cuando usás <code>pandas</code>, <code>df.std()</code> y <code>df.var()</code> usan <code>ddof=1</code> por defecto: asumen que trabajás con muestras, que es lo habitual.</p>
+
+<h2>Aleatoriedad con semilla</h2>
+<p>La simulación usa números pseudoaleatorios: se ven aleatorios pero se generan con una fórmula a partir de una <strong>semilla</strong>. Con la misma semilla, el mismo código produce los mismos números, y eso hace tus resultados reproducibles:</p>
+<pre><code>rng_a = np.random.default_rng(99)
+rng_b = np.random.default_rng(99)
+
+muestra_a = rng_a.normal(0, 1, 5)
+muestra_b = rng_b.normal(0, 1, 5)
+
+print(muestra_a)
+print(muestra_b)
+print("Identicas:", np.array_equal(muestra_a, muestra_b))</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Un análisis sin semilla fija no es reproducible: tu compañera corre tu notebook y le salen números distintos, y nadie puede confirmar tus resultados. En ciencia de datos serio, cada simulación, cada split de datos de entrenamiento, lleva su <code>random_state</code> o <code>seed</code>. Es parte del oficio, no un detalle.
+</div>
+
+<h2>Por qué la normal aparece en todos lados</h2>
+<p>Tres motivos concretos:</p>
+<ul>
+<li><strong>El TCL</strong>: cualquier medida que sea el promedio de muchas causas chicas e independientes tiende a ser normal (peso, altura, error de medición).</li>
+<li><strong>Es el modelo por defecto</strong>: sin más información, la normal es la suposición más segura sobre una variable continua, y por eso casi todos los tests estadísticos la usan de base.</li>
+<li><strong>Es tratable</strong>: con dos parámetros la describís entera, y sumas de normales siguen siendo normales, lo que simplifica los modelos.</li>
+</ul>
+
+<h2>La regla empírica 68-95-99.7</h2>
+<p>Con la media y el desvío podés ubicar rápidamente cualquier valor sin mirar la tabla completa:</p>
+<pre><code>media = 170
+desvio = 10
+
+regla = {
+    "1 desvio (68%)": (media - desvio, media + desvio),
+    "2 desvios (95%)": (media - 2 * desvio, media + 2 * desvio),
+    "3 desvios (99.7%)": (media - 3 * desvio, media + 3 * desvio)
+}
+for nombre, rango in regla.items():
+    print(nombre, "->", rango)</code></pre>
+<table>
+<thead>
+<tr><th>Rango</th><th>% de datos</th><th>Ejemplo (media 170, desvío 10)</th></tr>
+</thead>
+<tbody>
+<tr><td>media +- 1 desvío</td><td>68%</td><td>160 a 180</td></tr>
+<tr><td>media +- 2 desvíos</td><td>95%</td><td>150 a 190</td></tr>
+<tr><td>media +- 3 desvíos</td><td>99.7%</td><td>140 a 200</td></tr>
+</tbody>
+</table>
+<p>Con esa regla, un valor a 4 desvíos de la media (130 de altura en el ejemplo) es estadísticamente improbable si la distribución fuera normal: o es un error de carga, o la distribución no es normal, o es un caso genuinamente atípico. Las tres posibilidades se investigan.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Estimar la media de una población sesgada usando el TCL:</p>
+<pre><code>import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(12)
+tiempos_entrega = rng.exponential(5, 20000)
+
+promedios = []
+for _ in range(5000):
+    muestra = rng.choice(tiempos_entrega, size=50)
+    promedios.append(muestra.mean())
+
+promedios = np.array(promedios)
+print("Media real:", round(tiempos_entrega.mean(), 3))
+print("Media estimada con promedios:", round(promedios.mean(), 3))
+print("Error estandar:", round(promedios.std(), 3),
+      "vs teorico:", round(5 / np.sqrt(50), 3))
+
+sns.histplot(promedios, bins=40, kde=True)
+plt.title("Promedios de 50 entregas: normal aunque la poblacion sea sesgada")
+plt.show()</code></pre>
+<p>Con muestras de 50 entregas, el promedio de los promedios coincide con la media real y el error estándar coincide con la fórmula teórica. La normal te permite resumir todo un proceso de estimación con dos números.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En control de calidad</strong>: se muestrean lotes y se decide si un lote está defectuoso comparando el promedio muestral contra límites derivados de la normal.</li>
+<li><strong>En métricas de producto</strong>: el tiempo promedio de una operación se reporta con su error estándar: <code>media +- 2 * SE</code> como banda de confianza rápida.</li>
+<li><strong>En simulaciones</strong>: cada corrida usa una semilla distinta, pero el equipo guarda la semilla de cada corrida para poder repetirla.</li>
+<li><strong>En entrevistas técnicas</strong>: "¿qué es el Teorema Central del Límite?" es una de las preguntas más repetidas. Saber responderlo con el ejemplo de los promedios te diferencia.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Simulá 10000 valores de <code>rng.exponential(3, 10000)</code>.</li>
+<li>Tomá 1000 muestras de tamaño 20 y guardá sus promedios.</li>
+<li>Calculá la media y el desvío de los promedios, y comparalos con la teoría.</li>
+<li>Probá con tamaño 100: ¿el error estándar baja? Verificá con <code>sigma / sqrt(n)</code>.</li>
+<li>Reproducí exactamente tu análisis fijando una semilla.</li>
+</ol>
+<p>Si completaste los 5 pasos, entendés por qué las muestras son suficientes para inferir sobre poblaciones enteras.</p>
+<p class="lesson-end">Con la normal y el muestreo dominados, ya podés hacer la gran pregunta de la estadística: ¿qué puedo inferir de esta muestra?</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

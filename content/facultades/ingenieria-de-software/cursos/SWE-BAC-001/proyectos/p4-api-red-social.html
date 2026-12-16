@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 4 · API de red social - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 4 · API de red social</h1>
+<p class="lead">Este es el proyecto que más cerca está de un producto real del día a día: perfiles, publicaciones, seguidores, "me gusta" y un feed. Aquí dominas las relaciones N a N, la paginación por cursor (la que usa Instagram o Twitter) y el rate limiting que protege una API pública.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir la API de una red social minimalista: los usuarios crean perfiles, se siguen entre sí, publican mensajes y dan "me gusta". El feed de cada usuario mezcla las publicaciones de la gente que sigue. El proyecto demuestra que dominas:</p>
+<ul>
+<li><strong>Relaciones N a N</strong> en Prisma: seguidores (una persona sigue a muchas, y a una persona la siguen muchas) y me gusta.</li>
+<li><strong>Paginación por cursor</strong>: la forma correcta de paginar feeds que crecen constantemente.</li>
+<li><strong>Rate limiting</strong> con <code>express-rate-limit</code> para proteger endpoints públicos.</li>
+<li><strong>Búsqueda</strong> de usuarios por nombre.</li>
+<li><strong>Tests de integración</strong> para el flujo social completo.</li>
+</ul>
+
+<blockquote>
+<p>Paginación por offset (<code>pagina=2</code>) se rompe cuando entran datos nuevos mientras navegas: el elemento 20 puede aparecer dos veces o ninguna. La paginación por cursor (<code>cursor=id</code>) es estable y es la que usan las redes sociales.</p>
+</blockquote>
+
+<h2>Requisitos funcionales</h2>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Acceso</th><th>Descripción</th></tr>
+</thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/registro</code></td><td>Público</td><td>Registra usuario con nombre de usuario único</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>Público</td><td>Inicia sesión</td></tr>
+<tr><td>GET</td><td><code>/api/usuarios/buscar?q=</code></td><td>Público</td><td>Busca perfiles por nombre o nombre de usuario</td></tr>
+<tr><td>GET</td><td><code>/api/usuarios/:nombreUsuario</code></td><td>Público</td><td>Perfil público con conteo de seguidores</td></tr>
+<tr><td>PATCH</td><td><code>/api/usuarios/yo</code></td><td>Autenticado</td><td>Actualiza bio y avatar</td></tr>
+<tr><td>POST</td><td><code>/api/usuarios/:nombreUsuario/seguir</code></td><td>Autenticado</td><td>Sigue o deja de seguir (toggle)</td></tr>
+<tr><td>GET</td><td><code>/api/usuarios/:nombreUsuario/seguidores</code></td><td>Público</td><td>Lista de seguidores</td></tr>
+<tr><td>GET</td><td><code>/api/usuarios/:nombreUsuario/siguiendo</code></td><td>Público</td><td>Lista de personas que sigue</td></tr>
+<tr><td>GET</td><td><code>/api/usuarios/:nombreUsuario/publicaciones</code></td><td>Público</td><td>Publicaciones del usuario (cursor)</td></tr>
+<tr><td>POST</td><td><code>/api/publicaciones</code></td><td>Autenticado</td><td>Crea una publicación</td></tr>
+<tr><td>GET</td><td><code>/api/publicaciones/:id</code></td><td>Público</td><td>Detalle de una publicación</td></tr>
+<tr><td>DELETE</td><td><code>/api/publicaciones/:id</code></td><td>Autor</td><td>Elimina una publicación propia</td></tr>
+<tr><td>POST</td><td><code>/api/publicaciones/:id/megusta</code></td><td>Autenticado</td><td>Da o quita "me gusta" (toggle)</td></tr>
+<tr><td>GET</td><td><code>/api/feed</code></td><td>Autenticado</td><td>Feed con publicaciones de los que sigo</td></tr>
+</tbody>
+</table>
+
+<h3>Reglas de negocio</h3>
+<ul>
+<li>El <code>nombreUsuario</code> es único y no puede cambiarse (o se cambia solo por admin).</li>
+<li>No te puedes seguir a ti mismo.</li>
+<li>Un "me gusta" es único por usuario y publicación (la clave compuesta lo garantiza).</li>
+<li>El feed no incluye tus propias publicaciones salvo que sigas a otro (en este diseño las incluye el autor).</li>
+</ul>
+
+<h2>Stack y estructura de carpetas</h2>
+<ul>
+<li>Node.js + Express</li>
+<li>PostgreSQL + Prisma</li>
+<li>zod, jsonwebtoken, bcryptjs</li>
+<li>express-rate-limit</li>
+<li>supertest + node:test</li>
+</ul>
+
+<pre><code>api-red-social/
+├── prisma/
+│   ├── schema.prisma
+│   └── seed.js
+├── src/
+│   ├── index.js
+│   ├── app.js
+│   ├── config/
+│   │   ├── env.js
+│   │   └── rateLimit.js
+│   ├── lib/
+│   │   └── prisma.js
+│   ├── middlewares/
+│   │   ├── auth.js
+│   │   ├── validar.js
+│   │   ├── notFound.js
+│   │   └── errorHandler.js
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── usuarios/        (perfil, seguir, búsqueda)
+│   │   ├── publicaciones/   (posts y me gusta)
+│   │   └── feed/
+│   └── utils/
+│       └── AppError.js
+├── test/
+│   └── social.test.js
+├── .env.example
+├── package.json
+└── README.md
+</code></pre>
+
+<h2>Paso a paso</h2>
+
+<h3>1. Preparación</h3>
+<pre><code>docker run --name api-social-db \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=api_social \
+  -p 5432:5432 \
+  -d postgres:16
+
+mkdir api-red-social
+cd api-red-social
+npm init -y
+npm install express @prisma/client zod jsonwebtoken bcryptjs cors dotenv express-rate-limit
+npm install -D prisma supertest
+</code></pre>
+
+<h3>2. Esquema de Prisma</h3>
+<p>Crea <code>prisma/schema.prisma</code>:</p>
+<pre><code>generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id            Int           @id @default(autoincrement())
+  email         String        @unique
+  nombreUsuario String        @unique
+  nombre        String
+  bio           String?
+  avatarUrl     String?
+  password      String
+  publicaciones Publicacion[]
+  meGusta       MeGusta[]
+  seguidores    Seguidor[]    @relation("SigueA")
+  siguiendo     Seguidor[]    @relation("SeguidorDe")
+  creadoEn      DateTime      @default(now())
+}
+
+model Publicacion {
+  id        Int      @id @default(autoincrement())
+  contenido String   @db.Text
+  autorId   Int
+  autor     Usuario  @relation(fields: [autorId], references: [id], onDelete: Cascade)
+  meGusta   MeGusta[]
+  creadoEn  DateTime @default(now())
+}
+
+model MeGusta {
+  usuarioId     Int
+  publicacionId Int
+  usuario       Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  publicacion   Publicacion @relation(fields: [publicacionId], references: [id], onDelete: Cascade)
+  creadoEn      DateTime    @default(now())
+
+  @@id([usuarioId, publicacionId])
+}
+
+model Seguidor {
+  seguidorId  Int
+  siguiendoId Int
+  seguidor    Usuario  @relation("SeguidorDe", fields: [seguidorId], references: [id], onDelete: Cascade)
+  siguiendo   Usuario  @relation("SigueA", fields: [siguiendoId], references: [id], onDelete: Cascade)
+  creadoEn    DateTime @default(now())
+
+  @@id([seguidorId, siguiendoId])
+}
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> En <code>Usuario</code> hay dos relaciones hacia <code>Seguidor</code>. Prisma necesita nombres distintos (<code>"SigueA"</code> y <code>"SeguidorDe"</code>) para distinguirlas. <code>@@id([usuarioId, publicacionId])</code> crea una clave primaria compuesta: así un mismo "me gusta" es imposible duplicarlo a nivel de base de datos.</div>
+
+<p>Aplica la migración:</p>
+<pre><code>npx prisma migrate dev --name init
+</code></pre>
+
+<h3>3. Configuración base</h3>
+<p>Reutiliza <code>env.js</code>, <code>prisma.js</code>, <code>AppError</code> y los middlewares <code>auth.js</code>, <code>validar.js</code>, <code>notFound.js</code>, <code>errorHandler.js</code> de los proyectos anteriores.</p>
+
+<p>Crea <code>src/config/rateLimit.js</code> con dos límites:</p>
+<pre><code>const rateLimit = require("express-rate-limit");
+
+const limiteGeneral = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Demasiadas peticiones. Intenta de nuevo en un minuto." }
+});
+
+const limiteLogin = rateLimit({
+  windowMs: 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Demasiados intentos de inicio de sesión. Espera un minuto." }
+});
+
+module.exports = { limiteGeneral, limiteLogin };
+</code></pre>
+
+<h3>4. Módulo de usuarios</h3>
+<p>Crea <code>src/modules/usuarios/usuarios.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+const perfilPublico = {
+  select: {
+    id: true,
+    nombreUsuario: true,
+    nombre: true,
+    bio: true,
+    avatarUrl: true,
+    creadoEn: true,
+    _count: { select: { seguidores: true, siguiendo: true, publicaciones: true } }
+  }
+};
+
+async function buscarPorNombre(nombreUsuario) {
+  const usuario = await prisma.usuario.findUnique({
+    where: { nombreUsuario },
+    ...perfilPublico
+  });
+
+  if (!usuario) {
+    throw new AppError(404, "Perfil no encontrado.");
+  }
+
+  return usuario;
+}
+
+async function buscar(texto) {
+  if (!texto || texto.trim().length === 0) {
+    return [];
+  }
+
+  return prisma.usuario.findMany({
+    where: {
+      OR: [
+        { nombreUsuario: { contains: texto, mode: "insensitive" } },
+        { nombre: { contains: texto, mode: "insensitive" } }
+      ]
+    },
+    ...perfilPublico,
+    take: 20,
+    orderBy: { seguidores: { _count: "desc" } }
+  });
+}
+
+async function actualizarPerfil(usuarioId, datos) {
+  const usuario = await prisma.usuario.update({
+    where: { id: usuarioId },
+    data: datos,
+    select: {
+      id: true,
+      email: true,
+      nombreUsuario: true,
+      nombre: true,
+      bio: true,
+      avatarUrl: true
+    }
+  });
+
+  return usuario;
+}
+
+async function seguir(seguidorId, nombreUsuarioObjetivo) {
+  const objetivo = await prisma.usuario.findUnique({
+    where: { nombreUsuario: nombreUsuarioObjetivo }
+  });
+
+  if (!objetivo) {
+    throw new AppError(404, "Perfil no encontrado.");
+  }
+  if (objetivo.id === seguidorId) {
+    throw new AppError(400, "No puedes seguirte a ti mismo.");
+  }
+
+  const existente = await prisma.seguidor.findUnique({
+    where: {
+      seguidorId_siguiendoId: { seguidorId, siguiendoId: objetivo.id }
+    }
+  });
+
+  if (existente) {
+    await prisma.seguidor.delete({
+      where: {
+        seguidorId_siguiendoId: { seguidorId, siguiendoId: objetivo.id }
+      }
+    });
+    return { siguiendo: false, perfil: objetivo.nombreUsuario };
+  }
+
+  await prisma.seguidor.create({
+    data: { seguidorId, siguiendoId: objetivo.id }
+  });
+  return { siguiendo: true, perfil: objetivo.nombreUsuario };
+}
+
+async function listarSeguidores(nombreUsuario) {
+  const usuario = await prisma.usuario.findUnique({
+    where: { nombreUsuario }
+  });
+  if (!usuario) throw new AppError(404, "Perfil no encontrado.");
+
+  return prisma.seguidor.findMany({
+    where: { siguiendoId: usuario.id },
+    select: {
+      seguidor: {
+        select: { id: true, nombreUsuario: true, nombre: true, avatarUrl: true }
+      }
+    },
+    orderBy: { creadoEn: "desc" }
+  });
+}
+
+module.exports = {
+  buscarPorNombre,
+  buscar,
+  actualizarPerfil,
+  seguir,
+  listarSeguidores
+};
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El toggle "seguir/dejar de seguir" se resuelve en una sola función: si la relación existe la borra, si no existe la crea. Es la manera más simple y es idempotente.</div>
+
+<h3>5. Módulo de publicaciones</h3>
+<p>Crea <code>src/modules/publicaciones/publicaciones.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const AppError = require("../../utils/AppError");
+
+const incluirConteos = {
+  autor: {
+    select: { id: true, nombreUsuario: true, nombre: true, avatarUrl: true }
+  },
+  _count: { select: { meGusta: true } }
+};
+
+function seleccionarLikes(usuarioId) {
+  return usuarioId
+    ? { meGusta: { where: { usuarioId }, select: { usuarioId: true } } }
+    : {};
+}
+
+async function crear(contenido, autorId) {
+  return prisma.publicacion.create({
+    data: { contenido, autorId },
+    include: incluirConteos
+  });
+}
+
+async function buscarPorId(id, usuarioId = null) {
+  const publicacion = await prisma.publicacion.findUnique({
+    where: { id },
+    include: { ...incluirConteos, ...seleccionarLikes(usuarioId) }
+  });
+
+  if (!publicacion) {
+    throw new AppError(404, "Publicación no encontrada.");
+  }
+
+  return {
+    ...publicacion,
+    meDioGusta: publicacion.meGusta.length &gt; 0
+  };
+}
+
+async function listarDeUsuario(nombreUsuario, cursor, limite = 10) {
+  const usuario = await prisma.usuario.findUnique({
+    where: { nombreUsuario }
+  });
+  if (!usuario) throw new AppError(404, "Perfil no encontrado.");
+
+  return paginarPorCursor({
+    where: { autorId: usuario.id },
+    cursor,
+    limite,
+    include: incluirConteos
+  });
+}
+
+async function eliminar(id, usuarioId) {
+  const publicacion = await prisma.publicacion.findUnique({
+    where: { id }
+  });
+
+  if (!publicacion) {
+    throw new AppError(404, "Publicación no encontrada.");
+  }
+  if (publicacion.autorId !== usuarioId) {
+    throw new AppError(403, "Solo el autor puede eliminar esta publicación.");
+  }
+
+  await prisma.publicacion.delete({ where: { id } });
+}
+
+async function alternarMeGusta(id, usuarioId) {
+  await buscarPorId(id);
+
+  const existente = await prisma.meGusta.findUnique({
+    where: {
+      usuarioId_publicacionId: { usuarioId, publicacionId: id }
+    }
+  });
+
+  if (existente) {
+    await prisma.meGusta.delete({
+      where: {
+        usuarioId_publicacionId: { usuarioId, publicacionId: id }
+      }
+    });
+    return { meDioGusta: false };
+  }
+
+  await prisma.meGusta.create({
+    data: { usuarioId, publicacionId: id }
+  });
+  return { meDioGusta: true };
+}
+
+async function paginarPorCursor({ where, cursor, limite, include }) {
+  const publicaciones = await prisma.publicacion.findMany({
+    where,
+    take: limite + 1,
+    ...(cursor ? { skip: 1, cursor: { id: cursor } } : {}),
+    orderBy: { id: "desc" },
+    include
+  });
+
+  let siguienteCursor = null;
+  if (publicaciones.length &gt; limite) {
+    siguienteCursor = publicaciones.pop().id;
+  }
+
+  return { publicaciones, siguienteCursor };
+}
+
+module.exports = {
+  crear,
+  buscarPorId,
+  listarDeUsuario,
+  eliminar,
+  alternarMeGusta,
+  paginarPorCursor
+};
+</code></pre>
+
+<h3>6. El feed</h3>
+<p>Crea <code>src/modules/feed/feed.service.js</code>:</p>
+<pre><code>const prisma = require("../../lib/prisma");
+const servicioPublicaciones = require("../publicaciones/publicaciones.service");
+
+async function generar(usuarioId, cursor, limite = 10) {
+  const seguidos = await prisma.seguidor.findMany({
+    where: { seguidorId: usuarioId },
+    select: { siguiendoId: true }
+  });
+
+  const idsSeguidos = seguidos.map((s) =&gt; s.siguiendoId);
+
+  if (idsSeguidos.length === 0) {
+    return { publicaciones: [], siguienteCursor: null };
+  }
+
+  return servicioPublicaciones.paginarPorCursor({
+    where: {
+      autorId: { in: [...idsSeguidos, usuarioId] }
+    },
+    cursor,
+    limite,
+    include: {
+      autor: {
+        select: { id: true, nombreUsuario: true, nombre: true, avatarUrl: true }
+      },
+      _count: { select: { meGusta: true } }
+    }
+  });
+}
+
+module.exports = { generar };
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Este feed es sencillo (consulta los ids seguidos y luego las publicaciones). En producción se resolvería con una cola o con Redis para evitar consultas pesadas. El objetivo aquí es que el flujo social funcione y se entienda; anota la limitación en el README.</div>
+
+<h3>7. Rutas</h3>
+<p>Crea las rutas de usuarios:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./usuarios.controller");
+const autenticar = require("../../middlewares/auth");
+const validar = require("../../middlewares/validar");
+const { actualizarPerfilEsquema } = require("./usuarios.schema");
+
+const router = Router();
+
+router.get("/usuarios/buscar", controlador.buscar);
+router.get("/usuarios/:nombreUsuario", controlador.buscarPorNombre);
+router.get("/usuarios/:nombreUsuario/seguidores", controlador.listarSeguidores);
+
+router.patch(
+  "/usuarios/yo",
+  autenticar,
+  validar(actualizarPerfilEsquema),
+  controlador.actualizarPerfil
+);
+
+router.post(
+  "/usuarios/:nombreUsuario/seguir",
+  autenticar,
+  controlador.seguir
+);
+
+module.exports = router;
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> El orden de las rutas importa: <code>/usuarios/buscar</code> debe declararse antes que <code>/usuarios/:nombreUsuario</code>, o Express interpretará "buscar" como un nombre de usuario. Pon primero las rutas fijas y después las que tienen parámetros.</div>
+
+<p>Crea las rutas de publicaciones y feed:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("./publicaciones.controller");
+const autenticar = require("../../middlewares/auth");
+const validar = require("../../middlewares/validar");
+const { crearPublicacionEsquema } = require("./publicaciones.schema");
+
+const router = Router();
+
+router.get("/publicaciones/:id", controlador.buscarPorId);
+
+router.post(
+  "/publicaciones",
+  autenticar,
+  validar(crearPublicacionEsquema),
+  controlador.crear
+);
+
+router.delete(
+  "/publicaciones/:id",
+  autenticar,
+  controlador.eliminar
+);
+
+router.post(
+  "/publicaciones/:id/megusta",
+  autenticar,
+  controlador.alternarMeGusta
+);
+
+module.exports = router;
+</code></pre>
+
+<pre><code>const { Router } = require("express");
+const controlador = require("./feed.controller");
+const autenticar = require("../../middlewares/auth");
+
+const router = Router();
+
+router.get("/feed", autenticar, controlador.feed);
+
+module.exports = router;
+</code></pre>
+
+<h3>8. App con rate limiting</h3>
+<p>Crea <code>src/app.js</code>:</p>
+<pre><code>const express = require("express");
+const cors = require("cors");
+const { limiteGeneral, limiteLogin } = require("./config/rateLimit");
+const rutasAuth = require("./modules/auth/auth.routes");
+const rutasUsuarios = require("./modules/usuarios/usuarios.routes");
+const rutasPublicaciones = require("./modules/publicaciones/publicaciones.routes");
+const rutasFeed = require("./modules/feed/feed.routes");
+const notFound = require("./middlewares/notFound");
+const errorHandler = require("./middlewares/errorHandler");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use(limiteGeneral);
+
+app.get("/health", (req, res) =&gt; res.json({ estado: "ok" }));
+
+app.use("/api/auth/login", limiteLogin);
+app.use("/api/auth", rutasAuth);
+app.use("/api", rutasUsuarios);
+app.use("/api", rutasPublicaciones);
+app.use("/api", rutasFeed);
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
+</code></pre>
+
+<p>Y <code>src/index.js</code> como en los proyectos anteriores.</p>
+
+<h3>9. Seed</h3>
+<p>Crea <code>prisma/seed.js</code> con dos o tres usuarios que se siguen entre sí:</p>
+<pre><code>const bcrypt = require("bcryptjs");
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient();
+
+async function main() {
+  const clave = await bcrypt.hash("clave123", 10);
+
+  const ana = await prisma.usuario.upsert({
+    where: { email: "ana@social.com" },
+    update: {},
+    create: {
+      email: "ana@social.com",
+      nombreUsuario: "ana_dev",
+      nombre: "Ana",
+      bio: "Backend developer en formación",
+      password: clave
+    }
+  });
+
+  const luis = await prisma.usuario.upsert({
+    where: { email: "luis@social.com" },
+    update: {},
+    create: {
+      email: "luis@social.com",
+      nombreUsuario: "luis_backend",
+      nombre: "Luis",
+      bio: "Me gusta SQL y Node",
+      password: clave
+    }
+  });
+
+  const mar = await prisma.usuario.upsert({
+    where: { email: "mar@social.com" },
+    update: {},
+    create: {
+      email: "mar@social.com",
+      nombreUsuario: "mar_dev",
+      nombre: "Mar",
+      bio: "Aprendiendo APIs",
+      password: clave
+    }
+  });
+
+  await prisma.seguidor.createMany({
+    data: [
+      { seguidorId: ana.id, siguiendoId: luis.id },
+      { seguidorId: ana.id, siguiendoId: mar.id },
+      { seguidorId: luis.id, siguiendoId: ana.id }
+    ]
+  });
+
+  const pub1 = await prisma.publicacion.create({
+    data: { autorId: ana.id, contenido: "Hoy terminé mi API de notas con Express." }
+  });
+  const pub2 = await prisma.publicacion.create({
+    data: { autorId: luis.id, contenido: "El cursor en la paginación cambió mi vida." }
+  });
+
+  await prisma.meGusta.createMany({
+    data: [
+      { usuarioId: luis.id, publicacionId: pub1.id },
+      { usuarioId: ana.id, publicacionId: pub2.id }
+    ]
+  });
+
+  console.log("Seed completado.");
+}
+
+main()
+  .catch((e) =&gt; { console.error(e); process.exit(1); })
+  .finally(() =&gt; prisma.$disconnect());
+</code></pre>
+
+<h3>10. Tests de integración</h3>
+<p>Crea <code>test/social.test.js</code>:</p>
+<pre><code>const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const request = require("supertest");
+const app = require("../src/app");
+
+let servidor;
+let tokenAna;
+let tokenLuis;
+
+async function registrar(email, nombreUsuario, nombre) {
+  const res = await request(app).post("/api/auth/registro").send({
+    email,
+    nombreUsuario,
+    nombre,
+    password: "claveSegura123"
+  });
+  return res;
+}
+
+before(async () =&gt; {
+  servidor = app.listen(0);
+
+  const ana = await registrar("ana.test@x.com", "ana_t", "Ana");
+  const luis = await registrar("luis.test@x.com", "luis_t", "Luis");
+  tokenAna = ana.body.token;
+  tokenLuis = luis.body.token;
+});
+
+after(() =&gt; servidor.close());
+
+test("seguir a un usuario y verlo en la lista", async () =&gt; {
+  const res = await request(app)
+    .post("/api/usuarios/luis_t/seguir")
+    .set("Authorization", `Bearer ${tokenAna}`);
+
+  assert.equal(res.status, 200);
+  assert.equal(res.body.siguiendo, true);
+
+  const lista = await request(app).get("/api/usuarios/luis_t/seguidores");
+  assert.ok(lista.body.some((s) =&gt; s.seguidor.nombreUsuario === "ana_t"));
+});
+
+test("no puedes seguirte a ti mismo", async () =&gt; {
+  const res = await request(app)
+    .post("/api/usuarios/ana_t/seguir")
+    .set("Authorization", `Bearer ${tokenAna}`);
+
+  assert.equal(res.status, 400);
+});
+
+test("crear publicación y dar me gusta", async () =&gt; {
+  const creada = await request(app)
+    .post("/api/publicaciones")
+    .set("Authorization", `Bearer ${tokenAna}`)
+    .send({ contenido: "Primera publicación de prueba" });
+
+  assert.equal(creada.status, 201);
+
+  const like = await request(app)
+    .post(`/api/publicaciones/${creada.body.id}/megusta`)
+    .set("Authorization", `Bearer ${tokenLuis}`);
+
+  assert.equal(like.status, 200);
+  assert.equal(like.body.meDioGusta, true);
+
+  const detalle = await request(app)
+    .get(`/api/publicaciones/${creada.body.id}`)
+    .set("Authorization", `Bearer ${tokenLuis}`);
+
+  assert.equal(detalle.body.meDioGusta, true);
+  assert.equal(detalle.body._count.meGusta, 1);
+});
+
+test("el feed incluye publicaciones de los que sigo", async () =&gt; {
+  await request(app)
+    .post("/api/usuarios/luis_t/seguir")
+    .set("Authorization", `Bearer ${tokenAna}`);
+
+  await request(app)
+    .post("/api/publicaciones")
+    .set("Authorization", `Bearer ${tokenLuis}`)
+    .send({ contenido: "Post de Luis para el feed" });
+
+  const feed = await request(app)
+    .get("/api/feed")
+    .set("Authorization", `Bearer ${tokenAna}`);
+
+  assert.equal(feed.status, 200);
+  assert.ok(feed.body.publicaciones.some((p) =&gt; p.contenido.includes("feed")));
+});
+
+test("eliminar una publicación ajena devuelve 403", async () =&gt; {
+  const creada = await request(app)
+    .post("/api/publicaciones")
+    .set("Authorization", `Bearer ${tokenAna}`)
+    .send({ contenido: "Post que Luis no puede borrar" });
+
+  const res = await request(app)
+    .delete(`/api/publicaciones/${creada.body.id}`)
+    .set("Authorization", `Bearer ${tokenLuis}`);
+
+  assert.equal(res.status, 403);
+});
+</code></pre>
+
+<p>Ejecuta <code>npm test</code>. Si el seed dejó datos, tus tests los ignoran porque usan usuarios con emails únicos.</p>
+
+<h2>Prueba la API</h2>
+<p>Arranca con <code>npm run dev</code>. Primero registra y toma el token:</p>
+<pre><code>curl -X POST http://localhost:3000/api/auth/registro \
+  -H "Content-Type: application/json" \
+  -d "{\"email\": \"yo@social.com\", \"nombreUsuario\": \"yo_dev\", \"nombre\": \"Yo\", \"password\": \"clave123\"}"
+</code></pre>
+
+<p>Busca perfiles:</p>
+<pre><code>curl "http://localhost:3000/api/usuarios/buscar?q=dev"
+curl http://localhost:3000/api/usuarios/ana_dev
+</code></pre>
+
+<p>Sigue a alguien y publica:</p>
+<pre><code>curl -X POST http://localhost:3000/api/usuarios/ana_dev/seguir \
+  -H "Authorization: Bearer TU_TOKEN"
+
+curl -X POST http://localhost:3000/api/publicaciones \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TU_TOKEN" \
+  -d "{\"contenido\": \"Mi primera publicacion en la red social\"}"
+</code></pre>
+
+<p>Da "me gusta" y revisa tu feed:</p>
+<pre><code>curl -X POST http://localhost:3000/api/publicaciones/1/megusta \
+  -H "Authorization: Bearer TU_TOKEN"
+
+curl "http://localhost:3000/api/feed?limite=5" \
+  -H "Authorization: Bearer TU_TOKEN"
+</code></pre>
+
+<p>Prueba la paginación por cursor: la respuesta devuelve <code>siguienteCursor</code>; úsalo en la siguiente petición:</p>
+<pre><code>curl "http://localhost:3000/api/feed?cursor=EL_SIGUIENTE_CURSOR" \
+  -H "Authorization: Bearer TU_TOKEN"
+</code></pre>
+
+<p>Prueba el rate limiting: haz 6 intentos de login seguidos con clave incorrecta y la sexta petición debe devolver 429.</p>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Comentarios</strong> en publicaciones con relación recursiva o una tabla propia.</li>
+<li><strong>Recomendación de a quién seguir</strong>: usuarios con más seguidores que no sigues aún.</li>
+<li><strong>Timeline en Redis:</strong> guardar el feed precalculado para respuestas de milisegundos.</li>
+<li><strong>Notificaciones:</strong> cuando alguien te sigue o te da like (colas + WebSockets).</li>
+<li><strong>Imágenes:</strong> subida de avatares a S3/Cloudinary y validación de tipo y tamaño.</li>
+<li><strong>Soft delete:</strong> marcar publicaciones como eliminadas en vez de borrarlas.</li>
+<li><strong>Auditoría:</strong> registrar acciones de admin en una tabla de logs.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> README.md con explicación del modelo de datos y de la paginación por cursor.</li>
+<li><input type="checkbox" checked> Relaciones N a N (Seguidor y MeGusta) con claves compuestas.</li>
+<li><input type="checkbox" checked> Toggle de seguir y de me gusta.</li>
+<li><input type="checkbox" checked> Feed con paginación por cursor.</li>
+<li><input type="checkbox" checked> Rate limiting en login y límite general.</li>
+<li><input type="checkbox" checked> Tests de integración que corren con <code>npm test</code>.</li>
+<li><input type="checkbox" checked> Validación con zod y manejo central de errores.</li>
+<li><input type="checkbox" checked> <code>.env.example</code>, <code>.gitignore</code> y commits claros.</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en Render con PostgreSQL.</li>
+<li><input type="checkbox" checked> (Opcional) Diagrama del modelo en el README (imagen o texto con Prisma schema).</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Prepárate para explicar por qué elegiste cursor en vez de offset: "el offset se desincroniza si entran publicaciones nuevas entre peticiones; el cursor siempre retoma desde donde quedaste". Esa respuesta, con seguridad, le gusta a un entrevistador senior.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

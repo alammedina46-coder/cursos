@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP API Security Top 10 - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP API Security Top 10</h1>
+<p class="lead">Las APIs son hoy el principal punto de entrada de las aplicaciones: las usa el frontend, las apps móviles y los integradores externos, y por eso concentran los ataques. El proyecto OWASP API Security Top 10 (versión 2023) lista los diez riesgos más importantes específicos de APIs. Esta lección te da el panorama completo con un ejemplo breve de cada uno, para que entiendas la categoría antes de profundizar en las próximas lecciones.</p>
+
+<blockquote>
+El API Security Top 10 no es el OWASP Top 10 de la web aplicado a APIs: es una lista propia porque las APIs tienen riesgos propios. El problema número 1 no es la inyección sino los objetos con autorización rota (BOLA): no por casualidad es lo primero de la lista.
+</blockquote>
+
+<h2>Las 10 categorías de la versión 2023</h2>
+<p>La versión 2023 reordenó y renombró varias categorías con respecto a la de 2019. La lista oficial es:</p>
+<ol>
+<li><strong>API1 - Broken Object Level Authorization (BOLA)</strong>: el más común; acceder a un objeto con el ID de otro usuario.</li>
+<li><strong>API2 - Broken Authentication</strong>: fallas de login, tokens, MFA y gestión de sesión en la API.</li>
+<li><strong>API3 - Broken Object Property Level Authorization</strong>: leer o escribir propiedades de un objeto sin permiso.</li>
+<li><strong>API4 - Unrestricted Resource Consumption</strong>: sin límites de rate, tamaño o cómputo; DoS o costos descontrolados.</li>
+<li><strong>API5 - Broken Function Level Authorization</strong>: llamar funciones de admin con sesión de usuario común.</li>
+<li><strong>API6 - Unrestricted Access to Sensitive Business Flows</strong>: flujos de negocio (compras, sorteos) explotados en exceso o fuera de orden.</li>
+<li><strong>API7 - Server Side Request Forgery</strong>: la API pide a URLs que controla el atacante (SSRF).</li>
+<li><strong>API8 - Security Misconfiguration</strong>: CORS abierto, errores verbosos, métodos innecesarios, defaults.</li>
+<li><strong>API9 - Improper Inventory Management</strong>: versiones viejas de la API, entornos de prueba expuestos, doc desactualizada.</li>
+<li><strong>API10 - Unsafe Consumption of APIs</strong>: consumir APIs de terceros sin validar ni blindar la respuesta.</li>
+</ol>
+<table>
+<thead>
+<tr><th>Nro</th><th>Categoría</th><th>Palabra clave</th></tr>
+</thead>
+<tbody>
+<tr><td>API1</td><td>BOLA</td><td>Acceso a objetos ajenos</td></tr>
+<tr><td>API2</td><td>Broken Authentication</td><td>Tokens y login</td></tr>
+<tr><td>API3</td><td>Broken Object Property Level AuthZ</td><td>Campos de más o de menos</td></tr>
+<tr><td>API4</td><td>Unrestricted Resource Consumption</td><td>Sin límites</td></tr>
+<tr><td>API5</td><td>Broken Function Level AuthZ</td><td>Funciones de admin</td></tr>
+<tr><td>API6</td><td>Unrestricted Business Flows</td><td>Abuso de flujos</td></tr>
+<tr><td>API7</td><td>SSRF</td><td>Peticiones a URLs del atacante</td></tr>
+<tr><td>API8</td><td>Security Misconfiguration</td><td>Configuración pobre</td></tr>
+<tr><td>API9</td><td>Improper Inventory Management</td><td>Versiones y entornos olvidados</td></tr>
+<tr><td>API10</td><td>Unsafe Consumption of APIs</td><td>Consumir APIs no confiables</td></tr>
+</tbody>
+</table>
+
+<h3>Las dos autorizaciones que se rompen en las APIs</h3>
+<p>El Top 10 de APIs tiene tres categorías de autorización porque las APIs exponen dos niveles de control: a nivel de <em>objeto</em> (qué recurso podés tocar, API1) y a nivel de <em>función</em> (qué operación podés ejecutar, API5), más el nivel de <em>propiedad</em> (qué campos del objeto, API3). La lógica de autorización vive en la API, no en el frontend: si el frontend oculta un botón pero la API igual lo responde, el control no existe.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Confundir autenticación con autorización es el error conceptual que está detrás de la mitad de los hallazgos de APIs. La autenticación responde "quién sos" (API2); la autorización responde "qué podés hacer" (API1, API3, API5). Una API puede tener autenticación perfecta con OAuth y aun así dejar que cualquier usuario autenticado lea los pedidos de los demás. Son controles distintos y se prueban distintos.
+</div>
+
+<h2>API1: BOLA, el más común de todos</h2>
+<p><strong>BOLA</strong> (Broken Object Level Authorization) es el equivalente del IDOR en web: la API recibe un identificador y devuelve el objeto sin verificar que el usuario sea su dueño. El patrón clásico es la URL <code>/api/users/123</code> que responde aunque el usuario autenticado sea el 456. No necesita inyección ni nada sofisticado: solo cambiar un número. Es el número uno de la lista porque aparece en casi todas las APIs mal diseñadas.</p>
+<pre><code># Autenticado como usuario 456
+curl -s -H "Authorization: Bearer TOKEN_456" \
+  http://127.0.0.1:3000/api/users/456
+
+# Cambiar el id y ver si la API valida la propiedad
+curl -s -H "Authorization: Bearer TOKEN_456" \
+  http://127.0.0.1:3000/api/users/123
+
+# Si responde 200 con los datos de 123 -> BOLA confirmado</code></pre>
+<p>El patrón de prueba es siempre el mismo: dos identidades, un recurso, y la pregunta "¿el recurso responde a quien no es su dueño?". Esa prueba es tan barata (un request) y tan rentable (impacto alto) que se hace en cada endpoint con ID antes de probar cualquier otra cosa.</p>
+<h3>API2 y la línea entre token y sesión</h3>
+<p>La categoría de autenticación en APIs se juega en los tokens: que el access token expire, que el refresh token se rote y revoque, que el logout invalide la sesión y que el MFA exista en las acciones sensibles. El patrón de prueba clásico es reutilizar un token viejo después de su expiración o después de un logout: si la API sigue respondiendo, la revocación no funciona. La confusión común es pensar que "tener token" es lo mismo que "tener sesión": el token es el vehículo, la sesión es el estado que el servidor controla y debe poder terminar.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: verificar la autenticación (el token es válido) y asumir que eso alcanza, sin verificar la autorización por objeto. Resultado: BOLA en el 80% de los endpoints con IDs numéricos. La corrección: cada handler de la API consulta la propiedad del objeto contra la identidad autenticada (por ejemplo el pedido pertenece al usuario del token), y eso se prueba con dos cuentas distintas, no con una sola.
+</div>
+
+<h2>API5, API7, API8: autorización por función, SSRF y configuración</h2>
+<p><strong>API5</strong> aparece cuando los endpoints de admin solo están "escondidos" pero responden igual a cualquier usuario autenticado: <code>DELETE /api/users/123</code> borra aunque la sesión sea de un usuario común. <strong>API7 (SSRF)</strong> ocurre cuando la API recibe una URL o un campo que después ella misma consulta (procesadores de imágenes, verificadores de webhooks), y el atacante la usa para alcanzar la red interna. <strong>API8</strong> junta los clásicos: CORS en <code>*</code>, respuestas de error con stack traces, endpoints <code>OPTIONS</code> que revelan métodos, y endpoints de debug dejados en producción.</p>
+<table>
+<thead>
+<tr><th>Categoría</th><th>Ejemplo concreto</th><th>Prueba típica</th></tr>
+</thead>
+<tbody>
+<tr><td>API5</td><td>POST /api/admin/promote</td><td>Llamarlo con token de usuario común</td></tr>
+<tr><td>API7</td><td>POST /api/preview con campo url</td><td>Mandar http://127.0.0.1:6379 y ver respuesta</td></tr>
+<tr><td>API8</td><td>GET /api/v1 en producción</td><td>Revisar errores, CORS, métodos y versiones</td></tr>
+<tr><td>API9</td><td>GET /api/v0/users (versión vieja)</td><td>Enumerar versiones y entornos de prueba</td></tr>
+</tbody>
+</table>
+
+<h2>API9 y API10: inventario y consumo</h2>
+<p><strong>API9 (Improper Inventory Management)</strong> es la versión API de los "activos olvidados": una <code>/api/v0</code> que quedó del MVP, un staging en <code>staging.dev.local</code> con datos reales, o una documentación de Swagger que enumera endpoints que el equipo ya no sabe que existen. El remedio es inventario: saber qué versiones corren, dónde y quién las mantiene. <strong>API10 (Unsafe Consumption)</strong> es el lado inverso: tu API consume otra (pagos, geolocalización) y confía ciegamente en la respuesta, sin validar esquema ni manejar fallos, de modo que una API de terceros comprometida o maliciosa entra directo a tu lógica.</p>
+
+<h2>Ejemplo completo: auditar una API con el Top 10</h2>
+<p>El flujo de una auditoría rápida de una API local de ejemplo (http://127.0.0.1:3000) contra las categorías del Top 10, de punta a punta:</p>
+<pre><code># 1. Inventario (API9): descubrir versiones y endpoints
+curl -s http://127.0.0.1:3000/api/v1/
+curl -s http://127.0.0.1:3000/api/v0/  # version vieja?
+curl -s http://127.0.0.1:3000/openapi.json  # doc expuesta?
+
+# 2. Configuracion (API8): headers y CORS
+curl -sI -X OPTIONS http://127.0.0.1:3000/api/v1/orders
+#    Access-Control-Allow-Origin: * ? -> hallazgo
+
+# 3. BOLA (API1): dos cuentas distintas
+curl -s -H "Authorization: Bearer TOKEN_A" \
+  http://127.0.0.1:3000/api/v1/orders/1
+curl -s -H "Authorization: Bearer TOKEN_B" \
+  http://127.0.0.1:3000/api/v1/orders/1
+
+# 4. Funciones de admin (API5): endpoint con token comun
+curl -s -X DELETE -H "Authorization: Bearer TOKEN_B" \
+  http://127.0.0.1:3000/api/v1/users/1
+
+# 5. Rate limit (API4): 100 requests rapidas
+#    y ver si responde 429 o sigue sirviendo todo
+
+# 6. Cada resultado se registra con su categoria del Top 10
+#    y su severidad en la planilla de hallazgos</code></pre>
+<p>En una hora con curl tenés muestras de seis categorías del Top 10. La profundidad viene después: cada candidato se confirma a mano y se reporta con evidencia, como en la lección 06-06.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El Top 10 de APIs se usa como checklist</strong>: la auditoría de una API nueva se planea contra estas 10 categorías, y cada una recibe al menos una prueba.</li>
+<li><strong>BOLA primero</strong>: se empieza por API1 porque es la de mayor ocurrencia y menor costo de prueba: dos cuentas, un ID, un request.</li>
+<li><strong>Se prueba con tokens reales de dos roles</strong>: usuario común y admin, para poder distinguir BOLA de fallas de función (API5).</li>
+<li><strong>Se cruza con la WSTG</strong>: el API Security Top 10 mapea categorías, pero los pasos de prueba concretos se toman de la WSTG (categoría API Testing) y de los documentos de la propia OWASP API Security.</li>
+<li><strong>Se reporta por impacto, no por checklist</strong>: un BOLA en /orders de una API de ecommerce con datos de clientes vale más que la misma categoría en una API interna de reportes. La categoría ordena; el impacto prioriza.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una API de prueba local (por ejemplo la que trae tu framework preferido o un json-server en http://127.0.0.1:3000).</li>
+<li>Probá API8: revisá con <code>curl -sI</code> los headers de una respuesta y anotá si falta algún header de seguridad.</li>
+<li>Simulá una prueba de BOLA (API1): si tu API tiene un recurso por ID, intentá acceder a un ID distinto al tuyo y documentá la respuesta.</li>
+<li>Probá el rate limit (API4): hacé 50 requests seguidas con un bucle y contá cuántas respondieron 429.</li>
+<li>Clasificá cada resultado obtenido en su categoría del Top 10 y redactá una línea de remediación por hallazgo.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya pensás las APIs con el mapa del Top 10: sabés qué categorías probar, cómo nombrarlas y por qué se prueban antes las de autorización.</p>
+<p class="lesson-end">Siguiente lección: seguridad en APIs REST, donde las categorías se convierten en controles concretos de diseño.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

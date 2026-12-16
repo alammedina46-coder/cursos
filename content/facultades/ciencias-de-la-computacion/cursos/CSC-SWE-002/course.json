@@ -1,0 +1,205 @@
+{
+  "id": "CSC-SWE-002",
+  "slug": "csc-swe-002",
+  "titulo": "Patrones de diseño",
+  "facultad": "CSC",
+  "departamento": "CSC-GEN",
+  "descripcion": "Patrones de diseño GoF: creacionales, estructurales, comportamentales. Aplicación práctica, anti-patrones, refactoring.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de patrones de diseño"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de patrones de diseño en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CSC-SWE.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Introducción a patrones",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es un patrón de diseño?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Catálogo GoF",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Clasificación de patrones",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Patrones creacionales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Singleton",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Factory Method",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Abstract Factory",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Builder y Prototype",
+          "archivo": "L008.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L009.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Patrones estructurales",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Adapter y Bridge",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Composite y Decorator",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Facade y Flyweight",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proxy",
+          "archivo": "L013.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L014.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Patrones comportamentales",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Observer y Mediator",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Strategy y State",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Command y Chain of Responsibility",
+          "archivo": "L017.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Iterator y Visitor",
+          "archivo": "L018.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L019.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Anti-patrones y refactoring",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Anti-patrones comunes",
+          "archivo": "L020.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Refactoring",
+          "archivo": "L021.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Aplicación de patrones",
+          "archivo": "L022.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-SWE-002/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-SWE-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 22,
+  "proyectos": 0,
+  "color": "#818cf8"
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORMs: Prisma, Mongoose y Sequelize - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>ORMs: Prisma, Mongoose y Sequelize</h1>
+<p class="lead">En el trabajo real casi nadie escribe SQL a mano para cada consulta: se usan ORMs y ODMs. Te permiten manejar la base de datos con código JavaScript/TypeScript, con seguridad, tipos y migraciones. En esta lección aprendemos los tres grandes: Prisma, Mongoose y Sequelize.</p>
+
+<h2>Qué es un ORM y un ODM</h2>
+<blockquote>ORM (Object-Relational Mapping) convierte tablas de una base relacional en objetos de tu lenguaje. En vez de escribir SQL, escribís métodos como <code>usuario.findUnique(...)</code> y el ORM genera el SQL por vos.</blockquote>
+<blockquote>ODM (Object-Document Mapping) hace lo mismo pero para bases documentales como MongoDB: mapea documentos a objetos.</blockquote>
+<ul>
+<li><strong>Prisma</strong>: ORM moderno para SQL, con TypeScript nativo y migraciones. El más popular en proyectos nuevos.</li>
+<li><strong>Sequelize</strong>: ORM para SQL, el más antiguo y extendido en Node. Aún lo ves en muchísimos proyectos legacy.</li>
+<li><strong>Mongoose</strong>: ODM para MongoDB, define esquemas y modelos en JavaScript.</li>
+</ul>
+
+<h2>Por qué se usa un ORM en el trabajo</h2>
+<ul>
+<li><strong>Seguridad</strong>: previene inyección SQL. El ORM escapa los valores automáticamente (ver lección 04-05).</li>
+<li><strong>Menos SQL a mano</strong>: escribís métodos tipados y el ORM arma el SQL.</li>
+<li><strong>Migraciones</strong>: el esquema se versiona y aplica en equipo.</li>
+<li><strong>Portabilidad</strong>: podés cambiar de base (Postgres a MySQL) cambiando una línea de configuración.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El ORM no te exime de aprender SQL. Todos los senior saben qué SQL genera el ORM y cuándo conviene escribir la consulta a mano (consultas complejas, reportes). El ORM es una herramienta, no un reemplazo del conocimiento.
+</div>
+
+<h2>Prisma con PostgreSQL</h2>
+<p>Prisma funciona con tres piezas: el <strong>schema</strong> (define el modelo), el <strong>client</strong> (consulta la base) y <strong>Prisma Migrate</strong> (aplica cambios). Empecemos:</p>
+<pre><code>npm init -y
+npm install prisma @prisma/client
+npx prisma init</code></pre>
+<p>Esto crea un archivo <code>prisma/schema.prisma</code>. Lo configuramos con tu base:</p>
+<pre><code>// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  nombre    String
+  pedidos   Pedido[]
+}</code></pre>
+<p>Ahora aplicamos el esquema a la base y generamos el client:</p>
+<pre><code>npx prisma migrate dev --name init
+npx prisma generate</code></pre>
+
+<h3>CRUD con Prisma</h3>
+<pre><code>const { PrismaClient } = require("@prisma/client");
+const prisma = new PrismaClient();
+
+// Crear
+const usuario = await prisma.usuario.create({
+  data: { email: "ana@correo.com", nombre: "Ana López" }
+});
+
+// Leer (find)
+const uno = await prisma.usuario.findUnique({ where: { id: 1 } });
+const todos = await prisma.usuario.findMany();
+const filtrados = await prisma.usuario.findMany({ where: { email: { contains: "@gmail" } } });
+
+// Actualizar
+await prisma.usuario.update({
+  where: { id: 1 },
+  data: { nombre: "Ana Torres" }
+});
+
+// Borrar
+await prisma.usuario.delete({ where: { id: 1 } });</code></pre>
+<p>Fijate que todo es un objeto: <code>create</code>, <code>findMany</code>, <code>update</code>, <code>delete</code>. Prisma valida que el campo exista en el modelo y genera el SQL por debajo.</p>
+
+<h3>Relaciones en Prisma</h3>
+<pre><code>model Pedido {
+  id        Int      @id @default(autoincrement())
+  total     Float
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId Int
+}</code></pre>
+<pre><code>// Traer pedido con su usuario (como un JOIN)
+const pedido = await prisma.pedido.findFirst({
+  where: { id: 1 },
+  include: { usuario: true }
+});</code></pre>
+
+<h2>Mongoose con MongoDB</h2>
+<p>Mongoose define el esquema en código y lo valida antes de tocar la base:</p>
+<pre><code>npm install mongoose</code></pre>
+<pre><code>const mongoose = require("mongoose");
+
+await mongoose.connect("mongodb://localhost:27017/tienda");
+
+// Definir esquema (así se protege la "flexibilidad" de MongoDB)
+const usuarioSchema = new mongoose.Schema({
+  nombre: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  edad: { type: Number, min: 0 },
+  intereses: [String],
+}, { timestamps: true });
+
+// Crear modelo (equivale a una colección "usuarios")
+const Usuario = mongoose.model("Usuario", usuarioSchema);
+
+// Crear
+const ana = await Usuario.create({ nombre: "Ana", email: "ana@correo.com" });
+
+// Leer
+const todos = await Usuario.find();
+const adulto = await Usuario.findOne({ edad: { $gte: 18 } });
+const porId = await Usuario.findById(ana._id);
+
+// Actualizar
+await Usuario.updateOne({ email: "ana@correo.com" }, { $set: { edad: 29 } });
+
+// Borrar
+await Usuario.deleteOne({ _id: ana._id });</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Ojo: Prisma usa <code>findUnique</code>, <code>findMany</code>, <code>findFirst</code>; Mongoose usa <code>findOne</code>, <code>find</code>, <code>findById</code>. Son convenciones distintas del mismo concepto. No las mezcles.
+</div>
+
+<h3>Populate: el "JOIN" de Mongoose</h3>
+<p>Con referencias entre documentos, <code>populate</code> reemplaza el id por el documento completo:</p>
+<pre><code>const pedidoSchema = new mongoose.Schema({
+  usuario: { type: mongoose.Schema.Types.ObjectId, ref: "Usuario" },
+  total: Number
+});
+const Pedido = mongoose.model("Pedido", pedidoSchema);
+
+const pedido = await Pedido.findById(id).populate("usuario");
+// pedido.usuario ahora es el documento completo del usuario</code></pre>
+
+<h2>Sequelize (para proyectos legacy)</h2>
+<p>Sequelize se define con modelos imperativos. Aún lo encontrarás en empresas establecidas:</p>
+<pre><code>const { Sequelize, DataTypes } = require("sequelize");
+
+const sequelize = new Sequelize("mi_db", "admin", "secreto", {
+  host: "localhost",
+  dialect: "postgres"
+});
+
+const Usuario = sequelize.define("Usuario", {
+  nombre: { type: DataTypes.STRING, allowNull: false },
+  email: { type: DataTypes.STRING, unique: true }
+});
+
+await sequelize.sync();  // crea las tablas
+
+const ana = await Usuario.create({ nombre: "Ana", email: "ana@correo.com" });
+const todos = await Usuario.findAll();</code></pre>
+<p>Misma idea, otra sintaxis: <code>define</code>, <code>create</code>, <code>findAll</code>, <code>findByPk</code>.</p>
+
+<h2>Cuál elegir</h2>
+<table>
+<tr><th>Herramienta</th><th>Base</th><th>Cuándo elegirla</th></tr>
+<tr><td>Prisma</td><td>PostgreSQL, MySQL, SQLite</td><td>Proyectos nuevos, TypeScript, migraciones potentes</td></tr>
+<tr><td>Sequelize</td><td>PostgreSQL, MySQL, SQLite</td><td>Proyectos existentes, equipos que la conocen</td></tr>
+<tr><td>Mongoose</td><td>MongoDB</td><td>Apps documentales, schemas flexibles validados en código</td></tr>
+<tr><td>Knex</td><td>SQL (query builder)</td><td>Quieres SQL casi a mano pero con seguridad</td></tr>
+</table>
+<p>Para empezar en 2026, la recomendación es: PostgreSQL + Prisma para proyectos relacionales, y MongoDB + Mongoose para proyectos documentales.</p>
+
+<h2>Query builder: Knex</h2>
+<p>Entre escribir SQL puro y usar un ORM existe el <strong>query builder</strong>: escribís SQL con métodos pero sin SQL como string. Knex es el clásico:</p>
+<pre><code>npm install knex pg</code></pre>
+<pre><code>const knex = require("knex")({
+  client: "pg",
+  connection: "postgres://admin:secreto@localhost:5432/mi_db"
+});
+
+// Build de la consulta (seguro, sin inyección)
+const adultos = await knex("usuarios")
+  .select("nombre", "email")
+  .where("edad", "&gt;=", 18)
+  .orderBy("nombre")
+  .limit(10);</code></pre>
+<p>Knex es popular en proyectos que quieren control total del SQL pero sin concatenar strings. También es la base de migraciones de muchos stacks.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real:</p>
+<ul>
+<li>El esquema vive en Prisma o en archivos de migración, versionado en Git.</li>
+<li>Nadie corre <code>prisma migrate dev</code> en producción: se aplican con <code>prisma migrate deploy</code> (ver lección 03-05).</li>
+<li>Las consultas simples van por el ORM; los reportes pesados pueden ir en SQL a mano o en vistas de la base.</li>
+<li>El ORM nunca recibe strings de SQL armadas desde el cliente; los filtros vienen validados.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Mezclar sintaxis de Prisma y Mongoose (findUnique vs findOne).</li>
+<li>Olvidar correr <code>prisma generate</code> tras cambiar el schema.</li>
+<li>Hacer N consultas en un loop en vez de usar include/populate (problema N+1, ver lección 03-06).</li>
+<li>No cerrar la conexión del pool en pruebas.</li>
+<li>Confiar ciegamente en el ORM y no saber leer el SQL generado.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un proyecto Node nuevo e instala Prisma y @prisma/client.</li>
+<li>Ejecuta <code>npx prisma init</code> y conecta el datasource a tu PostgreSQL local.</li>
+<li>Define un modelo Usuario con email UNIQUE y nombre, y un modelo Pedido relacionado.</li>
+<li>Corre <code>prisma migrate dev --name init</code> y verifica las tablas en psql.</li>
+<li>Escribe un script que cree un usuario, un pedido y los lea con include.</li>
+<li>Instala Mongoose, define el mismo modelo en una colección de MongoDB y repite el CRUD.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

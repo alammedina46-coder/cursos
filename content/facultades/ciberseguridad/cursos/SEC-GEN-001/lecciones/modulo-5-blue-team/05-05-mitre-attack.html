@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caza de incidentes con MITRE ATT&CK - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 5 · Blue team y SOC</span>
+</header>
+<main class="lesson-content">
+<h1>Caza de incidentes con MITRE ATT&CK</h1>
+<p class="lead">MITRE ATT&CK es el catálogo más usado del mundo para hablar de técnicas de ataque: una base de conocimiento que organiza cómo los adversarios se mueven dentro de una red. En esta lección vas a aprender a usarla para diseñar detecciones, priorizar alertas e investigar incidentes con un lenguaje común.</p>
+<blockquote>La pregunta que ATT&CK responde: "cuando el atacante ya está adentro, ¿qué hace?". Las respuestas están organizadas en tácticas (el "por qué") y técnicas (el "cómo"), y cada una tiene ID, datos y detecciones sugeridas.</blockquote>
+
+<h2>La estructura de ATT&CK</h2>
+<p>ATT&CK se organiza en matrices (Enterprise, Mobile, ICS). Para el SOC la más relevante es Enterprise, que cubre Windows, Linux, macOS y cloud. Todo se ordena en dos niveles:</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Qué es</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Táctica</td><td>Objetivo de esa etapa del ataque</td><td>Credential Access, Lateral Movement</td></tr>
+<tr><td>Técnica</td><td>Cómo se logra el objetivo</td><td>T1078 Valid Accounts</td></tr>
+<tr><td>Sub-técnica</td><td>Variante específica de la técnica</td><td>T1059.001 PowerShell</td></tr>
+<tr><td>Procedimiento</td><td>Uso concreto por un grupo</td><td>APT29 usa rundll32 para cargar payloads</td></tr>
+</tbody>
+</table>
+<p>Cada técnica tiene una página con: datos (data sources) a recolectar, detecciones sugeridas, mitigaciones y los grupos que la usan. Eso la convierte en una herramienta de trabajo, no solo de referencia.</p>
+
+<h3>Las 14 tácticas principales</h3>
+<ul>
+<li><strong>Initial Access</strong>: cómo entra (phishing, explotación de servicios).</li>
+<li><strong>Execution</strong>: cómo corre código (PowerShell, scripting).</li>
+<li><strong>Persistence</strong>: cómo se mantiene (registry run keys, servicios).</li>
+<li><strong>Privilege Escalation</strong>: cómo obtiene más permisos.</li>
+<li><strong>Defense Evasion</strong>: cómo evade la detección.</li>
+<li><strong>Credential Access</strong>: cómo roba credenciales.</li>
+<li><strong>Discovery</strong>: qué reconoce del entorno.</li>
+<li><strong>Lateral Movement</strong>: cómo se mueve entre hosts.</li>
+<li><strong>Collection, Exfiltration, Command and Control y más</strong>: el resto de la cadena.</li>
+</ul>
+<p>La lista completa tiene 14 tácticas, pero con entender el arco general alcanza: entrada, ejecución, persistencia, movimiento y exfiltración. Después las tácticas intermedias se aprenden con la práctica.</p>
+
+<h2>Detección basada en técnicas</h2>
+<p>La filosofía de ATT&CK es detectar la técnica, no el malware. Una detección por técnica sobrevive a la aparición de una variante nueva del mismo atacante, porque el comportamiento (el "cómo") suele repetirse.</p>
+<p>Un ejemplo clásico: en vez de detectar "BazarLoader v3", detectás la técnica <strong>T1059.001 (PowerShell)</strong> cuando ejecuta comandos con argumentos ofuscados desde una fuente no habitual. La variante cambia, la técnica no.</p>
+<p>Además, hablar con IDs de técnicas estandariza la comunicación interna: cuando el analista escribe "T1078" en un ticket, todo el equipo sabe de qué habla sin necesidad de párrafos largos, y el informe final se entiende en cualquier empresa del mundo.</p>
+
+<h3>Data sources y detecciones</h3>
+<p>Cada técnica lista las "data sources" que necesitás para verla: logs de proceso, logs de red, registro de Windows, etc. Si no tenés la data source, no podés detectar la técnica con esa vía. Por eso el coverage map arranca por las fuentes: primero decidís qué datos tenés, después qué técnicas podés cubrir.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Armá un "coverage map": una tabla donde por cada técnica anotás qué data source tenés, qué regla la cubre y qué falta. Es el entregable que más se valora de un analista de detección y el que usás para justificar nuevas fuentes de telemetría.
+</div>
+
+<h2>De la técnica a la regla</h2>
+<p>Cuando querés cubrir una técnica, definís la data source y la detección concreta. Por ejemplo, para detectar <strong>T1078 (Valid Accounts)</strong> con una cuenta de servicio que hace login fuera de horario:</p>
+<table>
+<thead>
+<tr><th>Técnica</th><th>Data source</th><th>Regla típica</th></tr>
+</thead>
+<tbody>
+<tr><td>T1078 Valid Accounts</td><td>Logs de autenticación</td><td>Login fuera de horario</td></tr>
+<tr><td>T1059.001 PowerShell</td><td>Sysmon Event 1</td><td>Ejecución de PowerShell</td></tr>
+<tr><td>T1047 WMI</td><td>Sysmon Event 1 / 3</td><td>Conexión WMI remota</td></tr>
+<tr><td>T1567 Exfiltration over Web</td><td>Logs de proxy</td><td>Subida a servicio de transferencia</td></tr>
+</tbody>
+</table>
+<pre><code>index=windows EventCode=4624 (AccountName=svc_backup OR AccountName=svc_etl)
+| eval hora=strftime(_time, "%H")
+| where hora &gt; 20 OR hora &lt; 5
+| stats count by AccountName, WorkstationName, IpAddress
+| where count &gt; 0</code></pre>
+<p>Y para una técnica de movimientos laterales, el mapa a una búsqueda típica de Sysmon:</p>
+<pre><code>index=windows EventCode=3 DestinationPort=445
+| stats count by SourceIp, DestinationIp
+| sort - count</code></pre>
+<p>La relación entre técnica y detección casi nunca es uno a uno: una técnica puede tener varias reglas y una regla puede cubrir varias técnicas. Por eso el coverage map se arma pensando en superposiciones, no en casilleros estancos.</p>
+
+<h3>Cobertura y madurez de detección</h3>
+<p>Las organizaciones miden su madurez de detección por su cobertura ATT&CK: qué porcentaje de las técnicas relevantes para su sector tienen cubiertas con data sources y reglas. Ese número se reporta a gerencia como indicador del programa de seguridad.</p>
+<p>La madurez no se mide solo por reglas activas: una técnica "cubierta" con una regla que nunca se validó es menos valiosa que una con una regla probada. Por eso el coverage map incluye el estado de validación de cada regla.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Cubrir una técnica con una regla no significa cubrir la técnica completa: cada técnica tiene variantes y data sources distintas. Si solo mirás Sysmon, te perdés las técnicas que se ven en logs de cloud o de red. El coverage map existe justamente para ver esos huecos.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Copiar las "detection ideas" de la página de ATT&CK palabra por palabra y tirarlas a producción sin adaptarlas a tus fuentes y campos. El resultado son alertas que nunca disparan o, peor, ruido que inunda el SOC.
+<strong class="tag">Corrección</strong>
+Adaptá cada detección a tu esquema de datos: verificá los nombres de campos e índices, ajustá los umbrales a tu entorno y validala con datos históricos y con pruebas controladas antes de activarla.
+</div>
+
+<h3>Grupos y software en ATT&CK</h3>
+<p>La base de conocimiento también organiza grupos de amenaza y herramientas: qué grupos existen (por ejemplo APT29, FIN7, Lazarus), qué técnicas usan y qué software emplean. Eso permite buscar en tus logs los indicadores de un grupo antes de que dispare una alerta.</p>
+<p>Es importante leer los datos con cuidado: "el grupo usa X" no significa que todo el tráfico de X sea malicioso, ni que el grupo esté activo hoy. Los reportes de grupos son guías para investigar, no sentencias sobre lo que está pasando en tu red.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Investigación de un incidente mapeado a ATT&CK. El analista reconstruye la cadena con un diagrama de tácticas y por cada paso corre una búsqueda de validación:</p>
+<pre><code># Initial Access (T1566 Phishing)
+index=proxy url=*malicious* src_ip=&lt;HOST&gt;
+
+# Execution (T1059.001 PowerShell)
+index=windows EventCode=1 Image=*\\powershell.exe
+| stats count by ParentImage, CommandLine
+
+# Persistence (T1547 Registry Run Keys)
+index=windows EventCode=13 TargetObject=*\\CurrentVersion\\Run*
+
+# C2 (T1071 Application Layer Protocol)
+index=dns query=*.dynu.com
+| stats count by src_ip</code></pre>
+<p>Con el timeline armado, el informe se escribe en el idioma ATT&CK: "El grupo realizó Initial Access vía T1566, ejecutó T1059.001 y estableció persistencia con T1547". Eso permite comparar con inteligencia de amenazas y decidir la respuesta.</p>
+<p>La investigación además cierra con una pregunta de cobertura: ¿qué técnica de la cadena no teníamos detectada? Esa técnica pasa al coverage map como prioridad para la próxima iteración de reglas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los equipos mantienen un coverage map vivo</strong>: se actualiza con cada nueva fuente de datos y cada regla nueva, y se revisa en las reuniones de detección.</li>
+<li><strong>Las alertas se etiquetan con IDs</strong>: cada regla de SIEM se relaciona con una o varias técnicas ATT&CK, lo que facilita buscar por técnica.</li>
+<li><strong>Los informes de incidentes usan el mismo idioma</strong>: gerencias, red team y forense entienden un mapa de tácticas sin explicar de más.</li>
+<li><strong>Se prioriza por brechas</strong>: las técnicas sin cobertura se anotan y se justifica presupuesto para cerrarlas, con datos en la mano.</li>
+<li><strong>Se busca por grupos</strong>: cuando aparece un grupo conocido, se revisan sus técnicas más usadas y se verifican las reglas que las cubren.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Entrá a la página oficial de MITRE ATT&CK y elegí una técnica de "Lateral Movement".</li>
+<li>Copiá su ID, tácticas y las data sources que necesita.</li>
+<li>Diseñá una detección para esa técnica usando logs de Sysmon.</li>
+<li>Armá un coverage map de 5 técnicas con la columna "cubierta / no cubierta".</li>
+<li>Escribí un párrafo de informe de incidente que use 4 técnicas de ATT&CK con sus IDs.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: Fases de la respuesta a incidentes.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

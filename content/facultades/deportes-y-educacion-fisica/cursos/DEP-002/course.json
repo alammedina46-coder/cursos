@@ -1,0 +1,143 @@
+{
+  "id": "DEP-002",
+  "slug": "dep-002",
+  "titulo": "Entrenamiento de Fuerza y Acondicionamiento",
+  "facultad": "DEP",
+  "departamento": "DEP-GEN",
+  "descripcion": "Entrenamiento con pesas, ejercicios con el peso corporal, progresión de carga, técnica de levantamiento, programación de fuerza y acondicionamiento físico general. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de entrenamiento de fuerza y acondicionamiento"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de entrenamiento de fuerza y acondicionamiento en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DEP-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Entrenamiento de fuerza",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principios del entrenamiento de fuerza",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ejercicios compuestos vs. aislados",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Técnica de sentadilla, peso muerto y press",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Progresión de carga y series",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Descanso entre series y recuperación",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ejercicios con peso corporal",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Flexiones, dominadas y fondos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Sentadillas y zancadas",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Core y abdominales",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Ejercicios de equilibrio y estabilidad",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Calistenia básica",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Programación de fuerza",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de rutinas de fuerza",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Periodización básica",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Registro y seguimiento de progreso",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Acondicionamiento físico general",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-002/config.js",
+  "rutaIndex": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00b894"
+}

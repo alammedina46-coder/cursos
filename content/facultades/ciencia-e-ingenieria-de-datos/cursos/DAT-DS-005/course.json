@@ -1,0 +1,225 @@
+{
+  "id": "DAT-DS-005",
+  "slug": "dat-ds-005",
+  "titulo": "Visualización de datos",
+  "facultad": "DAT",
+  "departamento": "DAT-GEN",
+  "descripcion": "Principios de visualización, matplotlib, seaborn, plotly, gráficos de barras, líneas, dispersión, histogramas, mapas de calor, paneles interactivos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de visualización de datos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de visualización de datos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DAT-DS.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Principios de visualización",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Por qué visualizar datos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Elegir el gráfico adecuado",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Principios de diseño visual",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Matplotlib",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a matplotlib",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gráficos de líneas",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gráficos de barras",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Gráficos de dispersión",
+          "archivo": "L008.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L009.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Seaborn",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a seaborn",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gráficos estadísticos con seaborn",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Personalización de seaborn",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L013.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Plotly y gráficos interactivos",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a plotly",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gráficos interactivos",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Personalización de plotly",
+          "archivo": "L016.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L017.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Paneles (dashboards)",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diseño de paneles",
+          "archivo": "L018.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "KPIs en paneles",
+          "archivo": "L019.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Filtros y controles",
+          "archivo": "L020.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L021.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Buenas prácticas de visualización",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Accesibilidad en visualizaciones",
+          "archivo": "L022.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Narrativa visual",
+          "archivo": "L023.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Dashboard ejecutivo",
+          "archivo": "L024.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-005/config.js",
+  "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 24,
+  "proyectos": 0,
+  "color": "#f59e0b"
+}

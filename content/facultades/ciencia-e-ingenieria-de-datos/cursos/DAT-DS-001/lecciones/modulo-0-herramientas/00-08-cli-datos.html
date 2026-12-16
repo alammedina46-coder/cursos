@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas de línea de comandos para datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Herramientas de línea de comandos para datos</h1>
+<p class="lead">Antes de abrir un notebook, muchos profesionales inspeccionan los datos con el terminal: mirar un CSV, contar filas, filtrar y verificar que el archivo se descargó bien. Estas herramientas son rápidas, están en todas partes y no requieren abrir Python.</p>
+
+<blockquote>
+El terminal es la puerta de entrada a los datos: con tres comandos sabes cuántas filas tiene un CSV, si está bien formado y qué columnas trae. Todo antes de escribir una línea de Python.
+</blockquote>
+
+<h2>Inspeccionar archivos con el terminal</h2>
+<p>Los comandos básicos para "mirar" un archivo sin abrirlo:</p>
+<pre><code>Get-Content datos.csv              # muestra el archivo completo (PowerShell)
+Get-Content datos.csv -TotalCount 5   # primeras 5 líneas
+(Get-Content datos.csv).Count      # cuenta las líneas (filas del CSV)
+Get-Item datos.csv                 # tamaño y fecha del archivo</code></pre>
+<p>Para archivos grandes (varios GB), <code>Get-Content</code> completo es lento. El truco profesional es mirar solo el principio: con las primeras líneas ves el encabezado (los nombres de columna) y una muestra de datos, suficiente para un primer chequeo.</p>
+
+<h3>Equivalencias con Linux</h3>
+<table>
+<thead>
+<tr><th>Tarea</th><th>PowerShell</th><th>Linux/macOS</th></tr>
+</thead>
+<tbody>
+<tr><td>Ver el archivo</td><td><code>Get-Content</code></td><td><code>cat</code></td></tr>
+<tr><td>Primeras líneas</td><td><code>Get-Content -TotalCount 5</code></td><td><code>head -5</code></td></tr>
+<tr><td>Últimas líneas</td><td><code>Get-Content -Tail 5</code></td><td><code>tail -5</code></td></tr>
+<tr><td>Contar líneas</td><td><code>(Get-Content f).Count</code></td><td><code>wc -l</code></td></tr>
+<tr><td>Buscar texto</td><td><code>Select-String "texto"</code></td><td><code>grep</code></td></tr>
+</tbody>
+</table>
+<p>En servidores y contenedores (que son Linux), verás las versiones de la columna derecha. Vale la pena conocer ambas: tu máquina es Windows, pero producción casi nunca lo es. No es necesario memorizar las dos al mismo tiempo: basta con saber que existen y que hacen lo mismo, y consultar la tabla cuando la necesites.</p>
+
+<h3>El pipe: componer comandos</h3>
+<p>La operación más importante del terminal para datos es el <strong>pipe</strong> (<code>|</code>): toma la salida de un comando y la convierte en la entrada del siguiente. Es la forma de encadenar herramientas pequeñas y hacer trabajo grande:</p>
+<pre><code>Get-Content datos.csv | Select-String "Norte"
+Get-Content datos.csv | Select-Object -First 3</code></pre>
+<p>En Linux la misma idea aparece con <code>cat datos.csv | head -3</code>. El pipe es el origen de la filosofía "una herramienta que hace una cosa bien": cada comando resuelve un paso, y el pipe los conecta. Todo el resto de esta lección (y buena parte de los pipelines de datos reales) se apoya en esa idea.</p>
+
+<h2>csvkit: el kit de herramientas para CSV</h2>
+<p>Para datos, existe <code>csvkit</code>, un conjunto de comandos que tratan los CSV como base de datos desde el terminal:</p>
+<pre><code>pip install csvkit
+csvstat datos.csv              # estadísticas de todas las columnas
+csvlook datos.csv              # muestra el CSV como tabla alineada
+csvcut -c 1,3 datos.csv        # corta columnas por índice o nombre
+csvgrep -c region -m Norte datos.csv   # filtra filas por valor</code></pre>
+<p><code>csvstat</code> es el más valioso: en un segundo te da, por cada columna, el tipo detectado, los valores únicos, los faltantes y la distribución. Es como un <code>df.describe()</code> de pandas pero sin abrir Python, perfecto para un primer vistazo a un dataset desconocido.</p>
+
+<pre><code>Get-Content datos.csv | csvlook
+Get-Content datos.csv | csvcut -c fecha,ventas</code></pre>
+<p>Fíjate en el <strong>pipe</strong> (<code>|</code>): la salida de un comando alimenta la entrada del siguiente. Es la forma de componer herramientas en el terminal, y csvkit está diseñado para encadenarse así.</p>
+
+<h3>Los comandos de csvkit, uno por uno</h3>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th><th>Cuándo lo usas</th></tr>
+</thead>
+<tbody>
+<tr><td><code>csvlook</code></td><td>Muestra el CSV como tabla alineada</td><td>Primera mirada legible</td></tr>
+<tr><td><code>csvstat</code></td><td>Estadísticas por columna (tipos, únicos, nulos)</td><td>Chequeo de calidad rápido</td></tr>
+<tr><td><code>csvcut</code></td><td>Selecciona columnas por índice o nombre</td><td>Quedarte solo con las que importan</td></tr>
+<tr><td><code>csvgrep</code></td><td>Filtra filas por un valor</td><td>Explorar un segmento del dato</td></tr>
+<tr><td><code>csvsort</code></td><td>Ordena el CSV por una columna</td><td>Ver máximos y mínimos al instante</td></tr>
+</tbody>
+</table>
+<p>Estos cinco cubren el 90% del uso diario. La ventaja sobre abrir Python: son un comando, no un script, y se pueden encadenar con pipes sin escribir código.</p>
+
+<h2>jq: trabajar JSON desde el terminal</h2>
+<p>Muchas APIs responden JSON. <code>jq</code> permite explorar y filtrar ese JSON con una sintaxis parecida a Python:</p>
+<pre><code>jq . archivo.json                     # formatea el JSON con indentación
+jq '.[0]' archivo.json                # primer elemento del array
+jq '.usuarios | length' archivo.json  # cuántos usuarios hay
+jq '.[] | select(.edad &gt; 30) | .nombre' archivo.json</code></pre>
+<p>Con <code>curl</code> (o <code>Invoke-RestMethod</code> en PowerShell) puedes descargar y filtrar una API en un solo comando:</p>
+<pre><code>Invoke-RestMethod "https://api.ejemplo.com/usuarios" | ConvertTo-Json | Select-String "nombre"</code></pre>
+<p>Para un analista, <code>jq</code> es el atajo para "mirar qué devuelve esta API" sin escribir un script. Cuando los datos que necesitas llegan por API, saber leer su JSON es parte del oficio.</p>
+
+<h2>Verificar integridad y calidad desde el terminal</h2>
+<p>Antes de confiar en un dataset descargado, conviene verificar que llegó completo. Dos chequeos rápidos:</p>
+<pre><code># Número de filas esperadas vs reales
+(Get-Content ventas.csv).Count
+
+# Buscar problemas: líneas con un número de columnas distinto al encabezado
+Get-Content ventas.csv | Select-String "," | Measure-Object
+
+# Hash para verificar que la descarga no se corrompió
+Get-FileHash ventas.csv -Algorithm SHA256</code></pre>
+<p>El <strong>hash</strong> es la firma digital del archivo: si el sitio publica el hash esperado y el tuyo coincide, la descarga es exacta. Para datasets grandes descargados varias veces, es la verificación estándar. Comparar el hash local con el publicado es el equivalente a "el archivo llegó igual que el original", y se hace en segundos desde el terminal.</p>
+
+<h2>Ejemplo completo: inspeccionar y filtrar un CSV</h2>
+<p>Vamos a recorrer el flujo real de un analista antes de tocar el dato con pandas. Primero, un vistazo rápido y un control de integridad:</p>
+<pre><code># 1) Primeras filas (encabezado + muestra)
+Get-Content ventas.csv -TotalCount 5
+
+# 2) ¿Cuántas filas tiene?
+(Get-Content ventas.csv).Count
+
+# 3) ¿Llegó completa? Compará el hash con el publicado
+Get-FileHash ventas.csv -Algorithm SHA256</code></pre>
+<p>Luego, con csvkit, las estadísticas y los filtros que responden las primeras preguntas del negocio:</p>
+<pre><code># 4) Estadísticas de todas las columnas
+Get-Content ventas.csv | csvstat
+
+# 5) Filtrar la región Norte y ver el resultado como tabla
+Get-Content ventas.csv | csvgrep -c region -m Norte | csvlook
+
+# 6) Quedarte solo con las columnas útiles y guardar
+Get-Content ventas.csv | csvcut -c fecha,region,ventas | Set-Content ventas_norte.csv</code></pre>
+<p>En seis comandos sabés el tamaño, la calidad, las estadísticas y el segmento que te interesa, sin abrir Python. Ese es el primer filtro del trabajo de datos: <strong>el terminal decide si el dataset merece el siguiente paso</strong>. Cuando ya sí vale la pena, ahí arranca pandas (Módulo 3).</p>
+
+<h2>Automatizar con scripts del terminal</h2>
+<p>Cuando el mismo proceso se repite (descargar, verificar, transformar), se guarda en un script para ejecutarlo con un comando. Un script de PowerShell sencillo:</p>
+<pre><code># preparar_datos.ps1
+$csv = "data/raw/ventas.csv"
+Write-Host "Filas: $((Get-Content $csv).Count)"
+Get-Content $csv | csvstat</code></pre>
+<pre><code>.\preparar_datos.ps1</code></pre>
+<p>En Linux/CI se hace con un <code>Makefile</code> o un script de bash, pero la idea es la misma: <strong>un proceso repetible se convierte en un comando</strong>. Es el primer paso hacia los pipelines que automatizan todo el flujo de datos.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: repetir a mano los mismos comandos cada vez que llegan datos nuevos, o peor, inspeccionar los datos con clics en Excel. Ese proceso no queda documentado y no se puede repetir. La corrección: convertir la secuencia en un script desde el primer día. Lo que se hace a mano dos veces se automatiza a la tercera.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, el terminal no es una opción sino parte del flujo:</p>
+<ul>
+<li><strong>Ingesta de datos</strong>: los datos nuevos llegan por scripts que descargan, verifican hash y guardan en <code>data/raw/</code>. Un analista los revisa con <code>csvstat</code> antes de analizar.</li>
+<li><strong>Primer control de calidad</strong>: antes de cargar en pandas, se confirman filas y encabezados en el terminal: cuesta menos que un error a mitad del análisis.</li>
+<li><strong>APIs</strong>: explorar la respuesta de una API con <code>jq</code> es el paso previo a escribir el cliente en Python.</li>
+<li><strong>Servidores</strong>: en producción (Linux) se usan <code>head</code>, <code>grep</code> y <code>wc</code> para diagnosticar logs y datos. Saberlos te permite trabajar donde corren los datos reales.</li>
+</ul>
+<p>No necesitas ser experto en terminal: necesitas saber mirar un archivo, filtrar un CSV, leer un JSON y verificar una descarga. Con eso te integras al flujo real del equipo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un CSV de prueba con 5 filas y 3 columnas (puedes usar el del ejercicio anterior).</li>
+<li>Muestra sus primeras 2 líneas y cuenta las filas con PowerShell.</li>
+<li>Instala <code>csvkit</code> y corre <code>csvstat</code> sobre tu archivo.</li>
+<li>Filtra con <code>csvgrep</code> las filas de una región y guarda el resultado.</li>
+<li>Genera un hash SHA256 del archivo y verifícalo después de copiarlo a otra carpeta.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya inspeccionas datos desde el terminal: una habilidad que usas en la vida real más de lo que crees.</p>
+<p class="lesson-end">El terminal no reemplaza a pandas: le abre la puerta. Un dato bien mirado antes de analizar es un análisis que arranca con ventaja.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

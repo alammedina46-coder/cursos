@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 7 · Cómo presentar tu portafolio de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 7 · Cómo presentar tu portafolio de datos</h1>
+<p class="lead">Ya tenés seis proyectos que demuestran todo el recorrido: del análisis a la producción. Pero un portafolio no convence solo: convence cuando está presentado como se presenta en la vida real. Este último proyecto no es código, es la estrategia para que un reclutador entienda tu valor en menos de dos minutos.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un perfil de GitHub ordenado, un README por proyecto que cuenta problema, proceso y resultado, capturas que se entienden de un vistazo, y un guion de 45 a 60 segundos para presentar cada proyecto en una entrevista.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>unificar y pulir tu portafolio</strong>: revisar que cada repositorio tenga un README que cuente una historia (problema, proceso, resultado), capturas visibles de dashboards y gráficos, una estructura de carpetas clara, y un perfil de GitHub con ancla en tus proyectos. Al final, vas a poder presentar cualquiera de los seis proyectos en voz alta en un minuto.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que comunicás resultados técnicos en lenguaje de negocio.</li>
+<li>Que ordenás repositorios como se exige en un trabajo real.</li>
+<li>Que defendés tus decisiones técnicas en voz alta.</li>
+<li>Que tu perfil público es profesional y enfocado.</li>
+<li>Que tus proyectos están listos para ser evaluados por un reclutador.</li>
+</ul>
+
+<h2>La historia de cada proyecto: problema, proceso, resultado</h2>
+<p>Un README de portafolio no es un listado de librerías: es una historia con tres actos. Cada repositorio de los Proyectos 1 a 6 debe contar los tres:</p>
+<table>
+<thead>
+<tr><th>Acto</th><th>Qué cuenta</th><th>Ejemplo (Proyecto 4)</th></tr>
+</thead>
+<tbody>
+<tr><td>Problema</td><td>Qué pregunta respondés y por qué importa</td><td>"La gerencia no sabía qué región y qué mes concentran la venta."</td></tr>
+<tr><td>Proceso</td><td>Cómo lo resolviste, en pasos y con qué herramientas</td><td>"Base SQLite, consultas con GROUP BY y JOIN, análisis complementario en pandas."</td></tr>
+<tr><td>Resultado</td><td>El número o la decisión que cambia algo</td><td>"La región Norte concentra el 35% del ingreso; el pico de ventas es marzo."</td></tr>
+</tbody>
+</table>
+<p>Empezá el README con una línea de problema, nunca con "Este repo contiene". Un reclutador decide en segundos si tu proyecto le interesa: que la primera frase sea la pregunta de negocio.</p>
+
+<h2>Plantilla de README para copiar</h2>
+<p>Para que no partas de cero, esta es la plantilla que respetan todos los repos del portafolio. Copiala y completá cada sección con tu proyecto:</p>
+<pre><code># [Nombre del proyecto]
+
+## Problema
+En una línea: qué pregunta de negocio respondés y por qué importa.
+
+## Solución
+Paso a paso: qué datos, qué herramientas y qué decisiones tomaste.
+
+## Resultado
+La cifra o hallazgo más importante, con una captura arriba.
+
+## Cómo correrlo
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+    python scripts/entrenar.py
+
+## Stack
+Python, pandas, scikit-learn, FastAPI.
+
+## Proyectos del curso
+Proyectos relacionados del portafolio completo.</code></pre>
+<p>Un README que sigue esta plantilla se entiende en 30 segundos, que es exactamente el tiempo que le dedica un reclutador antes de decidir si sigue mirando.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Estructura uniforme de repositorios</h3>
+<p>Todos tus repos deben compartir la misma anatomía para que cualquiera se mueva en ellos sin instrucciones. Estructura recomendada:</p>
+<pre><code>README.md          # la historia: problema, proceso, resultado
+imagenes/          # capturas: dashboard, gráficos, /docs de la API
+data/              # datos (con README o .gitignore si son pesados)
+notebooks/         # análisis exploratorio
+scripts/ o src/    # código reutilizable
+requirements.txt   # dependencias con versiones
+.gitignore         # .venv y archivos pesados</code></pre>
+<p>Revisá los seis repos del curso contra esta lista. Los que no cumplan, se arreglan antes de mostrarlos.</p>
+
+<h3>2. Capturas que se entienden solas</h3>
+<p>El README de cada proyecto necesita al menos una imagen arriba. La regla: la captura debe entenderse sin contexto. Para el dashboard (Proyecto 3), una captura con los KPIs y un gráfico; para la API (Proyecto 6), una captura de <code>/docs</code>; para los análisis, el gráfico más potente de cada uno. Subila a <code>imagenes/</code> y referenciala con una línea:</p>
+<pre><code># Dashboard de ventas
+
+![Dashboard de ventas](imagenes/dashboard.png)
+
+Dashboard interactivo con KPIs, filtros por región y gráficos Plotly.
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Nunca subas el código del dashboard o el notebook sin capturas: un README solo texto se ve idéntico a miles de repos de estudiantes. La imagen es lo que hace que tu proyecto se vea como trabajo profesional. Si el dashboard no abre, la captura sigue contando la historia.
+</div>
+
+<h3>3. Perfil de GitHub como carta de presentación</h3>
+<p>Tu perfil de GitHub es la primera página que visita un reclutador. Con un README en un repo del mismo nombre que tu usuario, se muestra automáticamente arriba del perfil:</p>
+<pre><code># Hola, soy Tu Nombre
+
+Analista y científico de datos en formación.
+
+## Qué hago
+- Análisis exploratorio y limpieza de datos con pandas.
+- Dashboards interactivos con Streamlit.
+- Modelos predictivos con scikit-learn y APIs con FastAPI.
+
+## Proyectos destacados
+- [Dashboard de ventas](enlace): app interactiva con KPIs y filtros.
+- [API de predicción](enlace): modelo de diabetes servido con FastAPI.
+- [Análisis de negocio](enlace): informe con SQL y pandas.
+
+## Herramientas
+Python, pandas, SQL, scikit-learn, Streamlit, FastAPI, Git.</code></pre>
+<p>Anclá (pin) los tres proyectos más fuertes en tu perfil. No hace falta mostrar los seis: los tres mejores representan al resto.</p>
+
+<h3>4. Qué demuestra cada proyecto</h3>
+<p>Sabé de memoria qué habilidad se prueba con cada uno, porque eso estructura toda tu entrevista:</p>
+<table>
+<thead>
+<tr><th>Proyecto</th><th>Habilidad que demuestra</th><th>Pregunta típica que lo dispara</th></tr>
+</thead>
+<tbody>
+<tr><td>1. EDA</td><td>Exploración, visualización, comunicación</td><td>"Contame un análisis que hayas hecho."</td></tr>
+<tr><td>2. Limpieza</td><td>Calidad de datos, código modular</td><td>"¿Cómo manejaste datos sucios?"</td></tr>
+<tr><td>3. Dashboard</td><td>Producto, UX de datos, KPIs</td><td>"¿Cómo le mostraron los datos al negocio?"</td></tr>
+<tr><td>4. SQL y pandas</td><td>Bases relacionales, KPIs de negocio</td><td>"¿Cómo sacás un top de ventas por región?"</td></tr>
+<tr><td>5. Modelo</td><td>ML, métricas honestas, pipelines</td><td>"Contame un modelo que hayas entrenado."</td></tr>
+<tr><td>6. Producción</td><td>APIs, despliegue, contenedores</td><td>"¿Cómo llevarías tu modelo a producción?"</td></tr>
+</tbody>
+</table>
+
+<h3>5. El guion de 45 a 60 segundos</h3>
+<p>Practicá un minuto por proyecto con la misma estructura del README: problema, proceso, resultado. Para el Proyecto 6 suena así:</p>
+<blockquote>
+"Entrené un modelo de regresión que predice la progresión de la diabetes con el dataset de scikit-learn. Armé un pipeline de preprocesamiento y modelo con validación cruzada, y llegué a un R2 de 0,41. Después lo serví con FastAPI: definí el esquema de entrada con Pydantic, expuse el endpoint /predict y lo probé desde la documentación interactiva. También dejé un Dockerfile para levantarlo en cualquier máquina."
+</blockquote>
+<p>Para los otros proyectos, usá estas aperturas de una línea como punto de partida del guion:</p>
+<table>
+<thead>
+<tr><th>Proyecto</th><th>Frase de apertura</th></tr>
+</thead>
+<tbody>
+<tr><td>1. EDA</td><td>"Análisis exploratorio de clientes de una telco para entender por qué se dan de baja."</td></tr>
+<tr><td>2. Limpieza</td><td>"Pipeline de limpieza reutilizable que lleva datos sucios a un dataset sin nulos ni duplicados."</td></tr>
+<tr><td>3. Dashboard</td><td>"Dashboard interactivo de ventas con filtros y KPIs que cualquier gerente puede usar."</td></tr>
+<tr><td>4. SQL</td><td>"Informe de negocio con SQL y pandas: qué región, qué mes y qué producto concentran la venta."</td></tr>
+<tr><td>5. Modelo</td><td>"Modelo de regresión validado con cross-validation, con métricas honestas y documentadas."</td></tr>
+<tr><td>6. API</td><td>"El modelo de regresión servido como API con FastAPI, Docker y documentación interactiva."</td></tr>
+</tbody>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Practicá el guion en voz alta frente a un cronómetro. Si dura más de un minuto, cortá el detalle técnico y dejá lo esencial. En la entrevista, los números concretos (el R2, el 35% de la región Norte) son lo que más se recuerda: siempre incluye al menos una cifra.
+</div>
+
+<h3>6. Antes de aplicar: checklist final</h3>
+<ol>
+<li>Los seis repos tienen README con problema, proceso y resultado.</li>
+<li>Cada README muestra una captura arriba, visible sin hacer clic.</li>
+<li>Los tres proyectos más fuertes están anclados en el perfil.</li>
+<li>El perfil de GitHub explica quién sos y qué herramientas usás.</li>
+<li>Los links de los proyectos publicados (dashboard y API) están en el README.</li>
+<li>Practicaste el guion de un minuto de los tres proyectos anclados.</li>
+</ol>
+
+<h2>Dónde mostrar el portafolio</h2>
+<p>El repositorio es el origen, pero el portafolio se muestra en varios lugares a la vez. Cada lugar tiene un propósito distinto y no compiten entre sí:</p>
+<ul>
+<li><strong>Perfil de GitHub</strong>: el lugar principal para reclutadores técnicos. Todo lo demás apunta acá.</li>
+<li><strong>LinkedIn</strong>: en proyectos destacados, con el link a los repos y una captura. Es el primer lugar que revisa un recruiter.</li>
+<li><strong>En la entrevista</strong>: los proyectos se presentan en vivo (screen share). Asegurate de que la API y el dashboard estén publicados, no solo en tu máquina.</li>
+<li><strong>Comunidades</strong>: mostrá un hallazgo de tu EDA o tu dashboard en foros o meetups. El feedback gratuito mejora el trabajo y te hace conocido.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Grabá tu guion de un proyecto en video y cronometralo: debe durar entre 45 y 60 segundos.</li>
+<li>Pedile a alguien (aunque no sea del rubro) que lea el README de un proyecto y te diga qué entendió.</li>
+<li>Reescribí el README del proyecto más débil con la estructura problema, proceso, resultado.</li>
+<li>Actualizá tu perfil de LinkedIn con los links de los dos proyectos publicados.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Errores que hunden un portafolio: READMEs larguísimos sin imagen (nadie los lee), links rotos (un reclutador que hace clic y encuentra un 404 ya se fue), y prometer en el README algo que el repo no muestra. El portafolio se evalúa por lo que se ve, no por lo que dice: toda afirmación tiene que tener su captura o su código detrás.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se cuenta la historia, no el código</strong>: en la entrevista no quieren ver líneas, quieren escuchar el problema, la decisión y el resultado. El código queda para la revisión posterior.</li>
+<li><strong>Se defiende cada decisión</strong>: "¿por qué imputaste con mediana?" es una pregunta esperable. Toda decisión de tu portafolio tiene que tener un porqué que puedas decir en una frase.</li>
+<li><strong>Se prioriza calidad sobre cantidad</strong>: tres proyectos bien pulidos valen más que diez a medias. Si un proyecto tiene un error grosero, arreglalo o sacalo.</li>
+<li><strong>Se actualiza con cada aprendizaje</strong>: el portafolio vive. Cuando aprendas algo nuevo, volvé a tus repos y aplicalo. Un portafolio estático envejece mal.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El repositorio de tu perfil se muestra correctamente en GitHub.</li>
+<li>Un reclutador puede entender qué hace cada proyecto en menos de 30 segundos, solo con el README.</li>
+<li>Cada repo tiene al menos una captura o imagen visible.</li>
+<li>Podés presentar los tres proyectos anclados en menos de un minuto cada uno, sin leer.</li>
+<li>Mencionás al menos una cifra concreta en cada presentación.</li>
+<li>Los enlaces del dashboard y de la API funcionan desde el perfil.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Los seis repositorios revisados y uniformes, con README y capturas.</li>
+<li>El README de tu perfil de GitHub con quién sos, qué hacés y tus proyectos.</li>
+<li>Los tres proyectos anclados en el perfil.</li>
+<li>Tu guion personal de presentación, escrito y practicado.</li>
+<li>Los links públicos funcionando (dashboard, API y perfil) listos para el CV.</li>
+</ul>
+
+<p class="lesson-end">Con esto cerraste el portafolio completo: siete proyectos que van del primer análisis a la presentación profesional. Ya tenés lo que se necesita para postularte, mostrar tu trabajo y defenderlo en una entrevista. Ahora el resto depende de vos: a aplicar se ha dicho.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

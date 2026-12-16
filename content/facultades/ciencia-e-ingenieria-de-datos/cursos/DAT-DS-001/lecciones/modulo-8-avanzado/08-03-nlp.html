@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procesamiento de texto y NLP - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 8 · Técnicas avanzadas</span>
+</header>
+<main class="lesson-content">
+<h1>Procesamiento de texto y NLP</h1>
+<p class="lead">Reseñas de clientes, tickets de soporte, mensajes en redes: el texto es el dato más abundante y el que menos se analiza. El procesamiento de lenguaje natural (NLP) te permite convertir esas palabras en números y hacer lo mismo de siempre: clasificar, agrupar, predecir.</p>
+
+<blockquote>
+El modelo no entiende palabras: entiende números. La primera tarea del NLP es traducir un texto a una representación numérica que conserve el significado. De ahí en más, toda la maquinaria de machine learning que ya conocés funciona igual que con cualquier tabla.
+</blockquote>
+
+<h2>De texto a números: la bolsa de palabras</h2>
+<p>La idea más básica: un texto es una lista de palabras. Si al final de todo el corpus tenés un vocabulario de 5000 palabras, cada documento se convierte en un vector de 5000 posiciones, donde cada posición cuenta cuántas veces aparece esa palabra. A esto se le llama <strong>bolsa de palabras</strong> (bag of words): importa qué palabras hay y cuántas veces, no el orden. Es cruda, pero es el punto de partida.</p>
+<pre><code>from sklearn.feature_extraction.text import CountVectorizer
+
+documentos = [
+    "me encanta este producto",
+    "pésimo servicio y mala atención",
+    "producto excelente, muy recomendable",
+]
+vectorizador = CountVectorizer()
+matriz = vectorizador.fit_transform(documentos)
+print(vectorizador.get_feature_names_out())
+print(matriz.toarray())</code></pre>
+<p>Cada fila de la matriz es un documento y cada columna una palabra del vocabulario. Un 1 o un 2 dice cuántas veces aparece. Simple, pero así ya se puede calcular qué tan parecidos son dos textos.</p>
+
+<h3>La maldición de la dimensión en texto</h3>
+<p>El texto convierte datasets chicos en matrices gigantes: 1000 reseñas contra un vocabulario de 20000 palabras es una matriz de 1000×20000, casi toda llena de ceros. Por eso el texto es el reino de las matrices dispersas (sparse): solo se guardan las posiciones que tienen algo, no los 20 millones de ceros. Este detalle no es académico: es lo que permite que TF-IDF + logística corra en segundos con datasets que, si se materializaran como tablas densas, no entrarían en memoria.</p>
+
+<h2>TF-IDF: darle peso a las palabras que importan</h2>
+<p>El problema del conteo crudo: las palabras más comunes ("el", "de", "que") aparecen en todos lados y no distinguen nada. <strong>TF-IDF</strong> corrige eso: una palabra gana peso si es frecuente en un documento (TF) pero rara en el corpus (IDF). Así, "excelente" pesa mucho en una reseña positiva, mientras que "producto" pesa poco porque aparece en todas.</p>
+<pre><code>from sklearn.feature_extraction.text import TfidfVectorizer
+
+vectorizador = TfidfVectorizer()
+matriz = vectorizador.fit_transform(documentos)
+print(vectorizador.get_feature_names_out())
+print(matriz.toarray().round(3))</code></pre>
+<p>El resultado es una matriz donde cada valor no es un conteo sino un peso entre 0 y 1: qué tan representativa es esa palabra para ese documento. Es el vectorizador por defecto en casi todo proyecto de clasificación de textos.</p>
+
+<h3>La fórmula detrás del peso</h3>
+<p>TF-IDF es una multiplicación de dos números: la <strong>frecuencia del término</strong> (cuántas veces aparece la palabra en el documento) y la <strong>frecuencia inversa de documento</strong> (cuánto castiga a las palabras que aparecen en muchos documentos). Si una palabra aparece en todos los textos, su IDF tiende a 0 y su peso se apaga; si aparece en uno solo, su IDF es alto y la palabra brilla como distintiva. Esa combinación es lo que hace que "excelente" grite en una reseña y "producto" pase desapercibido.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Cada idioma necesita su limpieza. Los textos crudos traen mayúsculas, puntuación y acentos que inflan el vocabulario: "Bien" y "bien" son dos palabras para el vectorizador si no normalizás. Se pasa a minúsculas, se quitan signos y a veces se quitan acentos. El parámetro <code>stop_words="spanish"</code> ya filtra las palabras vacías del español.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: vectorizar todo el corpus (train y test juntos) antes de separar. El vectorizador "vio" las palabras del test, aprendió un vocabulario sesgado y, en producción, textos nuevos con palabras que no estaban en train rompen o se ignoran. La corrección: <code>fit</code> del vectorizador solo sobre el train (o un Pipeline, como en 07-06), y <code>transform</code> de test con ese mismo vocabulario: las palabras nuevas simplemente se ignoran, y eso es lo correcto.
+</div>
+
+<h2>N-gramas: capturar un poco de orden</h2>
+<p>La bolsa de palabras pierde el orden, y "no me gusta" es distinto de "me gusta". Los <strong>n-gramas</strong> extienden el vocabulario a frases cortas: los bigramas son pares de palabras consecutivas ("no me", "me gusta"), los trigramas ternas, y así. Con n-gramas, el modelo capta negaciones y expresiones que el conteo suelto no ve.</p>
+<pre><code>vectorizador = TfidfVectorizer(ngram_range=(1, 2), stop_words="spanish")
+matriz = vectorizador.fit_transform(documentos)
+print(vectorizador.get_feature_names_out())</code></pre>
+<p>El costo: el vocabulario explota (cada bigrama es una columna nueva). En la práctica se usan n-gramas de 1 y 2, rara vez más, y se limita con <code>max_features</code>.</p>
+
+<h3>La negación se ve en los n-gramas</h3>
+<p>Con unigrama, "no me gusta este producto" contiene "gusta" y "producto" con todo su peso, y un modelo ingenuo podría leerlo como reseña positiva. El bigrama "no me" + "me gusta" le da al modelo una señal explícita de negación. Es la diferencia más concreta que agregan los n-gramas, y por eso <code>ngram_range=(1, 2)</code> es el default práctico en análisis de sentimiento.</p>
+
+<h2>Clasificación de textos con scikit-learn</h2>
+<p>Con la matriz de TF-IDF en la mano, entrenás cualquier clasificador que ya conocés: logística, árboles, Random Forest. La cadena completa es: vectorizar con <code>fit</code> sobre el train, transformar el test con el mismo vectorizador (¡sin refit!), y entrenar. Es un pipeline perfecto para la lección 07-06.</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+textos = ["me encanta", "es terrible", "lo amo", "no lo soporto"]
+etiquetas = [1, 0, 1, 0]
+
+pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(stop_words="spanish")),
+    ("clasificador", LogisticRegression(max_iter=500)),
+])
+pipeline.fit(textos, etiquetas)
+print(pipeline.predict(["que buen producto"]))</code></pre>
+<p>El Pipeline arma todo solo: el vectorizador aprende el vocabulario del train y lo reutiliza para test y para predicciones nuevas, sin fuga de información.</p>
+
+<h3>Por qué logística es la reina del texto</h3>
+<p>En clasificación de texto, la regresión logística sobre TF-IDF es la línea base que casi todo el mundo usa primero: es rápida aunque la matriz sea enorme (aprovecha lo disperso), es lineal pero el texto suele tener relaciones lineales con la clase ("cuantas más palabras positivas, más probable el sentimiento positivo"), y es explicable: cada palabra tiene un coeficiente que dice cuánto empuja hacia cada clase. En muchos tickets y reseñas, ese pipeline ya es el modelo final.</p>
+
+<h2>Embeddings y modelos modernos (conceptual)</h2>
+<p>TF-IDF representa palabras por conteo y pierde el significado: "auto" y "coche" no tienen ninguna relación entre sí en la matriz. Los <strong>embeddings</strong> representan cada palabra como un vector denso aprendido de millones de textos, donde palabras parecidas quedan cerca en el espacio (auto está cerca de coche). Los <strong>transformers</strong> (BERT y los LLMs) van más allá: representan no solo palabras sino contexto, con modelos preentrenados que se ajustan a tu tarea. Son la frontera actual, y en el trabajo real se usan con librerías como Hugging Face en vez de scikit-learn.</p>
+<table>
+<thead>
+<tr><th>Método</th><th>Ventaja</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>CountVectorizer</td><td>Rápido, transparente</td><td>Línea base, textos cortos</td></tr>
+<tr><td>TF-IDF</td><td>Pesa palabras informativas</td><td>Clasificación típica con scikit-learn</td></tr>
+<tr><td>Embeddings / BERT</td><td>Captura significado</td><td>Cuando hay muchos datos y el contexto importa</td></tr>
+</tbody>
+</table>
+
+<h2>La limpieza del texto en español</h2>
+<p>Antes de vectorizar, el texto crudo necesita normalización: las mayúsculas y los signos de puntuación inflan el vocabulario sin aportar información, y en español los acentos pueden duplicar palabras ("atención" y "atencion"). Una limpieza mínima se hace con funciones de pandas y la librería estándar, sin instalar nada extra:</p>
+<pre><code>import pandas as pd
+
+textos = pd.Series([
+    "Excelente atención!!",
+    "El producto llegó ROTO...",
+    "Muy mala atención del soporte",
+])
+
+textos_limpios = (
+    textos.str.lower()
+    .str.replace(r"[^a-záéíóúñ\s]", "", regex=True)
+    .str.strip()
+)
+print(textos_limpios.tolist())</code></pre>
+<p>Después de esa normalización, "Excelente" y "excelente" son la misma palabra para el vectorizador. El paso de <code>stop_words="spanish"</code> completa la limpieza quitando "el", "de", "que", que no distinguen sentimientos.</p>
+
+<h3>Más allá de las minúsculas: lematización</h3>
+<p>La normalización básica une variantes de mayúsculas y puntuación, pero "compré", "compra" y "comprar" siguen siendo tres columnas distintas. La <strong>lematización</strong> lleva cada palabra a su forma base ("compré" y "compra" → "comprar"), lo que reduce el vocabulario y concentra el peso. En español se hace con librerías como <code>spacy</code> o <code>nltk</code>. No siempre conviene: lematizar cuesta tiempo de cómputo y, en datasets chicos, a veces alcanza con minúsculas + n-gramas.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un caso práctico de análisis de sentimiento con datos de ejemplo: unos cuantos textos etiquetados como positivos o negativos, un pipeline de TF-IDF + logística, y la prueba sobre textos nuevos.</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+textos = [
+    "excelente atención y muy buen precio",
+    "el producto llegó roto, una decepción",
+    "lo recomiendo sin dudar, funciona perfecto",
+    "mala calidad, no lo vuelvo a comprar",
+    "me encantó, súper rápido el envío",
+    "tardó muchísimo y vino incompleto",
+]
+etiquetas = [1, 0, 1, 0, 1, 0]
+
+pipeline = Pipeline([
+    ("tfidf", TfidfVectorizer(ngram_range=(1, 2), stop_words="spanish")),
+    ("clasificador", LogisticRegression(max_iter=500)),
+])
+pipeline.fit(textos, etiquetas)
+
+nuevos = [
+    "me llegó perfecto y rápido",
+    "el soporte fue un desastre",
+]
+print("Positivo:" if pipeline.predict(nuevos)[0] == 1 else "Negativo:", nuevos[0])
+print("Positivo:" if pipeline.predict(nuevos)[1] == 1 else "Negativo:", nuevos[1])</code></pre>
+<p>El pipeline completo cabe en pocas líneas: vectorizar, entrenar y predecir quedan atados en un solo objeto que no filtra información. Ese es el patrón que se repite en cualquier proyecto de texto.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El etiquetado es el cuello de botella</strong>: en producción no hay textos etiquetados de arriba; el equipo etiqueta a mano una muestra o usa reglas para etiquetar automáticamente, y esa muestra define la calidad de todo lo demás.</li>
+<li><strong>TF-IDF + logística sigue vivo</strong>: para muchos problemas (tickets, categorización, moderación básica) ese pipeline corre rápido, es barato y explicable. BERT no siempre gana cuando el dataset es chico.</li>
+<li><strong>Limpieza por idioma</strong>: los pipelines de producción tienen una etapa de normalización propia del español: minúsculas, quitar puntuación, a veces lematizar ("correr", "corrió" a la misma raíz).</li>
+<li><strong>BERT para lo fino</strong>: cuando el contexto importa de verdad (detectar sarcasmo, atender quejas con matices), se usa un transformer preentrenado y se ajusta con la librería de Hugging Face.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una lista de 8 textos propios, 4 positivos y 4 negativos sobre atención al cliente.</li>
+<li>Vectorizá con <code>CountVectorizer</code> y mostrá el vocabulario y la matriz.</li>
+<li>Repetí con <code>TfidfVectorizer</code> y compará: ¿qué palabras tienen el mayor peso TF-IDF?</li>
+<li>Armá un <code>Pipeline</code> de TF-IDF + <code>LogisticRegression</code> y entrenalo sobre tus 8 textos.</li>
+<li>Probá la clasificación sobre 3 textos nuevos y evaluá a ojo si las predicciones tienen sentido.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya convertís texto en datos y hacés análisis de sentimiento básico con las herramientas estándar.</p>
+<p class="lesson-end">Siguiente lección: las redes neuronales y el deep learning, la frontera del campo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

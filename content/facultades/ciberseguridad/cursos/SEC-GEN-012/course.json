@@ -1,0 +1,164 @@
+{
+  "id": "SEC-GEN-012",
+  "slug": "sec-gen-012",
+  "titulo": "Red Team",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Red Team, simulación de adversarios, tacticas, técnicas y procedimientos (TTPs), frameworks MITRE ATT&CK, operaciones de equipo rojo, ejercicios de equipo púrpura, reporte de hallazgos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de red team"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de red team en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Red Team y simulación de adversarios",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conceptos de Red Team",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "TTPs y MITRE ATT&CK",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tácticas y técnicas",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Framework MITRE ATT&CK",
+          "archivo": "L004.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L005.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Operaciones de equipo rojo",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planificación",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ejecución",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L008.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Ejercicios de equipo púrpura",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Colaboración Red/Blue",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L010.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Reporte de hallazgos ofensivos",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Documentación de hallazgos",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L012.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Ética y legalidad en Red Team",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Marco legal",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Ejercicio de Red Team autorizado",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-012/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-012/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

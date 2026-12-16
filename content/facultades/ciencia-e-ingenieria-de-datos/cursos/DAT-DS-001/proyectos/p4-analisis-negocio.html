@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 4 · Análisis de negocio con SQL y pandas - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 4 · Análisis de negocio con SQL y pandas</h1>
+<p class="lead">En cualquier empresa, los datos viven en bases de datos y se consultan con SQL. Saber responder preguntas de negocio con SQL y después profundizarlas con pandas es la habilidad más pedida en perfiles de análisis. Este proyecto simula el trabajo real: una base de ventas, KPIs que pide el negocio, y un informe con recomendaciones.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una base SQLite de ventas con tres tablas relacionadas, consultas SQL que calculan ingresos por región y por mes, el top de productos, un análisis complementado con pandas, y un informe de negocio con recomendaciones accionables.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a crear una <strong>base de datos SQLite</strong> con las tablas <code>ventas</code>, <code>productos</code> y <code>regiones</code>, poblarla con datos sintéticos realistas, responder KPIs con SQL (<code>read_sql</code> de pandas), profundizar el análisis con pandas, visualizar los resultados y cerrar con un <strong>informe de negocio</strong> que recomiende acciones concretas.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que modelás una base relacional simple con claves y joins.</li>
+<li>Que escribís SQL de agregación: GROUP BY, JOIN, funciones de fecha.</li>
+<li>Que combinás SQL y pandas: la consulta cruda y el análisis fino.</li>
+<li>Que convertís números en recomendaciones de negocio.</li>
+<li>Que presentás un informe ejecutivo, no solo código.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Creá la base y las tablas</h3>
+<p>Con SQLite no necesitás servidor: la base es un archivo. Primero definí el esquema con las tres tablas y sus claves:</p>
+<pre><code>import sqlite3
+import pandas as pd
+
+conn = sqlite3.connect("data/ventas.db")
+cur = conn.cursor()
+
+cur.execute("""
+CREATE TABLE productos (
+    producto_id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    precio REAL NOT NULL
+)
+""")
+cur.execute("""
+CREATE TABLE regiones (
+    region_id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL
+)
+""")
+cur.execute("""
+CREATE TABLE ventas (
+    venta_id INTEGER PRIMARY KEY,
+    fecha TEXT NOT NULL,
+    producto_id INTEGER NOT NULL,
+    region_id INTEGER NOT NULL,
+    cantidad INTEGER NOT NULL,
+    FOREIGN KEY (producto_id) REFERENCES productos(producto_id),
+    FOREIGN KEY (region_id) REFERENCES regiones(region_id)
+)
+""")
+conn.commit()</code></pre>
+<p>Notá la clave foránea (<code>FOREIGN KEY</code>): cada venta apunta a un producto y a una región. Eso es lo que permite las consultas con JOIN.</p>
+
+<h3>2. Cargá datos sintéticos</h3>
+<p>Generá 6 productos, 4 regiones y 2000 ventas distribuidas en un año con <code>np.random</code>:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(1)
+productos = [
+    ("Notebook", 800.0), ("Monitor", 250.0), ("Teclado", 45.0),
+    ("Mouse", 30.0), ("Auriculares", 60.0), ("Webcam", 90.0),
+]
+cur.executemany("INSERT INTO productos (nombre, precio) VALUES (?, ?)", productos)
+
+regiones = ["Norte", "Sur", "Este", "Oeste"]
+cur.executemany("INSERT INTO regiones (nombre) VALUES (?)",
+                [(r,) for r in regiones])
+
+fechas = pd.date_range("2024-01-01", "2024-12-31")
+ventas = []
+for i in range(2000):
+    fecha = fechas[i % len(fechas)].strftime("%Y-%m-%d")
+    ventas.append((
+        i, fecha,
+        int(rng.integers(1, 7)),
+        int(rng.integers(1, 5)),
+        int(rng.integers(1, 6)),
+    ))
+cur.executemany(
+    "INSERT INTO ventas VALUES (?, ?, ?, ?, ?)", ventas
+)
+conn.commit()
+print("Base creada.")</code></pre>
+<p>Con esto la base queda poblada y lista para consultar. Guardá este script como <code>scripts/crear_base.py</code> para que tu repo sea reproducible.</p>
+
+<h3>3. KPIs con SQL y read_sql</h3>
+<p>Ahora la parte que importa: responder preguntas del negocio con SQL. <code>pd.read_sql</code> ejecuta la consulta y devuelve un DataFrame directo. El ingreso de cada venta es <code>cantidad * precio</code>, así que hay que unir <code>ventas</code> con <code>productos</code>:</p>
+<pre><code>consulta_region = """
+SELECT r.nombre AS region,
+       ROUND(SUM(v.cantidad * p.precio), 2) AS ingreso
+FROM ventas v
+JOIN productos p ON v.producto_id = p.producto_id
+JOIN regiones r ON v.region_id = r.region_id
+GROUP BY r.nombre
+ORDER BY ingreso DESC
+"""
+ingreso_por_region = pd.read_sql(consulta_region, conn)
+print(ingreso_por_region)</code></pre>
+<p>El ingreso por mes usa la función de fecha <code>strftime</code> para agrupar por año-mes:</p>
+<pre><code>consulta_mes = """
+SELECT strftime('%Y-%m', v.fecha) AS mes,
+       ROUND(SUM(v.cantidad * p.precio), 2) AS ingreso
+FROM ventas v
+JOIN productos p ON v.producto_id = p.producto_id
+GROUP BY mes
+ORDER BY mes
+"""
+ingreso_por_mes = pd.read_sql(consulta_mes, conn)</code></pre>
+
+<h3>4. Top productos y complementar con pandas</h3>
+<p>El top de productos por unidades y por ingreso se resuelve con SQL, y después se enriquece con pandas. Por ejemplo, el ingreso promedio por región:</p>
+<pre><code>top_productos = pd.read_sql("""
+SELECT p.nombre, SUM(v.cantidad) AS unidades
+FROM ventas v
+JOIN productos p ON v.producto_id = p.producto_id
+GROUP BY p.nombre
+ORDER BY unidades DESC
+""", conn)
+print(top_productos.head(3))
+
+ingreso_por_region["participacion"] = (
+    ingreso_por_region["ingreso"]
+    / ingreso_por_region["ingreso"].sum()
+    * 100
+).round(1)
+print(ingreso_por_region)</code></pre>
+<p>Combinar los dos mundos es el diferencial del rol: SQL trae la tabla agregada y pandas permite cálculos posteriores (porcentajes, rankings, transformaciones) sin reconsultar la base.</p>
+
+<h3>5. SQL para entrevistas: rankings y ventanas</h3>
+<p>Las funciones de ventana (<code>ROW_NUMBER</code>, <code>RANK</code>) son la pregunta clásica de una entrevista de datos. Un ejemplo con valor de negocio: el mejor mes de cada región.</p>
+<pre><code>consulta_ranking = """
+WITH ingresos_mensuales AS (
+    SELECT r.nombre AS region,
+           strftime('%Y-%m', v.fecha) AS mes,
+           ROUND(SUM(v.cantidad * p.precio), 2) AS ingreso
+    FROM ventas v
+    JOIN productos p ON v.producto_id = p.producto_id
+    JOIN regiones r ON v.region_id = r.region_id
+    GROUP BY r.nombre, mes
+)
+SELECT region, mes, ingreso
+FROM (
+    SELECT *,
+           ROW_NUMBER() OVER (PARTITION BY region ORDER BY ingreso DESC) AS pos
+    FROM ingresos_mensuales
+)
+WHERE pos = 1
+"""
+mejor_mes_por_region = pd.read_sql(consulta_ranking, conn)
+print(mejor_mes_por_region)</code></pre>
+<p>La cláusula <code>WITH</code> (CTE) arma una tabla intermedia y <code>ROW_NUMBER() OVER (PARTITION BY region ...)</code> numera las filas dentro de cada región: con <code>WHERE pos = 1</code> te quedás con el mejor mes de cada una. Leer y escribir esta consulta es un diferencial en entrevistas.
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En SQLite, <code>strftime</code> y <code>ROUND</code> son tus aliados para fechas y redondeos, pero cada motor de base de datos tiene su sintaxis: MySQL usa <code>DATE_FORMAT</code>, PostgreSQL usa <code>to_char</code>. Cuando digas en una entrevista que sabés SQL, aclará en qué motor trabajaste: es una señal de experiencia real.
+</div></p>
+
+<h3>6. Visualizá el resultado</h3>
+<p>Con Matplotlib y Seaborn convertí los KPIs en gráficos para el informe:</p>
+<pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+fig, ejes = plt.subplots(1, 2, figsize=(12, 4))
+
+sns.barplot(
+    data=ingreso_por_region, x="region", y="ingreso", ax=ejes[0]
+)
+ejes[0].set_title("Ingreso por región")
+
+ingreso_por_mes["ingreso"] = ingreso_por_mes["ingreso"].astype(float)
+ejes[1].plot(ingreso_por_mes["mes"], ingreso_por_mes["ingreso"])
+ejes[1].tick_params(axis="x", rotation=45)
+ejes[1].set_title("Ingreso por mes")
+
+plt.tight_layout()
+plt.savefig("imagenes/kpis_ventas.png")
+plt.show()</code></pre>
+
+<h3>7. Informe de negocio</h3>
+<p>El cierre es un <code>informe_negocio.md</code> que cuenta el resultado como lo escucharía un gerente, sin jerga técnica:</p>
+<pre><code># Informe de ventas 2024
+
+## Resumen
+- Ingreso total del año: $X
+- Región líder: Norte (35% del ingreso)
+- Producto más vendido en unidades: Teclado
+
+## Hallazgos
+- La región Norte concentra el mayor ingreso pero con ticket bajo:
+  prioriza volumen, no margen.
+- El pico de ventas se da en marzo y octubre.
+
+## Recomendaciones
+1. Promocionar productos de alto margen en la región Norte.
+2. Reforzar stock antes de marzo y octubre.
+3. Investigar por qué la región Sur cae en el segundo semestre.</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí una consulta SQL que calcule el producto más vendido por región (sin usar pandas).</li>
+<li>Agregá una consulta de ventana que muestre, para cada venta, el acumulado del día con <code>SUM() OVER (PARTITION BY fecha)</code>.</li>
+<li>Traé a pandas el resultado y agregá la columna de participación porcentual.</li>
+<li>Armá un gráfico de barras del ingreso por mes y detectá los dos picos del año.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Dos errores típicos: olvidar el JOIN y multiplicar cantidades por precios que no existen (ingreso sin el <code>JOIN productos</code> da números absurdos), y confundir SQL con pandas (querer filtrar con <code>WHERE</code> en pandas o con <code>df[...]</code> en SQL). Además, cerrar la conexión a la base con <code>conn.close()</code> al terminar es buena práctica que los entrevistadores notan.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>SQL es el idioma común</strong>: el analista responde a mano las preguntas urgentes con SQL, y deja el informe para lo que se repite.</li>
+<li><strong>El informe se presenta, no se envía</strong>: un informe de negocio se defiende en una reunión, con un gráfico y tres recomendaciones. Si no podés explicarlo en dos minutos, no está listo.</li>
+<li><strong>Las recomendaciones son accionables</strong>: "promocionar en la región Norte" vale más que "la región Norte vende más". Toda conclusión termina en una acción con dueño.</li>
+<li><strong>Los KPIs se validan contra el negocio</strong>: antes de mandar un número, se contrasta con el sistema oficial. Un analista que reporta mal un número pierde credibilidad para siempre.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>La base <code>ventas.db</code> existe y las consultas corren sin errores.</li>
+<li>El ingreso por región suma exactamente el total de la base.</li>
+<li>El top de productos muestra unidades y orden descendente.</li>
+<li>El gráfico combinado se guarda en <code>imagenes/</code>.</li>
+<li>El informe incluye resumen, hallazgos y al menos tres recomendaciones accionables.</li>
+<li>Podés responder "¿cuál fue el mejor mes?" leyendo solo el informe, sin abrir código.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub con <code>scripts/crear_base.py</code> y <code>scripts/analisis.py</code>.</li>
+<li>El archivo <code>informe_negocio.md</code> en la raíz, con el gráfico referenciado.</li>
+<li>La base <code>ventas.db</code> (o el script que la crea, si preferís no subir binarios).</li>
+<li>Un README con la estructura de la base y cómo reproducir el análisis.</li>
+<li>Un <code>requirements.txt</code> con <code>pandas</code>, <code>numpy</code>, <code>matplotlib</code> y <code>seaborn</code>.</li>
+</ul>
+
+<p class="lesson-end">Ya respondés preguntas de negocio con datos reales. El próximo proyecto da el salto que diferencia a un analista de un científico de datos: predecir con un modelo.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

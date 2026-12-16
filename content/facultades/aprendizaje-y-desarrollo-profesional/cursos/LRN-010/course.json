@@ -1,0 +1,38 @@
+{
+  "id": "LRN-010",
+  "slug": "lrn-010",
+  "titulo": "Organización personal",
+  "facultad": "LRN",
+  "departamento": "LRN-GEN",
+  "descripcion": "Métodos de organización personal, GTD, bullet journal, gestión de proyectos personales y hábitos productivos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de organización personal"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de organización personal en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LRN-010.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-010/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#059669"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DES-003",
+  "slug": "des-003",
+  "titulo": "Tipografía",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Clasificación de fuentes, anatomía tipográfica, jerarquía visual, kerning, leading, tracking y selección tipográfica para diferentes medios.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de tipografía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de tipografía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-003.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-003/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

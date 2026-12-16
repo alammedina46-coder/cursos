@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Componentes, props y estado - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Componentes, props y estado</h1>
+<p class="lead">Los componentes son la base de React. Hoy aprendes a crear componentes que <strong>reciben datos (props)</strong>, los combinas para construir interfaces grandes, y entiendes por qué el <strong>estado</strong> es la clave para que una app reaccione al usuario. Todo el ejemplo gira en torno a tarjetas de producto.</p>
+
+<blockquote>
+Distinción esencial: las <strong>props</strong> son los datos que entran a un componente desde fuera y son inmutables; el <strong>estado</strong> es la memoria interna del componente y es la única razón por la que React vuelve a renderizar. Si un dato no cambia, es una prop; si cambia y debe verse en pantalla, es estado.
+</blockquote>
+
+<h2>Componentes como funciones</h2>
+<p>Un componente es una función de JavaScript que recibe datos y devuelve JSX. Al reutilizarlo, evitas repetir código:</p>
+<pre><code>function Producto() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;Teclado mecánico&lt;/h3&gt;
+      &lt;p&gt;Precio: $49.99&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>Con ese componente puedes renderizar cientos de teclados, pero todavía están fijos. Para personalizarlos entran las <strong>props</strong>.</p>
+
+<h3>Nombres y convenciones</h3>
+<ul>
+<li>Los componentes se escriben en <strong>PascalCase</strong>: <code>Producto</code>, <code>Catalogo</code>.</li>
+<li>Los archivos siguen el mismo nombre que el componente: <code>Producto.jsx</code>.</li>
+<li>Las props se nombran en <strong>camelCase</strong>: <code>nombre</code>, <code>precio</code>, <code>estaEnStock</code>.</li>
+</ul>
+
+<h2>Props: los datos de entrada</h2>
+<p>Las <strong>props</strong> son los argumentos que un componente recibe. Se pasan como atributos y se leen como propiedades de un objeto:</p>
+<pre><code>function Producto({ nombre, precio }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;{nombre}&lt;/h3&gt;
+      &lt;p&gt;Precio: ${precio}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Uso:
+&lt;Producto nombre="Teclado mecánico" precio={49.99} /&gt;
+&lt;Producto nombre="Mouse inalámbrico" precio={24.99} /&gt;
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Las props son <strong>solo de lectura</strong>. Un componente nunca debe modificar sus propias props: es el padre quien las envía. Si necesitas datos que cambien dentro del componente, eso es tarea del estado.
+</div>
+
+<h3>Valores por defecto en las props</h3>
+<p>Para que un componente funcione aunque falte una prop, usa <strong>valores por defecto</strong> en la desestructuración. El componente no se rompe si el padre olvida enviarla:</p>
+<pre><code>function Producto({ nombre = "Producto genérico", precio = 0 }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;{nombre}&lt;/h3&gt;
+      &lt;p&gt;Precio: ${precio}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h3>Los children</h3>
+<p>Además de atributos, todo componente puede recibir contenido interno a través de la prop especial <code>children</code>. Es la forma de componer "cajas" reutilizables:</p>
+<pre><code>function Tarjeta({ titulo, children }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;{titulo}&lt;/h3&gt;
+      &lt;div&gt;{children}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+&lt;Tarjeta titulo="Promoción"&gt;
+  &lt;p&gt;Cualquier contenido que pongas aquí&lt;/p&gt;
+&lt;/Tarjeta&gt;
+</code></pre>
+
+<h2>El componente raíz App</h2>
+<p>Toda app tiene un componente raíz (normalmente <code>App</code>) que agrupa al resto. Es la composición: <strong>componentes dentro de componentes</strong>.</p>
+<pre><code>function App() {
+  return (
+    &lt;main&gt;
+      &lt;h2&gt;Catálogo de productos&lt;/h2&gt;
+      &lt;Producto nombre="Teclado mecánico" precio={49.99} /&gt;
+      &lt;Producto nombre="Mouse inalámbrico" precio={24.99} /&gt;
+      &lt;Producto nombre="Monitor 27 pulgadas" precio={189} /&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;
+</code></pre>
+<p>El flujo de datos va siempre de <strong>arriba hacia abajo</strong>: el padre decide qué props le da a cada hijo. Los hijos nunca conocen la estructura completa, solo sus props.</p>
+
+<h2>Composición de componentes</h2>
+<p>Puedes armar componentes a partir de otros. Un catálogo es una lista de tarjetas:</p>
+<pre><code>function Catalogo({ productos }) {
+  return (
+    &lt;div className="catalogo"&gt;
+      {productos.map((p) =&gt; (
+        &lt;Producto key={p.id} nombre={p.nombre} precio={p.precio} /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>El componente <code>Catalogo</code> recibe una lista y genera un <code>Producto</code> por cada elemento. Así separas datos de presentación.</p>
+
+<h3>¿Cuándo extraer un componente?</h3>
+<ul>
+<li>Cuando el bloque se repite más de dos veces.</li>
+<li>Cuando el componente crece y se vuelve difícil de leer.</li>
+<li>Cuando necesitas reutilizarlo en otra página o en un test.</li>
+</ul>
+
+<h2>Key y por qué importa</h2>
+<p>Cuando renderizas listas con <code>map</code>, cada elemento necesita una prop <code>key</code> única y estable. React la usa para saber qué elemento cambió, se agregó o se eliminó. Sin ella verás un warning y el rendimiento de las actualizaciones se degrada:</p>
+<pre><code>{productos.map((p) =&gt; (
+  &lt;Producto key={p.id} nombre={p.nombre} precio={p.precio} /&gt;
+))}
+</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Usa como <code>key</code> un id real de base de datos o el índice del array solo cuando la lista es estática. Nunca uses índices que cambian de posición mientras reordenas: React confundiría los elementos.
+</div>
+
+<h2>Primera mención del estado</h2>
+<p>El <strong>estado</strong> es la memoria del componente: datos que pueden cambiar con el tiempo (una cantidad, un tema, un formulario). Cuando el estado cambia, React vuelve a renderizar el componente automáticamente. La regla de oro:</p>
+<ul>
+<li>Nunca cambies estado a mano: <code>contador = 5</code> no re-renderiza nada.</li>
+<li>Siempre usa el <strong>setter</strong> que veremos en la próxima lección (<code>useState</code>).</li>
+</ul>
+
+<h3>Cuándo un dato es prop y cuándo es estado</h3>
+<table>
+<thead>
+<tr><th>Dato</th><th>Tipo</th><th>Motivo</th></tr>
+</thead>
+<tbody>
+<tr><td>Lista de productos desde la API</td><td>Props</td><td>La trae el padre, el hijo solo la muestra</td></tr>
+<tr><td>Cantidad seleccionada del producto</td><td>Estado</td><td>Cambia con los clics del usuario</td></tr>
+<tr><td>Nombre del usuario logueado</td><td>Props</td><td>Llega de un contexto o del padre</td></tr>
+<tr><td>Si el carrito está abierto o cerrado</td><td>Estado</td><td>Es una decisión local de la UI</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: catálogo con estrellas</h2>
+<p>Armamos un catálogo real con composición y props, incluyendo un rating que recibe como prop para que cada tarjeta se vea distinta:</p>
+<pre><code>function Estrellas({ puntuacion }) {
+  return &lt;span&gt;{puntuacion} de 5&lt;/span&gt;;
+}
+
+function Producto({ nombre, precio, puntuacion }) {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;{nombre}&lt;/h3&gt;
+      &lt;p&gt;Precio: ${precio}&lt;/p&gt;
+      &lt;Estrellas puntuacion={puntuacion} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+const productos = [
+  { id: 1, nombre: "Teclado mecánico", precio: 49.99, puntuacion: 4 },
+  { id: 2, nombre: "Mouse inalámbrico", precio: 24.99, puntuacion: 3 },
+  { id: 3, nombre: "Monitor 27 pulgadas", precio: 189, puntuacion: 5 },
+];
+
+function App() {
+  return (
+    &lt;main&gt;
+      &lt;h2&gt;Catálogo de productos&lt;/h2&gt;
+      {productos.map((p) =&gt; (
+        &lt;Producto key={p.id} nombre={p.nombre} precio={p.precio} puntuacion={p.puntuacion} /&gt;
+      ))}
+    &lt;/main&gt;
+  );
+}
+
+export default App;
+</code></pre>
+<p>Cada tarjeta recibe datos distintos por props y las dibuja. Si mañana el rating llegara desde el servidor, solo cambia la fuente de datos: los componentes no se tocan.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: <strong>mutar las props</strong>. Escribir <code>precio = 19.99</code> o <code>props.precio++</code> dentro de <code>Producto</code> no solo no funciona (React no re-renderiza), sino que rompe la regla de que los datos fluyan en una sola dirección. Si necesitas un precio editable, duplícalo en estado local con <code>useState</code> en el componente que debe poder cambiarlo, y deja las props intactas.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En producción los datos casi nunca se escriben a mano dentro del componente: llegan de una API o de un estado global. Los componentes de presentación reciben props y solo pintan; los componentes "contenedores" obtienen datos y se los pasan. En equipos reales esta separación (a veces llamada <em>presentational / container</em>) se mantiene para que cada pieza sea testeable y el diseño se reutilice sin acoplarse a la lógica. Antes de crear un componente, pregunta: <strong>¿tiene una responsabilidad única y recibe todo por props?</strong> Si la respuesta es sí, vas por buen camino.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear el componente <code>Producto</code> que reciba <code>nombre</code> y <code>precio</code> por props y los muestre en una tarjeta.</li>
+<li>Crear un componente <code>Catalogo</code> que reciba un array de productos y renderice uno por cada elemento usando <code>map</code>.</li>
+<li>Agregar la prop <code>key</code> única en cada producto usando su <code>id</code>.</li>
+<li>Componer <code>App</code> con <code>&lt;Catalogo /&gt;</code> y un título.</li>
+<li>Intentar asignar <code>precio</code> directamente dentro de <code>Producto</code> y observar en consola qué error o warning aparece.</li>
+<li>Agregar un componente <code>Estrellas</code> que reciba <code>puntuacion</code> y renderice las estrellas con <code>repeat</code>.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

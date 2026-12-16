@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tidy data y reshape - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Tidy data y reshape</h1>
+<p class="lead">Una misma información se puede presentar de muchas formas: una planilla puede tener una columna por mes, o una fila por cada mes. Para el análisis, la forma importa. Esta lección te enseña el principio de tidy data y las dos herramientas de pandas (instalado con <code>pip install pandas</code>) para pasar de ancho a largo y viceversa: <code>melt</code> y <code>pivot</code>.</p>
+
+<blockquote>
+Los datos ordenados (tidy) siguen una regla simple: cada fila es una observación, cada columna es una variable y cada celda es un valor. Cuando la tabla respeta esa regla, el análisis se vuelve predecible y las herramientas funcionan solas.
+</blockquote>
+
+<h2>El principio de tidy data</h2>
+<p>La mayoría de las tablas que recibís están en formato <strong>ancho</strong> (wide): una columna por cada periodo o categoría. Es cómodo de leer a simple vista, pero incómodo para pandas: groupby, resample y los gráficos esperan una fila por observación, es decir, formato <strong>largo</strong> (long).</p>
+<pre><code># Formato ancho: una columna por mes
+ancho = pd.DataFrame({
+    "region": ["Norte", "Sur"],
+    "enero": [100, 200],
+    "febrero": [120, 180],
+    "marzo": [110, 210],
+})
+
+# Formato largo: una fila por región-mes
+largo = pd.DataFrame({
+    "region": ["Norte", "Norte", "Norte", "Sur", "Sur", "Sur"],
+    "mes": ["enero", "febrero", "marzo", "enero", "febrero", "marzo"],
+    "monto": [100, 120, 110, 200, 180, 210],
+})</code></pre>
+<table>
+<thead>
+<tr><th>Formato</th><th>Cuándo conviene</th><th>Cuándo molesta</th></tr>
+</thead>
+<tbody>
+<tr><td>Ancho (wide)</td><td>leer en Excel, reportes de una ojeada</td><td>groupby, gráficos, resample</td></tr>
+<tr><td>Largo (long)</td><td>análisis, pandas, gráficos, modelos</td><td>leer muchas filas a simple vista</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: si vas a agrupar o graficar por una categoría que hoy es el nombre de una columna, necesitás formato largo. La herramienta para pasar de ancho a largo es <code>melt</code>.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: cuando una categoría vive en el nombre de una columna, el código termina con líneas repetidas como <code>df["enero"] + df["febrero"] + df["marzo"]</code> o <code>df[df["mes_2026_01"] &gt; 0]</code>. Ese código se rompe en cuanto llega una columna nueva (abril, otro año) y no se puede agrupar ni graficar con las herramientas normales. La corrección es una sola palabra: <code>melt</code>. Convertí la categoría de columna a valor, y toda esa lógica duplicada se vuelve un <code>groupby</code> de dos líneas.
+</div>
+
+<h3>La prueba de que tu tabla no es tidy</h3>
+<p>Detectar una tabla no tidy es más fácil de lo que parece: basta con hacer dos preguntas a los nombres de las columnas. Si respondés sí a cualquiera, la tabla necesita un reshape:</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Ejemplo de columna</th><th>Solución</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Un nombre contiene una categoría?</td><td><code>enero</code>, <code>2026</code>, <code>online</code></td><td><code>melt</code> hacia largo</td></tr>
+<tr><td>¿Un nombre contiene una unidad?</td><td><code>monto_usd</code>, <code>peso_kg</code></td><td>Separar en dos columnas</td></tr>
+<tr><td>¿Dos columnas hablan de lo mismo?</td><td><code>precio_sin_iva</code>, <code>precio_con_iva</code></td><td>melt + columna "tipo"</td></tr>
+<tr><td>¿Cada fila repite una observación?</td><td>Mismo cliente en varias filas</td><td>Revisar la granularidad</td></tr>
+</tbody>
+</table>
+<p>Si los nombres de tus columnas esconden información, esa información es invisible para <code>groupby</code> y para los gráficos. Pasarla a una columna es el primer paso de todo análisis serio.</p>
+
+<h2>melt: de ancho a largo</h2>
+<p><code>melt</code> "derrite" las columnas en filas: las columnas indicadas en <code>id_vars</code> se mantienen como identidad de cada fila, y el resto de columnas pasan a ser dos columnas: una con el nombre de la variable y otra con el valor.</p>
+<pre><code>largo = ancho.melt(
+    id_vars="region",
+    var_name="mes",
+    value_name="monto",
+)
+print(largo)
+#   region      mes  monto
+# 0  Norte    enero    100
+# 1   Sur    enero    200
+# 2  Norte  febrero    120
+# 3   Sur  febrero    180
+# 4  Norte    marzo    110
+# 5   Sur    marzo    210</code></pre>
+<p>Ahora cada fila es una observación única (región y mes) y <code>groupby</code> funciona directo:</p>
+<pre><code>print(largo.groupby("region")["monto"].sum())
+# Norte    330
+# Sur      590</code></pre>
+<p>El nombre de las columnas resultantes es tu decisión: <code>var_name</code> y <code>value_name</code> deberían usar palabras de negocio claras (mes, monto, producto, cantidad), no "variable" y "valor".</p>
+
+<h2>pivot: de largo a ancho</h2>
+<p>El camino inverso es <code>pivot</code>: una columna de valores se convierte en varias columnas, una por cada categoría. Se usa cuando te pasan datos largos y querés una tabla de resumen legible:</p>
+<pre><code>ancho_otra_vez = largo.pivot(
+    index="region",
+    columns="mes",
+    values="monto",
+)
+print(ancho_otra_vez)
+# mes    enero  febrero  marzo
+# region
+# Norte    100      120    110
+# Sur      200      180    210</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+<code>pivot</code> falla si hay filas duplicadas para la misma combinación de índice y columna: no sabría qué valor elegir. Si tenés varias observaciones por combinación, usá <code>pivot_table</code> con <code>aggfunc</code> (por ejemplo <code>aggfunc="sum"</code>) para que agregue en lugar de fallar.
+</div>
+
+<h2>pivot_table: pivot con agregación</h2>
+<p>Cuando una combinación de fila-columna tiene varios valores, <code>pivot_table</code> los resume con una función. Es el caso más común en datos reales:</p>
+<pre><code>ventas = pd.DataFrame({
+    "region": ["Norte", "Norte", "Sur", "Sur"],
+    "mes": ["enero", "enero", "enero", "enero"],
+    "monto": [50, 70, 120, 40],
+})
+
+tabla = ventas.pivot_table(
+    index="region",
+    columns="mes",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0,
+)
+print(tabla)
+# mes    enero
+# region
+# Norte    120
+# Sur      160</code></pre>
+<p>La diferencia con <code>pivot</code> es sutil pero decisiva: <code>pivot</code> exige una única observación por celda, <code>pivot_table</code> acepta muchas y las resume. En datos reales casi siempre hay repetidos, así que <code>pivot_table</code> gana.</p>
+
+<h2>stack y unstack</h2>
+<p><code>stack</code> y <code>unstack</code> mueven un nivel del índice entre filas y columnas. Son la versión a bajo nivel de melt y pivot, y aparecen cuando trabajás con índices múltiples (más de una columna en el índice):</p>
+<pre><code>agrupado = ventas.groupby(["region", "mes"])["monto"].sum()
+print(agrupado)
+# region  mes
+# Norte   enero    120
+# Sur     enero    160
+# dtype: int64
+
+print(agrupado.unstack())
+# mes    enero
+# region
+# Norte    120
+# Sur      160
+
+print(agrupado.unstack().stack())   # vuelve al formato largo</code></pre>
+<table>
+<thead>
+<tr><th>Función</th><th>Dirección</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>melt</code></td><td>ancho → largo</td><td>preparar datos para groupby o gráficos</td></tr>
+<tr><td><code>pivot</code></td><td>largo → ancho</td><td>armar tablas legibles de resumen</td></tr>
+<tr><td><code>pivot_table</code></td><td>largo → ancho</td><td>pivot con agregación de valores repetidos</td></tr>
+<tr><td><code>stack / unstack</code></td><td>entre índice y columnas</td><td>ajustar el formato de un resultado de groupby</td></tr>
+</tbody>
+</table>
+
+<h3>Cuándo aparecen los índices múltiples</h3>
+<p>Casi nunca los creás a mano: aparecen solos como resultado de un <code>groupby</code> con dos columnas o de un <code>pivot_table</code>. Cuando imprimís el resultado y ves dos líneas de encabezado, estás frente a un índice múltiple. La mayoría de las veces no necesitás tocarlo: el dato está bien. Solo lo ajustás con <code>unstack()</code> cuando querés una tabla más ancha para leer o exportar.</p>
+<pre><code># agrupar por dos columnas crea un índice múltiple automáticamente
+completo = ventas.groupby(["region", "mes"])["monto"].sum()
+print(completo.to_frame().reset_index())   # vuelve a una tabla plana normal</code></pre>
+
+<h2>Ejemplo completo: del ancho al largo y de vuelta</h2>
+<p>Flujo típico: te llega una tabla ancha de ventas por mes, la pasás a largo para analizar, y al final entregás un resumen ancho para que el negocio lo lea.</p>
+<pre><code>import pandas as pd
+
+ancho = pd.read_csv("datos/ventas_por_mes.csv")  # region, enero, febrero, marzo
+print(ancho.shape)
+
+# 1) a largo para el análisis
+largo = ancho.melt(id_vars="region", var_name="mes", value_name="monto")
+
+# 2) métricas con groupby sobre el formato largo
+resumen = largo.groupby("region")["monto"].agg(["sum", "mean", "max"])
+print(resumen)
+
+# 3) de vuelta a ancho para el reporte
+reporte = largo.pivot_table(
+    index="region",
+    columns="mes",
+    values="monto",
+    aggfunc="sum",
+    fill_value=0,
+)
+print(reporte)
+
+reporte.to_csv("datos/reporte_ancho.csv", index=True)</code></pre>
+<p>El ciclo completo de la lección está ahí: la tabla ancha se "derrite" a largo para analizar, el análisis corre con groupby, y el resultado se devuelve a ancho para que un humano lo lea. La forma correcta de cada etapa depende de quién consume esa tabla.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se pregunta para qué se va a usar</strong>: "¿esta tabla la vas a leer vos en Excel o la va a procesar un modelo?" define si entregás ancho o largo. No hay formato bueno en absoluto: depende del consumidor.</li>
+<li><strong>El formato largo se vuelve el estándar interno</strong>: en la mayoría de los equipos, los datos procesados se guardan en formato largo (una fila por observación), porque es el que soporta todas las herramientas.</li>
+<li><strong>melt y pivot se usan en cada integración</strong>: los datos de una API vienen en un formato, el dashboard necesita otro, el reporte ejecutivo otro. Reshape es la navaja suiza de esa conversión.</li>
+<li><strong>Los nombres de las columnas derivadas se documentan</strong>: al hacer melt, <code>var_name</code> y <code>value_name</code> se eligen con nombres de negocio claros (no "variable 1", "valor"), para que cualquiera entienda la tabla.</li>
+</ul>
+<p>El reshape parece mecánico, pero es una de las habilidades más pedidas: saber transformar datos entre formatos sin perder información es lo que separa a quien puede responder cualquier pregunta de quien se queda trabado con la forma en que llegaron los datos.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una tabla ancha con <code>producto</code> y una columna por trimestre (T1, T2, T3) con montos inventados.</li>
+<li>Transformala a largo con <code>melt</code> usando <code>var_name</code> y <code>value_name</code> claros.</li>
+<li>Calculá el total por producto con <code>groupby</code> sobre el formato largo.</li>
+<li>Volvé al formato ancho con <code>pivot</code> y después con <code>pivot_table</code>, verificando que den lo mismo.</li>
+<li>Duplicá intencionalmente una fila y comprobá que <code>pivot</code> falla mientras <code>pivot_table</code> con <code>aggfunc="sum"</code> funciona.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés reordenar tablas entre formatos ancho y largo, y sabés cuándo usar cada herramienta.</p>
+<p class="lesson-end">Siguiente lección: pipelines de limpieza reutilizables.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

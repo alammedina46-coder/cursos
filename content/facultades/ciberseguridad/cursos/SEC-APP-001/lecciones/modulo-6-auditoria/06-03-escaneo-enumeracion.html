@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escaneo y enumeración - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>Escaneo y enumeración</h1>
+<p class="lead">Con el inventario de hosts en la mano, la siguiente fase convierte direcciones en servicios y servicios en superficies de ataque. El escaneo con nmap te dice qué puertos están abiertos y qué versión corre; la enumeración HTTP te dice qué rutas existen y con qué tecnología; y juntas responden la pregunta del pentest: "¿dónde vale la pena probar algo?".</p>
+
+<blockquote>
+Escaneo y enumeración no son sinónimos. El escaneo pregunta "qué hay abierto"; la enumeración pregunta "qué es y qué puedo tocar". Escanear todo el puerto 443 no sirve de nada si no enumerás después si hay un panel, una API o un login detrás.
+</blockquote>
+
+<h2>Nmap: tipos de escaneo y scripts</h2>
+<p><strong>nmap</strong> es el estándar para descubrir hosts y puertos. Los modos más usados en pentest: el <code>-sV</code> detecta versión de servicio, el <code>-sC</code> corre los scripts por defecto de seguridad, el <code>-p</code> fija el rango de puertos (los top 1000 son la opción por defecto; los puertos altos y el UDP se quedan afuera), y <code>-sS</code> hace el SYN scan que necesita privilegios. En un engagement se escanea dirigido, no el mundo entero:</p>
+<pre><code># Escaneo de versión + scripts sobre los puertos web
+nmap -sV -sC -p 80,443,8080,8443 192.0.2.10
+
+# Escaneo amplio pero sin tocar nada fuera de alcance
+nmap -sV --top-ports 1000 192.0.2.10
+
+# Descubrimiento de hosts de un rango acordado
+nmap -sn 192.0.2.0/24
+
+# Script NSE específico: enumeración HTTP
+nmap --script=http-headers,http-title -p 80 192.0.2.10</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+nmap por defecto escanea los top 1000 puertos TCP, pero los servicios críticos suelen vivir en puertos altos o en UDP (DNS, SNMP, NTP). Un pentest que solo corre el escaneo por defecto reporta "sin puertos extraños" y se pierde la mitad de la superficie. Definí los puertos según el alcance y el servicio que estás auditando.
+</div>
+
+<h3>Lo que nmap no te dice</h3>
+<p>nmap dice que hay un servicio TCP corriendo; no dice que detrás hay un balanceador, un WAF o una app vulnerable. El banner de "Apache/2.4.49" se puede camuflar o actualizar, y la versión real se confirma con enumeración HTTP. Por eso los hallazgos de nmap son pistas, no conclusiones: nunca reportes una vulnerabilidad "por versión de banner" sin validar la respuesta real de la app.</p>
+
+<h2>Fuzzing de rutas con gobuster y ffuf</h2>
+<p>La enumeración HTTP descubre rutas que no están linkeadas: <code>/admin</code>, <code>/backup.zip</code>, <code>/api/v2</code>, archivos de configuración viejos. <strong>gobuster</strong> es directo y rápido para directorios; <strong>ffuf</strong> es más flexible (también hace fuzzing de parámetros y de subdominios) y se integra bien en pipelines. Ambos usan diccionarios de wordlists y marcan respuestas útiles:</p>
+<pre><code># Directorios (gobuster)
+gobuster dir -u http://192.0.2.10 -w /usr/share/wordlists/dirb/common.txt
+
+# Directorios (ffuf, formato equivalente)
+ffuf -u http://192.0.2.10/FUZZ -w /usr/share/wordlists/dirb/common.txt
+
+# Fuzzing de un parámetro de la app
+ffuf -u "http://127.0.0.1/DVWA/function.php?FUZZ=1" \
+  -w /usr/share/wordlists/rockyou.txt -fs 1234
+
+# Fuzzing de subdominios contra el servidor DNS del alcance
+ffuf -u http://dev.local -H "Host: FUZZ.dev.local" -w /usr/share/wordlists/subdomains.txt</code></pre>
+<p>Las respuestas se filtran por tamaño y código HTTP: un 404 típico tiene un tamaño fijo, y todo lo que no coincida es un candidato. Los códigos 200, 301, 302 y 401 se revisan siempre; los 403 a veces esconden contenido real detrás de una regla mal escrita.</p>
+
+<h3>Enumeración HTTP: headers y tecnología</h3>
+<p>Cada respuesta HTTP revela el stack: <code>Server</code>, <code>X-Powered-By</code>, <code>Set-Cookie</code> (con sus flags de seguridad), <code>X-Frame-Options</code>, <code>Strict-Transport-Security</code>. Con esos datos armás el perfil tecnológico y elegís qué probar. <strong>Wappalyzer</strong> (extensión de navegador o por su API) hace el fingerprint automático de frameworks, CDN y CMS; también se hace a mano con <code>curl -I</code> y leyendo el HTML.</p>
+<table>
+<thead>
+<tr><th>Header</th><th>Qué revela</th><th>Qué preguntar</th></tr>
+</thead>
+<tbody>
+<tr><td>Server</td><td>Servidor y versión</td><td>¿Está parcheado el CVE de esa versión?</td></tr>
+<tr><td>X-Powered-By</td><td>Lenguaje/framework</td><td>¿Qué librerías y versiones usa?</td></tr>
+<tr><td>Set-Cookie</td><td>Flags y nombre de sesión</td><td>¿HttpOnly, Secure, SameSite?</td></tr>
+<tr><td>X-Frame-Options / CSP</td><td>Controles de cliente</td><td>¿Hay clickjacking o XSS sin mitigar?</td></tr>
+<tr><td>Content-Type</td><td>Tipo de respuesta</td><td>¿Puede reflejar input del usuario?</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo priorizar el objetivo del escaneo</h2>
+<p>No todo puerto abierto es un hallazgo y no toda ruta descubierta vale la pena. La enumeración se prioriza con una regla simple: el valor se mide por lo que el servicio <em>permite hacer sin autenticación</em>. Un panel admin en <code>/admin</code> con login vale más que un <code>/favicon.ico</code>; una API con una ruta que devuelve datos sin token vale más que ambas. Esa priorización se vuelve la cola de trabajo de la fase de explotación.</p>
+<table>
+<thead>
+<tr><th>Hallazgo de enumeración</th><th>Prioridad</th><th>Razón</th></tr>
+</thead>
+<tbody>
+<tr><td>Puerto 22 SSH con root login</td><td>Alta</td><td>Acceso directo si hay credencial</td></tr>
+<tr><td>/api/v1/users sin auth</td><td>Alta</td><td>Fuga de datos inmediata</td></tr>
+<tr><td>Panel admin con login simple</td><td>Media</td><td>Candidato a fuerza bruta o default</td></tr>
+<tr><td>/backup.zip accesible</td><td>Media</td><td>Código o configuraciones filtradas</td></tr>
+<tr><td>robots.txt con rutas sensibles</td><td>Media</td><td>Mapa que da el propio sitio</td></tr>
+</tbody>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: reportar como hallazgo "el servidor expone la versión Apache 2.4.49" solo por el banner de nmap, sin comprobar si el CVE aplica. Resultado: hallazgos falsos positivos que arruinan tu credibilidad cuando el equipo de desarrollo los rechaza con un escaneo propio. La corrección: todo hallazgo de banner se valida con la respuesta real de la app (enumeración HTTP) y, si aplica, se confirma con una prueba manual antes de reportar.
+</div>
+
+<h3>El orden de trabajo de la enumeración</h3>
+<p>La enumeración tiene un orden que evita repetir trabajo: primero el fingerprint HTTP de los puertos web (qué stack corre), después las rutas (dónde está la superficie) y recién al final el fuzzing de parámetros y subdominios (qué se puede tocar). Saltarse el fingerprint y empezar por gobuster significa fuzzear a ciegas sin saber qué stack estás buscando. Además, cada hallazgo de rutas se verifica a mano con un curl antes de registrarlo, porque los diccionarios marcan candidatos, no realidades.</p>
+
+<h2>Ejemplo completo: de una IP a una lista de objetivos</h2>
+<p>El flujo completo de escaneo y enumeración contra el objetivo de documentación 192.0.2.10, con la DVWA local como app de prueba. Cada comando alimenta la siguiente decisión:</p>
+<pre><code># 1. Descubrimiento de servicios
+nmap -sV -p 80,443,8080 192.0.2.10
+
+# 2. Resultado: puerto 80 abierto, Apache/2.4.49
+
+# 3. Fingerprint de la app (enumeración HTTP)
+curl -sI http://192.0.2.10
+curl -s http://192.0.2.10/robots.txt
+
+# 4. Inventario de rutas con gobuster
+gobuster dir -u http://192.0.2.10 \
+  -w /usr/share/wordlists/dirb/common.txt \
+  -x php,html,txt
+
+# 5. Confirmación con Wappalyzer / lectura del HTML
+#    --> PHP + MySQL, login.php presente
+
+# 6. Priorización: /login.php y /phpMyAdmin son la cola
+#    de trabajo de la fase de explotación
+
+# 7. En laboratorio local (dentro de alcance propio)
+curl -sI http://127.0.0.1/DVWA/login.php
+ffuf -u "http://127.0.0.1/DVWA/login.php?FUZZ=1" \
+  -w /usr/share/wordlists/dirb/common.txt -fs 1550</code></pre>
+<p>El resultado de la fase no es "abrí nmap": es una lista priorizada de objetivos con su stack y su ruta de ataque probable, lista para las pruebas manuales de la WSTG.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Escaneo dirigido por alcance</strong>: se escanea lo que está en el contrato. Si el cliente incluye solo IPs, se escanean esas IPs; si incluye dominios, primero se resuelven y se escanea la resolución.</li>
+<li><strong>Mitigación de ruido</strong>: en infraestructuras vigiladas, los escaneos amplios se programan en ventanas y se informan a los equipos de respuesta para que no disparen incidentes falsos.</li>
+<li><strong>Filtrado inteligente de ffuf/gobuster</strong>: se usa el tamaño del 404 como filtro (<code>-fs</code> en ffuf) y se revisan a mano los candidatos, porque los diccionarios generan mucho ruido.</li>
+<li><strong>Cruzamiento con las fases anteriores</strong>: los subdominios del OSINT se enumeran con el mismo fuzzing; un subdominio olvidado suele tener la app más vieja y menos parcheada.</li>
+<li><strong>Reporte con contexto</strong>: los puertos abiertos se reportan con el servicio y el porqué (por ejemplo "SSH expuesto a internet, recomendado restringir por firewall"), no como una lista cruda.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Corré <code>nmap -sV -p 80,8080 127.0.0.1</code> contra tu laboratorio local y anotá qué servicios levantan.</li>
+<li>Enumerá <code>http://127.0.0.1/DVWA</code> con <code>curl -sI</code> y listá en una tabla los headers que revelan tecnología.</li>
+<li>Usá gobuster o ffuf contra la DVWA local con la wordlist <code>dirb/common.txt</code> y anotá tres rutas encontradas con su código de estado.</li>
+<li>Filtrá el ruido: detectá cuál es el tamaño de respuesta del 404 de la DVWA y repetí la búsqueda descartándolo.</li>
+<li>Priorizá los hallazgos: ordená tus rutas descubiertas de mayor a menor valor como objetivo de explotación y justificá cada orden en una línea.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés convertir un puerto abierto en una cola priorizada de ataques posibles, que es la salida profesional de esta fase.</p>
+<p class="lesson-end">Siguiente lección: pruebas manuales de la WSTG, donde la cola priorizada se ejecuta caso por caso.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

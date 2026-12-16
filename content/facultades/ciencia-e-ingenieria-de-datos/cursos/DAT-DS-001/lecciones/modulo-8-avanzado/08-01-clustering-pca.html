@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clustering y reducción de dimensionalidad - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 8 · Técnicas avanzadas</span>
+</header>
+<main class="lesson-content">
+<h1>Clustering y reducción de dimensionalidad</h1>
+<p class="lead">Hasta acá todo fue aprendizaje supervisado: los datos traían respuesta. Ahora llegan los datos sin etiqueta, y la pregunta cambia de "¿qué va a pasar?" a "¿qué hay acá dentro?". Clustering agrupa clientes sin que nadie le diga los grupos; PCA comprime cientos de columnas en unas pocas para ver y entender el dataset.</p>
+
+<blockquote>
+El aprendizaje no supervisado es el explorador de datos: nadie le dice la respuesta correcta, pero encontrá estructura. Segmentar clientes, detectar anomalías y comprimir datos para visualizarlos son sus usos más frecuentes en el trabajo real.
+</blockquote>
+
+<h2>El aprendizaje no supervisado</h2>
+<p>En lo supervisado, cada ejemplo tenía su target y el modelo aprendía a mapear. En lo no supervisado no hay target: el modelo busca patrones dentro de los datos mismos. Los dos usos grandes son el <strong>clustering</strong> (agrupar ejemplos parecidos) y la <strong>reducción de dimensionalidad</strong> (resumir muchas columnas en pocas). No hay una métrica "correcta" que valide el resultado: la validación es humana, mirando si los grupos tienen sentido para el negocio.</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Técnica</th><th>Ejemplo laboral</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Qué grupos hay?</td><td>Clustering (KMeans)</td><td>Segmentar clientes para campañas</td></tr>
+<tr><td>¿Qué columnas resumo?</td><td>PCA</td><td>Comprimir 50 métricas a 2 para graficar</td></tr>
+<tr><td>¿Qué es raro?</td><td>Detección de anomalías</td><td>Marcar operaciones atípicas</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué no hay una nota correcta</h3>
+<p>En lo supervisado medías con exactitud, F1 o R2. En lo no supervisado no existe una respuesta única contra la cual comparar: el "éxito" es que los grupos sean <strong>accionables</strong>. Un KMeans que separa 4 segmentos que marketing puede atacar con 4 mensajes distintos es un éxito, aunque la inercia no sea mínima; otro que arma 40 micro-grupos ininterpretables es un fracaso técnico aunque matemáticamente sea "mejor". Por eso el no supervisado siempre se cierra con una conversación de negocio.</p>
+
+<h2>KMeans: agrupar por cercanía</h2>
+<p>KMeans divide los datos en <code>k</code> grupos. Empieza con k centros al azar, asigna cada punto al centro más cercano, recalcula los centros como el promedio de sus puntos, y repite hasta que los centros dejan de moverse. El resultado son grupos donde lo parecido quedó junto. El código es tan simple que el desafío real es elegir k.</p>
+<pre><code>from sklearn.cluster import KMeans
+from sklearn.datasets import make_blobs
+
+X, _ = make_blobs(n_samples=300, centers=3, random_state=42)
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+etiquetas = kmeans.fit_predict(X)
+print("Centros de cada grupo:", kmeans.cluster_centers_)
+print("Etiquetas asignadas:", etiquetas[:10])</code></pre>
+<p><code>fit_predict</code> entrena y asigna a la vez. La variable clave es <code>k</code>, la cantidad de grupos, que KMeans no te dice: la elegís vos, con criterio de negocio y con el método del codo.</p>
+
+<h3>De dónde salen los centros</h3>
+<p>KMeans empieza con k centros en posiciones al azar y va refinando: cada punto se asigna al centro más cercano, cada centro se mueve al promedio de sus puntos, y se repite. El resultado puede depender del punto de partida: por eso se corre varias veces con inicializaciones distintas (<code>n_init=10</code>) y se conserva la que quedó con mejor inercia. Fijate que "aprender" acá no es ajustar una fórmula: es un algoritmo de tanteo que converge a un buen reparto local.</p>
+
+<h2>Elegir k: inercia y método del codo</h2>
+<p>La <strong>inercia</strong> es la suma de distancias de cada punto a su centro: mide qué tan "apretados" quedaron los grupos. Al aumentar k, la inercia baja siempre (más grupos, puntos más cerca de su centro), pero hay un punto donde bajar más ya no aporta. Ese quiebre, con forma de codo, indica un k razonable.</p>
+<pre><code>import matplotlib.pyplot as plt
+
+inercia = []
+for k in range(1, 8):
+    modelo = KMeans(n_clusters=k, n_init=10, random_state=42)
+    modelo.fit(X)
+    inercia.append(modelo.inertia_)
+
+plt.plot(range(1, 8), inercia, marker="o")
+plt.xlabel("k")
+plt.ylabel("Inercia")
+plt.title("Método del codo")
+plt.show()</code></pre>
+<p>El codo es una guía, no una ley: muchas veces no hay un quiebre claro. En el trabajo real se combina con la pregunta de negocio ("¿queremos 3 segmentos comerciales?"), porque un k con más inercia pero más accionable gana siempre.</p>
+
+<h3>El codo no siempre existe</h3>
+<p>Cuando los datos no tienen grupos naturales (una nube uniforme de puntos), la curva de inercia baja suave, sin quiebre: ahí el codo no existe y KMeans igual va a inventar k grupos porque eso es lo que hace. Esa es una señal importante: quizás no haya segmentos reales en esos datos, o KMeans no sea la herramienta. En el trabajo real, si el codo es ambiguo, se decide por tamaño práctico de segmento (¿cuántos clientes por grupo para que la campaña valga la pena?) en vez de forzar la curva.</p>
+
+<h2>PCA: reducir dimensiones</h2>
+<p>Con cientos de columnas, los datos no se pueden ver ni entender. <strong>PCA</strong> (Análisis de Componentes Principales) encuentra direcciones de máxima varianza en los datos y proyecta todo sobre las primeras. Esos ejes nuevos se llaman <strong>componentes</strong> y son combinaciones lineales de las columnas originales. El primer componente captura la mayor varianza, el segundo la siguiente, y así.</p>
+<pre><code>from sklearn.decomposition import PCA
+
+pca = PCA(n_components=2)
+X_reducido = pca.fit_transform(X)
+print("Forma original:", X.shape)
+print("Forma reducida:", X_reducido.shape)
+print("Varianza explicada por cada componente:", pca.explained_variance_ratio_)</code></pre>
+<p>Fijate que el patrón vuelve a ser <code>fit</code> y <code>transform</code>: PCA aprende los ejes con <code>fit</code> (sobre datos de entrenamiento) y después proyecta. Como los componentes dependen de la escala, se hace PCA casi siempre después de <code>StandardScaler</code>.</p>
+
+<h3>Qué significa cada componente</h3>
+<p>Un componente no es una columna del dataset: es una mezcla ponderada de todas las columnas, elegida para concentrar la mayor variación posible. Si las columnas son métricas de consumo, el componente 1 puede estar "casi igual a 'gasto total' con mezclas de otras", y el componente 2 puede estar captando "lo que queda cuando quitás el gasto total" (la forma de comprar, no el volumen). Leer esa mezcla es parte del oficio: <code>pca.components_</code> te da los pesos exactos para interpretar cada eje.</p>
+
+<h2>Varianza explicada</h2>
+<p>La <code>explained_variance_ratio_</code> te dice cuánta información conserva cada componente. Si el componente 1 explica el 60% y el 2 el 25%, con dos componentes conservás el 85% de la información del dataset. La regla práctica: elegí la cantidad de componentes que conserve el 80-95% de la varianza, y mirá la curva acumulada para decidir.</p>
+<pre><code>import numpy as np
+
+pca_total = PCA().fit(X)
+varianza_acumulada = np.cumsum(pca_total.explained_variance_ratio_)
+print("Varianza acumulada por componente:", varianza_acumulada)
+print("Componentes para 95%:", np.argmax(varianza_acumulada >= 0.95) + 1)</code></pre>
+<p>Ojo con la interpretación: un componente es una combinación de muchas columnas, así que perdés el "nombre" de las features originales. PCA sirve para comprimir, visualizar y acelerar; no para explicar qué feature manda.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+PCA + escalado no opcional: si una columna va de 0 a 1000 y otra de 0 a 1, el primer componente de PCA se va a dedicar casi entero a la primera. Estandarizá siempre antes de aplicar PCA, o el resultado esconde la estructura real.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: hacer PCA sin estandarizar y concluir "los dos primeros componentes ya concentran el 95% de la información". Ese número casi siempre significa una sola cosa: una columna con escala enorme domina el análisis, no que el dataset sea realmente de baja dimensión. La corrección: estandarizar con StandardScaler antes de PCA, mirar la varianza explicada sobre los datos escalados y recién entonces juzgar cuántos componentes conviene conservar.
+</div>
+
+<h2>Uso conjunto: KMeans sobre PCA</h2>
+<p>La combinación clásica: PCA para bajar la dimensionalidad y KMeans para agrupar sobre el espacio reducido. Se usa para visualizar grupos en 2D (datos de alta dimensión que no se pueden graficar directo) y para acelerar el clustering, ya que trabajar con pocos componentes es mucho más rápido que con cientos.</p>
+<pre><code>import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+
+escalador = StandardScaler()
+X_escalado = escalador.fit_transform(X)
+
+X_pca = PCA(n_components=2).fit_transform(X_escalado)
+grupos = KMeans(n_clusters=3, n_init=10, random_state=42).fit_predict(X_pca)
+
+plt.scatter(X_pca[:, 0], X_pca[:, 1], c=grupos, cmap="viridis", alpha=0.7)
+plt.xlabel("Componente 1")
+plt.ylabel("Componente 2")
+plt.title("Clusters en el espacio de PCA")
+plt.show()</code></pre>
+<p>El gráfico final es el entregable: cada punto es un cliente, cada color un segmento, y el eje x e y son las dos direcciones de máxima varianza. Toda la exploración de alta dimensión se vuelve un mapa que cualquiera puede mirar.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un flujo completo no supervisado: datos de alta dimensión, estandarización, reducción a 2 componentes, agrupamiento y visualización en una sola pasada.</p>
+<pre><code>import matplotlib.pyplot as plt
+from sklearn.datasets import load_digits
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans
+
+digitos = load_digits()  # 1797 imágenes de 64 píxeles cada una
+X = StandardScaler().fit_transform(digitos.data)
+
+X_pca = PCA(n_components=2).fit_transform(X)
+grupos = KMeans(n_clusters=10, n_init=10, random_state=42).fit_predict(X_pca)
+
+print("Datos originales:", digitos.data.shape)
+print("Tras PCA:", X_pca.shape)
+print("Etiquetas de cluster:", grupos)
+
+plt.scatter(X_pca[:, 0], X_pca[:, 1], c=grupos, cmap="tab10", s=5, alpha=0.6)
+plt.title("Dígitos agrupados por KMeans sobre PCA")
+plt.show()</code></pre>
+<p>Los 64 píxeles de cada dígito bajan a 2 coordenadas, y KMeans los agrupa en 10 clusters. Al mirar el gráfico, los grupos deberían coincidir a grandes rasgos con los dígitos: ese es el momento en que el no supervisado "encuentra" estructura sin haber visto una sola etiqueta.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Segmentación de clientes</strong>: se estandarizan métricas de consumo, se corre KMeans con un k acordado con marketing, y cada grupo se describe para armar campañas distintas. El negocio valida los grupos: "que el segmento premium tenga sentido" vale más que la inercia mínima.</li>
+<li><strong>Visualización de alta dimensión</strong>: cuando llega un dataset de 200 columnas, el primer entregable del equipo suele ser un PCA a 2D con colores por segmento, para que todos vean el mismo mapa.</li>
+<li><strong>Reducción antes de entrenar</strong>: en datasets con miles de features, se usa PCA como paso previo al modelo para acelerar el entrenamiento, aceptando una pequeña pérdida de información a cambio de velocidad.</li>
+<li><strong>Anomalías como bonus</strong>: los puntos que quedan lejos de todo cluster se revisan aparte; suelen ser datos sucios o casos raros que merecen atención.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá datos con <code>make_blobs(n_samples=200, centers=3, random_state=42)</code>.</li>
+<li>Corré KMeans con k de 2 a 6 y mostrá la inercia de cada uno en una lista.</li>
+<li>Dibujá la curva de inercia y marcá dónde está el codo: ¿qué k elegirías?</li>
+<li>Aplicá <code>StandardScaler</code> y luego PCA a 2 componentes sobre <code>load_digits</code>; imprimí la varianza explicada acumulada.</li>
+<li>Graficá los dígitos en 2D coloreados por su etiqueta real y por el cluster de KMeans: ¿los grupos coinciden con los dígitos?</li>
+</ol>
+<p>Si completaste los 5 pasos, ya explorás datos sin etiquetas: agrupás, comprimís y visualizás como un explorador.</p>
+<p class="lesson-end">Siguiente lección: series temporales, donde el orden de los datos importa.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

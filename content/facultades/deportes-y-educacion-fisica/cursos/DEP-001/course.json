@@ -1,0 +1,144 @@
+{
+  "id": "DEP-001",
+  "slug": "dep-001",
+  "titulo": "Fundamentos de Actividad Física y Deportes",
+  "facultad": "DEP",
+  "departamento": "DEP-GEN",
+  "descripcion": "Introducción a la actividad física: beneficios del ejercicio, anatomía básica, calentamiento, tipos de entrenamiento, seguridad en el deporte y fundamentos de vida activa. Curso de nivel L0 para personas sin experiencia en deportes.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fundamentos de actividad física y deportes"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fundamentos de actividad física y deportes en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DEP-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Introducción a la actividad física",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Beneficios del ejercicio para la salud",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Tipos de actividad física y deportes",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Anatomía básica del movimiento",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Calentamiento y enfriamiento",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Seguridad y prevención de lesiones",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Tipos de entrenamiento",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Entrenamiento de fuerza",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Entrenamiento cardiovascular",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Entrenamiento de flexibilidad",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Entrenamiento funcional",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Entrenamiento de alta intensidad (HIIT)",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Vida activa y hábitos saludables",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Crear hábitos de ejercicio",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Nutrición básica para deportistas",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Descanso y recuperación",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Motivación y constancia en el deporte",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-001/config.js",
+  "rutaIndex": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#00b894"
+}

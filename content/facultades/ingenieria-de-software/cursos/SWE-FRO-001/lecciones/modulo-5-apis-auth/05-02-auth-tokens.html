@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autenticación con tokens y refresh - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 5 · Consumir APIs y autenticación</span>
+</header>
+<main class="lesson-content">
+  <h1>Autenticación con tokens y refresh</h1>
+  <p class="lead">El backend del curso hermano de este portal expone <code>POST /api/auth/login</code> y <code>POST /api/auth/registro</code>. En esta lección conectas tu frontend al flujo de autenticación real: guardas el token, lo envías en cada petición y entiendes qué pasa cuando expira.</p>
+
+  <blockquote>Un token JWT es una cadena firmada que el servidor emite cuando el usuario demuestra quién es. El frontend no debe interpretar su contenido ni confiar en él para saber si sigue siendo válido: la única verdad la tiene el backend cuando recibe la petición. Tu trabajo en el frontend es guardar ese token, enviarlo bien y reaccionar cuando el servidor diga que ya no vale.</blockquote>
+
+  <h2>Qué devuelve el backend del curso</h2>
+  <p>Este backend responde con el token en la clave <code>token</code> y los datos del usuario en <code>usuario</code>. Nada de <code>accessToken</code> ni <code>refreshToken</code>: copia siempre el contrato real de tu API, nunca lo asumas por lo que viste en un tutorial.</p>
+  <pre><code>// POST http://localhost:3000/api/auth/login
+{ "email": "ana@correo.com", "password": "secreta" }
+
+// Respuesta del backend:
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "usuario": { "id": 1, "nombre": "Ana", "email": "ana@correo.com" }
+}</code></pre>
+
+  <h3>Por qué la clave exacta importa</h3>
+  <p>Si lees <code>res.data.accessToken</code> cuando el backend responde <code>{ token, usuario }</code>, guardas <code>undefined</code> y ninguna petición autenticada va a funcionar. El primer paso de cualquier integración es leer la documentación del backend y apuntar las claves exactas de la respuesta.</p>
+
+  <h2>Flujo de registro</h2>
+  <p>El registro es un POST a <code>/auth/registro</code>. El backend valida los datos y, si todo es correcto, responde con el token y el usuario creado.</p>
+  <pre><code>const res = await api.post('/auth/registro', {
+  nombre: 'Ana',
+  email: 'ana@correo.com',
+  password: 'secreta',
+});
+
+localStorage.setItem('token', res.data.token);
+localStorage.setItem('usuario', JSON.stringify(res.data.usuario));</code></pre>
+
+  <h3>Errores típicos del registro</h3>
+  <ul>
+    <li>400: faltan campos o el formato es inválido (por ejemplo, un email mal escrito).</li>
+    <li>409: el email ya está registrado; avísale al usuario que inicie sesión.</li>
+    <li>500: error interno del servidor; no es culpa del usuario, muestra un mensaje genérico.</li>
+  </ul>
+
+  <h2>Flujo de login</h2>
+  <p>El login es idéntico: mismo formato, mismo tratamiento de la respuesta. Después de un login correcto, guardas la sesión y rediriges al área privada.</p>
+  <pre><code>const res = await api.post('/auth/login', { email, password });
+localStorage.setItem('token', res.data.token);
+localStorage.setItem('usuario', JSON.stringify(res.data.usuario));</code></pre>
+
+  <h2>Tabla de endpoints del contrato</h2>
+  <table>
+    <thead>
+      <tr><th>Método</th><th>Endpoint</th><th>Acceso</th><th>Para qué sirve</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>POST</td><td>/api/auth/registro</td><td>Público</td><td>Crear una cuenta y recibir token + usuario</td></tr>
+      <tr><td>POST</td><td>/api/auth/login</td><td>Público</td><td>Iniciar sesión y recibir token + usuario</td></tr>
+      <tr><td>GET</td><td>/api/pedidos</td><td>Protegido (token)</td><td>Devolver los pedidos del usuario logueado</td></tr>
+      <tr><td>GET</td><td>/api/productos</td><td>Público</td><td>Listar productos con paginación (pagina, limite)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Guardar el token en localStorage</h2>
+  <p>La forma más directa es persistir el token y un objeto mínimo con el usuario en <code>localStorage</code>. Así sobreviven a la recarga de la página y los lees desde el interceptor de Axios de la lección anterior.</p>
+  <pre><code>function guardarSesion(data) {
+  localStorage.setItem('token', data.token);
+  localStorage.setItem('usuario', JSON.stringify(data.usuario));
+}</code></pre>
+
+  <h3>Qué guardar y qué no</h3>
+  <ul>
+    <li><strong>Sí:</strong> el token y los datos mínimos para pintar la interfaz (nombre, email).</li>
+    <li><strong>No:</strong> la contraseña ni ningún secreto. Si un día cambias a otro backend, el patrón de guardar y limpiar sesión no cambia.</li>
+  </ul>
+
+  <h2>Enviar el token en cada petición</h2>
+  <p>Cada petición autenticada viaja con el token en la cabecera <code>Authorization</code>. En producción esto lo hace el interceptor de petición; aquí lo ves explícito para que entiendas de dónde sale.</p>
+  <pre><code>const res = await api.get('/pedidos', {
+  headers: { Authorization: 'Bearer ' + localStorage.getItem('token') },
+});</code></pre>
+
+  <h3>Qué pasa cuando el token expira</h3>
+  <p>El backend responde <code>401 Unauthorized</code>. En la lección 1 configuramos el interceptor para limpiar la sesión y redirigir al login. Si una pantalla concreta necesita tratar el 401 distinto, puedes capturarlo con <code>catch</code>:</p>
+  <pre><code>api.get('/pedidos').catch((err) =&gt; {
+  if (err.response?.status === 401) {
+    console.log('Sesión expirada, hay que volver al login');
+  }
+  <h2>El refresh como mejora opcional</h2>
+  <p>El flujo de access token + refresh token se explica de forma conceptual en el Módulo 4 del backend, pero el proyecto del curso <strong>no lo implementa</strong>: no existe <code>/api/refresh</code>. Te conviene entenderlo porque lo verás en muchos trabajos, pero con esta API solo usas un token.</p>
+  <pre><code>// Concepto (solo si tu API expone un endpoint de refresh):
+// 1. Una petición con el token responde 401.
+// 2. Con el refreshToken se llama al endpoint de refresh.
+// 3. El backend responde un token nuevo.
+// 4. Se reintenta la petición original con el token nuevo.</code></pre>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> El proyecto del curso no expone <code>/api/refresh</code>. Si tu API tampoco lo tiene, no intentes llamarlo: usa solo el token de acceso y, al recibir un 401, limpia la sesión y redirige al login.</div>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> <strong>Guardar tokens en localStorage sin proteger el render abre la puerta al robo por XSS.</strong> Cualquier JavaScript inyectado en tu página puede ejecutar <code>localStorage.getItem('token')</code> y enviar tu sesión al servidor de un atacante. <strong>Corrección:</strong> nunca uses <code>dangerouslySetInnerHTML</code> con datos del usuario, escapa siempre el contenido que renderizas, valida las entradas de formularios y ejecuta escáneres de dependencias. Para aplicaciones muy sensibles, el refresh token debería vivir en una cookie <code>httpOnly</code> que el JavaScript no puede leer.</div>
+
+  <h2>Riesgos de localStorage y XSS</h2>
+  <p>Los tokens en <code>localStorage</code> son accesibles por cualquier JavaScript que corra en tu página. La defensa principal no es ocultar el token, sino impedir que se ejecute código ajeno en tu página.</p>
+  <ul>
+    <li>Nunca uses <code>dangerouslySetInnerHTML</code> con datos del usuario.</li>
+    <li>Valida y sanitiza todo lo que llegue de formularios.</li>
+    <li>Escapa el contenido al renderizarlo y evita inyectar cadenas de búsqueda en el DOM.</li>
+    <li>Ejecuta escaneos de dependencias en busca de vulnerabilidades.</li>
+  </ul>
+
+  <h3>La alternativa: cookies httpOnly</h3>
+  <p>El backend puede guardar el token de sesión en una cookie <code>httpOnly</code>: el JavaScript del frontend ni siquiera puede leerla y el navegador la envía sola en cada petición. El tradeoff es que hay que configurar CORS y protegerte contra CSRF. Es la opción que verás en apps bancarias o con datos muy sensibles.</p>
+
+  <h2>Ejemplo completo: módulo de autenticación</h2>
+  <p>Vamos a armar un <code>authService.js</code> que concentra registrar, iniciar sesión y cerrar sesión, usando la instancia <code>api</code> de la lección 1:</p>
+  <pre><code>import { api } from './api';
+
+function guardarSesion(data) {
+  localStorage.setItem('token', data.token);
+  localStorage.setItem('usuario', JSON.stringify(data.usuario));
+}
+
+export async function registrar(datos) {
+  const res = await api.post('/auth/registro', datos);
+  guardarSesion(res.data);
+  return res.data.usuario;
+}
+
+export async function iniciarSesion(credenciales) {
+  const res = await api.post('/auth/login', credenciales);
+  guardarSesion(res.data);
+  return res.data.usuario;
+}
+
+export function cerrarSesion() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+}</code></pre>
+  <p>Y un componente <code>Login</code> que usa el servicio y navega al dashboard al loguearse:</p>
+  <pre><code>import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { iniciarSesion } from './authService';
+
+export function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    try {
+      await iniciarSesion({ email, password });
+      navigate('/dashboard');
+    } catch (err) {
+      setError('Credenciales incorrectas o servidor no disponible');
+    }
+  }
+
+  return (
+    &lt;form onSubmit={onSubmit}&gt;
+      &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="Email" /&gt;
+      &lt;input type="password" value={password} onChange={(e) =&gt; setPassword(e.target.value)} placeholder="Contraseña" /&gt;
+      {error &amp;&amp; &lt;p className="error"&gt;{error}&lt;/p&gt;}
+      &lt;button type="submit"&gt;Iniciar sesión&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En producción no escribes <code>localStorage.setItem</code> a mano en cada pantalla: todo pasa por un servicio de autenticación con métodos únicos (<code>login</code>, <code>registro</code>, <code>logout</code>) y por un contexto que expone el usuario a toda la app (lo verás en la siguiente lección). El equipo decide dónde guarda la sesión según la sensibilidad: localStorage para la mayoría de apps, cookies httpOnly para las que manejan datos muy sensibles. También se registran eventos de login y logout para detectar accesos raros, y se limpia la sesión ante cualquier 401.</p>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Registra un usuario contra <code>http://localhost:3000/api/auth/registro</code> y guarda la clave <code>token</code> de la respuesta en localStorage.</li>
+    <li>Haz un login contra <code>/api/auth/login</code> y comprueba que recibes <code>{ token, usuario }</code>.</li>
+    <li>Pide <code>GET /api/pedidos</code> con el token y verifica que devuelve los pedidos del usuario; luego borra el token y comprueba que el backend responde 401.</li>
+  </ol>
+  <p>Ya sabes conectar, autenticar y mantener sesión con la API del curso hermano de backend del portal.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

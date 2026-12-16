@@ -1,0 +1,38 @@
+{
+  "id": "CSC-FOU-002",
+  "slug": "csc-fou-002",
+  "titulo": "Pensamiento computacional",
+  "facultad": "CSC",
+  "departamento": "CSC-GEN",
+  "descripcion": "Descomposición, reconocimiento de patrones, abstracción, diseño de algoritmos, pseudocódigo y diagramas de flujo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de pensamiento computacional"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de pensamiento computacional en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CSC-FOU.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-002/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 16,
+  "proyectos": 1,
+  "color": "#818cf8"
+}

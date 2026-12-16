@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paginación, filtros y orden - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Paginación, filtros y orden</h1>
+<p class="lead">Cuando tu API tiene 10.000 usuarios y el frontend pide "todos", devolver todo de golpe colapsa el servidor, la red y el navegador. En esta lección aprenderás las técnicas que usan las APIs reales: paginación, filtros por query params y orden por campos, implementadas en Express con Prisma.</p>
+
+<h2>Por qué no devolver todo de golpe</h2>
+<p>Imagina una tabla con 1.000.000 de filas. Pedir todo significa:</p>
+<ul>
+<li>Una respuesta de cientos de megabytes que tarda en generarse.</li>
+<li>El cliente se queda congelado procesando datos que no ve.</li>
+<li>El servidor y la base de datos consumen memoria y CPU sin necesidad.</li>
+<li>Si crecen los datos, la API deja de responder (tiempo de respuesta alto).</li>
+</ul>
+<p>La solución es devolver <strong>páginas</strong>: un trozo acotado de datos con la información necesaria para pedir la siguiente página.</p>
+<blockquote>
+<strong>Definición</strong> — Paginar es dividir un conjunto grande de resultados en páginas de tamaño fijo y entregarlas de a una, indicando al cliente cómo pedir la siguiente.
+</blockquote>
+
+<h2>Paginación por page/limit</h2>
+<p>Es la más sencilla y la más usada. Dos parámetros de query:</p>
+<ul>
+<li><code>page</code>: número de página (empieza en 1).</li>
+<li><code>limit</code>: cantidad de registros por página (p. ej. 20).</li>
+</ul>
+<p>El cálculo es simple: los primeros <code>limit</code> registros de la página 1, los siguientes <code>limit</code> de la página 2, etc.</p>
+<pre><code>// Ejemplo: page=3, limit=10
+// Se salta (3 - 1) * 10 = 20 registros y se toman 10 (del 21 al 30)
+const pagina = 3;
+const limite = 10;
+const saltar = (pagina - 1) * limite; // 20</code></pre>
+
+<h2>Validar y limitar los valores</h2>
+<p>Nunca confíes en lo que llega en el query. Un <code>limit=100000</code> puede tumbarte el servidor:</p>
+<pre><code>import { z } from "zod";
+
+const listarQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Siempre define un <strong>límite máximo</strong> (p. ej. 100). Aunque el cliente pida 10.000, el servidor decide devolver a lo sumo 100. El backend es quien manda.
+</div>
+
+<h2>Filtros por query params</h2>
+<p>Los filtros son campos opcionales que restringen la consulta. La convención es enviarlos como query params:</p>
+<pre><code>// Traer usuarios de la página 1, rol=admin, que contengan "ana" en el nombre
+GET /api/usuarios?page=1&amp;limit=20&amp;rol=admin&amp;busqueda=ana</code></pre>
+<p>Los filtros se construyen de forma condicional: solo se agregan al <code>where</code> si vienen definidos.</p>
+
+<h2>Orden por campos</h2>
+<p>El cliente elige cómo ordenar con dos parámetros habituales: <code>sortBy</code> (el campo) y <code>order</code> (<code>asc</code> o <code>desc</code>).</p>
+<pre><code>// Ordenar por fecha de creación, de más reciente a más antiguo
+GET /api/usuarios?sortBy=createdAt&amp;order=desc</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Nunca pases el nombre del campo de orden directamente a la consulta sin validarlo contra una lista blanca. Si el cliente puede mandar <code>sortBy</code> libre, está eligiendo por qué columna ordenar y puede exponer datos internos o provocar consultas muy costosas.
+</div>
+
+<h2>Ejemplo completo en Express + Prisma</h2>
+<p>Veamos un endpoint <code>GET /api/usuarios</code> que combina paginación, filtros y orden:</p>
+<pre><code>// routes/usuario.routes.js
+import { Router } from "express";
+import { validate } from "../middlewares/validate.js";
+import { PrismaClient } from "@prisma/client";
+
+const router = Router();
+const prisma = new PrismaClient();
+
+// Campos permitidos para ordenar (lista blanca de seguridad)
+const CAMPOS_ORDEN = ["nombre", "email", "createdAt", "rol"];
+
+router.get("/", async (req, res) =&gt; {
+  // 1. Valores por defecto seguros
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 20));
+  const { rol, busqueda } = req.query;
+
+  // 2. Lista blanca para el orden: si el campo no está permitido, usamos default
+  const sortBy = CAMPOS_ORDEN.includes(req.query.sortBy) ? req.query.sortBy : "createdAt";
+  const order = req.query.order === "asc" ? "asc" : "desc";
+
+  // 3. Construir el filtro (where) condicionalmente
+  const where = {};
+  if (rol) where.rol = rol;
+  if (busqueda) {
+    where.nombre = { contains: busqueda, mode: "insensitive" }; // búsqueda parcial sin importar mayúsculas
+  }
+
+  // 4. Dos consultas: una para la página, otra para el total
+  const [usuarios, total] = await Promise.all([
+    prisma.usuario.findMany({
+      where,
+      skip: (page - 1) * limit,   // cuántos registros saltar
+      take: limit,                 // cuántos traer
+      orderBy: { [sortBy]: order },// orden dinámico validado
+      select: { id: true, nombre: true, email: true, rol: true, createdAt: true },
+    }),
+    prisma.usuario.count({ where }), // total de filas que cumplen el filtro
+  ]);
+
+  // 5. Responder datos + metadatos de paginación
+  const totalPages = Math.ceil(total / limit);
+  res.json({
+    data: usuarios,
+    meta: {
+      total,           // registros totales que cumplen el filtro
+      page,            // página actual
+      limit,           // tamaño de página
+      totalPages,      // páginas totales
+      hasNextPage: page &lt; totalPages,
+      hasPrevPage: page &gt; 1,
+    },
+  });
+});</code></pre>
+<p>La respuesta que ve el cliente:</p>
+<pre><code>{
+  "data": [
+    { "id": 1, "nombre": "Ana", "email": "ana@correo.com", "rol": "admin", "createdAt": "2026-07-01T10:00:00Z" },
+    { "id": 2, "nombre": "Luis", "email": "luis@correo.com", "rol": "usuario", "createdAt": "2026-07-02T09:30:00Z" }
+  ],
+  "meta": {
+    "total": 47,
+    "page": 1,
+    "limit": 20,
+    "totalPages": 3,
+    "hasNextPage": true,
+    "hasPrevPage": false
+  }
+}</code></pre>
+
+<h2>Paginación por cursor (alternativa para datos grandes)</h2>
+<p>Cuando la tabla crece mucho, la paginación por <code>page/limit</code> se vuelve lenta: para ir a la página 500.000 hay que saltar millones de filas. La alternativa es la <strong>paginación por cursor</strong>:</p>
+<ul>
+<li>El servidor devuelve un <code>cursor</code> (generalmente un id o un timestamp) en cada página.</li>
+<li>El cliente lo envía en la siguiente petición: "dame los que vienen después de este id".</li>
+<li>Es eficiente porque usa índices de la base de datos en lugar de saltos grandes.</li>
+</ul>
+<pre><code>// En Prisma, cursor + take en lugar de skip + take
+const usuarios = await prisma.usuario.findMany({
+  take: limit,                       // trae uno de más para saber si hay más
+  skip: cursor ? 1 : 0,              // no repetir el registro cursor
+  cursor: cursor ? { id: cursor } : undefined,
+  orderBy: { id: "asc" },
+});
+
+// El siguiente cursor es el id del último registro de la página
+const ultimo = usuarios[usuarios.length - 1];
+res.json({
+  data: usuarios,
+  meta: {
+    nextCursor: usuarios.length === limit ? ultimo.id : null,
+    hasMore: usuarios.length === limit,
+  },
+});</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+¿Cuál elegir? Para el 95% de las aplicaciones (tablas de miles a cientos de miles de filas), <code>page/limit</code> es más que suficiente y más fácil para el frontend. Usa cursor cuando tengas millones de filas y quieras navegar en tiempo real sin cambios de posición (como feeds de redes sociales).
+</div>
+
+<h2>Estructura de respuesta de listado con meta</h2>
+<p>Mantener una <strong>estructura consistente</strong> en todas tus listas hace que el frontend la consuma sin sorpresas:</p>
+<table>
+<tr><th>Campo</th><th>Descripción</th></tr>
+<tr><td><code>data</code></td><td>Arreglo con los registros de la página actual.</td></tr>
+<tr><td><code>meta.total</code></td><td>Total de registros que cumplen el filtro (no la página).</td></tr>
+<tr><td><code>meta.page</code></td><td>Página actual solicitada.</td></tr>
+<tr><td><code>meta.limit</code></td><td>Tamaño de página efectivamente aplicado.</td></tr>
+<tr><td><code>meta.totalPages</code></td><td>Número total de páginas (permite dibujar la barra de paginación).</td></tr>
+<tr><td><code>meta.hasNextPage</code> / <code>hasPrevPage</code></td><td>Booleans útiles para el botón "siguiente/anterior".</td></tr>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Los parámetros de paginación y filtros se validan con zod en un middleware antes de llegar a la ruta.</li>
+<li>El <code>where</code> se construye con objetos condicionales, nunca concatenando SQL a mano.</li>
+<li>Los listados se ejecutan con <code>Promise.all</code> (o transacciones) para el fetch y el count, evitando dos viajes en serie.</li>
+<li>El <code>select</code> limita los campos devueltos: no mandes la contraseña o campos internos en las listas.</li>
+<li>Se aplican índices en la base de datos para los campos usados en <code>orderBy</code> y filtros frecuentes.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Devolver todo</strong> sin paginación: funciona con 10 filas y explota con 10.000.</li>
+<li><strong>No validar page/limit</strong>: un <code>limit=9999999</code> o un <code>page=0</code> rompen el cálculo.</li>
+<li><strong>Olvidar el count</strong>: sin <code>total</code> el frontend no puede dibujar la paginación correcta.</li>
+<li><strong>Ordenar por un campo no permitido</strong>: fuga de datos internos y consultas caras.</li>
+<li><strong>Devolver la contraseña</strong> u otros campos sensibles dentro de las listas.</li>
+<li><strong>Filtro exacto cuando se quiere búsqueda parcial</strong>: un filtro por <code>nombre = "ana"</code> no encuentra "anaconda"; con <code>contains</code> sí.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un endpoint <code>GET /api/usuarios</code> en Express con Prisma (o tu ORM) que reciba <code>page</code> y <code>limit</code> con defaults seguros y máximo 100.</li>
+<li>Agrega un filtro opcional <code>rol</code> (solo admite <code>usuario</code> o <code>admin</code>).</li>
+<li>Agrega orden por <code>createdAt</code> ascendente o descendente mediante <code>sortBy</code> y <code>order</code>.</li>
+<li>Devuelve la respuesta con <code>data</code> y <code>meta</code> (total, page, limit, totalPages, hasNextPage).</li>
+<li>Siembra 35 usuarios con un script y verifica en Postman: página 2 con limit 10 debe traer 10 registros y <code>hasNextPage: true</code>.</li>
+<li>Prueba que un <code>limit=500</code> se recorte a 100 y que un <code>sortBy</code> no permitido use el default.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

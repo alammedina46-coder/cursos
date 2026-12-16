@@ -1,0 +1,38 @@
+{
+  "id": "BIO-006",
+  "slug": "bio-006",
+  "titulo": "Evolución",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Teoría de la evolución, selección natural, especiación, filogenia, evidencia de la evolución, evolución humana, controversias y mitos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de evolución"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de evolución en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-006.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-006/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 17,
+  "proyectos": 1,
+  "color": "#059669"
+}

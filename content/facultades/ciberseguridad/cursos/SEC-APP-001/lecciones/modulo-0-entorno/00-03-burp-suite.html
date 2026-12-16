@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burp Suite: intercepción y análisis - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Burp Suite: intercepción y análisis</h1>
+<p class="lead">Burp Suite es el proxy de intercepción más usado del mundo del pentest. Se sienta entre tu navegador y el servidor, te muestra cada petición en texto crudo, te deja modificarla antes de enviarla y automatiza el resto del trabajo. Esta lección te enseña a instalarlo, configurar el proxy en 127.0.0.1:8080 y dominar sus herramientas principales: Proxy, Repeater, Intruder y Decoder.</p>
+
+<blockquote>
+La diferencia entre "ver el sitio" y "analizar el sitio" es un proxy. El navegador te muestra la página bonita; el proxy te muestra la petición cruda que produjo esa página. Todo hallazgo de seguridad empieza ahí.
+</blockquote>
+
+<h2>Qué es Burp Suite y cómo se instala</h2>
+<p>Burp Suite tiene una versión <strong>Community</strong> gratuita y una <strong>Professional</strong> de pago; la Community es suficiente para el curso. Se instala con el instalador de Java de PortSwigger (el programa oficial) y se ejecuta en el escritorio. Al abrirla se elige un proyecto temporal y se inicia el proxy, que por defecto escucha en <code>127.0.0.1:8080</code>. El flujo de configuración se repite en todos los equipos de trabajo y en todos los lab.</p>
+<table>
+<thead>
+<tr><th>Pieza</th><th>Qué hace</th><th>Uso principal</th></tr>
+</thead>
+<tbody>
+<tr><td>Proxy</td><td>Intercepta peticiones del navegador</td><td>Ver y modificar tráfico</td></tr>
+<tr><td>Repeater</td><td>Reenvía una petición a mano</td><td>Probar payloads una por una</td></tr>
+<tr><td>Intruder</td><td>Automatiza muchas peticiones</td><td>Fuerza bruta, fuzzing de parámetros</td></tr>
+<tr><td>Decoder</td><td>Codifica y decodifica datos</td><td>Payloads en base64, URL, hex</td></tr>
+<tr><td>Target</td><td>Mapa de sitios y scope</td><td>Organizar el análisis</td></tr>
+</tbody>
+</table>
+
+<h3>Configurar el navegador para el proxy</h3>
+<p>Para que el tráfico pase por Burp, el navegador debe apuntar al proxy. Se configura la pestaña de red (o el archivo de preferencias) con servidor proxy <code>127.0.0.1</code> y puerto <code>8080</code>. Con Burp Community el tráfico HTTP se intercepta directo; para HTTPS se necesita además descargar e importar el certificado de la CA de Burp en el navegador, porque sin confianza el navegador rechaza el certificado del proxy.</p>
+
+<h2>El flujo de intercepción paso a paso</h2>
+<p>El Proxy es la puerta de entrada de todo el trabajo. Con la intercepción activada (pestaña Intercept, botón on), cada petición se detiene para que la leas y la modifiques antes de hacer clic en Forward. La idea no es solo "ver", sino manipular el request como si el cliente fueras vos y no el navegador.</p>
+<pre><code>GET /browser.php HTTP/1.1
+Host: 127.0.0.1:8080
+Cookie: PHPSESSID=t53f2k0lqm9
+User-Agent: Mozilla/5.0 (X11; Linux x86_64)
+Accept: text/html
+
+# Interceptada: se puede cambiar la ruta, la cookie,
+# el método o el body antes de hacer Forward.
+GET /config.php HTTP/1.1
+Host: 127.0.0.1:8080
+Cookie: PHPSESSID=t53f2k0lqm9</code></pre>
+
+<h3>El botón correcto: Forward, Drop y Intercept</h3>
+<p>Tres decisiones rápidas se toman en cada intercepción: <strong>Forward</strong> envía la petición modificada, <strong>Drop</strong> la descarta sin enviarla y <strong>Intercept on/off</strong> activa o desactiva la parada. El anti-patrón del principiante es dejar la intercepción encendida y olvidarse: el navegador se congela sin peticiones salientes. El trabajo real se hace con intercepción off y se enciende solo cuando se quiere modificar un request puntual.</p>
+<table>
+<thead>
+<tr><th>Acción</th><th>Qué hace</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td>Forward</td><td>Envía la petición (modificada o no)</td><td>Cuando ya editaste lo que querías</td></tr>
+<tr><td>Drop</td><td>Descarta la petición sin enviarla</td><td>Cuando querés bloquear un request</td></tr>
+<tr><td>Intercept on/off</td><td>Activa o desactiva la parada</td><td>On solo para editar puntual</td></tr>
+</tbody>
+</table>
+
+<h2>Repeater: probar una petición muchas veces</h2>
+<p><strong>Repeater</strong> recibe una petición capturada y te permite reenviarla con cambios una y otra vez, viendo la respuesta al lado. Es la herramienta de la hipótesis manual: cambias un parámetro, envías, miras la respuesta, cambias otro. Es el lugar donde se prueban las variantes de un payload sin contaminar la navegación normal.</p>
+<ul>
+<li>De Proxy a Repeater: clic derecho sobre la petición y "Send to Repeater".</li>
+<li>Se puede editar la línea de petición, los headers y el body en texto plano.</li>
+<li>La respuesta se muestra cruda: status, headers y body separados.</li>
+<li>El botón "Request in browser" ayuda en Community a abrir la petición en el navegador configurado.</li>
+</ul>
+
+<h3>El patrón de uso real de Repeater</h3>
+<p>El analista captura el request de una función (por ejemplo, ver el perfil de otro usuario), lo manda a Repeater, cambia el parámetro de ID y observa si el servidor devuelve datos ajenos. Ese patrón de "cambiar un número y ver qué responde" es la base del hallazgo IDOR que estudiarás en el Módulo 1.</p>
+<p>La clave de Repeater es que no rompe nada: cada envío es una petición aislada que no contamina la navegación del proxy. Por eso se usa para experimentar sin miedo: se prueba un valor, se observa la respuesta, se descarta o se guarda. Si la petición original era parte de un flujo complejo (por ejemplo, tres pasos de un pedido), se capturan los tres requests en el orden correcto y se reenvían en secuencia desde Repeater para mantener el estado.</p>
+<h3>Leer la respuesta: el trío status, longitud y contenido</h3>
+<p>Toda respuesta en Repeater se lee en tres niveles. El <strong>status</strong> dice si la petición tuvo éxito, se redirigió o falló. La <strong>longitud</strong> (Content-Length o el contador de la pestaña) delata cambios sutiles: un login exitoso suele devolver una página más grande que uno fallido, aunque el status sea el mismo. Y el <strong>contenido</strong> es la evidencia final: el texto del body confirma si los datos ajenos realmente llegaron. Un analista que mira solo el status se pierde la mitad de las señales.</p>
+
+<h2>Intruder: automatizar el fuzzing</h2>
+<p><strong>Intruder</strong> toma una petición, marca una posición (posición de payload), y envía una lista de valores en esa posición. En Community el uso es limitado (una lista pequeña), pero alcanza para aprender el concepto. Se usa para fuerza bruta de logins, para probar muchos valores en un parámetro o para enumerar directorios.</p>
+<pre><code># Petición base con la posición de payload entre §
+POST /dvwa/login.php HTTP/1.1
+Host: 127.0.0.1
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&amp;password=§secreto§&amp;Login=Login</code></pre>
+<p>Intruder corre una lista de contraseñas contra la posición <code>§secreto§</code> y muestra por cada intento el status y la longitud de la respuesta. Un status diferente o una longitud distinta delata un login exitoso. Esa diferencia de respuesta es la señal que el analista busca.</p>
+
+<h3>Elegir la lista de payloads correcta</h3>
+<p>La calidad de Intruder depende de la lista que se le dé: listas de contraseñas famosas (como <code>rockyou.txt</code>), listas de directorios o listas de parámetros comunes. La regla del trabajo con fuzzing es empezar chico y acotado: un puñado de valores bien pensados suele dar más información que una lista gigante que satura el servidor y llena los logs. En un lab local no hay límite, pero el hábito de medir antes de lanzar se aprende desde el primer día.</p>
+<h3>Posiciones múltiples y fuzzing de parámetros</h3>
+<p>Intruder también permite marcar dos o más posiciones en la misma petición y combinarlas (por ejemplo usuario y contraseña a la vez, o dos parámetros de una API). El concepto de payload position se repite en toda herramienta de fuzzing web, incluida ZAP: una vez que lo entendés acá, lo aplicás en todos lados. La tabla de resultados se ordena por longitud de respuesta para que las diferencias salten a la vista.</p>
+
+<h2>Decoder: traducir payloads</h2>
+<p><strong>Decoder</strong> codifica y decodifica en los formatos que aparecen constantemente en el tráfico web: URL encoding, base64, hexadecimal y HTML entities. Los payloads de XSS viajan encodificados, los tokens y cookies viajan en base64 y las IDs suelen venir en hex. Decoder permite pasar de "texto legible" a "payload" y viceversa en un clic, con detección automática de codificación.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es interceptar y modificar tráfico de sitios de producción o de terceros "para probar". Aunque tengas Burp abierto y el tráfico pase por tu proxy, modificar peticiones de un servicio ajeno sigue siendo actividad no autorizada. La corrección: todo el trabajo con Proxy, Intruder y Repeater de este curso se hace contra localhost (DVWA, Juice Shop, WebGoat), que son entornos de práctica explícitamente vulnerables.
+</div>
+
+<h2>Ejemplo completo: interceptar y repetir un login</h2>
+<p>El flujo completo contra DVWA local: configurar el proxy, capturar el POST de login, llevarlo a Repeater y probar una variación. Todo contra 127.0.0.1.</p>
+<pre><code># 1. Proxy del navegador: 127.0.0.1:8080
+# 2. Navegar a http://127.0.0.1/dvwa/login.php
+#    -> Intercept: on, login incorrecto a propósito
+# 3. Capturar el POST y mandarlo a Repeater (Ctrl+R)
+
+POST /dvwa/login.php HTTP/1.1
+Host: 127.0.0.1
+Content-Type: application/x-www-form-urlencoded
+Cookie: PHPSESSID=abc123
+
+username=admin&amp;password=intento&amp;Login=Login
+
+# 4. En Repeater, cambiar password y hacer Send
+#    -> Respuesta: HTTP/1.1 302 Found + Location: index.php
+# 5. El status 302 y la longitud distinta delatan el login OK</code></pre>
+<p>El flujo combina las tres herramientas: Proxy captura, Repeater prueba, y la lectura del status confirma. Es exactamente el mismo recorrido que harás en el lab de la próxima lección.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se configura una vez y se reutiliza</strong>: el perfil de Burp (proxy, cert, scope) se guarda y se comparte en el equipo para que todos vean el mismo tráfico.</li>
+<li><strong>Se trabaja con scope</strong>: se marca el dominio objetivo en Target para que Burp solo intercepte lo relevante y no todo el tráfico del navegador.</li>
+<li><strong>Repeater es el laboratorio</strong>: la mayoría de los hallazgos se confirman con un request modificado en Repeater y su respuesta, copiada como evidencia al reporte.</li>
+<li><strong>Se evita la fuerza bruta agresiva</strong>: en lab se puede usar Intruder sin límite, pero en una auditoría real los límites de rate y el ruido se negocian en el alcance firmado.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá Burp Suite Community y abrí un proyecto temporal (Temporary project).</li>
+<li>Configurá el proxy del navegador en <code>127.0.0.1:8080</code> e importá el certificado de la CA de Burp si interceptarás HTTPS.</li>
+<li>Levantá DVWA local (verás cómo en la lección 00-05) y capturá el request de login en Proxy con Intercept on.</li>
+<li>Mandá ese request a Repeater y probá tres contraseñas distintas; anotá en cada caso el status y la longitud de la respuesta.</li>
+<li>Usá Decoder para convertir la cadena <code>admin</code> a base64 y de vuelta, y explicá en un párrafo en qué parte del tráfico encontraste datos codificados.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya movés tráfico entre Proxy, Repeater y Decoder: la rutina básica del analista.</p>
+<p class="lesson-end">Siguiente lección: OWASP ZAP, el escáner automático que complementa el trabajo manual.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

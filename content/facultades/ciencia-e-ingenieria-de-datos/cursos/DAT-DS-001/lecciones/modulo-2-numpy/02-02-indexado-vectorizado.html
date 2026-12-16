@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indexado, slicing y operaciones vectorizadas - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 2 · NumPy</span>
+</header>
+<main class="lesson-content">
+<h1>Indexado, slicing y operaciones vectorizadas</h1>
+<p class="lead">El superpoder de NumPy no es guardar datos: es operar sobre todos ellos a la vez, sin un solo <code>for</code>. En esta lección vas a aprender a seleccionar pedazos de un array (indexado y slicing), a filtrar con máscaras booleanas y a dejar que la aritmética se aplique a millones de elementos en un solo paso.</p>
+
+<blockquote>
+La regla de oro de NumPy: si estás escribiendo un <code>for</code> para recorrer un array, casi seguro hay una forma vectorizada que lo hace más rápido y más legible. El bucle le dice a Python "hacé esto elemento por elemento"; la vectorización le dice a C "hacé esto con todos a la vez".
+</blockquote>
+
+<h2>Indexado en 1D y 2D</h2>
+<p>Accedés a un elemento por su posición; en dos dimensiones, la sintaxis es <code>[fila, columna]</code>:</p>
+<pre><code>import numpy as np
+
+v = np.array([10, 20, 30, 40, 50])
+print(v[0])        # 10
+print(v[-1])       # 50
+
+m = np.array([[1, 2, 3], [4, 5, 6]])
+print(m[0, 1])     # 2   (fila 0, columna 1)
+print(m[1])        # [4 5 6]  (la fila 1 completa)
+print(m[:, 0])     # [1 4]    (la columna 0 completa)</code></pre>
+<p>La coma es la clave: en <code>m[:, 0]</code>, los dos puntos dicen "todas las filas" y el 0 dice "columna cero". Con ese patrón extraés columnas completas, que es exactamente lo que necesitás para trabajar una variable de una tabla.</p>
+
+<h2>Slicing en 1D y 2D</h2>
+<p>El slicing <code>[inicio:fin:paso]</code> recorta rangos, con el fin sin incluir. En 2D se aplica a cada eje por separado:</p>
+<pre><code>v = np.array([10, 20, 30, 40, 50])
+print(v[1:3])      # [20 30]
+print(v[::2])      # [10 30 50]
+
+m = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print(m[:2, 1:])   # filas 0 y 1, columnas desde la 1
+                   # [[2 3]
+                   #  [5 6]]
+print(m[1:, :2])   # filas desde la 1, columnas 0 y 1
+                   # [[4 5]
+                   #  [7 8]]</code></pre>
+<p>La combinación <code>filas, columnas</code> con slices te deja extraer cualquier subbloque de una matriz, lo que vas a usar para separar un dataset en entrenamiento y test (las primeras N filas, etc.).</p>
+
+<h3>Fancy indexing: seleccionar con listas de índices</h3>
+<p>Además de posiciones y slices, podés pasar un array de índices para elegir varios elementos a la vez, incluso en otro orden:</p>
+<pre><code>ventas = np.array([100, 200, 300, 400, 500])
+seleccion = ventas[[0, 2, 4]]
+print(seleccion)                # [100 300 500]
+
+reordenado = ventas[[4, 0, 3]]
+print(reordenado)               # [500 100 400]
+
+m = np.arange(12).reshape(3, 4)
+print(m[[0, 2]])                # filas 0 y 2 completas</code></pre>
+<p>Ojo: a diferencia del slicing, el fancy indexing devuelve una <em>copia</em>, no una vista. Modificar el resultado no toca el original.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un slice de un array no copia los datos: es una <em>vista</em>. Si modificás el slice, modificás el original. <code>sub = m[0]</code> y luego <code>sub[0] = 99</code> cambia a <code>m</code>. Si necesitás una copia independiente, usá <code>m[0].copy()</code>. Este es uno de los bugs silenciosos más comunes en NumPy.
+</div>
+
+<h2>Operaciones vectorizadas</h2>
+<p>La aritmética sobre arrays se aplica elemento a elemento, en un solo paso y sin bucles:</p>
+<pre><code>precios = np.array([100, 200, 150])
+cantidades = np.array([3, 1, 2])
+
+print(precios + cantidades)     # [103 201 152]
+print(precios * cantidades)     # [300 200 300]
+print(precios / 2)              # [ 50. 100.  75.]
+print(np.power(precios, 2))    # [10000 40000 22500]
+print(precios + 10)             # [110 210 160]  (broadcasting)
+print(np.sqrt(precios))         # [10.  14.14213562  12.24744871]</code></pre>
+<p>El producto elemento a elemento (<code>*</code>) no es el producto de matrices (eso es <code>@</code> o <code>dot</code>, de la lección 02-03). El ejemplo más útil en datos: <code>precios * cantidades</code> calcula el subtotal de cada línea de un pedido entero, en una sola línea.</p>
+
+<h3>Funciones universales (ufuncs)</h3>
+<p>NumPy trae decenas de funciones que se aplican a todo el array: <code>np.sqrt</code>, <code>np.log</code>, <code>np.exp</code>, <code>np.abs</code>, <code>np.floor</code>. Son las que usás para transformar columnas enteras:</p>
+<pre><code>montos = np.array([1000, 2500, -500])
+print(np.abs(montos))          # [1000 2500  500]
+print(np.log(np.array([1, 10, 100])))   # [0. 2.30258509 4.60517019]
+print(np.clip(montos, 0, 2000))         # [1000 2000    0]</code></pre>
+
+<h2>Boolean masking: filtrar con condiciones</h2>
+<p>La comparación sobre un array produce un array de booleanos, y ese array se usa como máscara para seleccionar solo lo que cumple la condición:</p>
+<pre><code>ventas = np.array([1500, 300, 1200, 800, 950])
+
+mayores = ventas &gt; 1000
+print(mayores)          # [ True False  True False False]
+
+print(ventas[mayores])  # [1500 1200]
+print(ventas[ventas &gt; 1000])   # mismo resultado en una línea
+
+print(ventas[(ventas &gt;= 500) &amp; (ventas &lt; 1500)])   # [1200  800  950]</code></pre>
+<p>Ojo con los operadores de la máscara: <code>&amp;</code> es AND, <code>|</code> es OR y necesitan paréntesis en cada comparación. No confundas con <code>and</code>/<code>or</code> de Python, que no funcionan elemento a elemento sobre arrays.</p>
+
+<h3>Contar y reemplazar con máscaras</h3>
+<pre><code>ventas = np.array([1500, 300, 1200, 800, 950])
+print((ventas &gt; 1000).sum())          # 2  (cuántos cumplen)
+
+defectuosos = ventas[ventas &lt; 500]
+print(defectuosos)                     # [300]
+
+ventas_clip = ventas.copy()
+ventas_clip[ventas_clip &lt; 500] = 0
+print(ventas_clip)                     # [1500    0 1200  800  950]</code></pre>
+<p>El patrón <code>arr[condición] = valor</code> reemplaza todos los que cumplen la condición en una sola operación: es la forma vectorizada de limpiar outliers o valores inválidos.</p>
+
+<table>
+<thead>
+<tr><th>Operador de máscara</th><th>Significado</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td><td>Comparación elemento a elemento</td><td><code>ventas &gt; 1000</code></td></tr>
+<tr><td><code>&amp;</code></td><td>AND (ambas condiciones)</td><td><code>(v &gt; 500) &amp; (v &lt; 1500)</code></td></tr>
+<tr><td><code>|</code></td><td>OR (alguna condición)</td><td><code>(v &lt; 100) | (v &gt; 2000)</code></td></tr>
+<tr><td><code>~</code></td><td>NOT (negación)</td><td><code>~np.isnan(v)</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: escribir <code>arr &gt; 5 and arr &lt; 10</code> con <code>and</code>/<code>or</code> de Python. Sobre arrays eso lanza <code>ValueError: The truth value of an array with more than one element is ambiguous</code>, porque Python no sabe si el array completo es verdadero o falso. La corrección: usar los operadores de bit <code>&amp;</code>, <code>|</code> y <code>~</code> con paréntesis en cada comparación: <code>arr[(arr &gt; 5) &amp; (arr &lt; 10)]</code>. El mensaje del error ya te lo insinúa: usá <code>np.any</code>, <code>np.all</code> o los operadores de máscara.
+</div>
+
+<h2>Por qué la vectorización evita loops</h2>
+<p>La diferencia no es estética: cada iteración de un bucle Python paga una sobrecarga enorme. Compará las dos formas de duplicar un millón de elementos:</p>
+<pre><code>import numpy as np
+import time
+
+datos = np.random.default_rng(0).random(1_000_000)
+
+inicio = time.time()
+res_bucle = np.empty_like(datos)
+for i in range(len(datos)):
+    res_bucle[i] = datos[i] * 2
+print(f"bucle: {time.time() - inicio:.3f}s")
+
+inicio = time.time()
+res_vec = datos * 2
+print(f"vectorizado: {time.time() - inicio:.5f}s")
+
+print(np.array_equal(res_bucle, res_vec))   # True</code></pre>
+<p>En una máquina típica, el bucle tarda décimas de segundo y la versión vectorizada milisegundos: entre 10 y 100 veces más rápido, con código más corto y más legible. Ese es el argumento de venta de NumPy.</p>
+
+<h2>np.where: elegir entre dos valores</h2>
+<p><code>np.where(condición, valor_si_true, valor_si_false)</code> asigna valores según una condición, como un <code>if</code> aplicado a todo el array:</p>
+<pre><code>notas = np.array([4, 8, 6, 3, 10])
+aprobado = np.where(notas &gt;= 6, "aprobado", "desaprobado")
+print(aprobado)   # ['desaprobado' 'aprobado' 'aprobado' 'desaprobado' 'aprobado']
+
+umbral = np.where(notas &gt;= 6, 1, 0)
+print(umbral)     # [0 1 1 0 1]</code></pre>
+<p>Es la herramienta para convertir una columna numérica en una categoría o en un flag binario: el equivalente vectorizado de un <code>if/else</code> en cada fila.</p>
+
+<h2>Ejemplo completo: limpiar y segmentar ventas</h2>
+<p>Un flujo que une todo: detectar montos anómalos, marcarlos, calcular el ticket promedio real y segmentar por umbral:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(7)
+ventas = rng.normal(500, 150, size=10).round(2)
+ventas[3] = 5000    # outlier: un ticket gigante
+
+print("Ventas:", ventas)
+
+# promedio sin outliers (más de 3 desvíos del promedio)
+media = ventas.mean()
+desvio = ventas.std()
+limite = media + 3 * desvio
+normales = ventas[ventas &lt;= limite]
+
+print(f"Promedio real: {normales.mean():.2f}")
+print(f"Promedio con outlier: {media:.2f}")
+
+# segmentar por umbral
+segmento = np.where(ventas &gt;= media, "alto", "bajo")
+print(segmento)</code></pre>
+<p>Máscara booleana para filtrar, media y desvío vectorizados para medir, y <code>np.where</code> para etiquetar. Todo en cuatro operaciones, sin un solo bucle.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Estas operaciones son el pan de cada día de cualquier pipeline:</p>
+<ul>
+<li><strong>En limpieza</strong>: reemplazar valores negativos o absurdos con <code>arr[mascara] = valor</code>, filtrar outliers con desvíos, marcar nulos.</li>
+<li><strong>En features</strong>: transformar columnas enteras con ufuncs (<code>np.log</code> sobre montos, <code>np.abs</code> sobre diferencias) y crear flags con <code>np.where</code>.</li>
+<li><strong>En validación</strong>: <code>(arr &gt; umbral).sum()</code> responde al instante cuántos registros cumplen una regla de negocio en un dataset de millones.</li>
+<li><strong>En performance</strong>: una operación vectorizada que corre en milisegundos se ejecuta en cada refresh de un dashboard; un bucle equivalente que tarda minutos obligaría a re-architecturar todo.</li>
+</ul>
+<p>En la entrevista técnica y en la review, "¿por qué no vectorizaste esto?" es un comentario recurrente. La respuesta "porque pensé en elementos, no en el array completo" es la transición que esta lección te ahorra.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá <code>np.arange(1, 16)</code> y extraé los elementos del índice 3 al 7 con slicing.</li>
+<li>De la matriz <code>np.arange(1, 10).reshape(3, 3)</code>, extraé la segunda columna completa.</li>
+<li>Filtrá con máscara booleana los valores mayores a 50 de <code>np.random.default_rng(0).random(100) * 100</code>.</li>
+<li>Usá <code>np.where</code> para convertir <code>np.array([3, 7, 1, 9])</code> en <code>1</code> si es mayor a 5 y <code>0</code> si no.</li>
+<li>Compará con <code>time</code> un bucle que suma 1 a un millón de elementos contra la versión vectorizada <code>datos + 1</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, seleccionás datos, filtrás con condiciones y pensás en operaciones sobre arrays completos, no en elementos.</p>
+<p class="lesson-end">Indexar y vectorizar es cambiar la forma de pensar: de "cada elemento" a "todo el array". Con esa mentalidad, las operaciones estadísticas y de álgebra lineal de la próxima lección te van a resultar naturales.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

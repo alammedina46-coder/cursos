@@ -1,0 +1,205 @@
+{
+  "id": "CSC-PRO-008",
+  "slug": "csc-pro-008",
+  "titulo": "Programación Orientada a Objetos",
+  "facultad": "CSC",
+  "departamento": "CSC-GEN",
+  "descripcion": "POO: clases, objetos, encapsulamiento, herencia, polimorfismo, abstracción, principios SOLID, diagramas UML, patrones básicos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de programación orientada a objetos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de programación orientada a objetos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CSC-PRO.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de POO",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Clases y objetos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Atributos y métodos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Encapsulamiento",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Constructores",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Herencia y polimorfismo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Herencia simple",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Herencia jerárquica",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Polimorfismo",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Sobrecarga y sobrescritura",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Abstracción e interfaces",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Clases abstractas",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Interfaces",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Contratos de software",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Principios SOLID",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Single Responsibility",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Open/Closed y Liskov",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Interface Segregation",
+          "archivo": "L017.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Dependency Inversion",
+          "archivo": "L018.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L019.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "UML y proyecto",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diagramas de clases UML",
+          "archivo": "L020.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diagramas de secuencia",
+          "archivo": "L021.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Diseño POO completo",
+          "archivo": "L022.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-008/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-008/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 22,
+  "proyectos": 0,
+  "color": "#818cf8"
+}

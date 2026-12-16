@@ -1,0 +1,38 @@
+{
+  "id": "HUM-001",
+  "slug": "hum-001",
+  "titulo": "Introducción a la filosofía",
+  "facultad": "HUM",
+  "departamento": "HUM-GEN",
+  "descripcion": "Historia de la filosofía, epistemología, ética, metafísica, lógica y filosofía de la mente.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la filosofía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la filosofía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HUM-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades/cursos/HUM-001/config.js",
+  "rutaIndex": "content/facultades/humanidades/cursos/HUM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 2,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

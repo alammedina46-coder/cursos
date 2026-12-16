@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 7 · Portafolio y reporte final de auditoría - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 7 · Portafolio y reporte final de auditoría</h1>
+<p class="lead">Ya tenés seis auditorías: reconocimiento, autenticación, inyecciones, XSS/CSRF, hardening y APIs. Pero en el mundo real nadie entrega seis reportes sueltos: se entrega un informe final único con resumen ejecutivo, severidades, evidencia y remediación. Este último proyecto es el que transforma tu trabajo en un portafolio que un reclutador o un cliente entiende en minutos.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un informe de auditoría final profesional que integra los seis proyectos: resumen ejecutivo, metodología, hallazgos con severidad CVSS, evidencia y plan de remediación, más un perfil de GitHub que presenta el portafolio como un pentest completo de un laboratorio.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>unificar los seis reportes en un informe final de auditoría</strong> sobre el laboratorio completo (DVWA o Juice Shop): un documento único con resumen ejecutivo para quien toma decisiones, la metodología seguida, la tabla de hallazgos con severidad CVSS y evidencia, y el plan de remediación priorizado. Al final vas a poder presentar el portafolio en una entrevista o ante un cliente en menos de diez minutos.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que redactás un informe ejecutivo que se entiende sin leer el resto.</li>
+<li>Que clasificás hallazgos con severidad y puntuación CVSS.</li>
+<li>Que ordenás evidencia reproducible (payload, request, respuesta).</li>
+<li>Que proponés remediación priorizada, no solo listas de problemas.</li>
+<li>Que presentás tu portafolio como un proyecto integral, no como tareas sueltas.</li>
+</ul>
+
+<h2>La estructura del informe final</h2>
+<p>Un informe de auditoría profesional tiene un orden fijo que se repite en todas las consultoras. Memorizalo porque es el esqueleto de tu portafolio:</p>
+<table>
+<thead>
+<tr><th>Sección</th><th>Qué contiene</th><th>Para quién</th></tr>
+</thead>
+<tbody>
+<tr><td>Resumen ejecutivo</td><td>Qué se auditó, cuántos hallazgos, riesgo general</td><td>Gerencia / cliente</td></tr>
+<tr><td>Alcance y metodología</td><td>Objetivo, autorización, herramientas, fechas</td><td>Todos</td></tr>
+<tr><td>Hallazgos con severidad</td><td>Tabla de CVSS, prioridad y estado</td><td>Seguridad y desarrollo</td></tr>
+<tr><td>Detalle de hallazgos</td><td>Evidencia, impacto y remediación de cada uno</td><td>Desarrolladores</td></tr>
+<tr><td>Plan de remediación</td><td>Orden de corrección según riesgo y esfuerzo</td><td>Gerencia y desarrollo</td></tr>
+</tbody>
+</table>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Recopilar y unificar los hallazgos</h3>
+<p>Juntá los hallazgos de los proyectos 1 a 6 en una sola tabla maestra. Cada fila debe tener: el hallazgo, el proyecto de origen, la ubicación exacta y la severidad inicial. Esta tabla es la materia prima del informe:</p>
+<pre><code>| Proyecto | Hallazgo                | Ubicacion         | Severidad |
+|----------|-------------------------|-------------------|-----------|
+| P1       | Version de PHP antigua  | DVWA login        | Informativa |
+| P2       | Cookie sin HttpOnly     | Sesion            | Media     |
+| P2       | Enumeracion de usuarios | Login             | Baja      |
+| P3       | SQL Injection           | /sqli/?id=1       | Critica   |
+| P4       | XSS almacenado          | Comentarios       | Alta      |
+| P4       | Ausencia de CSP         | Headers           | Media     |
+| P6       | API sin rate limiting   | /health           | Media     |</code></pre>
+<p>Revisá que ningún hallazgo quede afuera: el informe final debe contener TODO lo que encontraste, incluso los informativos. Un informe que "olvida" un hallazgo alto no es profesional: parece una omisión deliberada.</p>
+
+<h3>2. Severidad con CVSS</h3>
+<p>La severidad se estandariza con CVSS (Common Vulnerability Scoring System), la escala que usa toda la industria. Calculá el puntaje base con la calculadora pública de NVD para los hallazgos principales y agrupá el resto con las categorías:</p>
+<table>
+<thead>
+<tr><th>Rango CVSS</th><th>Severidad</th><th>Prioridad de remediación</th></tr>
+</thead>
+<tbody>
+<tr><td>9.0 - 10.0</td><td>Crítica</td><td>Corregir de inmediato</td></tr>
+<tr><td>7.0 - 8.9</td><td>Alta</td><td>Corregir dentro de la semana</td></tr>
+<tr><td>4.0 - 6.9</td><td>Media</td><td>Corregir dentro del mes</td></tr>
+<tr><td>0.1 - 3.9</td><td>Baja</td><td>Planificar</td></tr>
+<tr><td>0.0</td><td>Informativa</td><td>Registrar y monitorear</td></tr>
+</tbody>
+</table>
+<p>La tabla final de hallazgos debe tener la columna CVSS, porque es el lenguaje común entre tu informe y el sistema de tickets del equipo de desarrollo. Un hallazgo sin CVSS es un hallazgo que cuesta comparar.</p>
+
+<h3>3. Evidencia reproducible</h3>
+<p>Cada hallazgo del detalle se apoya en evidencia que cualquiera pueda reproducir en el laboratorio: el request exacto, el payload y la respuesta. La plantilla de detalle de hallazgo:</p>
+<pre><code>## Hallazgo: SQL Injection (Critica, CVSS 9.8)
+
+### Descripcion
+El parametro id de /vulnerabilities/sqli permite inyectar SQL.
+
+### Evidencia
+Peticion:
+GET /vulnerabilities/sqli/?id=1' OR '1'='1 HTTP/1.1
+Cookie: PHPSESSID=[sesion]
+
+Resultado: la pagina devuelve todos los usuarios de la tabla users.
+
+### Impacto
+Lectura total de la base (usuarios y hashes).
+
+### Remediacion
+Consultas parametrizadas con PDO; cuenta de BD con minimo privilegio.</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La evidencia va con la sesión y los datos del laboratorio anonimizados: en un informe real se censuran cookies, tokens y cualquier dato que no sea estrictamente necesario para reproducir. Un reporte que pega una cookie viva o datos personales del cliente es un incidente de seguridad en sí mismo. Acostumbrate a censurar desde tu primer informe.</div>
+
+<h3>4. Plan de remediación priorizado</h3>
+<p>La sección que más valor le agrega al informe es el plan: el orden en que se corrigen los hallazgos según riesgo y esfuerzo. No alcanza con decir "hay SQLi": hay que proponer qué se arregla primero y por qué. La matriz simple riesgo/beneficio:</p>
+<pre><code>1. Critica, esfuerzo bajo - SQL Injection: parametrizar (dias).
+2. Alta, esfuerzo bajo   - XSS almacenado: escapar salida + CSP.
+3. Alta, esfuerzo medio  - Acceso sin auth en API: agregar tokens.
+4. Media, esfuerzo bajo  - Cookie sin HttpOnly: agregar flag.
+5. Media, esfuerzo medio - Rate limiting en API: limite por IP/usuario.
+6. Baja, esfuerzo bajo   - Mensaje generico de login.
+7. Informativa           - Version antigua: actualizar en ciclo normal.</code></pre>
+<p>El plan ordena por severidad, pero también por esfuerzo: dos hallazgos críticos con un día de trabajo se atienden antes que uno crítico que requiere refactorizar toda la app. Esa priorización es la que un gerente aprueba y un desarrollador ejecuta.</p>
+
+<h3>5. Resumen ejecutivo</h3>
+<p>El resumen ejecutivo es lo único que leerá la gerencia. Va al principio del informe y dice, en una página o menos: qué se auditó, cuántos hallazgos, cuál es el riesgo general y qué recomienda. Plantilla:</p>
+<pre><code>## Resumen ejecutivo
+
+Se audito el laboratorio DVWA local (alcance en seccion 2)
+entre el [fecha] y el [fecha].
+
+Se identificaron 7 hallazgos: 1 critico, 1 alto, 3 medios,
+1 bajo y 1 informativo. El riesgo general de la aplicacion es
+ALTO: existen fallos de inyeccion y de almacenamiento de
+contenido no confiable que permitirian acceso a la base.
+
+Se recomienda priorizar la remediacion de la inyeccion SQL
+y del XSS almacenado, ambas de correccion de bajo esfuerzo.</code></pre>
+<p>Ese texto de cinco líneas comunica el resultado completo del portafolio. Si no podés escribir el resumen, es señal de que el trabajo no está terminado.</p>
+
+<h3>6. Presentar el portafolio</h3>
+<p>El informe final es el eje, pero el portafolio se presenta en tres lugares con tres formatos:</p>
+<table>
+<thead>
+<tr><th>Lugar</th><th>Qué mostrás</th><th>Cómo</th></tr>
+</thead>
+<tbody>
+<tr><td>GitHub</td><td>Los 7 repos con reportes y evidencias</td><td>Perfil con ancla a los tres más fuertes</td></tr>
+<tr><td>Entrevista</td><td>El recorrido completo en 10 minutos</td><td>Screen share del informe y de un hallazgo en vivo</td></tr>
+<tr><td>Cliente / freelance</td><td>El informe final como propuesta</td><td>PDF con resumen ejecutivo primero</td></tr>
+</tbody>
+</table>
+<p>En la entrevista, el guion de presentación del portafolio: "audité el laboratorio de punta a punta: reconocimiento, autenticación, inyección, cliente, servidor y API. Encontré 7 hallazgos con 1 crítico, y el informe final explica cómo corregirlos por prioridad. El repo tiene todo el proceso reproducible." Eso, en voz alta, con el informe a la vista, es tu presentación completa.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Prepará una demo de un minuto con el hallazgo más vistoso: la SQLi. Abrí el payload <code>1' OR '1'='1</code> en el laboratorio, mostrá que devuelve todos los usuarios, y después mostrá la misma app corregida con consultas parametrizadas devolviendo solo el usuario correcto. Ese contraste de "vulnerable vs corregido" es el momento más memorable de tu entrevista: lo que ven es que entendés el problema y su solución, no solo que copiaste un payload.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá la tabla maestra de hallazgos de los seis proyectos y contá cuántos tenés por severidad.</li>
+<li>Calculá el CVSS de tu hallazgo más alto con la calculadora de NVD y anotá el vector.</li>
+<li>Reescribí un hallazgo con la plantilla de evidencia reproducible y censurá la sesión.</li>
+<li>Escribí tu resumen ejecutivo en cinco líneas y que un amigo lo lea sin más contexto.</li>
+<li>Grabá tu presentación de diez minutos del portafolio y cronometrala.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Los tres errores que hunden un informe de auditoría: pegar datos reales o sesiones sin censurar (un incidente de seguridad), inflar severidades sin CVSS que lo respalde (se pierde credibilidad al instante), y entregar reportes sueltos sin resumen ejecutivo (nadie los lee). El informe final existe para que un gerente entienda el riesgo en una página y un desarrollador sepa por dónde arrancar: si no logra eso, el portafolio falló por comunicación, no por técnica.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El informe se entrega en dos formatos</strong>: el ejecutivo para gerencia y el técnico con evidencia para desarrollo. Un solo documento no sirve para ambos públicos.</li>
+<li><strong>Los hallazgos se cierran en un ciclo</strong>: el informe inicial se acompaña de una reunión de remediación y de una re-prueba (retest) de los hallazgos corregidos. El portafolio gana cuando mostrás el ciclo completo con el retest.</li>
+<li><strong>Se censura todo lo que no es necesario</strong>: tokens, cookies y datos personales se omiten o anonimizan. La evidencia se describe con requests reconstruidos, nunca con datos vivos de producción.</li>
+<li><strong>El informe tiene fecha y versión</strong>: los informes de auditoría se versionan y se re-emiten al corregir hallazgos. Un informe sin fecha ni versión no sirve como registro legal ni técnico.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El informe tiene las cinco secciones: resumen ejecutivo, alcance, hallazgos, detalle y plan de remediación.</li>
+<li>La tabla de hallazgos incluye todos los de los proyectos 1 a 6, con severidad y CVSS.</li>
+<li>Cada hallazgo del detalle tiene evidencia reproducible con request, payload y respuesta, censurada.</li>
+<li>El resumen ejecutivo se entiende en una página sin leer el resto.</li>
+<li>Podés presentar el portafolio completo en menos de diez minutos, con la demo de la SQLi incluida.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>El informe final de auditoría en Markdown dentro del repo principal (o convertido a PDF).</li>
+<li>El repo del portafolio con los seis proyectos de origen y la carpeta <code>evidencias/</code>.</li>
+<li>La tabla maestra de hallazgos con severidad y CVSS.</li>
+<li>El plan de remediación priorizado por riesgo y esfuerzo.</li>
+<li>El link del perfil de GitHub con el informe destacado.</li>
+</ul>
+
+<p class="lesson-end">Con esto cerraste el portafolio completo de seguridad: siete proyectos que van del reconocimiento al informe final profesional, con explotación y remediación en cada etapa. Ya tenés lo necesario para postularte, mostrar el trabajo y defenderlo en una entrevista o ante un cliente. El resto es práctica continua: a auditar se ha dicho.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

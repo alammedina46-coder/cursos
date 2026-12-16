@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript para backend - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>TypeScript para backend</h1>
+<p class="lead">Si buscas trabajo de Node backend en 2026, TypeScript no es una opción: es la norma. TypeScript agrega tipos a JavaScript y detecta errores antes de que corran. Esta lección te deja funcional con TS en Node/Express + Prisma, que es exactamente el stack de los proyectos modernos.</p>
+
+<h2>Qué es TypeScript y por qué importa</h2>
+<blockquote>TypeScript es un superconjunto de JavaScript: todo lo que es válido en JS lo es en TS, y además puedes declarar tipos. El navegador y Node no lo entienden, así que se <strong>compila a JavaScript</strong> antes de ejecutarse.</blockquote>
+<p>¿Qué te da en la práctica?</p>
+<ul>
+<li><strong>Errores antes de ejecutar:</strong> un error de tipeo en una propiedad se detecta al escribir, no en producción.</li>
+<li><strong>Autocompletado:</strong> el editor conoce la forma de tus datos (especialmente con Prisma y zod).</li>
+<li><strong>Refactor seguro:</strong> cambiar un nombre de campo y que el compilador te diga todo lo que se rompe.</li>
+<li><strong>Contratos explícitos:</strong> funciones que declaran qué reciben y qué devuelven. Los equipos lo exigen.</li>
+</ul>
+
+<h2>Instalar y configurar TypeScript en un proyecto Node</h2>
+<pre><code>npm init -y
+npm install -D typescript @types/node tsx
+npx tsc --init</code></pre>
+<ul>
+<li><code>typescript</code>: el compilador.</li>
+<li><code>@types/node</code>: tipos de Node (process, fs, http).</li>
+<li><code>tsx</code>: ejecuta .ts directo en desarrollo (sin compilar aparte). Es el reemplazo moderno de ts-node.</li>
+</ul>
+<p>Configura <code>tsconfig.json</code> con lo mínimo profesional:</p>
+<pre><code>{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src"]
+}</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+<code>strict: true</code> no es opcional. Es lo que activa todos los chequeos de tipos y es la configuración por defecto en proyectos serios. Si algo no compila con strict, es porque tu código tiene un problema real que el compilador encontró antes que un bug de producción.
+</div>
+
+<h2>Los scripts del package.json</h2>
+<pre><code>{
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  }
+}</code></pre>
+<p><code>tsx watch</code> reinicia tu servidor al guardar. <code>tsc</code> compila a la carpeta <code>dist</code> (lo que se usa en producción). <code>typecheck</code> solo revisa tipos sin compilar, perfecto para CI.</p>
+
+<h2>Tipos básicos que usarás todos los días</h2>
+<pre><code>// src/ejemplos/tipos.ts
+const nombre: string = "Ana";
+const edad: number = 28;
+const activo: boolean = true;
+const etiquetas: string[] = ["trabajo", "urgencia"];
+
+let puntaje: number | null = null;   // union type: número o null
+type Rol = "user" | "admin";          // union de valores literales
+const rol: Rol = "admin";
+
+interface Usuario {
+  id: string;
+  nombre: string;
+  email: string;
+  rol: Rol;
+  creadoEn: Date;
+}
+
+const usuario: Usuario = {
+  id: "u_1",
+  nombre: "Ana",
+  email: "ana@correo.com",
+  rol: "admin",
+  creadoEn: new Date()
+};</code></pre>
+
+<h2>Funciones tipadas</h2>
+<pre><code>function calcularTotal(precios: number[], descuento: number): number {
+  const bruto = precios.reduce((a, b) =&gt; a + b, 0);
+  return bruto * (1 - descuento);
+}
+
+// Parámetro opcional con ? y valor por defecto
+function saludar(nombre: string, saludo?: string): string {
+  return `${saludo ?? "Hola"}, ${nombre}`;
+}</code></pre>
+
+<h2>Express + TypeScript</h2>
+<p>Instala los tipos de Express:</p>
+<pre><code>npm install express
+npm install -D @types/express</code></pre>
+<pre><code>// src/index.ts
+import express, { Request, Response, NextFunction } from "express";
+
+const app = express();
+app.use(express.json());
+
+interface Tarea {
+  id: number;
+  titulo: string;
+  completada: boolean;
+}
+
+const tareas: Tarea[] = [];
+
+app.get("/api/tareas", (_req: Request, res: Response) =&gt; {
+  res.json(tareas);
+});
+
+app.post("/api/tareas", (req: Request, res: Response) =&gt; {
+  const { titulo } = req.body as { titulo?: string };
+  if (!titulo) {
+    res.status(400).json({ error: "titulo es obligatorio" });
+    return;
+  }
+  const nueva: Tarea = { id: tareas.length + 1, titulo, completada: false };
+  tareas.push(nueva);
+  res.status(201).json(nueva);
+});
+
+const PORT = Number(process.env.PORT) || 3000;
+app.listen(PORT, () =&gt; console.log(`API en http://localhost:${PORT}`));</code></pre>
+<p>El <code>req.body</code> llega como <code>any</code>. Nunca lo uses sin tipar: con zod (lección 05-01) se infiere el tipo del esquema y se valida al mismo tiempo.</p>
+
+<h2>zod infiere tus tipos (el combo del stack moderno)</h2>
+<pre><code>import { z } from "zod";
+
+const tareaSchema = z.object({
+  titulo: z.string().min(3).max(120),
+  completada: z.boolean().optional()
+});
+
+// El tipo Sale SOLO del esquema, sin duplicar:
+type TareaInput = z.infer&lt;typeof tareaSchema&gt;;</code></pre>
+<p>Este patrón (zod para validar + inferir tipos) es el estándar de la industria en proyectos Node modernos.</p>
+
+<h2>Tipado de la request con el payload de tu usuario</h2>
+<p>Cuando tu middleware de autenticación carga el usuario en la request, tipa el objeto global de Express:</p>
+<pre><code>// src/types/express.d.ts
+declare global {
+  namespace Express {
+    interface Request {
+      usuario?: { id: string; rol: "user" | "admin" };
+    }
+  }
+}
+export {};</code></pre>
+<pre><code>// uso en un controlador
+app.get("/api/me", (req: Request, res: Response) =&gt; {
+  const usuario = req.usuario;   // autocompletado + tipos
+  res.json(usuario);
+});</code></pre>
+
+<h2>Prisma genera tipos por ti</h2>
+<p>Una de las mayores ventajas de Prisma con TS: al correr <code>prisma generate</code>, crea tipos de tus modelos. Tu código queda tipado con la base de datos:</p>
+<pre><code>import { PrismaClient, Usuario } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+async function crearUsuario(data: { nombre: string; email: string }): Promise&lt;Usuario&gt; {
+  return prisma.usuario.create({ data });
+}</code></pre>
+
+<h2>Errores y buenas prácticas en el trabajo</h2>
+<table>
+<tr><th>Error común</th><th>Solución</th></tr>
+<tr><td>Usar <code>any</code> por todos lados</td><td>Estás perdiendo todo el beneficio. Tipa o infiere con zod/Prisma.</td></tr>
+<tr><td>Tipos duplicados a mano</td><td>Deriva de tu esquema: <code>z.infer</code>, <code>Prisma.UsuarioGetPayload</code>.</td></tr>
+<tr><td>Ignorar errores de compilación</td><td>Corre <code>npm run typecheck</code> antes de cada commit y en CI.</td></tr>
+<tr><td>No distinguir <code>unknown</code> vs <code>any</code></td><td><code>unknown</code> te obliga a validar antes de usarlo (lo correcto para entradas externas).</td></tr>
+</table>
+<ul>
+<li>Mantén <code>strict</code> activo y no lo apagues "para avanzar rápido".</li>
+<li>Agrega <code>typecheck</code> a tu pipeline de CI (lección 06-04) para que nada se rompa en producción.</li>
+<li>Los comentarios explican el "porqué"; los tipos explican el "qué". Usa ambos bien.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un proyecto Node con TypeScript (typescript, @types/node, tsx).</li>
+<li>Escribe una función <code>calcularTotal(precios: number[], descuento: number): number</code> con tipos.</li>
+<li>Arma una mini API Express tipada de tareas con <code>strict: true</code>.</li>
+<li>Usa zod para validar el body de <code>POST /api/tareas</code> e infiere el tipo de entrada.</li>
+<li>Ejecuta <code>npm run typecheck</code> y corrige los errores que aparezcan.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

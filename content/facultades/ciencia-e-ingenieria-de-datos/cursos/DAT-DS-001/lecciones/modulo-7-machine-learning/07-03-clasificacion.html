@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clasificación: logística, árboles y KNN - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Clasificación: logística, árboles y KNN</h1>
+<p class="lead">Cuando el target es una categoría, estamos en territorio de clasificación: ¿este cliente se va o se queda?, ¿este correo es spam?, ¿esta operación es fraude? Acá vienen tres modelos fundamentales con lógicas muy distintas, y aprender a elegir entre ellos es una habilidad de trabajo real.</p>
+
+<blockquote>
+Un clasificador no solo responde "sí o no": devuelve una probabilidad. La gracia es que esa probabilidad te permite jugar con el umbral: tal vez solo querés marcar como fraude las operaciones con más del 90% de chance, y dejar el resto en revisión manual.
+</blockquote>
+
+<h2>Clasificación binaria y multiclase</h2>
+<p>La <strong>clasificación binaria</strong> tiene dos clases (spam/no spam, churn/sin churn). La <strong>multiclase</strong> tiene tres o más (tipo de producto, especie de flor, idioma del texto). La mayoría de los modelos de scikit-learn manejan ambas con el mismo código: solo cambia el dataset.</p>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=0.25, random_state=42
+)
+
+modelo = LogisticRegression(max_iter=300)
+modelo.fit(X_train, y_train)
+print("Exactitud:", modelo.score(X_test, y_test))</code></pre>
+<p>En la multiclase, scikit-learn internamente hace "uno contra el resto": compara cada clase contra todas las demás y combina las probabilidades. Para vos, el código es idéntico al binario.</p>
+
+<h3>Qué hace `max_iter`</h3>
+<p>La regresión logística no resuelve el modelo con una fórmula cerrada: <strong>itera</strong> acercándose de a poco a los pesos óptimos. Si llega al límite de iteraciones sin converger, scikit-learn te avisa con un warning y los pesos quedan medio ajustados. Subir <code>max_iter</code> (300, 500, 1000) le da más pasos para converger. Si aún así no converge, suele ser problema de features mal escaladas, no de iteraciones.</p>
+
+<h2>Regresión logística</h2>
+<p>A pesar del nombre, es un clasificador. Aplica una función sigmoide sobre la salida lineal y transforma el resultado en una probabilidad entre 0 y 1. Es rápido, interpretable (los coeficientes siguen diciendo cuánto empuja cada feature hacia cada clase) y es un excelente punto de partida para cualquier problema de clasificación.</p>
+<pre><code>probabilidades = modelo.predict_proba(X_test)
+print("Probabilidades de las 3 clases para la primera fila:", probabilidades[0])
+print("Suma:", probabilidades[0].sum())</code></pre>
+<p><code>predict_proba</code> devuelve una probabilidad por clase, y las columnas suman 1. Ese vector es oro: podés decidir el umbral con el que vas a actuar, no el que el modelo eligió por defecto.</p>
+
+<h3>El límite lineal de la logística</h3>
+<p>La regresión logística dibuja un límite recto (un hiperplano) entre clases. Si los datos no se pueden separar con una línea, el modelo se queda corto: es exactamente la situación donde un árbol o un ensamble gana. No es una falla: es su supuesto. Saber esto te evita horas probando logística donde nunca va a andar, y te dice cuándo pasar a modelos no lineales.</p>
+
+<h2>Árboles de decisión</h2>
+<p>Un árbol de decisión separa los datos con preguntas en cascada: "¿edad mayor a 35? ¿saldo menor a 500?" Cada pregunta divide un grupo y el camino completo hasta una hoja define la clase. Son muy interpretables (se pueden dibujar) y manejan features numéricas y categóricas mezcladas sin escalar nada.</p>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+
+arbol = DecisionTreeClassifier(max_depth=3, random_state=42)
+arbol.fit(X_train, y_train)
+print("Árbol exactitud:", arbol.score(X_test, y_test))
+print("Profundidad usada:", arbol.get_depth())</code></pre>
+<p>Sin límites, un árbol crece hasta memorizar cada ejemplo: por eso se le pone <code>max_depth</code> (podas de profundidad) y <code>min_samples_leaf</code> (mínimo de ejemplos por hoja). Esa poda es la diferencia entre un árbol que generaliza y uno que memoriza.</p>
+
+<h3>Leer el árbol: el camino de las preguntas</h3>
+<p>La interpretabilidad de un árbol no es teórica: <code>plot_tree</code> lo dibuja y cada rama se lee como una regla del negocio. "Si edad es mayor a 35 y saldo menor a 500, marcar como deudor" es una frase que cualquier persona entiende. Eso lo hace el modelo favorito cuando el negocio pregunta "¿por qué se tomó esta decisión?" La profundidad también importa: <code>max_depth=3</code> da un árbol de 3 niveles de preguntas, entendible de una mirada; un árbol de profundidad 20 no se lee ni se explica.</p>
+
+<h2>KNN: k vecinos más cercanos</h2>
+<p>El vecino más cercano no aprende reglas: guarda todos los ejemplos de entrenamiento y, al llegar una fila nueva, mira los <code>k</code> ejemplos más parecidos y vota por mayoría. Simple, sin entrenamiento real, y su poder depende de cómo midamos "parecido" (la distancia).</p>
+<pre><code>from sklearn.neighbors import KNeighborsClassifier
+
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+print("KNN exactitud:", knn.score(X_test, y_test))</code></pre>
+<ul>
+<li><strong>K chico</strong>: modelo sensible al ruido, bordes muy nerviosos.</li>
+<li><strong>K grande</strong>: suave, pero puede perder detalles finos.</li>
+<li><strong>Base de KNN</strong>: las distancias. Con features en escalas distintas, una columna domina a las demás; por eso KNN exige escalar.</li>
+<li><strong>Costo</strong>: guarda todos los datos en memoria y busca vecinos en cada predicción, lento con datasets grandes.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+KNN y distancia = escala. Si una feature va de 0 a 100 y otra de 0 a 1, la primera domina la distancia y la segunda deja de importar. La lección 07-06 (StandardScaler) es obligatoria antes de usar KNN sobre datos reales.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: tirar KNN sobre datos crudos y reportar la exactitud como si el modelo fuera malo. No es el modelo el que falla: es la escala. Con una columna en miles de unidades, KNN está mirando una sola dimensión sin querer. La corrección: estandarizar siempre antes de KNN (y de cualquier modelo basado en distancia), y recién después comparar contra la línea base de la regresión logística.
+</div>
+
+<h2>Cuándo usar cada uno</h2>
+<table>
+<thead>
+<tr><th>Modelo</th><th>Ventaja</th><th>Cuándo elegirlo</th></tr>
+</thead>
+<tbody>
+<tr><td>Logística</td><td>Rápida, interpretable, da probabilidades</td><td>Como línea base y para explicar al negocio</td></tr>
+<tr><td>Árbol</td><td>No necesita escala, interpretable</td><td>Con categóricas, pocas features, cuando importa explicar</td></tr>
+<tr><td>KNN</td><td>Simple, sin supuestos</td><td>Datasets chicos, cuando no hay regla clara</td></tr>
+</tbody>
+</table>
+<p>En la práctica, ninguno de estos tres suele ser el modelo final de un proyecto serio: se usan como línea base y de referencia. Los ganadores suelen ser los ensambles de la lección 07-05. Pero entender estos tres te da el vocabulario para leer cualquier modelo que venga después.</p>
+
+<h2>Predict vs predict_proba: decidir con el umbral</h2>
+<p>El método <code>predict</code> te devuelve la clase ganadora: toma la probabilidad más alta (o compara contra el umbral 0.5 en binario) y responde la etiqueta. <code>predict_proba</code> te devuelve la probabilidad cruda de cada clase, y es mucho más útil: con ella vos decidís el umbral según el costo de cada error. Si un falso positivo es muy caro, exigís una probabilidad alta antes de marcar algo; si un falso negativo es el problema, bajás el umbral para no dejar pasar casos.</p>
+<pre><code>probabilidades = modelo.predict_proba(X_test)
+print("Probabilidad de clase 1 en la primera fila:", probabilidades[0, 1])
+
+# Decisión manual: marcar solo si la probabilidad supera el 70%
+manual = (probabilidades[:, 1] &gt; 0.7).astype(int)
+print("Predicciones con umbral 0.7:", manual[:10])</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En problemas de negocio, el modelo no es el que toma la decisión final: vos le ajustás el umbral. Un buen entregable es la curva de "cuántos casos marcaría por cada umbral", y el negocio elige el punto que equilibra el costo de los errores.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Comparar los tres modelos sobre el mismo dataset, con un árbol podado, una logística con probabilidades y un KNN ya escalado para que sea justo.</p>
+<pre><code>from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data, iris.target, test_size=0.25, random_state=42
+)
+
+escalador = StandardScaler()
+X_train_s = escalador.fit_transform(X_train)
+X_test_s = escalador.transform(X_test)
+
+modelos = [
+    ("Logística", LogisticRegression(max_iter=300), X_train_s, X_test_s),
+    ("Árbol", DecisionTreeClassifier(max_depth=3, random_state=42), X_train, X_test),
+    ("KNN", KNeighborsClassifier(n_neighbors=5), X_train_s, X_test_s),
+]
+for nombre, modelo, Xtr, Xte in modelos:
+    modelo.fit(Xtr, y_train)
+    print(f"{nombre}: {modelo.score(Xte, y_test):.3f}")</code></pre>
+<p>El árbol corre sobre datos crudos y los otros dos sobre datos escalados: cada modelo recibe lo que su lógica necesita. Comparar los tres en las mismas condiciones es la única comparación justa.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La línea base es logística</strong>: es rápida, corre en cualquier máquina y su exactitud define el piso a superar. Si un modelo caro no le gana a la logística, no hay negocio.</li>
+<li><strong>Con predict_proba se arma el negocio</strong>: en fraude, por ejemplo, el equipo no usa el "sí/no" crudo, sino la probabilidad y decide cuánto quiere tolerar falsos positivos según el costo de revisar cada caso.</li>
+<li><strong>Árboles para explicar</strong>: cuando el negocio pregunta "por qué se marcó esta operación", un árbol de decisión se dibuja y se responde con el camino de preguntas. Es la diferencia entre "el modelo dijo" y "el modelo dijo porque".</li>
+<li><strong>El dataset manda</strong>: con cientos de miles de filas, KNN queda descartado por velocidad; se va directo a logística o ensambles. La elección de modelo es casi siempre un trade-off de recursos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>load_iris</code> y separá con el 30% para test.</li>
+<li>Entrená una <code>LogisticRegression</code> y mostrá <code>predict_proba</code> de las primeras 3 filas de test.</li>
+<li>Entrená un <code>DecisionTreeClassifier</code> sin podar y otro con <code>max_depth=3</code>: compará exactitud en train y en test.</li>
+<li>Entrená un <code>KNeighborsClassifier</code> con <code>n_neighbors=3</code> y otro con <code>n_neighbors=20</code>: ¿cuál generaliza mejor?</li>
+<li>Escalá los datos con <code>StandardScaler</code> y repetí el KNN: ¿cambió la exactitud?</li>
+</ol>
+<p>Si completaste los 5 pasos, ya manejás tres familias de clasificadores y sabés qué le pide cada uno a tus datos.</p>
+<p class="lesson-end">Siguiente lección: cómo medir bien, porque la exactitud sola miente.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

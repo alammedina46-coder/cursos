@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardening de bases de datos - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 5 · Hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Hardening de bases de datos</h1>
+<p class="lead">La base de datos es el botín: ahí están los usuarios, los correos y los datos del negocio que el atacante quiere robar. Y sin embargo, suele ser el servicio más expuesto y con los permisos más inflados del stack. Esta lección cubre privilegios mínimos, el fin del usuario root en la aplicación, cifrado en reposo, acceso por red acotado y backups cifrados, con ejemplos concretos para PostgreSQL y MySQL.</p>
+
+<blockquote>
+La base de datos no se defiende solo con la aplicación: se defiende en su propia capa. Un servidor de bases tiene que rechazar conexiones que no vienen de quien corresponde, ejecutar la aplicación con el mínimo de permisos posible y guardar los datos cifrados tanto en disco como en los backups. Si un atacante llega a la base con SQL injection, lo único que lo frena es lo que vos configuraste en la base, no lo que escribiste en la app.
+</blockquote>
+
+<h2>Privilegios mínimos: no root en la aplicación</h2>
+<p>La aplicación que sirve el sitio no necesita ser administradora de la base: solo necesita SELECT, INSERT, UPDATE y DELETE sobre las tablas de su esquema. Usar <code>root</code> o el superusuario de PostgreSQL en la cadena de conexión es regalarle al atacante, en caso de SQL injection o de compromiso de la app, la capacidad de borrar bases, crear usuarios y hasta tomar el sistema a través de extensiones. Se crea un usuario dedicado por aplicación, con permisos solo sobre lo que usa.</p>
+<table>
+<thead>
+<tr><th>Necesidad de la app</th><th>Permiso</th><th>Permiso que NO debe tener</th></tr>
+</thead>
+<tbody>
+<tr><td>Leer datos</td><td><code>SELECT</code></td><td><code>DROP TABLE</code></td></tr>
+<tr><td>Escribir registros</td><td><code>INSERT</code>, <code>UPDATE</code></td><td><code>CREATE USER</code></td></tr>
+<tr><td>Borrar registros</td><td><code>DELETE</code></td><td><code>ALTER TABLE</code></td></tr>
+<tr><td>Ejecutar migraciones</td><td><code>DDL</code> de su esquema</td><td>Superuser</td></tr>
+</tbody>
+</table>
+<p>La separación entre <strong>aplicación</strong> y <strong>migraciones</strong> es una práctica de producción: el usuario de la app no ejecuta DDL, y las migraciones las corre un rol con permisos temporales desde el pipeline de deploy. Así, un compromiso de la aplicación no puede cambiar el esquema ni crear privilegios.</p>
+
+<h3>Usuarios separados y esquemas acotados</h3>
+<p>En PostgreSQL se otorgan privilegios por esquema con <code>GRANT</code>, y en MySQL se limitan a una base específica. La regla es "un usuario, una app, una base": jamás compartir credenciales de base entre aplicaciones distintas, porque un compromiso en una contamina a la otra. El nombre de usuario y la contraseña de la base se administran como secretos, al mismo nivel que la clave de firma.</p>
+
+<h2>Cifrado en reposo y en tránsito</h2>
+<p>El <strong>cifrado en reposo</strong> protege los datos cuando el disco se roba físicamente, se descarta o se monta en otro servidor. PostgreSQL y MySQL lo implementan a nivel de tablaspace (TDE) o, más común, con cifrado del filesystem a nivel del sistema operativo (LUKS en Linux) o del proveedor de nube (EBS/disk encryption). Además, los datos confidenciales sensibles (contraseñas, tokens, tarjetas) se cifran a nivel de columna con la clave en un vault, como segunda capa.</p>
+<table>
+<thead>
+<tr><th>Capa</th><th>Qué protege</th><th>Cómo se implementa</th></tr>
+</thead>
+<tbody>
+<tr><td>Filesystem</td><td>Todo el disco</td><td>LUKS, cifrado de disco del proveedor</td></tr>
+<tr><td>Tablaspace</td><td>Páginas de datos</td><td>Transparent Data Encryption</td></tr>
+<tr><td>Columna</td><td>Datos sensibles puntuales</td><td>pgcrypto, AES en la app con clave en vault</td></tr>
+<tr><td>En tránsito</td><td>Conexiones de la app</td><td>TLS: <code>sslmode=require</code> en PG, TLS en MySQL</td></tr>
+</tbody>
+</table>
+<p>El cifrado en tránsito es igual de obligatorio que en reposo: sin TLS, las credenciales de la conexión y los datos viajan en claro por la red interna, donde un atacante con acceso a un host comprometido puede espiarlas. Las cadenas de conexión modernas exigen <code>sslmode=require</code> o <code>verify-full</code> para validar el certificado del servidor.</p>
+
+<h2>Network ACL: la base no escucha al mundo</h2>
+<p>Una base de datos no debe escuchar en interfaces públicas. Lo normal es que el servidor de bases escuche en la IP privada o en localhost, y que solo los hosts de aplicación tengan permiso de conexión. En PostgreSQL se define en <code>pg_hba.conf</code>; en MySQL con las reglas de host de cada usuario. Combinado con un firewall (ufw, security groups) que solo acepte el puerto de la base desde las IP de la app, la superficie se reduce a casi nada.</p>
+<pre><code># PostgreSQL pg_hba.conf (fragmento seguro)
+# Solo la app desde su red privada, con TLS exigido
+host    appdb   app_user   10.0.1.0/24   scram-sha-256
+hostnossl  appdb  app_user  all          reject
+
+# MySQL: el usuario solo existe para el host de la app
+CREATE USER 'app_user'@'10.0.1.5' IDENTIFIED BY '...';
+GRANT SELECT, INSERT, UPDATE, DELETE ON appdb.* TO 'app_user'@'10.0.1.5';
+FLUSH PRIVILEGES;</code></pre>
+<p>En PostgreSQL la línea <code>hostnossl</code> con <code>reject</code> fuerza que toda conexión de la app use TLS; la alternativa es configurar <code>ssl = on</code> y no permitir <code>hostnossl</code> en absoluto. En MySQL, el usuario nace atado a un host concreto y con los cuatro privilegios justos, no a <code>%</code> ni a <code>root</code>.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Dejar la base expuesta en el puerto por defecto (5432 o 3306) abierto al mundo, o peor, en <code>0.0.0.0</code>, con el usuario <code>root</code> o <code>postgres</code> y contraseña débil o vacía, es el anti-patrón que aparece en los escaneos de Shodan por miles: bases a las que cualquiera se conecta con las credenciales por defecto. La corrección: bindear a la red privada o localhost, exigir TLS, usuario dedicado por app con privilegios mínimos, contraseña fuerte generada al azar y firewall que solo permita las IP de las aplicaciones.
+</div>
+
+<h2>Backups cifrados y restauración probada</h2>
+<p>El backup es parte de la seguridad: si contiene datos reales sin cifrar y se filtra, es una fuga igual que la base. Se cifra con la clave del vault, se almacena fuera de la red principal (otra región, otro proveedor, o frío) y se prueba su restauración de forma periódica. Un backup que nunca se restaura es una promesa vacía: el día del incidente se descubre que estaba corrupto o que nadie recuerda la clave.</p>
+<pre><code># Backup cifrado de PostgreSQL con la clave del entorno
+export BACKUP_KEY=$(cat /run/secrets/backup_key)
+pg_dump -h 127.0.0.1 -U backup_user appdb \
+  | openssl enc -aes-256-cbc -pbkdf2 -pass env:BACKUP_KEY \
+  > /backups/appdb-$(date +%F).sql.enc
+# Verificar que se puede leer (prueba de integridad)
+openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_KEY \
+  -in /backups/appdb-$(date +%F).sql.enc | head -1</code></pre>
+<p>El dump se cifra en el mismo pipeline con AES-256 y una clave que no está en el servidor de bases, sino en un secret del entorno o del vault. La prueba de descifrado inmediata detecta claves rotas antes de que se necesiten. En producción, además, se programa una restauración en un ambiente de pruebas cada cierto período.</p>
+
+<h2>Monitoreo y logging de la base de datos</h2>
+<p>El hardening incluye ver que nadie esté haciendo cosas raras. Se activa el logging de conexiones fallidas, de errores de autenticación y de consultas lentas, y se monitorea el patrón de accesos: muchos intentos desde la misma IP, consultas que nunca deberían existir o conexiones fuera de horario son señales de ataque. Los logs de la base no reemplazan a los de la aplicación: se cruzan para reconstruir un incidente completo.</p>
+<h3>Qué se registra y qué no</h3>
+<p>Se registran usuario, host, hora y acción, pero nunca contraseñas ni datos sensibles de las consultas. La auditoría de PostgreSQL (<code>log_statement</code>, <code>log_connections</code>) y el log de errores de MySQL producen volumen alto: se activan en producción de forma selectiva, se rotan y se envían a un sistema central de logs, porque un log sin rotar ni analizar es basura que llena el disco.</p>
+<pre><code># PostgreSQL: registrar conexiones y autenticaciones fallidas
+log_connections = on
+log_disconnections = on
+log_duration = on
+log_statement = ddl
+# MySQL: registrar intentos de conexion fallidos
+[mysqld]
+log_error = /var/log/mysql/error.log</code></pre>
+
+<h2>Ejemplo completo: hardening de PostgreSQL de punta a punta</h2>
+<p>La secuencia de endurecer una base PostgreSQL nueva, desde el usuario hasta la verificación:</p>
+<pre><code># 1. Crear usuario de app con minimo privilegio
+CREATE ROLE app_user LOGIN PASSWORD 'generar-aleatorio';
+CREATE DATABASE appdb OWNER app_user;
+REVOKE ALL ON DATABASE appdb FROM PUBLIC;
+GRANT CONNECT ON DATABASE appdb TO app_user;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;
+# 2. No escuchar en el mundo
+# editar postgresql.conf: listen_addresses = '10.0.1.1'
+# 3. Solo hosts permitidos y TLS obligatorio en pg_hba.conf
+# 4. Cifrado de datos sensibles por columna con pgcrypto
+CREATE EXTENSION pgcrypto;
+INSERT INTO clientes (nombre, tarjeta) VALUES (
+  'ana', pgp_sym_encrypt('4111-1111-1111-1111', current_setting('app.data_key'))
+);</code></pre>
+<p>Ese flujo cubre los cuatro frentes de la lección: un rol con permisos mínimos (ni DDL ni superuser), bindeo a red privada, reglas de conexión estrictas y cifrado por columna de los datos más sensibles. El último paso del checklist de auditoría es intentar conectarse desde una IP que no está permitida y comprobar que el servidor lo rechaza.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Usuarios por aplicación y por entorno</strong>: dev, staging y prod tienen bases y credenciales separadas, y las credenciales se rotan al detectar cualquier fuga o al salir un integrante del equipo.</li>
+<li><strong>Acceso por red acotado y auditado</strong>: solo los hosts de app se conectan; el acceso de administración usa saltos bastionados y se registra, y el resto del mundo recibe rechazo en el firewall.</li>
+<li><strong>Escaneo de exposición</strong>: se monitorea la visibilidad externa de los puertos de base (con los mismos escaneos que usan los atacantes) para detectar una base que quedó expuesta por error.</li>
+<li><strong>Rotación de backups y de claves</strong>: los backups se retienen según política, se cifran siempre, y la restauración se prueba con cronograma fijo y se documenta.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá PostgreSQL (o MySQL) en Docker local y conectate como superusuario para crear una base <code>appdb</code> y un usuario <code>app_user</code>.</li>
+<li>Otorgale a <code>app_user</code> solo SELECT, INSERT, UPDATE y DELETE sobre una tabla, y verificá que un <code>DROP TABLE</code> con ese usuario falla.</li>
+<li>Cambiá la cadena de conexión para usar TLS (<code>sslmode=require</code> en PostgreSQL) y comprobá que la conexión sigue funcionando.</li>
+<li>Editá <code>pg_hba.conf</code> (o las reglas de host de MySQL) para que solo acepte conexiones desde 127.0.0.1 y probá conectar desde otro host.</li>
+<li>Hacé un <code>pg_dump</code>, cifralo con openssl como en el ejemplo y verificá que el archivo cifrado no se puede leer sin la clave.</li>
+</ol>
+<p>Si completaste los 5 pasos, endurecés una base de datos real y entendés por qué los permisos mínimos y el cifrado se configuran antes que la aplicación, no después.</p>
+<p class="lesson-end">Siguiente lección: hardening de Docker y contenedores, donde el problema se llama root, secrets y capas viejas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

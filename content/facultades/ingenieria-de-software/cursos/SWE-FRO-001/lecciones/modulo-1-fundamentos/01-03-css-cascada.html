@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS: selectores, cascada y especificidad - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>CSS: selectores, cascada y especificidad</h1>
+  <p class="lead">CSS controla cómo se ve tu HTML. Para dominarlo necesitas entender tres conceptos: cómo seleccionar elementos, cómo se decide qué regla gana cuando chocan, y cómo se calcula el espacio que ocupa cada elemento.</p>
+
+  <blockquote>La cascada es la respuesta a la pregunta que todo el mundo hace: "¿por qué este color no cambia por más que lo sobrescriba?". Porque otra regla pesa más. Aprender a calcular quién gana elimina la mayoría de las peleas de una tarde contra el CSS.</blockquote>
+
+  <h2>Dónde se escribe el CSS</h2>
+  <ul>
+    <li><strong>Hoja externa:</strong> un archivo <code>.css</code> enlazado con <code>&lt;link&gt;</code>. Es la opción recomendada.</li>
+    <li><strong>Etiqueta &lt;style&gt;:</strong> CSS dentro del propio documento.</li>
+    <li><strong>Estilo inline:</strong> en el atributo <code>style</code> de un elemento. Hay que evitarlo.</li>
+  </ul>
+  <p>Una regla CSS se compone de un <strong>selector</strong> y un <strong>bloque de declaraciones</strong>:</p>
+  <pre><code>.tarjeta {
+  background-color: white;
+  border-radius: 8px;
+  padding: 16px;
+}</code></pre>
+
+  <h3>Por qué la hoja externa es la recomendada</h3>
+  <p>Separar estilos de estructura tiene tres ventajas: el HTML queda limpio y legible, el mismo CSS se reutiliza en varias páginas y el navegador puede cachear el archivo para que las siguientes visitas no lo vuelvan a descargar. El estilo inline gana especificidad (como verás más abajo), pero hace el mantenimiento imposible: para cambiar un color tendrías que tocar cada elemento en el HTML.</p>
+
+  <h2>Selectores básicos</h2>
+  <ul>
+    <li><strong>Tipo:</strong> <code>p</code> selecciona todos los párrafos.</li>
+    <li><strong>Clase:</strong> <code>.btn</code> selecciona los elementos con esa clase.</li>
+    <li><strong>Id:</strong> <code>#logo</code> selecciona el elemento con ese id. Usa los id solo cuando sea necesario.</li>
+    <li><strong>Atributo:</strong> <code>input[type="text"]</code> selecciona por atributo.</li>
+    <li><strong>Descendiente:</strong> <code>nav a</code> selecciona los enlaces dentro de <code>nav</code>.</li>
+    <li><strong>Combinadores:</strong> <code>h2 + p</code> selecciona el párrafo inmediatamente posterior a un <code>h2</code>.</li>
+  </ul>
+  <pre><code>/* Selecciona los enlaces dentro del menú */
+nav a {
+  text-decoration: none;
+}
+
+/* Selecciona el campo de texto */
+input[type="text"] {
+  border: 1px solid #999;
+}</code></pre>
+
+  <h3>La clase es el selector que usarás casi siempre</h3>
+  <p>En proyectos reales casi todo se estila con clases. ¿Por qué? Las clases se reutilizan, no son únicas (a diferencia del id) y no dependen de la posición exacta del elemento (a diferencia de los selectores de tipo o descendientes largos). Un selector como <code>#header ul li a.menu-link</code> es frágil: cualquier cambio de estructura lo rompe. Prefiere una clase directa: <code>.menu-link</code>.</p>
+
+  <h3>Especificidad de los selectores en detalle</h3>
+  <p>La especificidad se calcula contando. Se suele representar como (a, b, c): los id suman en a, las clases y atributos en b, y los tipos en c. El valor <code>#main .titulo p</code> sería (1, 1, 1): un id, una clase, un tipo. Compara las ternas de izquierda a derecha: gana la de la izquierda más alta. Esa es la forma exacta de decidir qué regla pesa más.</p>
+
+  <h2>La cascada</h2>
+  <p>Cuando dos reglas aplican al mismo elemento, el navegador usa la <strong>cascada</strong>: gana la que se declara más tarde. Por eso el orden de las reglas importa.</p>
+  <pre><code>p { color: red; }
+p { color: blue; }
+/* El párrafo termina en azul porque esa regla va después */</code></pre>
+
+  <h3>El orden real de la cascada</h3>
+  <p>El navegador decide en tres pasos: 1) origen e importancia (los estilos de usuario y los <code>!important</code> pesan por encima de la hoja normal), 2) especificidad (el selector más específico gana) y 3) orden de aparición (si todo lo demás empata, gana la última regla). Saber que el orden es el último desempate explica por qué "mover la regla abajo" a veces arregla el problema.</p>
+
+  <h2>Especificidad</h2>
+  <p>Cuando dos reglas tienen distinta especificidad, la más específica gana aunque esté antes. La jerarquía aproximada es:</p>
+  <ul>
+    <li>Estilo inline: gana a todo.</li>
+    <li><code>#id</code>: muy específico.</li>
+    <li><code>.clase</code> y atributos: específico.</li>
+    <li><code>elemento</code>: poco específico.</li>
+  </ul>
+  <pre><code>p { color: red; }          /* gana si no hay nada más específico */
+.texto { color: blue; }    /* gana a p por ser una clase */
+#titulo { color: green; }  /* gana a todo lo anterior */</code></pre>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Evita <code>!important</code>. Rompe la cascada y hace que los estilos sean difíciles de sobrescribir. Si lo necesitas a menudo, tu HTML o tus selectores tienen un problema.</div>
+
+  <h3>Anti-patrón: la escalada de especificidad</h3>
+  <p>Un error clásico es "arreglar" un estilo roto añadiendo un id, luego <code>!important</code> y luego otro <code>!important</code> que lo pise. El resultado es un CSS imposible de mantener donde nadie sabe qué gana. La corrección real es bajarse la especificidad: usar clases, no anidar selectores sin límite y tocar la causa (a veces la regla correcta está en otro sitio y ni siquiera hace falta especificar más).</p>
+
+  <h2>Unidades de medida</h2>
+  <ul>
+    <li><strong>px:</strong> píxeles fijos. Útil para bordes y líneas.</li>
+    <li><strong>rem:</strong> relativa al tamaño de letra raíz. Ideal para tipografía y espacios.</li>
+    <li><strong>em:</strong> relativa al elemento padre. Cuidado con el anidamiento.</li>
+    <li><strong>%:</strong> relativa al contenedor. Ideal para anchos fluidos.</li>
+    <li><strong>vh/vw:</strong> relativa al alto y ancho de la ventana.</li>
+  </ul>
+
+  <h3>Cuándo elegir cada unidad</h3>
+  <table>
+    <thead>
+      <tr><th>Unidad</th><th>Relativa a</th><th>Uso típico</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>px</td><td>Nada (fija)</td><td>Bordes, sombras, líneas finas</td></tr>
+      <tr><td>rem</td><td>Tamaño de letra raíz</td><td>Tipografía, espaciados, alturas</td></tr>
+      <tr><td>em</td><td>Tamaño de letra del padre</td><td>Padding proporcional a un elemento</td></tr>
+      <tr><td>%</td><td>Contenedor padre</td><td>Anchos fluidos, columnas</td></tr>
+      <tr><td>vh / vw</td><td>Ventana del navegador</td><td>Pantallas completas, hero sections</td></tr>
+    </tbody>
+  </table>
+  <p>La tendencia moderna es usar <code>rem</code> para casi todo el texto y los espacios, y dejar los px para detalles de 1 o 2 píxeles. Así, si la persona usuaria agranda la letra raíz, toda la interfaz escala con ella.</p>
+
+  <h2>El modelo de caja</h2>
+  <p>Todo elemento es una caja con cuatro zonas: <strong>content</strong> (contenido), <strong>padding</strong> (relleno interno), <strong>border</strong> (borde) y <strong>margin</strong> (margen externo).</p>
+  <pre><code>.caja {
+  width: 200px;
+  padding: 16px;
+  border: 2px solid #333;
+  margin: 12px;
+}
+
+/* Con box-sizing el ancho incluye padding y borde */
+* {
+  box-sizing: border-box;
+}</code></pre>
+
+  <h3>La diferencia entre content-box y border-box</h3>
+  <p>Por defecto (content-box), el ancho que declaras es solo el del contenido, y el padding y el borde se suman por fuera. Una caja de 200px con 16px de padding acaba midiendo 232px, lo que rompe cálculos de columnas. Con <code>border-box</code>, los 200px incluyen padding y borde: lo que declaras es el ancho total. Por eso la regla universal <code>* { box-sizing: border-box; }</code> es casi obligatoria en cualquier proyecto.</p>
+
+  <h3>Ejemplo completo: tarjeta con sombra y dos botones</h3>
+  <p>Junta clases, especificidad y modelo de caja en una tarjeta con un botón principal y uno secundario. Observa cómo la clase extra del botón gana a la base gracias a la especificidad:</p>
+  <pre><code>&lt;article class="tarjeta"&gt;
+  &lt;h2 class="titulo"&gt;Plan Pro&lt;/h2&gt;
+  &lt;p&gt;Funciones avanzadas para equipos.&lt;/p&gt;
+  &lt;button class="btn btn-primario"&gt;Elegir&lt;/button&gt;
+  &lt;button class="btn"&gt;Ver detalles&lt;/button&gt;
+&lt;/article&gt;
+
+* { box-sizing: border-box; }
+
+.tarjeta {
+  width: 320px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #eee;
+}
+
+.btn-primario {
+  background: #0b6;
+  color: white;
+}</code></pre>
+  <p>El botón primario tiene dos clases: la base <code>.btn</code> define tamaño y forma, y <code>.btn-primario</code> gana en color porque, con igual especificidad, va después. Así se componen variantes sin duplicar reglas.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En un proyecto real rara vez escribes selectores de la nada: sueles trabajar sobre un sistema de diseño con clases utilitarias o componentes ya estilados. Lo que se espera de ti es que sepas leer el CSS existente y entender por qué gana cada regla. Cuando algo no pinta como esperas, abres DevTools, ves el panel Styles, encuentras la regla que gana (con su origen y especificidad) y decides si tocas el CSS o el problema está en que otra regla más específica la pisa. Es una habilidad de diagnóstico más que de escritura.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: estilar con el id de cada componente (<code>#botonComprar</code>, <code>#tituloPromo</code>) "para ir rápido". Al crecer el proyecto, cada cambio requiere más y más especificidad, y terminas escribiendo <code>#main #sidebar .boton-primario:hover</code> con <code>!important</code>. Corrección: usa clases con nombres claros, mantén la especificidad baja y deja que la cascada haga su trabajo.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Aplica <code>box-sizing: border-box</code> a todos los elementos con <code>*</code>. Así el ancho que declaras es el ancho real y es mucho más fácil calcular espacios.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una página con un <code>&lt;h1&gt;</code> y dos <code>&lt;p&gt;</code> con clase <code>texto</code>.</li>
+    <li>Estila los párrafos con una clase y observa cómo cambia el color.</li>
+    <li>Añade una regla por tipo que contradiga a la clase y comprueba cuál gana.</li>
+    <li>Añade un selector con id y comprueba que pisa a la clase aunque vaya antes.</li>
+    <li>Da a una caja <code>width</code>, <code>padding</code> y <code>border</code>, y mide su ancho en DevTools.</li>
+    <li>Activa <code>box-sizing: border-box</code> y compara el resultado.</li>
+  </ol>
+  <p>Ya controlas la base de CSS. En la siguiente lección pondrás elementos en pantalla con Flexbox y Grid.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

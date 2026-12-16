@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKI, certificados y TLS - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 2 · Criptografía y PKI</span>
+</header>
+<main class="lesson-content">
+<h1>PKI, certificados y TLS</h1>
+<p class="lead">La infraestructura de clave pública (PKI) es el sistema de confianza que sostiene HTTPS, las firmas de software y la autenticación de servidores. Sus piezas son los certificados X.509, las autoridades certificadoras y la cadena de confianza que va del certificado del servidor hasta la raíz que tu sistema operativo confía. Esta lección te enseña a leer un certificado, a verificar una cadena y a auditar una configuración TLS como lo hace un analista.</p>
+
+<blockquote>
+Un certificado es una caja que une tres cosas: una clave pública, una identidad (dominio o persona) y una firma de una autoridad que garantiza esa unión. El análisis de un certificado es el análisis de la confianza: quién firmó, para quién se emitió y cuándo vence.
+</blockquote>
+
+<h2>Las piezas de la PKI</h2>
+<p>Una PKI tiene componentes concretos. La <strong>CA</strong> (Certificate Authority) es la entidad que emite y firma certificados. La <strong>raíz</strong> (root CA) es la autoridad de máxima confianza, cuyos certificados vienen preinstalados en sistemas y navegadores. El <strong>certificado del servidor</strong> es el que se presenta en cada conexión TLS. Y el <strong>registro de revocación</strong> (CRL u OCSP) es el mecanismo para invalidar certificados comprometidos antes de su vencimiento.</p>
+<table>
+<thead>
+<tr><th>Pieza</th><th>Rol</th><th>Dónde vive</th></tr>
+</thead>
+<tbody>
+<tr><td>CA raíz</td><td>Máxima autoridad de confianza</td><td>Almacén del sistema operativo</td></tr>
+<tr><td>CA intermedia</td><td>Firma certificados en nombre de la raíz</td><td>Cadena de confianza</td></tr>
+<tr><td>Certificado de servidor</td><td>Identidad y clave pública del servidor</td><td>Servidor web / TLS</td></tr>
+<tr><td>Certificado de usuario</td><td>Identidad de una persona</td><td>Correo firmado, VPN client</td></tr>
+</tbody>
+</table>
+
+<h3>La cadena de confianza y cómo se verifica</h3>
+<p>El navegador no conoce al servidor: conoce a la CA raíz. Entonces verifica hacia arriba: el certificado del servidor está firmado por una CA intermedia, la intermedia está firmada por la raíz, y la raíz está en el almacén de confianza. Si algún eslabón no firma al siguiente, la cadena está rota y la conexión se rechaza. Esa verificación es el corazón de HTTPS.</p>
+<pre><code># Ver la cadena de un sitio con openssl
+echo | openssl s_client -connect ejemplo.com:443 \
+  -servername ejemplo.com -showcerts 2&gt;/dev/null | \
+  grep -E "s:|i:"</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+En la salida de <code>s_client -showcerts</code> vas a ver varias líneas <code>s:</code> (subject) e <code>i:</code> (issuer) encadenadas: esa es la cadena de confianza. La regla rápida para leerla: el primer certificado es el del servidor, y el último de los subjects que coincide con un issuer del siguiente es la raíz. Si la cadena no cierra en una CA que tu sistema confía, la verificación falla aunque el certificado del servidor sea válido.
+</div>
+
+<h2>Leer un certificado X.509</h2>
+<p>El formato estándar es <strong>X.509</strong>. Un certificado trae campos que el analista lee en cada revisión: el <strong>subject</strong> (a quién se emitió), el <strong>issuer</strong> (quién lo firmó), la <strong>validez</strong> (desde/hasta), el <strong>algoritmo de firma</strong>, la <strong>clave pública</strong> y las <strong>extensiones</strong> como SAN (dominios cubiertos) y Key Usage (para qué puede usarse). Un error común es leer solo "vence tal fecha" y perderse que el certificado cubre otro dominio.</p>
+<table>
+<thead>
+<tr><th>Campo</th><th>Qué responde</th><th>Hallazgo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Subject</td><td>¿A quién pertenece?</td><td>Dominio que no coincide con el sitio</td></tr>
+<tr><td>Issuer</td><td>¿Quién lo firmó?</td><td>CA desconocida o autofirmada</td></tr>
+<tr><td>Validity</td><td>¿Es vigente?</td><td>Caducado o emitido hace poco</td></tr>
+<tr><td>Signature algorithm</td><td>¿Con qué se firmó?</td><td>SHA-1 o MD5: roto</td></tr>
+<tr><td>Subject Alt Name</td><td>¿Qué dominios cubre?</td><td>Falta el dominio que el sitio usa</td></tr>
+</tbody>
+</table>
+
+<h3>El CSR: la solicitud que inicia todo</h3>
+<p>Antes de tener un certificado, el servidor genera una <strong>solicitud de firma de certificado</strong> (CSR): un archivo con la clave pública y los datos de identidad, firmado con la clave privada para probar que quien la envía posee esa clave. La CA valida la identidad, firma el CSR y devuelve el certificado. El flujo es el mismo para una CA pública o para una interna de laboratorio, y entenderlo explica por qué el certificado "hereda" las características del CSR: dominios, organización y validez.</p>
+<pre><code># Generar clave y CSR en un solo paso (lo que envía el servidor)
+openssl req -newkey rsa:2048 -keyout servidor.key -out servidor.csr \
+  -nodes -subj "/CN=mi-servidor.example.com"
+
+# Ver el contenido legible del CSR
+openssl req -in servidor.csr -noout -text | head -n 20</code></pre>
+<p>El CSR es un objeto público: no contiene secretos. El secreto es la clave privada que se genera junto a él y que jamás se envía a la CA. Confundir "enviar el CSR" con "enviar la clave" es un error clásico y grave.</p>
+
+<h2>TLS 1.3 y las suites de cifrado modernas</h2>
+<p><strong>TLS 1.3</strong> simplificó el handshake: redujo los viajes de ida y vuelta, eliminó los algoritmos obsoletos y exige forward secrecy (el intercambio de claves siempre es efímero, ECDHE o similar). Las suites que ves hoy son del estilo <code>TLS_AES_256_GCM_SHA384</code>. En una auditoría se verifica qué versiones acepta el servidor: TLS 1.2 con suites AEAD es el mínimo aceptable, y TLS 1.0 y 1.1 son hallazgos directos por protocolo obsoleto.</p>
+
+<h3>Revocación: qué pasa cuando un certificado muere antes de tiempo</h3>
+<p>Un certificado puede dejar de ser confiable antes de su vencimiento: porque la clave privada se comprometió, porque el dominio cambió de dueño o porque la CA emitió por error. Para eso existen los mecanismos de <strong>revocación</strong>: la <strong>CRL</strong> (lista de certificados revocados) y <strong>OCSP</strong> (consulta en línea de un único certificado). Los clientes consultan esos servicios para saber si un certificado sigue vigente. Cuando una organización compromete sus claves, el primer paso es revocar los certificados afectados y emitir nuevos.</p>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Cómo funciona</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>CRL</td><td>Lista periódica de certificados revocados</td><td>Revisión por lotes</td></tr>
+<tr><td>OCSP</td><td>Consulta en tiempo real de un certificado</td><td>Verificación individual por conexión</td></tr>
+<tr><td>OCSP stapling</td><td>El servidor presenta la respuesta OCSP firmada</td><td>Mejora el rendimiento y la privacidad</td></tr>
+</tbody>
+</table>
+<p>La revocación es el talón de Aquiles de la PKI: si un cliente no la consulta, un certificado revocado sigue siendo aceptado. Por eso las configuraciones modernas exigen que la verificación incluya el estado de revocación, y los análisis TLS revisan si el servidor entrega la cadena completa con sus respuestas OCSP.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+Un candadito de navegador no es una auditoría: el navegador te muestra que la cadena es válida y la conexión cifrada, pero no te dice si el sitio acepta TLS 1.0, si la CA es dudosa o si el certificado cubre un dominio por el que nadie debería estar ahí. Para eso está el análisis con openssl y los escáneres TLS.
+</div>
+
+<h2>Ejemplo completo: auditar certificados y TLS con openssl</h2>
+<p>Este flujo inspecciona certificados y configuración TLS con openssl contra localhost y sitios HTTPS. Todo es lectura pública: no genera ataques y se puede usar contra cualquier servidor.</p>
+<pre><code># 1. Ver el certificado de un servidor en texto completo
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  2&gt;/dev/null | openssl x509 -noout -text
+
+# 2. Ver solo los campos clave (subject, issuer, validez, SAN, firma)
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates \
+  -ext subjectAltName -ext keyUsage
+
+# 3. Ver la versión de TLS y la suite negociada
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  2&gt;/dev/null | grep -E "Protocol|Cipher"
+
+# 4. Verificar la cadena contra el almacén del sistema
+echo | openssl s_client -connect ejemplo.com:443 -servername ejemplo.com \
+  -verify_return_error 2&gt;/dev/null | grep "Verify return"</code></pre>
+<p>El paso 1 muestra la caja completa del certificado. El paso 2 es la lectura rápida de auditoría: quién, por quién, hasta cuándo y para qué dominios. El paso 3 dice qué versión de TLS y qué suite se negoció. El paso 4 confirma si la cadena se verifica contra el almacén de confianza local.</p>
+
+<h3>Formatos de archivo: PEM, DER, PKCS#12</h3>
+<p>Los certificados y claves viajan en formatos que el analista reconoce por la extensión. <strong>PEM</strong> (.pem, .crt, .key) es texto con bloques <code>-----BEGIN CERTIFICATE-----</code> y es el más común en Linux. <strong>DER</strong> (.der) es el mismo contenido en binario. <strong>PKCS#12</strong> (.pfx, .p12) empaqueta certificado y clave privada en un archivo cifrado con contraseña, el formato típico de Windows y de los importadores de navegador. Saber convertir entre ellos es una tarea diaria del administrador de PKI.</p>
+<pre><code># Convertir PEM a DER y viceversa
+openssl x509 -in cert.pem -outform der -out cert.der
+openssl x509 -in cert.der -inform der -out cert.pem
+
+# Exportar certificado y clave a un PKCS#12
+openssl pkcs12 -export -out cert.pfx -inkey servidor.key -in cert.pem
+
+# Leer el contenido de un PKCS#12 (pide la contraseña)
+openssl pkcs12 -in cert.pfx -info -noout</code></pre>
+<p>El detalle que siempre se repite: el PKCS#12 contiene la clave privada, así que se trata como secreto. Exportarlo "para compartir" sin entenderlo es exponer la clave del servidor.</p>
+
+<h3>Una PKI corporativa: de la raíz al día a día</h3>
+<p>Las organizaciones medianas y grandes suelen tener su propia CA interna para emitir certificados de usuarios, equipos y servicios internos, además de contratar certificados públicos para el sitio web. Una PKI interna se administra con proceso: la raíz vive offline (desconectada de la red) y solo se usa para firmar las intermedias; las intermedias emiten los certificados del día a día; y todo se registra en un inventario con fechas de vencimiento y responsables.</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Rol</th><th>Practica segura</th></tr>
+</thead>
+<tbody>
+<tr><td>Raíz</td><td>Firma las intermedias</td><td>Offline, acceso físico restringido</td></tr>
+<tr><td>Intermedia</td><td>Emite certificados operativos</td><td>Online, con auditoría de emisiones</td></tr>
+<tr><td>Servidor/usuario</td><td>Usa los certificados</td><td>Claves privadas en HSM o en sitios protegidos</td></tr>
+</tbody>
+</table>
+<p>Esa jerarquía de dos niveles (raíz offline + intermedia online) es el estándar del sector: si la intermedia se compromete, se puede revocar y regenerar sin tocar la raíz. Verla en un informe te dice que la PKI fue diseñada con cuidado.</p>
+
+<h3>Crear una mini CA local de práctica</h3>
+<p>Para practicar emisión y verificación sin tocar nada externo, podés armar tu propia autoridad en tu laboratorio. Este flujo es el estándar: generar la raíz, emitir un certificado de servidor para localhost y verificarlo.</p>
+<pre><code># 1. Generar la CA raíz (clave + certificado autofirmado)
+openssl req -x509 -newkey rsa:2048 -keyout ca.key -out ca.crt \
+  -days 3650 -nodes -subj "/CN=Mi CA de Laboratorio"
+
+# 2. Generar clave y solicitud (CSR) para un servidor local
+openssl req -newkey rsa:2048 -keyout server.key -out server.csr \
+  -nodes -subj "/CN=localhost"
+
+# 3. Firmar la solicitud con la CA (emite el certificado del servidor)
+openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key \
+  -CAcreateserial -out server.crt -days 365
+
+# 4. Ver la cadena completa del certificado emitido
+openssl verify -CAfile ca.crt server.crt</code></pre>
+<p>El paso 4 es la prueba: <code>server.crt: OK</code> confirma que la CA firmó el certificado y que la cadena se verifica. Es exactamente el mismo mecanismo que usa internet, reproducido a escala de laboratorio.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se audita la configuración TLS de cada servidor</strong>: versiones habilitadas, suites negociadas, cadenas y vencimientos se revisan con periodicidad, no una sola vez.</li>
+<li><strong>Se verifica que los certificados cubran los dominios correctos</strong>: un certificado válido para el dominio equivocado es un fallo de confianza, aunque la cadena firme.</li>
+<li><strong>Se controla el vencimiento</strong>: los certificados caducados caen sitios enteros; la gestión se automatiza (como hace ACME/Let's Encrypt) y se monitorea el plazo de vencimiento.</li>
+<li><strong>Se gestionan las CAs internas</strong>: una PKI corporativa se documenta, se rota la raíz con plan y se define quién puede emitir certificados y para qué.</li>
+<li><strong>Se actúa ante certificados comprometidos</strong>: se revoca, se reemite con claves nuevas y se actualizan los clientes, en ese orden y con registro.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es "instalar la CA de la oficina en el navegador personal" o aceptar certificados autofirmados a mano para que "funcione más rápido". Agregar una CA raíz ajena a tu almacén de confianza le da a esa entidad el poder de firmar certificados para cualquier sitio y de interponerse en tu tráfico. La corrección: las CAs de empresa se instalan solo en dispositivos gestionados y solo cuando se entiende el alcance; los certificados inválidos jamás se aceptan a ciegas, y toda práctica con certificados se hace en el laboratorio local.
+</div>
+
+<h2>Verificaciones rápidas que usás todos los días</h2>
+<p>El análisis de certificados se resume en unas pocas preguntas que respondés con openssl en segundos: ¿quién emitió?, ¿para quién?, ¿vence cuándo?, ¿qué dominios cubre?, ¿con qué se firmó? Estas verificaciones son el "chequeo rápido" que se hace antes de confiar en cualquier servicio HTTPS, y también la base de los escáneres automáticos de TLS que recorrren la infraestructura completa de una empresa.</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Comando</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Quién emitió y para quién?</td><td><code>openssl x509 -noout -subject -issuer</code></td></tr>
+<tr><td>¿Cuándo vence?</td><td><code>openssl x509 -noout -dates</code></td></tr>
+<tr><td>¿Qué dominios cubre?</td><td><code>openssl x509 -noout -ext subjectAltName</code></td></tr>
+<tr><td>¿Con qué se firmó?</td><td><code>openssl x509 -noout -text | grep "Signature Algorithm"</code></td></tr>
+<tr><td>¿Es autofirmado?</td><td>Comparar subject con issuer: si coinciden, es autofirmado</td></tr>
+</tbody>
+</table>
+<p>Esa última fila es una de las más útiles: cuando el <code>subject</code> y el <code>issuer</code> de un certificado son idénticos, la "CA" se emitió a sí misma y no hay nadie detrás avalando. Verlo en un sitio público es una bandera roja inmediata.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Con <code>openssl s_client</code> contra un sitio HTTPS, anotá el subject, el issuer, la validez y los dominios SAN del certificado.</li>
+<li>Registrá la versión de TLS y la suite de cifrado que se negoció con ese servidor y clasificá si cumple el mínimo moderno.</li>
+<li>Creá tu propia CA de laboratorio y emití un certificado para localhost siguiendo el ejemplo completo.</li>
+<li>Verificá la cadena con <code>openssl verify</code> y luego corrompé el certificado (cambiá un carácter) para ver el rechazo.</li>
+<li>Escribí un párrafo explicando la diferencia entre un certificado firmado por una CA de confianza y uno autofirmado, y qué le permite hacer al atacante cada caso.</li>
+</ol>
+<p>Si completaste los 5 pasos, leés un certificado como un expediente y auditás una configuración TLS: el cierre del Módulo 2.</p>
+<p class="lesson-end">Completaste los Módulos 1 y 2. Próximo: Módulo 3 · Sistemas y hardening.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

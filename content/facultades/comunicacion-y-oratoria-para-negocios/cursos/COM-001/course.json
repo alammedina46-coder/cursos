@@ -1,0 +1,144 @@
+{
+  "id": "COM-001",
+  "slug": "com-001",
+  "titulo": "Comunicación Efectiva",
+  "facultad": "COM",
+  "departamento": "COM-GEN",
+  "descripcion": "Fundamentos de la comunicación: cómo expresar tus ideas con claridad, escuchar activamente, dar y recibir retroalimentación y comunicarte mejor en el trabajo y los negocios. Curso de nivel L0 para personas sin experiencia en comunicación.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de comunicación efectiva"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de comunicación efectiva en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_COM-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de comunicación",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es la comunicación efectiva",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Elementos de la comunicación",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Barreras de la comunicación",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Comunicación verbal y no verbal",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "El contexto en la comunicación",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Expresar con claridad",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Organizar tus ideas antes de hablar",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Usar un lenguaje claro y sencillo",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estructurar un mensaje (inicio, nudo, desenlace)",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evitar ambigüedades y malentendidos",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Practicar la expresión oral",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Escuchar activamente",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es la escucha activa",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Técnicas de escucha activa",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Hacer preguntas para comprender",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Dar retroalimentación constructiva",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-001/config.js",
+  "rutaIndex": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0f766e"
+}

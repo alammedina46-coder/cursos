@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP: métodos, cabeceras y códigos de estado - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos del backend</span>
+</header>
+<main class="lesson-content">
+<h1>HTTP: métodos, cabeceras y códigos de estado</h1>
+<p class="lead">Toda API que vas a construir habla el idioma HTTP. Si no entiendes bien qué es una petición, qué es una respuesta, qué significan los métodos y los códigos de estado, cualquier API que escribas será incoherente. Esta es, probablemente, la lección más importante del curso.</p>
+
+<h2>¿Qué es HTTP?</h2>
+<p>HTTP (HyperText Transfer Protocol) es el protocolo de comunicación de la web. Es un conjunto de reglas que permite que un cliente y un servidor intercambien mensajes de forma estructurada. Nació para servir documentos HTML y hoy transporta datos, imágenes, videos y prácticamente todo en internet.</p>
+
+<blockquote>
+<p>HTTP es un protocolo de petición-respuesta sin estado (stateless): cada petición es independiente de las anteriores. El servidor no recuerda nada entre petición y petición a menos que nosotros lo hagamos recordar (con sesiones o tokens).</p>
+</blockquote>
+
+<p>Un detalle clave para backend developers: <strong>HTTP no es seguro por sí mismo</strong>. Cuando se usa sobre un canal cifrado, se llama HTTPS. En producción, prácticamente todo el tráfico debe ser HTTPS.</p>
+
+<h2>Estructura de una petición HTTP</h2>
+<p>Una petición tiene tres partes:</p>
+<ol>
+<li><strong>Línea de inicio:</strong> método, ruta y versión del protocolo.</li>
+<li><strong>Cabeceras (headers):</strong> metadatos de la petición.</li>
+<li><strong>Cuerpo (body):</strong> datos opcionales que se envían (más común en POST/PUT/PATCH).</li>
+</ol>
+<pre><code>POST /usuarios HTTP/1.1
+Host: api.miapp.com
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+Content-Length: 41
+
+{"nombre":"Ana","email":"ana@correo.com"}
+</code></pre>
+<p>En este ejemplo: el método es <code>POST</code>, la ruta es <code>/usuarios</code>, la versión es <code>HTTP/1.1</code>, y el cuerpo es un JSON con los datos del nuevo usuario.</p>
+
+<h2>Estructura de una respuesta HTTP</h2>
+<p>La respuesta también tiene tres partes:</p>
+<ol>
+<li><strong>Línea de estado:</strong> versión del protocolo, código de estado y frase.</li>
+<li><strong>Cabeceras de respuesta:</strong> metadatos de la respuesta.</li>
+<li><strong>Cuerpo:</strong> el contenido devuelto (normalmente JSON en una API).</li>
+</ol>
+<pre><code>HTTP/1.1 201 Created
+Content-Type: application/json
+Cache-Control: no-store
+
+{"id":42,"nombre":"Ana","email":"ana@correo.com"}
+</code></pre>
+
+<h2>Los métodos HTTP</h2>
+<p>Los métodos (también llamados verbos) expresan la <strong>intención</strong> de la petición. Los más usados en el backend son:</p>
+
+<table>
+<thead>
+<tr><th>Método</th><th>Intención</th><th>¿Tiene cuerpo?</th><th>¿Idempotente?</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td>Leer un recurso</td><td>No (por convención)</td><td>Sí</td></tr>
+<tr><td>POST</td><td>Crear un recurso o ejecutar una acción</td><td>Sí</td><td>No</td></tr>
+<tr><td>PUT</td><td>Reemplazar un recurso por completo</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>PATCH</td><td>Actualizar parcialmente un recurso</td><td>Sí</td><td>No</td></tr>
+<tr><td>DELETE</td><td>Eliminar un recurso</td><td>No (por convención)</td><td>Sí</td></tr>
+</tbody>
+</table>
+
+<h3>¿Qué significa idempotente?</h3>
+<p>Una operación es <strong>idempotente</strong> si aplicarla una vez o muchas veces produce el mismo resultado. Ejemplo: hacer <code>DELETE /usuarios/7</code> diez veces deja el sistema igual que hacerlo una sola vez (el usuario ya no existe). En cambio, hacer <code>POST /usuarios</code> diez veces crea diez usuarios.</p>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No confundas PUT con PATCH. PUT reemplaza el recurso completo: si envías solo el campo <code>nombre</code>, los demás campos se pierden. PATCH actualiza solo los campos que envías. Muchas APIs usan PATCH para evitar borrar datos accidentalmente.</div>
+
+<h3>Cuándo usar cada método</h3>
+<ul>
+<li><strong>GET</strong> para leer: listar usuarios, obtener un pedido, buscar productos. Nunca debe tener efectos secundarios de escritura.</li>
+<li><strong>POST</strong> para crear o para acciones que no son un CRUD simple: iniciar sesión (<code>POST /login</code>), crear un pedido, suscribirse a un boletín.</li>
+<li><strong>PUT</strong> para reemplazar un recurso entero: "actualiza el perfil completo de este usuario".</li>
+<li><strong>PATCH</strong> para actualizaciones parciales: "cambia solo el estado del pedido a 'enviado'".</li>
+<li><strong>DELETE</strong> para eliminar.</li>
+</ul>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca uses GET para eliminar o crear datos. Los GET se cachean, quedan en el historial y pueden ser precargados por navegadores y buscadores. Una URL como <code>GET /borrar-usuario?id=5</code> es un desastre de seguridad y de lógica.</div>
+
+<h2>Cabeceras HTTP que debes conocer</h2>
+<p>Las cabeceras son metadatos. Hay cientos, pero estas son las que verás todos los días:</p>
+
+<table>
+<thead>
+<tr><th>Cabecera</th><th>Qué indica</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Content-Type</td><td>El formato del cuerpo que se envía o devuelve</td><td><code>application/json</code>, <code>text/html</code>, <code>multipart/form-data</code></td></tr>
+<tr><td>Accept</td><td>Los formatos que el cliente puede recibir</td><td><code>application/json</code></td></tr>
+<tr><td>Authorization</td><td>Las credenciales para autenticarse</td><td><code>Bearer eyJhbGciOi...`</code></td></tr>
+<tr><td>Content-Length</td><td>El tamaño del cuerpo en bytes</td><td><code>512</code></td></tr>
+<tr><td>User-Agent</td><td>Qué cliente hace la petición (navegador, app, curl)</td><td><code>Mozilla/5.0 ...</code></td></tr>
+<tr><td>Cache-Control</td><td>Reglas de cacheo de la respuesta</td><td><code>no-store</code>, <code>max-age=3600</code></td></tr>
+<tr><td>Set-Cookie</td><td>El servidor pide al cliente guardar una cookie</td><td><code>session=abc123; HttpOnly</code></td></tr>
+<tr><td>CORS</td><td>Qué orígenes pueden llamar a esta API desde un navegador</td><td><code>Access-Control-Allow-Origin: *</code></td></tr>
+</tbody>
+</table>
+
+<h3>Content-Type: el formato del cuerpo</h3>
+<p>El <code>Content-Type</code> dice cómo debe interpretarse el cuerpo. En una API JSON, el cliente envía <code>Content-Type: application/json</code> en peticiones con cuerpo, y el servidor responde con <code>Content-Type: application/json</code>. Cuando hay archivos, se usa <code>multipart/form-data</code>; cuando se envían datos de un formulario HTML clásico, <code>application/x-www-form-urlencoded</code>.</p>
+
+<h3>CORS: una cabecera de navegador</h3>
+<p>CORS (Cross-Origin Resource Sharing) no es una defensa del servidor: es una política <em>del navegador</em>. Si tu frontend está en <code>miapp.com</code> y tu API en <code>api.miapp.com</code>, el navegador bloqueará la llamada a menos que la API responda con las cabeceras correctas.</p>
+<pre><code>Access-Control-Allow-Origin: https://miapp.com
+Access-Control-Allow-Methods: GET, POST, PATCH, DELETE
+Access-Control-Allow-Headers: Content-Type, Authorization
+</code></pre>
+<p>El navegador también hace una <em>preflight</em>: una petición <code>OPTIONS</code> antes de la real, para preguntar si el método y las cabeceras están permitidos. Tu API debe responderla correctamente.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> CORS solo afecta a navegadores. Curl, Postman, scripts de servidor y apps móviles nativas ignoran CORS. Por eso muchas APIs funcionan desde Postman y fallan desde el navegador: casi siempre es un problema de CORS.</div>
+
+<h2>Los códigos de estado</h2>
+<p>El código de estado resume el resultado de la petición en un número de tres dígitos. Se agrupan en cinco familias:</p>
+
+<h3>1xx · Informativos</h3>
+<p>Raros en APIs. <code>100 Continue</code> y <code>101 Switching Protocols</code> (usado al abrir WebSockets).</p>
+
+<h3>2xx · Éxito</h3>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td>200 OK</td><td>Todo salió bien</td><td>GET que devuelve datos, PATCH exitoso</td></tr>
+<tr><td>201 Created</td><td>Se creó un recurso</td><td>POST /usuarios exitoso; incluye la URL del recurso en Location</td></tr>
+<tr><td>202 Accepted</td><td>Se aceptó pero se procesará después</td><td>Colas, procesamiento asíncrono</td></tr>
+<tr><td>204 No Content</td><td>Éxito sin cuerpo de respuesta</td><td>DELETE exitoso, PUT que no devuelve datos</td></tr>
+</tbody>
+</table>
+
+<h3>3xx · Redirección</h3>
+<p>El cliente debe mirar la cabecera <code>Location</code> para saber a dónde ir.</p>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th></tr>
+</thead>
+<tbody>
+<tr><td>301 Moved Permanently</td><td>La URL cambió para siempre; los clientes deben actualizar su referencia</td></tr>
+<tr><td>302 Found</td><td>Redirección temporal</td></tr>
+<tr><td>304 Not Modified</td><td>El cliente tiene la versión en caché; úsala (validación con ETag/If-None-Match)</td></tr>
+</tbody>
+</table>
+
+<h3>4xx · Errores del cliente</h3>
+<p>La petición es incorrecta. El servidor entiende al cliente, pero no puede satisfacerlo.</p>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td>400 Bad Request</td><td>La petición está mal formada</td><td>JSON inválido, parámetros con el tipo equivocado</td></tr>
+<tr><td>401 Unauthorized</td><td>No autenticado: falta el token o es inválido</td><td>Petición sin Authorization</td></tr>
+<tr><td>403 Forbidden</td><td>Autenticado pero sin permiso</td><td>Un cliente intenta ver un recurso ajeno</td></tr>
+<tr><td>404 Not Found</td><td>El recurso no existe</td><td>GET /usuarios/999 si no existe; rutas no definidas</td></tr>
+<tr><td>405 Method Not Allowed</td><td>La ruta existe pero ese método no está permitido</td><td>PATCH en una ruta que solo acepta GET</td></tr>
+<tr><td>409 Conflict</td><td>El estado actual impide la operación</td><td>Intentar crear un email que ya existe</td></tr>
+<tr><td>422 Unprocessable Entity</td><td>La sintaxis es válida pero la semántica falla</td><td>Validación de negocio: "el descuento supera el 50%"</td></tr>
+<tr><td>429 Too Many Requests</td><td>Limitaste la velocidad de peticiones</td><td>Rate limiting</td></tr>
+</tbody>
+</table>
+
+<h3>5xx · Errores del servidor</h3>
+<p>El servidor falló o no está en condiciones de responder. El cliente no tiene la culpa.</p>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th></tr>
+</thead>
+<tbody>
+<tr><td>500 Internal Server Error</td><td>Error inesperado: una excepción no controlada, fallo en la base de datos</td></tr>
+<tr><td>501 Not Implemented</td><td>El servidor no soporta la funcionalidad pedida</td></tr>
+<tr><td>502 Bad Gateway</td><td>Un servidor intermedio recibió una respuesta inválida de otro</td></tr>
+<tr><td>503 Service Unavailable</td><td>El servidor está sobrecargado o en mantenimiento</td></tr>
+<tr><td>504 Gateway Timeout</td><td>Un servidor intermedio no recibió respuesta a tiempo</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Los errores 5xx no deben ser la respuesta normal a peticiones inválidas. Un JSON mal formado es un 400 (culpa del cliente), no un 500. Usa 500 solo para fallos reales del servidor.</div>
+
+<h2>Ejemplos de peticiones y respuestas en crudo</h2>
+<h3>Iniciar sesión</h3>
+<pre><code>POST /login HTTP/1.1
+Host: api.miapp.com
+Content-Type: application/json
+
+{"email":"ana@correo.com","password":"secreto123"}
+</code></pre>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.secreto",
+ "usuario":{"id":42,"nombre":"Ana"}}
+</code></pre>
+<p>Observa: la petición lleva las credenciales en el cuerpo y la respuesta devuelve un token que el cliente guardará para las siguientes peticiones.</p>
+
+<h3>Petición autenticada</h3>
+<pre><code>GET /usuarios/42 HTTP/1.1
+Host: api.miapp.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.secreto
+Accept: application/json
+</code></pre>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: private, max-age=60
+
+{"id":42,"nombre":"Ana","email":"ana@correo.com"}
+</code></pre>
+
+<h3>Cuando el recurso no existe</h3>
+<pre><code>GET /usuarios/999 HTTP/1.1
+Host: api.miapp.com
+
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{"error":"usuario_no_encontrado","mensaje":"No existe un usuario con id 999"}
+</code></pre>
+<p>Nótese que el cuerpo del error también es JSON: en una API, <em>todo</em> lo que se devuelve debe tener un formato coherente, incluso los errores.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Devolver 200 para todo:</strong> incluso para errores. Rompe todo el ecosistema de monitoreo y confunde a los clientes.</li>
+<li><strong>Confundir 401 con 403:</strong> 401 = no sé quién eres; 403 = sé quién eres pero no puedes hacer esto.</li>
+<li><strong>Exponer detalles internos en los errores:</strong> "<code>Error en la columna users.email: valor duplicado</code>" le dice al atacante detalles de tu base de datos. Devuelve mensajes genéricos y guarda el detalle en los logs.</li>
+<li><strong>Olvidar el Content-Type en respuestas JSON:</strong> el navegador u otro cliente puede interpretar el cuerpo como texto plano.</li>
+<li><strong>Usar GET para acciones que escriben datos:</strong> como ya vimos, es peligroso por cacheo, historial y robots.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Probar HTTP a mano con <code>curl</code> es la habilidad más infravalorada. Un ejemplo: <code>curl -i https://api.github.com/users/octocat</code> muestra la respuesta completa con cabeceras. Si dominas curl, entendiste HTTP.</div>
+
+<h2>Mini ejercicio</h2>
+<p>Pongamos a prueba tu comprensión de HTTP. Responde escribiendo las peticiones y respuestas completas.</p>
+<ol>
+<li>Escribe la petición HTTP en crudo para crear un producto con nombre "Teclado mecánico" y precio 89.90, asumiendo la ruta <code>POST /productos</code> y que el host es <code>api.tienda.com</code>.</li>
+<li>¿Qué código de estado devolverías para esa creación? ¿Qué cabecera debería acompañar a la respuesta además de Content-Type?</li>
+<li>Escribe la petición en crudo para obtener el producto con id 10 (con un token Bearer de ejemplo).</li>
+<li>Clasifica estos casos con el código de estado correcto: (a) el token expiró, (b) un usuario quiere borrar la cuenta de otro, (c) se envía un email duplicado en un registro, (d) la base de datos se cayó, (e) la petición tiene JSON mal formado.</li>
+<li>Explica con tus palabras por qué <code>DELETE /productos/10</code> es idempotente y por qué <code>POST /productos</code> no lo es.</li>
+<li>Usa <code>curl -i</code> contra una API pública (por ejemplo, <code>https://jsonplaceholder.typicode.com/users</code>) y anota el código de estado y tres cabeceras de la respuesta que veas.</li>
+</ol>
+<p>Cuando tengas las 6 respuestas, ya podrás "leer" el tráfico HTTP con fluidez.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

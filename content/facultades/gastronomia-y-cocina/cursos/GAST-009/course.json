@@ -1,0 +1,143 @@
+{
+  "id": "GAST-009",
+  "slug": "gast-009",
+  "titulo": "Catering y Eventos Gastronómicos",
+  "facultad": "GAST",
+  "departamento": "GAST-GEN",
+  "descripcion": "Servicio de catering: planificación de eventos, menús para ocasiones especiales, logística de transporte de alimentos, servicio en sitio, montaje y desmontaje, y coordinación con clientes y proveedores. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de catering y eventos gastronómicos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de catering y eventos gastronómicos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_GAST-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Planificación de catering",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de servicio de catering",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Brief del cliente y requisitos del evento",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Diseño de menú para eventos",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Cálculo de porciones y cantidades",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Presupuesto y cotización de catering",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Logística y ejecución",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Transporte y conservación de alimentos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Montaje y desmontaje de servicio",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Personal para eventos y uniformes",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Equipamiento portátil y cocina móvil",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de imprevistos en eventos",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Cierre y evaluación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Servicio durante el evento",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Desmontaje y limpieza post-evento",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Facturación y cobro",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación de satisfacción del cliente",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/gastronomia-y-cocina/cursos/GAST-009/config.js",
+  "rutaIndex": "content/facultades/gastronomia-y-cocina/cursos/GAST-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#fd79a8"
+}

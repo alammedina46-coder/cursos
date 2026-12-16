@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 1 · API de notas - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 1 · API de notas</h1>
+<p class="lead">Tu primer proyecto real: una API REST de notas personales con Node.js y Express. Es el proyecto más simple del portafolio, pero el más importante, porque aquí aprendes la disciplina de trabajar por capas, validar datos, manejar errores y publicar código en GitHub tal como se hace en un trabajo de verdad.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir una <strong>API REST de notas</strong> donde se pueden crear, leer, actualizar y eliminar notas (un CRUD completo). Los datos se guardan en una base SQLite local, sin necesidad de instalar un servidor de base de datos. Al terminar, tendrás una API que puedes probar con Postman y mostrar en tu portafolio con un link de GitHub.</p>
+<p>Este proyecto demuestra que dominas los fundamentos del backend:</p>
+<ul>
+<li>Crear una API REST con <strong>Express</strong>.</li>
+<li>Persistir datos en una base <strong>SQLite</strong> con <code>better-sqlite3</code>.</li>
+<li>Separar el código en <strong>rutas, controladores, servicios y modelos</strong> (arquitectura por capas).</li>
+<li><strong>Validar</strong> la entrada del usuario y devolver errores HTTP correctos.</li>
+<li>Probar una API con <strong>Postman</strong> o <code>curl</code>.</li>
+<li>Publicar el código en <strong>GitHub</strong> con un README profesional.</li>
+</ul>
+
+<blockquote>
+<p>Una API REST se construye alrededor de recursos (en este caso, "notas"). Cada recurso tiene una URL y se manipula con los verbos HTTP: GET para leer, POST para crear, PATCH para actualizar y DELETE para eliminar.</p>
+</blockquote>
+
+<h2>Requisitos funcionales</h2>
+<p>Estos son los endpoints que debe exponer tu API:</p>
+<table>
+<thead>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th><th>Códigos de respuesta</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/notas</code></td><td>Lista todas las notas. Soporta filtros: <code>?completada=true</code> y <code>?etiqueta=trabajo</code></td><td>200</td></tr>
+<tr><td>GET</td><td><code>/api/notas/:id</code></td><td>Obtiene una nota por su id</td><td>200 / 404</td></tr>
+<tr><td>POST</td><td><code>/api/notas</code></td><td>Crea una nota nueva</td><td>201 / 400</td></tr>
+<tr><td>PATCH</td><td><code>/api/notas/:id</code></td><td>Actualiza parcialmente una nota (título, contenido, etiquetas, completada)</td><td>200 / 404 / 400</td></tr>
+<tr><td>DELETE</td><td><code>/api/notas/:id</code></td><td>Elimina una nota</td><td>204 / 404</td></tr>
+<tr><td>GET</td><td><code>/health</code></td><td>Verifica que el servidor esté vivo (útil para deploy)</td><td>200</td></tr>
+</tbody>
+</table>
+
+<p>Reglas de negocio:</p>
+<ul>
+<li><code>titulo</code> y <code>contenido</code> son obligatorios.</li>
+<li>El título no puede superar los 100 caracteres.</li>
+<li>Los campos desconocidos deben rechazarse o ignorarse explícitamente (nunca se guardan).</li>
+<li>Una nota inexistente devuelve <code>404</code> con un mensaje claro en JSON.</li>
+</ul>
+
+<h2>Stack y estructura de carpetas</h2>
+<h3>Stack</h3>
+<ul>
+<li><strong>Node.js</strong> (versión 18 o superior) como runtime.</li>
+<li><strong>Express</strong> como framework HTTP.</li>
+<li><strong>better-sqlite3</strong> como base de datos (SQLite embebida, sin servidor).</li>
+<li><strong>dotenv</strong> para variables de entorno.</li>
+<li><strong>cors</strong> para permitir peticiones desde el navegador.</li>
+</ul>
+
+<h3>Estructura de carpetas</h3>
+<pre><code>api-notas/
+├── data/                     # se crea sola, guarda notas.db
+├── src/
+│   ├── index.js              # punto de entrada: arranca el servidor
+│   ├── app.js                # configura Express (separado para poder probarlo)
+│   ├── config/
+│   │   └── db.js             # conexión y creación de tablas
+│   ├── models/
+│   │   └── notaModel.js      # acceso directo a la base de datos
+│   ├── services/
+│   │   └── notaService.js    # lógica de negocio y validación de reglas
+│   ├── controllers/
+│   │   └── notaController.js # traduce HTTP a llamadas al servicio
+│   ├── routes/
+│   │   └── notas.js          # define las rutas de /api/notas
+│   ├── middlewares/
+│   │   ├── notFound.js       # respuesta 404 para rutas inexistentes
+│   │   └── errorHandler.js   # manejo central de errores
+│   └── utils/
+│       └── AppError.js       # error con status HTTP
+├── .env.example
+├── .gitignore
+├── package.json
+└── README.md
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> La separación por capas es la diferencia entre un "script" y un "proyecto". En una entrevista te van a preguntar por qué dividiste el código así: porque cada capa tiene una única responsabilidad y así el código se prueba y se modifica sin romper todo.</div>
+
+<h2>Paso a paso</h2>
+
+<h3>1. Inicializa el proyecto</h3>
+<p>Crea la carpeta e inicializa Node:</p>
+<pre><code>mkdir api-notas
+cd api-notas
+npm init -y
+</code></pre>
+<p>Instala las dependencias:</p>
+<pre><code>npm install express better-sqlite3 cors dotenv
+</code></pre>
+
+<h3>2. Configura package.json</h3>
+<p>Edita tu <code>package.json</code> para que los scripts queden así:</p>
+<pre><code>{
+  "name": "api-notas",
+  "version": "1.0.0",
+  "description": "API REST de notas personales",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  }
+}
+</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> <code>node --watch</code> (Node 18+) reinicia el servidor automáticamente cuando guardas un archivo. Es la versión moderna de nodemon sin instalar nada.</div>
+
+<h3>3. Variables de entorno</h3>
+<p>Crea el archivo <code>.env.example</code> para documentar qué variables se necesitan:</p>
+<pre><code>PORT=3000
+</code></pre>
+<p>Luego copia ese archivo a <code>.env</code>. Nunca subas el <code>.env</code> a GitHub (contendrá secretos en proyectos futuros).</p>
+
+<h3>4. Configura la base de datos</h3>
+<p>Crea <code>src/config/db.js</code>. Aquí conectamos SQLite y creamos la tabla de notas si no existe:</p>
+<pre><code>const Database = require("better-sqlite3");
+const path = require("path");
+const fs = require("fs");
+
+const dataDir = path.join(__dirname, "..", "..", "data");
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+const db = new Database(path.join(dataDir, "notas.db"));
+
+db.pragma("journal_mode = WAL");
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS notas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titulo TEXT NOT NULL,
+    contenido TEXT NOT NULL,
+    etiquetas TEXT NOT NULL DEFAULT '[]',
+    completada INTEGER NOT NULL DEFAULT 0,
+    creada_en TEXT NOT NULL DEFAULT (datetime('now')),
+    actualizada_en TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`);
+
+module.exports = db;
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> SQLite guarda booleanos como 0 o 1. Por eso el campo <code>completada</code> es INTEGER: almacenamos 1 o 0 y lo convertimos a booleano en la capa de modelo.</div>
+
+<h3>5. El modelo: acceso a datos</h3>
+<p>Crea <code>src/models/notaModel.js</code>. Esta capa solo sabe hablar con la base de datos; no conoce HTTP:</p>
+<pre><code>const db = require("../config/db");
+
+function mapearFila(fila) {
+  if (!fila) return null;
+  return {
+    id: fila.id,
+    titulo: fila.titulo,
+    contenido: fila.contenido,
+    etiquetas: JSON.parse(fila.etiquetas),
+    completada: Boolean(fila.completada),
+    creadaEn: fila.creada_en,
+    actualizadaEn: fila.actualizada_en
+  };
+}
+
+function listar(filtros = {}) {
+  let sql = "SELECT * FROM notas";
+  const where = [];
+  const params = [];
+
+  if (filtros.completada !== undefined) {
+    where.push("completada = ?");
+    params.push(filtros.completada ? 1 : 0);
+  }
+  if (filtros.etiqueta) {
+    where.push("etiquetas LIKE ?");
+    params.push(`%${filtros.etiqueta}%`);
+  }
+
+  if (where.length) sql += " WHERE " + where.join(" AND ");
+  sql += " ORDER BY creada_en DESC";
+
+  const filas = db.prepare(sql).all(...params);
+  return filas.map(mapearFila);
+}
+
+function buscarPorId(id) {
+  return mapearFila(db.prepare("SELECT * FROM notas WHERE id = ?").get(id));
+}
+
+function crear(datos) {
+  const info = db.prepare(`
+    INSERT INTO notas (titulo, contenido, etiquetas)
+    VALUES (?, ?, ?)
+  `).run(datos.titulo, datos.contenido, JSON.stringify(datos.etiquetas));
+  return buscarPorId(info.lastInsertRowid);
+}
+
+function actualizar(id, datos) {
+  db.prepare(`
+    UPDATE notas
+    SET titulo = ?, contenido = ?, etiquetas = ?, completada = ?, actualizada_en = datetime('now')
+    WHERE id = ?
+  `).run(datos.titulo, datos.contenido, JSON.stringify(datos.etiquetas), datos.completada ? 1 : 0, id);
+  return buscarPorId(id);
+}
+
+function eliminar(id) {
+  return db.prepare("DELETE FROM notas WHERE id = ?").run(id).changes > 0;
+}
+
+module.exports = { listar, buscarPorId, crear, actualizar, eliminar };
+</code></pre>
+
+<h3>6. Error propio y utilidad</h3>
+<p>Crea <code>src/utils/AppError.js</code>, una clase para errores con código HTTP:</p>
+<pre><code>class AppError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+    this.name = "AppError";
+  }
+}
+
+module.exports = AppError;
+</code></pre>
+
+<h3>7. El servicio: lógica de negocio</h3>
+<p>Crea <code>src/services/notaService.js</code>. Aquí vive la validación y las reglas del dominio:</p>
+<pre><code>const modelo = require("../models/notaModel");
+const AppError = require("../utils/AppError");
+
+const ETIQUETAS_MAX = 10;
+
+function limpiarYValidar(datos, parcial = false) {
+  const resultado = {};
+
+  if (!parcial || datos.titulo !== undefined) {
+    if (typeof datos.titulo !== "string" || datos.titulo.trim().length === 0) {
+      throw new AppError(400, "El título es obligatorio.");
+    }
+    if (datos.titulo.length &gt; 100) {
+      throw new AppError(400, "El título no puede superar los 100 caracteres.");
+    }
+    resultado.titulo = datos.titulo.trim();
+  }
+
+  if (!parcial || datos.contenido !== undefined) {
+    if (typeof datos.contenido !== "string" || datos.contenido.trim().length === 0) {
+      throw new AppError(400, "El contenido es obligatorio.");
+    }
+    resultado.contenido = datos.contenido.trim();
+  }
+
+  if (!parcial || datos.etiquetas !== undefined) {
+    const etiquetas = datos.etiquetas ?? [];
+    if (!Array.isArray(etiquetas)) {
+      throw new AppError(400, "etiquetas debe ser un arreglo de textos.");
+    }
+    const limpias = [...new Set(etiquetas.map((e) =&gt; String(e).trim().toLowerCase()).filter(Boolean))];
+    if (limpias.length &gt; ETIQUETAS_MAX) {
+      throw new AppError(400, `Máximo ${ETIQUETAS_MAX} etiquetas por nota.`);
+    }
+    resultado.etiquetas = limpias;
+  }
+
+  if (!parcial || datos.completada !== undefined) {
+    if (typeof datos.completada !== "boolean") {
+      throw new AppError(400, "completada debe ser un booleano (true o false).");
+    }
+    resultado.completada = datos.completada;
+  }
+
+  return resultado;
+}
+
+function listar(filtros) {
+  return modelo.listar(filtros);
+}
+
+function buscarPorId(id) {
+  const nota = modelo.buscarPorId(id);
+  if (!nota) throw new AppError(404, `No existe una nota con id ${id}.`);
+  return nota;
+}
+
+function crear(datos) {
+  const validos = limpiarYValidar(datos);
+  return modelo.crear(validos);
+}
+
+function actualizar(id, datos) {
+  buscarPorId(id);
+  const validos = limpiarYValidar(datos, true);
+  return modelo.actualizar(id, validos);
+}
+
+function eliminar(id) {
+  buscarPorId(id);
+  modelo.eliminar(id);
+}
+
+module.exports = { listar, buscarPorId, crear, actualizar, eliminar };
+</code></pre>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca confíes en los datos que llegan del cliente. Siempre validas en el servidor, incluso si tu frontend ya valida. Un usuario puede enviar lo que quiera con Postman o curl.</div>
+
+<h3>8. El controlador: traducir HTTP</h3>
+<p>Crea <code>src/controllers/notaController.js</code>. El controlador lee la petición, llama al servicio y arma la respuesta:</p>
+<pre><code>const servicio = require("../services/notaService");
+
+async function listar(req, res, next) {
+  try {
+    const completada = req.query.completada;
+    const filtros = {};
+    if (completada === "true" || completada === "false") {
+      filtros.completada = completada === "true";
+    }
+    if (req.query.etiqueta) filtros.etiqueta = req.query.etiqueta;
+
+    res.json(servicio.listar(filtros));
+  } catch (error) {
+    next(error);
+  }
+}
+
+function obtenerUna(req, res, next) {
+  try {
+    res.json(servicio.buscarPorId(Number(req.params.id)));
+  } catch (error) {
+    next(error);
+  }
+}
+
+function crear(req, res, next) {
+  try {
+    const nota = servicio.crear(req.body);
+    res.status(201).json(nota);
+  } catch (error) {
+    next(error);
+  }
+}
+
+function actualizar(req, res, next) {
+  try {
+    res.json(servicio.actualizar(Number(req.params.id), req.body));
+  } catch (error) {
+    next(error);
+  }
+}
+
+function eliminar(req, res, next) {
+  try {
+    servicio.eliminar(Number(req.params.id));
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = { listar, obtenerUna, crear, actualizar, eliminar };
+</code></pre>
+
+<h3>9. Las rutas</h3>
+<p>Crea <code>src/routes/notas.js</code>:</p>
+<pre><code>const { Router } = require("express");
+const controlador = require("../controllers/notaController");
+
+const router = Router();
+
+router.get("/", controlador.listar);
+router.get("/:id", controlador.obtenerUna);
+router.post("/", controlador.crear);
+router.patch("/:id", controlador.actualizar);
+router.delete("/:id", controlador.eliminar);
+
+module.exports = router;
+</code></pre>
+
+<h3>10. Middlewares de error</h3>
+<p>Crea <code>src/middlewares/notFound.js</code>:</p>
+<pre><code>function notFound(req, res, next) {
+  res.status(404).json({
+    error: "Ruta no encontrada.",
+    metodo: req.method,
+    ruta: req.originalUrl
+  });
+}
+
+module.exports = notFound;
+</code></pre>
+<p>Crea <code>src/middlewares/errorHandler.js</code>:</p>
+<pre><code>const AppError = require("../utils/AppError");
+
+function errorHandler(error, req, res, next) {
+  if (error instanceof AppError) {
+    return res.status(error.status).json({ error: error.message });
+  }
+
+  console.error(error);
+  res.status(500).json({ error: "Error interno del servidor." });
+}
+
+module.exports = errorHandler;
+</code></pre>
+
+<h3>11. Configura la app</h3>
+<p>Crea <code>src/app.js</code> (Express sin el servidor, para poder testear después):</p>
+<pre><code>const express = require("express");
+const cors = require("cors");
+const rutasNotas = require("./routes/notas");
+const notFound = require("./middlewares/notFound");
+const errorHandler = require("./middlewares/errorHandler");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get("/health", (req, res) =&gt; {
+  res.json({ estado: "ok", hora: new Date().toISOString() });
+});
+
+app.use("/api/notas", rutasNotas);
+
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
+</code></pre>
+
+<h3>12. El punto de entrada</h3>
+<p>Crea <code>src/index.js</code>:</p>
+<pre><code>require("dotenv").config();
+const app = require("./app");
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () =&gt; {
+  console.log(`API de notas escuchando en http://localhost:${PORT}`);
+});
+</code></pre>
+
+<h3>13. Prueba que arranca</h3>
+<pre><code>npm run dev
+</code></pre>
+<p>Deberías ver el mensaje de arranque. Abre <code>http://localhost:3000/health</code> en el navegador y verás un JSON. Si el puerto 3000 está ocupado, cambia <code>PORT</code> en tu <code>.env</code>.</p>
+
+<h3>14. Crea el .gitignore</h3>
+<pre><code>node_modules/
+.env
+data/
+</code></pre>
+
+<h3>15. README profesional</h3>
+<p>Crea un <code>README.md</code> con la descripción del proyecto, la estructura, los endpoints y ejemplos de uso. Es la primera impresión que tendrá quien revise tu portafolio.</p>
+
+<h2>Prueba la API</h2>
+<p>Con el servidor corriendo, prueba cada endpoint. Primero con <code>curl</code> desde la terminal:</p>
+
+<p><strong>Crear una nota:</strong></p>
+<pre><code>curl -X POST http://localhost:3000/api/notas \
+  -H "Content-Type: application/json" \
+  -d "{\"titulo\": \"Comprar leche\", \"contenido\": \"Pasar por el supermercado\", \"etiquetas\": [\"hogar\", \"compras\"]}"
+</code></pre>
+
+<p><strong>Listar notas:</strong></p>
+<pre><code>curl http://localhost:3000/api/notas
+</code></pre>
+
+<p><strong>Filtrar por etiqueta:</strong></p>
+<pre><code>curl "http://localhost:3000/api/notas?etiqueta=hogar"
+</code></pre>
+
+<p><strong>Obtener una nota:</strong></p>
+<pre><code>curl http://localhost:3000/api/notas/1
+</code></pre>
+
+<p><strong>Actualizar una nota:</strong></p>
+<pre><code>curl -X PATCH http://localhost:3000/api/notas/1 \
+  -H "Content-Type: application/json" \
+  -d "{\"completada\": true}"
+</code></pre>
+
+<p><strong>Eliminar una nota:</strong></p>
+<pre><code>curl -X DELETE http://localhost:3000/api/notas/1
+</code></pre>
+
+<p><strong>Probar el manejo de errores:</strong></p>
+<pre><code>curl http://localhost:3000/api/notas/999
+# Debe responder 404 con { "error": "No existe una nota con id 999." }
+
+curl -X POST http://localhost:3000/api/notas \
+  -H "Content-Type: application/json" \
+  -d "{\"titulo\": \"\"}"
+# Debe responder 400 con el mensaje de validación
+</code></pre>
+
+<h3>Probar con Postman</h3>
+<ol>
+<li>Crea una nueva colección llamada "API de notas".</li>
+<li>Crea una pestaña por cada endpoint y guarda las peticiones.</li>
+<li>Usa la variable de entorno <code>baseUrl</code> = <code>http://localhost:3000</code> para no repetir la URL.</li>
+<li>Para POST y PATCH usa la pestaña <strong>Body</strong>, opción <strong>raw</strong> y formato <strong>JSON</strong>.</li>
+<li>Verifica los códigos de estado: 201 al crear, 204 al eliminar, 404 en errores.</li>
+</ol>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Para entrevistas, guarda en Postman la colección exportada (archivo JSON) dentro del repositorio en una carpeta <code>docs/</code>. Eso demuestra que documentas tus proyectos.</div>
+
+<h2>Mejoras para impresionar en entrevistas</h2>
+<ul>
+<li><strong>Validación con zod</strong> (proyecto 2 del curso) en lugar de validación manual.</li>
+<li><strong>Autenticación básica</strong> o JWT para que cada usuario tenga sus propias notas.</li>
+<li><strong>Pruebas automatizadas</strong> con <code>node:test</code> + <code>supertest</code> para probar todos los endpoints.</li>
+<li><strong>Paginación</strong> en <code>GET /api/notas</code> con <code>?pagina=1&amp;limite=10</code>.</li>
+<li><strong>Deploy en Render o Railway</strong> para tener una URL pública (mira el checklist).</li>
+<li><strong>Logs estructurados</strong> con <code>morgan</code> o un formato propio.</li>
+<li><strong>Rate limiting</strong> con <code>express-rate-limit</code>.</li>
+</ul>
+
+<h3>Deploy opcional en Render</h3>
+<ol>
+<li>Sube el proyecto a GitHub.</li>
+<li>Crea una cuenta en <a href="https://render.com">render.com</a> y elige "New Web Service".</li>
+<li>Conecta tu repositorio.</li>
+<li>Build command: <code>npm install</code>. Start command: <code>npm start</code>.</li>
+<li>Añade la variable de entorno <code>PORT</code> (Render la asigna automáticamente, pero inclúyela por claridad).</li>
+<li>Render te dará una URL pública tipo <code>https://tu-app.onrender.com</code>. Pruébala con <code>curl</code>.</li>
+</ol>
+<div class="callout warn"><strong class="tag">Cuidado</strong> En Render, el sistema de archivos no es persistente: la base SQLite se reinicia con cada deploy. Es aceptable para demo, pero si quieres persistencia real, menciona que en producción usarías PostgreSQL (lo harás en los siguientes proyectos).</div>
+
+<h2>Checklist de entrega</h2>
+<ul>
+<li><input type="checkbox" checked> README.md con descripción, stack, endpoints y ejemplos.</li>
+<li><input type="checkbox" checked> Código separado en capas (routes, controllers, services, models).</li>
+<li><input type="checkbox" checked> Validación de entrada y manejo central de errores.</li>
+<li><input type="checkbox" checked> <code>.gitignore</code> que excluye <code>node_modules</code>, <code>.env</code> y <code>data/</code>.</li>
+<li><input type="checkbox" checked> <code>.env.example</code> documentando variables.</li>
+<li><input type="checkbox" checked> Probado con Postman o curl (todos los endpoints).</li>
+<li><input type="checkbox" checked> Repositorio en GitHub con commits claros (p.ej. "feat: crear modelo de notas").</li>
+<li><input type="checkbox" checked> (Opcional) Deploy en Render con URL pública.</li>
+<li><input type="checkbox" checked> (Opcional) Colección de Postman exportada en <code>docs/</code>.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Un proyecto terminado pesa más que tres proyectos a medias. Toma tu tiempo para que este quede impecable: es la base de todos los demás.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

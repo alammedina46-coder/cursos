@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 3 · Dashboard interactivo - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 3 · Dashboard interactivo</h1>
+<p class="lead">Los datos limpios no sirven si nadie los puede mirar. Un dashboard es la forma más directa de que un equipo de negocio tome decisiones con tus datos, y Streamlit convierte un script de Python en una app web en minutos. Es el proyecto que más "wow" genera cuando lo mostrás: la gente interactúa con tu análisis.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una app de Streamlit publicable que carga datos procesados, muestra KPIs clave (totales, promedios, rankings), deja filtrar por la barra lateral y grafica con Plotly y Seaborn. Vas a poder correrla localmente y, si querés, publicarla gratis en la nube.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a construir un <strong>dashboard interactivo de ventas</strong> con Streamlit: una sola app en <code>app.py</code> que lee los datos limpios de tu pipeline (podés usar los del Proyecto 2), muestra indicadores clave en tarjetas, filtra por segmento y región en la barra lateral y presenta gráficos interactivos. El entregable se ejecuta con un comando y se puede publicar.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que transformás análisis estáticos en productos interactivos para el negocio.</li>
+<li>Que calculás KPIs (total, promedio, top) sobre datos reales.</li>
+<li>Que diseñás filtros útiles, no decorativos.</li>
+<li>Que elegís el gráfico correcto para cada pregunta.</li>
+<li>Que publicás una app que cualquiera puede abrir desde el navegador.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Prepará el entorno y la estructura</h3>
+<p>Creá un proyecto nuevo con su entorno virtual e instalá las librerías. La estructura es mínima, pero ordenada:</p>
+<pre><code>python -m venv .venv
+.venv\Scripts\activate
+pip install streamlit pandas plotly seaborn matplotlib
+
+mi-dashboard/
+├── app.py
+├── data/ventas_limpio.csv
+├── requirements.txt
+└── README.md</code></pre>
+<p>Si no tenés datos de ventas a mano, generá un archivo simple de ventas diarias por región con <code>np.random</code> (ver Proyecto 2) y guardalo en <code>data/</code>. La app solo necesita que el CSV exista.</p>
+
+<h3>2. Cargá los datos y agregá caché</h3>
+<p>En Streamlit el script se ejecuta completo en cada interacción. Por eso los datos se cargan una sola vez con el decorador <code>st.cache_data</code>, que guarda el resultado en memoria y acelera la app:</p>
+<pre><code>import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+
+@st.cache_data
+def cargar_datos():
+    df = pd.read_csv("data/ventas_limpio.csv")
+    df["fecha"] = pd.to_datetime(df["fecha"])
+    return df
+
+
+df = cargar_datos()</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Sin <code>st.cache_data</code>, cada clic en un filtro vuelve a leer el CSV del disco. Con datasets chicos no se nota, pero en el trabajo real con millones de filas la app muere. Es la primera pregunta de rendimiento en cualquier revisión de código Streamlit.
+</div>
+
+<h3>3. Barra lateral con filtros</h3>
+<p>Los filtros van en <code>st.sidebar</code>. Cada control devuelve la selección del usuario, y después filtrás el DataFrame con ella. La regla de oro: un filtro por dimensión relevante, no por columna:</p>
+<pre><code>st.sidebar.title("Filtros")
+
+region = st.sidebar.multiselect(
+    "Región", options=df["region"].unique(), default=df["region"].unique()
+)
+rango = st.sidebar.date_input(
+    "Rango de fechas",
+    value=(df["fecha"].min(), df["fecha"].max()),
+)
+
+df_filtrado = df[df["region"].isin(region)]
+df_filtrado = df_filtrado[
+    (df_filtrado["fecha"] &gt;= pd.to_datetime(rango[0]))
+    &amp; (df_filtrado["fecha"] &lt;= pd.to_datetime(rango[1]))
+]</code></pre>
+
+<h3>4. KPIs en tarjetas</h3>
+<p>Los indicadores clave se muestran arriba de todo, en columnas. Total vendido, ticket promedio y mejor día de la semana:</p>
+<pre><code>st.title("Dashboard de ventas")
+st.caption("Análisis interactivo de ventas por región y fecha")
+
+total = df_filtrado["monto"].sum()
+promedio = df_filtrado["monto"].mean()
+mejor_dia = df_filtrado.groupby(df_filtrado["fecha"].dt.day_name())["monto"].sum().idxmax()
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Ventas totales", f"${total:,.0f}")
+col2.metric("Ticket promedio", f"${promedio:,.2f}")
+col3.metric("Mejor día", mejor_dia)</code></pre>
+
+<h3>5. Gráficos con Plotly</h3>
+<p>Plotly genera gráficos interactivos (zoom, tooltips al pasar el mouse) con una línea. Un gráfico de barras para ventas por región y una serie temporal por día:</p>
+<pre><code>ventas_por_region = (
+    df_filtrado.groupby("region")["monto"].sum().sort_values().reset_index()
+)
+
+fig1 = px.bar(
+    ventas_por_region,
+    x="monto",
+    y="region",
+    orientation="h",
+    title="Ventas totales por región",
+)
+st.plotly_chart(fig1, use_container_width=True)
+
+serie = df_filtrado.groupby("fecha")["monto"].sum().reset_index()
+fig2 = px.line(serie, x="fecha", y="monto", title="Ventas en el tiempo")
+st.plotly_chart(fig2, use_container_width=True)</code></pre>
+<p>Para un ranking top de productos usá <code>groupby</code> con <code>nlargest</code> y mostralo como tabla:</p>
+<pre><code>top = (
+    df_filtrado.groupby("producto")["monto"].sum().nlargest(5).reset_index()
+)
+st.subheader("Top 5 productos")
+st.dataframe(top, use_container_width=True)</code></pre>
+<p>La elección del gráfico no es decorativa: cada pregunta de negocio tiene una forma natural de verse. Esta tabla es tu guía de decisión:</p>
+<table>
+<thead>
+<tr><th>Pregunta del negocio</th><th>Gráfico recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Cuál es el total por categoría?</td><td>Barra (horizontal si hay muchas categorías)</td></tr>
+<tr><td>¿Cómo evoluciona en el tiempo?</td><td>Línea o área</td></tr>
+<tr><td>¿Cómo se reparte un total?</td><td>Pie, solo si son pocas categorías</td></tr>
+<tr><td>¿Cómo se relacionan dos numéricas?</td><td>Scatter</td></tr>
+<tr><td>¿Cuál es el ranking?</td><td>Barra ordenada o tabla top</td></tr>
+</tbody>
+</table>
+
+<h3>6. Corré y publicá la app</h3>
+<p>Para probar localmente ejecutá desde la carpeta del proyecto:</p>
+<pre><code>streamlit run app.py</code></pre>
+<p>Se abre el navegador en <code>http://localhost:8501</code> y cada cambio en el código se refleja al recargar. Para publicar gratis, subí el repo a GitHub y conectalo con Streamlit Community Cloud (botón "New app"): elegís repo, rama y archivo <code>app.py</code>, y en minutos tenés una URL pública. También podés usar Hugging Face Spaces con el SDK de Streamlit.</p>
+<table>
+<thead>
+<tr><th>Opción de publicación</th><th>Esfuerzo</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td>Local (localhost)</td><td>Nulo</td><td>Desarrollo y demo en tu máquina</td></tr>
+<tr><td>Streamlit Community Cloud</td><td>Bajo</td><td>Portafolio: conectás el repo y listo</td></tr>
+<tr><td>Hugging Face Spaces</td><td>Bajo</td><td>Junto a tus modelos de ML en un solo lugar</td></tr>
+<tr><td>Docker en un servidor</td><td>Medio</td><td>Cuando un equipo lo usa en serio</td></tr>
+</tbody>
+</table>
+
+<h3>7. Detalles que elevan la app</h3>
+<p>Unos pocos ajustes cambian la sensación profesional sin agregar complejidad. Configurá el título de la pestaña del navegador y el layout ancho, y usá <code>st.expander</code> para guardar el contexto que no querés que ocupe la pantalla:</p>
+<pre><code>st.set_page_config(page_title="Dashboard de ventas", layout="wide")
+
+with st.expander("Ver contexto del análisis"):
+    st.markdown(
+        "Dashboard construido sobre los datos limpios del Proyecto 2. "
+        "Cada filtro modifica los KPIs y los gráficos."
+    )</code></pre>
+<p>Otra herramienta muy usada son las pestañas (<code>st.tabs</code>) para separar vistas, por ejemplo "Resumen" y "Detalle por producto". No hace falta llenar la app de pestañas: basta con que cada vista responda una pregunta.</p>
+
+<h3>8. Estructura de la app en un vistazo</h3>
+<p>Una app de Streamlit bien organizada se lee de arriba hacia abajo como una página: configuración, carga, filtros, KPIs, gráficos. Este es el orden que usamos:</p>
+<pre><code>app.py
+├── st.set_page_config           # título y layout
+├── st.cache_data(cargar_datos)  # carga única de datos
+├── st.sidebar (filtros)         # selección del usuario
+├── st.title + KPIs en columnas  # resumen ejecutivo
+├── st.plotly_chart              # gráficos interactivos
+└── st.dataframe                 # tablas de detalle</code></pre>
+<p>Mantené ese orden y cualquiera (vos incluido, dentro de un mes) va a entender la app sin instrucciones.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los filtros tienen que cambiar los números y los gráficos. Si agregás un filtro que no afecta nada visible, es decoración, no filtro. Probá siempre: "cambio la región y el total debe cambiar".
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agregá un cuarto KPI: cantidad de transacciones filtradas.</li>
+<li>Sumá un filtro de producto en la barra lateral y probá que afecte a todos los gráficos.</li>
+<li>Cambiá uno de los gráficos de Plotly por uno de Seaborn (con <code>st.pyplot</code>) y compará la interactividad.</li>
+<li>Publicá la app en Streamlit Community Cloud y compartí la URL con alguien.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Los dos errores que más se ven en dashboards de principiantes: cargar los datos dentro de las funciones (sin <code>st.cache_data</code>) y llenar la app de gráficos que no responden a los filtros. Un dashboard es un producto: se evalúa por la claridad de la decisión que habilita, no por la cantidad de widgets.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El dashboard se construye con el usuario</strong>: antes de programar, se pregunta qué decisión va a tomar quien lo mira. Si no hay decisión, no hay dashboard.</li>
+<li><strong>Menos es más</strong>: un dashboard con tres KPIs y dos gráficos bien elegidos supera a uno con diez gráficos. La atención se cuida.</li>
+<li><strong>Los KPIs se definen con el negocio</strong>: "ventas totales" puede no significar lo mismo para finanzas y para comercial. El filtro y la métrica se acuerdan antes.</li>
+<li><strong>Se publica para el equipo</strong>: un dashboard que vive solo en tu máquina no aporta. Publicarlo (aunque sea en la nube gratis) es el paso que lo convierte en trabajo real.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>La app corre con <code>streamlit run app.py</code> sin errores en la terminal.</li>
+<li>Aparecen tres KPIs numéricos arriba y responden a los filtros.</li>
+<li>Al cambiar la región en la barra lateral, todos los gráficos y KPIs cambian.</li>
+<li>Hay al menos un gráfico de barras, una serie temporal y un ranking top.</li>
+<li>Los títulos y la leyenda explican qué se ve, sin depender de un cuaderno externo.</li>
+<li>La app está publicada en una URL o se puede correr localmente con dos comandos.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub con <code>app.py</code> completo y <code>requirements.txt</code> (con <code>streamlit</code>, <code>pandas</code>, <code>plotly</code>).</li>
+<li>Un README que explique qué muestra el dashboard y los dos comandos para correrlo: crear entorno e instalar dependencias, luego <code>streamlit run app.py</code>.</li>
+<li>Una captura de pantalla del dashboard en la raíz del repo, para que se vea de entrada.</li>
+<li>Si lo publicaste, el link de la app en el README y en tu perfil.</li>
+</ul>
+
+<p class="lesson-end">Ahora tus datos no solo se ven: se exploran. El próximo proyecto conecta todo con el negocio real: preguntas de ventas respondidas con SQL y pandas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

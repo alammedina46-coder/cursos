@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formularios y validación - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Formularios y validación</h1>
+<p class="lead">Los formularios son la puerta de entrada de datos en cualquier app. En React se usan <strong>controlled inputs</strong>: el valor de cada campo vive en el estado y se actualiza con <code>onChange</code>. Hoy construyes un formulario completo con validación y mensajes de error.</p>
+
+<blockquote>
+En React no es el input quien guarda su propio valor (como en HTML puro), sino el estado de tu componente. Por eso se llaman controlados: React controla cada tecla. La ventaja es enorme: puedes validar, transformar y enviar el dato usando la misma fuente de verdad.
+</blockquote>
+
+<h2>Controlled inputs</h2>
+<p>Un input es "controlado" cuando su <code>value</code> viene del estado y cada tecla pasa por <code>onChange</code>. Así React es la única fuente de verdad:</p>
+<pre><code>import { useState } from "react";
+
+function Formulario() {
+  const [nombre, setNombre] = useState("");
+
+  return (
+    &lt;form&gt;
+      &lt;label&gt;
+        Nombre:
+        &lt;input
+          type="text"
+          value={nombre}
+          onChange={(e) =&gt; setNombre(e.target.value)}
+        /&gt;
+      &lt;/label&gt;
+      &lt;p&gt;Escribiste: {nombre}&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si pones <code>value</code> sin <code>onChange</code>, el campo queda <strong>congelado</strong>: no podrás escribir nada, porque React re-renderiza siempre con el mismo valor. Y si solo pones <code>onChange</code>, pierdes el control del dato. Van siempre juntos.
+</div>
+
+<h3>Inputs no controlados y cuándo evitarlos</h3>
+<p>En HTML puro el input guarda su propio valor; en React eso es un <strong>uncontrolled input</strong>. Funciona con <code>ref</code>, pero pierdes la sincronización con el estado: validar en vivo o reutilizar el dato en otra parte del UI se vuelve difícil. En proyectos laborales los controlados son la norma; los no controlados se reservan para casos puntuales (uploads pesados, campos sueltos).</p>
+
+<h2>Estado del formulario con un objeto</h2>
+<p>Con varios campos es más limpio usar un <strong>objeto de estado</strong> y una sola función que actualice cada propiedad:</p>
+<pre><code>const [form, setForm] = useState({
+  nombre: "",
+  email: "",
+  rol: "estudiante",
+});
+
+function actualizarCampo(evento) {
+  const { name, value } = evento.target;
+  setForm({ ...form, [name]: value });
+}
+
+// En el JSX:
+&lt;input name="nombre" value={form.nombre} onChange={actualizarCampo} /&gt;
+&lt;input name="email" value={form.email} onChange={actualizarCampo} /&gt;
+</code></pre>
+<p>Con <code>[name]</code> actualizas dinámicamente la propiedad correcta del objeto sin tocar el resto (por eso el spread <code>...form</code>).</p>
+
+<h3>Por qué el spread es obligatorio</h3>
+<p>React detecta cambios por <strong>referencia</strong>: si mutas <code>form.email = x</code>, el objeto es el mismo y React no re-renderiza. Al crear un objeto nuevo con <code>{ ...form, [name]: value }</code>, la referencia cambia y React sabe que debe repintar. Regla: nunca mutar estado; siempre devolver una copia nueva.</p>
+
+<h2>Submit con onSubmit y preventDefault</h2>
+<p>Al enviar, capturas el evento con <code>onSubmit</code> y llamas a <code>preventDefault()</code> para que la página no se recargue:</p>
+<pre><code>function manejarEnvio(evento) {
+  evento.preventDefault();
+  console.log("Enviando:", form);
+}
+
+&lt;form onSubmit={manejarEnvio}&gt;
+</code></pre>
+
+<h3>Sin preventDefault la SPA se rompe</h3>
+<p>Un <code>&lt;form&gt;</code> sin <code>preventDefault</code> recarga la página por defecto: perderás todo el estado de React y la app "parpadeará" como un sitio antiguo. Siempre intercepta el envío antes de hacer la petición.</p>
+
+<h2>Validación básica con mensajes de error</h2>
+<p>Guarda los errores en un objeto de estado y valida antes de enviar:</p>
+<pre><code>const [errores, setErrores] = useState({});
+
+function manejarEnvio(evento) {
+  evento.preventDefault();
+  const nuevosErrores = {};
+
+  if (!form.nombre.trim()) {
+    nuevosErrores.nombre = "El nombre es obligatorio";
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
+    nuevosErrores.email = "Ingresa un email válido";
+  }
+
+  if (Object.keys(nuevosErrores).length &gt; 0) {
+    setErrores(nuevosErrores);
+    return;
+  }
+  setErrores({});
+  console.log("Todo válido:", form);
+}
+</code></pre>
+<p>En el JSX, cada error se muestra con una condición:</p>
+<pre><code>&lt;input name="email" value={form.email} onChange={actualizarCampo} /&gt;
+{errores.email &amp;&amp; &lt;p className="error"&gt;{errores.email}&lt;/p&gt;}
+</code></pre>
+
+<h3>Cuándo validar: submit vs. por campo</h3>
+<table>
+<thead>
+<tr><th>Momento</th><th>Cuándo usarlo</th><th>Ventaja / desventaja</th></tr>
+</thead>
+<tbody>
+<tr><td>Al enviar (<code>onSubmit</code>)</td><td>Primera pasada de cualquier formulario</td><td>Simple y no molesta mientras escribes</td></tr>
+<tr><td>Al perder el foco (<code>onBlur</code>)</td><td>Campos obligatorios o de formato</td><td>Equilibrio entre feedback y no ser agresivo</td></tr>
+<tr><td>En cada tecla (<code>onChange</code>)</td><td>Solo tras el primer intento de envío</td><td>Feedback inmediato, pero puede cansar si se valida desde cero</td></tr>
+</tbody>
+</table>
+
+<h2>Campo select y textarea</h2>
+<p>El <code>select</code> controlado usa <code>value</code> en el elemento padre y <code>&lt;option&gt;</code> hijas; el <code>textarea</code> es igual que un input pero con más líneas:</p>
+<pre><code>function Formulario() {
+  const [form, setForm] = useState({ rol: "estudiante", mensaje: "" });
+
+  function actualizarCampo(e) {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  }
+
+  return (
+    &lt;form&gt;
+      &lt;select name="rol" value={form.rol} onChange={actualizarCampo}&gt;
+        &lt;option value="estudiante"&gt;Estudiante&lt;/option&gt;
+        &lt;option value="docente"&gt;Docente&lt;/option&gt;
+        &lt;option value="empresa"&gt;Empresa&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;textarea
+        name="mensaje"
+        value={form.mensaje}
+        onChange={actualizarCampo}
+        placeholder="Cuéntanos más"
+      /&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+
+<h3>Inputs de tipo checkbox y radio</h3>
+<p>Los checkboxes y radios usan <code>checked</code> en lugar de <code>value</code>, y en <code>onChange</code> lees <code>e.target.checked</code>:</p>
+<pre><code>const [recibirNewsletter, setRecibirNewsletter] = useState(false);
+
+&lt;input
+  type="checkbox"
+  checked={recibirNewsletter}
+  onChange={(e) =&gt; setRecibirNewsletter(e.target.checked)}
+/&gt;
+</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Muestra el error solo después de que el usuario haya intentado enviar (o después de que toque el campo y lo abandone). Validar en cada tecla desde el inicio cansa al usuario y hace que la app se sienta agresiva.
+</div>
+
+<h2>Ejemplo completo: formulario de registro con validación</h2>
+<p>Todo lo aprendido en una sola pieza: objeto de estado, validación en submit, mensajes de error y envío simulado:</p>
+<pre><code>import { useState } from "react";
+
+function Registro() {
+  const [form, setForm] = useState({ nombre: "", email: "", rol: "estudiante", acepta: false });
+  const [errores, setErrores] = useState({});
+
+  function actualizarCampo(e) {
+    const { name, value, type, checked } = e.target;
+    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+  }
+
+  function manejarEnvio(e) {
+    e.preventDefault();
+    const nuevosErrores = {};
+
+    if (!form.nombre.trim()) nuevosErrores.nombre = "El nombre es obligatorio";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
+      nuevosErrores.email = "Ingresa un email válido";
+    }
+    if (!form.acepta) nuevosErrores.acepta = "Debes aceptar los términos";
+
+    setErrores(nuevosErrores);
+    if (Object.keys(nuevosErrores).length &gt; 0) return;
+
+    console.log("Enviado:", form);
+  }
+
+  return (
+    &lt;form onSubmit={manejarEnvio}&gt;
+      &lt;input name="nombre" value={form.nombre} onChange={actualizarCampo} /&gt;
+      {errores.nombre &amp;&amp; &lt;p className="error"&gt;{errores.nombre}&lt;/p&gt;}
+
+      &lt;input name="email" type="email" value={form.email} onChange={actualizarCampo} /&gt;
+      {errores.email &amp;&amp; &lt;p className="error"&gt;{errores.email}&lt;/p&gt;}
+
+      &lt;select name="rol" value={form.rol} onChange={actualizarCampo}&gt;
+        &lt;option value="estudiante"&gt;Estudiante&lt;/option&gt;
+        &lt;option value="docente"&gt;Docente&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;label&gt;
+        &lt;input type="checkbox" name="acepta" checked={form.acepta} onChange={actualizarCampo} /&gt;
+        Acepto los términos
+      &lt;/label&gt;
+      {errores.acepta &amp;&amp; &lt;p className="error"&gt;{errores.acepta}&lt;/p&gt;}
+
+      &lt;button type="submit"&gt;Registrarme&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<p>Un solo manejador sirve para inputs, select y checkbox gracias a leer <code>type</code> y <code>checked</code>. Ese patrón genérico es el que verás en la mayoría de formularios de producción.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error real: <strong>mutar el objeto del estado en el manejador</strong>. Hacer <code>form.email = valor</code> o <code>form[evento.target.name] = valor</code> directamente no dispara el re-render y el formulario "se queda tonto". La corrección siempre pasa por crear un objeto nuevo con spread: <code>setForm({ ...form, [name]: value })</code>. Es el mismo principio que con cualquier estado de React: nunca mutar, siempre copiar.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En producción los formularios largos se delegan a librerías como <strong>React Hook Form</strong> (registra inputs con <code>register</code>, minimiza los re-renders) o <strong>Formik</strong>, y la validación se escribe con esquemas de <strong>Zod</strong> o <strong>Yup</strong>, reutilizados también en el servidor. El patrón manual que viste hoy es la base conceptual, pero en un equipo real se evita repetirlo campo por campo: se centraliza en hooks y componentes de campo con mensaje de error incluido. Antes de escribir tu décimo formulario a mano, ya estarás integrando una librería.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear un formulario con campos <code>nombre</code>, <code>email</code> y un <code>select</code> de rol, todo con un objeto de estado.</li>
+<li>Conectar cada campo con <code>value</code> y <code>onChange</code> usando la función genérica <code>actualizarCampo</code>.</li>
+<li>Validar en <code>onSubmit</code> que el nombre no esté vacío y que el email tenga formato válido.</li>
+<li>Mostrar los mensajes de error con <code>&amp;&amp;</code> bajo cada campo.</li>
+<li>Agregar un <code>textarea</code> y comprobar que el envío imprime el objeto completo en consola.</li>
+<li>Agregar un checkbox de términos y validar que esté marcado antes de enviar.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

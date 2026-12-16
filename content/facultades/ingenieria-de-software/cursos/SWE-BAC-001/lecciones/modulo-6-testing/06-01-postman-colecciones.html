@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pruebas manuales con Postman - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+<h1>Pruebas manuales con Postman</h1>
+<p class="lead">Antes de escribir tests automatizados, necesitas saber probar tu API a mano. Postman es la herramienta estándar de la industria para hacerlo: te permite agrupar peticiones en colecciones, reutilizar variables, guardar tokens automáticamente y verificar que las respuestas son correctas.</p>
+
+<h2>Colecciones, ambientes y variables</h2>
+<h3>Colecciones</h3>
+<p>Una <strong>colección</strong> es una carpeta que agrupa peticiones relacionadas (todo el CRUD de usuarios, por ejemplo). Ventajas:</p>
+<ul>
+<li>Organizan tu trabajo y se comparten con el equipo.</li>
+<li>Pueden exportarse a JSON y subirse al repositorio (es una "documentación ejecutable").</li>
+<li>Se pueden ejecutar en orden con el Runner.</li>
+</ul>
+<h3>Ambientes</h3>
+<p>Un <strong>ambiente</strong> es un conjunto de variables. Tienes <code>desarrollo</code>, <code>staging</code> y <code>producción</code>, cada uno con su propia URL base:</p>
+<table>
+<tr><th>Variable</th><th>Desarrollo</th><th>Producción</th></tr>
+<tr><td><code>baseUrl</code></td><td>http://localhost:3000</td><td>https://api.tusitio.com</td></tr>
+<tr><td><code>token</code></td><td>(vacía, se llena al hacer login)</td><td>(vacía)</td></tr>
+</table>
+<p>En las peticiones usas la sintaxis <code>{{variable}}</code> y Postman la reemplaza al ejecutar:</p>
+<pre><code>POST {{baseUrl}}/api/login
+GET  {{baseUrl}}/api/usuarios</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Nunca escribas la URL completa con <code>localhost</code> dentro de cada petición: usa <code>{{baseUrl}}</code>. Cuando cambies de ambiente, solo cambias el ambiente, no cada petición.
+</div>
+
+<h2>Flujo login y guardar token automáticamente</h2>
+<p>La mayoría de las APIs protegidas necesitan un token en el header <code>Authorization</code>. Hacerlo a mano en cada petición es un dolor; Postman lo automatiza con un <strong>script</strong> que corre después de la respuesta.</p>
+<ol>
+<li>Crea la petición <code>POST {{baseUrl}}/api/login</code> con el body:
+<pre><code>{
+  "email": "ana@correo.com",
+  "password": "secreto123"
+}</code></pre>
+</li>
+<li>En la pestaña <strong>Tests</strong> (scripts que corren tras la respuesta) guarda el token:
+<pre><code>// El token viene en la respuesta JSON
+const respuesta = pm.response.json();
+pm.environment.set("token", respuesta.data.token);</code></pre>
+</li>
+<li>En las peticiones protegidas usa el header:
+<pre><code>Authorization: Bearer {{token}}</code></pre>
+</li>
+</ol>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El token queda guardado en el ambiente elegido. Si pruebas en otro ambiente, verifica que el ambiente activo sea el correcto; si no, el token de desarrollo podría colarse en una petición contra producción.
+</div>
+
+<h2>Probar el CRUD completo de una API</h2>
+<p>Un CRUD (Create, Read, Update, Delete) típico en una colección:</p>
+<ol>
+<li><strong>POST</strong> <code>/api/usuarios</code> — crear un usuario.</li>
+<li><strong>POST</strong> <code>/api/login</code> — obtener el token.</li>
+<li><strong>GET</strong> <code>/api/usuarios</code> — listar.</li>
+<li><strong>GET</strong> <code>/api/usuarios/:id</code> — leer uno (el id puede venir de una variable).</li>
+<li><strong>PUT/PATCH</strong> <code>/api/usuarios/:id</code> — actualizar.</li>
+<li><strong>DELETE</strong> <code>/api/usuarios/:id</code> — borrar.</li>
+</ol>
+<p>Para no copiar ids a mano, un script de la petición "crear" puede guardarlo:</p>
+<pre><code>// Después de crear el usuario, guarda su id
+const usuario = pm.response.json().data;
+pm.environment.set("usuarioId", usuario.id);</code></pre>
+<p>Y la petición "obtener uno" usa la URL <code>{{baseUrl}}/api/usuarios/{{usuarioId}}</code>.</p>
+
+<h2>Tests de respuesta en Postman</h2>
+<p>Postman permite escribir tests con su API <code>pm.test</code> y <code>pm.expect</code>. Se ejecutan después de cada respuesta y sus resultados se muestran con verdes y rojos:</p>
+<pre><code>// Verifica que el status es 201
+pm.test("Crea el usuario con status 201", () =&gt; {
+  pm.expect(pm.response.code).to.eql(201);
+});
+
+// Verifica el formato de la respuesta
+pm.test("La respuesta tiene un objeto data", () =&gt; {
+  const body = pm.response.json();
+  pm.expect(body).to.have.property("data");
+});
+
+// Verifica un valor dentro del cuerpo
+pm.test("El usuario tiene un email", () =&gt; {
+  const body = pm.response.json();
+  pm.expect(body.data.email).to.eql("ana@correo.com");
+});
+
+// Verifica que el tiempo de respuesta es aceptable
+pm.test("Responde en menos de 500 ms", () =&gt; {
+  pm.expect(pm.response.responseTime).to.be.below(500);
+});</code></pre>
+<p>También puedes hacer tests con estilo más simple:</p>
+<pre><code>pm.test("Status es 200", function () {
+  pm.response.to.have.status(200);
+});
+
+pm.test("El cuerpo es JSON válido", function () {
+  pm.response.to.have.jsonBody();
+});
+
+pm.test("El arreglo data no está vacío", function () {
+  const body = pm.response.json();
+  pm.expect(body.data.length).to.be.greaterThan(0);
+});</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los tests de Postman no son solo para ti: cuando los compartes en una colección, todo el equipo sabe qué se espera de cada endpoint. Es el puente entre las pruebas manuales y los tests automatizados que verás en las próximas lecciones.
+</div>
+
+<h2>Ejecutar colecciones con el Runner</h2>
+<p>El <strong>Collection Runner</strong> ejecuta todas las peticiones de una colección en orden, con los mismos tests, y genera un reporte:</p>
+<ol>
+<li>Click derecho en la colección → <strong>Run collection</strong>.</li>
+<li>Elige el ambiente (p. ej. desarrollo).</li>
+<li>Elige el orden o deja el definido en la colección.</li>
+<li>Ejecuta y revisa el reporte: cuántos tests pasaron y cuáles fallaron.</li>
+</ol>
+<p>También puedes ejecutarlo desde la terminal con <code>newman</code> para automatizarlo en CI/CD:</p>
+<pre><code>npm install -g newman
+newman run coleccion-usuarios.json -e ambiente-desarrollo.json</code></pre>
+<p>Esto abre la puerta a que tus pruebas manuales corran solas en cada deploy.</p>
+
+<h2>Exportar e importar colecciones</h2>
+<ul>
+<li><strong>Exportar</strong>: colección → <strong>Export</strong> → guardas un archivo <code>.json</code>. Incluye peticiones y tests.</li>
+<li><strong>Importar</strong>: botón <strong>Import</strong> → arrastra el archivo o la URL del repositorio.</li>
+<li>Los archivos se versionan en Git: así el equipo comparte la misma colección y los cambios se revisan como cualquier código.</li>
+</ul>
+<pre><code># Estructura sugerida en tu repositorio
+postman/
+  coleccion-usuarios.json
+  ambientes/
+    desarrollo.json
+    produccion.json</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Antes de compartir una colección, revisa que no contenga secretos incrustados (tokens, contraseñas hardcodeadas). Usa variables y déjalas vacías en el archivo; cada quien las completa en su ambiente local.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>Cada equipo tiene colecciones versionadas para los flujos principales (auth, CRUD, pagos).</li>
+<li>Las variables de ambiente separan entornos sin tocar las peticiones.</li>
+<li>El login guarda el token con un script y las peticiones protegidas lo reutilizan.</li>
+<li>Los tests validan status, formato y datos clave en cada respuesta.</li>
+<li>El Runner o newman corren las colecciones también como smoke tests después de cada deploy.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Hardcodear URLs y tokens</strong>: rompes la portabilidad entre ambientes y filtras secretos.</li>
+<li><strong>Copiar ids a mano</strong> entre peticiones: guarda con scripts y usa variables.</li>
+<li><strong>Olvidar cambiar el ambiente</strong>: una petición contra producción con datos de prueba.</li>
+<li><strong>Tests que solo miran el status 200</strong>: no verificas el contenido de la respuesta.</li>
+<li><strong>Colecciones con secretos</strong> compartidas en el repositorio.</li>
+<li><strong>No probar errores</strong>: también documenta y prueba los 400, 401 y 404 esperados.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una colección <code>Usuarios API</code> y un ambiente <code>desarrollo</code> con <code>baseUrl = http://localhost:3000</code>.</li>
+<li>Crea la petición <code>POST /api/login</code> y un script de Tests que guarde <code>token</code> en el ambiente.</li>
+<li>Crea <code>POST /api/usuarios</code> con tests de status 201 y que el body tenga <code>data.id</code>; guarda ese id en <code>usuarioId</code>.</li>
+<li>Crea <code>GET /api/usuarios/{{usuarioId}}</code> con test de status 200 y que <code>data.email</code> exista.</li>
+<li>Ejecuta la colección con el Runner y confirma que todos los tests pasan.</li>
+<li>Exporta la colección y el ambiente como JSON y guárdalos en una carpeta <code>postman/</code> de tu proyecto.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

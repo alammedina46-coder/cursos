@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servir un modelo con FastAPI - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Servir un modelo con FastAPI</h1>
+<p class="lead">Un modelo guardado con joblib es como una máquina apagada: el negocio no puede usarla hasta que le des una puerta. Esa puerta se llama <strong>API</strong>: un servicio web que recibe datos por HTTP, los pasa por el modelo y devuelve una predicción. En esta lección vas a exponer tu pipeline con FastAPI, validar las entradas con Pydantic y probarlo todo desde el navegador.</p>
+
+<blockquote>
+Una API de machine learning es un punto final (<code>endpoint</code>) que recibe las características de un cliente en formato JSON y responde con la predicción del modelo. El que la consume no necesita saber nada de ciencia de datos: solo manda datos y recibe un resultado.
+</blockquote>
+
+<h2>Qué es una API de ML y cuándo se necesita</h2>
+<p>Una API separa el modelo del resto del sistema. El equipo de desarrollo de la app web no toca tu código: solo llama a una dirección. Esto funciona cuando la predicción se pide bajo demanda (por ejemplo, "¿este cliente se va a ir?"). Si en cambio necesitás predecir miles de casos a la vez, quizá conviene un proceso por lotes. Para la mayoría de los proyectos en producción, una API es el punto de partida.</p>
+<table>
+<thead>
+<tr><th>Necesidad</th><th>Mejor opción</th></tr>
+</thead>
+<tbody>
+<tr><td>Una predicción bajo demanda (web, app)</td><td>API con FastAPI</td></tr>
+<tr><td>Miles de filas a la vez, todos los días</td><td>Script por lotes programado</td></tr>
+<tr><td>Predicciones en tiempo real y streaming</td><td>Servicios dedicados de streaming</td></tr>
+</tbody>
+</table>
+
+<h2>FastAPI y uvicorn: la base</h2>
+<p><strong>FastAPI</strong> es un framework de Python para construir APIs de forma rápida y con validación automática de datos. <strong>uvicorn</strong> es el servidor que ejecuta la app. Se instalan juntos y se corren con un comando:</p>
+<pre><code>pip install fastapi uvicorn joblib pandas scikit-learn</code></pre>
+<p>El archivo principal de la API se llama normalmente <code>main.py</code>. En su forma mínima:</p>
+<pre><code>from fastapi import FastAPI
+
+app = FastAPI(title="API de predicción de churn")
+
+@app.get("/")
+def raiz():
+    return {"mensaje": "API de churn funcionando"}</code></pre>
+<p>Y se levanta desde el terminal dentro de la carpeta del proyecto (con el entorno virtual activo):</p>
+<pre><code>uvicorn main:app --reload</code></pre>
+<p><code>--reload</code> reinicia la app automáticamente cuando cambias el código: ideal para desarrollo. En producción se usa sin esa opción.</p>
+
+<h3>La estructura de archivos del proyecto</h3>
+<p>Una API de datos no es un solo archivo: es un proyecto con una estructura predecible que cualquier miembro del equipo reconoce al instante. La estructura mínima y estándar:</p>
+<pre><code>mi-api/
+   main.py              # la aplicación FastAPI con los endpoints
+   modelos/
+      modelo_churn_v3.pkl
+   requirements.txt     # fastapi, uvicorn, joblib, pandas, scikit-learn
+   tests/
+      test_main.py      # prueba del endpoint con datos de ejemplo</code></pre>
+<p><code>main.py</code> concentra la app, el modelo vive en su carpeta, las dependencias quedan congeladas y las pruebas garantizan que un cambio no rompa la API. Esa misma estructura es la que después se mete en un contenedor (lección 09-03).</p>
+
+<h2>Pydantic: definir los inputs</h2>
+<p>Pydantic define la forma exacta de lo que la API acepta. Con un modelo de Pydantic, si el usuario manda un campo faltante o de tipo equivocado, FastAPI responde con un error claro antes de que el dato llegue al modelo. Es la barrera que evita que tu pipeline reciba basura:</p>
+<pre><code>from pydantic import BaseModel
+
+class Cliente(BaseModel):
+    edad: int
+    saldo: float
+    cantidad_llamadas: int
+    plan_activo: bool = True</code></pre>
+<p>Cada campo indica su tipo, y los tipos que se validan son los que esperaba tu modelo. Fíjate en <code>plan_activo</code>: al darle un valor por defecto, el cliente puede omitirlo y la API usa <code>True</code>. Esto hace que la API sea fácil de consumir pero estricta cuando hace falta.</p>
+
+<h2>Cargar el modelo al inicio</h2>
+<p>El modelo se carga una sola vez, al arrancar la app, y queda en memoria listo para responder. Cargarlo dentro de cada request sería lentísimo. El patrón es simple: <code>joblib.load</code> en el momento en que importás el módulo, guardado en una variable global:</p>
+<pre><code>import joblib
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="API de predicción de churn")
+modelo = joblib.load("modelos/modelo_churn_v3.pkl")
+
+class Cliente(BaseModel):
+    edad: int
+    saldo: float
+    cantidad_llamadas: int
+    plan_activo: bool = True
+
+@app.get("/")
+def raiz():
+    return {"mensaje": "API lista"}</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: cargar el modelo dentro de cada request, por ejemplo llamando a <code>joblib.load</code> dentro de la función <code>predecir</code>. Cada petición abre el archivo, lo deserializa y lo descarta: la API responde lento y bajo carga se cae. La corrección es el patrón de arriba: cargar una sola vez al importar el módulo y reutilizar el objeto en memoria para todas las requests.
+</div>
+
+<h2>El endpoint POST /predict</h2>
+<p>El corazón de la API es un endpoint que recibe un cliente y devuelve la predicción. Se usa <code>POST</code> porque enviamos un cuerpo de datos. El modelo recibe el dato como fila de tabla (pandas) y respondemos tanto la clase como la probabilidad:</p>
+<pre><code>import pandas as pd
+
+@app.post("/predict")
+def predecir(cliente: Cliente):
+    fila = pd.DataFrame([cliente.model_dump()])
+    prediccion = int(modelo.predict(fila)[0])
+    probabilidad = float(modelo.predict_proba(fila)[0][1])
+    return {"prediccion": prediccion, "probabilidad": probabilidad}</code></pre>
+<p><code>cliente.model_dump()</code> convierte el objeto validado en un diccionario. El pipeline ya trae su propio preprocesamiento (imputación y escala), así que la API no necesita repetir nada: recibe las características crudas y el pipeline hace el resto.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El orden y los nombres de las columnas que recibe la API deben coincidir con los que vio el modelo al entrenarse. Si el modelo se entrenó con una columna <code>edad</code> y la API manda <code>anios</code>, la predicción va a fallar o salir mal. Probalo con un ejemplo real antes de decirle al negocio que está listo.
+</div>
+
+<h2>Probar con /docs y con requests</h2>
+<p>FastAPI genera documentación interactiva gratis: con la app corriendo, entrá a <code>http://127.0.0.1:8000/docs</code> en el navegador. Ahí ves Swagger UI: cada endpoint, los esquemas de entrada y un botón "Try it out" para enviar datos reales y ver la respuesta JSON. Es la forma más rápida de verificar la API sin escribir una línea de cliente.</p>
+<p>Para probar desde código (lo que hará el equipo de desarrollo), se usa <code>requests</code>:</p>
+<pre><code>import requests
+
+respuesta = requests.post(
+    "http://127.0.0.1:8000/predict",
+    json={"edad": 45, "saldo": 1200.50, "cantidad_llamadas": 12},
+)
+print(respuesta.status_code)
+print(respuesta.json())</code></pre>
+<p>Si todo está bien, el resultado es algo como <code>{'prediccion': 0, 'probabilidad': 0.21}</code>. Si mandás un dato inválido (por ejemplo, <code>edad: "muchos"</code>), la API responde con un <code>422</code> y un detalle del error: eso es la validación de Pydantic trabajando.</p>
+
+<h2>Errores y validación de entrada</h2>
+<p>Una buena API no solo responde cuando todo va bien: anticipa los errores. Si el dato que llega no es razonable, conviene devolver un mensaje claro y un código HTTP correcto. El <code>422</code> (validación) lo maneja Pydantic solo; para errores de negocio, definimos respuestas propias:</p>
+<pre><code>from fastapi import HTTPException
+
+@app.post("/predict")
+def predecir(cliente: Cliente):
+    if cliente.edad &lt; 0:
+        raise HTTPException(status_code=400, detail="La edad no puede ser negativa")
+    fila = pd.DataFrame([cliente.model_dump()])
+    prediccion = int(modelo.predict(fila)[0])
+    probabilidad = float(modelo.predict_proba(fila)[0][1])
+    return {"prediccion": prediccion, "probabilidad": probabilidad}</code></pre>
+<p>Reglas que se usan en el trabajo real: validar rangos lógicos (edad negativa, saldo negativo), devolver siempre el mismo formato de respuesta y nunca exponer errores internos de Python al usuario.</p>
+
+<h3>Códigos de estado que importan</h3>
+<p>La API se comunica con códigos HTTP además del cuerpo de la respuesta. Estos son los que vas a ver y los que tu código debe devolver:</p>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th><th>Cuándo lo devolvés</th></tr>
+</thead>
+<tbody>
+<tr><td><code>200</code></td><td>OK</td><td>Predicción exitosa</td></tr>
+<tr><td><code>400</code></td><td>Error del cliente</td><td>Dato fuera de rango (saldo negativo)</td></tr>
+<tr><td><code>404</code></td><td>No encontrado</td><td>URL inexistente en la API</td></tr>
+<tr><td><code>422</code></td><td>Validación fallida</td><td>Campo de tipo incorrecto (Pydantic)</td></tr>
+<tr><td><code>500</code></td><td>Error interno</td><td>Falla imprevista del servidor</td></tr>
+</tbody>
+</table>
+<p>Si el consumidor recibe un <code>400</code> sabe que su request estaba mal; si recibe un <code>500</code>, sabe que el problema es del servidor. Mantener esa separación clara hace que la API sea fácil de integrar y de diagnosticar.</p>
+
+<h2>Ejemplo completo</h2>
+<p>La API mínima y completa lista para correr. Guardala como <code>main.py</code>:</p>
+<pre><code>import joblib
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+app = FastAPI(title="API de predicción de churn")
+modelo = joblib.load("modelos/modelo_churn_v3.pkl")
+
+class Cliente(BaseModel):
+    edad: int
+    saldo: float
+    cantidad_llamadas: int
+    plan_activo: bool = True
+
+@app.get("/")
+def raiz():
+    return {"mensaje": "API de churn lista"}
+
+@app.post("/predict")
+def predecir(cliente: Cliente):
+    if cliente.saldo &lt; 0:
+        raise HTTPException(status_code=400, detail="El saldo no puede ser negativo")
+    fila = pd.DataFrame([cliente.model_dump()])
+    prediccion = int(modelo.predict(fila)[0])
+    probabilidad = float(modelo.predict_proba(fila)[0][1])
+    return {"prediccion": prediccion, "probabilidad": probabilidad}</code></pre>
+<p>Corré <code>uvicorn main:app --reload</code> y probá con <code>/docs</code>. Con eso ya serviste un modelo de verdad a través de HTTP.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El modelo no se recarga en cada request</strong>: se carga al iniciar la app. Recargarlo por pedido es un error clásico de junior.</li>
+<li><strong>Los nombres de columnas se congelan</strong>: el equipo registra el esquema de entrada del modelo (feature store o contrato de datos) y la API lo respeta.</li>
+<li><strong>Los errores se loguean</strong>: cada request y cada fallo se guardan para monitorear uso y calidad de predicciones.</li>
+<li><strong>La API se testea antes de desplegar</strong>: con datos de ejemplo y un conjunto de validación, no se publica "a ver si funciona".</li>
+<li><strong>Coordinación con el equipo de desarrollo</strong>: ellos consumen tu endpoint; por eso el formato de respuesta (JSON con predicción y probabilidad) se acuerda por escrito.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá la API del ejemplo completo con <code>uvicorn main:app --reload</code>.</li>
+<li>Abrí <code>http://127.0.0.1:8000/docs</code> y probá el endpoint <code>/predict</code> con un cliente válido.</li>
+<li>Mandá un dato inválido (por ejemplo, edad negativa o un texto) y observá el código de error.</li>
+<li>Usá <code>requests</code> desde una sesión de Python para llamar al endpoint y guardá la respuesta.</li>
+<li>Agregá una validación extra (por ejemplo, saldo máximo razonable) y verificá que falle como corresponde.</li>
+</ol>
+<p class="lesson-end">Si completaste los 5 pasos, ya tenés un modelo en producción consumible por cualquier sistema. La próxima lección: cómo publicarlo para que otros lo usen.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

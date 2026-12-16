@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardening de Linux - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Hardening de Linux</h1>
+<p class="lead">Linux es el sistema operativo que sostiene la mayor parte de los servidores de internet, y la diferencia entre un servidor comprometido y uno sólido casi nunca está en la distribución elegida, sino en la configuración. El hardening de Linux es un proceso sistemático: actualizaciones, superficie de ataque mínima, autenticación estricta, controles de acceso, firewalls y endurecimiento del kernel. En esta lección vas a aprender la secuencia completa que aplica un administrador o un analista de seguridad para que un servidor nuevo no se caiga el día uno.</p>
+
+<blockquote>
+Un atacante no necesita un exploit de cero días para entrar a tu servidor: con una contraseña débil de SSH, un servicio expuesto sin parchear o un usuario con demasiados privilegios le alcanza. El hardening no inventa seguridad nueva: elimina las puertas que dejaste abiertas de más y le pone candado a las que sí necesitás. Un servidor endurecido es aburrido, y eso es exactamente lo que buscás.
+</blockquote>
+
+<h2>Primeros pasos: actualizar y reducir la superficie</h2>
+<p>Todo proceso de hardening arranca con el sistema al día y con solo lo necesario instalado. Cada paquete extra es código que puede tener vulnerabilidades, y cada servicio corriendo es una puerta más que vigilar. La secuencia inicial es: actualizar el sistema completo, eliminar servicios y paquetes que no se usan, desactivar demonios innecesarios y revisar qué puertos quedan escuchando.</p>
+<table>
+<thead>
+<tr><th>Acción</th><th>Comando típico</th><th>Riesgo que mitiga</th></tr>
+</thead>
+<tbody>
+<tr><td>Actualizar el sistema</td><td>apt update y apt upgrade</td><td>Vulnerabilidades conocidas sin parche</td></tr>
+<tr><td>Revisar servicios activos</td><td>systemctl list-unit-files --state=enabled</td><td>Demonios innecesarios expuestos</td></tr>
+<tr><td>Ver puertos abiertos</td><td>ss -tulpn</td><td>Servicios visibles en la red</td></tr>
+<tr><td>Quitar paquetes sobrantes</td><td>apt purge &lt;paquete&gt;</td><td>Superficie de código y de ataque</td></tr>
+</tbody>
+</table>
+<p>La auditoría de puertos con <code>ss -tulpn</code> es la forma más rápida de ver qué está expuesto antes de que lo vea un atacante. Regla práctica: si un servicio no está escuchando en la interfaz de red que necesita, no debería estar escuchando en ninguna. La mayoría de los servicios se pueden enlazar solo a <code>127.0.0.1</code> y exponerlos después con un proxy o un firewall.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Hacé un snapshot o clon de tu VM antes de empezar a endurecer, y probá cada cambio en un ambiente de staging primero. Si un parámetro de sysctl o una regla de firewall rompe un servicio de producción, la capacidad de revertir en segundos vale más que cualquier checklist. El hardening se itera: aplicar, validar, y solo entonces pasar al siguiente ítem.
+</div>
+
+<h3>Eliminar paquetes que no se usan</h3>
+<p>Los servidores de producción no necesitan compiladores, editores gráficos ni herramientas de desarrollo: si el servidor se compromete, tener <code>gcc</code> y <code>make</code> instalados le regala al atacante la posibilidad de compilar exploits en el momento. Se quitan los paquetes innecesarios y se documenta la lista de software aprobado, de modo que cualquier paquete que no esté en la lista sea una anomalía que se investiga.</p>
+
+<h2>Autenticación y acceso: SSH endurecido</h2>
+<p>SSH es la puerta de administración por defecto de casi cualquier servidor Linux, y por eso es el blanco número uno de ataques de fuerza bruta automatizados. El hardening de SSH se concentra en tres decisiones: desactivar el acceso por contraseña, usar claves o certificados, y limitar quién puede loguearse. Con el acceso por contraseña apagado, un ataque de fuerza bruta deja de ser viable aunque sea millonario en intentos.</p>
+<pre><code># /etc/ssh/sshd_config (fragmento seguro)
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+ChallengeResponseAuthentication no
+AllowUsers admin deploy
+MaxAuthTries 3
+Protocol 2
+ClientAliveInterval 300
+ClientAliveCountMax 2</code></pre>
+<p>Cada directiva cierra una vía concreta: <code>PermitRootLogin no</code> impide entrar como root directamente (el atacante debería además escalar privilegios), <code>PasswordAuthentication no</code> elimina la fuerza bruta de contraseñas, y <code>AllowUsers</code> reduce la lista de cuentas válidas a un puñado de nombres conocidos. Después de tocar el archivo siempre se valida con <code>sshd -t</code> antes de recargar el servicio.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Mantener el acceso root por SSH con contraseña habilitado "porque es más fácil" es el anti-patrón más común y más caro en servidores Linux: lo explota cualquier bot de fuerza bruta del mundo en minutos. La corrección: desactivar el login de root, exigir claves públicas, y si alguna tarea necesita root, usar <code>sudo</code> con cuentas individuales y registradas en el log.
+</div>
+
+<h2>Gestión de usuarios y privilegios</h2>
+<p>El principio de mínimo privilegio dice que cada proceso y cada usuario debe tener solo los permisos que necesita para hacer su trabajo. En Linux eso se traduce en: cuentas individuales y no compartidas, <code>sudo</code> en lugar de usar root, políticas de contraseñas fuertes con expiración, y bloqueo de cuentas inactivas. Las herramientas del sistema permiten aplicar todo esto de forma directa.</p>
+<pre><code># Crear usuario sin privilegios y con política de contraseña
+useradd -m -s /bin/bash juan
+passwd juan
+# Añadir al grupo de administración con sudo
+usermod -aG sudo juan
+# Fijar política de contraseñas: antigüedad mínima, máxima y aviso
+chage -m 7 -M 90 -W 14 juan
+# Ver cuentas sin contraseña o sin expiración
+awk -F: '$2 == "" {print $1}' /etc/shadow
+awk -F: '$2 == "*" {print $1}' /etc/shadow</code></pre>
+<p>Los archivos <code>/etc/passwd</code>, <code>/etc/shadow</code> y <code>/etc/group</code> son el corazón de la gestión de usuarios. El <code>/etc/shadow</code> guarda los hashes de las contraseñas y debe ser ilegible para usuarios comunes; si un hash filtrado termina en un diccionario, el tiempo que tarda en romperse depende directamente de la política que fijaste con <code>chage</code> y de la fortaleza de la contraseña elegida.</p>
+<table>
+<thead>
+<tr><th>Archivo</th><th>Qué contiene</th><th>Permisos seguros</th></tr>
+</thead>
+<tbody>
+<tr><td>/etc/passwd</td><td>Cuentas, UID, shell, home</td><td>Legible por todos (644)</td></tr>
+<tr><td>/etc/shadow</td><td>Hashes de contraseñas y vencimiento</td><td>Solo root (600 o 640 root:shadow)</td></tr>
+<tr><td>/etc/group</td><td>Grupos y membresías</td><td>Legible por todos (644)</td></tr>
+<tr><td>/etc/sudoers</td><td>Reglas de sudo</td><td>Solo root (440)</td></tr>
+</tbody>
+</table>
+<p>Una comprobación rápida con <code>ls -l /etc/shadow</code> y <code>ls -l /etc/sudoers</code> deja ver al instante si esos archivos críticos tienen los permisos correctos. En una auditoría, esos dos permisos son de los primeros ítems que se miran, junto con las cuentas sin contraseña y las con shell de login en servicios.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Deshabilitar contraseñas vacías y cuentas <code>nologin</code> es correcto, pero hay que revisar primero las cuentas de sistema legítimas: algunos servicios crean usuarios con shell <code>/usr/sbin/nologin</code> por diseño. El riesgo real está en las cuentas humanas con contraseña débil o inexistente. Auditá antes de tocar, y documentá cada cuenta de servicio que exista.
+</div>
+
+<h2>Controles de acceso, SELinux y firewall</h2>
+<p>El sistema de permisos tradicional de Linux (dueño, grupo, otros) se llama DAC, y un administrador con <code>sudo</code> puede saltárselo por completo. Para contener a un proceso comprometido existen los controles MAC como SELinux (en Red Hat y derivados) o AppArmor (en Debian y Ubuntu), que limitan qué puede hacer cada proceso sin importar qué permisos de archivo tenga. Por otra parte, el firewall <code>ufw</code> o <code>iptables</code> define qué tráfico entra y sale.</p>
+<pre><code># Firewall con ufw: política por defecto denegar
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw enable
+ufw status verbose</code></pre>
+<p>La política por defecto de denegar todo lo entrante y permitir solo lo que se abre explícitamente es el patrón correcto. Si el día de mañana aparece un servicio nuevo en un puerto raro, la pregunta inmediata es "¿quién lo abrió en el firewall?". En sistemas con SELinux, además, se verifica el contexto de los archivos con <code>ls -Z</code> y el estado con <code>getenforce</code>; desactivar SELinux para "que no moleste" elimina la capa que justamente iba a contener a un servicio comprometido.</p>
+
+<h3>Endurecer el kernel con sysctl</h3>
+<p>El kernel tiene parámetros que mitigan técnicas de red comunes: redirección de paquetes (IP spoofing), envío de redirects ICMP y enrutamiento entre interfaces. Se configuran en <code>/etc/sysctl.conf</code> o en archivos dentro de <code>/etc/sysctl.d/</code> y se aplican con <code>sysctl -p</code>.</p>
+<pre><code># /etc/sysctl.d/99-hardening.conf
+net.ipv4.conf.all.send_redirects = 0
+net.ipv4.conf.default.send_redirects = 0
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.tcp_syncookies = 1
+kernel.randomize_va_space = 2</code></pre>
+<p><code>rp_filter = 1</code> activa el filtrado de ruta inversa y descarta paquetes que entran por una interfaz con una dirección que no correspondería a esa ruta, mitigando el IP spoofing. <code>tcp_syncookies</code> protege contra SYN flood. <code>randomize_va_space = 2</code> activa la aleatorización del layout de memoria (ASLR), que complica la explotación de bugs de memoria.</p>
+
+<h2>Ejemplo completo: hardening de un servidor Linux recién instalado</h2>
+<p>La secuencia completa, del arranque a la validación, aplicada a un servidor Ubuntu nuevo:</p>
+<pre><code>apt update && apt upgrade -y
+# 1. Servicios y paquetes innecesarios
+systemctl list-unit-files --state=enabled
+apt purge gcc make telnetd -y
+# 2. SSH endurecido (ver fragmento anterior) y recarga
+nano /etc/ssh/sshd_config
+sshd -t && systemctl restart ssh
+# 3. Usuarios y política de contraseñas
+useradd -m -s /bin/bash admin
+usermod -aG sudo admin
+chage -M 90 -W 14 admin
+# 4. Firewall por defecto denegar
+ufw default deny incoming
+ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp
+ufw enable
+# 5. Endurecer kernel y SELinux/AppArmor
+sysctl -w net.ipv4.conf.all.rp_filter=1
+# 6. Validación final
+ss -tulpn
+ufw status verbose</code></pre>
+<p>El último paso es la validación, y no es opcional: se verifica qué puertos quedaron escuchando y qué reglas quedaron activas. El hardening solo existe cuando se confirma con una auditoría, no cuando se escribió el comando.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Checklists basados en benchmarks</strong>: se parte de guías como el CIS Benchmark de Ubuntu o RHEL y se marca cada ítem con evidencia: la configuración aplicada y la salida del comando que la verifica.</li>
+<li><strong>Imágenes base seguras</strong>: en vez de endurecer servidores uno por uno, se construye una imagen (con Packer, Terraform o Ansible) que ya nace endurecida y se despliega en todos los entornos.</li>
+<li><strong>Monitoreo de cambios</strong>: herramientas como Lynis, AIDE u Osquery detectan desviaciones de la línea base, archivos modificados o servicios que aparecen sin autorización.</li>
+<li><strong>Ventana de parches</strong>: se define un ciclo de actualizaciones de seguridad y se prueba en staging antes de tocar producción, con revisión de cada CVE que aplique a los paquetes en uso.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una VM de Ubuntu o Debian en tu laboratorio y ejecutá <code>ss -tulpn</code>: anotá qué servicios quedaron escuchando y en qué interfaces.</li>
+<li>Desactivá el login por contraseña de SSH en esa VM, configurá una clave pública y comprobá que un intento de contraseña falla.</li>
+<li>Aplicá la política de <code>chage</code> a un usuario de prueba y verificá con <code>chage -l</code> que la expiración quedó configurada.</li>
+<li>Configurá <code>ufw</code> con política por defecto denegar y abrí solo 22, 80 y 443; validá con <code>ufw status</code>.</li>
+<li>Redactá un checklist de 10 ítems de hardening de Linux y marcá cuáles aplicaste en los pasos anteriores.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés endurecer un servidor Linux real y validar cada cambio como lo haría un administrador de sistemas o un analista de seguridad.</p>
+<p class="lesson-end">Siguiente lección: el mismo proceso de hardening pero aplicado a Windows Server y estaciones Windows.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "BIO-002",
+  "slug": "bio-002",
+  "titulo": "Genética",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Herencia mendeliana, cromosomas, ADN, ARN, síntesis de proteínas, mutaciones, genética de poblaciones (intro), ingeniería genética básica.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de genética"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de genética en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-002.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-002/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#059669"
+}

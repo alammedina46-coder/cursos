@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criptografía aplicada a la web - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>Criptografía aplicada a la web</h1>
+<p class="lead">Casi todo lo que se protege en una web pasa por criptografía: las contraseñas se guardan con hash, los datos en tránsito se cifran con TLS, los tokens se firman. Entender la diferencia entre hashing, cifrado y firma digital es lo que separa a quien configura por inercia de quien decide con criterio. Esta lección te enseña las herramientas criptográficas que usás todos los días como analista y dónde falla cada una cuando se usa mal.</p>
+
+<blockquote>
+Criptografía no es magia ni una caja negra: es una herramienta con reglas claras. El analista no necesita implementar algoritmos, necesita saber qué garantiza cada uno, cuándo se debe usar y cómo detectar su mal uso en una aplicación.
+</blockquote>
+
+<h2>Hashing vs cifrado: la confusión que causa fugas</h2>
+<p>La distinción más importante y la más confundida. El <strong>hashing</strong> transforma un dato en un resumen de longitud fija, es <strong>irreversible</strong> y siempre produce el mismo resultado para la misma entrada. Se usa para verificar contraseñas y para comprobar que un archivo no cambió. El <strong>cifrado</strong> transforma un dato con una clave y es <strong>reversible</strong> con esa clave: se usa cuando hay que recuperar el dato original. Guardar contraseñas con cifrado (reversible) en lugar de hash es un error grave.</p>
+<table>
+<thead>
+<tr><th>Propiedad</th><th>Hash</th><th>Cifrado</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Reversible?</td><td>No</td><td>Sí, con la clave</td></tr>
+<tr><td>Misma entrada</td><td>Mismo resumen</td><td>Resultado distinto según clave</td></tr>
+<tr><td>Uso típico</td><td>Contraseñas, checksums</td><td>Datos en tránsito o en reposo</td></tr>
+<tr><td>Fallo típico</td><td>Usar MD5 o SHA-1 sin sal</td><td>Claves débiles o algoritmos viejos</td></tr>
+</tbody>
+</table>
+
+<h3>La clave del error</h3>
+<p>Si la base de datos de contraseñas se filtra y las contraseñas están cifradas, el atacante con la clave puede leerlas todas; si están con hash (y con sal y un algoritmo lento), el atacante tiene que adivinar cada una. Por eso la regla de la industria es: contraseñas se hashean, datos recuperables se cifran, y nunca se mezclan los propósitos.</p>
+
+<h2>Funciones hash: SHA-256 y las de contraseñas</h2>
+<p>Las funciones hash de la familia <strong>SHA-2</strong> (SHA-256, SHA-512) son rápidas y sirven para verificar integridad (firmas, checksums, TLS). Pero su velocidad es justo su problema para contraseñas: un atacante puede probar millones por segundo. Para contraseñas se usan algoritmos diseñados para ser <strong>lentos y con sal</strong>: <strong>bcrypt</strong>, <strong>argon2</strong> y <strong>scrypt</strong>. La <strong>sal</strong> es un valor aleatorio por usuario que evita que dos contraseñas iguales produzcan el mismo hash y que las tablas de hash precomputadas (rainbow tables) funcionen.</p>
+<pre><code># bcrypt: hash de contraseña con sal automática
+const bcrypt = require('bcrypt');
+const hash = await bcrypt.hash('mi-clave-segura', 12);
+
+# Verificar: el mismo string da el mismo hash, la clave no
+const ok = await bcrypt.compare('mi-clave-segura', hash);
+# ok === true</code></pre>
+
+<h3>MD5 y SHA-1: el pasado que no vuelve</h3>
+<p>MD5 y SHA-1 tienen colisiones conocidas y están rotos para muchas aplicaciones: no se deben usar para integridad ni para contraseñas. Si en una revisión de código ves MD5 para almacenar contraseñas, es un hallazgo inmediato (A02 Cryptographic Failures). El analista también los reconoce por su formato en las respuestas: MD5 son 32 caracteres hex, SHA-1 son 40.</p>
+<p>Esto no significa que "ver un hash" sea malo: la misma función MD5 sigue sirviendo para checksums de archivos en contextos de baja sensibilidad. Lo malo es usarla para el propósito equivocado. El criterio del analista no es "MD5 es malo, AES es bueno", sino "¿este algoritmo sirve para lo que esta app necesita que garantice?". Esa pregunta de propósito evita los dogmas y produce hallazgos correctos.</p>
+
+<h2>Cifrado simétrico y asimétrico</h2>
+<p>El <strong>cifrado simétrico</strong> usa la misma clave para cifrar y descifrar (AES es el estándar): es rápido, pero las dos partes deben compartir la clave en secreto. El <strong>cifrado asimétrico</strong> usa un par de claves, una pública y una privada (RSA, ECDSA): lo que cifra una, solo lo descifra la otra. Es la base de TLS, del intercambio de claves y de las firmas digitales. La regla práctica: simétrico para volumen, asimétrico para establecer la confianza.</p>
+<table>
+<thead>
+<tr><th>Mecanismo</th><th>Claves</th><th>Uso web</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Cifrado simétrico</td><td>Una clave compartida</td><td>Cifrar el tráfico tras el handshake</td><td>AES-256</td></tr>
+<tr><td>Cifrado asimétrico</td><td>Par público/privado</td><td>Establecer confianza e intercambiar claves</td><td>RSA, ECDSA</td></tr>
+<tr><td>Firma digital</td><td>Privada del emisor</td><td>Verificar autoría e integridad</td><td>Firma de JWT, TLS</td></tr>
+</tbody>
+</table>
+
+<h3>Firmas digitales: integridad con autoría</h3>
+<p>Una <strong>firma digital</strong> es un hash del mensaje cifrado con la clave privada del emisor; cualquiera puede verificarla con la clave pública. Garantiza dos cosas: que el mensaje no fue modificado (integridad) y que vino del dueño de la clave (autenticidad, no repudio). Es el mecanismo detrás de la firma de los JWT (lección 01-02) y de los certificados TLS (lección 00-02). Sin firma, un token o un certificado serían solo texto adornado.</p>
+
+<h2>TLS: la criptografía en acción</h2>
+<p>En la práctica web, la criptografía que el usuario ve todos los días es TLS. El handshake usa asimétrico para intercambiar la clave de sesión de forma segura y simétrico (AES) para cifrar el tráfico con velocidad. El analista audita tres cosas en TLS: que el certificado sea válido y para el dominio correcto, que no se habiliten versiones viejas (TLS 1.0/1.1) ni cifrados débiles, y que los certificados no estén caducados. Esas tres fallas son hallazgos clásicos de A02.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es "hashear" contraseñas con MD5 o SHA-256 sin sal, creyendo que cualquier hash sirve. Un hash rápido sin sal se rompe con tablas rainbow en segundos: no protege nada. La corrección: usar bcrypt/argon2/scrypt con factor de costo alto (12 o más), que hacen que cada intento de adivinar sea caro, y sal automática por usuario.
+</div>
+
+<h2>Ejemplo completo: verificar el uso correcto de bcrypt</h2>
+<p>Este flujo muestra un login mínimo con hash bcrypt en Node.js, de punta a punta, contra un servidor local. Se ve el registro (hash), el login (compare) y por qué el hash nunca se puede "descifrar".</p>
+<pre><code>// servidor.js - Node.js local en 127.0.0.1:3001
+const http = require('http');
+const bcrypt = require('bcrypt');
+
+const usuario = { email: 'a@lab.local' };
+
+http.createServer(async (req, res) =&gt; {
+  let body = '';
+  req.on('data', c =&gt; body += c);
+  req.on('end', async () =&gt; {
+    const { email, password, accion } = JSON.parse(body);
+
+    if (accion === 'registro') {
+      const hash = await bcrypt.hash(password, 12);
+      usuario.hash = hash;
+      res.end(JSON.stringify({ ok: true, hash }));
+    } else {
+      const ok = await bcrypt.compare(password, usuario.hash);
+      res.end(JSON.stringify({ ok }));
+    }
+  });
+}).listen(3001, '127.0.0.1');
+
+# 1. Registrar una contraseña
+curl -s -X POST http://127.0.0.1:3001 \
+  -d '{"accion":"registro","password":"clave123"}'
+
+# 2. Login correcto
+curl -s -X POST http://127.0.0.1:3001 \
+  -d '{"accion":"login","password":"clave123"}'
+# -> {"ok":true}
+
+# 3. Login con clave distinta
+curl -s -X POST http://127.0.0.1:3001 \
+  -d '{"accion":"login","password":"otra"}'
+# -> {"ok":false}</code></pre>
+<p>El servidor jamás guarda ni recuerda la contraseña: guarda el hash, y en cada login solo compara. Ese es el patrón que hay que encontrar (y exigir) en toda aplicación.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se busca el mal uso antes que la ausencia</strong>: no es que "falte criptografía", es que se usó el mecanismo equivocado: MD5 para contraseñas, cifrado donde iba hash, o el mismo secreto para todo.</li>
+<li><strong>Se audita el costo del hash</strong>: bcrypt con factor 4 es débil; se verifica que el factor de costo sea el recomendado para el hardware.</li>
+<li><strong>Se verifica TLS con herramientas dedicadas</strong>: se revisan versiones habilitadas, cifrados y cadena de certificados en cada host.</li>
+<li><strong>Se distingue lo verificable de lo secreto</strong>: en el reporte se aclara si el hallazgo es de integridad (firma) o de confidencialidad (cifrado), porque cada uno se corrige distinto.</li>
+<li><strong>Se verifica que las claves no viajen en el código</strong>: una revisión criptográfica incluye buscar secretos hardcodeados, porque una clave de cifrado en el repositorio anula cualquier algoritmo correcto que la use.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En la terminal, calculá el hash SHA-256 de la palabra "hola" con <code>echo -n "hola" | sha256sum</code> y el MD5 con <code>md5sum</code>; compará las longitudes.</li>
+<li>Calculá el hash de la misma palabra dos veces y verificá que son idénticos; explicá por qué eso lo hace útil para integridad pero malo para contraseñas.</li>
+<li>Levantá el servidor Node.js local del ejemplo (o usá bcrypt en línea de comandos con Python <code>bcrypt</code>) y generá dos hashes de la misma clave; observá que son distintos por la sal.</li>
+<li>Auditá el login de DVWA con el proxy: ¿cómo guarda la contraseña la base de datos de DVWA en nivel "low"? (probá registrando y mirando la tabla).</li>
+<li>Escribí un párrafo explicando por qué el hash de una contraseña se compara y no se descifra, y qué pasaría si se usara cifrado reversible.</li>
+</ol>
+<p>Si querés profundizar, revisá el login de Juice Shop con el proxy y anotá cómo se transmite la contraseña: ¿en claro en el body, hasheada en el cliente o por HTTPS?</p>
+<p>Si completaste los 5 pasos, distinguís hash, cifrado y firma, y sabés detectar su mal uso en una aplicación real.</p>
+<p class="lesson-end">Siguiente lección: SDLC y threat modeling, cómo pensar la seguridad desde el diseño.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

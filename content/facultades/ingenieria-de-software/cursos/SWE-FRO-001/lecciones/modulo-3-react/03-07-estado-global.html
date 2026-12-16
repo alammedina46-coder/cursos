@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estado global: Context, useReducer y Zustand - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Estado global: Context, useReducer y Zustand</h1>
+<p class="lead">Cuando varios componentes necesitan el mismo dato (el usuario logueado, el tema, el carrito), pasar props de padre a hijo hasta el infinito es un dolor: es el famoso <strong>prop drilling</strong>. Hoy aprendes tres formas de compartir estado global: Context, useReducer y Zustand.</p>
+
+<blockquote>
+El estado global no es "el estado que vive en un archivo", sino el estado que comparten componentes que no son padre-hijo directo. La decisión no es técnica, es de arquitectura: si dos piezas leen y escriben el mismo dato sin estar conectadas, ese dato merece un hogar común.
+</blockquote>
+
+<h2>El problema del prop drilling</h2>
+<p>Imagina un árbol de componentes donde <code>App</code> tiene el usuario y un componente muy profundo necesita mostrarlo. Tendrías que pasar el usuario por cada nivel, aunque los del medio no lo usen:</p>
+<pre><code>function App() {
+  const usuario = { nombre: "Ana" };
+  return &lt;Cabecera usuario={usuario} /&gt;;
+}
+
+function Cabecera({ usuario }) {
+  return &lt;Menu usuario={usuario} /&gt;;   // solo lo reenvía
+}
+
+function Menu({ usuario }) {
+  return &lt;p&gt;Hola, {usuario.nombre}&lt;/p&gt;;  // lo usa aquí
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El prop drilling no "rompe" la app, pero vuelve el código ilegible: componentes que reciben props que no usan, renombres que tocan diez archivos y dificultad para saber de dónde viene cada dato. No lo resuelvas con más props: usa estado global.
+</div>
+
+<h3>Cómo detectar prop drilling en tu código</h3>
+<ul>
+<li>Un componente recibe props que solo reenvía sin leerlas.</li>
+<li>Renombrar una prop obliga a editar varios archivos intermedios.</li>
+<li>El árbol se "ensucia" de props de configuración en componentes que no las consumen.</li>
+</ul>
+
+<h2>Context + useContext</h2>
+<p>Context permite <strong>saltarse niveles</strong>: creas un proveedor arriba y cualquier componente debajo lee el valor con <code>useContext</code>:</p>
+<pre><code>import { createContext, useContext, useState } from "react";
+
+const UsuarioContext = createContext(null);
+
+function App() {
+  const [usuario, setUsuario] = useState({ nombre: "Ana" });
+
+  return (
+    &lt;UsuarioContext.Provider value={{ usuario, setUsuario }}&gt;
+      &lt;Menu /&gt;
+    &lt;/UsuarioContext.Provider&gt;
+  );
+}
+
+function Menu() {
+  const { usuario } = useContext(UsuarioContext);
+  return &lt;p&gt;Hola, {usuario.nombre}&lt;/p&gt;;
+}
+</code></pre>
+<p>Extiende el contexto con un hook propio para no repetir el import:</p>
+<pre><code>function useUsuario() {
+  const contexto = useContext(UsuarioContext);
+  if (!contexto) {
+    throw new Error("useUsuario debe usarse dentro de UsuarioProvider");
+  }
+  return contexto;
+}
+</code></pre>
+
+<h3>Cuándo Context y cuándo no</h3>
+<p>Context es ideal para datos que cambian poco y que muchos leen: tema, idioma, usuario logueado. No es una solución de rendimiento: si el valor del provider cambia, <strong>todos</strong> los consumidores se re-renderizan, aunque solo usen una parte. Para datos que cambian rápido y con consumidores selectivos, una store tipo Zustand rinde mejor.</p>
+
+<h2>useReducer para estados complejos</h2>
+<p>Cuando el estado tiene muchas transiciones (agregar, borrar, editar), <code>useReducer</code> centraliza los cambios en una función pura. Recibe el estado actual y una <strong>acción</strong>, y devuelve el estado nuevo. <code>dispatch</code> envía la acción:</p>
+<pre><code>import { useReducer } from "react";
+
+const estadoInicial = { carrito: [], total: 0 };
+
+function reducer(estado, accion) {
+  switch (accion.tipo) {
+    case "AGREGAR":
+      return {
+        ...estado,
+        carrito: [...estado.carrito, accion.producto],
+        total: estado.total + accion.producto.precio,
+      };
+    case "VACIAR":
+      return estadoInicial;
+    default:
+      return estado;
+  }
+}
+
+function Carrito() {
+  const [estado, dispatch] = useReducer(reducer, estadoInicial);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Total: ${estado.total}&lt;/p&gt;
+      &lt;button
+        onClick={() =&gt;
+          dispatch({
+            tipo: "AGREGAR",
+            producto: { nombre: "Teclado", precio: 49.99 },
+          })
+        }
+      &gt;
+        Agregar teclado
+      &lt;/button&gt;
+      &lt;button onClick={() =&gt; dispatch({ tipo: "VACIAR" })}&gt;Vaciar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h3>Por qué el reducer debe ser puro</h3>
+<p>La función reducer no debe hacer fetch, ni llamar a <code>Math.random</code>, ni mutar el estado: solo recibe el estado actual y una acción, y devuelve el siguiente estado. Esa pureza hace que los cambios sean predecibles y testables: puedes probar el reducer con acciones escritas a mano sin montar componentes. React además invoca al reducer dos veces en desarrollo para detectar impurezas; si mutas, lo notarás por resultados raros.</p>
+
+<h2>Zustand: la tienda global simple</h2>
+<p><strong>Zustand</strong> es una librería mínima de estado global. Creas una <strong>store</strong> con estado y acciones, y cualquier componente la consume sin proveedores:</p>
+<pre><code>import { create } from "zustand";
+
+const useTienda = create((set) =&gt; ({
+  usuario: null,
+  iniciarSesion: (nombre) =&gt; set({ usuario: { nombre } }),
+  cerrarSesion: () =&gt; set({ usuario: null }),
+}));
+
+function Menu() {
+  const usuario = useTienda((s) =&gt; s.usuario);
+  const cerrarSesion = useTienda((s) =&gt; s.cerrarSesion);
+  return (
+    &lt;p&gt;
+      Hola, {usuario?.nombre}
+      &lt;button onClick={cerrarSesion}&gt;Cerrar sesión&lt;/button&gt;
+    &lt;/p&gt;
+  );
+}
+</code></pre>
+<p>Instalación: <code>npm install zustand</code>. Sin <code>Provider</code>, sin re-renderizados innecesarios y con una API tan corta que apenas hay curva de aprendizaje.</p>
+
+<h3>Cómo Zustand evita los re-renders innecesarios</h3>
+<p>Con Zustand seleccionas con <code>useTienda((s) =&gt; s.usuario)</code> solo la porción que te interesa. El componente se suscribe a ese campo, no a toda la store: si cambia <code>carrito</code>, el <code>Menu</code> que solo lee <code>usuario</code> no se re-renderiza. Ese control fino es la gran diferencia práctica frente a Context, que re-renderiza a todos los consumidores.</p>
+
+<h2>Comparación rápida</h2>
+<table>
+<thead>
+<tr><th>Enfoque</th><th>Cuándo elegirlo</th><th>Puntos fuertes</th><th>Puntos débiles</th></tr>
+</thead>
+<tbody>
+<tr><td><code>useState</code> local</td><td>Dato usado por un solo componente</td><td>Mínimo, simple</td><td>No compartido</td></tr>
+<tr><td>Props</td><td>Dato que baja uno o dos niveles</td><td>Explícito</td><td>Prop drilling al profundizar</td></tr>
+<tr><td>Context</td><td>Dato leído por muchos, que cambia poco</td><td>Nativo, sin dependencias</td><td>Re-renderiza a todos los consumidores</td></tr>
+<tr><td><code>useReducer</code></td><td>Transiciones complejas del estado</td><td>Cambios centralizados y predecibles</td><td>Más código para casos simples</td></tr>
+<tr><td>Zustand</td><td>Estado compartido grande y con muchas escrituras</td><td>Selectores, sin Provider, rendimiento</td><td>Dependencia externa</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Empieza con <strong>useState local</strong> y sube de nivel solo cuando lo necesites: primero prop drilling aceptable, luego Context, y Zustand cuando haya muchos datos compartidos y acciones. No todo debe ser global: el estado global innecesario complica el código.
+</div>
+
+<h2>Ejemplo completo: carrito compartido con Context + useReducer</h2>
+<p>Combinamos reducer (lógica) con Context (distribución) en un carrito que cualquier componente puede leer y modificar:</p>
+<pre><code>import { createContext, useContext, useReducer } from "react";
+
+const estadoInicial = { items: [], total: 0 };
+const CarritoContext = createContext(null);
+
+function reducer(estado, accion) {
+  switch (accion.tipo) {
+    case "AGREGAR":
+      return {
+        ...estado,
+        items: [...estado.items, accion.producto],
+        total: estado.total + accion.producto.precio,
+      };
+    case "VACIAR":
+      return estadoInicial;
+    default:
+      return estado;
+  }
+}
+
+function CarritoProvider({ children }) {
+  const [estado, dispatch] = useReducer(reducer, estadoInicial);
+  return (
+    &lt;CarritoContext.Provider value={{ estado, dispatch }}&gt;
+      {children}
+    &lt;/CarritoContext.Provider&gt;
+  );
+}
+
+function useCarrito() {
+  const contexto = useContext(CarritoContext);
+  if (!contexto) throw new Error("useCarrito debe ir dentro de CarritoProvider");
+  return contexto;
+}
+
+function BotonComprar({ nombre, precio }) {
+  const { dispatch } = useCarrito();
+  return (
+    &lt;button onClick={() =&gt; dispatch({ tipo: "AGREGAR", producto: { nombre, precio } })}&gt;
+      Agregar {nombre}
+    &lt;/button&gt;
+  );
+}
+
+function Resumen() {
+  const { estado, dispatch } = useCarrito();
+  return (
+    &lt;p&gt;
+      {estado.items.length} productos · ${estado.total}
+      &lt;button onClick={() =&gt; dispatch({ tipo: "VACIAR" })}&gt;Vaciar&lt;/button&gt;
+    &lt;/p&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;CarritoProvider&gt;
+      &lt;BotonComprar nombre="Teclado" precio={49.99} /&gt;
+      &lt;BotonComprar nombre="Mouse" precio={24.99} /&gt;
+      &lt;Resumen /&gt;
+    &lt;/CarritoProvider&gt;
+  );
+}
+</code></pre>
+<p>Cada <code>BotonComprar</code> y el <code>Resumen</code> comparten el mismo estado sin recibir props: Context distribuye, reducer centraliza los cambios.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error real: <strong>crear el valor del Provider inline sin estabilizarlo</strong>. Si haces <code>&lt;Provider value={{ usuario, setUsuario }}&gt;</code> con un objeto literal, cada render de <code>App</code> crea un objeto nuevo, y aunque el estado no haya cambiado, todos los consumidores se re-renderizan. Para valores complejos se usa <code>useMemo</code>; para el patrón de <code>setUsuario</code> estable se extrae el setter. Es el origen de muchos "¿por qué mi app va tan lenta?" con Context.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real rara vez se usa solo una técnica: el tema y el idioma suelen vivir en Context, el carrito o los filtros en una store (Zustand, Redux Toolkit o Jotai), y los datos del servidor se dejan para TanStack Query (próxima lección), no en el estado global. Hay una regla no escrita: <strong>el estado global debe tener un dueño claro y pocas piezas</strong>. Si terminas con veinte "contextos", es señal de que algo está mal modelado. También se cuida el rendimiento con selectores y memoización, y se testean los reducers como funciones puras.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear un contexto <code>UsuarioContext</code> con <code>usuario</code> y <code>setUsuario</code> y un hook <code>useUsuario</code> que valide que exista el proveedor.</li>
+<li>Consumir el usuario desde un componente profundo sin pasar props.</li>
+<li>Refactorizar el carrito con <code>useReducer</code> y acciones <code>AGREGAR</code> y <code>VACIAR</code>.</li>
+<li>Instalar <code>zustand</code> y replicar el mismo flujo con una store.</li>
+<li>Comparar en un párrafo cuándo elegirías Context en lugar de Zustand.</li>
+<li>Montar el carrito del ejemplo completo combinando Context con useReducer.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

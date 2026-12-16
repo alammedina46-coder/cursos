@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matplotlib: fundamentos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 4 · Visualización</span>
+</header>
+<main class="lesson-content">
+<h1>Matplotlib: fundamentos</h1>
+<p class="lead">Un gráfico bien hecho convierte una tabla de cientos de filas en una idea que se entiende en dos segundos. Matplotlib es la librería base de gráficos en Python: casi todo lo demás (Seaborn, pandas) dibuja por encima de ella. En esta lección vas a dominar su modelo mental: figura, ejes y cómo pedirle a Python que dibuje.</p>
+
+<blockquote>
+Matplotlib funciona con dos objetos que siempre tenés que distinguir: la figura (el lienzo completo, con título general y leyenda) y los ejes (cada gráfico dentro del lienzo). La mayoría de los errores de novato vienen de confundir "dibujar un gráfico" con "elegir en qué ejes dibujarlo".
+</blockquote>
+
+<h2>El modelo figura + ejes</h2>
+<p>La forma moderna (y recomendada) de usar Matplotlib es la interfaz orientada a objetos. Con <code>plt.subplots()</code> creás ambos a la vez: <code>fig</code> es la figura y <code>ax</code> son los ejes. Todos los comandos de dibujo salen de <code>ax</code>, no de <code>plt</code>:</p>
+<pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3, 4], [1, 4, 2, 3])
+ax.set_title("Mi primer gráfico")
+plt.show()</code></pre>
+<p>Fijate el patrón: se crea la figura y los ejes, se dibuja sobre los ejes (<code>ax.plot</code>), se configuran los ejes (<code>ax.set_title</code>, <code>ax.set_xlabel</code>) y al final se muestra con <code>plt.show()</code>.</p>
+
+<h3>Figura y ejes: qué es cada objeto</h3>
+<p>La figura es el lienzo completo: contiene los ejes, el título general y el espacio en blanco alrededor. Los ejes son cada gráfico individual que vive dentro del lienzo. Cuando querés dos gráficos lado a lado, no dibujás dos veces: creás una figura con dos ejes. La distinción también define qué métodos usar: guardar el archivo es tarea de la figura (<code>fig.savefig</code>), dibujar es tarea de los ejes.</p>
+<table>
+<thead>
+<tr><th>Objeto</th><th>Qué contiene</th><th>Métodos típicos</th></tr>
+</thead>
+<tbody>
+<tr><td><code>fig</code> (figura)</td><td>El lienzo completo: título general, ejes, espacios</td><td><code>fig.savefig()</code>, <code>fig.suptitle()</code></td></tr>
+<tr><td><code>ax</code> (ejes)</td><td>Un gráfico individual con sus propios ejes</td><td><code>ax.plot()</code>, <code>ax.set_title()</code>, <code>ax.legend()</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Evitá la interfaz antigua de <code>plt.plot()</code> directo (sin crear <code>fig, ax</code>): funciona, pero cuando quieras dos gráficos lado a lado te vas a pelear. La interfaz orientada a objetos escala igual con uno que con diez gráficos.
+</div>
+
+<h2>En notebooks: %matplotlib inline</h2>
+<p>En Jupyter los gráficos no se abren en ventanas: se insertan en el cuaderno. La magia de <code>%matplotlib inline</code> (o <code>%matplotlib notebook</code> para gráficos con zoom) se escribe una vez al principio:</p>
+<pre><code>%matplotlib inline
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [3, 1, 2])
+plt.show()</code></pre>
+<p>Sin esa línea, en algunos entornos Jupyter el gráfico no aparece o queda pendiente. Es un detalle de una línea que te ahorra dolores de cabeza.</p>
+
+<h2>Títulos, etiquetas y leyenda</h2>
+<p>Un gráfico sin etiquetas no comunica nada. Los métodos <code>ax.set_*</code> configuran cada texto. La leyenda necesita una etiqueta en cada serie (<code>label=</code>) y luego <code>ax.legend()</code>:</p>
+<pre><code>import numpy as np
+
+x = np.linspace(0, 10, 50)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x), label="seno")
+ax.plot(x, np.cos(x), label="coseno")
+ax.set_title("Funciones trigonométricas")
+ax.set_xlabel("Ángulo (radianes)")
+ax.set_ylabel("Valor")
+ax.legend()
+plt.show()</code></pre>
+<p>Notá que <code>label</code> va adentro de cada <code>plot</code>. La leyenda toma automáticamente esas etiquetas; si te olvidás el <code>label=</code>, la leyenda sale vacía.</p>
+
+<h2>Guardar la figura: savefig</h2>
+<p>En el trabajo, los gráficos terminan en informes, dashboards o slides. <code>fig.savefig()</code> guarda el archivo. El parámetro <code>dpi</code> controla la resolución: 300 es estándar para imprimir o publicar; 100 basta para pantalla:</p>
+<pre><code>fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [2, 4, 1])
+fig.savefig("ventas.png", dpi=300)
+fig.savefig("ventas.pdf")</code></pre>
+<p>El formato se deduce de la extensión: <code>.png</code> para web y slides, <code>.pdf</code> y <code>.svg</code> para informes y publicaciones vectoriales. Guardar en PDF o SVG te da gráficos que no pierden nitidez al agrandar.</p>
+
+<table>
+<thead>
+<tr><th>Formato</th><th>Cuándo usarlo</th><th>Detalle</th></tr>
+</thead>
+<tbody>
+<tr><td><code>.png</code></td><td>Web, slides, correos</td><td>Raster: se pixela al agrandar</td></tr>
+<tr><td><code>.pdf</code></td><td>Informes, impresión</td><td>Vectorial: nítido a cualquier tamaño</td></tr>
+<tr><td><code>.svg</code></td><td>Páginas web</td><td>Vectorial, editable con editores</td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: llamar <code>plt.show()</code> y recién después <code>fig.savefig()</code>. En muchos entornos, <code>plt.show()</code> cierra la figura al mostrarla, y el PNG que guardás después sale vacío o con un gráfico distinto del que viste. La corrección es invertir el orden: primero <code>fig.savefig("grafico.png", dpi=300)</code> y luego <code>plt.show()</code>. El archivo queda siempre con lo que viste en pantalla.
+</div>
+
+<h2>Estilos: style.use</h2>
+<p>El estilo por defecto de Matplotlib es gris y clásico. Con <code>plt.style.use()</code> cambiás la apariencia global con una línea. Los estilos comunes son <code>ggplot</code>, <code>seaborn-v0_8</code> y <code>fivethirtyeight</code>:</p>
+<pre><code>plt.style.use("ggplot")
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3, 4], [1, 3, 2, 4], label="serie A")
+ax.plot([1, 2, 3, 4], [4, 2, 3, 1], label="serie B")
+ax.legend()
+plt.show()</code></pre>
+<p>Probá <code>plt.style.available</code> en tu cuaderno para ver la lista completa de estilos disponibles. Elegí uno y mantenelo consistente en todo tu proyecto: la consistencia visual es parte de la comunicación.</p>
+
+<h2>Ajustes finos: color, tamaño y cuadrícula</h2>
+<p>Detalles que separan un boceto de un gráfico presentable: el color de cada serie, el tamaño de la figura y la cuadrícula. La figura se dimensiona al crearla con <code>figsize=(ancho, alto)</code> en pulgadas:</p>
+<pre><code>fig, ax = plt.subplots(figsize=(10, 4))
+ax.plot([1, 2, 3], [2, 3, 1], color="crimson", linewidth=2.5)
+ax.plot([1, 2, 3], [3, 1, 2], color="navy", linestyle="--")
+ax.set_title("Ancho pensado para informe")
+ax.grid(True, alpha=0.3)
+plt.show()</code></pre>
+<p><code>color=</code> acepta nombres (<code>"crimson"</code>, <code>"navy"</code>) o códigos hex (<code>"#1f77b4"</code>). <code>linestyle="--"</code> dibuja líneas discontinuas, útil para distinguir series en blanco y negro. <code>alpha=0.3</code> en la grilla la baja de intensidad para que no compita con los datos.</p>
+
+<h3>El mapa de estilo: color, línea y marcador</h3>
+<p>Cada serie se define con tres parámetros que conviene pensar juntos: <code>color</code>, <code>linestyle</code> y <code>marker</code>. No es necesario usarlos todos en cada gráfico; la idea es que cada serie sea distinguible aunque el gráfico se imprima en blanco y negro.</p>
+<table>
+<thead>
+<tr><th>Parámetro</th><th>Valores comunes</th><th>Efecto</th></tr>
+</thead>
+<tbody>
+<tr><td><code>color</code></td><td><code>"crimson"</code>, <code>"navy"</code>, <code>"#1f77b4"</code></td><td>Color de la serie</td></tr>
+<tr><td><code>linestyle</code></td><td><code>"-"</code>, <code>"--"</code>, <code>":"</code>, <code>"-."</code></td><td>Continua, discontinua, punteada, mixta</td></tr>
+<tr><td><code>marker</code></td><td><code>"o"</code>, <code>"s"</code>, <code>"^"</code>, <code>"x"</code></td><td>Forma de cada punto de datos</td></tr>
+<tr><td><code>linewidth</code></td><td>Número en puntos</td><td>Grosor de la línea</td></tr>
+</tbody>
+</table>
+<p>Una regla simple de diseño: tres series o menos se distinguen por color; más de tres, también por estilo de línea. Si imprimís en blanco y negro, el color solo no alcanza.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Vamos a juntar todo: datos de ventas, título, etiquetas, leyenda, estilo y guardado:</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+plt.style.use("seaborn-v0_8")
+
+meses = np.array(["Ene", "Feb", "Mar", "Abr", "May"])
+ventas = np.array([120, 145, 130, 170, 190])
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ax.plot(meses, ventas, marker="o", label="Ventas 2025")
+ax.set_title("Ventas mensuales del primer semestre")
+ax.set_xlabel("Mes")
+ax.set_ylabel("Unidades vendidas")
+ax.legend()
+ax.grid(True)
+plt.show()
+fig.savefig("ventas_semestre.png", dpi=300)</code></pre>
+<p>El resultado es un gráfico listo para un informe: con estilo, marcadores, grilla y guardado en alta resolución.</p>
+<p>Ahora la misma historia, pero comparando dos canales con barras agrupadas:</p>
+<pre><code>tienda = np.array([90, 100, 95, 110, 120])
+
+fig, ax = plt.subplots(figsize=(8, 5))
+ancho = 0.35
+x = np.arange(len(meses))
+ax.bar(x - ancho/2, ventas, ancho, label="Online")
+ax.bar(x + ancho/2, tienda, ancho, label="Tienda")
+ax.set_xticks(x)
+ax.set_xticklabels(meses)
+ax.set_title("Ventas por canal")
+ax.set_ylabel("Unidades vendidas")
+ax.legend()
+plt.tight_layout()
+plt.show()
+fig.savefig("ventas_canales.png", dpi=300)</code></pre>
+<p>Las barras agrupadas comparan dos canales mes a mes en una sola figura, y <code>plt.tight_layout()</code> evita que las etiquetas se pisen entre sí.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En análisis exploratorio</strong>: dibujás decenas de gráficos rápidos en el notebook con estilo por defecto; no perdés tiempo puliendo cada uno.</li>
+<li><strong>En un entregable</strong>: elegís un estilo, tamaños consistentes y guardás en <code>dpi=300</code>. El gráfico es parte del producto, no un boceto.</li>
+<li><strong>En dashboards</strong>: los gráficos se generan con la misma función cada vez; el estilo y la función <code>fig.savefig</code> corren en un script programado.</li>
+<li><strong>En revisión de código</strong>: un colega te va a preguntar por qué la escala está en miles o por qué el título no dice qué muestra. Las etiquetas claras son estándar del equipo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un array de <code>x</code> con <code>np.linspace(0, 10, 100)</code>.</li>
+<li>Dibujá <code>x</code> contra <code>x**2</code> con <code>ax.plot</code> y poné un título.</li>
+<li>Agregá etiquetas a los dos ejes y una leyenda.</li>
+<li>Probá dos estilos distintos con <code>plt.style.use</code> y compará.</li>
+<li>Guardá la figura como PNG con <code>dpi=300</code>.</li>
+</ol>
+<p>Si llegaste a ver el archivo en tu carpeta, ya manejás el ciclo completo: crear, decorar, mostrar y guardar un gráfico.</p>
+<p class="lesson-end">Con estos fundamentos estás listo para el siguiente paso: conocer los tipos de gráfico y cuándo elegir cada uno.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

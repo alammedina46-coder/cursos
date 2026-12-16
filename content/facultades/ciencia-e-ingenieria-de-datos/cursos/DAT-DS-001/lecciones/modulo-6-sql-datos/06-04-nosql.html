@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoSQL y almacenes de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 6 · SQL y bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>NoSQL y almacenes de datos</h1>
+<p class="lead">No toda la información cabe en filas y columnas rígidas: perfiles con campos variables, eventos de apps con millones de escrituras por segundo, redes de contactos o catálogos que cambian de forma. Ahí entran las bases NoSQL, que abandonan el esquema fijo para ganar flexibilidad, velocidad y escala.</p>
+
+<blockquote>
+"NoSQL" no significa "sin SQL": significa "not only SQL" (no solo SQL). Son motores de almacenamiento con distintos modelos de datos, optimizados para problemas que las tablas relacionales resuelven con esfuerzo.
+</blockquote>
+
+<h2>Qué es NoSQL y cuándo usarlo</h2>
+<p>Una base relacional exige que definas el esquema antes de guardar datos: cada fila de la tabla tiene las mismas columnas. NoSQL relaja esa exigencia: cada registro puede tener su propia forma. Se elige cuando aparece alguno de estos signos:</p>
+<ul>
+<li><strong>Volumen enorme y escrituras masivas</strong>: millones de eventos por minuto (clics, lecturas de sensores).</li>
+<li><strong>Esquema que cambia seguido</strong>: el producto agrega campos cada sprint y no querés migrar tablas enteras.</li>
+<li><strong>Datos anidados</strong>: un pedido con su lista de ítems, o un perfil con sus direcciones, se leen de una sola vez.</li>
+<li><strong>Escalado horizontal</strong>: repartir los datos entre muchas máquinas es más natural que agrandar una sola base central.</li>
+</ul>
+<p>En cambio, cuando el negocio necesita transacciones con garantías fuertes (un pago, un saldo) o reportes con joins y agregaciones, SQL sigue siendo la elección correcta. NoSQL no reemplaza a SQL: convive con él.</p>
+
+<h2>Los cuatro grandes tipos</h2>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Modelo</th><th>Ejemplo</th><th>Ideal para</th></tr>
+</thead>
+<tbody>
+<tr><td>Documentos</td><td>JSON anidado</td><td>MongoDB</td><td>Catálogos, perfiles, datos que cambian de forma</td></tr>
+<tr><td>Clave-valor</td><td>Clave con valor opaco</td><td>Redis</td><td>Sesiones, cachés, configuraciones</td></tr>
+<tr><td>Columnares</td><td>Columnas agrupadas en familias</td><td>Cassandra</td><td>Series temporales y escritura masiva</td></tr>
+<tr><td>Grafos</td><td>Nodos y relaciones</td><td>Neo4j</td><td>Redes, recomendaciones, fraudes</td></tr>
+</tbody>
+</table>
+
+<h3>Documentos: el más parecido a lo que ves</h3>
+<p>MongoDB guarda <strong>documentos</strong>: estructuras JSON donde cada registro puede tener campos distintos. Un perfil de usuario se lee tal cual, con sus datos anidados, sin joins:</p>
+<pre><code>{
+  "cliente_id": 101,
+  "nombre": "Ana",
+  "nivel": "gold",
+  "direcciones": [
+    {"ciudad": "CABA", "envio": "primaria"},
+    {"ciudad": "Rosario", "envio": "alternativa"}
+  ],
+  "registrado": "2025-11-03"
+}</code></pre>
+<p>Comparalo con SQL: el mismo perfil exigiría dos tablas (<code>clientes</code> y <code>direcciones</code>) y un join para reconstruirlo. El documento prioriza la lectura como objeto completo.</p>
+
+<h3>Clave-valor: el más simple y veloz</h3>
+<p>Redis guarda pares <code>clave</code> y <code>valor</code> en memoria, con lecturas en microsegundos. Se usa para lo que se consulta constantemente:</p>
+<pre><code>SET sesion:102 "cliente=ana&amp;nivel=gold" EX 3600
+GET sesion:102</code></pre>
+<p>La línea <code>SET</code> guarda la sesión del usuario 102 y le pone vencimiento de 3600 segundos; <code>GET</code> la recupera al instante. No se usa para análisis: se usa para que el sistema responda rápido.</p>
+<p>La diferencia práctica entre clave-valor y documentos es de granularidad: en Redis cada clave es un valor simple (un texto, un contador) y no hay estructura interna que consultar; en MongoDB el valor es un documento JSON completo, con campos anidados y filtros. Si solo necesitás "dame lo de la clave 102", usás Redis; si necesitás "dame todos los clientes gold de Rosario", usás un documento.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: modelar todo en un único documento que crece sin tope, por ejemplo un cliente con un array de miles de eventos que se acumulan día a día. Los documentos tienen un límite de tamaño y cada escritura reescribe el documento completo: el array sin límite vuelve la base lenta, los backups pesados y las consultas difíciles de indexar. La corrección es separar las entidades que crecen de forma independiente: el evento va a su propia colección y el documento guarda solo una referencia al cliente.
+</div>
+
+<h3>Columnares y grafos</h3>
+<p>Las bases de <strong>columnas</strong> (Cassandra) agrupan los datos por columna en vez de por fila, lo que acelera las lecturas de series temporales a gran escala (registros de sensores, logs). Las de <strong>grafos</strong> (Neo4j) guardan nodos y relaciones como ciudad de primera clase: "¿con quién está conectado este cliente y a través de quién?" se responde recorriendo el grafo, no con joins infinitos.</p>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+No elijas NoSQL porque "suena moderno". Cada tipo resuelve un problema puntual, y su costo es real: menos garantías de consistencia, herramientas de consulta más limitadas y equipos que lo dominan. Una base relacional bien modelada sigue siendo el default para la mayoría de los negocios.
+</div>
+
+<h3>Cómo decidir el motor en una frase</h3>
+<p>La decisión se reduce a tres preguntas. ¿El dato se lee entero por una clave? Clave-valor. ¿La forma del registro cambia con el tiempo y conviene leerlo anidado? Documentos. ¿Necesitás relaciones profundas entre entidades? Grafo. Y si la respuesta a todas es "reportes con agregaciones sobre millones de filas", ese es el territorio de las columnas o, más seguido, del SQL analítico:</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Motor natural</th></tr>
+</thead>
+<tbody>
+<tr><td>Lectura instantánea por clave</td><td>Clave-valor (Redis)</td></tr>
+<tr><td>Registros con forma cambiante y anidada</td><td>Documentos (MongoDB)</td></tr>
+<tr><td>Series temporales con escritura masiva</td><td>Columnar (Cassandra)</td></tr>
+<tr><td>Relaciones y recorridos entre entidades</td><td>Grafo (Neo4j)</td></tr>
+</tbody>
+</table>
+
+<h2>Ventajas y limitaciones frente a SQL</h2>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>SQL</th><th>NoSQL</th></tr>
+</thead>
+<tbody>
+<tr><td>Esquema</td><td>Fijo, definido de antemano</td><td>Flexible, evoluciona con los datos</td></tr>
+<tr><td>Joins y reportes</td><td>Nativos y potentes</td><td>Débiles o manuales</td></tr>
+<tr><td>Escalado</td><td>Vertical (máquina más grande)</td><td>Horizontal (más máquinas)</td></tr>
+<tr><td>Transacciones</td><td>Garantías ACID fuertes</td><td>Consistencia eventual en muchos motores</td></tr>
+<tr><td>Lenguaje</td><td>SQL estándar</td><td>Cada motor con el suyo</td></tr>
+</tbody>
+</table>
+<p>En ciencia de datos el patrón típico es: la aplicación escribe en una base NoSQL (rápida y flexible) y los datos se copian en forma procesada a un almacén relacional o analítico para los informes. El análisis casi nunca se hace directo sobre la base operativa.</p>
+<p>Un matiz importante: la palabra "base de datos" esconde dos mundos distintos. Las bases NoSQL no son "peores que SQL", son motores con garantías distintas. Cuando un motor ofrece consistencia eventual, una lectura puede devolver datos que todavía no reflejan la última escritura: perfecto para un feed de noticias, inaceptable para un saldo de cuenta. Por eso las decisiones de arquitectura las toma el equipo según el costo de un error, no según la moda.</p>
+<p>En la entrevista laboral, la pregunta esperada no es "¿cuál es mejor?" sino "¿cuándo elegirías cada uno?". La respuesta que convence combina lo visto acá: datos con esquema fijo y transacciones fuertes van a SQL; esquemas flexibles, escrituras masivas y lecturas por clave van a NoSQL. El entrevistador quiere ver que entendés que es una decisión de trade-offs.</p>
+
+<h2>Contexto en el flujo de datos</h2>
+<p>En una empresa típica los datos recorren esta ruta:</p>
+<ul>
+<li><strong>Origen</strong>: la app escribe eventos y perfiles, a veces en NoSQL (Redis, MongoDB) por velocidad.</li>
+<li><strong>Movimiento</strong>: un proceso los copia a un almacén de datos (data warehouse) en forma tabular limpia.</li>
+<li><strong>Análisis</strong>: los analistas consultan el almacén con SQL y lo traen a pandas.</li>
+</ul>
+<p>Para vos, como persona de datos, lo importante no es operar NoSQL a diario sino reconocer cada pieza del sistema y saber qué información pedir en cada capa.</p>
+
+<h3>El aplanado, paso obligado hacia el análisis</h3>
+<p>Los documentos no entran directo a un gráfico: antes se aplanan. Un array de direcciones se convierte en filas con <code>df.explode()</code>, y los campos anidados se proyectan a columnas con una agregación de MongoDB o con <code>pd.json_normalize</code>. El resultado es la vista tabular que sí entiende el resto de la pila de datos.</p>
+
+<h2>Ejemplo completo: leer un documento con Python</h2>
+<p>Los documentos de MongoDB se trabajan con <code>pymongo</code> y se transforman fácil a DataFrame:</p>
+<pre><code>from pymongo import MongoClient
+import pandas as pd
+
+cliente = MongoClient("mongodb://localhost:27017")
+db = cliente["tienda"]
+perfiles = db["perfiles"]
+
+docs = list(perfiles.find({"nivel": "gold"}))
+
+df = pd.DataFrame(docs)
+print(df[["cliente_id", "nombre"]].head())
+
+cliente.close()</code></pre>
+<p>Como cada documento es un diccionario, pandas los convierte en filas sin fricción. Notá que el documento anidado (las direcciones) queda como columna de listas: para aplanarlo usarías <code>df.explode()</code>, que ya conocés de módulos anteriores.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Reconocer los motores</strong>: en la documentación del sistema te vas a encontrar con "Redis cache", "MongoDB para catálogo", "Postgres para pedidos": cada uno cumple un rol distinto.</li>
+<li><strong>Pedir acceso a los datos correctos</strong>: los análisis se hacen sobre el almacén, no sobre la base operativa. Si pedís la base de producción, la respuesta es "eso está para la app, no para consultas".</li>
+<li><strong>Explorar documentos antes de modelar</strong>: con MongoDB, la primera tarea es describir la estructura real de los documentos, porque no hay un esquema declarado que te diga qué campos existen.</li>
+<li><strong>Exportar lo mínimo</strong>: para el análisis, se exporta una vista aplanada (con <code>explode</code> o una agregación) y se evita traer todos los campos anidados.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Explicá en una línea para qué sirve cada tipo: documentos, clave-valor, columnas y grafos.</li>
+<li>Escribí un documento JSON de ejemplo de un pedido con dos ítems anidados.</li>
+<li>Decidí qué motor usarías para guardar las sesiones de una app (y justificá en una línea).</li>
+<li>Compará en una tabla mental: esquema fijo vs flexible, joins vs lectura directa.</li>
+<li>Anotá en qué capa del flujo (origen, movimiento, análisis) pondrías un almacén analítico.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés leer el paisaje completo de bases de datos y elegir el motor según el problema.</p>
+<p class="lesson-end">Siguiente lección: modelado de datos y data warehouse.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

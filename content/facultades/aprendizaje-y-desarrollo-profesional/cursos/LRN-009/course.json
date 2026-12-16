@@ -1,0 +1,38 @@
+{
+  "id": "LRN-009",
+  "slug": "lrn-009",
+  "titulo": "Gestión del tiempo",
+  "facultad": "LRN",
+  "departamento": "LRN-GEN",
+  "descripcion": "Planificación, priorización, técnicas de productividad, combate a la procrastinación y gestión de agenda y tareas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión del tiempo"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión del tiempo en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LRN-009.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-009/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 19,
+  "proyectos": 1,
+  "color": "#059669"
+}

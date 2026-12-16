@@ -1,0 +1,150 @@
+{
+  "id": "AGR-006",
+  "slug": "agr-006",
+  "titulo": "Seguridad e Inocuidad Alimentaria",
+  "facultad": "AGR",
+  "departamento": "AGR-GEN",
+  "descripcion": "Garantía de inocuidad en alimentos: peligros biológicos, químicos y físicos, buenas prácticas de manufactura, HACCP, trazabilidad y normativa alimentaria.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de seguridad e inocuidad alimentaria"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de seguridad e inocuidad alimentaria en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_AGR-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Peligros Alimentarios",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Peligros biológicos en alimentos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Peligros químicos y físicos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Enfermedades transmitidas por alimentos",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Buenas Prácticas de Manufactura",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "BPM en producción de alimentos",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Higiene y sanitización",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Control de proveedores",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Sistema HACCP",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principios del HACCP",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Análisis de peligros y puntos críticos",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Implantación del HACCP",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Normativa y Trazabilidad",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Normativa alimentaria vigente",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trazabilidad de alimentos",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-006/config.js",
+  "rutaIndex": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#84cc16"
+}

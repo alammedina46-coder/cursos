@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pruebas manuales de la WSTG - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>Pruebas manuales de la WSTG</h1>
+<p class="lead">Los escáneres encuentran lo que ya se conoce; las pruebas manuales encuentran lo que el negocio no imaginó. La WSTG (Web Security Testing Guide) de OWASP organiza esas pruebas en una checklist que vas a recorrer caso por caso: configuración, autenticación, autorización, validación de entrada y lógica de negocio. Esta lección te enseña a ejecutarlas a mano, con método y evidencia.</p>
+
+<blockquote>
+Un escáner te da candidatos; las pruebas manuales te dan hallazgos confirmados. La diferencia se ve en el reporte: el escáner dice "posible SQLi", el tester dice "la ruta X permite extraer la tabla de usuarios con este payload y esta evidencia". Lo segundo es lo que se paga.
+</blockquote>
+
+<h2>Cómo leer y ejecutar un caso de prueba de la WSTG</h2>
+<p>Cada caso de la guía (por ejemplo WSTG-AUTHN-01 "Testing for Credentials Transported over an Encrypted Channel") tiene estructura fija: <em>Summary</em> explica el riesgo, <em>Test Objectives</em> define qué demostrar, <em>How to Test</em> da los pasos concretos y <em>Remediation</em> la corrección. La técnica de trabajo: abrir el caso, leer el objetivo, ejecutar los pasos contra la app, registrar la evidencia y marcar estado (pasó / falló / N-A). Así el engagement queda trazable y el reporte se escribe solo.</p>
+<table>
+<thead>
+<tr><th>Ejemplo de caso</th><th>Qué prueba</th><th>Cómo se verifica a mano</th></tr>
+</thead>
+<tbody>
+<tr><td>WSTG-AUTHN-01</td><td>Credenciales cifradas en tránsito</td><td>Revisar que el login use HTTPS y no haya POST a HTTP</td></tr>
+<tr><td>WSTG-CONF-02</td><td>Configuración de servidor</td><td>Enumerar headers, directorios y archivos de respaldo</td></tr>
+<tr><td>WSTG-ATHZ-01</td><td>Bypass de autorización</td><td>Cambiar IDs de recursos en la URL y ver si se permite</td></tr>
+<tr><td>WSTG-INPV-01</td><td>Reflejo de input</td><td>Mandar payloads y observar la respuesta</td></tr>
+<tr><td>WSTG-BUSL-01</td><td>Lógica de negocio</td><td>Repetir pasos de un flujo en orden distinto</td></tr>
+</tbody>
+</table>
+
+<h3>La sesión de prueba como instrumento</h3>
+<p>Las pruebas manuales se hacen con un proxy (Burp Suite o ZAP) porque el proxy te deja repetir, modificar y reenviar requests. El flujo de trabajo real es: navegar la app con el proxy encendido, identificar cada request, y para cada caso de la WSTG construir la prueba sobre esas requests. Sin proxy, estás probando "a ciegas" lo que el navegador te deja ver, y te perdés el 80% de lo que se prueba a mano.</p>
+
+<h2>Pruebas de configuración y despliegue</h2>
+<p>Esta categoría (WSTG-CONF) busca fallas que vienen del servidor, no del código: directorios listados, archivos de respaldo expuestos, métodos HTTP innecesarios, headers de seguridad ausentes. Se prueba con curl y con la navegación manual, y suele ser la más rápida de hallar y de corregir:</p>
+<pre><code># Métodos HTTP permitidos en la app
+curl -s -X OPTIONS -i http://127.0.0.1/DVWA/login.php
+
+# Archivos de respaldo y de configuración
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1/DVWA/login.php.bak
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1/.git/config
+
+# Listado de directorios
+curl -s http://127.0.0.1/DVWA/config/
+
+# Headers de seguridad
+curl -sI http://127.0.0.1/DVWA/login.php</code></pre>
+<p>Cada respuesta inesperada (un 200 donde debería haber 404, un .bak descargable) es un hallazgo candidato que se registra con su evidencia.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La WSTG no es para leerla completa antes de empezar: es una checklist de trabajo. Abrí el caso que estás probando, ejecutá, marcá. Si intentás "aprender toda la WSTG de memoria", vas a quedar paralizado; si la usás como receta, en media hora de sesión ya tenés 5 casos resueltos con evidencia.
+</div>
+
+<h2>Pruebas de autenticación y sesión</h2>
+<p>La categoría de autenticación (WSTG-AUTHN) prueba cómo se entra y cómo se mantiene la sesión: transporte cifrado de credenciales, política de contraseñas, bloqueo por intentos fallidos, expiración de sesión. Las de sesión (WSTG-SESS) prueban que la cookie no sea predecible ni fija y que cierre al desloguearse. El patrón de ataque más común acá es la <strong>fuerza bruta</strong> sobre logins sin protección, que se hace de forma responsable (y solo en alcance) con wordlists:</p>
+<pre><code># Fuerza bruta responsable sobre login de prueba (local)
+ffuf -u "http://127.0.0.1/DVWA/login.php" \
+  -X POST \
+  -d "username=admin&amp;password=FUZZ" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -w /usr/share/wordlists/rockyou.txt -fs 2000
+
+# Verificación de la cookie de sesión
+curl -sI -c cookies.txt http://127.0.0.1/DVWA/login.php
+cat cookies.txt</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: tirar 10 millones de intentos de fuerza bruta contra el login de producción sin límite, sin haber verificado si hay bloqueo por intentos, y de paso ajeno al alcance. Resultado: cuenta bloqueada al admin legítimo, alerta de incidente real, y un cliente furioso. La corrección: fuerza bruta solo sobre cuentas de prueba creadas para el engagement, con diccionarios acotados, y si hay bloqueo por intentos, se reporta la existencia de bloqueo como hallazgo positivo en vez de romperlo.
+</div>
+
+<h2>Pruebas de autorización y de entrada</h2>
+<p>Las pruebas de <strong>autorización</strong> (WSTG-ATHZ) buscan el acceso horizontal y vertical: cambiar un ID en la URL y acceder a un recurso de otro usuario (IDOR), o pedir una ruta de admin con sesión de usuario común. Las de <strong>entrada</strong> (WSTG-INPV) buscan inyecciones: reflejar payloads en parámetros, probar SQLi, XSS y command injection con las familias de payloads de la propia WSTG:</p>
+<pre><code># IDOR: pedir un recurso ajeno cambiando el id
+curl -s http://127.0.0.1/DVWA/vulnerabilities/sqli/?id=2
+curl -s http://127.0.0.1/DVWA/vulnerabilities/sqli/?id=3
+
+# Inyección de prueba (laboratorio local, alcance propio)
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/sqli/?id=1' OR '1'='1"
+
+# XSS reflejado: payload de prueba
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/xss_r/?name=&lt;script&gt;alert(1)&lt;/script&gt;"</code></pre>
+<p>La regla para las pruebas de entrada: primero confirmar el <em>reflejo</em> (el input aparece sin sanitizar en la respuesta), después construir el payload completo y validar impacto, y solo entonces registrar el hallazgo.</p>
+
+<h3>Pruebas de lógica de negocio</h3>
+<p>La categoría WSTG-BUSL es la que ningún escáner encuentra: los flujos de la app se prueban con la lente del negocio. ¿Puedo repetir una promoción varias veces? ¿Puedo llegar a la confirmación de compra sin pasar por el carrito? ¿Puedo cambiar el estado de un pedido a uno inválido? Se ejecutan con el proxy, reenviando requests fuera de orden o duplicadas, y se documentan con la secuencia exacta que reprodujo el fallo.</p>
+<table>
+<thead>
+<tr><th>Categoría</th><th>Qué se busca</th><th>Herramienta típica</th></tr>
+</thead>
+<tbody>
+<tr><td>CONF</td><td>Configuración y headers</td><td>curl, navegador</td></tr>
+<tr><td>AUTHN</td><td>Login y transporte</td><td>Proxy, ffuf acotado</td></tr>
+<tr><td>SESS</td><td>Cookies y sesiones</td><td>Burp/ZAP</td></tr>
+<tr><td>ATHZ</td><td>Acceso horizontal/vertical</td><td>Proxy con cambio de IDs</td></tr>
+<tr><td>INPV</td><td>Inyecciones</td><td>Proxy + payloads WSTG</td></tr>
+<tr><td>BUSL</td><td>Reglas de negocio</td><td>Proxy, reenvío de requests</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: un caso de la WSTG de punta a punta</h2>
+<p>Tomemos un caso real de la guía, <strong>WSTG-ATHZ-01 (Testing Directory Traversal File Inclusion)</strong> o su versión web de acceso a recursos, y ejecutémoslo completo contra el laboratorio local. El objetivo es llegar del caso en papel a un hallazgo con evidencia:</p>
+<pre><code># 1. Leer el caso: objetivo = acceder a recursos fuera de lo permitido
+
+# 2. Identificar el parámetro que controla el recurso
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/fi/?page=include.php"
+
+# 3. Probar traversal: subir un nivel de directorio
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/fi/?page=../../../../etc/passwd"
+
+# 4. Evidencia: respuesta con contenido del archivo (o error revelador)
+
+# 5. Probar el mismo patrón con URL encode y rutas alternativas
+curl -s "http://127.0.0.1/DVWA/vulnerabilities/fi/?page=%2e%2e%2f%2e%2e%2fetc/passwd"
+
+# 6. Registrar en la planilla WSTG:
+#    caso: WSTG-ATHZ-01 | estado: FALLO | evidencia: request y respuesta
+#    remediación: validar el parámetro contra una allowlist de archivos</code></pre>
+<p>Fijate que el proceso es el mismo para cualquier caso de la guía: leer objetivo, armar prueba, ejecutar, capturar evidencia, marcar estado. No se necesita "talento", se necesita método.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Planilla WSTG viva</strong>: la checklist se lleva en una planilla compartida con columnas caso/estado/evidencia/remediación. El reporte final se genera de esa planilla, no de memoria.</li>
+<li><strong>Proxy como único instrumento</strong>: toda sesión de pruebas pasa por Burp o ZAP. Sin proxy no hay historial, no hay repetición de requests y no hay evidencia sólida.</li>
+<li><strong>Pruebas de alto impacto primero</strong>: se prioriza autorización e inyección (impacto alto) sobre configuración, aunque las de configuración sean más fáciles. El reporte se ordena por severidad, no por facilidad.</li>
+<li><strong>Reproducibilidad</strong>: cada hallazgo incluye el request completo y la respuesta. El equipo de desarrollo debe poder reproducir el fallo en dos minutos, si no, el hallazgo se discute en vez de corregirse.</li>
+<li><strong>No todo es explotable</strong>: se reportan también los fallos confirmados sin explotación completa, porque "no exploté pero está confirmado" sigue siendo un hallazgo válido y accionable.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Armá una planilla de 6 casos de la WSTG (una fila por caso) con columnas caso, categoría, estado, evidencia.</li>
+<li>Ejecutá WSTG-CONF-02 contra la DVWA local: listá los headers del login con <code>curl -sI</code> y marcá cuáles faltan.</li>
+<li>Probá una ruta de configuración (por ejemplo <code>http://127.0.0.1/DVWA/config/</code>) y registrá el código de respuesta y si hay listado.</li>
+<li>Probá el IDOR del ejercicio de ejemplo en <code>vulnerabilities/fi/</code> y registrá evidencia del traversal en tu planilla.</li>
+<li>Escribí la remediación para tu hallazgo de traversal en una línea, como si se la entregaras al equipo de desarrollo.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya ejecutaste un ciclo completo de la WSTG: caso en papel, prueba manual, evidencia y remediación. Eso es el pentest real.</p>
+<p class="lesson-end">Siguiente lección: SAST, DAST y análisis de dependencias, las pruebas automáticas que complementan la sesión manual.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

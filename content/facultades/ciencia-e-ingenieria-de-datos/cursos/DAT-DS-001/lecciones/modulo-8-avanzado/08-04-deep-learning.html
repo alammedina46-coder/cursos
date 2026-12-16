@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep learning introductorio - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 8 · Técnicas avanzadas</span>
+</header>
+<main class="lesson-content">
+<h1>Deep learning introductorio</h1>
+<p class="lead">Cuando los datos se vuelven enormes y las relaciones demasiado complejas, los modelos clásicos tocan techo. El deep learning apila capas de neuronas para que la máquina aprenda representaciones jerárquicas por su cuenta. Es la tecnología detrás de las fotos que se etiquetan solas y de los chats que conversan con vos.</p>
+
+<blockquote>
+Una red neuronal es una cadena de operaciones simples: cada capa recibe números, los transforma con pesos aprendidos y los pasa a la siguiente. La magia no está en ninguna neurona suelta, sino en apilar cientos de capas y ajustar millones de pesos con datos.
+</blockquote>
+
+<h2>La neurona artificial y el perceptrón</h2>
+<p>La neurona artificial es la versión mínima: multiplica cada entrada por un peso, suma todo, suma un sesgo y pasa el resultado por una función de activación. El <strong>perceptrón</strong> es una sola neurona con una función de activación de escalón: logra separar datos linealmente, pero no más. El salto al deep learning llega cuando no hay una sino muchas neuronas, y cuando la activación es no lineal.</p>
+<table>
+<thead>
+<tr><th>Parte</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td>Entradas</td><td>Las features del ejemplo</td></tr>
+<tr><td>Pesos</td><td>Cuánto importa cada entrada; se aprenden</td></tr>
+<tr><td>Sesgo</td><td>Desplazamiento para ajustar el umbral</td></tr>
+<tr><td>Activación</td><td>Decide cuánto "se enciende" la neurona (ReLU, sigmoide)</td></tr>
+</tbody>
+</table>
+
+<h3>La neurona como mini-regresión</h3>
+<p>Una neurona sola se parece muchísimo a una regresión lineal: entra <code>X</code>, multiplicás por pesos, sumás un sesgo y sale un número. Lo que cambia es el final: la activación. Y es ese cambio el que lo habilita todo. Sin activación no lineal, apilar neuronas sería solo sumar regresiones lineales y se podría comprimir en una sola: la profundidad no aportaría nada. La no linealidad es la pieza que le da a la red su poder de representar curvas, bordes y estructuras que ninguna recta puede dibujar.</p>
+
+<h2>Capas y funciones de activación</h2>
+<p>Apilar neuronas en <strong>capas</strong> forma la red: una capa de entrada recibe los datos, una o varias capas ocultas transforman, y la capa de salida produce la predicción. Las funciones de activación le dan a cada capa la capacidad de aprender cosas no lineales: <strong>ReLU</strong> es el default para capas ocultas (devuelve el valor si es positivo, 0 si no) y <strong>sigmoide</strong> para la salida binaria (comprime entre 0 y 1, una probabilidad).</p>
+<pre><code>import numpy as np
+
+def relu(x):
+    return np.maximum(0, x)
+
+def sigmoide(x):
+    return 1 / (1 + np.exp(-x))
+
+entradas = np.array([1.5, -0.3, 2.1])
+pesos = np.array([0.8, -1.2, 0.5])
+salida = sigmoide(np.dot(entradas, pesos) + 0.1)
+print("Salida de la neurona:", round(salida, 3))</code></pre>
+<p>Sin activaciones no lineales, apilar capas sería matemáticamente lo mismo que una sola capa: por eso la activación es la pieza que habilita la profundidad.</p>
+
+<h3>Leer una activación como una decisión</h3>
+<p>Las activaciones no son adornos matemáticos: son decisiones. ReLU "apaga" la neurona cuando la señal es negativa (sale 0) y la "enciende" cuando es positiva: así la red decide qué características dejan pasar y cuáles no, en cada capa. La sigmoide comprime todo a una probabilidad: es la forma de decir "qué tan seguro estoy". La softmax (que verás en el ejemplo completo) hace lo mismo pero para varias clases, garantizando que las probabilidades sumen 1. Elegir la activación correcta según la salida es parte del oficio.</p>
+
+<h2>Por qué funciona con datos grandes</h2>
+<p>Los modelos clásicos aprenden unas pocas decenas de parámetros; una red grande aprende millones. Esa capacidad de representación es una bendición con datos masivos (imágenes, audio, lenguaje) y una maldición con datos chicos: con poco dato, la red memoriza en vez de aprender. La regla práctica: deep learning gana cuando hay muchísimos datos; con tablas de miles de filas, los ensambles de la lección 07-05 suelen ganar.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El deep learning no es "mejor", es "más flexible": puede aprender cualquier patrón, incluido el ruido. Con datasets chicos sobreajusta peor que Random Forest, y además necesita mucho cómputo. Elegir deep learning sin motivo real es pagar GPU para un problema que resolvía una regresión.
+</div>
+
+<h3>La jerarquía de lo simple a lo complejo</h3>
+<p>Lo que distingue al deep learning de las redes superficiales es la jerarquía: la primera capa aprende patrones elementales (en una imagen, bordes y colores), la segunda combina esos bordes en formas simples, y las capas profundas combinan las formas en estructuras completas (un rostro, una letra). Ninguna de esas representaciones la programó nadie: cada una se descubrió sola a partir de los datos. Esa es la promesa del campo, y también el motivo de que necesite volumen: una jerarquía con millones de pesos exige millones de ejemplos para ajustarse.</p>
+
+<h2>Los frameworks: TensorFlow y PyTorch</h2>
+<p>Escribir una red a mano es imposible; los <strong>frameworks</strong> la escriben por vos. Los dos grandes son <strong>TensorFlow</strong> (con su capa amigable Keras) y <strong>PyTorch</strong>, el favorito de investigación y de la industria moderna. Ambos hacen lo mismo por debajo: definís capas, elegís una función de pérdida y un optimizador, y el framework calcula las derivadas y ajusta los pesos solo.</p>
+<pre><code>import tensorflow as tf
+from tensorflow import keras
+
+modelo = keras.Sequential([
+    keras.layers.Dense(16, activation="relu", input_shape=(4,)),
+    keras.layers.Dense(16, activation="relu"),
+    keras.layers.Dense(3, activation="softmax"),
+])
+
+modelo.compile(
+    optimizer="adam",
+    loss="categorical_crossentropy",
+    metrics=["accuracy"],
+)
+print(modelo.summary())</code></pre>
+<p>El código define: dos capas ocultas de 16 neuronas con ReLU y una salida de 3 clases con softmax (probabilidades que suman 1). <code>compile</code> configura cómo se aprende y <code>model.summary()</code> muestra la cuenta exacta de parámetros entrenables.</p>
+
+<h3>Pérdida y optimizador: el motor del aprendizaje</h3>
+<p>El <code>compile</code> fija dos piezas que son el motor de todo. La <strong>función de pérdida</strong> es la regla que mide qué tan mal está la red (cuánto se equivocó en el lote de datos): en clasificación multiclase, <code>categorical_crossentropy</code>; en regresión, el error cuadrático. El <strong>optimizador</strong> es el método que ajusta los pesos para bajar esa pérdida; <code>adam</code> es el default moderno, una versión inteligente del descenso de gradiente que ajusta el paso solo. Cada época se lee así: calcular pérdida, derivar, mover los pesos, repetir.</p>
+
+<h2>Entrenamiento en épocas</h2>
+<p>A diferencia de scikit-learn (que entrena en una pasada de ajuste matemático), la red aprende <strong>por épocas</strong>: pasadas repetidas sobre los datos donde el error va bajando de a poco. El <code>fit</code> de Keras toma los datos, el número de épocas y el tamaño del lote (batch), y devuelve el historial de pérdida y exactitud.</p>
+<pre><code>import numpy as np
+
+X = np.random.random((1000, 4))
+y = keras.utils.to_categorical(np.random.randint(0, 3, 1000), num_classes=3)
+
+historial = modelo.fit(X, y, epochs=10, batch_size=32, validation_split=0.2)
+print("Última exactitud de validación:", round(historial.history["val_accuracy"][-1], 3))</code></pre>
+<p>El <code>validation_split=0.2</code> reserva un 20% para controlar: si la exactitud de validación se estanca o baja mientras la de entrenamiento sube, la red está sobreajustando y hay que parar.</p>
+
+<h3>Época, lote y la lectura del historial</h3>
+<p>Tres números controlan el entrenamiento. La <strong>época</strong> es una pasada completa por todos los datos; el <strong>batch</strong> es el tamaño del lote con el que la red ajusta pesos en cada paso (32 es un buen default: equilibra velocidad y estabilidad); y el <strong>historial</strong> guarda la pérdida y la exactitud de train y validación en cada época. La lectura del historial es el diagnóstico: si train sube y validation baja, la red memorizó y conviene parar o reducir capacidad; si ambas quedan planas, la red no puede aprender más y conviene más capas o más datos.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: entrenar una red gigante para un dataset de 500 filas "porque deep learning es lo moderno". Resultado: sobreajuste garantizado y una GPU quemada al pedo. La herramienta se elige por el problema, no por la moda. La corrección: empezar siempre por el modelo clásico (Random Forest o Gradient Boosting) como línea base, comparar en validación, y recién probar una red si el clásico se quedó corto y hay datos y presupuesto de cómputo de sobra.</div>
+
+<h2>Cuándo usar deep learning vs clásico</h2>
+<p>La decisión no es de prestigio sino de datos y recursos. Una regla práctica que se usa en los equipos:</p>
+<ul>
+<li><strong>Tablas chicas o medianas</strong>: Random Forest o Gradient Boosting. Rápidos, robustos, explicables.</li>
+<li><strong>Imágenes, audio, texto largo</strong>: deep learning. No hay rival clásico serio.</li>
+<li><strong>Millones de filas tabulares</strong>: se prueba deep learning, aunque los ensambles siguen compitiendo.</li>
+<li><strong>Modelos preentrenados</strong>: para texto e imágenes se parte de un modelo ya entrenado (BERT, ResNet) y se ajusta; no se entrena de cero.</li>
+</ul>
+
+<h2>GPU y costo</h2>
+<p>Entrenar redes grandes en CPU es lento; las <strong>GPUs</strong> paralelizan los cálculos de matrices y aceleran el entrenamiento decenas de veces. Pero la GPU cuesta: alquilarlas en la nube se paga por hora, y un entrenamiento descuidado (épocas de más, búsqueda de hiperparámetros a ciegas) puede disparar la factura. En el trabajo real, los experimentos se planean en CPU chica y se suben a GPU solo lo necesario.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Una red densa para clasificación multiclase con datos sintéticos, de punta a punta: definir, compilar, entrenar y evaluar.</p>
+<pre><code>import numpy as np
+import tensorflow as tf
+from tensorflow import keras
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(42)
+X = rng.normal(0, 1, (5000, 8))
+y = keras.utils.to_categorical(rng.integers(0, 4, 5000), num_classes=4)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+escalador = StandardScaler()
+X_train = escalador.fit_transform(X_train)
+X_test = escalador.transform(X_test)
+
+red = keras.Sequential([
+    keras.layers.Dense(32, activation="relu", input_shape=(8,)),
+    keras.layers.Dense(32, activation="relu"),
+    keras.layers.Dense(4, activation="softmax"),
+])
+red.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"])
+
+red.fit(X_train, y_train, epochs=15, batch_size=32, validation_split=0.2, verbose=0)
+perdida, exactitud = red.evaluate(X_test, y_test, verbose=0)
+print("Exactitud en test:", round(exactitud, 3))</code></pre>
+<p>Fijate que el flujo reutiliza todo lo que ya sabés: <code>train_test_split</code> de la lección 07-01, <code>StandardScaler</code> de la 07-06, y una evaluación en test que el modelo nunca vio. El deep learning no es otro mundo: es el mismo protocolo, con una caja de modelos más flexible adentro.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte de un preentrenado</strong>: nadie entrena un modelo de lenguaje o de imágenes desde cero; se toma uno preentrenado y se reentrena la última capa con los datos propios. Es más rápido y con menos datos da mejor resultado.</li>
+<li><strong>Se planea la GPU</strong>: los experimentos se presupuestan por hora de cómputo, y se loguea cada corrida (pesos, métricas, versión de datos) para no repetir trabajo caro.</li>
+<li><strong>Early stopping</strong>: se controla la validación en cada época y se corta el entrenamiento cuando deja de mejorar. Es el freno automático contra el sobreajuste y contra la factura.</li>
+<li><strong>El clásico primero</strong>: en la mayoría de los equipos de datos tabulares, el día a día sigue siendo Random Forest y XGBoost; el deep learning se reserva para imágenes, texto complejo y audio.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Explicá con tus palabras qué diferencia a una neurona de un modelo de regresión lineal.</li>
+<li>Definí una red con Keras de 3 capas ocultas para 10 clases, usando ReLU y softmax.</li>
+<li>Compilala con <code>adam</code> y mirá <code>model.summary()</code>: ¿cuántos parámetros entrenables tiene?</li>
+<li>Entrenala sobre datos sintéticos con <code>validation_split=0.2</code> y anotá la exactitud de validación.</li>
+<li>Elegí un problema de tu trabajo o de un dataset conocido: ¿usarías deep learning o un modelo clásico? Justificá con datos, no con moda.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya entendés qué es una red neuronal, cómo se entrena y cuándo conviene usarla: cerrás el módulo con el mapa completo del campo.</p>
+<p class="lesson-end">Este es el cierre del módulo 8: de las tablas clásicas al deep learning, con criterio para elegir cada herramienta.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipos de gráficos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 4 · Visualización</span>
+</header>
+<main class="lesson-content">
+<h1>Tipos de gráficos</h1>
+<p class="lead">Cada gráfico responde una pregunta distinta: cuánto creció, cómo se distribuye, si dos variables se relacionan, dónde están los valores atípicos. Elegir el tipo correcto es más importante que la estética. En esta lección vas a conocer los cinco tipos esenciales de Matplotlib y el criterio para elegir entre ellos.</p>
+
+<blockquote>
+La pregunta que responde un gráfico decide su tipo. Líneas para evolución en el tiempo, barras para comparar categorías, scatter para relaciones entre dos variables, histograma para distribuciones y boxplot para detectar valores atípicos. Nunca al revés.
+</blockquote>
+
+<h2>Líneas: evolución en el tiempo</h2>
+<p>El gráfico de líneas es para series temporales y tendencias. El eje X es el tiempo o una secuencia ordenada; el eje Y es el valor. Matplotlib une los puntos en orden, así que el orden de tus datos importa:</p>
+<pre><code>import matplotlib.pyplot as plt
+
+meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun"]
+visitas = [1200, 1450, 1300, 1700, 1900, 2100]
+
+fig, ax = plt.subplots()
+ax.plot(meses, visitas, marker="o")
+ax.set_title("Visitas mensuales")
+plt.show()</code></pre>
+<p>El parámetro <code>marker="o"</code> marca cada dato con un punto, útil cuando hay pocos valores. Si tenés muchos datos, omitilo: la línea sola alcanza.</p>
+
+<h3>Líneas múltiples para comparar series</h3>
+<p>Cuando comparás dos o más series en el tiempo, cada una va con su propio <code>ax.plot</code> y su <code>label=</code>. La leyenda y la elección de colores hacen el trabajo de lectura:</p>
+<pre><code>web = [1200, 1450, 1300, 1700, 1900, 2100]
+tienda = [900, 950, 1000, 980, 1050, 1100]
+
+fig, ax = plt.subplots()
+ax.plot(meses, web, label="Web", marker="o")
+ax.plot(meses, tienda, label="Tienda", marker="s")
+ax.set_title("Visitas por canal")
+ax.legend()
+plt.show()</code></pre>
+<p>Fijate que el dato que compara (el canal) se convierte en series separadas, no en columnas distintas del eje. El gráfico de líneas asume continuidad: no lo uses para categorías sin orden natural.</p>
+
+<h2>Barras: comparar categorías</h2>
+<p>Las barras comparan valores entre categorías discretas. <code>ax.bar</code> dibuja verticales y <code>ax.barh</code> horizontales. Las horizontales son mejores cuando los nombres de categoría son largos:</p>
+<pre><code>productos = ["Teclado", "Mouse", "Monitor", "Webcam"]
+unidades = [250, 410, 120, 85]
+
+fig, ax = plt.subplots()
+ax.bar(productos, unidades, color="steelblue")
+ax.set_title("Unidades vendidas por producto")
+ax.set_ylabel("Unidades")
+plt.show()</code></pre>
+<pre><code>fig, ax = plt.subplots()
+ax.barh(productos, unidades, color="tomato")
+ax.set_title("Unidades vendidas por producto")
+ax.set_xlabel("Unidades")
+plt.show()</code></pre>
+<p>Una diferencia importante: las barras verticales leen mejor cuando el valor importa (el ojo compara alturas desde una misma base), las horizontales leen mejor cuando importan los nombres de las categorías.</p>
+
+<h3>Barras agrupadas y apiladas</h3>
+<p>Con más de una serie por categoría, tenés dos opciones. Las <strong>agrupadas</strong> (una barra al lado de la otra) comparan series dentro de cada categoría; las <strong>apiladas</strong> (una encima de la otra) muestran el total y su composición:</p>
+<pre><code>import numpy as np
+
+x = np.arange(len(productos))
+hombres = [140, 210, 70, 45]
+mujeres = [110, 200, 50, 40]
+
+fig, ax = plt.subplots()
+ancho = 0.35
+ax.bar(x - ancho/2, hombres, ancho, label="Hombres")
+ax.bar(x + ancho/2, mujeres, ancho, label="Mujeres")
+ax.set_xticks(x)
+ax.set_xticklabels(productos)
+ax.legend()
+plt.show()</code></pre>
+<p>Las barras agrupadas con <code>x - ancho/2</code> y <code>x + ancho/2</code> separan cada serie sin que se superpongan. Elegí agrupadas para comparar series y apiladas cuando el total de cada categoría es la información principal.</p>
+
+<h2>Scatter: relación entre dos variables</h2>
+<p><code>ax.scatter</code> dibuja un punto por observación: en el eje X una variable y en el eje Y la otra. Es la herramienta para ver si dos variables se relacionan, cómo y con qué fuerza:</p>
+<pre><code>x = np.array([1, 2, 3, 4, 5, 6, 7, 8])
+y = np.array([2.1, 2.9, 4.2, 4.8, 5.9, 7.1, 7.6, 9.0])
+
+fig, ax = plt.subplots()
+ax.scatter(x, y)
+ax.set_title("Relación entre horas de estudio y nota")
+ax.set_xlabel("Horas de estudio")
+ax.set_ylabel("Nota")
+plt.show()</code></pre>
+<p>Con <code>c=</code> podés colorear los puntos según una tercera variable y con <code>s=</code> cambiar el tamaño según otra. Eso lo verás a fondo en Seaborn.</p>
+
+<h3>Leer un scatter con sospecha</h3>
+<p>Antes de creer en cualquier relación, mirá tres cosas: la dirección de la nube (sube, baja o no tiene), su dispersión (puntos apretados alrededor de una recta versus una nube informe) y la presencia de grupos separados. La forma importa más que el número: un scatter en forma de U da una correlación cercana a cero aunque la relación sea perfecta pero no lineal.</p>
+
+<h2>Histograma: cómo se distribuye</h2>
+<p>El histograma cuenta cuántos datos caen en cada rango. <code>ax.hist</code> toma un solo array y el parámetro <code>bins</code> decide cuántos intervalos usar. Poca cantidad de bins esconde la forma; demasiada hace ruido:</p>
+<pre><code>rng = np.random.default_rng(42)
+edades = rng.normal(35, 8, 500)
+
+fig, ax = plt.subplots()
+ax.hist(edades, bins=20, color="seagreen")
+ax.set_title("Distribución de edades")
+ax.set_xlabel("Edad")
+ax.set_ylabel("Frecuencia")
+plt.show()</code></pre>
+<p>Con <code>bins=20</code> ves la forma de campana de la distribución normal. Probá con <code>bins=5</code> y <code>bins=50</code> para sentir cómo cambia el mensaje.</p>
+
+<h3>Elegir el número de bins</h3>
+<p>No hay un número mágico: depende de la cantidad de datos. Con pocos datos, menos bins; con miles, más. La regla práctica es empezar con <code>bins=15</code> a <code>bins=30</code> y ajustar hasta que la forma sea estable: si al cambiar un par de bins el mensaje cambia, no confiés en el detalle fino, confiá en la forma general.</p>
+
+<h2>Boxplot: valores atípicos y cuartiles</h2>
+<p>El boxplot resume una distribución con cinco números: mínimo, primer cuartil, mediana, tercer cuartil y máximo (sin contar atípicos). Los puntos fuera de los bigotes son sospechosos de ser outliers:</p>
+<pre><code>datos_grupo_a = rng.normal(50, 10, 100)
+datos_grupo_b = rng.normal(70, 15, 100)
+
+fig, ax = plt.subplots()
+ax.boxplot([datos_grupo_a, datos_grupo_b], tick_labels=["Grupo A", "Grupo B"])
+ax.set_title("Comparación de grupos")
+ax.set_ylabel("Puntaje")
+plt.show()</code></pre>
+<p>La caja va del primer al tercer cuartil; la línea del medio es la mediana. Si ves un grupo de puntos sueltos arriba o abajo, tenés valores atípicos que revisar.</p>
+
+<h2>Cuándo usar cada tipo</h2>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Pregunta que responde</th><th>Variable(s)</th></tr>
+</thead>
+<tbody>
+<tr><td>Líneas</td><td>¿Cómo evoluciona en el tiempo?</td><td>1 temporal + 1 numérica</td></tr>
+<tr><td>Barras</td><td>¿Cuál categoría es mayor?</td><td>1 categórica + 1 numérica</td></tr>
+<tr><td>Scatter</td><td>¿Se relacionan dos variables?</td><td>2 numéricas</td></tr>
+<tr><td>Histograma</td><td>¿Cómo se distribuye un valor?</td><td>1 numérica</td></tr>
+<tr><td>Boxplot</td><td>¿Hay atípicos? ¿Grupos difieren?</td><td>1 numérica (o + grupo)</td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: usar barras para una serie temporal o líneas para categorías sin orden natural. Las barras sugieren "compara estos valores, el orden no importa"; las líneas sugieren continuidad temporal. Si dibujás líneas con los meses desordenados, la línea dibuja saltos falsos; si usás barras para 48 meses, el ojo no puede leer la tendencia. La corrección: preguntate primero si el eje X tiene un orden que significa algo, y elegí en consecuencia.
+</div>
+
+<h2>Subplots: varios gráficos en una figura</h2>
+<p>Con <code>plt.subplots(nrows, ncols)</code> creás una grilla de ejes. La función devuelve un array de ejes que indexás con fila y columna:</p>
+<pre><code>fig, axes = plt.subplots(nrows=2, ncols=2, figsize=(10, 7))
+
+axes[0, 0].plot(meses, visitas)
+axes[0, 0].set_title("Líneas")
+
+axes[0, 1].bar(productos, unidades)
+axes[0, 1].set_title("Barras")
+
+axes[1, 0].scatter(x, y)
+axes[1, 0].set_title("Scatter")
+
+axes[1, 1].hist(edades, bins=15)
+axes[1, 1].set_title("Histograma")
+
+plt.tight_layout()
+plt.show()</code></pre>
+<p><code>plt.tight_layout()</code> ajusta los espacios para que los títulos no se pisen. Es una línea que casi siempre necesitás con varios subplots.</p>
+
+<h3>Cómo indexar los ejes de un subplot</h3>
+<p>El índice de cada eje sigue la estructura de la grilla: <code>axes[0, 0]</code> es la celda fila 0, columna 0 (arriba a la izquierda). Con una sola fila, <code>axes</code> es un array simple y se indexa con un solo número: <code>fig, axes = plt.subplots(1, 2)</code> da <code>axes[0]</code> y <code>axes[1]</code>. Cuando la grilla es de 1x1, <code>plt.subplots()</code> devuelve un solo objeto <code>ax</code> y no hay que indexar nada. Saber esto evita el error clásico de tratar una grilla como un solo eje.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Comparar dos grupos de clientes en una sola figura con dos subplots:</p>
+<pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+gasto_online = rng.normal(80, 20, 200)
+gasto_tienda = rng.normal(60, 25, 200)
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+
+axes[0].boxplot([gasto_online, gasto_tienda],
+                tick_labels=["Online", "Tienda"])
+axes[0].set_title("Gasto por canal")
+axes[0].set_ylabel("Gasto (USD)")
+
+axes[1].hist(gasto_online, bins=15, alpha=0.6, label="Online")
+axes[1].hist(gasto_tienda, bins=15, alpha=0.6, label="Tienda")
+axes[1].set_title("Distribuciones de gasto")
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()</code></pre>
+<p>La combinación de boxplot e histograma te muestra, a la vez, dónde está la mediana de cada grupo y cómo se reparten los valores.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>En un análisis exploratorio</strong>: histogramas y boxplots para cada columna numérica antes de modelar. Si una distribución se ve rara, hay algo que investigar.</li>
+<li><strong>En un informe de ventas</strong>: líneas para la tendencia mensual y barras para comparar regiones o productos.</li>
+<li><strong>En un estudio de mercado</strong>: scatter para correlaciones (precio vs demanda) y boxplots para comparar segmentos.</li>
+<li><strong>En una revisión de modelo</strong>: scatter de lo real contra lo predicho y histograma de los residuos. Son los dos gráficos que todo evaluador espera ver.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá una lista de 10 categorías y valores inventados.</li>
+<li>Dibujá un gráfico de barras con <code>ax.bar</code>.</li>
+<li>Generá <code>x = rng.normal(0, 1, 300)</code> y dibujá un histograma con <code>bins=30</code>.</li>
+<li>Dibujá un scatter de <code>x</code> contra <code>x**2</code>.</li>
+<li>Juntá los tres en una figura de <code>subplots(nrows=1, ncols=3)</code>.</li>
+</ol>
+<p>Si viste los tres gráficos en una sola figura, ya sabés construir el repertorio básico y combinarlo.</p>
+<p class="lesson-end">Con estos cinco tipos dominados, el siguiente paso es darles superpoderes estadísticos con Seaborn.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

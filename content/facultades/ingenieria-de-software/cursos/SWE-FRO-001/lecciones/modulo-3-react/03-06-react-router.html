@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Router: rutas y navegación - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>React Router: rutas y navegación</h1>
+<p class="lead">Una SPA tiene una sola página HTML, pero igual necesitas "páginas": un home, un perfil, un detalle. <strong>React Router</strong> es la librería estándar para manejar URLs y navegación sin recargar el navegador. Con ella el usuario puede ir a <code>/</code>, <code>/productos</code> o <code>/productos/42</code>.</p>
+
+<blockquote>
+El router es la pieza que convierte la URL en un árbol de componentes. Cada cambio de ruta dispara un render nuevo, pero sin pedir otro documento HTML al servidor: la navegación es instantánea y el estado de la app se conserva.
+</blockquote>
+
+<h2>¿Qué es el router para una SPA?</h2>
+<p>En lugar de pedir un HTML distinto al servidor por cada URL, el router <strong>lee la URL actual y renderiza el componente correspondiente</strong>. La navegación es instantánea porque solo cambia lo que hay en pantalla.</p>
+
+<h3>Navegación por historial</h3>
+<p>React Router usa la <strong>History API</strong> del navegador: <code>pushState</code> y <code>popstate</code>. Por eso los botones Atrás/Adelante del navegador funcionan como esperas, y las URLs son reales (no <code>#/hash</code>), algo importante para compartir enlaces y para el SEO.</p>
+
+<h2>Instalar react-router-dom</h2>
+<p>Instala la librería en tu proyecto:</p>
+<pre><code>npm install react-router-dom
+</code></pre>
+
+<h3>react-router vs. react-router-dom</h3>
+<p><code>react-router-dom</code> es la versión para aplicaciones web: re-exporta todo <code>react-router</code> y añade componentes específicos del DOM (<code>BrowserRouter</code>, <code>Link</code>). En proyectos React instalas <code>react-router-dom</code> y listo.</p>
+
+<h2>BrowserRouter y la estructura base</h2>
+<p>Envuelve toda la app con <code>BrowserRouter</code> y define las rutas con <code>Routes</code> y <code>Route</code>:</p>
+<pre><code>import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home.jsx";
+import Productos from "./pages/Productos.jsx";
+import NoEncontrada from "./pages/NoEncontrada.jsx";
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/productos" element={&lt;Productos /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;NoEncontrada /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+</code></pre>
+
+<h3>Orden de las rutas</h3>
+<p><code>Routes</code> compara la URL contra las rutas y elige la que mejor coincida, no la primera en orden. Por eso el comodín <code>*</code> (404) va al final: captura todo lo que no matcheó. Las rutas con segmentos dinámicos (<code>:id</code>) y las estáticas conviven sin conflictos.</p>
+
+<h2>Navegar con Link y NavLink</h2>
+<p><code>Link</code> navega sin recargar la página. <code>NavLink</code> además agrega una clase activa cuando su ruta coincide, ideal para menús:</p>
+<pre><code>import { Link, NavLink } from "react-router-dom";
+
+function Navegacion() {
+  return (
+    &lt;nav&gt;
+      &lt;Link to="/"&gt;Inicio&lt;/Link&gt;
+      &lt;NavLink
+        to="/productos"
+        className={({ isActive }) =&gt; (isActive ? "activo" : "")}
+      &gt;
+        Productos
+      &lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No uses <code>&lt;a href="/productos"&gt;</code> para navegar dentro de la SPA: eso recarga toda la página y pierde el estado de la app. <code>Link</code> y <code>NavLink</code> interceptan el clic y navegan en memoria.
+</div>
+
+<h3>useNavigate para acciones</h3>
+<p>Cuando la navegación ocurre tras una acción (enviar un formulario, guardar, hacer clic en un botón), usa el hook <code>useNavigate</code>:</p>
+<pre><code>import { useNavigate } from "react-router-dom";
+
+function FormularioProducto() {
+  const navigate = useNavigate();
+
+  function guardar() {
+    // ... lógica de guardado
+    navigate("/productos");
+  }
+
+  return &lt;button onClick={guardar}&gt;Guardar y volver&lt;/button&gt;;
+}
+</code></pre>
+
+<h2>Rutas con parámetros: useParams</h2>
+<p>Para una URL dinámica como <code>/productos/42</code> defines el segmento con <code>:id</code> y lo lees con <code>useParams</code>:</p>
+<pre><code>import { useParams } from "react-router-dom";
+
+function DetalleProducto() {
+  const { id } = useParams();
+
+  return &lt;p&gt;Mostrando el producto número {id}&lt;/p&gt;;
+}
+
+// En las rutas:
+&lt;Route path="/productos/:id" element={&lt;DetalleProducto /&gt;} /&gt;
+</code></pre>
+
+<h3>Parámetros vs. query string</h3>
+<p>Los parámetros de ruta (<code>:id</code>) son parte de la URL y estructuran la app. Los query params (<code>/productos?orden=precio</code>) se usan para filtros y opciones, y se leen con <code>useSearchParams</code>. Regla práctica: si es parte de la identidad del recurso, va en la ruta; si es una preferencia de la vista, va en el query string.</p>
+
+<h2>Rutas anidadas</h2>
+<p>Con <code>Outlet</code> puedes anidar rutas: un layout común (menú, footer) que rodea subpáginas:</p>
+<pre><code>import { Outlet } from "react-router-dom";
+
+function Layout() {
+  return (
+    &lt;div&gt;
+      &lt;header&gt;Menú compartido&lt;/header&gt;
+      &lt;Outlet /&gt;
+      &lt;footer&gt;Pie de página&lt;/footer&gt;
+    &lt;/div&gt;
+  );
+}
+
+// En las rutas:
+&lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+  &lt;Route index element={&lt;Home /&gt;} /&gt;
+  &lt;Route path="productos" element={&lt;Productos /&gt;} /&gt;
+  &lt;Route path="productos/:id" element={&lt;DetalleProducto /&gt;} /&gt;
+&lt;/Route&gt;
+</code></pre>
+<p><code>&lt;Route index /&gt;</code> marca la ruta que se muestra en el nivel padre cuando no hay subruta.</p>
+
+<h3>Layout routes y dónde se dibuja el Outlet</h3>
+<p>El <code>Layout</code> se renderiza para todas las rutas hijas, y <code>&lt;Outlet /&gt;</code> marca el lugar exacto donde se monta el componente de la subruta. Es la forma de compartir el menú y el footer sin repetirlos en cada página: cambias el layout en un solo sitio y toda la sección se actualiza.</p>
+
+<h2>Página 404 con el comodín</h2>
+<p>El patrón <code>*</code> captura cualquier URL que no coincida y muestra tu página de error:</p>
+<pre><code>&lt;Route path="*" element={&lt;NoEncontrada /&gt;} /&gt;
+</code></pre>
+
+<h3>Componentes de navegación, resumen</h3>
+<table>
+<thead>
+<tr><th>Componente / Hook</th><th>Para qué sirve</th><th>Ejemplo de uso</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Link</code></td><td>Navegar sin recargar</td><td>Enlaces de contenido</td></tr>
+<tr><td><code>NavLink</code></td><td>Link con clase activa</td><td>Menús de navegación</td></tr>
+<tr><td><code>useNavigate</code></td><td>Navegar por programación</td><td>Tras un submit o acción</td></tr>
+<tr><td><code>useParams</code></td><td>Leer segmentos dinámicos</td><td>El <code>:id</code> del detalle</td></tr>
+<tr><td><code>useLocation</code></td><td>Leer la URL actual</td><td>Analytics, scroll al top</td></tr>
+<tr><td><code>useSearchParams</code></td><td>Leer/editar el query string</td><td>Filtros de la vista</td></tr>
+<tr><td><code>Outlet</code></td><td>Montar la subruta dentro del layout</td><td>Layout compartido</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Organiza las páginas en una carpeta <code>pages/</code> y los componentes reutilizables en <code>components/</code>. Cuando una ruta necesita datos de otra página, es señal de que debes mover ese dato al estado global, que verás en una próxima lección.
+</div>
+
+<h2>Ejemplo completo: tienda con layout, detalle y 404</h2>
+<p>Una app de una sola página con layout compartido, listado, detalle por parámetro y página de error:</p>
+<pre><code>import { BrowserRouter, Routes, Route, Link, NavLink, Outlet, useParams } from "react-router-dom";
+
+function Layout() {
+  return (
+    &lt;div&gt;
+      &lt;nav&gt;
+        &lt;NavLink to="/" end className={({ isActive }) =&gt; (isActive ? "activo" : "")}&gt;
+          Inicio
+        &lt;/NavLink&gt;
+        &lt;NavLink to="/productos" className={({ isActive }) =&gt; (isActive ? "activo" : "")}&gt;
+          Productos
+        &lt;/NavLink&gt;
+      &lt;/nav&gt;
+      &lt;Outlet /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Home() {
+  return &lt;h2&gt;Bienvenido a la tienda&lt;/h2&gt;;
+}
+
+function Productos() {
+  return (
+    &lt;ul&gt;
+      &lt;li&gt;&lt;Link to="/productos/1"&gt;Teclado&lt;/Link&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;Link to="/productos/2"&gt;Mouse&lt;/Link&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  );
+}
+
+function DetalleProducto() {
+  const { id } = useParams();
+  return &lt;p&gt;Estás viendo el producto {id}&lt;/p&gt;;
+}
+
+function NoEncontrada() {
+  return (
+    &lt;p&gt;Página no encontrada. &lt;Link to="/"&gt;Volver al inicio&lt;/Link&gt;&lt;/p&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+          &lt;Route index element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="productos" element={&lt;Productos /&gt;} /&gt;
+          &lt;Route path="productos/:id" element={&lt;DetalleProducto /&gt;} /&gt;
+          &lt;Route path="*" element={&lt;NoEncontrada /&gt;} /&gt;
+        &lt;/Route&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+export default App;
+</code></pre>
+<p>Fíjate en <code>end</code> en el <code>NavLink</code> de Inicio: sin él, marcaría como activo también en <code>/productos</code>, porque <code>/</code> es prefijo de todo. <code>end</code> exige coincidencia exacta.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error de producción: usar <strong><code>&lt;a href&gt;</code> para enlaces internos</strong>. Un clic en <code>&lt;a href="/productos"&gt;</code> recarga el documento completo: el estado de React se pierde, la pantalla parpadea y la sensación de app se rompe. Además, los <code>preventDefault</code> y los controladores de clic globales dejan de funcionar. La corrección: reemplazar siempre por <code>&lt;Link to="/productos"&gt;</code>, que intercepta el clic, usa la History API y solo re-renderiza la parte que cambia.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En proyectos reales casi todo vive dentro de <strong>layout routes</strong>: una vez que el layout de la app crece (sidebar, topbar, breadcrumbs), se anida más de un nivel, con outlets por sección. Las rutas protegidas se implementan con un componente wrapper (<code>&lt;RequiereAuth&gt;</code>) que consulta el usuario y redirige con <code>&lt;Navigate to="/login" /&gt;</code> si no está logueado. Y en el servidor se configura un <em>fallback</em>: cualquier ruta debe devolver <code>index.html</code> para que el router de cliente decida, no un 404 del servidor.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalar <code>react-router-dom</code> en tu proyecto.</li>
+<li>Crear las páginas <code>Home</code>, <code>Productos</code> y <code>NoEncontrada</code> y registrarlas en <code>Routes</code>.</li>
+<li>Agregar un menú con <code>NavLink</code> que marque la opción activa.</li>
+<li>Crear la ruta <code>/productos/:id</code> y mostrar el parámetro con <code>useParams</code>.</li>
+<li>Agregar la ruta <code>*</code> con la página 404 y verificar que cualquier URL inventada la muestra.</li>
+<li>Refactorizar a un <code>Layout</code> con <code>Outlet</code> y comprobar que el menú se comparte en todas las páginas.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

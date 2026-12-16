@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jupyter Notebooks y JupyterLab - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Jupyter Notebooks y JupyterLab</h1>
+<p class="lead">El notebook es el cuaderno de laboratorio del científico de datos: celdas de código que se ejecutan por partes, intercaladas con explicación, gráficos y resultados. Es la herramienta con la que se exploran los datos antes de convertirlos en código de producción.</p>
+
+<blockquote>
+Un notebook combina código ejecutable, resultados, gráficos y texto explicativo en un solo documento. Es a la vez un cuaderno de experimentos y un informe: lo que exploras y lo que concluyes viven en el mismo lugar.
+</blockquote>
+
+<h2>Qué es Jupyter y qué es JupyterLab</h2>
+<p><strong>Jupyter</strong> es el proyecto que dio nombre a los notebooks (en honor a los tres lenguajes originales: Julia, Python y R). <strong>JupyterLab</strong> es la interfaz moderna donde los abres: un espacio de trabajo con el notebook en el centro, un terminal integrado y un explorador de archivos. Es el entorno donde se hace la mayor parte de la exploración de datos en el mundo real.</p>
+<p>Instalación (siempre dentro de tu entorno virtual activo):</p>
+<pre><code>pip install jupyterlab
+jupyter lab</code></pre>
+<p>El comando abre tu navegador con JupyterLab apuntando a la carpeta desde donde lo ejecutaste. El navegador es solo la interfaz: el código en realidad lo ejecuta un <strong>kernel</strong>, un proceso de Python que arrancó el comando <code>jupyter lab</code>. Por eso las variables sobreviven de celda en celda mientras el kernel esté vivo.</p>
+
+<h3>El kernel: el motor que ejecuta</h3>
+<p>Todo notebook está conectado a un kernel, que es un proceso de Python asociado a un entorno concreto. Dos consecuencias prácticas:</p>
+<ul>
+<li>El kernel debe usar el entorno correcto (el de tu proyecto, no el global), o los imports fallarán con <code>ModuleNotFoundError</code> aunque la librería esté instalada en otro lado.</li>
+<li>Cuando cierras el navegador y lo reabres, el kernel no guarda el estado: vuelve a empezar. Por eso un notebook reproducible se ejecuta siempre desde el principio.</li>
+</ul>
+<p>Si usas Conda o venv, asegúrate de arrancar <code>jupyter lab</code> con el entorno activado. En la lección 00-05 verás cómo VS Code te deja elegir el intérprete del notebook con un clic.</p>
+
+<h2>La unidad básica: la celda</h2>
+<p>Un notebook está hecho de <strong>celdas</strong>. Cada celda es un bloque que se ejecuta por separado con <code>Shift + Enter</code>. Hay dos tipos principales:</p>
+<ul>
+<li><strong>Celdas de código</strong>: contienen Python y muestran su resultado debajo. La salida queda guardada en el notebook.</li>
+<li><strong>Celdas de Markdown</strong>: contienen texto formateado (títulos, listas, tablas) para explicar qué estás haciendo.</li>
+</ul>
+<p>El flujo típico de una exploración: una celda Markdown que plantea la pregunta, celdas de código que cargan los datos, una que limpia, una que grafica, y un Markdown final que interpreta el resultado.</p>
+
+<pre><code># Celda de código
+ventas = [120, 150, 130, 200]
+media = sum(ventas) / len(ventas)
+media</code></pre>
+<p>Fíjate en que la última expresión sin <code>print</code> se muestra igual: el notebook imprime la última expresión de la celda. Los <code>print</code> explícitos siguen siendo útiles cuando quieres mostrar varias cosas.</p>
+
+<h2>El estado compartido de la sesión</h2>
+<p>Una característica clave (y peligrosa) del notebook: todas las celdas comparten la misma sesión de Python. Las variables que defines en una celda quedan disponibles en las siguientes, aunque ejecutes las celdas fuera de orden.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: ejecutar las celdas desordenadas hasta que "funcionan". El notebook corre con variables que solo existen porque ejecutaste en otro orden, y al día siguiente (o en otra máquina) el mismo archivo falla. La corrección es ejecutar <em>desde arriba en orden</em> antes de dar algo por terminado: <em>Kernel</em> → <em>Restart Kernel and Run All Cells</em>. Si eso funciona, tu notebook es reproducible.
+</div>
+
+<h2>Atajos que usas todo el día</h2>
+<table>
+<thead>
+<tr><th>Atajo</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Shift + Enter</code></td><td>Ejecuta la celda y pasa a la siguiente</td></tr>
+<tr><td><code>Ctrl + Enter</code></td><td>Ejecuta la celda sin moverse</td></tr>
+<tr><td><code>B</code></td><td>Inserta celda debajo (modo comando)</td></tr>
+<tr><td><code>A</code></td><td>Inserta celda arriba</td></tr>
+<tr><td><code>M</code></td><td>Convierte la celda en Markdown</td></tr>
+<tr><td><code>Y</code></td><td>Convierte la celda en código</td></tr>
+<tr><td><code>D D</code></td><td>Borra la celda</td></tr>
+<tr><td><code>Esc</code></td><td>Sale al modo comando (para los atajos de arriba)</td></tr>
+</tbody>
+</table>
+<p>Hay dos modos: <strong>modo edición</strong> (estás escribiendo dentro de la celda) y <strong>modo comando</strong> (las teclas actúan sobre celdas). Presiona <code>Esc</code> para pasar al modo comando.</p>
+
+<h3>Atajos que se olvidan y valen oro</h3>
+<p>Dos más que en la práctica ahorran mucho tiempo: <code>Shift + Tab</code> dentro de una función abre la ayuda (la firma de la función y su documentación), y <code>Ctrl + Shift + P</code> abre la paleta de comandos de JupyterLab, donde está cualquier acción que no recuerdas como atajo. La ayuda integrada es un recordatorio: Jupyter te deja aprender la sintaxis sin salir del notebook.</p>
+
+<h2>Lo que la ciencia de datos agrega al notebook</h2>
+<p>Los notebooks profesionales incluyen elementos que los hacen útiles como informe y como producto:</p>
+<ul>
+<li><strong>Markdown con estructura</strong>: títulos, listas y tablas que cuentan la historia del análisis, no solo el código.</li>
+<li><strong>Gráficos inline</strong>: con <code>%matplotlib inline</code> los gráficos aparecen dentro del notebook, debajo de la celda que los genera.</li>
+<li><strong>Magics</strong>: comandos especiales que empiezan con <code>%</code> y que amplían la celda sin escribir Python puro.</li>
+<li><strong>Resultados reproducibles</strong>: la salida queda embebida, así que quien abre el archivo ve el resultado sin ejecutar nada.</li>
+</ul>
+<p>Los <strong>magics</strong> merecen su propia tabla porque aparecen todo el tiempo en los notebooks de datos:</p>
+<table>
+<thead>
+<tr><th>Magic</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>%matplotlib inline</code></td><td>Muestra los gráficos dentro del notebook</td></tr>
+<tr><td><code>%timeit</code></td><td>Mide el tiempo de una expresión (varias corridas)</td></tr>
+<tr><td><code>%%bash</code></td><td>Ejecuta la celda como comandos de terminal</td></tr>
+<tr><td><code>%who</code></td><td>Lista las variables definidas en la sesión</td></tr>
+<tr><td><code>%%writefile</code></td><td>Guarda el contenido de la celda en un archivo</td></tr>
+</tbody>
+</table>
+
+<h2>Cuándo usar notebook y cuándo script</h2>
+<p>Esta es una distinción que se pregunta en entrevistas. La regla práctica:</p>
+<table>
+<thead>
+<tr><th>Etapa</th><th>Herramienta</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>Explorar y entender los datos</td><td>Notebook</td><td>Iteras rápido, ves resultados y gráficos al instante</td></tr>
+<tr><td>Producir en automatización</td><td>Scripts (.py)</td><td>Se ejecutan sin interfaz, se prueban, se despliegan</td></tr>
+<tr><td>Comunicar un análisis</td><td>Notebook o informe</td><td>Cuenta la historia con código, gráficos y texto</td></tr>
+</tbody>
+</table>
+<p>El flujo maduro de un profesional es: <strong>exploras en notebook, y cuando el análisis se vuelve repetible, lo extraes a scripts</strong>. Los proyectos de este curso harán exactamente esa transición.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los notebooks también van a Git. La limitación es que el archivo guarda la salida (resultados y gráficos), lo que genera cambios ruidosos en cada ejecución. La práctica estándar es dejar los notebooks en el repo (sin las salidas grandes) y que el equipo los ejecute. Es preferible un notebook limpio en Git que un análisis que nadie puede reproducir.
+</div>
+
+<h2>Ejemplo completo: exploración de ventas en un notebook</h2>
+<p>Vamos a armar el flujo mínimo de una exploración, exactamente como lo harás en el Módulo 3. Son cuatro celdas en orden; copialas tal cual y ejecutalas una por una:</p>
+<pre><code># Celda 1 (Markdown)
+# Análisis de ventas por región
+#
+# Pregunta: ¿qué región vende más en promedio?
+
+# Celda 2 (código)
+import pandas as pd
+
+ventas = pd.DataFrame({
+    "region": ["Norte", "Sur", "Norte", "Este", "Sur"],
+    "monto":   [120, 90, 150, 80, 110],
+})
+
+# Celda 3 (código)
+promedios = ventas.groupby("region")["monto"].mean()
+promedios
+
+# Celda 4 (código)
+import matplotlib.pyplot as plt
+%matplotlib inline
+promedios.plot(kind="bar");</code></pre>
+<p>Resultado: un DataFrame con el promedio por región y un gráfico de barras debajo de la celda. Todo en un documento que podés compartir con la pregunta, el código, la tabla y el gráfico juntos. Cuando esa exploración deba correr todos los días, ese mismo análisis pasa a un script con argumentos, como viste en 00-02.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, Jupyter es el punto de partida de casi todo análisis:</p>
+<ul>
+<li><strong>El analista explora</strong> en un notebook: carga datos, prueba hipótesis, descubre problemas de calidad. Ese notebook es su cuaderno de laboratorio.</li>
+<li><strong>Lo que funciona</strong> se extrae a un script <code>pipeline.py</code> que corre en producción. El notebook queda como documentación de cómo se llegó a la solución.</li>
+<li><strong>El informe</strong> se comparte como notebook ejecutado o exportado: los resultados viajan con la explicación.</li>
+<li><strong>Las revisiones</strong>: en muchos equipos, revisar el notebook de un compañero es parte del trabajo. Los <em>pull requests</em> de notebooks se revisan como cualquier código.</li>
+</ul>
+<p>El notebook no reemplaza al script ni al revés: son dos momentos del mismo proceso. Saber cuándo usar cada uno es una señal de seniority.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala <code>jupyterlab</code> en tu entorno y ábrelo con <code>jupyter lab</code>.</li>
+<li>Crea un notebook nuevo y agrega una celda Markdown que explique qué vas a analizar.</li>
+<li>En una celda de código, crea una lista de ventas y calcula su promedio.</li>
+<li>Agrega una celda Markdown con una tabla que muestre las ventas por día.</li>
+<li>Reinicia el kernel y ejecuta todas las celdas en orden: el notebook debe reproducirse de punta a punta.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes crear, ejecutar y comunicar análisis en Jupyter, la herramienta central de la exploración de datos.</p>
+<p class="lesson-end">El notebook te deja pensar con los datos al lado: cada hipótesis se prueba en una celda y queda registrada. La exploración bien documentada es el mejor punto de partida para un análisis reproducible.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

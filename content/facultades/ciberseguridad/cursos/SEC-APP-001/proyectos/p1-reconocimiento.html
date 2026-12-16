@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 1 · Reconocimiento y análisis inicial - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 1 · Reconocimiento y análisis inicial</h1>
+<p class="lead">Todo pentest serio arranca con la misma pregunta: ¿qué estoy mirando? Antes de probar una sola vulnerabilidad hay que saber qué servicios corren, qué tecnologías usa el servidor y qué rutas existen. Este proyecto te da el flujo completo de reconocimiento pasivo y activo que se repite en cualquier auditoría del mundo real.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un reporte de reconocimiento profesional y reproducible: alcance definido, datos WHOIS y DNS con dig, escaneo de puertos con nmap, fuzzing de rutas con ffuf y un inventario de tecnologías. Todo documentado en un reporte listo para tu portafolio.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>auditar el reconocimiento inicial de un objetivo</strong> sobre el que tenés autorización: un sitio propio, un laboratorio local en Docker o la zona de práctica de TryHackMe. El objetivo no es "encontrar vulnerabilidades", sino armar el mapa del terreno: qué hay expuesto, con qué software y en qué versiones. Ese mapa es la base de todos los proyectos siguientes.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que definís el alcance antes de tocar nada y lo documentás.</li>
+<li>Que usás dig y whois para reconocimiento pasivo sin tocar el servidor.</li>
+<li>Que escaneás puertos y servicios con nmap de forma controlada.</li>
+<li>Que descubrís rutas y parámetros con fuzzing usando ffuf.</li>
+<li>Que identificás tecnologías (Wappalyzer, headers) y escribís un reporte profesional.</li>
+</ul>
+
+<h2>Qué necesitás</h2>
+<p>Una máquina con Python, un navegador y las herramientas que ya viste en el Módulo 0. En Windows podés instalar nmap desde su instalador oficial y ffuf desde la página de releases de GitHub. Para el laboratorio, levantá una instancia local de DVWA con Docker:</p>
+<pre><code>docker run -d -p 8080:80 vulnerables/web-dvwa
+# La app queda en http://localhost:8080</code></pre>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Qué hace</th><th>Instalación</th></tr>
+</thead>
+<tbody>
+<tr><td>dig</td><td>Consultas DNS: registros, subdominios, servidores de correo</td><td>Viene con el sistema o con <code>bind-utils</code></td></tr>
+<tr><td>whois</td><td>Datos de registro de un dominio</td><td>CLI oficial o <code>whois</code> en repos</td></tr>
+<tr><td>nmap</td><td>Descubrimiento de hosts, puertos y servicios</td><td>Instalador oficial de nmap.org</td></tr>
+<tr><td>ffuf</td><td>Fuzzing de rutas, subdominios y parámetros</td><td>Binario en GitHub releases</td></tr>
+<tr><td>Wappalyzer</td><td>Extensión que identifica tecnologías del sitio</td><td>Extensión del navegador</td></tr>
+</tbody>
+</table>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Definir el alcance</h3>
+<p>El primer paso de todo trabajo de seguridad es <strong>escribir el alcance</strong>: qué dominio o IP vas a probar, con qué autorización y hasta dónde llega la prueba. Sin esto, cualquier escaneo es ilegal. Para el laboratorio local el alcance es claro: <code>127.0.0.1</code> y el puerto <code>8080</code>. Si usás un sitio de práctica, copiá las reglas del programa de autorización:</p>
+<pre><code># alcance.txt - se guarda junto al reporte
+Objetivo:   http://localhost:8080 (DVWA local)
+Alcance:    unicamente 127.0.0.1, puerto 8080
+Fuera de alcance: ninguna otra IP o dominio
+Autorizacion: propia (laboratorio local)
+Fecha:      2026-08-05</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común del principiante es escanear sin alcance escrito: se corre <code>nmap</code> contra un dominio cualquiera "para practicar" y eso ya es un escaneo no autorizado, que es delito en casi todos los países. La prueba se hace SIEMPRE en el laboratorio local (DVWA, Juice Shop, WebGoat en Docker) o en sitios de práctica autorizada como TryHackMe o PortSwigger. Escribir el alcance antes de la primera herramienta te protege y te hace profesional.
+</div>
+
+<h3>2. Reconocimiento pasivo: whois y dig</h3>
+<p>El reconocimiento pasivo no envía tráfico al servidor: consulta bases públicas. Con <code>whois</code> ves quién registró el dominio, cuándo y con qué contactos; con <code>dig</code> ves los registros DNS que revelan servicios y a veces subdominios olvidados:</p>
+<pre><code>whois ejemplo.com
+dig ejemplo.com A
+dig ejemplo.com ANY +noall +answer
+dig ejemplo.com MX +noall +answer</code></pre>
+<p>Para el laboratorio local no hay DNS real, así que el paso es conceptual: estudiá los registros de un dominio que elijas vos y anotá qué revelan (proveedor de hosting, servidores de correo, subdominios de <code>www</code>, <code>mail</code> o <code>dev</code>). Los hallazgos van a tu tabla de hallazgos.</p>
+
+<h3>3. Escaneo de puertos con nmap</h3>
+<p>Acá empieza el tráfico activo. Con <code>nmap</code> descubrís qué puertos están abiertos y qué servicio corre en cada uno. Arrancá con un barrido simple contra el laboratorio local:</p>
+<pre><code>nmap -sV -p 1-10000 127.0.0.1
+# -sV: detecta versiones de servicios
+# -p 1-10000: rango de puertos (el 80 y 443 en el default)</code></pre>
+<p>Para un sitio real autorizado se usa el mismo comando cambiando la IP. Prestá atención a la columna <code>SERVICE</code> y <code>VERSION</code>: un servidor que revela "Apache 2.4.49" en la respuesta es información de versiones que después se cruza con bases de vulnerabilidades conocidas. Guardá la salida con <code>-oN</code> para tener evidencia reproducible:</p>
+<pre><code>nmap -sV -oN reportes/escaneo-puertos.txt 127.0.0.1</code></pre>
+
+<h3>4. Fuzzing de rutas con ffuf</h3>
+<p>El fuzzing envía muchas peticiones distintas y guarda cuáles reciben respuesta distinta de un 404. Necesitás un diccionario de palabras (el <code>common.txt</code> de SecLists es el estándar). En el laboratorio de DVWA, esto revela rutas que no figuran en la navegación:</p>
+<pre><code>ffuf -w diccionario/common.txt -u http://localhost:8080/FUZZ -mc 200,302 -o reportes/rutas.json
+# -w: wordlist   -u: URL con la marca FUZZ
+# -mc: codigos que nos interesan</code></pre>
+<table>
+<thead>
+<tr><th>Código</th><th>Significado</th><th>Qué hace el fuzzer</th></tr>
+</thead>
+<tbody>
+<tr><td>200</td><td>La ruta existe y responde bien</td><td>La reporta como hallazgo</td></tr>
+<tr><td>301 / 302</td><td>Redirección a otro lugar</td><td>La reporta y conviene seguirla</td></tr>
+<tr><td>401 / 403</td><td>Protegida pero existe</td><td>La reporta como interesante</td></tr>
+<tr><td>404</td><td>No existe</td><td>La descarta</td></tr>
+</tbody>
+</table>
+<p>Cada ruta encontrada con código 200, 301 o 302 es una superficie de ataque candidata: entrá, mirá qué hace y anotala. Si encontrás un <code>/admin</code> o un archivo de respaldo tipo <code>config.bak</code>, ese es un hallazgo de severidad media en tu reporte.</p>
+
+<h3>5. Identificar tecnologías</h3>
+<p>Con la extensión Wappalyzer abrís el sitio y ves el inventario de tecnologías. Después confirmalo mirando las cabeceras HTTP con <code>curl</code>:</p>
+<pre><code>curl -I http://localhost:8080
+# En las respuestas busque cabeceras como Server, X-Powered-By
+# y la cabecera de cookies que revela el lenguaje del backend</code></pre>
+<p>Anotá el resultado en una tabla: el servidor (Apache, Nginx), el lenguaje (PHP, Python), el framework y las versiones. Esta tabla es la base del "resumen ejecutivo" de tu reporte final. La versión de PHP de DVWA por defecto es intencionalmente antigua: ese dato solo, sin probar nada, ya es un hallazgo informativo.</p>
+
+<h3>6. Armar el reporte de reconocimiento</h3>
+<p>Un reporte de reconocimiento se lee en dos minutos. Estructura mínima:</p>
+<pre><code># Reporte de reconocimiento - DVWA local
+
+## 1. Alcance
+Objetivo y autorizacion (copiar alcance.txt).
+
+## 2. Reconocimiento pasivo
+Quien registra el dominio, servidores DNS y MX.
+
+## 3. Puertos y servicios
+Tabla de puertos abiertos con servicio y version.
+
+## 4. Rutas encontradas (ffuf)
+Lista de rutas con su codigo HTTP y para que sirven.
+
+## 5. Tecnologias
+Tabla de tecnologias y versiones.
+
+## 6. Hallazgos
+Severidad, descripcion y siguiente paso para cada hallazgo.</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA en Docker y corré <code>nmap -sV 127.0.0.1</code>. ¿Qué versión de Apache y PHP revela?</li>
+<li>Fuzzeá con ffuf usando <code>common.txt</code> y listá las rutas que no ves en el menú.</li>
+<li>Mirá las cabeceras de <code>curl -I</code> y anotá cuáles revelan versión del servidor.</li>
+<li>Con Wappalyzer y las cabeceras, armá la tabla de tecnologías del sitio.</li>
+<li>Escribí un hallazgo informativo con la versión de PHP y su riesgo potencial.</li>
+</ol>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El fuzzing con diccionarios grandes contra un sitio externo puede saturar el servidor y caer en bloqueos de firewall o baneos de IP. Para practicar el ruido, usá laboratorios locales. En un trabajo real, el fuzzing se limita y se coordina con el equipo, nunca se deja corriendo sin control.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El reconocimiento es el primer entregable</strong>: el cliente aprueba el alcance y recibe el reporte de reconocimiento antes de que empiece el pentest profundo. Si el mapa está mal, todo lo demás se apoya en arena.</li>
+<li><strong>Se automatiza con scripts</strong>: un pentester reutiliza un script que corre whois, dig, nmap y ffuf y deja todo en <code>reportes/</code> con marcas de tiempo. Tu flujo manual de hoy es el script de mañana.</li>
+<li><strong>Se respetan los límites de velocidad</strong>: las herramientas de fuzzing se configuran con delays (<code>-rate</code> en ffuf, <code>--min-rate</code> en nmap) para no tumbar el objetivo. Romper el servicio por ruido es un fracaso profesional.</li>
+<li><strong>Los hallazgos se clasifican por severidad desde el inicio</strong>: una versión antigua es informativa; un panel de admin sin proteger es alto. Aprender a clasificar temprano es lo que distingue un reporte útil.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El reporte empieza con el alcance escrito y la autorización.</li>
+<li><code>nmap -sV -oN reportes/escaneo-puertos.txt</code> generó el archivo con el puerto 8080 y el servicio Apache.</li>
+<li>El fuzzing con ffuf encontró al menos dos rutas reales y las tenés documentadas con su código HTTP.</li>
+<li>La tabla de tecnologías tiene servidor, lenguaje y versión, todos confirmados por dos fuentes distintas.</li>
+<li>Podés explicar en voz alta qué revela cada sección del reporte sin abrir las herramientas.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>El repositorio <code>reporte-reconocimiento</code> con la estructura <code>reportes/</code> y <code>alcance.txt</code>.</li>
+<li>El reporte de reconocimiento en Markdown con las secciones del punto 6.</li>
+<li>Los archivos de salida de nmap (<code>-oN</code>) y de ffuf (<code>-o</code>) como evidencia.</li>
+<li>Una tabla de hallazgos con severidad y siguiente paso por cada hallazgo.</li>
+<li>El link del repo en tu perfil de GitHub.</li>
+</ul>
+
+<p class="lesson-end">Ya tenés el mapa del terreno: puertos, rutas y tecnologías documentadas. El siguiente paso natural es mirar cómo se autentica y cómo maneja las sesiones esa aplicación: ese es el Proyecto 2.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

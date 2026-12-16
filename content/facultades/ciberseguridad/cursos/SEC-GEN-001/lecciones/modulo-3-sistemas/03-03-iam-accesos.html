@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de identidad y accesos (IAM) - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Gestión de identidad y accesos (IAM)</h1>
+<p class="lead">Toda la seguridad de una organización se apoya en una sola pregunta: quién tiene acceso a qué, y por qué. La gestión de identidad y accesos (IAM) es la disciplina que responde esa pregunta de forma sistemática: identidades únicas, autenticación fuerte, autorización por rol, revisión periódica de permisos y cuentas de servicio bien controladas. En esta lección vas a aprender los conceptos y las herramientas de IAM que se usan en cualquier empresa seria, desde el principio del mínimo privilegio hasta los directorios activos y la federación de identidades.</p>
+
+<blockquote>
+El error más caro de IAM no es que un atacante rompa una contraseña: es que un empleado que se va siga teniendo acceso por tres meses, o que un sistema de pago sea administrable por veinte personas. La gestión de accesos no es un proyecto técnico, es un control continuo: si no lo revisás, se degrada solo. El objetivo nunca es "dar acceso a todo el que lo pide", sino demostrar que cada acceso existe porque hay un rol, un proceso y una justificación detrás.
+</blockquote>
+
+<h2>Identidad, autenticación, autorización y auditoría</h2>
+<p>IAM se apoya en cuatro conceptos que conviene separar porque se confunden todo el tiempo. La identidad es quién sos (una cuenta, un certificado, un token). La autenticación demuestra que la identidad es tuya: algo que sabés (contraseña), algo que tenés (token, teléfono) o algo que sos (biometría). La autorización decide qué podés hacer una vez autenticado. Y la auditoría deja registrado qué hiciste. Fallar en cualquiera de las cuatro rompe todo el esquema.</p>
+<table>
+<thead>
+<tr><th>Pilar</th><th>Pregunta que responde</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>Identidad</td><td>¿Quién es?</td><td>Cuenta de usuario, cuenta de servicio</td></tr>
+<tr><td>Autenticación</td><td>¿Es realmente esa persona?</td><td>Contraseña + segundo factor (MFA)</td></tr>
+<tr><td>Autorización</td><td>¿Qué puede hacer?</td><td>Rol de solo lectura, rol de administrador</td></tr>
+<tr><td>Auditoría</td><td>¿Qué hizo?</td><td>Logs de acceso y de cambios de permiso</td></tr>
+</tbody>
+</table>
+<p>El factor de autenticación más importante en 2026 es el segundo factor: una contraseña sola ya no alcanza como control único para nada crítico. El phishing de credenciales y el relleno de contraseñas (credential stuffing) son tan efectivos que la autenticación multifactor (MFA) se volvió un requisito normativo en casi todos los marcos de cumplimiento.</p>
+
+<h3>Mínimo privilegio y necesidad de saber</h3>
+<p>El principio de mínimo privilegio establece que cada usuario y cada proceso recibe solo los permisos necesarios para su tarea. La necesidad de saber agrega que, además, no se accede a información que no se necesita conocer. La forma práctica de aplicarlo: empezar sin permisos y otorgar a medida que se justifica, nunca al revés. Los permisos temporales con vencimiento (just-in-time) evitan que un acceso concedido "por dos días" quede seis meses.</p>
+
+<h2>Roles y permisos: RBAC en la práctica</h2>
+<p>El control de acceso basado en roles (RBAC) organiza los permisos alrededor de roles, no de personas: se define un rol "Desarrollador", un rol "Operador de producción" y un rol "Auditor", y los usuarios se asignan a roles. Cuando alguien cambia de puesto, se le cambia el rol y los permisos se ajustan solos. Esto hace que las revisiones de acceso sean auditables: se revisa qué roles tienen qué permisos y quién está en cada rol.</p>
+<pre><code># Ejemplo conceptual de RBAC (estructura de una herramienta de IAM)
+roles:
+  - nombre: "desarrollador"
+    permisos: ["leer_repos", "crear_ramas", "deploy_staging"]
+  - nombre: "operador-produccion"
+    permisos: ["deploy_produccion", "leer_logs"]
+  - nombre: "auditor"
+    permisos: ["leer_logs", "ver_accesos"]
+
+usuarios:
+  - nombre: "ana"
+    roles: ["desarrollador", "auditor"]
+  - nombre: "carlos"
+    roles: ["operador-produccion"]</code></pre>
+<p>El RBAC se implementa en el sistema operativo (grupos de Linux o Active Directory), en las bases de datos y en las plataformas en la nube (IAM de AWS, Azure AD). En Linux, el equivalente inmediato son los grupos y <code>sudo</code>: en vez de darle sudo a quince personas, se define un grupo <code>sudo</code> y se administra la membresía. En Active Directory, los grupos de seguridad cumplen la misma función para Windows.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un anti-patrón típico es el "permiso por pedido y para siempre": cada persona pide acceso a un sistema, se lo dan a mano, y nadie lo revoca. El resultado es que la cantidad de accesos crece sin control y nadie puede decir quién tiene qué. La corrección: aprovisionamiento por roles, accesos temporales con vencimiento y revisión trimestral de membresías con el dueño de cada sistema.
+</div>
+
+<h2>Directorio activo y cuentas de servicio</h2>
+<p>En entornos corporativos, Active Directory (o un IDaaS moderno) centraliza identidades: una cuenta, un conjunto de grupos, y las GPO distribuyen políticas. Las cuentas de servicio, en cambio, son identidades que usan aplicaciones y procesos, no personas. Son el punto ciego más común: se crean una vez, tienen permisos amplios y nunca se revisan. El hardening de cuentas de servicio exige contraseñas largas y rotadas, permisos mínimos y monitoreo de su uso.</p>
+<pre><code># PowerShell con Active Directory
+# Revisar cuentas de usuario activas y cuándo expiran
+Get-ADUser -Filter {Enabled -eq $true} -Properties PasswordNeverExpires |
+  Where-Object { $_.PasswordNeverExpires -eq $true } |
+  Select-Object Name, SamAccountName
+# Revisar usuarios en el grupo de administradores de dominio
+Get-ADGroupMember -Identity "Domain Admins" | Select-Object Name
+# Buscar cuentas sin uso en los últimos 90 días
+Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly</code></pre>
+<p>Esas consultas son el corazón de una revisión de acceso en Windows: detectan contraseñas que nunca expiran, usuarios dormidos que deberían desactivarse y membresías administrativas que deberían justificarse. En Linux, las consultas equivalentes se hacen contra el directorio o contra <code>/etc/passwd</code>, <code>/etc/sudoers</code> y los logs de autenticación.</p>
+
+<h3>MFA y federación de identidades</h3>
+<p>La federación (SSO) permite que una sola sesión sirva para varios sistemas: el usuario se autentica una vez en el proveedor de identidad y obtiene acceso a todas las aplicaciones federadas sin volver a ingresar credenciales. Protocolos como SAML y OIDC hacen posible esto, y el proveedor central aplica MFA en un solo punto. La ventaja de seguridad: la política de autenticación se controla en un solo lugar, y una cuenta comprometida se revoca de todos los sistemas a la vez.</p>
+<table>
+<thead>
+<tr><th>Control IAM</th><th>Qué resuelve</th><th>Dónde se implementa</th></tr>
+</thead>
+<tbody>
+<tr><td>MFA</td><td>Credenciales robadas que no bastan</td><td>VPN, correo, proveedor de identidad</td></tr>
+<tr><td>RBAC por grupos</td><td>Permisos caóticos e individuales</td><td>AD, grupos de Linux, IAM de nube</td></tr>
+<tr><td>Accesos temporales (JIT)</td><td>Privilegios que nunca se revocan</td><td>PAM, consolas de administración</td></tr>
+<tr><td>Revisión periódica</td><td>Accesos que quedaron de más</td><td>Proceso manual con dueños de sistemas</td></tr>
+</tbody>
+</table>
+<p>Esa tabla resume el mapa completo de controles IAM: cada fila ataca un problema distinto, y la madurez de una organización se mide por cuántas de esas filas tiene implementadas y con evidencia, no por cuántos sistemas de seguridad compró.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Si recién arrancás con IAM en tu organización, no intentes implementar todo de una vez. Empezá por los tres controles de mayor impacto: MFA obligatorio en los accesos externos, desactivación automática de cuentas de ex empleados y una revisión trimestral de los accesos administrativos. Con esos tres, la mitad de los incidentes por credenciales se van al piso, y después seguís con el resto.
+</div>
+
+<h2>Ejemplo completo: ciclo de vida de una identidad</h2>
+<p>El ciclo de vida completo de un acceso bien administrado, de la contratación al despido:</p>
+<pre><code># 1. Alta: crear la cuenta y asignar roles según el puesto
+useradd -m -s /bin/bash ana
+usermod -aG desarrolladores ana
+# 2. Autenticación fuerte: MFA obligatorio
+google-authenticator -t -d -f -r 3 -R 30
+# 3. Acceso temporal con vencimiento
+chage -E 2026-12-31 ana
+# 4. Monitoreo de uso
+lastlog -u ana
+journalctl -u sshd | grep ana
+# 5. Baja: bloquear la cuenta y revocar roles
+passwd -l ana
+gpasswd -d ana desarrolladores
+# 6. Auditoría: revisar accesos que no se usan
+awk -F: '{print $1, $7}' /etc/passwd</code></pre>
+<p>La baja es tan importante como la alta: cuando una persona deja la organización, su cuenta se bloquea el mismo día y sus roles se revocan. En muchas investigaciones de incidentes, la causa raíz fue una cuenta de un ex empleado que seguía activa. El ciclo de vida documentado es lo que permite demostrar a un auditor que los accesos están controlados.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Compartir cuentas es el anti-patrón más grave de IAM: si tres personas usan la misma cuenta, nadie sabe quién hizo qué, y cuando alguien se va, el acceso del resto queda comprometido sin que se pueda identificar al responsable. La corrección: identidades individuales siempre, cuentas de servicio nombradas y registradas, y autenticación que permita atribuir cada acción a una persona.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Revisión de accesos (access reviews)</strong>: cada trimestre, el dueño de cada sistema revisa la lista de quién tiene acceso y aprueba o revoca, con evidencia guardada para auditoría.</li>
+<li><strong>Aprovisionamiento automatizado</strong>: la alta y la baja de usuarios se conecta con el sistema de RR.HH.: cuando alguien se va, sus accesos se revocan automáticamente sin depender de que alguien lo recuerde.</li>
+<li><strong>Cuentas privilegiadas con PAM</strong>: las credenciales de administradores se guardan en una caja fuerte (Privileged Access Management), se rotan después de cada uso y el acceso es temporal y auditado.</li>
+<li><strong>Monitoreo de anomalías</strong>: se vigilan los inicios de sesión fuera de horario, los accesos desde IP desconocidas y los intentos de escalar privilegios, con alertas al SOC.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En tu laboratorio, creá tres usuarios y dos grupos (por ejemplo <code>desarrollo</code> y <code>produccion</code>): asigná cada usuario a un grupo.</li>
+<li>Dale a un grupo la capacidad de hacer <code>sudo</code> y a otro no, y verificá la diferencia con <code>sudo -l</code> desde cada cuenta.</li>
+<li>Definí roles de RBAC en un diagrama o en texto: listá 5 permisos por rol y justificá por qué los necesita.</li>
+<li>Simulá una baja: bloqueá la cuenta de uno de los usuarios con <code>passwd -l</code> y comprobá que ya no puede loguearse.</li>
+<li>Redactá una política de revisión de accesos trimestral: quién la ejecuta, cada cuánto y qué evidencia guarda.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya podés montar y auditar un esquema de identidad y accesos básico, que es una habilidad pedida en casi cualquier puesto de seguridad o de sistemas.</p>
+<p class="lesson-end">Siguiente lección: cómo se detectan, clasifican y corrigen las vulnerabilidades antes de que las explote un atacante.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

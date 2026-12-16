@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoización y patrones de rendimiento en React - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 7 · Rendimiento y calidad</span>
+</header>
+<main class="lesson-content">
+<h1>Memoización y patrones de rendimiento en React</h1>
+<p class="lead">React vuelve a renderizar componentes con más frecuencia de la que imaginas. En esta lección vas a aprender a evitar trabajo innecesario con React.memo, useMemo y useCallback, y a detectar dónde está el problema.</p>
+
+<blockquote>El render de React es la respuesta a un cambio de estado, pero no siempre es trabajo útil. La memoización filtra el trabajo repetido: mismo resultado de antes, mismo valor que reutilizar.</blockquote>
+
+<h2>Por qué hay renders innecesarios</h2>
+<p>Cuando un componente padre cambia su estado, React renderiza de nuevo todos sus hijos, incluso los que no cambiaron. En pantallas grandes eso es costoso, especialmente si los hijos reciben props que no variaron.</p>
+<h3>El contrato del render</h3>
+<p>React solo vuelve a pintar un componente cuando cambia su estado, su contexto o las props de su padre. El problema es el "o las props de su padre": un padre que renderiza arrastra a todos sus hijos, aunque esos hijos no dependan del cambio.</p>
+<h3>Referencias: el detalle que lo cambia todo</h3>
+<p>Los objetos, arrays y funciones se comparan por referencia, no por contenido. Un objeto creado de nuevo es siempre "distinto" para React, aunque tenga los mismos valores. Ese es el origen de la mayoría de los renders innecesarios.</p>
+
+<h2>React.memo</h2>
+<p>React.memo envuelve un componente y hace que React compare sus props antes de volver a renderizarlo. Si las props no cambiaron, reutiliza el render anterior.</p>
+<pre><code>const Producto = React.memo(function Producto({ item, enCarrito }) {
+  return &lt;li&gt;{item.nombre} {enCarrito ? 'agregado' : ''}&lt;/li&gt;;
+});</code></pre>
+<p>Ahora Producto solo se vuelve a renderizar si cambian item o enCarrito.</p>
+<h3>Cuándo tiene sentido</h3>
+<p>React.memo sirve cuando el componente renderiza seguido con las mismas props y su render es costoso: listas largas, tablas, gráficos. En componentes baratos, comparar props puede costar más que renderizar.</p>
+
+<h2>useMemo</h2>
+<p>useMemo guarda el resultado de un cálculo costoso y solo lo vuelve a ejecutar cuando cambian sus dependencias.</p>
+<pre><code>const total = useMemo(() =&gt; calcularTotal(productos, descuento), [productos, descuento]);</code></pre>
+<p>Si productos y descuento no cambian, calcularTotal no se ejecuta otra vez en cada render.</p>
+<h3>Cuándo un cálculo es "costoso"</h3>
+<p>Un cálculo es candidato a useMemo cuando procesa miles de elementos (filtrar, ordenar, agrupar) o cuando produce un valor que pasa a hijos memoizados. Un simple parseInt no lo necesita: la memoización también tiene costo de memoria y de lectura.</p>
+
+<h2>useCallback</h2>
+<p>useCallback devuelve siempre la misma referencia de función mientras sus dependencias no cambien. Sin él, cada render crea una función nueva.</p>
+<pre><code>const agregar = useCallback(() =&gt; agregarAlCarrito(id, cantidad), [id, cantidad]);</code></pre>
+<p>Esto importa porque React.memo compara props por referencia: si el padre pasa una función nueva en cada render, el memoizado no sirve.</p>
+<h3>La pareja obligada</h3>
+<p>React.memo y useCallback funcionan en equipo: el primero evita el render del hijo, el segundo le garantiza que la función que recibe es la misma. Uno sin el otro no resuelve el problema.</p>
+
+<h2>Por qué las funciones inline rompen la memoización</h2>
+<p>Este es el error clásico: envolver un componente con React.memo, pero pasarle una función creada en el momento.</p>
+<pre><code>// Esto rompe React.memo: la función es nueva en cada render
+&lt;Producto item={p} onAgregar={() =&gt; agregar(p.id)} /&gt;
+
+// Esto respeta React.memo: la referencia es estable
+const agregar = useCallback((id) =&gt; agregarAlCarrito(id), []);
+&lt;Producto item={p} onAgregar={agregar} /&gt;</code></pre>
+<p>Si el padre renderiza, la función inline es una referencia distinta cada vez y React.memo no puede detectar que nada cambió de verdad.</p>
+
+<h2>Cuándo NO memorizar</h2>
+<h3>Los tres casos de sentido común</h3>
+<ul>
+<li><strong>Componentes baratos:</strong> memorizar texto, spans o elementos simples agrega costos sin beneficio.</li>
+<li><strong>Sin problema real:</strong> si tu app ya es fluida, no agregues memoización por gusto.</li>
+<li><strong>Props que cambian siempre:</strong> no tiene sentido memoizar si cada render recibe valores nuevos por naturaleza.</li>
+</ul>
+<p>La regla profesional es: mide primero y memoriza solo donde el perfilador muestre trabajo repetido.</p>
+
+<h2>Detectar renders innecesarios con el Profiler</h2>
+<p>React DevTools incluye un Profiler que registra cada render y su costo. Se activa con el ícono de cronómetro y muestra qué componentes renderizaron, cuánto tardaron y por qué.</p>
+<h3>Cómo leerlo</h3>
+<ul>
+<li>Busca componentes que renderizan sin que sus props hayan cambiado.</li>
+<li>Presta atención a árboles grandes que se marcan en cada interacción pequeña.</li>
+<li>Aplica memoización justo en esos componentes y verifica que el render desaparece.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El orden de prioridad siempre es: corregir renders innecesarios en el nivel correcto del árbol, luego React.memo, y solo al final useMemo y useCallback para cálculos y referencias puntuales.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> La memoización guarda valores en memoria. Memorizar todo puede empeorar el rendimiento y complicar la lectura. Usa el Profiler antes de tocar código.</div>
+
+<h2>Tabla comparativa de las tres herramientas</h2>
+<table>
+<thead><tr><th>Herramienta</th><th>Qué guarda</th><th>Cuándo usarla</th></tr></thead>
+<tbody>
+<tr><td>React.memo</td><td>El render de un componente</td><td>Componentes que reciben las mismas props seguido</td></tr>
+<tr><td>useMemo</td><td>El resultado de un cálculo</td><td>Cálculos costosos o valores que pasan a hijos memoizados</td></tr>
+<tr><td>useCallback</td><td>La referencia de una función</td><td>Funciones que pasan a hijos con React.memo</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: optimizar una lista de productos</h2>
+<p>Una tienda con un buscador que reordena la lista en cada tecla. El problema: cada pulsación renderiza los 500 productos.</p>
+<h3>Paso 1: el problema</h3>
+<pre><code>function Catalogo({ productos }) {
+  const [filtro, setFiltro] = useState('');
+  const filtrados = productos.filter((p) =&gt;
+    p.nombre.toLowerCase().includes(filtro.toLowerCase())
+  );
+
+  return (
+    &lt;&gt;
+      &lt;input value={filtro} onChange={(e) =&gt; setFiltro(e.target.value)} /&gt;
+      &lt;ul&gt;
+        {filtrados.map((p) =&gt; &lt;Producto key={p.id} item={p} /&gt;)}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+<h3>Paso 2: las tres correcciones</h3>
+<pre><code>const filtrados = useMemo(
+  () =&gt; productos.filter((p) =&gt; p.nombre.toLowerCase().includes(filtro.toLowerCase())),
+  [productos, filtro]
+);
+
+const Producto = React.memo(function Producto({ item }) {
+  return &lt;li&gt;{item.nombre}&lt;/li&gt;;
+});</code></pre>
+<h3>Paso 3: verificar con el Profiler</h3>
+<p>Con useMemo el filtrado no se repite cuando no cambia filtro, y con React.memo los productos que no cambian no se vuelven a pintar. El Profiler confirma: antes, cada tecla renderizaba 500 items; ahora, solo los que cambian.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real la memoización rara vez se aplica "a ciegas": se usa el Profiler de React DevTools durante el desarrollo, y cuando un componente aparece renderizando sin motivo, se abre el problema. Es común que la causa no sea la falta de React.memo, sino una función inline o un objeto nuevo en el padre. Además, los equipos revisan que la memoización no quiebre la semántica: un useMemo con dependencias incompletas puede dejar valores viejos, el bug clásico de "recuerdo de cuando esto funcionaba".</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón más peligroso es memorizar para tapar un diseño mal pensado: un estado que vive demasiado alto y provoca que toda la app renderice. Antes de envolver diez componentes en React.memo, pregúntate si el estado debería vivir más abajo en el árbol. A veces mover un estado corrige el problema completo, sin una sola línea de memoización.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abre tu proyecto en React DevTools y activa el Profiler.</li>
+<li>Interactúa con la app y busca el componente que renderiza sin motivo.</li>
+<li>Envuelve ese componente con React.memo.</li>
+<li>Corrige las funciones inline con useCallback donde haga falta.</li>
+<li>Usa el Profiler de nuevo y confirma que el render innecesario desapareció.</li>
+</ol>
+<p class="lesson-end">La memoización bien aplicada mantiene tu interfaz fluida sin sacrificar claridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

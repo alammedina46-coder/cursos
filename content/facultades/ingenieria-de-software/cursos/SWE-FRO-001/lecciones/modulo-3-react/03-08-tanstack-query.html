@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datos del servidor con TanStack Query - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Datos del servidor con TanStack Query</h1>
+<p class="lead">Cargar datos con <code>useEffect</code> + <code>fetch</code> funciona en un ejemplo, pero no escala: hay que manejar errores, cargando, refetch, caché y sincronización a mano. <strong>TanStack Query</strong> (antes React Query) resuelve todo eso: caché automática, estados listos y mutaciones con invalidación.</p>
+
+<blockquote>
+Distinción de oro: el estado del <strong>servidor</strong> (datos que viven en tu API) no es el estado de la <strong>UI</strong> (tema, toggles, formularios). TanStack Query se dedica al primero: no te dice dónde guardar el carrito, te dice cómo mantener tu app sincronizada con la base de datos.
+</blockquote>
+
+<h2>Por qué useEffect con fetch no escala</h2>
+<p>El patrón manual es repetitivo y frágil. Repites el mismo andamiaje en cada componente:</p>
+<pre><code>function Usuarios() {
+  const [datos, setDatos] = useState(null);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    fetch("/api/usuarios")
+      .then((r) =&gt; r.json())
+      .then((d) =&gt; { setDatos(d); setCargando(false); })
+      .catch(() =&gt; { setError(true); setCargando(false); });
+  }, []);
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Este patrón tiene trampas: si el componente se desmonta antes de que termine el fetch, intentas hacer <code>setState</code> de un componente que ya no existe (warning de "memory leak"), y la doble ejecución de <code>useEffect</code> en desarrollo duplica peticiones. Además no hay caché: cada visita vuelve a pedir todo.
+</div>
+
+<h3>Los tres males del fetch manual</h3>
+<ul>
+<li><strong>Estado duplicado:</strong> replicas <code>datos</code>, <code>cargando</code> y <code>error</code> en cada componente.</li>
+<li><strong>Sin caché:</strong> al volver a una pantalla, repites la petición aunque los datos no cambiaron.</li>
+<li><strong>Desincronización:</strong> crear un usuario no actualiza la lista, salvo que escribas el refetch a mano y sin bugs.</li>
+</ul>
+
+<h2>Qué es TanStack Query</h2>
+<p>Es una librería que gestiona <strong>estado del servidor</strong>: guarda en caché lo que ya pediste, re-pide en segundo plano cuando lo creas conveniente, y expone <code>data</code>, <code>isLoading</code>, <code>isError</code> y <code>refetch</code>. Instalación:</p>
+<pre><code>npm install @tanstack/react-query
+</code></pre>
+<p>Envuelve tu app con el proveedor:</p>
+<pre><code>import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const cliente = new QueryClient();
+
+function App() {
+  return (
+    &lt;QueryClientProvider client={cliente}&gt;
+      &lt;Usuarios /&gt;
+    &lt;/QueryClientProvider&gt;
+  );
+}
+</code></pre>
+
+<h3>El QueryClient como "memoria central"</h3>
+<p>El <code>QueryClient</code> es el cerebro de la caché: guarda las respuestas por clave, decide cuándo están frescas o viejas, y re-ejecuta las consultas en segundo plano. Lo creas una vez, lo pasas por el proveedor y lo puedes leer desde cualquier componente con <code>useQueryClient()</code>.</p>
+
+<h2>useQuery para leer datos</h2>
+<p>Cada consulta tiene una <strong>clave única</strong> (array) y una función que devuelve la promesa de los datos:</p>
+<pre><code>import { useQuery } from "@tanstack/react-query";
+
+function Usuarios() {
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ["usuarios"],
+    queryFn: async () =&gt; {
+      const res = await fetch("/api/usuarios");
+      if (!res.ok) throw new Error("Error al cargar usuarios");
+      return res.json();
+    },
+  });
+
+  if (isLoading) return &lt;p&gt;Cargando...&lt;/p&gt;;
+  if (isError) return &lt;p&gt;Ocurrió un error al cargar&lt;/p&gt;;
+
+  return (
+    &lt;div&gt;
+      &lt;ul&gt;
+        {data.map((u) =&gt; (
+          &lt;li key={u.id}&gt;{u.nombre}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;button onClick={refetch}&gt;Recargar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h3>La clave define la caché</h3>
+<p>La <code>queryKey</code> es el "código de barras" de la consulta: dos componentes con la misma clave comparten la misma caché. Por eso <code>["usuarios"]</code> lista todos, y <code>["usuario", id]</code> identifica un detalle: al cambiar <code>id</code>, la consulta se re-ejecuta sola.</p>
+
+<h2>useMutation para crear, editar y borrar</h2>
+<p>Las operaciones que cambian el servidor van en <code>useMutation</code>. Recibes una función que recibe variables y haces la petición con <code>mutate</code>:</p>
+<pre><code>import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+function CrearUsuario() {
+  const cliente = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: async (nuevo) =&gt; {
+      const res = await fetch("/api/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nuevo),
+      });
+      if (!res.ok) throw new Error("No se pudo crear");
+      return res.json();
+    },
+    onSuccess: () =&gt; {
+      cliente.invalidateQueries({ queryKey: ["usuarios"] });
+    },
+  });
+
+  return (
+    &lt;button onClick={() =&gt; mutation.mutate({ nombre: "Pedro" })}&gt;
+      Crear usuario
+    &lt;/button&gt;
+  );
+}
+</code></pre>
+
+<h3>Los estados de una mutación</h3>
+<p>Como en <code>useQuery</code>, una mutación expone <code>isPending</code>, <code>isError</code> y <code>isSuccess</code>. Es lo que usas para deshabilitar el botón mientras se envía y mostrar errores del servidor junto al formulario, sin escribir el andamiaje a mano.</p>
+
+<h2>invalidateQueries para refrescar</h2>
+<p>Cuando una mutación tiene éxito, la caché de la lista quedó vieja. <code>invalidateQueries</code> marca como obsoletas las consultas de esa clave y TanStack Query las re-pide automáticamente. Es la forma declarativa de mantener todo sincronizado.</p>
+
+<h3>Invalidación parcial y selectiva</h3>
+<p>Puedes invalidar una familia entera (<code>["usuario"]</code>) o una consulta exacta (<code>["usuario", id]</code>). En apps grandes esa elección es importante: invalidar demasiado hace peticiones innecesarias; invalidar de menos deja datos viejos en pantalla.</p>
+
+<h2>Caché automática</h2>
+<p>TanStack Query cachea por <code>queryKey</code>: si vuelves a una vista que ya cargaste, muestra los datos guardados al instante y re-valida en segundo plano (<code>staleTime</code> y <code>refetchOnWindowFocus</code> son configurables). Menos peticiones, mejor experiencia.</p>
+
+<h3>Opciones clave que configuras en el trabajo</h3>
+<table>
+<thead>
+<tr><th>Opción</th><th>Qué hace</th><th>Valor típico</th></tr>
+</thead>
+<tbody>
+<tr><td><code>staleTime</code></td><td>Tiempo que los datos se consideran frescos</td><td><code>30_000</code> (30 s)</td></tr>
+<tr><td><code>refetchOnWindowFocus</code></td><td>Re-pide al volver a la pestaña</td><td><code>true</code></td></tr>
+<tr><td><code>refetchInterval</code></td><td>Re-pide cada X ms</td><td>Solo para datos en vivo</td></tr>
+<tr><td><code>retry</code></td><td>Número de reintentos ante error</td><td><code>1</code> o <code>3</code></td></tr>
+<tr><td><code>enabled</code></td><td>Activa la consulta solo cuando algo se cumple</td><td>Con <code>id</code> presente</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Define la clave pensando en qué cambia los datos: <code>["usuarios"]</code> es global, pero <code>["usuario", id]</code> distingue cada detalle. Invalidar la clave correcta después de una mutación es la diferencia entre una app correcta y una con datos desactualizados.
+</div>
+
+<h2>Ejemplo completo: lista con creación y refresco</h2>
+<p>Una página que carga usuarios, permite crear uno nuevo y mantiene la lista sincronizada con invalidación:</p>
+<pre><code>import { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+
+const cliente = new QueryClient();
+
+function useUsuarios() {
+  return useQuery({
+    queryKey: ["usuarios"],
+    queryFn: async () =&gt; {
+      const res = await fetch("/api/usuarios");
+      if (!res.ok) throw new Error("Error al cargar");
+      return res.json();
+    },
+  });
+}
+
+function Usuarios() {
+  const { data, isLoading, isError, refetch } = useUsuarios();
+  const queryClient = useQueryClient();
+
+  const crear = useMutation({
+    mutationFn: async (nombre) =&gt; {
+      const res = await fetch("/api/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre }),
+      });
+      if (!res.ok) throw new Error("No se pudo crear");
+      return res.json();
+    },
+    onSuccess: () =&gt; queryClient.invalidateQueries({ queryKey: ["usuarios"] }),
+  });
+
+  if (isLoading) return &lt;p&gt;Cargando...&lt;/p&gt;;
+  if (isError) return &lt;p&gt;No se pudieron cargar los usuarios&lt;/p&gt;;
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; crear.mutate("Nuevo usuario")}&gt;Crear&lt;/button&gt;
+      &lt;button onClick={refetch}&gt;Recargar&lt;/button&gt;
+      &lt;ul&gt;
+        {data.map((u) =&gt; (
+          &lt;li key={u.id}&gt;{u.nombre}&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;QueryClientProvider client={cliente}&gt;
+      &lt;Usuarios /&gt;
+    &lt;/QueryClientProvider&gt;
+  );
+}
+</code></pre>
+<p>Al crear, <code>invalidateQueries</code> marca la lista como vieja y TanStack Query la re-pide sola: cero refetch manual. Es el flujo típico de un CRUD real.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error de concepto: <strong>guardar datos del servidor en useState o en el estado global</strong>. Copiar la respuesta del fetch a un <code>useState</code> rompe la caché, duplica la fuente de verdad y te obliga a sincronizar a mano cada mutación. La corrección: deja que TanStack Query sea el dueño de los datos del servidor (caché por <code>queryKey</code>), usa el estado global solo para datos de UI como el tema o el carrito, y sincroniza con <code>invalidateQueries</code> tras cada mutación.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En producción TanStack Query es prácticamente estándar: se combina con un cliente HTTP (axios o fetch con interceptores), y los componentes se mantienen delgados. Los fetch <code>queryFn</code> suelen vivir en una capa de API aparte (<code>api/usuarios.js</code>) para reutilizarse y testearse. Se configuran defaults globales en el <code>QueryClient</code> (retries, staleTime) en lugar de repetirlos en cada consulta, y para mutaciones se muestra feedback con <code>isPending</code> y se recargan las listas con invalidación. Si la app crece, los custom hooks (<code>useUsuarios</code>) por dominio mantienen las consultas ordenadas.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalar <code>@tanstack/react-query</code> y envolver la app con <code>QueryClientProvider</code>.</li>
+<li>Crear una consulta <code>useQuery</code> con clave <code>["productos"]</code> contra una API pública de prueba.</li>
+<li>Manejar los estados <code>isLoading</code> e <code>isError</code> con mensajes claros.</li>
+<li>Agregar una <code>useMutation</code> de tipo POST y llamar <code>invalidateQueries</code> en <code>onSuccess</code>.</li>
+<li>Verificar en la pestaña Network que la lista solo se re-pide cuando hace falta.</li>
+<li>Extraer la consulta a un custom hook <code>useProductos</code> y reutilizarla en dos componentes.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAuth2 y login con Google/GitHub - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 4 · Seguridad y autenticación</span>
+</header>
+<main class="lesson-content">
+<h1>OAuth2 y login con Google/GitHub</h1>
+<p class="lead">"Iniciar sesión con Google o con GitHub" no es una característica rara: es lo que casi todo producto real implementa. Detrás de ese botón hay OAuth2, un estándar que delega la autenticación a un proveedor externo. Esta lección te explica el flujo y te deja una implementación funcional.</p>
+
+<h2>Qué es OAuth2</h2>
+<blockquote>OAuth2 es un estándar de autorización delegada: tu aplicación le pide a un proveedor (Google, GitHub, Facebook) que confirme quién es el usuario, sin que este te dé su contraseña.</blockquote>
+<p>Roles en el flujo:</p>
+<ul>
+<li><strong>Resource owner</strong>: el usuario.</li>
+<li><strong>Client</strong>: tu aplicación.</li>
+<li><strong>Authorization server</strong>: Google/GitHub (emite el token).</li>
+<li><strong>Resource server</strong>: la API del proveedor que te devuelve los datos del perfil.</li>
+</ul>
+
+<h2>El flujo Authorization Code (el estándar moderno)</h2>
+<pre><code>1. El usuario hace clic en "Iniciar con Google"
+        │
+2. Tu app redirige el navegador a Google:
+   https://accounts.google.com/o/oauth2/v2/auth
+      ?client_id=TU_CLIENT_ID
+      &amp;redirect_uri=https://tudominio.com/api/auth/google/callback
+      &amp;response_type=code
+      &amp;scope=openid email profile
+        │
+3. El usuario se autentica en Google y acepta los permisos
+        │
+4. Google redirige a tu callback con un CODIGO de un solo uso:
+   /api/auth/google/callback?code=XXXXX
+        │
+5. Tu SERVIDOR (no el navegador) cambia el código por un TOKEN:
+   POST https://oauth2.googleapis.com/token  (con client_id + client_secret)
+        │
+6. Con el token, pides el perfil:
+   GET https://www.googleapis.com/oauth2/v2/userinfo
+        │
+7. Verificas o creas el usuario en TU base de datos y
+   generas TU propio token (JWT/sesión) para tu app
+</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El <code>client_secret</code> solo puede estar en el servidor. Si lo pones en el frontend, cualquiera puede robarlo e impersonar tu app. Por eso el paso 5 lo hace el backend y el navegador nunca ve ese secreto.
+</div>
+
+<h2>Crear la app en el proveedor</h2>
+<p>En Google Cloud Console → Credenciales → "Crear credenciales" → ID de cliente OAuth, y en GitHub → Settings → Developer settings → OAuth Apps. Configuras:</p>
+<ul>
+<li><strong>Client ID</strong> y <strong>Client Secret</strong> (los guardas en variables de entorno).</li>
+<li><strong>Authorized redirect URIs</strong>: la URL exacta de tu callback (debe coincidir al detalle).</li>
+<li><strong>Scopes</strong>: qué datos pides (email, perfil).</li>
+</ul>
+
+<h2>Implementación con Passport (la librería estándar)</h2>
+<p>Instala:</p>
+<pre><code>npm install passport passport-google-oauth20
+npm install express-session</code></pre>
+<pre><code>// src/auth/google.js
+import passport from "passport";
+import { Strategy as GoogleStrategy } from "passport-google-oauth20";
+import prisma from "../db.js";
+
+passport.use(new GoogleStrategy(
+  {
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: process.env.GOOGLE_CALLBACK_URL
+  },
+  async (accessToken, refreshToken, perfil, done) =&gt; {
+    try {
+      // Verificas si el usuario ya existe por su email de Google
+      let usuario = await prisma.usuario.findUnique({
+        where: { email: perfil.emails[0].value }
+      });
+      if (!usuario) {
+        usuario = await prisma.usuario.create({
+          data: {
+            email: perfil.emails[0].value,
+            nombre: perfil.displayName,
+            proveedor: "google",
+            proveedorId: perfil.id,
+            password: null   // sin contraseña: entra solo con Google
+          }
+        });
+      }
+      return done(null, usuario);
+    } catch (error) {
+      return done(error);
+    }
+  }
+));</code></pre>
+<p>Conectas las rutas en Express:</p>
+<pre><code>// src/index.js
+app.use(express.session({ secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: false }));
+app.use(passport.initialize());
+app.use(passport.session());
+
+passport.serializeUser((usuario, done) =&gt; done(null, usuario.id));
+passport.deserializeUser(async (id, done) =&gt; {
+  const usuario = await prisma.usuario.findUnique({ where: { id } });
+  done(null, usuario);
+});
+
+// Redirige al proveedor
+app.get("/api/auth/google", passport.authenticate("google", { scope: ["email", "profile"] }));
+
+// Vuelve del proveedor con el código
+app.get("/api/auth/google/callback",
+  passport.authenticate("google", { failureRedirect: "/login" }),
+  (req, res) =&gt; {
+    // req.user ya tiene el usuario verificado/creado
+    res.redirect("/app");
+  }
+);
+
+app.get("/api/auth/logout", (req, res) =&gt; {
+  req.logout(() =&gt; res.redirect("/"));
+});</code></pre>
+
+<h2>OAuth con JWT en vez de sesión</h2>
+<p>Si tu API es de puro JWT (sin cookies), el callback no redirige a una sesión: emite tu propio JWT y lo devuelve:</p>
+<pre><code>app.get("/api/auth/google/callback", async (req, res) =&gt; {
+  const token = jwt.sign({ sub: req.user.id, rol: req.user.rol }, process.env.JWT_SECRET, {
+    expiresIn: "15m"
+  });
+  res.redirect(`https://miapp.com/ingresar?token=${token}`);
+});</code></pre>
+<p>El frontend guarda el token y ya puede llamar a tu API como con cualquier login.</p>
+
+<h2>Modelar el usuario en tu base de datos</h2>
+<pre><code>model Usuario {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  nombre      String
+  password    String?        // null si solo entra con proveedor
+  proveedor   String   @default("email")  // "email" | "google" | "github"
+  proveedorId String?        // id en el proveedor
+  creadoEn    DateTime @default(now())
+}</code></pre>
+
+<h2>Riesgos y buenas prácticas</h2>
+<ul>
+<li><strong>Nunca confíes en un token que te llegue por el navegador</strong> en el paso del código: el canje código→token ocurre siempre en el servidor.</li>
+<li><strong>Validación del estado (state):</strong> agrega un parámetro <code>state</code> aleatorio para evitar CSRF en el login (Passport lo hace solo).</li>
+<li><strong>Un mismo email puede llegar por Google y por email/contraseña:</strong> decide cómo unir las cuentas (o mantén la más segura).</li>
+<li><strong>Redirige siempre a https</strong> y mantén los redirect_uri exactos del proveedor.</li>
+<li><strong>Revocación:</strong> si un usuario quiere "quitarle el acceso a Google a tu app", esa decisión se gestiona en la cuenta del proveedor, no en tu app.</li>
+</ul>
+
+<h2>Cómo se hace en el trabajo</h2>
+<ul>
+<li>Los equipos usan librerías maduras: Passport (Node), Auth.js/NextAuth (frontend+backend), Laravel Socialite, etc. No reinventes OAuth a mano.</li>
+<li>Es habitual ofrecer el login social ADEMÁS del email/contraseña, y el usuario puede estar en ambos.</li>
+<li>Se usan <strong>más de un proveedor</strong>: Google, GitHub, Apple. Cada uno es una estrategia más de Passport.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una app OAuth en GitHub (Settings → Developer settings → OAuth Apps) con callback <code>http://localhost:3000/api/auth/github/callback</code>.</li>
+<li>Instala <code>passport-github2</code> y agrega la estrategia de GitHub a tu Express app.</li>
+<li>Guarda el <code>clientID</code> y <code>clientSecret</code> en variables de entorno.</li>
+<li>Completa el flujo: el callback debe crear el usuario si no existe y devolverte un JWT.</li>
+<li>Prueba todo el flujo desde el navegador con un link <code>/api/auth/github</code>.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

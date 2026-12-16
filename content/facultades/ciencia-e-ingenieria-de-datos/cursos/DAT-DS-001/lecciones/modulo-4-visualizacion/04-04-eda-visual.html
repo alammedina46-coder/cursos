@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualización exploratoria (EDA) - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 4 · Visualización</span>
+</header>
+<main class="lesson-content">
+<h1>Visualización exploratoria (EDA)</h1>
+<p class="lead">El Análisis Exploratorio de Datos (EDA) visual es el momento en que tus datos pasan de ser una tabla a ser una historia. Antes de entrenar cualquier modelo, mirás los datos: cómo se distribuyen, qué se relaciona, qué es raro. Esta lección te da la secuencia de gráficos que se repite en cualquier proyecto, sin importar la industria.</p>
+
+<blockquote>
+El EDA visual no busca respuestas definitivas: busca preguntas. Cada gráfico que dibujás descubre algo para investigar: una columna que se ve rara, una relación que no esperabas, un grupo que se separa del resto. Los gráficos son tu primera conversación con los datos.
+</blockquote>
+
+<h2>Qué busca un EDA visual</h2>
+<p>Cuatro cosas concretas, en orden de prioridad:</p>
+<ul>
+<li><strong>Distribuciones</strong>: ¿cada variable numérica se ve normal, sesgada, bimodal? Eso decide qué estadísticas usar después.</li>
+<li><strong>Correlaciones</strong>: ¿qué variables se mueven juntas? Es la primera señal de cuáles servirán para predecir.</li>
+<li><strong>Valores atípicos</strong>: ¿hay puntos que rompen el patrón? Pueden ser errores de carga o el caso más interesante del negocio.</li>
+<li><strong>Grupos</strong>: ¿hay segmentos que se separan por categoría, zona o periodo? Los gráficos de facetas los hacen visibles.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Saltar el EDA y pasar directo a entrenar un modelo es el error más caro de la ciencia de datos. Un modelo aprende los errores de tus datos: si una columna tiene datos imposibles (edades de 900 años), el modelo los va a tomar como si fueran verdad. Los gráficos te dejan ver eso en segundos.
+</div>
+
+<h2>La secuencia típica de gráficos</h2>
+<p>Esta es la secuencia que se repite en casi todo proyecto, para el DataFrame que estés analizando:</p>
+<pre><code>import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(11)
+df = pd.DataFrame({
+    "edad": rng.normal(40, 12, 400),
+    "salario": rng.lognormal(9.2, 0.4, 400),
+    "experiencia": rng.integers(0, 35, 400),
+    "desempeno": rng.normal(70, 15, 400),
+    "area": rng.choice(["TI", "Ventas", "RRHH", "Marketing"], 400)
+})
+
+# Paso 1: la foto general
+sns.pairplot(df, hue="area")
+plt.show()
+
+# Paso 2: distribución de cada numérica
+sns.histplot(data=df, x="salario", kde=True)
+plt.show()
+
+# Paso 3: valores atípicos
+sns.boxplot(data=df, x="area", y="desempeno")
+plt.show()
+
+# Paso 4: correlaciones
+sns.heatmap(df[["edad", "salario", "experiencia", "desempeno"]].corr(),
+            annot=True, fmt=".2f")
+plt.show()</code></pre>
+<p>El orden importa: primero el par de todos contra todos (para la intuición general), luego las distribuciones de las columnas sospechosas, los atípicos por grupo y por último las correlaciones (que ya mirás con sospecha formada).</p>
+
+<h3>Qué debe responder cada gráfico del EDA</h3>
+<p>No es cuestión de dibujar muchos gráficos: cada uno debe responder una pregunta de la lista del principio. Esta tabla mapea la pregunta a la figura correcta:</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Gráfico</th><th>Qué mirar</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Cómo se reparte este valor?</td><td>Histograma / kde</td><td>Número de picos, colas, forma general</td></tr>
+<tr><td>¿Hay atípicos?</td><td>Boxplot</td><td>Puntos fuera de los bigotes</td></tr>
+<tr><td>¿Se relacionan dos variables?</td><td>Scatter</td><td>Dirección, dispersión, grupos</td></tr>
+<tr><td>¿Qué pares correlacionan?</td><td>Heatmap de <code>corr()</code></td><td>Celdas rojas y azules fuertes</td></tr>
+<tr><td>¿Difiere entre grupos?</td><td>Boxplot / violin por categoría</td><td>Mediana y dispersión por grupo</td></tr>
+</tbody>
+</table>
+<p>Si un gráfico no te responde ninguna de estas preguntas, probablemente no hace falta. Cada figura del EDA debería poder nombrar su pregunta en una frase.</p>
+
+<h2>Seaborn + pandas: el combo del trabajo real</h2>
+<p>Seaborn vive de los DataFrames, y pandas te da las operaciones previas para preparar lo que querés graficar. Un patrón típico: agrupar con pandas y luego dibujar:</p>
+<pre><code>resumen = df.groupby("area")["salario"].mean().sort_values(ascending=False)
+print(resumen)
+
+sns.barplot(data=df, x="area", y="salario", estimator="mean")
+plt.xticks(rotation=45)
+plt.show()</code></pre>
+<p>Otra combinación poderosa: filtrar con pandas antes de graficar, para quitar ruido que distorsiona la escala:</p>
+<pre><code>sin_atipicos = df[df["salario"] &lt; df["salario"].quantile(0.99)]
+
+sns.histplot(data=sin_atipicos, x="salario", kde=True)
+plt.show()</code></pre>
+<p>Fijate que el filtro usa <code>&lt;</code>, que en HTML se escribe <code>&amp;lt;</code> dentro del código. Pandas filtra filas, Seaborn grafica el resultado: cada herramienta hace lo que sabe.</p>
+
+<h3>Antes de graficar: df.info() y df.isna()</h3>
+<p>El EDA visual se apoya en dos comandos que no son gráficos pero los anteceden: <code>df.info()</code> muestra los tipos de cada columna y cuántos valores no nulos tiene, y <code>df.isna().sum()</code> cuenta los faltantes. Si una columna numérica figura como <code>object</code> (fechas como texto, montos con símbolos), los gráficos van a fallar o mentir. Corregir tipos y faltantes antes de graficar es parte del mismo trabajo.</p>
+
+<h2>Ejes compartidos y facetas</h2>
+<p>Cuando comparás grupos, los ejes compartidos son cruciales: si cada faceta ajusta su propia escala, no podés comparar alturas. <code>sns.displot</code> con <code>col=</code> y <code>sharex=False</code> te deja decidirlo:</p>
+<pre><code>sns.displot(data=df, x="salario", col="area", kind="kde",
+            sharex=False, col_wrap=2, facet_kws={"height": 3})
+plt.show()</code></pre>
+<p><code>col_wrap=2</code> parte las facetas en dos columnas; <code>sharex=False</code> deja que cada faceta tenga su propia escala horizontal. La regla: ejes compartidos cuando querés comparar formas, escalas libres cuando querés ver el detalle de cada grupo.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cada gráfico del EDA debe terminar en una nota, aunque sea una línea: "salario es sesgado a la derecha, recortar el percentil 99", "experiencia y desempeño no se relacionan", "RRHH tiene atípicos altos". Esas notas son el entregable real del EDA; los gráficos son el medio.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: generar decenas de gráficos en un loop y no mirar ninguno. Un EDA de 40 figuras sin una sola nota no sirve: nadie lo va a leer y vos no recordás qué significaba cada una. La corrección: gráfico, lectura, nota. Dibujá uno, anotá el hallazgo en una celda de texto y recién después seguí. Si el gráfico no te dice nada nuevo, no lo conserves.
+</div>
+
+<h2>Lectura de cada gráfico: qué mirar</h2>
+<p>Un EDA no es dibujar gráficos y seguir: es leerlos con intención. Checklist rápida por tipo de figura:</p>
+<ul>
+<li><strong>Histograma</strong>: ¿un pico (unimodal) o dos (bimodal)? ¿una cola larga? Si hay dos picos, quizás conviven dos grupos distintos en tus datos.</li>
+<li><strong>Boxplot</strong>: ¿dónde está la mediana (línea central) respecto a la caja? ¿Hay puntos sueltos fuera de los bigotes? Esos son atípicos a investigar.</li>
+<li><strong>Scatter</strong>: ¿la nube sube, baja, o no tiene dirección? ¿Se separa en grupos con el hue? Un scatter con forma de U te dice que la relación no es lineal.</li>
+<li><strong>Heatmap</strong>: ¿qué pares están muy correlacionados? Los pares redundantes y los candidatos para predecir salen de este vistazo.</li>
+</ul>
+<p>La clave es la palabra "sospecha": el gráfico no prueba nada, pero marca el camino de qué investigar con números después.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un EDA visual completo y ordenado sobre un DataFrame de compras:</p>
+<pre><code>import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(5)
+compras = pd.DataFrame({
+    "importe": rng.lognormal(4.1, 0.5, 500),
+    "antiguedad": rng.integers(0, 60, 500),
+    "reclamos": rng.poisson(1.2, 500),
+    "canal": rng.choice(["Web", "App", "Telefono"], 500)
+})
+
+sns.set_theme(style="whitegrid", palette="Set2")
+
+sns.histplot(data=compras, x="importe", kde=True)
+plt.show()
+
+sns.boxplot(data=compras, x="canal", y="importe")
+plt.show()
+
+sns.scatterplot(data=compras, x="antiguedad", y="importe", hue="canal")
+plt.show()
+
+sns.heatmap(compras[["importe", "antiguedad", "reclamos"]].corr(),
+            annot=True, fmt=".2f")
+plt.show()</code></pre>
+<p>Con estas cuatro figuras ya sabés: la distribución del importe, si el canal cambia el gasto, la relación antigüedad-importe y si los reclamos se correlacionan con algo. Eso es un EDA visual completo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al arrancar un proyecto</strong>: el EDA visual va en un notebook que se comparte con el equipo. Todos ven los mismos gráficos y discuten sobre los mismos hallazgos.</li>
+<li><strong>Con datos sucios</strong>: el EDA revela valores faltantes, tipos mal cargados (fechas como texto) y atípicos imposibles. Se documentan y se corrigen antes de modelar.</li>
+<li><strong>Con una hipótesis de negocio</strong>: "los clientes nuevos reclaman más" se prueba mirando scatter y boxplots por grupo. El EDA confirma o tumba la hipótesis con evidencia visual.</li>
+<li><strong>En el entregable final</strong>: los mejores gráficos del EDA pasan al informe ejecutivo, pero con títulos que cuenten la conclusión, no el procedimiento.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cargá <code>sns.load_dataset("penguins")</code> y revisá sus columnas con <code>df.info()</code>.</li>
+<li>Dibujá un <code>pairplot</code> con <code>hue="species"</code>.</li>
+<li>Dibujá un <code>histplot</code> de <code>body_mass_g</code> por especie.</li>
+<li>Dibujá un <code>boxplot</code> de <code>flipper_length_mm</code> por especie.</li>
+<li>Escribí tres líneas: un hallazgo de cada figura, para practicar convertir gráficos en notas.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya tenés la rutina mental del EDA: gráfico, lectura, nota. Repetila en todo dato que te cruce.</p>
+<p class="lesson-end">Hasta acá los gráficos te mostraron qué hay en los datos. El siguiente paso es presentarlos: storytelling con Plotly.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

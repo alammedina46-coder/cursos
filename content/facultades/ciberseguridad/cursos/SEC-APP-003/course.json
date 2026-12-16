@@ -1,0 +1,183 @@
+{
+  "id": "SEC-APP-003",
+  "slug": "sec-app-003",
+  "titulo": "Seguridad de APIs",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Seguridad de APIs REST y GraphQL, autenticación y autorización de APIs, rate limiting, validación de entrada, protección contra inyección, cifrado de tráfico (TLS), documentación segura de APIs.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de seguridad de apis"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de seguridad de apis en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-APP.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Seguridad de APIs REST y GraphQL",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Vulnerabilidades de API",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Autenticación y autorización de APIs",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "API keys y JWT",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "OAuth2 para APIs",
+          "archivo": "L004.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L005.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Rate limiting",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Límite de solicitudes",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L007.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Validación de entrada",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sanitización de datos",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Esquemas de validación",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L010.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Protección contra inyección",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "SQL injection en APIs",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L012.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Cifrado de tráfico (TLS)",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "HTTPS para APIs",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 6",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Documentación segura de APIs",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "OpenAPI sin exponer datos",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: API segura con autenticación y rate limiting",
+          "archivo": "L016.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-APP-003/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-APP-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 16,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

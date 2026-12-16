@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive design y mobile-first - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>Responsive design y mobile-first</h1>
+  <p class="lead">La mayoría de las personas navegan desde el móvil. Un sitio responsive se adapta a cualquier ancho de pantalla, y el enfoque mobile-first construye primero la versión móvil para crecer desde ahí.</p>
+
+  <blockquote>Responsive no es "hacer que encaje en el móvil": es un diseño que reacciona al espacio disponible. Empiezas por el ancho más pequeño (el móvil), y cada vez que el espacio sobra, añades complejidad. Eso es mobile-first: crecer en lugar de encoger.</blockquote>
+
+  <h2>El meta viewport</h2>
+  <p>Sin esta etiqueta el móvil renderiza la página como si fuera de escritorio y la encoge. Con ella, el ancho del dispositivo se respeta:</p>
+  <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+  <h3>Por qué sin viewport todo se ve diminuto</h3>
+  <p>Por defecto el navegador móvil asume que la página fue hecha para una pantalla de escritorio (unos 980px) y la encoge para que quepa. El resultado es texto pequeño que la persona debe hacer zoom para leer. El meta viewport le dice al móvil: usa mi ancho real (width=device-width) y empieza sin zoom (initial-scale=1). Sin esta línea, no hay responsive que funcione.</p>
+
+  <h2>Anchos fluidos</h2>
+  <p>En vez de fijar anchos en píxeles, usa porcentajes y <code>max-width</code> para que el contenido respire en cualquier pantalla:</p>
+  <pre><code>.contenedor {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+main {
+  width: 100%;
+}</code></pre>
+
+  <h3>La diferencia entre width y max-width</h3>
+  <p><code>width: 100%</code> hace que el elemento ocupe todo el ancho disponible. <code>max-width: 1100px</code> pone un tope: cuando la pantalla supera ese tamaño, el elemento deja de crecer y se centra con <code>margin: 0 auto</code>. Así el contenido se adapta en móviles (ocupa el 100%) y se mantiene legible en monitores gigantes. Es el patrón de contenedor que usarás en casi todos los proyectos.</p>
+
+  <h2>Imágenes responsive</h2>
+  <p>Haz que las imágenes nunca desborden su contenedor:</p>
+  <pre><code>img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}</code></pre>
+
+  <h3>Por qué height: auto es imprescindible</h3>
+  <p>Si solo pones <code>max-width: 100%</code> y la imagen tiene un alto fijo en el HTML, al encoger el ancho la imagen se aplasta. Con <code>height: auto</code> el alto se recalcula para mantener la proporción. El <code>display: block</code> evita el pequeño espacio fantasma que dejan las imágenes al ser elementos inline. Tres líneas que arreglan el 90% de los problemas de imagen.</p>
+
+  <h2>Media queries con min-width</h2>
+  <p>Una media query aplica estilos solo cuando se cumple la condición. Con <code>min-width</code> escribimos estilos que se activan a partir de un ancho, siguiendo la lógica mobile-first:</p>
+  <pre><code>/* Móvil: una columna, por defecto */
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* A partir de 768px: dos columnas */
+@media (min-width: 768px) {
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* A partir de 1024px: tres columnas */
+@media (min-width: 1024px) {
+  .tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+
+  <h3>Cómo se lee una media query con min-width</h3>
+  <p>"Si el ancho es mayor o igual a X, aplica esto". Con min-width la base (sin media query) es la versión móvil, y cada consulta añade más columnas o más espacio. Es como empezar con una casa pequeña e ir añadiendo habitaciones cuando hay terreno. El navegador aplica todas las consultas que se cumplen a la vez, así que las reglas se suman en cascada.</p>
+
+  <h2>Breakpoints típicos</h2>
+  <ul>
+    <li><strong>480px:</strong> teléfonos grandes en vertical.</li>
+    <li><strong>768px:</strong> tablets.</li>
+    <li><strong>1024px:</strong> laptops y pantallas medianas.</li>
+    <li><strong>1280px+:</strong> pantallas de escritorio grandes.</li>
+  </ul>
+  <p>No los memorices como regla absoluta: adáptalos al contenido de tu diseño.</p>
+
+  <h3>Referencia rápida de breakpoints y usos</h3>
+  <table>
+    <thead>
+      <tr><th>Breakpoint</th><th>Dispositivo típico</th><th>Cambio de layout habitual</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>360 - 480px</td><td>Teléfonos en vertical</td><td>Una columna, menú hamburguesa</td></tr>
+      <tr><td>600 - 768px</td><td>Teléfonos grandes y tablets en vertical</td><td>Dos columnas en galerías</td></tr>
+      <tr><td>768 - 1024px</td><td>Tablets en horizontal</td><td>Sidebar visible, dos o tres columnas</td></tr>
+      <tr><td>1024 - 1280px</td><td>Laptops</td><td>Layout completo de escritorio</td></tr>
+      <tr><td>1280px+</td><td>Monitores grandes</td><td>Contenido con max-width centrado</td></tr>
+    </tbody>
+  </table>
+  <p>Estos números son puntos de partida. Lo correcto es ajustarlos a dónde tu diseño realmente se rompe, no al revés.</p>
+
+  <h2>Unidades rem para tipografía</h2>
+  <p>Usar <code>rem</code> en los textos permite ajustar todo el tamaño desde la raíz y respeta los ajustes de tamaño de la persona usuaria:</p>
+  <pre><code>html {
+  font-size: 16px;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+/* En pantallas grandes subimos la base */
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}</code></pre>
+
+  <h3>Por qué rem respeta a la persona usuaria</h3>
+  <p><code>rem</code> se calcula a partir del tamaño de letra raíz (html). Si la persona usuaria agranda la letra en su navegador, la raíz sube y todo lo que está en rem sube con ella: textos, espacios, alturas. Con px fijo, la interfaz se queda diminuta. Además, al subir la base en pantallas grandes con una sola media query, toda la tipografía escala de golpe. Un truco con mucho rendimiento por una línea de código.</p>
+
+  <h3>Ejemplo completo: página mobile-first de punta a punta</h3>
+  <p>Junta viewport, contenedor fluido, imágenes responsive, tipografía en rem y media queries en una sola página de tarjetas:</p>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body { font-family: sans-serif; margin: 0; }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .titulo { font-size: 2rem; }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .tarjeta {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .tarjeta img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    @media (min-width: 600px) {
+      .tarjetas { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .tarjetas { grid-template-columns: repeat(3, 1fr); }
+      html { font-size: 18px; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="contenedor"&gt;
+    &lt;h1 class="titulo"&gt;Productos destacados&lt;/h1&gt;
+    &lt;div class="tarjetas"&gt;
+      &lt;article class="tarjeta"&gt;
+        &lt;img src="imagen-1.jpg" alt="Producto uno"&gt;
+        &lt;h2&gt;Producto uno&lt;/h2&gt;
+      &lt;/article&gt;
+      &lt;article class="tarjeta"&gt;
+        &lt;img src="imagen-2.jpg" alt="Producto dos"&gt;
+        &lt;h2&gt;Producto dos&lt;/h2&gt;
+      &lt;/article&gt;
+      &lt;article class="tarjeta"&gt;
+        &lt;img src="imagen-3.jpg" alt="Producto tres"&gt;
+        &lt;h2&gt;Producto tres&lt;/h2&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p>En el móvil se ve una columna con texto grande y legible; al crecer la pantalla pasan a dos y luego a tres columnas, y el contenedor deja de crecer a 1100px. Sin tocar el HTML, la misma página se adapta de un teléfono de 360px a un monitor de 1440px.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo, mobile-first no es una preferencia: el tráfico móvil suele ser la mayoría, y los equipos de producto deciden las versiones empezando por la pantalla más pequeña. Además de las media queries, se usan otras herramientas: contenedores fluidos con max-width, imágenes con <code>srcset</code> para servir la resolución correcta según la pantalla, y en frameworks como Tailwind las variantes <code>sm:</code>, <code>md:</code>, <code>lg:</code> son exactamente los breakpoints de min-width de esta lección. Cuando llega un bug de diseño en un móvil concreto, se reproduce con el modo dispositivo de DevTools antes de tocar nada.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: escribir primero el layout de escritorio y luego intentar encogerlo con media queries de <code>max-width</code>, "reduciendo" el diseño pieza a pieza. Al final tienes decenas de reglas que se pisan entre sí y bugs que solo aparecen en anchos intermedios. Corrección: escribe la versión móvil primero (sin media queries), y ve añadiendo complejidad con <code>min-width</code> solo cuando el espacio lo permite.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Escribe primero el CSS del móvil y luego añade media queries con <code>min-width</code>. Así el código base es más simple y solo añades complejidad cuando hay espacio.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Si usas <code>max-width</code> en las media queries como patrón principal, estás escribiendo para escritorio primero. Mezclar ambos enfoques crea estilos difíciles de seguir.</div>
+
+  <h2>Probar con DevTools</h2>
+  <p>Abre DevTools y usa el icono del dispositivo (o la combinación Ctrl+Shift+M). Ahí puedes:</p>
+  <ul>
+    <li>Cambiar entre tamaños de pantalla predefinidos.</li>
+    <li>Arrastrar la pantalla para probar anchos intermedios.</li>
+    <li>Simular dispositivos táctiles y conexiones lentas.</li>
+  </ul>
+
+  <h3>Por qué no basta con un teléfono físico</h3>
+  <p>Los dispositivos reales son útiles, pero el modo dispositivo te deja probar cientos de anchos en segundos, incluidos los intermedios que son los que más bugs esconden. Arrastrar la pantalla poco a poco muestra exactamente en qué píxel se rompe el diseño, y ahí es donde colocas tu breakpoint. Prueba siempre el rango completo, no solo los presets de iPhone y Pixel.</p>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una página con una galería de tres tarjetas.</li>
+    <li>Escribe primero el CSS móvil: una columna.</li>
+    <li>Añade una media query con <code>min-width: 768px</code> para dos columnas.</li>
+    <li>Añade otra con <code>min-width: 1024px</code> para tres columnas.</li>
+    <li>Añade un contenedor con <code>max-width: 1100px</code> y centrado.</li>
+    <li>Prueba el resultado con el modo dispositivo de DevTools arrastrando el ancho poco a poco.</li>
+  </ol>
+  <p>Tu página ya se adapta a cualquier pantalla. Terminamos el primer módulo: en el siguiente dominarás JavaScript moderno.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

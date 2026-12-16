@@ -1,0 +1,38 @@
+{
+  "id": "PHY-001",
+  "slug": "phy-001",
+  "titulo": "Física desde cero",
+  "facultad": "PHY",
+  "departamento": "PHY-GEN",
+  "descripcion": "Mecánica, movimiento, fuerzas, energía, trabajo, potencia, termodinámica básica y ondas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de física desde cero"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de física desde cero en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PHY-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/fisica-e-ingenieria/cursos/PHY-001/config.js",
+  "rutaIndex": "content/facultades/fisica-e-ingenieria/cursos/PHY-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#1e40af"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "DAT-DS-001",
+  "slug": "ciencia-datos",
+  "titulo": "Curso Completo de Ciencia de Datos",
+  "facultad": "DAT",
+  "departamento": "DAT-GEN",
+  "descripcion": "Toda la ciencia de datos: herramientas, fundamentos de Python, NumPy, pandas, visualización, estadística, SQL, machine learning con scikit-learn, producción de modelos y proyectos de portafolio con datos reales.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de curso completo de ciencia de datos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de curso completo de ciencia de datos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DAT-DS.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/config.js",
+  "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 10,
+  "leccionesTotales": 56,
+  "proyectos": 7,
+  "color": "#f59e0b"
+}

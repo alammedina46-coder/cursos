@@ -1,0 +1,37 @@
+{
+  "id": "BIO-003",
+  "slug": "bio-003",
+  "titulo": "Biología molecular",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Replicación del ADN, transcripción, traducción, regulación génica, técnicas de biología molecular (PCR, electroforesis), clonación básica, edición génica (CRISPR intro).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de biología molecular"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de biología molecular en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-003.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-003/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#059669"
+}

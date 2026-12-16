@@ -1,0 +1,38 @@
+{
+  "id": "BIO-005",
+  "slug": "bio-005",
+  "titulo": "Ecología",
+  "facultad": "BIO",
+  "departamento": "BIO-GEN",
+  "descripcion": "Ecosistemas, comunidades, poblaciones, interacciones ecológicas, ciclos biogeoquímicos, sucesión ecológica, biodiversidad, conservación.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ecología"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ecología en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BIO-005.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-005/config.js",
+  "rutaIndex": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-005/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 15,
+  "proyectos": 1,
+  "color": "#059669"
+}

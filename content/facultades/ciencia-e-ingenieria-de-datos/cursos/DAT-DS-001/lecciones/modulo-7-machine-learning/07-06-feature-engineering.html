@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feature engineering y preprocessing - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 7 · Machine Learning</span>
+</header>
+<main class="lesson-content">
+<h1>Feature engineering y preprocessing</h1>
+<p class="lead">El modelo no inventa magia: trabaja con lo que le das. Dos modelos idénticos sobre datasets preparados de forma distinta dan resultados totalmente distintos. Esta lección es sobre esa preparación: escalar, codificar, transformar y encadenar todo en un pipeline limpio y reproducible.</p>
+
+<blockquote>
+La diferencia entre un modelo mediocre y uno bueno rara vez está en el algoritmo: está en las features. Los datos llegan sucios, con unidades distintas y columnas categóricas; el preprocessing es el trabajo invisible que hace que el modelo pueda ver el patrón.
+</blockquote>
+
+<h2>Por qué importan las features</h2>
+<p>Las features son lo único que el modelo observa. Si la información está escondida (por ejemplo, el "mes" dentro de una fecha completa) o mal presentada (categorías como texto que el modelo no entiende), el modelo nunca la va a usar bien. Feature engineering es crear, transformar y elegir columnas que hagan visible el patrón. A veces una sola feature bien creada vale más que cambiar de modelo.</p>
+<table>
+<thead>
+<tr><th>Problema</th><th>Qué hace el preprocessing</th></tr>
+</thead>
+<tbody>
+<tr><td>Escalas muy distintas</td><td>Estandarizar o normalizar</td></tr>
+<tr><td>Columnas categóricas</td><td>Codificar en números</td></tr>
+<tr><td>Distribuciones muy asimétricas</td><td>Transformación logarítmica</td></tr>
+<tr><td>Columnas que no aportan</td><td>Selección de features</td></tr>
+</tbody>
+</table>
+
+<h3>El ciclo fit/transform de scikit-learn</h3>
+<p>Toda transformación de scikit-learn sigue el mismo ritual: <code>fit</code> aprende los parámetros de los datos de entrenamiento (la media y la desviación de un escalador, el vocabulario de un codificador) y <code>transform</code> los aplica a cualquier dato. La asimetría es deliberada: los parámetros se aprenden <em>una sola vez</em> con train y se reutilizan para test y producción. Cuando veas que algo se repite en todas las lecciones, es esto: <code>fit</code> con train, <code>transform</code> con el resto.</p>
+
+<h2>StandardScaler y MinMaxScaler</h2>
+<p>Muchos modelos calculan distancias o penalizan coeficientes, y si una columna va de 0 a 1 y otra de 0 a 1000, la segunda domina todo. <strong>StandardScaler</strong> resta la media y divide por la desviación estándar: deja cada columna con media 0 y desviación 1. <strong>MinMaxScaler</strong> reescala entre 0 y 1. La regla: StandardScaler es el default; MinMaxScaler para modelos que asumen rangos fijos.</p>
+<pre><code>from sklearn.preprocessing import StandardScaler
+import numpy as np
+
+datos = np.array([[1, 200], [2, 800], [3, 500]])
+escalador = StandardScaler()
+print(escalador.fit_transform(datos))</code></pre>
+<p>Fijate el patrón: primero <code>fit</code> (el escalador aprende media y desviación de los datos de entrenamiento) y después <code>transform</code> (aplica esa transformación). Ese mismo patrón <code>fit/transform</code> es el idioma de todo scikit-learn.</p>
+
+<h3>Qué modelo necesita escalado y cuál no</h3>
+<p>El escalado no es universal. Los modelos basados en distancia (KNN, PCA, SVM, regresión con regularización) <em>exigen</em> escalar: si no, la columna con la escala mayor se come el resultado. Los árboles y sus ensambles (Random Forest, Gradient Boosting) no necesitan escalar: cada división mira una feature a la vez, y una columna en miles de unidades no cambia dónde corta la pregunta. Saber esto evita escalar de más (tiempo perdido, sin beneficio) o de menos (modelo ciego).</p>
+<table>
+<thead>
+<tr><th>Familia de modelo</th><th>¿Escala?</th><th>Motivo</th></tr>
+</thead>
+<tbody>
+<tr><td>KNN, PCA, logística regularizada</td><td>Sí, obligatorio</td><td>Usan distancias o penalizan coeficientes</td></tr>
+<tr><td>Árboles y ensambles</td><td>No hace falta</td><td>Dividen por feature, escala invariante</td></tr>
+<tr><td>Redes neuronales</td><td>Sí, muy recomendado</td><td>La optimización converge mucho más rápido</td></tr>
+</tbody>
+</table>
+
+<h2>OneHotEncoder para categóricas</h2>
+<p>Una columna "ciudad" con valores "Buenos Aires", "Córdoba", "Rosario" no es un número: al modelo no le sirve como texto, y tampoco como 0/1/2 (ahí los números implicarían un orden que no existe). El <strong>OneHotEncoder</strong> crea una columna binaria por categoría: 1 si es esa ciudad, 0 si no. Es el estándar para categóricas nominales.</p>
+<pre><code>from sklearn.preprocessing import OneHotEncoder
+
+ciudades = [["Buenos Aires"], ["Córdoba"], ["Rosario"], ["Buenos Aires"]]
+codificador = OneHotEncoder(sparse_output=False)
+print(codificador.fit_transform(ciudades))
+# Cada categoría es una columna: [1,0,0] es Buenos Aires</code></pre>
+<p>El costo del OneHotEncoder es la expansión: 50 ciudades se vuelven 50 columnas. Para categóricas con muchísimos valores se usan alternativas (embeddings, o agrupar categorías raras en "otro"), pero para el caso típico esto es lo correcto.</p>
+
+<h3>Codificar sin inventar orden: la trampa del 0,1,2</h3>
+<p>El error clásico es convertir "Buenos Aires, Córdoba, Rosario" en 0, 1, 2 con un simple mapa. Eso le dice al modelo que Córdoba es "más" que Buenos Aires y que la distancia entre Buenos Aires y Rosario es el doble que entre Buenos Aires y Córdoba: un orden y una distancia que no existen. Por eso se usa OneHotEncoder: cada categoría es una dimensión propia, sin jerarquías inventadas. La regla: categórica nominal = one-hot; categórica con orden real (chico, mediano, grande) = label encoder ordenado.</p>
+
+<h2>Transformaciones: la escala logarítmica</h2>
+<p>Las variables como precios, ingresos o salarios son casi siempre asimétricas: pocos valores muy altos estiran la escala. Aplicar <code>log</code> comprime esa cola larga y el modelo ve una distribución más pareja. Es barato, rápido y suele mejorar la regresión lineal notablemente.</p>
+<pre><code>import numpy as np
+
+precios = np.array([100, 200, 500, 1200, 45000])
+print(np.log1p(precios))</code></pre>
+<p><code>log1p</code> es el logaritmo de (valor + 1), que evita problemas con el 0. Para volver a la escala original se usa <code>np.expm1</code>. Es la transformación más común y la primera que probás cuando una variable está muy asimétrica.</p>
+
+<h3>Cuándo conviene y cuándo no</h3>
+<p>La escala logarítmica conviene cuando la variable es estrictamente positiva y de cola larga (ingresos, tiempos de respuesta, montos) y cuando el modelo es lineal. En árboles no cambia casi nada, porque una transformación monótona no altera dónde cortan las divisiones. Y ojo con el cero: si la variable puede ser 0, se usa <code>log1p</code> y se avisa al lector que es <code>log(valor+1)</code>; el +1 es solo un truco técnico para no romper con log(0).</p>
+
+<h2>Selección de features</h2>
+<p>Menos columnas suele ser mejor: menos ruido, modelos más simples, menos sobreajuste y menos cómputo. Tres herramientas simples: <code>SelectKBest</code> (selecciona las k columnas que mejor se asocian con el target), las <code>feature_importances_</code> de los árboles, y la estadística clásica (correlación, valores perdidos).</p>
+<pre><code>from sklearn.feature_selection import SelectKBest, f_regression
+from sklearn.datasets import load_diabetes
+
+diabetes = load_diabetes()
+selector = SelectKBest(score_func=f_regression, k=5)
+X_reducido = selector.fit_transform(diabetes.data, diabetes.target)
+print("Forma original:", diabetes.data.shape)
+print("Forma reducida:", X_reducido.shape)</code></pre>
+
+<h2>Pipeline: encadenar preprocesamiento y modelo</h2>
+<p>El problema del preprocessing suelto: cada transformación se aprende en train, y si te olvidás de aplicarla a test, todo se rompe o se filtra información. El <strong>Pipeline</strong> encadena pasos en un solo objeto: lo entrenás una vez y el <code>fit</code> de train se propaga a todos los pasos, y el <code>transform</code> de test también. Es la forma profesional de hacerlo, y la validación cruzada funciona directo sobre el pipeline.</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+
+transformer = ColumnTransformer([
+    ("num", StandardScaler(), ["edad", "monto"]),
+    ("cat", OneHotEncoder(), ["ciudad"]),
+])
+
+pipeline = Pipeline([
+    ("preprocesar", transformer),
+    ("modelo", LogisticRegression(max_iter=500)),
+])</code></pre>
+<p>El <code>ColumnTransformer</code> aplica transformaciones distintas por grupos de columnas: numéricas a un escalador, categóricas al codificador, y las junta en una sola matriz. Todo queda en un objeto que se usa con <code>fit</code>, <code>predict</code> y <code>cross_val_score</code> sin pensar en orden de pasos.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La fuga de datos es el pecado capital del preprocessing: calcular el escalador o el codificador con datos de test, aunque sea sin querer, le muestra a tu modelo información del test. La solución es exactamente el Pipeline: <code>fit</code> solo con train, y que el transform de test reutilice lo aprendido.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: escalar o codificar sobre el dataset completo <em>antes</em> de separar en train/test. El escalador "vio" la media y la desviación del test, así que la evaluación ya no es sobre datos no vistos: la nota queda inflada y en producción el modelo rinde peor. La corrección: dividir primero en train/test y después preprocesar con <code>fit</code> solo sobre train (o usar un Pipeline), de modo que todo lo que aprenda el preprocesamiento venga exclusivamente del train.
+</div>
+
+<h2>GridSearchCV básico</h2>
+<p>Para encontrar los mejores hiperparámetros (¿alpha de Ridge 1 o 10? ¿max_depth 3 o 5?), <code>GridSearchCV</code> prueba la grilla completa de combinaciones con validación cruzada y te devuelve el mejor set. Le pasás el pipeline completo y busca en el espacio correcto.</p>
+<pre><code>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+parametros = {
+    "max_depth": [3, 5, 10],
+    "n_estimators": [50, 100],
+}
+busqueda = GridSearchCV(
+    RandomForestClassifier(random_state=42), parametros, cv=3, scoring="accuracy"
+)
+busqueda.fit(diabetes.data[:100], diabetes.target[:100])
+print("Mejores parámetros:", busqueda.best_params_)</code></pre>
+<p>La grilla crece exponencialmente: 3 valores de profundidad por 2 de árboles son 6 entrenamientos, cada uno con 3 folds. Con más parámetros y valores, el tiempo explota; por eso se empieza con grillas chicas y se refina alrededor de la zona buena.</p>
+
+<h3>Grillas chicas primero</h3>
+<p>El costo de GridSearchCV se multiplica: cantidad de combinaciones por cantidad de folds por costo de cada entrenamiento. Con 5 parámetros de 4 valores cada uno y cv=5, son 4⁵·5 = 5120 entrenamientos: en datasets grandes, horas de cómputo. La estrategia profesional es en dos pasos: primero una grilla amplia y burda para ubicar la zona buena, y después una grilla fina alrededor del mejor punto. Nunca se lanza la grilla gigante a ciegas.</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un pipeline completo de extremo a extremo: preprocesar numéricas y categóricas, entrenar y medir con validación cruzada, sin fuga de datos.</p>
+<pre><code>import numpy as np
+import pandas as pd
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score
+
+df = pd.DataFrame({
+    "edad": np.random.randint(18, 70, 200),
+    "monto": np.random.uniform(10, 5000, 200),
+    "ciudad": np.random.choice(["BA", "Cba", "Ros"], 200),
+    "compra": np.random.randint(0, 2, 200),
+})
+
+transformer = ColumnTransformer([
+    ("num", StandardScaler(), ["edad", "monto"]),
+    ("cat", OneHotEncoder(), ["ciudad"]),
+])
+pipeline = Pipeline([
+    ("preprocesar", transformer),
+    ("modelo", RandomForestClassifier(n_estimators=100, random_state=42)),
+])
+puntajes = cross_val_score(pipeline, df.drop(columns=["compra"]), df["compra"], cv=5)
+print("Exactitud promedio:", puntajes.mean())</code></pre>
+<p>La validación cruzada corre sobre el pipeline completo: en cada fold, el escalador se aprende con el train de ese fold y se aplica al test de ese fold. Ninguna gota de información del test toca el entrenamiento, y el código entero cabe en diez líneas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Todo dentro del pipeline</strong>: el código de producción no tiene transformaciones sueltas; cada paso de preprocessing es una etapa del pipeline, y el modelo se sirve como ese pipeline completo.</li>
+<li><strong>Preprocesar solo con train</strong>: el equipo entrena el pipeline con los datos históricos y al llegar datos nuevos solo llama a <code>transform</code>, reutilizando lo aprendido. Nunca se recalcula con datos nuevos.</li>
+<li><strong>Features del negocio primero</strong>: antes de buscar el modelo perfecto, se charla con el negocio qué columnas podrían predecir mejor. Una feature sugerida por un vendedor ("días desde la última compra") suele valer más que cualquier tuning.</li>
+<li><strong>Grillas chicas y enfocadas</strong>: el tuning se hace por etapas sobre la zona prometedora, no con grillas gigantes a ciegas que queman cómputo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un DataFrame con una columna numérica <code>ingreso</code> de escala muy distinta a <code>edad</code>.</li>
+<li>Escalá ambas con <code>StandardScaler</code> y verificá con <code>np.mean</code> y <code>np.std</code> que ahora tienen media 0 y desviación 1.</li>
+<li>Codificá una columna categórica de 3 ciudades con <code>OneHotEncoder</code> y mostrá cuántas columnas quedan.</li>
+<li>Armá un <code>ColumnTransformer</code> + <code>Pipeline</code> con un Random Forest y evaluá con <code>cross_val_score</code>.</li>
+<li>Probá <code>SelectKBest</code> con <code>k=3</code> sobre <code>load_diabetes</code> y compará el R2 de un modelo con todas las features y con solo 3.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya preparás datos como en producción: pipelines sin fuga, escalado correcto y features seleccionadas.</p>
+<p class="lesson-end">Siguiente lección: el módulo 8 empieza con aprendizaje no supervisado y PCA.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

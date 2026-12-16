@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipelines de limpieza reutilizables - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 3 · pandas</span>
+</header>
+<main class="lesson-content">
+<h1>Pipelines de limpieza reutilizables</h1>
+<p class="lead">Hasta acá viste cómo limpiar y transformar datos. Pero en un trabajo real la limpieza no se hace una sola vez: el sistema de ventas te manda un archivo nuevo cada día, y cada día hay que repetir los mismos pasos. La solución es escribir un pipeline: una cadena de funciones que se pueda volver a correr siempre. Cierra el módulo de pandas (instalado con <code>pip install pandas</code>).</p>
+
+<blockquote>
+Un pipeline es código que convierte datos crudos en datos listos para analizar, paso a paso, de forma reproducible. Si mañana llega un archivo nuevo, corrés el mismo script y tenés el mismo resultado: sin copiar y pegar, sin pasos a mano, sin sorpresas.
+</blockquote>
+
+<h2>El problema de la limpieza "a mano"</h2>
+<p>Cuando recién arrancás, la limpieza tiende a ser una mezcla de comandos sueltos en un cuaderno. Eso funciona una vez, pero fracasa a la tercera vez que llegan datos nuevos:</p>
+<pre><code># lo que se ve a menudo en un cuaderno (funciona, pero es frágil)
+df = pd.read_csv("datos/clientes.csv")
+df["nombre"] = df["nombre"].str.strip().str.title()
+df["ciudad"] = df["ciudad"].str.strip().str.lower()
+df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+df = df.dropna(subset=["email"])
+df = df.drop_duplicates(subset=["email"])</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Este estilo tiene tres problemas: no se puede reutilizar (hay que copiar las líneas a cada archivo), no documenta qué se hizo y por qué, y es difícil de revisar por otra persona. El objetivo de esta lección es convertir esas líneas en funciones y en una cadena ordenada.
+</div>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: usar <code>inplace=True</code> o reasignar <code>df</code> sobre los datos crudos dentro del pipeline. El primer problema: mutás el archivo en memoria y, si algo falla a mitad de camino, no tenés manera de volver atrás sin releer. El segundo, más sutil: el pipeline deja de ser repetible, porque la segunda corrida ya encuentra los datos "limpiados" por la primera y hace cosas raras. La corrección es la regla de oro de esta lección: cada paso trabaja sobre una copia (<code>df.copy()</code>) y devuelve un DataFrame nuevo; el crudo nunca se toca.
+</div>
+
+<h2>Funciones de limpieza reutilizables</h2>
+<p>El primer paso es envolver cada paso de limpieza en una función con nombre y docstring. Cada función recibe un DataFrame y devuelve otro DataFrame limpio. Lo importante es el contrato: entra un DataFrame, sale un DataFrame:</p>
+<pre><code>import pandas as pd
+
+def normalizar_texto(df):
+    """Normaliza nombres y ciudades: espacios y mayúsculas."""
+    df = df.copy()
+    df["nombre"] = df["nombre"].str.strip().str.title()
+    df["ciudad"] = df["ciudad"].str.strip().str.lower()
+    return df
+
+def corregir_tipos(df):
+    """Convierte columnas numéricas que llegaron como texto."""
+    df = df.copy()
+    df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+    df["edad"] = pd.to_numeric(df["edad"], errors="coerce")
+    return df
+
+def quitar_duplicados(df):
+    """Elimina filas duplicadas por email, conservando la primera."""
+    df = df.copy()
+    return df.drop_duplicates(subset=["email"])</code></pre>
+<table>
+<thead>
+<tr><th>Función</th><th>Qué corrige</th><th>Contrato</th></tr>
+</thead>
+<tbody>
+<tr><td><code>normalizar_texto</code></td><td>espacios y mayúsculas en textos</td><td>DataFrame → DataFrame</td></tr>
+<tr><td><code>corregir_tipos</code></td><td>números que llegaron como texto</td><td>DataFrame → DataFrame</td></tr>
+<tr><td><code>quitar_duplicados</code></td><td>filas repetidas según email</td><td>DataFrame → DataFrame</td></tr>
+</tbody>
+</table>
+<p>Fijate que cada función empieza con <code>df = df.copy()</code>. Eso garantiza que la limpieza no modifica el DataFrame que le pasaste: cada paso trabaja sobre una copia y devuelve una versión nueva. Es la regla de oro para no corromper datos.</p>
+
+<h3>El contrato DataFrame → DataFrame</h3>
+<p>Que cada función reciba y devuelva un DataFrame parece un detalle, pero es lo que hace posible encadenarlas: cualquier función se puede conectar con cualquier otra, en cualquier orden, porque todas hablan el mismo idioma. Además permite probarlas aisladas: podés llamar <code>corregir_tipos(df_chico)</code> con un archivo de prueba y ver el resultado de ese solo paso. La regla de diseño es una responsabilidad por función: <code>normalizar_texto</code> solo toca texto, <code>corregir_tipos</code> solo toca tipos. Si una función hace dos cosas, divi­dila en dos.</p>
+
+<h2>Encadenar los pasos</h2>
+<p>Con las funciones listas, el pipeline es simplemente llamarlas en orden, pasando el resultado de una como entrada de la siguiente:</p>
+<pre><code>def pipeline_clientes(ruta):
+    """Limpia el archivo de clientes completo."""
+    df = pd.read_csv(ruta, encoding="utf-8")
+    df = normalizar_texto(df)
+    df = corregir_tipos(df)
+    df = quitar_duplicados(df)
+    df = df.dropna(subset=["email"])
+    return df
+
+df_limpio = pipeline_clientes("datos/entrada/clientes_2026.csv")
+print(df_limpio.shape)
+print(df_limpio.head())</code></pre>
+<p>El pipeline tiene una entrada única (la ruta del archivo) y una salida única (el DataFrame limpio). Con esa interfaz, se reutiliza para cualquier archivo que llegue:</p>
+<pre><code>df_marzo = pipeline_clientes("datos/entrada/clientes_marzo.csv")
+df_abril = pipeline_clientes("datos/entrada/clientes_abril.csv")</code></pre>
+
+<h3>Idempotencia: el mismo resultado siempre</h3>
+<p>La prueba más dura que le podés hacer a un pipeline es correrlo dos veces sobre los mismos datos y comprobar que el resultado no cambia. Si la segunda corrida da un DataFrame distinto (o falla), algo dentro está mutando el estado en lugar de devolver copias. La idempotencia no es una sutileza académica: es lo que te permite programar el pipeline a las 3 de la mañana sin supervisión y confiar en el resultado. Si cada paso trabaja con <code>copy()</code> y nunca toca el original, la idempotencia viene sola.</p>
+
+<h2>Por qué nunca hay que mutar el original</h2>
+<p>Cuando un paso modifica el DataFrame que recibe sin copiarlo, el error aparece tarde: algún paso anterior ya quedó alterado, el resultado depende del orden de ejecución y es imposible depurar. Con <code>copy()</code> cada paso es independiente y se puede probar solo:</p>
+<pre><code># mal: modifica el DataFrame de entrada
+def quitar_duplicados_mal(df):
+    return df.drop_duplicates(subset=["email"])   # sin copy: devuelve vista o edita
+
+# bien: el original queda intacto y el paso es aislado
+def quitar_duplicados_bien(df):
+    df = df.copy()
+    return df.drop_duplicates(subset=["email"])</code></pre>
+<p>La ventaja extra: podés correr un solo paso de prueba sin encadenar todo, y saber que nada afuera se rompió.</p>
+
+<h2>Documentar las transformaciones</h2>
+<p>Un pipeline sin documentación es un acertijo para quien lo herede (y para tu propio yo del mes que viene). La documentación va en tres lugares: el <code>docstring</code> de cada función explica el qué y el porqué, una variable de registro cuenta cuántas filas se perdieron en cada paso, y el código en sí usa nombres legibles:</p>
+<pre><code>def pipeline_con_registro(ruta):
+    """Limpia el archivo y devuelve el DataFrame y un resumen de cambios."""
+    df = pd.read_csv(ruta, encoding="utf-8")
+    registro = {"filas_iniciales": len(df)}
+
+    df = df.drop_duplicates(subset=["email"])
+    registro["duplicados_eliminados"] = registro["filas_iniciales"] - len(df)
+
+    df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+    registro["ingresos_no_numericos"] = df["ingreso"].isna().sum()
+
+    df = df.dropna(subset=["email"])
+    return df, registro
+
+df, resumen = pipeline_con_registro("datos/entrada/clientes.csv")
+print(resumen)</code></pre>
+<p>El registro es lo que convierte un pipeline en un proceso auditable: si alguien pregunta "¿por qué salieron 20 filas?", el registro le dice exactamente qué pasó en cada paso.</p>
+
+<h2>Guardar los datos procesados</h2>
+<p>El cierre del pipeline es escribir el resultado: así el equipo consume el archivo limpio sin tener que volver a correr la limpieza. La convención es separar carpetas de entrada y salida, y nombrar el archivo según su estado:</p>
+<pre><code>df_limpio.to_csv("datos/salida/clientes_limpio.csv", index=False, encoding="utf-8")
+df_limpio.to_excel("datos/salida/clientes_limpio.xlsx", index=False, sheet_name="clientes")</code></pre>
+<p>Con los datos crudos en <code>datos/entrada</code> y los procesados en <code>datos/salida</code>, el flujo queda transparente: cualquiera puede rastrear qué pasó entre el archivo original y el final.</p>
+
+<h2>Ejemplo completo: pipeline reutilizable de punta a punta</h2>
+<p>Un pipeline completo, reutilizable y documentado, de punta a punta:</p>
+<pre><code>import pandas as pd
+
+def normalizar_texto(df):
+    df = df.copy()
+    df["nombre"] = df["nombre"].str.strip().str.title()
+    df["ciudad"] = df["ciudad"].str.strip().str.lower()
+    return df
+
+def corregir_tipos(df):
+    df = df.copy()
+    df["ingreso"] = pd.to_numeric(df["ingreso"], errors="coerce")
+    return df
+
+def limpiar_faltantes(df):
+    df = df.copy()
+    df["ciudad"] = df["ciudad"].fillna("desconocida")
+    return df.dropna(subset=["email"])
+
+def pipeline_clientes(ruta):
+    """Pipeline completo: crudo -&gt; listo para analizar."""
+    df = pd.read_csv(ruta, encoding="utf-8")
+    df = normalizar_texto(df)
+    df = corregir_tipos(df)
+    df = limpiar_faltantes(df)
+    df = df.drop_duplicates(subset=["email"])
+    return df
+
+if __name__ == "__main__":
+    df = pipeline_clientes("datos/entrada/clientes.csv")
+    print(df.shape)
+    df.to_csv("datos/salida/clientes_limpio.csv", index=False)
+    print("Pipeline terminado: datos/salida/clientes_limpio.csv")</code></pre>
+<p>Mirá la estructura: funciones chicas y con una sola responsabilidad, cada una con su <code>copy()</code>, el pipeline que las encadena en orden y el bloque <code>if __name__ == "__main__"</code> que solo se ejecuta cuando corrés el archivo directamente (no cuando lo importás desde otro script). Ese es el esqueleto de un pipeline de producción.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Los pipelines se corren todos los días</strong>: muchas veces programados con un scheduler, sin intervención humana. Un pipeline mal escrito es el culpable número uno de reportes que "un día dejaron de funcionar".</li>
+<li><strong>Se testean con datos falsos chicos</strong>: antes de soltar el pipeline, se prueba con un archivo de ejemplo con casos raros (faltantes, duplicados, textos sucios) para confirmar que no rompe.</li>
+<li><strong>Se registra el antes y el después</strong>: la cantidad de filas que entran y salen se loguea. Si un día entran 1000 filas y salen 20, el pipeline te avisa que algo raro pasó en el origen.</li>
+<li><strong>Los pasos son pequeños y nombrados</strong>: funciones de una sola responsabilidad, con nombre claro. En la revisión de código se busca exactamente eso: que cada función haga una cosa y se pueda leer como un relato.</li>
+</ul>
+<p>El pipeline es la diferencia entre "limpié estos datos una vez" y "construí un proceso de datos": la habilidad que más valor profesional le agrega a todo lo que viste en este módulo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí dos funciones de limpieza: <code>normalizar_texto</code> y <code>corregir_tipos</code>, cada una con su docstring y su <code>copy()</code>.</li>
+<li>Creá una función <code>pipeline_clientes</code> que las encadene en orden y devuelva el DataFrame limpio.</li>
+<li>Probala con un CSV que hayas armado y verificá con <code>shape</code> cuántas filas entraron y salieron.</li>
+<li>Agregá un registro de cambios: cuántos duplicados se eliminaron y cuántos ingresos quedaron como <code>NaN</code>.</li>
+<li>Guardá el resultado en <code>datos/salida/</code> con <code>index=False</code> y volvé a correr el pipeline con un archivo distinto sin cambiar el código.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya construís pipelines reutilizables: el cierre profesional del módulo de pandas.</p>
+<p class="lesson-end">Fin del módulo 3: seguí con el próximo módulo del curso.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

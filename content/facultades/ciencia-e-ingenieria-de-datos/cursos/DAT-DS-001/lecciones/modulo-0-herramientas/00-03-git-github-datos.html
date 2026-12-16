@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git y GitHub para proyectos de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Git y GitHub para proyectos de datos</h1>
+<p class="lead">Todo proyecto de datos vive en Git: el código, los scripts y el historial de cómo evolucionó cada análisis. En ciencia de datos no guardas solo el resultado final, guardas el proceso completo para que cualquier persona del equipo (o tu yo del futuro) pueda reproducirlo.</p>
+
+<blockquote>
+Git registra cada cambio de tu proyecto como una instantánea: quién lo hizo, cuándo y por qué. Ese historial es la diferencia entre "el análisis funciona en mi máquina" y "el análisis es reproducible para todo el equipo".
+</blockquote>
+
+<h2>Qué es Git y qué es GitHub</h2>
+<p><strong>Git</strong> es un sistema de control de versiones que corre en tu máquina: registra cambios, crea ramas y guarda el historial. <strong>GitHub</strong> es un servicio en la nube donde alojas esos repositorios para compartirlos con tu equipo. La relación es como la de Python y PyPI: Git es la herramienta local, GitHub es el lugar público donde se publica.</p>
+<p>Para ciencia de datos, Git sirve para lo mismo que en el desarrollo de software: <strong>colaborar sin pisarse</strong>, <strong>volver atrás</strong> cuando algo se rompe y <strong>demostrar trabajo</strong> con un repositorio que cualquier reclutador puede revisar.</p>
+
+<h2>Configuración inicial</h2>
+<p>Instala Git desde <code>git-scm.com</code> y configura tu identidad una sola vez:</p>
+<pre><code>git --version
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu@email.com"</code></pre>
+<p>Esos dos datos van en cada commit, así que deben ser los mismos que usarás en GitHub. Si los olvidas, los commits quedan sin autor claro y es difícil rastrear quién hizo qué, algo clave cuando un análisis cambia de manos.</p>
+
+<h2>El ciclo básico: add, commit, push</h2>
+<p>El flujo diario se resume en tres comandos que repetirás decenas de veces al día:</p>
+<pre><code>git status        # qué archivos cambiaron
+git add analisis.py   # marca el archivo para el próximo commit
+git commit -m "Agrega limpieza de ventas"  # guarda la instantánea
+git push          # sube los commits al repositorio en GitHub</code></pre>
+<p>La secuencia mental es: <strong>status</strong> para ver el estado, <strong>add</strong> para elegir qué se guarda, <strong>commit</strong> para crear la instantánea con un mensaje, <strong>push</strong> para compartirla. Cada commit debe ser una unidad lógica: una tarea, un bug corregido, una lección de progreso.</p>
+
+<h3>Los comandos que usas todos los días</h3>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th><th>Cuándo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>git status</code></td><td>Muestra el estado del working tree</td><td>Antes de cualquier commit</td></tr>
+<tr><td><code>git add archivo</code></td><td>Prepara archivos para el commit</td><td>Después de editar</td></tr>
+<tr><td><code>git commit -m "..."</code></td><td>Guarda la instantánea</td><td>Cuando tenés una unidad lógica</td></tr>
+<tr><td><code>git push</code></td><td>Sube commits al remoto</td><td>Al final del día de trabajo</td></tr>
+<tr><td><code>git pull</code></td><td>Trae cambios del remoto</td><td>Al arrancar la jornada</td></tr>
+<tr><td><code>git log --oneline</code></td><td>Lista el historial resumido</td><td>Para revisar qué se hizo</td></tr>
+</tbody>
+</table>
+
+<h3>Los tres estados de un archivo</h3>
+<table>
+<thead>
+<tr><th>Estado</th><th>Qué significa</th><th>Cómo llega ahí</th></tr>
+</thead>
+<tbody>
+<tr><td>Modificado</td><td>Cambiaste el archivo pero no lo guardaste</td><td>Editaste el código</td></tr>
+<tr><td>Preparado</td><td>Elegiste que vaya al próximo commit</td><td><code>git add</code></td></tr>
+<tr><td>Confirmado</td><td>Está en el historial</td><td><code>git commit</code></td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Mensajes de commit que dicen qué y por qué: <code>"Corrige el cálculo del promedio cuando hay nulos"</code> vale más que <code>"arreglos"</code>. Cuando el equipo revisa el historial, el mensaje es la única explicación que queda.
+</div>
+
+<h2>Reproducibilidad: qué NO se sube a Git</h2>
+<p>En un proyecto de datos, la regla de oro es: se sube el <strong>código</strong> que produce los datos, no siempre los datos mismos. Tampoco se suben los entornos ni los artefactos generados:</p>
+<ul>
+<li><strong><code>.venv/</code></strong>: el entorno virtual se regenera con un comando (lección 00-01).</li>
+<li><strong>Datos grandes o sensibles</strong>: archivos de cientos de MB o con información personal no van al repo. Los datos se documentan y se obtienen aparte.</li>
+<li><strong><code>__pycache__/</code></strong>: cachés de Python que se generan solas.</li>
+<li><strong>Resultados y figuras</strong>: se regeneran ejecutando los scripts.</li>
+</ul>
+<p>Todo eso se excluye en el archivo <code>.gitignore</code>:</p>
+<pre><code>.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/interim/
+*.csv
+*.png</code></pre>
+<p>Y en su lugar se suben los archivos que lo reproducen: <code>requirements.txt</code> (versiones exactas) y los scripts. Si alguien más clona el repo, en dos comandos tiene tu entorno y tu pipeline completo.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: subir datos con información personal (DNI, correos, tarjetas) a un repositorio público. GitHub conserva el historial, así que borrar el archivo después no borra el daño: el dato ya quedó en el historial de commits. La regla es no subirlo nunca, y usar <code>.gitignore</code> desde el primer día.
+</div>
+
+<h2>Branches: trabajar sin romper el proyecto</h2>
+<p>Las <strong>ramas</strong> permiten trabajar en paralelo sin pisar la versión principal. El flujo estándar es: crear una rama, trabajar ahí, y luego fusionarla (<code>merge</code>) con la principal.</p>
+<pre><code>git branch mi-rama        # crea una rama
+git checkout mi-rama      # se cambia a esa rama
+git switch -c mi-rama     # atajo: crea y se cambia en un paso
+git merge mi-rama         # fusiona la rama con la actual</code></pre>
+<p>En ciencia de datos las ramas sirven para experimentos: probar una transformación nueva o un modelo distinto en una rama, y solo fusionar lo que funciona. Si el experimento sale mal, se descarta la rama y la principal queda intacta. Es el equivalente a un "guardar como" del código, pero con la opción de unir los cambios después.</p>
+
+<h3>Resolver un conflicto</h3>
+<p>Cuando dos personas cambian la misma línea, Git no puede decidir solo: aparece un <strong>conflicto</strong>. El archivo mostrará ambas versiones marcadas con <code>&lt;&lt;&lt;&lt;&lt;&lt;</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;</code>, tú eliges cuál queda, guardas y haces el commit del merge. Es normal y se resuelve hablando con la otra persona: no es un problema de Git, es una decisión de qué versión conservar.</p>
+
+<h2>GitHub: el repositorio remoto</h2>
+<p>Crear un repositorio en GitHub y conectarlo con tu proyecto local:</p>
+<pre><code>git init                      # inicia el repo local
+git add .                     # agrega todo lo que no esté ignorado
+git commit -m "Primer commit del análisis"
+git branch -M main             # renombra la rama principal a main
+git remote add origin https://github.com/tu-usuario/mi-analisis.git
+git push -u origin main        # sube y fija el remoto</code></pre>
+<p>A partir de ahí, el día a día es <code>git add</code>, <code>git commit</code>, <code>git push</code> para subir, y <code>git pull</code> para traer los cambios del equipo. GitHub además muestra tu historial, tus ramas y tu README: es tu carta de presentación como profesional de datos.</p>
+
+<h2>Ejemplo completo: repositorio de un análisis</h2>
+<p>Vamos a llevar un proyecto de datos desde cero hasta GitHub siguiendo el flujo real, paso a paso y en orden:</p>
+<pre><code>mkdir analisis-ventas
+cd analisis-ventas
+git init
+
+# Crear el .gitignore antes del primer commit
+Set-Content .gitignore ".venv/`n__pycache__/`n*.csv`ndata/raw/"
+
+# Crear el análisis y sus dependencias
+Set-Content analisis.py "print('Limpieza de ventas OK')"
+Set-Content requirements.txt "pandas==2.2.2`nnumpy==1.26.4"
+
+git add .
+git commit -m "Primer commit: análisis y dependencias"
+
+git branch -M main
+git remote add origin https://github.com/tu-usuario/analisis-ventas.git
+git push -u origin main</code></pre>
+<p>Paso a paso: <code>git init</code> activa el repo, el <code>.gitignore</code> evita que subas datos o entornos, el commit guarda la primera versión, y el push la publica. Si un colega clona el repo, corre <code>python -m venv .venv</code> y <code>pip install -r requirements.txt</code>, y tiene todo lo que necesitas: el ciclo de reproducibilidad de la lección 00-01 conectado con Git.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, Git es la columna vertebral:</p>
+<ul>
+<li><strong>Por la mañana</strong>: <code>git pull</code> para traer lo que subió el equipo mientras dormías.</li>
+<li><strong>Antes de cada cambio</strong>: una rama nueva, para no romper la versión que otros usan.</li>
+<li><strong>Antes del push</strong>: <code>git diff</code> para revisar exactamente qué vas a subir. Los equipos serios no hacen push directo: abren un <em>pull request</em> y otro compañero revisa el código.</li>
+<li><strong>Los notebooks y los datos</strong>: los notebooks se revisan como cualquier archivo; los datos grandes se gestionan con herramientas aparte (lo verás en el curso), pero el código de los pipelines siempre vive en Git.</li>
+</ul>
+<p>Un repositorio limpio y documentado es también tu portafolio: los proyectos del final de este curso suben a GitHub y son lo primero que mira un reclutador.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Inicia un repositorio en una carpeta <code>practica-git</code> con <code>git init</code>.</li>
+<li>Crea un archivo <code>.gitignore</code> que excluya <code>.venv/</code> y <code>*.csv</code>.</li>
+<li>Crea <code>analisis.py</code> con un <code>print("hola")</code> y haz el primer commit.</li>
+<li>Crea una rama <code>experimento</code>, cambia el script ahí, y vuelve a <code>main</code>.</li>
+<li>Haz un commit en cada rama y verifica con <code>git log --oneline</code> que el historial se vea distinto.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes el ciclo completo de Git: add, commit, branch y merge. El resto es repetición con más fricción.</p>
+<p class="lesson-end">El análisis que no está en Git no está respaldado ni documentado: es solo una hipótesis en tu máquina. El historial es la memoria del proyecto, y sin memoria no hay proyecto reproducible.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

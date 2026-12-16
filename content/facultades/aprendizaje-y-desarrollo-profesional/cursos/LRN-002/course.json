@@ -1,0 +1,38 @@
+{
+  "id": "LRN-002",
+  "slug": "lrn-002",
+  "titulo": "Memoria y aprendizaje",
+  "facultad": "LRN",
+  "departamento": "LRN-GEN",
+  "descripcion": "Tipos de memoria, procesos de codificación y recuperación, olvido, repaso espaciado y técnicas mnemotécnicas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de memoria y aprendizaje"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de memoria y aprendizaje en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LRN-002.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-002/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#059669"
+}

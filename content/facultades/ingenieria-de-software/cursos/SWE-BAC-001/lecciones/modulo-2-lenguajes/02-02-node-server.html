@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primer servidor con Node.js - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 2 · Lenguajes y frameworks</span>
+</header>
+<main class="lesson-content">
+<h1>Primer servidor con Node.js</h1>
+<p class="lead">Hoy vas a hacer magia de verdad: levantar un servidor HTTP desde cero, sin frameworks, usando solo el módulo nativo de Node. Aunque en el trabajo uses Express o Fastify, entender qué hay debajo te da un poder que casi nadie tiene.</p>
+
+<h2>¿Qué necesitamos?</h2>
+<p>Un servidor HTTP es un programa que:</p>
+<ol>
+<li><strong>Escucha</strong> en un puerto de la máquina.</li>
+<li><strong>Recibe</strong> peticiones HTTP.</li>
+<li><strong>Responde</strong> con una respuesta HTTP.</li>
+</ol>
+<p>Node trae el módulo <code>http</code> para hacer exactamente eso, sin instalar nada.</p>
+
+<h2>Tu primer servidor</h2>
+<p>Crea un archivo <code>servidor.js</code>:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end("Hola desde mi primer servidor");
+});
+
+const PUERTO = 3000;
+servidor.listen(PUERTO, () =&gt; {
+  console.log(`Servidor escuchando en http://localhost:${PUERTO}`);
+});
+</code></pre>
+
+<p>Ejecuta con <code>node servidor.js</code> y abre <code>http://localhost:3000</code> en tu navegador.</p>
+
+<p>Desglosemos:</p>
+<ul>
+<li><code>http.createServer(callback)</code>: crea el servidor. El callback se ejecuta <strong>en cada petición</strong>.</li>
+<li><code>req</code>: la petición entrante (método, URL, cabeceras, cuerpo).</li>
+<li><code>res</code>: la respuesta que construimos.</li>
+<li><code>res.writeHead(200, headers)</code>: código de estado y cabeceras.</li>
+<li><code>res.end(texto)</code>: envía el cuerpo y cierra la respuesta.</li>
+<li><code>servidor.listen(PUERTO, cb)</code>: empieza a escuchar.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El callback de <code>createServer</code> se ejecuta UNA VEZ POR PETICIÓN. Todo lo que pongas ahí corre para cada petición. Por eso se ve "como una función que maneja el mundo entero": es literalmente eso.</div>
+
+<h2>Leer el método y la URL</h2>
+<p>Para que el servidor sea útil, debe distinguir qué pide el cliente. Eso vive en <code>req.method</code> y <code>req.url</code>:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  console.log(`Petición: ${req.method} ${req.url}`);
+
+  res.writeHead(200, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({
+    metodo: req.method,
+    url: req.url,
+    hora: new Date().toISOString()
+  }));
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("Escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>Prueba con curl en otra terminal (no cierres la que ejecuta el servidor):</p>
+<pre><code>curl http://localhost:3000/hola
+curl -X POST http://localhost:3000/usuarios
+</code></pre>
+<p>Verás que el servidor responde con el método y la URL que le mandaste.</p>
+
+<h2>Enrutar a mano: rutas y métodos</h2>
+<p>Con <code>if/else</code> sobre método y URL, construimos "rutas" manualmente. Es exactamente lo que los frameworks hacen por ti después:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  const { method, url } = req;
+
+  res.setHeader("Content-Type", "application/json");
+
+  if (method === "GET" &amp;&amp; url === "/api/hola") {
+    res.writeHead(200);
+    res.end(JSON.stringify({ mensaje: "Hola mundo desde mi API" }));
+    return;
+  }
+
+  if (method === "GET" &amp;&amp; url === "/api/usuarios") {
+    const usuarios = [
+      { id: 1, nombre: "Ana" },
+      { id: 2, nombre: "Luis" }
+    ];
+    res.writeHead(200);
+    res.end(JSON.stringify(usuarios));
+    return;
+  }
+
+  if (method === "POST" &amp;&amp; url === "/api/usuarios") {
+    res.writeHead(201);
+    res.end(JSON.stringify({ mensaje: "Usuario creado (pronto con datos reales)" }));
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: "ruta_no_encontrada" }));
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("API escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>Puntos importantes:</p>
+<ul>
+<li>El <code>return</code> evita que la ejecución siga al siguiente <code>if</code> después de responder.</li>
+<li>El caso final actúa como el <strong>404</strong>: si ninguna ruta coincidió, respondemos "no encontrado".</li>
+<li>Respondemos siempre JSON, con <code>Content-Type</code> correcto. Incluso los errores.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> En el ejemplo anterior, comparamos URL exactas. Si alguien pide <code>/api/usuarios?x=1</code>, la URL es <code>/api/usuarios?x=1</code>, NO <code>/api/usuarios</code>, y tu comparación fallará. Por eso, más adelante separaremos la ruta de los query params con <code>new URL(req.url, ...)</code>.</div>
+
+<h2>Leer query params</h2>
+<p>Los query params viajan en la URL después de <code>?</code>. Para leerlos bien, usamos la API <code>URL</code> de Node:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  res.setHeader("Content-Type", "application/json");
+
+  // Parsea la URL completa usando un host base ficticio
+  const urlCompleta = new URL(req.url, "http://localhost:3000");
+
+  if (req.method === "GET" &amp;&amp; urlCompleta.pathname === "/api/hola") {
+    const nombre = urlCompleta.searchParams.get("nombre") || "mundo";
+    res.writeHead(200);
+    res.end(JSON.stringify({ mensaje: `Hola, ${nombre}` }));
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: "ruta_no_encontrada" }));
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("Escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>Prueba: <code>curl "http://localhost:3000/api/hola?nombre=Ana"</code> y verás <code>{"mensaje":"Hola, Ana"}</code>.</p>
+
+<p>Lo nuevo aquí:</p>
+<ul>
+<li><code>new URL(req.url, "http://localhost:3000")</code>: convierte la URL en un objeto manipulable. El segundo argumento es un host de relleno, porque la URL relativa necesita una base.</li>
+<li><code>urlCompleta.pathname</code>: la ruta sin query params (<code>/api/hola</code>).</li>
+<li><code>urlCompleta.searchParams.get("nombre")</code>: lee el query param <code>nombre</code>.</li>
+</ul>
+
+<h2>Rutas con parámetros: /api/usuarios/:id</h2>
+<p>En las rutas dinámicas, la URL contiene un valor variable. A mano, usamos expresiones regulares:</p>
+
+<pre><code>const http = require("http");
+
+const servidor = http.createServer((req, res) =&gt; {
+  res.setHeader("Content-Type", "application/json");
+  const urlCompleta = new URL(req.url, "http://localhost:3000");
+
+  // RegExp que captura el id: /api/usuarios/7
+  const match = urlCompleta.pathname.match(/^\/api\/usuarios\/(\d+)$/);
+
+  if (req.method === "GET" &amp;&amp; match) {
+    const id = Number(match[1]); // el grupo capturado
+    res.writeHead(200);
+    res.end(JSON.stringify({ id, nombre: `Usuario ${id}` }));
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: "ruta_no_encontrada" }));
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("Escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>Prueba <code>curl http://localhost:3000/api/usuarios/42</code>.</p>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> El patrón <code>(\d+)</code> solo acepta dígitos: <code>/api/usuarios/abc</code> no hará match y caerá en el 404. Eso es una forma sencilla de validar entrada. En frameworks reales esto se expresa como <code>/api/usuarios/:id</code> y la validación se hace aparte.</div>
+
+<h2>Leer el cuerpo de una petición POST</h2>
+<p>El cuerpo de una petición llega en <strong>fragmentos (chunks)</strong>. Para leerlo completo, lo juntamos pieza por pieza:</p>
+
+<pre><code>const http = require("http");
+
+function leerCuerpo(req) {
+  return new Promise((resolver, rechazar) =&gt; {
+    let datos = "";
+
+    req.on("data", (fragmento) =&gt; {
+      datos += fragmento;
+    });
+
+    req.on("end", () =&gt; {
+      try {
+        resolver(JSON.parse(datos));
+      } catch (error) {
+        rechazar(new Error("json_invalido"));
+      }
+    });
+
+    req.on("error", rechazar);
+  });
+}
+
+const servidor = http.createServer(async (req, res) =&gt; {
+  res.setHeader("Content-Type", "application/json");
+  const urlCompleta = new URL(req.url, "http://localhost:3000");
+
+  if (req.method === "POST" &amp;&amp; urlCompleta.pathname === "/api/usuarios") {
+    try {
+      const cuerpo = await leerCuerpo(req);
+      res.writeHead(201);
+      res.end(JSON.stringify({ creado: cuerpo }));
+    } catch (error) {
+      res.writeHead(400);
+      res.end(JSON.stringify({ error: "json_invalido", mensaje: error.message }));
+    }
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ error: "ruta_no_encontrada" }));
+});
+
+servidor.listen(3000, () =&gt; {
+  console.log("Escuchando en el puerto 3000");
+});
+</code></pre>
+
+<p>Prueba:</p>
+<pre><code>curl -X POST http://localhost:3000/api/usuarios ^
+  -H "Content-Type: application/json" ^
+  -d "{\"nombre\":\"Ana\"}"
+</code></pre>
+
+<p>Observa cómo, cuando el JSON está mal formado, respondemos un <code>400</code> con un mensaje útil. Eso es exactamente lo que los frameworks hacen por ti con <code>express.json()</code>.</p>
+
+<h2>Manejo de errores en el servidor</h2>
+<p>Un buen servidor no muere en silencio:</p>
+
+<pre><code>servidor.on("error", (error) =&gt; {
+  if (error.code === "EADDRINUSE") {
+    console.error("El puerto ya está en uso. Cierra el otro proceso o usa otro puerto.");
+  } else {
+    console.error("Error del servidor:", error);
+  }
+});
+
+process.on("uncaughtException", (error) =&gt; {
+  console.error("Error no capturado:", error);
+});
+</code></pre>
+
+<p>El error más común al levantar un servidor es <code>EADDRINUSE</code>: ya hay algo escuchando en ese puerto (por ejemplo, un servidor anterior que no cerraste).</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Cuando "se te queda el puerto ocupado" y no encuentras el proceso, cierra la terminal que lo tiene o usa el administrador de tareas. En desarrollo, muchos equipos usan una herramienta de auto-reload (como <code>node --watch</code> en Node 18+) para no reiniciar a mano.</div>
+
+<h2>¿Por qué en el trabajo se usa un framework?</h2>
+<p>Ya viste cuánto trabajo manual implica: parsear el cuerpo, capturar query params, validar, manejar el 404, responder JSON. Un framework (Express, Fastify, Nest) resuelve todo eso y más:</p>
+<ul>
+<li>Middlewares listos: parser de JSON, CORS, logs, autenticación.</li>
+<li>Rutas dinámicas con <code>:id</code> sin expresiones regulares.</li>
+<li>Manejo de errores centralizado.</li>
+<li>Comunidad, plugins y buenas prácticas probadas.</li>
+</ul>
+
+<blockquote>
+<p>Entender el <code>http</code> nativo no es para usarlo en producción: es para saber qué hace Express por ti. Cuando algo falla en Express, el problema casi siempre está en HTTP o en el event loop, y si entendiste esta lección, sabrás dónde mirar.</p>
+</blockquote>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Comparar <code>req.url</code> incluyendo query params:</strong> se rompe con cualquier <code>?parametro</code>. Usa <code>new URL(...)</code> y compara <code>pathname</code>.</li>
+<li><strong>Olvidar el <code>return</code> después de responder:</strong> la ejecución sigue y Node lanza "headers already sent" porque intenta responder dos veces.</li>
+<li><strong>No terminar con <code>res.end()</code>:</strong> el cliente espera hasta el timeout.</li>
+<li><strong>No escuchar eventos de error:</strong> un error en la conexión derriba todo el proceso.</li>
+<li><strong>Usar <code>res.end(JSON.stringify(...))</code> sin <code>Content-Type</code>:</strong> el cliente recibe JSON pero lo interpreta como texto.</li>
+<li><strong>Creer que el servidor se actualiza solo:</strong> cada cambio requiere reiniciar <code>node servidor.js</code> (o usar watch).</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<p>Construye un servidor completo desde cero, <strong>sin frameworks</strong>:</p>
+<ol>
+<li>Crea <code>servidor.js</code> y levanta un servidor en el puerto 4000.</li>
+<li>Implementa <code>GET /api/hola</code> que salude usando un query param <code>nombre</code> (defecto: "mundo").</li>
+<li>Implementa <code>GET /api/usuarios</code> que devuelva un arreglo de 3 usuarios definidos en memoria.</li>
+<li>Implementa <code>GET /api/usuarios/:id</code> que devuelva el usuario con ese id o un 404 con <code>{"error":"usuario_no_encontrado"}</code>.</li>
+<li>Implementa <code>POST /api/usuarios</code> que lea el cuerpo JSON, agregue el usuario al arreglo en memoria y responda <code>201</code> con el usuario creado (con un id autoincremental). Devuelve <code>400</code> si el JSON es inválido.</li>
+<li>Agrega una respuesta <code>404</code> global para cualquier otra ruta y registra en consola cada petición con su método y ruta.</li>
+</ol>
+<p>Prueba todo con <code>curl</code>. Cuando funcione, habrás construido una mini API con el módulo nativo de Node: ahora sí, Express te va a parecer pan comido.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

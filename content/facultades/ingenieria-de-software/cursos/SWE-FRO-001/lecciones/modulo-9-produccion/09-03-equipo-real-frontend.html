@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo se trabaja en un equipo real de frontend - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cómo se trabaja en un equipo real de frontend</h1>
+<p class="lead">Escribir React es solo la mitad del trabajo. En un equipo real hay ramas, pull requests, revisiones de código, tickets y reuniones. En esta lección vas a aprender ese flujo de trabajo de punta a punta.</p>
+
+<blockquote>En el trabajo real no se evalúa solo lo que escribes, sino cómo lo entregas: con qué claridad comunicas tus cambios, cómo respondes a una revisión y cómo colaboras con gente que trabaja en otras partes de la misma app.</blockquote>
+
+<h2>El flujo con ramas y pull requests</h2>
+<p>Nadie toca la rama principal directamente. Todo cambio sale de una rama nueva y llega a main mediante un pull request.</p>
+<pre><code>git checkout -b feature/boton-ofertas
+# cambios en el código
+git add .
+git commit -m "Agrega botón de ofertas en la portada"
+git push -u origin feature/boton-ofertas</code></pre>
+<p>Con la rama subida se abre el pull request desde GitHub. Ahí se revisan los cambios, se comenta y se aprueba antes de fusionar.</p>
+
+<h3>Qué hace bueno a un pull request</h3>
+<p>Un buen PR es pequeño y describe su propósito: qué cambia, por qué y cómo probarlo. Si el PR intenta resolver dos cosas a la vez, se divide. Si tiene 30 archivos modificados, seguramente la tarea era demasiado grande y hay que partirla. La descripción es la primera prueba de comunicación con tu equipo.</p>
+
+<table>
+<thead>
+<tr><th>Elemento del PR</th><th>Qué debe contener</th><th>Por qué importa</th></tr>
+</thead>
+<tbody>
+<tr><td>Título</td><td>Qué hace, no cómo</td><td>Se lee en el historial y en el changelog</td></tr>
+<tr><td>Descripción</td><td>Contexto y motivación</td><td>La persona que revisa entiende sin adivinar</td></tr>
+<tr><td>Cambios</td><td>Solo lo de la tarea</td><td>Una revisión enfocada encuentra más errores</td></tr>
+<tr><td>Cómo probar</td><td>Pasos claros</td><td>Cualquiera puede verificar sin preguntar</td></tr>
+</tbody>
+</table>
+
+<h2>Code review</h2>
+<p>El code review es la revisión de los cambios por otra persona del equipo antes de fusionarlos. Su objetivo es atrapar errores y mantener la calidad, no criticar a quien escribió el código.</p>
+<ul>
+<li><strong>Quién revisa:</strong> al menos otra persona; en equipos grandes, una persona senior.</li>
+<li><strong>Qué se mira:</strong> lógica, casos límite, nombres, rendimiento, accesibilidad y estilo del proyecto.</li>
+<li><strong>Cómo se comenta:</strong> con preguntas y sugerencias, no con órdenes. Cada comentario resuelve un punto.</li>
+</ul>
+
+<h3>Cómo recibir y responder comentarios</h3>
+<p>Los comentarios del review son sobre el código, no sobre ti. La respuesta correcta es agradecer, aclarar lo que hace falta y aplicar los cambios. Si no estás de acuerdo, se explica el porqué con datos, no con opiniones. La persona que aprueba es la última defensa antes de que el código llegue a producción: ese par de ojos vale oro.</p>
+
+<h2>GitFlow vs GitHub Flow</h2>
+<p>Hay dos modelos de ramas muy usados. Tu equipo elegirá uno según su ritmo.</p>
+<ul>
+<li><strong>GitHub Flow:</strong> solo main + ramas cortas por tarea. Simple y rápido, ideal para equipos pequeños y despliegues continuos.</li>
+<li><strong>GitFlow:</strong> agrega ramas de desarrollo, release y hotfix. Más estructura, útil en productos con versiones publicadas.</li>
+</ul>
+
+<h3>Cuándo elegir cada uno</h3>
+<p>GitHub Flow gana cuando publicas seguido (deploy continuo, pequeñas entregas constantes). GitFlow gana cuando gestionas versiones con fechas y necesitas mantener varias ramas de soporte al mismo tiempo. La mayoría de los equipos de React con despliegue automático usan GitHub Flow. Si tu equipo dice "trabajamos con ramas main, develop y release", está usando GitFlow.</p>
+
+<h2>Gestión de tareas y tickets</h2>
+<p>El trabajo se organiza en tickets dentro de herramientas como Jira, Linear o GitHub Projects.</p>
+<ul>
+<li><strong>Título claro:</strong> describe el resultado, no el esfuerzo. Por ejemplo: "Portada muestra las 3 ofertas destacadas".</li>
+<li><strong>Aceptación:</strong> criterios que definen cuándo la tarea está lista.</li>
+<li><strong>Estados:</strong> por hacer, en curso, en revisión y terminado.</li>
+</ul>
+
+<h3>Cómo se escribe un buen ticket</h3>
+<p>Un ticket bien escrito responde tres preguntas: qué problema resuelve, cuáles son los criterios de aceptación y cómo se prueba. Si un ticket no tiene criterios de aceptación, nadie sabe cuándo está terminado y la tarea se alarga sin fin. En el trabajo real, el frontend a veces escribe sus propios tickets técnicos para tareas de deuda o refactor.</p>
+
+<h2>Estimación</h2>
+<p>Estimar es calcular cuánto trabajo toma una tarea. Se usa para planificar sprints y avisar riesgos a tiempo.</p>
+<ul>
+<li><strong>Puntos o tallas:</strong> S, M, L en lugar de horas, porque el tiempo es difícil de predecir.</li>
+<li><strong>Dividir tareas grandes:</strong> una tarea que nadie puede explicar en dos frases es demasiado grande.</li>
+<li><strong>Comunicar bloqueos:</strong> si una tarea toma más de lo estimado, se avisa antes de la entrega.</li>
+</ul>
+
+<h3>Por qué no se estima en horas</h3>
+<p>Una misma tarea puede tomar dos horas a una persona y dos días a otra. Las tallas (S, M, L) comparan el tamaño relativo entre tareas y no prometen tiempo exacto. La utilidad real de la estimación no es adivinar el futuro, sino detectar temprano qué tareas son demasiado grandes y avisar cuando algo se desvía antes de que sea tarde.</p>
+
+<h2>Comunicación con diseñadores y backend</h2>
+<p>El frontend vive entre dos mundos: el diseño y la API.</p>
+<ul>
+<li><strong>Con diseñadores (Figma):</strong> el diseño llega con sus medidas, colores y estados. Antes de codificar, se aclaran dudas: qué pasa en pantallas chicas, qué ocurre con errores y cargas.</li>
+<li><strong>Con backend (contratos de API):</strong> se acuerda la forma de los datos: qué endpoints existen, qué campos traen y qué errores devuelven. Ese contrato se documenta (por ejemplo, con Swagger) y se tipa del lado del frontend.</li>
+</ul>
+
+<h3>El contrato de API es un diálogo</h3>
+<p>El contrato no lo impone nadie solo: se acuerda entre frontend y backend. Si la API devuelve <code>id</code> y el frontend espera <code>productoId</code>, alguien debe ceder antes de escribir una sola línea. Por eso los equipos definen el contrato primero y documentan cada endpoint, con su forma de respuesta y sus errores. Cuando el backend cambia un campo, avisa, se actualiza el tipo y el compilador muestra los impactos.</p>
+
+<h2>Daily y standups</h2>
+<p>Muchos equipos arrancan el día con una reunión breve, normalmente de 15 minutos.</p>
+<ul>
+<li><strong>Qué hice ayer:</strong> tareas terminadas.</li>
+<li><strong>Qué haré hoy:</strong> próxima tarea.</li>
+<li><strong>Qué me bloquea:</strong> problemas que necesitan ayuda.</li>
+</ul>
+<p>El objetivo no es rendir cuentas, sino detectar bloqueos temprano y coordinar el equipo.</p>
+
+<h3>Qué es un bloqueo real</h3>
+<p>Estar esperando una respuesta de backend, un diseño que no llega o un error que no podés reproducir son bloqueos legítimos que se dicen en la daily. Decirlos temprano permite que otra persona te ayude. Callarse un bloqueo tres días y pedir ayuda en la entrega es el patrón que ningún equipo quiere.</p>
+
+<h2>Ejemplo completo: tu primer ticket</h2>
+<p>Armemos el flujo completo de una tarea real, desde el ticket hasta el deploy.</p>
+<ol>
+<li>El ticket dice: "Portada muestra las 3 ofertas destacadas". Criterios: son 3, vienen de la API y ordenadas por fecha.</li>
+<li>Creas la rama <code>feature/ofertas-portada</code> desde main.</li>
+<li>Tipas el servicio que trae las ofertas y creas el componente <code>OfertasDestacadas</code>.</li>
+<li>Abres el pull request con descripción, captura de la portada y pasos para probar.</li>
+<li>Tu compañera revisa, pregunta por el caso "no hay ofertas" y sugieres mostrar un estado vacío.</li>
+<li>Corriges, actualizas el PR y se aprueba.</li>
+<li>Fusionas a main y el deploy automático publica la portada nueva.</li>
+<li>Mueves el ticket a "terminado" en la pestaña de la daily.</li>
+</ol>
+<p>Ese ciclo, repetido en cada tarea, es el trabajo real de un frontend.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>El primer día en un equipo real no escribes código a producción: clonas el repo, revisas el README, haces tu primera tarea pequeña y abres tu primer pull request. El equipo te revisa el código, te explica los estándares y las convenciones viven en el repositorio, no en la memoria de nadie. La seguridad que da un buen flujo de ramas es lo que permite a varias personas tocar el mismo proyecto sin pisarse.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Practica el flujo completo en tus proyectos del curso: crea ramas, abre pull requests y revisa tu propio código con ojo crítico antes de fusionar.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Nunca pushees directo a main en un entorno compartido. Cada cambio sin revisión es una oportunidad de romper la versión publicada para todo el equipo.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error de equipo más caro es el "trabajo solitario": semanas sin abrir un pull request porque "el código aún no está listo". Ese aislamiento produce ramas enormes imposibles de revisar y conflictos eternos con main. La corrección es lo opuesto: commits chicos, ramas cortas y pull requests tempranos, aunque la tarea no esté completa. El código se revisa y se discute en pedazos pequeños, y el riesgo de conflicto se disuelve.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una rama feature en tu proyecto y agrega un cambio pequeño.</li>
+<li>Abre un pull request y escríbelo como un ticket: qué hace y cómo probarlo.</li>
+<li>Revisa tu propio pull request como si fuera de otra persona y corrige algo.</li>
+<li>Fusiónalo y observa el deploy automático en tu plataforma.</li>
+<li>Escribe un contrato de API para tu servicio de datos: endpoints, campos y errores.</li>
+</ol>
+<p class="lesson-end">Dominar el flujo de equipo te prepara para tu primer trabajo real en frontend.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

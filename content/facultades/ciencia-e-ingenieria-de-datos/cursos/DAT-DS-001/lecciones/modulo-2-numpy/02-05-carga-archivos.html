@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carga y guardado de archivos con NumPy - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 2 · NumPy</span>
+</header>
+<main class="lesson-content">
+<h1>Carga y guardado de archivos con NumPy</h1>
+<p class="lead">Los datos no viven en la memoria: viven en archivos. CSV para intercambiar con el negocio, archivos binarios para resultados intermedios grandes, y datos simulados con una semilla para que todo el equipo reproduzca el mismo experimento. Esta lección cierra el módulo de NumPy con el ciclo completo: cargar, procesar, guardar y reproducir.</p>
+
+<blockquote>
+La diferencia entre un análisis reproducible y un "a mí me funciona" está en dos decisiones: la semilla aleatoria y el formato de guardado. Fijar la semilla hace que tus resultados sean repetibles; elegir bien el formato hace que cargar 100 veces más rápido no sea un problema.
+</blockquote>
+
+<h2>Cargar CSV con np.loadtxt</h2>
+<p><code>np.loadtxt</code> lee archivos de texto numérico en un array. El caso más simple: un CSV con solo números:</p>
+<pre><code># archivo "ventas.csv" (solo números):
+# 100,120,90
+# 110,130,80
+# 95,115,105
+
+import numpy as np
+datos = np.loadtxt("ventas.csv", delimiter=",")
+print(datos.shape)              # (3, 3)
+print(datos.mean(axis=1))       # promedio por fila</code></pre>
+<p>Cuando el archivo trae encabezados o texto, hay que decirle cómo tratar la primera fila:</p>
+<pre><code># con encabezado:
+# producto,precio,stock
+# mesa,150,12
+# silla,90,30
+
+datos = np.loadtxt("productos.csv", delimiter=",", skiprows=1)
+print(datos)   # solo los números, sin la fila de títulos</code></pre>
+<p>El parámetro <code>skiprows=1</code> salta el encabezado. Para columnas de distinto tipo (texto + número), <code>loadtxt</code> se queda corto: ahí entra <code>genfromtxt</code>.</p>
+
+<h2>np.genfromtxt: tolerante a datos sucios</h2>
+<p><code>np.genfromtxt</code> es la versión robusta de <code>loadtxt</code>: tolera valores faltantes, comentarios y tipos mezclados. El caso clásico del trabajo real, un CSV con celdas vacías:</p>
+<pre><code># archivo "metricas.csv":
+# dia,ventas,costos
+# lunes,150,80
+# martes,,
+# miercoles,200,95
+
+datos = np.genfromtxt("metricas.csv", delimiter=",", skip_header=1)
+print(datos)
+# [[nan 150.  80.]
+#  [nan nan  nan]
+#  [nan 200.  95.]]
+
+print(np.nanmean(datos[:, 1]))   # 175.0  (ignora los NaN)</code></pre>
+<p>Los valores faltantes se convierten en <code>nan</code> (Not a Number). Y aquí aparece una función clave: <code>np.nanmean</code>, <code>np.nanstd</code>, etc., que ignoran los <code>nan</code> al calcular. El promedio normal <code>np.mean</code> sobre datos con <code>nan</code> devuelve <code>nan</code>, y ahí se te rompe todo el pipeline.</p>
+
+<h3>Tres estrategias para los NaN</h3>
+<p>Los <code>nan</code> no se comparan ni se suman; hay que decidir qué hacer con ellos. Las tres salidas clásicas y cuándo usar cada una:</p>
+<pre><code>datos = np.array([10.0, np.nan, 30.0, np.nan, 50.0])
+
+# 1. ignorar en los cálculos (mantener los nan)
+print(np.nanmean(datos))                      # 30.0
+
+# 2. reemplazar por un valor (imputar)
+completos = np.nan_to_num(datos, nan=0.0)
+print(completos)                              # [10.  0. 30.  0. 50.]
+
+# 3. eliminar las filas con nan
+limpio = datos[~np.isnan(datos)]
+print(limpio)                                 # [10. 30. 50.]</code></pre>
+<p>Ignorar es la opción por defecto; imputar con la media o cero es común al preparar features; eliminar conviene cuando son pocos. La elección depende del negocio, no del código.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un solo <code>nan</code> en tu array envenena todos los cálculos: <code>np.mean</code> da <code>nan</code>, y el <code>nan</code> se propaga por las operaciones vectorizadas como un virus. Antes de calcular, decidí la estrategia: ignorar (<code>np.nanmean</code>), reemplazar (<code>np.nan_to_num</code>) o eliminar filas (<code>datos[~np.isnan(datos).any(axis=1)]</code>).
+</div>
+
+<h2>Guardar y cargar archivos binarios .npy</h2>
+<p>Para datos intermedios grandes (resultados de un procesamiento que vas a reutilizar), el formato binario <code>.npy</code> es lo estándar: mucho más rápido de leer/escribir que CSV y ocupa menos espacio:</p>
+<pre><code>datos = np.random.default_rng(1).random((10000, 50))
+np.save("matriz_limpia.npy", datos)
+
+cargado = np.load("matriz_limpia.npy")
+print(cargado.shape)                 # (10000, 50)
+print(np.array_equal(datos, cargado))   # True</code></pre>
+<p><code>np.save</code> agrega la extensión <code>.npy</code> sola si no la ponés. Guardar con <code>.npz</code> permite varios arrays en un solo archivo comprimido:</p>
+<pre><code>X = np.random.default_rng(2).random((1000, 5))
+y = np.random.default_rng(3).integers(0, 2, size=1000)
+
+np.savez("dataset.npz", X=X, y=y)
+archivo = np.load("dataset.npz")
+print(archivo["X"].shape)            # (1000, 5)
+print(archivo["y"].shape)            # (1000,)</code></pre>
+<p>El patrón <code>X</code> (features) / <code>y</code> (objetivo) que guardás juntos en un <code>.npz</code> es exactamente el formato que luego consumen los modelos.</p>
+
+<h3>np.savetxt: guardar texto numérico</h3>
+<p>El complemento de <code>loadtxt</code> es <code>np.savetxt</code>, que escribe arrays en CSV con control del delimitador y del formato:</p>
+<pre><code>datos = np.arange(12).reshape(3, 4)
+np.savetxt("tabla.csv", datos, delimiter=",", fmt="%.2f")
+# archivo "tabla.csv":
+# 0.00,1.00,2.00,3.00
+# 4.00,5.00,6.00,7.00
+# 8.00,9.00,10.00,11.00
+
+leido = np.loadtxt("tabla.csv", delimiter=",")
+print(np.array_equal(datos, leido))    # True (con 2 decimales exactos)</code></pre>
+<p>El formato <code>fmt="%.2f"</code> controla los decimales, útil para archivos que va a leer un humano o Excel.</p>
+
+<h2>Datos aleatorios con default_rng y semilla</h2>
+<p>La API moderna de aleatoriedad de NumPy es <code>np.random.default_rng(semilla)</code>. La semilla es el número que hace reproducible el experimento: mismo código y misma semilla, mismo resultado siempre:</p>
+<pre><code>rng1 = np.random.default_rng(42)
+rng2 = np.random.default_rng(42)
+
+a = rng1.random(5)
+b = rng2.random(5)
+print(np.array_equal(a, b))    # True: reproducibilidad con la misma semilla
+
+rng3 = np.random.default_rng(7)
+print(np.array_equal(a, rng3.random(5)))   # False: semilla distinta
+
+enteros = rng1.integers(1, 100, size=10)   # 10 enteros entre 1 y 99
+print(enteros)</code></pre>
+<p>La API vieja (<code>np.random.seed</code> + <code>np.random.randint</code>) todavía funciona pero está en desuso en la documentación. La nueva se recomienda porque cada <code>rng</code> es un generador aislado: podés usar varios sin que se pisen entre sí.</p>
+
+<table>
+<thead>
+<tr><th>Función (default_rng)</th><th>Qué genera</th></tr>
+</thead>
+<tbody>
+<tr><td><code>rng.random(size)</code></td><td>Flotantes uniformes entre 0 y 1</td></tr>
+<tr><td><code>rng.integers(a, b, size)</code></td><td>Enteros entre a y b-1</td></tr>
+<tr><td><code>rng.normal(media, desvio, size)</code></td><td>Valores con distribución normal</td></tr>
+<tr><td><code>rng.choice(elementos, size)</code></td><td>Muestras aleatorias de una lista</td></tr>
+</tbody>
+</table>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: correr simulaciones o experimentos sin fijar la semilla. Dos personas (o dos corridas del mismo script) obtienen datos distintos y el resultado no se puede reproducir ni comparar. La corrección: crear el generador con <code>np.random.default_rng(2026)</code> con una semilla documentada y guardarla junto con los resultados. En el trabajo real, un experimento sin semilla es un experimento que no cuenta.
+</div>
+
+<h2>Cuándo usar NumPy vs. pandas para cargar</h2>
+<p>No siempre hay que agarrar pandas para leer un archivo. La decisión depende de qué vas a hacer después:</p>
+<table>
+<thead>
+<tr><th>Escenario</th><th>Usá NumPy</th><th>Usá pandas</th></tr>
+</thead>
+<tbody>
+<tr><td>CSV numérico puro para un modelo</td><td><code>np.loadtxt</code> / <code>np.genfromtxt</code></td><td>—</td></tr>
+<tr><td>Tabla con nombres de columnas y fechas</td><td>—</td><td><code>pd.read_csv</code></td></tr>
+<tr><td>Resultados intermedios para reutilizar</td><td><code>np.save</code> / <code>np.load</code></td><td><code>to_csv</code> / <code>to_parquet</code></td></tr>
+<tr><td>Simulación reproducible de datos</td><td><code>default_rng</code> con semilla</td><td>No aplica</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: si necesitás el nombre de las columnas, filtros por nombre o uniones, andá directo a pandas. Si es una matriz numérica que va a alimentar una operación vectorizada o un modelo, NumPy es más directo y más rápido.</p>
+
+<table>
+<thead>
+<tr><th>Función</th><th>Qué hace</th><th>Formato</th></tr>
+</thead>
+<tbody>
+<tr><td><code>np.loadtxt</code></td><td>Lee CSV numérico</td><td>Texto</td></tr>
+<tr><td><code>np.genfromtxt</code></td><td>Lee CSV tolerando faltantes y texto</td><td>Texto</td></tr>
+<tr><td><code>np.savetxt</code></td><td>Escribe CSV</td><td>Texto</td></tr>
+<tr><td><code>np.save</code> / <code>np.load</code></td><td>Guarda y carga un array binario</td><td>.npy</td></tr>
+<tr><td><code>np.savez</code> / <code>np.load</code></td><td>Guarda y carga varios arrays</td><td>.npz</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: simular, guardar, cargar y resumir</h2>
+<p>Un flujo completo que usa todo lo de la lección: simular un dataset de ventas con semilla, guardarlo en binario, cargarlo y calcular un resumen:</p>
+<pre><code>import numpy as np
+
+rng = np.random.default_rng(2026)
+ventas = rng.normal(1000, 250, size=(500, 12))   # 500 tiendas, 12 meses
+ventas = np.round(ventas, 2)
+
+np.save("ventas_anuales.npy", ventas)
+print("Guardado OK")
+
+cargado = np.load("ventas_anuales.npy")
+print(f"Shape: {cargado.shape}")
+
+anual = cargado.sum(axis=1)              # total anual por tienda
+print("Promedio anual por tienda:", round(float(anual.mean()), 2))
+print("Mejor tienda (fila):", int(anual.argmax()) + 1)
+print("Peor mes (columna):", int(cargado.sum(axis=0).argmin()) + 1)
+
+superan_meta = (anual &gt; 13000).sum()
+print(f"Tiendas sobre la meta: {superan_meta} de 500")</code></pre>
+<p>Del archivo a los insights en cinco operaciones. Y como la semilla está fija, cualquier persona del equipo que corra este script obtiene exactamente los mismos números.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>La carga y el guardado son la infraestructura de todo pipeline de datos:</p>
+<ul>
+<li><strong>En ETL</strong>: la primera etapa lee archivos (CSV desde un bucket, Excel de un informe); los resultados intermedios se guardan en binario para que la segunda etapa no vuelva a parsear.</li>
+<li><strong>En experimentación</strong>: los resultados de un experimento se guardan con su semilla en el nombre de archivo (<code>exp_2026_v2.npy</code>) para poder comparar corridas y reproducirlas.</li>
+<li><strong>En machine learning</strong>: el dataset limpio se guarda como <code>.npz</code> con <code>X</code> e <code>y</code>; el modelo se entrena con ese archivo y el mismo script corre en cualquier máquina.</li>
+<li><strong>En reportes</strong>: los datos para un dashboard se exportan a CSV para que el equipo de negocio los abra en Excel, aunque internamente se procesen en binario.</li>
+</ul>
+<p>Elegir el formato correcto es una decisión de ingeniería: el binario para velocidad y tamaño, el CSV para interoperabilidad, la semilla para reproducibilidad. Un buen pipeline combina los tres en el momento adecuado.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un archivo <code>datos.txt</code> con <code>np.savetxt</code> desde un array 3x3 y cargalo de nuevo con <code>np.loadtxt</code>.</li>
+<li>Cargá un CSV que tenga un valor vacío con <code>np.genfromtxt</code> y verificá que el faltante aparece como <code>nan</code>.</li>
+<li>Guardá un array de un millón de elementos con <code>np.save</code> y cargalo con <code>np.load</code> verificando igualdad.</li>
+<li>Creá dos generadores <code>default_rng(10)</code> y <code>default_rng(10)</code> y verificá que producen las mismas secuencias.</li>
+<li>Guardá <code>X</code> e <code>y</code> en un <code>.npz</code> y cargalos de nuevo por nombre.</li>
+</ol>
+<p>Si completaste los 5 pasos, cerraste el ciclo carga-procesa-guarda-reproduce con NumPy, listo o lista para el siguiente módulo.</p>
+<p class="lesson-end">Con la carga y el guardado, NumPy deja de ser teoría y se vuelve tu motor de trabajo diario: datos que entran, se procesan a velocidad C y salen en el formato que el resto del equipo necesita.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

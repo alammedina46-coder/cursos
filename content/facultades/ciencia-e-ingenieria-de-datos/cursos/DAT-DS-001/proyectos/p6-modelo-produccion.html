@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 6 · Modelo en producción con FastAPI - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 6 · Modelo en producción con FastAPI</h1>
+<p class="lead">Un modelo que vive en un cuaderno no le sirve a nadie. En producción se sirve como API: un servicio que recibe datos por HTTP y devuelve predicciones. Este proyecto toma el modelo del Proyecto 5 y lo convierte en un servicio real con FastAPI, probado, documentado y listo para contenedores. Es el proyecto que te diferencia en la entrevista.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una API completa: una app FastAPI que carga el modelo guardado en el Proyecto 5, valida los datos de entrada con Pydantic, expone el endpoint /predict, y se prueba desde /docs y con requests. Además vas a dejar un Dockerfile para ejecutarla en cualquier máquina.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a servir el modelo <code>modelo_diabetes_v1.pkl</code> del Proyecto 5 detrás de una <strong>API FastAPI</strong>. La app carga el pipeline, define el esquema de entrada con Pydantic (10 features del dataset de diabetes), expone <code>/predict</code> para una predicción, y queda lista para correr con Uvicorn, con Docker o publicada en Hugging Face Spaces.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que sabés llevar un modelo de entrenamiento a producción.</li>
+<li>Que diseñás una API con validación de datos con Pydantic.</li>
+<li>Que probás un endpoint real con la documentación interactiva y con requests.</li>
+<li>Que conteneizar una app con Docker no te da miedo.</li>
+<li>Que documentás cómo levantar el servicio para cualquier persona.</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Prepará la estructura</h3>
+<p>Copiá el modelo guardado del Proyecto 5 (o reentrená con su script) y armá el proyecto:</p>
+<pre><code>mi-api-modelo/
+├── app.py                  # la app FastAPI
+├── modelos/
+│   └── modelo_diabetes_v1.pkl
+├── requirements.txt
+├── Dockerfile
+├── test_api.py             # prueba con requests
+└── README.md</code></pre>
+<p>Creá el entorno e instalá las dependencias:</p>
+<pre><code>python -m venv .venv
+.venv\Scripts\activate
+pip install fastapi "uvicorn[standard]" joblib scikit-learn numpy requests</code></pre>
+
+<h3>2. La app FastAPI en app.py</h3>
+<p>La app carga el pipeline al inicio (una sola vez, no por pedido), define el modelo Pydantic con las 10 features y expone dos rutas:</p>
+<pre><code>import numpy as np
+import joblib
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="API de predicción de diabetes")
+
+modelo = joblib.load("modelos/modelo_diabetes_v1.pkl")
+
+FEATURES = ["age", "sex", "bmi", "bp", "s1", "s2", "s3", "s4", "s5", "s6"]
+
+
+class Paciente(BaseModel):
+    age: float
+    sex: float
+    bmi: float
+    bp: float
+    s1: float
+    s2: float
+    s3: float
+    s4: float
+    s5: float
+    s6: float
+
+
+@app.get("/")
+def inicio():
+    return {"mensaje": "API de predicción de diabetes", "endpoint": "/predict"}
+
+
+@app.post("/predict")
+def predecir(paciente: Paciente):
+    entrada = np.array([[getattr(paciente, f) for f in FEATURES]])
+    prediccion = modelo.predict(entrada)[0]
+    return {"prediccion": round(float(prediccion), 2)}</code></pre>
+<p>La app queda con tres rutas que conviene listar en el README:</p>
+<table>
+<thead>
+<tr><th>Ruta</th><th>Método</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>/</code></td><td>GET</td><td>Información de la API</td></tr>
+<tr><td><code>/predict</code></td><td>POST</td><td>Recibe un paciente y devuelve la predicción</td></tr>
+<tr><td><code>/docs</code></td><td>GET</td><td>Documentación interactiva generada por FastAPI</td></tr>
+</tbody>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El modelo se carga una vez fuera de las funciones. Si lo cargaras dentro de <code>/predict</code>, cada pedido leería el archivo del disco: lento e innecesario. La carga al inicio es la diferencia entre una API ágil y una que se arrastra.
+</div>
+
+<h3>3. Corré la API</h3>
+<p>Con Uvicorn se levanta el servidor. El flag <code>--reload</code> reinicia la app automáticamente cuando cambiás el código (ideal para desarrollar):</p>
+<pre><code>uvicorn app:app --reload</code></pre>
+<p>En el navegador abrí <code>http://127.0.0.1:8000/docs</code>: FastAPI genera documentación interactiva gratuita. Ahí podés hacer clic en <code>/predict</code>, completar el cuerpo JSON y ejecutar la predicción sin escribir una línea. Es tu primer servicio funcionando.</p>
+
+<h3>4. Probá con requests</h3>
+<p>La prueba automatizada usa la librería <code>requests</code>. Guardala en <code>test_api.py</code> y ejecutala con la API corriendo:</p>
+<pre><code>import requests
+
+url = "http://127.0.0.1:8000/predict"
+cuerpo = {
+    "age": 0.02, "sex": 0.05, "bmi": -0.01, "bp": 0.01,
+    "s1": -0.03, "s2": 0.01, "s3": 0.0, "s4": 0.01,
+    "s5": 0.02, "s6": -0.01,
+}
+
+respuesta = requests.post(url, json=cuerpo)
+print("Código de estado:", respuesta.status_code)
+print("Respuesta:", respuesta.json())
+
+invalida = requests.post(url, json={"age": "mucho"})
+print("JSON inválido ->", invalida.status_code)</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Probalo siempre con un JSON inválido (por ejemplo, <code>"age": "mucho"</code>). Pydantic debe responder con un error 422 y un mensaje claro. Si tu API devuelve otra cosa o directamente explota, la validación no está funcionando y datos sucios pueden llegar al modelo.
+</div>
+
+<h3>5. Más robustez: errores y predicción por lote</h3>
+<p>Una API real se prepara para lo inesperado. Pydantic ya rechaza tipos inválidos con un 422, pero los valores imposibles necesitan validación propia con <code>HTTPException</code>. Y un endpoint por lote sirve cuando hay que predecir muchos casos de una vez. Como el dataset de diabetes viene normalizado (los valores rondan entre -0,2 y 0,25), validamos ese rango para el ejemplo:</p>
+<pre><code>from typing import List
+from fastapi import HTTPException
+
+
+@app.post("/predict")
+def predecir(paciente: Paciente):
+    if not -0.2 &lt;= paciente.age &lt;= 0.25:
+        raise HTTPException(
+            status_code=422, detail="age fuera del rango esperado"
+        )
+    entrada = np.array([[getattr(paciente, f) for f in FEATURES]])
+    prediccion = modelo.predict(entrada)[0]
+    return {"prediccion": round(float(prediccion), 2)}
+
+
+@app.post("/predict/batch")
+def predecir_lote(pacientes: List[Paciente]):
+    filas = [[getattr(p, f) for f in FEATURES] for p in pacientes]
+    predicciones = modelo.predict(np.array(filas))
+    return {"predicciones": [round(float(v), 2) for v in predicciones]}</code></pre>
+<p>Con <code>List[Paciente]</code> de Pydantic, el endpoint de lote valida cada elemento del arreglo automáticamente. Después de recargar la app, probá <code>/predict/batch</code> desde <code>/docs</code> con un arreglo de dos pacientes.</p>
+
+<h3>6. Contene izá con Docker</h3>
+<p>El Dockerfile deja la app lista para correr en cualquier máquina o en la nube. Copiá el código, instalá dependencias y levantá Uvicorn:</p>
+<pre><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY modelos/ ./modelos
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+<p>Para construir y ejecutar el contenedor:</p>
+<pre><code>docker build -t api-diabetes .
+docker run -p 8000:8000 api-diabetes</code></pre>
+<p>Con Docker, tu servicio corre idéntico en tu máquina, en un servidor o en la nube. Es exactamente lo que pasa en producción en las empresas.</p>
+
+<h3>7. Publicá (opcional): Hugging Face Spaces</h3>
+<p>Para mostrar el servicio en vivo, subí el repo a GitHub y creá un Space en Hugging Face: SDK <strong>Docker</strong>, apuntá al repositorio y el Space construye el contenedor solo. En minutos tenés una URL pública <code>https://TU_USUARIO-nombre-space.hf.space/docs</code>. Si preferís un host de APIs, Railway o Render funcionan igual y gratis para proyectos chicos.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Documentá en el README los pasos exactos para levantar el servicio: crear entorno, instalar dependencias, correr <code>uvicorn app:app</code>, abrir <code>/docs</code> y un ejemplo de cuerpo JSON. Si un reclutador corre tu repo y funciona en tres comandos, ya ganaste.
+</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Agregá una ruta <code>/health</code> que devuelva <code>{"estado": "ok"}</code> y probala desde el navegador.</li>
+<li>Probalo por lote desde <code>/docs</code> con un arreglo de dos pacientes y verificá que devuelva dos predicciones.</li>
+<li>Cambiá el modelo de la API por otra versión (<code>v2</code>) y confirmá que <code>/docs</code> sigue funcionando sin tocar el endpoint.</li>
+<li>Escribí en el README los pasos exactos para levantar la API desde cero en una máquina nueva.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Errores comunes en producción: olvidar el <code>requirements.txt</code> con versiones exactas (el modelo carga en tu máquina y no en la nube), no validar la entrada (un <code>string</code> que llega como número rompe el modelo con un error feo), y dejar secretos o rutas absolutas en el código. Además, en Docker todo se copia adentro del contenedor: verificá que el <code>.pkl</code> exista en la imagen antes de desplegar.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La API es el contrato</strong>: el equipo que consume el modelo (backend, app) acuerda el formato del JSON con el equipo de datos. Pydantic hace visible ese contrato en <code>/docs</code>.</li>
+<li><strong>Se versiona la API junto al modelo</strong>: si la API cambia o el modelo cambia, se registra. Un endpoint viejo apuntando a un modelo nuevo es un error clásico de despliegue.</li>
+<li><strong>Se monitorea, no se publica y listo</strong>: latencia, errores y distribución de predicciones se observan. Si las predicciones empiezan a verse raras, se investiga antes de que el negocio lo note.</li>
+<li><strong>El despliegue se automatiza</strong>: cada cambio en el repo dispara una build y un deploy (CI/CD). El Dockerfile es el primer paso hacia eso.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li><code>uvicorn app:app</code> levanta el servicio sin errores.</li>
+<li><code>/docs</code> muestra las dos rutas y el esquema de Pydantic.</li>
+<li><code>/predict</code> devuelve una predicción numérica con un JSON válido.</li>
+<li>Un JSON inválido devuelve error 422, no un crash.</li>
+<li><code>test_api.py</code> corre y responde con estado 200.</li>
+<li>El Dockerfile construye y el contenedor responde en el puerto 8000.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub con <code>app.py</code>, <code>test_api.py</code>, <code>Dockerfile</code> y <code>requirements.txt</code>.</li>
+<li>El modelo <code>modelos/modelo_diabetes_v1.pkl</code> y el README con los pasos para levantar.</li>
+<li>Un ejemplo de respuesta de la API documentado en el README.</li>
+<li>Si lo publicaste, el link del Space en el README y en tu perfil.</li>
+<li>Una captura de <code>/docs</code> mostrando el endpoint funcionando.</li>
+</ul>
+
+<p class="lesson-end">Ya tenés el ciclo completo: un modelo que entrena y una API que lo sirve. El último proyecto te enseña a presentar todo esto de forma que un reclutador lo entienda y te quiera entrevistar.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

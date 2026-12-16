@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción al blue team y SOC - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 5 · Blue team y SOC</span>
+</header>
+<main class="lesson-content">
+<h1>Introducción al blue team y SOC</h1>
+<p class="lead">El blue team es el lado defensivo de la ciberseguridad: la gente que monitorea, detecta, analiza y responde a los ataques. En esta lección vas a ver qué hace un blue team real y cómo funciona un SOC (Security Operations Center), el centro donde se concentran las alertas y la vigilancia 24x7 de una organización.</p>
+<blockquote>En el SOC hay una frase que se repite: "No se trata de saber si te van a atacar, sino cuándo". Tu trabajo como analista es que la organización esté preparada para ese momento.</blockquote>
+
+<h2>¿Qué es el blue team?</h2>
+<p>El blue team agrupa todas las tareas defensivas: monitoreo, detección, respuesta, investigación y mejora continua de las defensas. Mientras el red team intenta romper sistemas, el blue team se encarga de que romperlos sea cada vez más difícil y de que, si algo se rompe, se detecte y se contenga rápido.</p>
+<p>No es un rol aislado: el blue team trabaja con infraestructura para aplicar hardening, con el equipo de malware para entender amenazas, y con gestión de riesgos para priorizar esfuerzos. Todo lo que viste en los módulos anteriores confluye acá en operación continua.</p>
+<p>En el mundo real, el blue team se organiza en especialidades: hay analistas de SOC que viven frente al SIEM, ingenieros de detección que escriben las reglas, y cazadores de amenazas que buscan lo que las reglas no ven. Podés arrancar en cualquiera de esas puertas y crecer hacia las otras, porque la base es la misma: entender cómo funciona un ataque y cómo se ve en los datos.</p>
+
+<h3>Blue team vs red team</h3>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Blue team</th><th>Red team</th></tr>
+</thead>
+<tbody>
+<tr><td>Objetivo</td><td>Defender y detectar</td><td>Atacar y evadir</td></tr>
+<tr><td>Mentalidad</td><td>Prevención y resiliencia</td><td>Persistencia y creatividad</td></tr>
+<tr><td>Herramientas</td><td>SIEM, EDR, IDS/IPS, SOAR</td><td>Exploits, C2, phishing, pivoting</td></tr>
+<tr><td>Resultado</td><td>Alertas, reportes, mejoras</td><td>Hallazgos, brechas demostradas</td></tr>
+<tr><td>Ritmo</td><td>Continuo, 24x7</td><td>Por campañas y ejercicios</td></tr>
+</tbody>
+</table>
+<p>Los dos equipos trabajan juntos en organizaciones maduras: el red team testea las defensas que el blue team construye, y los hallazgos se convierten en mejoras del monitoreo y del hardening. Cuando los ves operando bien, no son rivales: son dos lados del mismo ciclo de mejora.</p>
+
+<h2>Qué es un SOC y para qué sirve</h2>
+<p>El SOC es el centro de operaciones de seguridad: un equipo con herramientas que centraliza la telemetría de toda la organización (servidores, red, endpoints, cloud) y la vigila en busca de actividad maliciosa. Su misión principal es reducir el tiempo entre la intrusión y la detección, algo que se mide con el MTTD (Mean Time to Detection).</p>
+<p>El SOC no es solo una sala con pantallas: es un conjunto de personas con procesos definidos apoyados en tecnología. Si falta alguno de los tres, el SOC se convierte en una sala con pantallas. Por eso los equipos maduros invierten tanto en playbooks como en herramientas.</p>
+
+<h3>Estructura típica de un SOC</h3>
+<table>
+<thead>
+<tr><th>Rol</th><th>Responsabilidades</th></tr>
+</thead>
+<tbody>
+<tr><td>Analista nivel 1 (T1)</td><td>Revisa alertas, filtra falsos positivos, triage inicial.</td></tr>
+<tr><td>Analista nivel 2 (T2)</td><td>Investiga a fondo, correlaciona eventos, propone contención.</td></tr>
+<tr><td>Analista nivel 3 (T3)</td><td>Threat hunting, análisis de malware, reglas de detección.</td></tr>
+<tr><td>SOC Manager</td><td>Métricas, reportes a gerencia, gestión de recursos.</td></tr>
+<tr><td>Ingenieros de detección</td><td>Crean y mantienen las reglas de SIEM y EDR.</td></tr>
+</tbody>
+</table>
+<p>La carrera de un analista suele arrancar en T1: atender el flujo de alertas, aprender a distinguir señal de ruido y dominar las herramientas. El salto a T2 llega cuando ya sabés investigar, y a T3 cuando construís detección propia. Es una de las carreras con mejor proyección del sector, porque se aprende en el trabajo y la demanda supera a la oferta.</p>
+
+<h3>Dónde trabaja un analista de SOC</h3>
+<p>Los SOCs operan por turnos que cubren las 24 horas, y la mayoría de las alertas no llegan de noche por casualidad: los atacantes prueban horarios en que el equipo es más chico. Los turnos pueden ser diurnos, nocturnos o rotativos, y muchos equipos modernos usan un esquema híbrido con un core local y otro remoto.</p>
+<p>También hay una diferencia entre SOC interno (sos empleado de la empresa que defendés) y SOC de proveedor (MSSP: defendés a clientes). En un MSSP manejás múltiples redes al mismo tiempo, con playbooks distintos por cliente. Es una puerta de entrada muy común al mundo real porque hay más vacantes.</p>
+
+<h3>Métricas del SOC</h3>
+<p>El SOC se gestiona con números, no con sensaciones. Las métricas se definen en la preparación, se miden con los tickets y se revisan en las reuniones de gestión. Las principales son:</p>
+<table>
+<thead>
+<tr><th>Métrica</th><th>Qué mide</th><th>Cómo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>MTTD</td><td>Tiempo medio hasta detectar</td><td>Cuánto tarda en verse un ataque</td></tr>
+<tr><td>MTTA</td><td>Tiempo medio hasta asignar</td><td>Cuánto tarda una alerta en tener analista</td></tr>
+<tr><td>MTTR</td><td>Tiempo medio hasta resolver</td><td>Qué tan rápida es la respuesta</td></tr>
+<tr><td>FPR (tasa de falsos positivos)</td><td>Alertas falsas sobre el total</td><td>Calidad de las reglas de detección</td></tr>
+<tr><td>% de alertas triageadas a tiempo</td><td>Cumplimiento de SLA</td><td>Salud operativa del equipo</td></tr>
+</tbody>
+</table>
+<p>Una sola métrica nunca cuenta la historia completa: bajar el MTTR no sirve si el FPR está por las nubes y el equipo está saturado. Las métricas se leen en conjunto y con el contexto del negocio.</p>
+<p>Las métricas también son una herramienta de presupuesto: "necesitamos otro analista porque el % de triage a tiempo cayó al 60% en el último trimestre" es un argumento que gerencia entiende y aprueba. El analista que domina sus métricas tiene voz en la mesa donde se decide el dinero.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En una entrevista te van a preguntar por el "silencio que no está": un SOC no solo responde alertas, también busca lo que no debería estar ahí. Contar una anécdota de triage bien hecha te diferencia de alguien que solo leyó teoría.
+</div>
+
+<h2>Telemetría y herramientas del blue team</h2>
+<p>El SOC no puede defender lo que no ve. La telemetría llega de fuentes como Sysmon en Windows, auditd en Linux, logs de firewall y proxy, y conectores de cloud. Todo eso confluye en un SIEM, donde se correlaciona y se convierte en alertas.</p>
+<ul>
+<li><strong>Splunk o Elastic</strong>: almacenamiento, búsqueda y correlación de logs.</li>
+<li><strong>EDR (Microsoft Defender, CrowdStrike, SentinelOne)</strong>: visibilidad sobre los endpoints.</li>
+<li><strong>IDS/IPS</strong>: reglas de detección en la red (Suricata, Snort).</li>
+<li><strong>Zeek</strong>: metadata de conexiones de red para análisis posterior.</li>
+<li><strong>Wazuh</strong>: alternativa open source para HIDS y compliance.</li>
+<li><strong>MITRE ATT&CK</strong>: lenguaje común para clasificar técnicas de ataque.</li>
+</ul>
+
+<h3>Calidad de la señal</h3>
+<p>Recolectar datos no alcanza: hay que saber qué señal es confiable. Un log de autenticación tiene una fuente clara, pero un log de aplicación mal estructurado puede ser ruido puro. Los equipos miden el "signal-to-noise" de cada fuente y priorizan las que dan alertas accionables.</p>
+<p>El despliegue de telemetría también es político: conectar un agente en un servidor de producción requiere acordarlo con el equipo de sistemas y probarlo antes. Un analista que sabe negociar con infraestructura avanza el doble de rápido que uno que solo pide logs.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un SOC con 20.000 alertas al día y dos analistas no funciona: se ahoga en falsos positivos y las alertas reales se pierden. Antes de sumar más sensores hay que afinar las reglas y trabajar la calidad de la señal, no solo la cantidad.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+El error clásico: apagar una regla de SIEM porque "molesta" con falsos positivos, sin investigar la causa raíz ni documentar el cambio. Semanas después, un ataque real pasa desapercibido por esa regla desactivada.
+<strong class="tag">Corrección</strong>
+Nunca se desactiva una regla sin triage documentado. Si molesta, se ajusta el umbral, se testea con datos históricos y se valida con el equipo antes de modificar o eliminar.
+</div>
+
+<h2>Ejemplo completo</h2>
+<p>Un analista de nivel 1 recibe una alerta de múltiples intentos de login fallidos en un servidor. Primero confirma que el evento sea real con una búsqueda en Splunk:</p>
+<pre><code>index=windows EventCode=4625
+| stats count by WorkstationName, IpAddress, Account
+| sort - count
+| where count &gt; 10</code></pre>
+<p>Luego revisa si esos intentos vinieron de una misma IP y en qué ventana de tiempo, y si después hubo un login exitoso (EventCode 4624):</p>
+<pre><code>index=windows EventCode=4624 IpAddress=&lt;IP_SOSPECHOSA&gt;
+| timechart span=30m count by dest_user</code></pre>
+<p>Si el ataque fue exitoso, escala a T2 para que investigue el equipo comprometido y proponga contención. El cierre del ticket incluye qué se vio, qué se descartó y qué recomendación se dejó para el equipo de infraestructura. Ese ticket es el insumo del informe diario que el SOC Manager le manda a gerencia, y también alimenta la métrica de MTTD de la semana.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El triage tiene hora de inicio</strong>: las alertas se asignan con SLA; si un analista no puede resolver en el tiempo establecido, se escala sin esperar a que "termine algo".</li>
+<li><strong>Todo queda documentado</strong>: cada alerta investigada se cierra con un ticket que explica qué se vio, qué se hizo y por qué se cierra. La documentación es el producto del SOC.</li>
+<li><strong>Se buscan los cinco W</strong>: qué pasó, quién, cuándo, dónde y cómo. El "cómo" es el que abre la investigación, y el "por qué" se responde después del incidente.</li>
+<li><strong>Los playbooks mandan</strong>: para cada tipo de alerta hay pasos predefinidos; improvisar es la excepción, no la regla. Un analista que salta los pasos genera incidentes nuevos.</li>
+<li><strong>Se mide todo</strong>: el tiempo medio de detección (MTTD) y de respuesta (MTTR) son las métricas que mira la gerencia, y cada ticket alimenta esos números.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Anotá en papel el flujo de una alerta desde que llega al SIEM hasta que se cierra el ticket, con sus 4 etapas (llegada, triage, investigación, cierre).</li>
+<li>Elegí un tipo de alerta típica (por ejemplo, login fallido) y definí sus 5 pasos de triage, anotando qué dato descartás en cada uno.</li>
+<li>Buscá en MITRE ATT&CK tres técnicas de "Credential Access" y copiá su ID junto a una oración que explique cada una.</li>
+<li>Pensá qué telemetría necesitarías para detectar cada una de esas técnicas y anotá cuál te falta en tu lab.</li>
+<li>Escribí una métrica MTTD para tu flujo y explicá cómo la medirías con los logs disponibles en tu laboratorio.</li>
+</ol>
+<p class="lesson-end">Siguiente lección: SIEM: correlación de eventos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

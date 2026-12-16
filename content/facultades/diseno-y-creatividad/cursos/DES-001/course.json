@@ -1,0 +1,38 @@
+{
+  "id": "DES-001",
+  "slug": "des-001",
+  "titulo": "Fundamentos del diseño",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Teoría del diseño, equilibrio, contraste, jerarquía visual, alineación, proximidad, repetición y espacio en blanco.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fundamentos del diseño"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fundamentos del diseño en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-001/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 2,
+  "leccionesTotales": 12,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "SEC-APP-001",
+  "slug": "seguridad-web",
+  "titulo": "Curso Completo de Seguridad Web",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Aprende seguridad de aplicaciones web desde cero hasta nivel laboral: OWASP Top 10, inyecciones, XSS y CSRF, autenticación, hardening, auditoría y pentesting, APIs, cloud y DevSecOps, con proyectos de portafolio.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de curso completo de seguridad web"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de curso completo de seguridad web en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-APP.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-APP-001/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-APP-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 10,
+  "leccionesTotales": 57,
+  "proyectos": 7,
+  "color": "#ef4444"
+}

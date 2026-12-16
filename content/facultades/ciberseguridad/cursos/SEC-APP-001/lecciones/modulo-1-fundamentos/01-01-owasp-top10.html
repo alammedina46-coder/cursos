@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Top 10: panorama general - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP Top 10: panorama general</h1>
+<p class="lead">El OWASP Top 10 es la lista más citada de la seguridad web: las diez categorías de riesgo que aparecen con más frecuencia en las aplicaciones reales. No es un estándar de obligado cumplimiento, pero sí el mapa con el que todos los equipos se entienden. Esta lección te da el panorama completo: qué significa cada categoría, con un ejemplo breve, y por qué esta lista es el punto de partida de todo análisis.</p>
+
+<blockquote>
+El Top 10 no te dice qué vulnerabilidades hay: te dice cuáles importan primero. Cuando un cliente te pide "una mirada rápida de seguridad", lo primero que hace cualquier analista es recorrer mentalmente esta lista contra la aplicación.
+</blockquote>
+
+<h2>Qué es OWASP y por qué existe el Top 10</h2>
+<p><strong>OWASP</strong> (Open Worldwide Application Security Project) es una fundación sin fines de lucro que publica estándares, herramientas y guías de seguridad web abiertas. Su Top 10 se actualiza cada pocos años (la versión vigente es de 2021) a partir de datos de empresas de seguridad y encuestas de la industria. El Top 10 es la herramienta de comunicación universal: permite decir "esto es un A03 Broken Access Control" y que cualquier analista del mundo sepa exactamente de qué se habla.</p>
+<table>
+<thead>
+<tr><th>Año</th><th>Cambio principal</th></tr>
+</thead>
+<tbody>
+<tr><td>2017</td><td>Se organiza por categorías de riesgo amplias</td></tr>
+<tr><td>2021</td><td>Broken Access Control sube al puesto 1</td></tr>
+<tr><td>2021</td><td>Se suman categorías modernas: Software and Data Integrity Failures, SSRF</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se construye el ranking</h3>
+<p>El Top 10 se arma con datos de incidentes reportados: cuánto aparece cada debilidad, qué tan explotable es y qué tan grave es su impacto. Por eso el orden cambia entre versiones: la industria mejora en algunas cosas y aparecen nuevas superficies. Lo importante para el estudiante no es memorizar el puesto exacto, sino reconocer cada categoría cuando la ve en una aplicación.</p>
+<p>La edición 2021 incorporó por primera vez categorías que antes estaban dispersas o no existían, como Software and Data Integrity Failures (A08) y Server-Side Request Forgery (A10). Esa evolución muestra que la lista refleja el mundo real: los ataques a cadenas de suministro y a las nubes públicas crecieron, y la lista los refleja. Entender el porqué de cada cambio ayuda a leer la lista como un documento vivo y no como una tabla grabada en piedra.</p>
+
+<h2>Las diez categorías, con un ejemplo cada una</h2>
+<p>Recorramos el Top 10 (edición 2021) categoría por categoría. Cada una será desarrollada en profundidad en los módulos siguientes del curso; acá está el mapa.</p>
+<table>
+<thead>
+<tr><th>#</th><th>Categoría</th><th>Ejemplo breve</th></tr>
+</thead>
+<tbody>
+<tr><td>A01</td><td>Broken Access Control</td><td>Cambiar el ID de la URL y ver datos de otro usuario</td></tr>
+<tr><td>A02</td><td>Cryptographic Failures</td><td>Guardar contraseñas en texto plano o viajar en HTTP</td></tr>
+<tr><td>A03</td><td>Injection</td><td>SQLi: <code>1' OR '1'='1</code> en un login</td></tr>
+<tr><td>A04</td><td>Insecure Design</td><td>Lógica de negocio: cambiar el precio del carrito</td></tr>
+<tr><td>A05</td><td>Security Misconfiguration</td><td>Headers de seguridad ausentes, errores verbosos</td></tr>
+<tr><td>A06</td><td>Vulnerable and Outdated Components</td><td>Una librería con CVE conocida sin parchear</td></tr>
+<tr><td>A07</td><td>Identification and Authentication Failures</td><td>Login sin límite de intentos, sesiones predecibles</td></tr>
+<tr><td>A08</td><td>Software and Data Integrity Failures</td><td>CI/CD sin validar la procedencia del código</td></tr>
+<tr><td>A09</td><td>Security Logging and Monitoring Failures</td><td>No registrar intentos de acceso fallidos</td></tr>
+<tr><td>A10</td><td>Server-Side Request Forgery</td><td>Hacer que el servidor consulte 169.254.169.254</td></tr>
+</tbody>
+</table>
+
+<h3>Las tres primeras, las que más vas a ver</h3>
+<p>Broken Access Control (A01), Cryptographic Failures (A02) e Injection (A03) concentran la mayor parte de los hallazgos reales. En los exámenes y entrevistas casi siempre se pregunta por estas tres, y los ejercicios de laboratorio del curso las practican primero. Dominarlas es dominar la mitad del oficio.</p>
+<p>La suma de las tres explica también por qué el Top 10 se mantiene vigente: no son errores exóticos, sino fallos cotidianos de diseño y de código que se repiten en proyectos de todo tamaño. Cuando una empresa dice que "está al día con el Top 10", en la práctica está diciendo que atacó esas tres categorías de forma consistente en su pipeline.</p>
+
+<h2>Cómo leer el Top 10 en un análisis real</h2>
+<p>El analista no espera a que un escáner le diga "esto es A02": aprende a reconocer los patrones. Un formulario de login sin límite de intentos sugiere A07. Una respuesta de error con stack trace sugiere A05. Un endpoint que devuelve recursos por ID sin validar sugiere A01. La lista funciona como checklist mental: al recorrer una aplicación, se tacha mentalmente cada categoría que "parece estar cubierta" y se investiga la que no.</p>
+<ul>
+<li>El Top 10 se usa en reuniones de diseño, auditorías y entrevistas.</li>
+<li>El Top 10 no es una certificación ni un test: es un lenguaje común.</li>
+<li>Cada categoría tiene su propio módulo profundo en este curso.</li>
+<li>La versión 2021 se complementa con ASVS (lección 01-06) para verificación fina.</li>
+</ul>
+
+<h3>De la lista al riesgo concreto</h3>
+<p>El Top 10 habla de categorías; el trabajo del analista es bajar cada categoría a un hallazgo concreto y reproducible. "Hay un problema de inyección" no sirve en un reporte; "el parámetro id de /producto permite inyección SQL y devuelve datos de la tabla users" sí. El Top 10 es la semilla, el reporte es la fruta.</p>
+<p>Esa bajada de nivel exige práctica: entrenar el ojo para reconocer el patrón de cada categoría en aplicaciones distintas. Por ejemplo, una categoría A05 se ve en el header de respuesta antes que en el código; una A07 se huele en el formulario de login antes que en la base de datos. El lab del curso está diseñado para que cada sección de DVWA y cada challenge de Juice Shop te dé práctica en ese reconocimiento.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es usar el Top 10 como lista de tareas automática: "escanee y marqué las categorías que aparecen". Un escáner no confirma categorías, y dos aplicaciones pueden tener la misma categoría A01 con riesgos muy distintos. La corrección: el Top 10 se usa como hipótesis de trabajo que se confirma o descarta con prueba manual reproducible, nunca como veredicto.
+</div>
+
+<h2>Ejemplo completo: mapear un lab contra el Top 10</h2>
+<p>Este flujo toma el laboratorio DVWA local y lo mapea contra el Top 10, encontrando un ejemplo real de cada categoría visible. Es el ejercicio de "leer la aplicación con la lista en la cabeza".</p>
+<pre><code># DVWA local en 127.0.0.1:8080, nivel de seguridad bajo
+
+# A01 Broken Access Control
+curl -s "http://127.0.0.1:8080/vulnerabilities/sqli/?id=2" \
+  -b "PHPSESSID=abc123; security=low"
+# -> devuelve los datos del usuario 2 sin validar
+
+# A03 Injection
+curl -s "http://127.0.0.1:8080/vulnerabilities/sqli/?id=1'%20OR%20'1'='1&Submit=Submit" \
+  -b "PHPSESSID=abc123; security=low"
+# -> devuelve múltiples usuarios: SQLi confirmada
+
+# A05 Security Misconfiguration
+curl -sI "http://127.0.0.1:8080/vulnerabilities/exec/"
+# -> falta X-Frame-Options, faltan headers de seguridad
+
+# A10 SSRF (verificar si un endpoint consulta URLs)
+# -> se revisa manualmente si existe una función de
+#    "cargar por URL" y se le pide 127.0.0.1</code></pre>
+<p>Con pocos comandos, el lab quedó mapeado contra el Top 10. Ese mapeo inicial es la primera página de cualquier informe de auditoría.</p>
+<p>Notá el detalle de la sesión: todos los requests llevan la cookie <code>PHPSESSID</code> y el valor <code>security=low</code> en la cabecera, porque la mayoría de las secciones de DVWA solo funcionan con la sesión activa. Sin esa cookie, las respuestas serían redirecciones al login y el mapeo daría falsos negativos. Mantener el estado de sesión es parte del oficio desde la primera lección.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se mapea la app contra el Top 10 al inicio</strong>: el informe de una auditoría arranca con un "mapa de riesgo" que asocia cada módulo de la app con categorías probables.</li>
+<li><strong>Se usa el lenguaje común en el equipo</strong>: los desarrolladores entienden "A01" tan bien como el analista; la lista evita malentendidos entre áreas.</li>
+<li><strong>Se prioriza por categoría y por evidencia</strong>: un A01 con exploit reproducible pesa más que cinco menciones genéricas a A05.</li>
+<li><strong>Se actualiza con las versiones nuevas</strong>: al publicarse un Top 10 nuevo, el equipo revisa qué cambió y qué implica para sus apps.</li>
+<li><strong>Se practica el reconocimiento en cada lab</strong>: cada sección de DVWA se asocia mentalmente a su categoría del Top 10, de modo que el mapa quede grabado antes de pasar a los módulos de explotación.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA local y navegá por cada sección del menú lateral; anotá a qué categoría del Top 10 corresponde cada sección.</li>
+<li>Elegí una sección y verificá con curl un hallazgo que confirme su categoría (por ejemplo SQLi en la sección de inyección).</li>
+<li>Armá una tabla en tu apunte con las diez categorías y un ejemplo propio distinto del del curso.</li>
+<li>Revisá los headers de DVWA con <code>curl -sI</code> y listá los de seguridad que faltan (asociados a A05).</li>
+<li>Escribí un párrafo explicando por qué Broken Access Control llegó al puesto 1 en 2021 y qué implica para el diseño.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya leés cualquier aplicación con la lista mental del Top 10: la base de todos los módulos que siguen.</p>
+<p class="lesson-end">Siguiente lección: autenticación y sesiones, la puerta de entrada de toda la seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

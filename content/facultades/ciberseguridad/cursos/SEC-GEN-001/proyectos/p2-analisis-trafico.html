@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 2 · Análisis de tráfico con Wireshark - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 2 · Análisis de tráfico con Wireshark</h1>
+<p class="lead">Wireshark es la herramienta que todo analista de seguridad abre el primer día de trabajo: capturar tráfico y entenderlo es la base de la detección y de la respuesta a incidentes. En este proyecto vas a generar tráfico propio en tu laboratorio, capturarlo, analizarlo con filtros y documentar los hallazgos como si fueran parte de una investigación real.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una captura de tráfico propia y analizada de punta a punta: un handshake TCP seguido paso a paso, consultas DNS identificadas, tráfico HTTP en texto claro (con una credencial capturada en tu propio laboratorio) y un informe de análisis en tu portafolio.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Generar tráfico controlado entre dos máquinas de tu laboratorio.</li>
+<li>Capturarlo con Wireshark y organizar el archivo <code>.pcapng</code>.</li>
+<li>Aplicar filtros de display y de captura para aislar conversaciones.</li>
+<li>Seguir un handshake TCP y una consulta DNS de punta a punta.</li>
+<li>Documentar el análisis en un informe con conclusiones.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>Todo el tráfico se genera dentro del laboratorio aislado del Proyecto 1. Usás Wireshark en tu máquina Kali y generás tráfico hacia la máquina objetivo (Metasploitable 2): una consulta web HTTP, una consulta DNS y una sesión de login con credenciales que vos mismo inventás. Nada de esto involucra redes ajenas.</p>
+<div class="callout danger">
+<strong class="tag">Seguridad</strong>
+Capturar tráfico de redes que no son tuyas puede violar leyes de interceptación de comunicaciones. Este proyecto captura únicamente el tráfico que vos generás entre tus propias máquinas. La habilidad de Wireshark no es "espiar": es analizar el tráfico propio para defender redes ajenas cuando te lo autorizan.
+</div>
+
+<h2>Etapa 1 · Generar y capturar tráfico</h2>
+<p>Primero generá tráfico variado entre las dos máquinas del laboratorio. Desde Kali, hacé una petición web a la máquina objetivo, una consulta DNS y un login a una página que pida usuario y contraseña (Metasploitable 2 trae páginas de prueba con formularios).</p>
+<pre><code># Desde Kali, contra la máquina objetivo del laboratorio
+curl -I http://192.168.56.101/          # petición HTTP
+curl -X POST -d "user=admin&pass=admin123" \
+  http://192.168.56.101/dvwa/login.php  # login con credencial propia
+nslookup localhost                      # genera consulta DNS</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para que la captura quede prolija, arrancá a capturar recién antes de generar el tráfico y cortá apenas termina: una captura de treinta segundos con pocas conversaciones se analiza en minutos, y una captura de media hora con ruido se analiza en horas. Menos es más.
+</div>
+
+<h2>Etapa 2 · Filtrar y aislar conversaciones</h2>
+<p>Con el <code>.pcapng</code> abierto, empezá a filtrar. Los filtros de display no borran paquetes: solo ocultan los que no coinciden. Aprendé a aislar una conversación por IP, por protocolo y por puerto:</p>
+<pre><code># Filtros de display que vas a usar
+ip.addr == 192.168.56.101          # todo el tráfico de esa IP
+tcp.port == 80                     # tráfico web
+http                                # solo paquetes HTTP
+dns                                 # solo consultas DNS
+tcp.flags.syn == 1 && tcp.flags.ack == 0   # los SYN del handshake</code></pre>
+<p>La práctica de filtros es la habilidad central del análisis. En una entrevista te van a pedir "aislá el tráfico de una IP" y esperan que respondas con un filtro, no que busques a mano en la lista.</p>
+<table>
+<thead>
+<tr><th>Filtro</th><th>Para qué se usa</th></tr>
+</thead>
+<tbody>
+<tr><td><code>ip.addr == 192.168.56.101</code></td><td>Aislar todo el tráfico de una dirección</td></tr>
+<tr><td><code>tcp.port == 80</code></td><td>Ver solo el tráfico web de una conversación</td></tr>
+<tr><td><code>http.request</code></td><td>Ver solo las peticiones HTTP (no las respuestas)</td></tr>
+<tr><td><code>dns</code></td><td>Ver solo consultas y respuestas DNS</td></tr>
+</tbody>
+</table>
+
+<h3>Las tres columnas que importan</h3>
+<p>En la lista de paquetes, la columna <strong>Info</strong> es la que resume cada paquete: los flags TCP, los códigos HTTP y los nombres de dominio DNS aparecen ahí. Antes de entrar en la vista de bytes, entrenate a leer el análisis en la columna Info: te ahorra abrir cientos de paquetes.</p>
+
+<h2>Etapa 3 · Seguir un handshake TCP</h2>
+<p>El momento más didáctico del proyecto: seguir un handshake TCP de tres pasos. Filtrá por el puerto 80 y buscá la secuencia SYN, SYN-ACK, ACK. Marcá cada uno y anotá los números de secuencia para confirmar que el tercer ACK es la respuesta esperada.</p>
+<pre><code># Filtrar y marcar los paquetes del handshake
+tcp.port == 80 && (tcp.flags.syn == 1)
+
+# Para cada paquete anotá:
+#  1. SYN        Seq = X                  (cliente pide conexión)
+#  2. SYN-ACK    Seq = Y, Ack = X+1       (servidor acepta)
+#  3. ACK        Seq = X+1, Ack = Y+1     (cliente confirma)</code></pre>
+<table>
+<thead>
+<tr><th>Paso</th><th>Origen a Destino</th><th>Flags</th><th>Qué significa</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Kali a Objetivo</td><td>SYN</td><td>Cliente pide abrir conexión</td></tr>
+<tr><td>2</td><td>Objetivo a Kali</td><td>SYN-ACK</td><td>Servidor acepta y sincroniza</td></tr>
+<tr><td>3</td><td>Kali a Objetivo</td><td>ACK</td><td>Cliente confirma, conexión lista</td></tr>
+</tbody>
+</table>
+<p>Después de los tres paquetes, la conexión está establecida y el tráfico HTTP fluye por ella. Ese ciclo se repite en cada sesión web y es lo primero que se busca al analizar una conexión.</p>
+
+<h2>Etapa 4 · El hallazgo: credenciales en texto claro</h2>
+<p>El punto fuerte del proyecto es encontrar lo que el HTTP en texto claro expone. En el login que hiciste con <code>curl</code>, seguí los paquetes HTTP y mirá el payload: el usuario y la contraseña viajan legibles porque HTTP no cifra. Para eso usás la función <strong>Follow HTTP Stream</strong> (botón derecho sobre un paquete HTTP): Wireshark reconstruye la conversación completa.</p>
+<pre><code># Desde la ventana de Follow HTTP Stream vas a ver el payload:
+POST /dvwa/login.php HTTP/1.1
+Host: 192.168.56.101
+...
+user=admin&pass=admin123          # credenciales en texto claro</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Cuando documentes este hallazgo, no uses credenciales reales (ni tuyas ni de nadie) en la captura. Inventá usuario y contraseña falsos para el ejercicio y aclaralo en el informe. Un portafolio con credenciales reales capturadas es una pésima tarjeta de presentación.
+</div>
+
+<h2>Etapa 5 · Informe de análisis</h2>
+<p>El informe es el entregable que lee el reclutador. Estructura recomendada:</p>
+<pre><code># Análisis de tráfico con Wireshark
+
+## Entorno
+- Captura propia entre Kali y Metasploitable 2 en red host-only.
+- Duración: ~40 segundos, 3 conversaciones.
+
+## Metodología
+- Se generó tráfico HTTP, DNS y un login con credenciales falsas.
+- Se capturó con Wireshark y se filtró por IP y protocolo.
+
+## Hallazgos
+1. Handshake TCP de tres pasos confirmado (SYN / SYN-ACK / ACK).
+2. Consulta DNS resuelta correctamente hacia el servidor configurado.
+3. Credenciales viajando en texto claro sobre HTTP (login propio).
+
+## Conclusión
+- HTTP sin TLS expone datos sensibles: credenciales se capturaron
+  en una conversación propia. En producción, TLS es obligatorio.
+- Lección: el tráfico sin cifrar es legible para cualquiera en la ruta.</code></pre>
+<h3>Buenas prácticas del informe</h3>
+<p>Distinguí entre hecho y conclusión: "la credencial viajó en texto claro" es un hecho de la captura; "por eso HTTP no debe usarse para autenticar" es la conclusión. Los dos van en el informe, pero en secciones distintas, igual que en un reporte real de incidentes.</p>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>El archivo <code>capturas/login_http.pcapng</code> (captura propia, sin datos reales).</li>
+<li>El informe <code>README.md</code> con metodología, hallazgos y conclusión.</li>
+<li>Captura de pantalla del handshake marcado y de la vista de stream HTTP.</li>
+<li>La lista de filtros usados documentada en el informe.</li>
+<li>Repositorio de GitHub <code>analisis-trafico-wireshark</code>.</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>La pregunta típica de entrevista es "¿cómo analizarías un tráfico sospechoso?". Tu respuesta usa este proyecto: genero la captura, filtro por IP sospechosa, reviso protocolos y puertos, y sigo la conversación completa con Follow Stream. Si te preguntan por el hallazgo de credenciales, contalo como descubrimiento: "en mi laboratorio, con un login propio, la credencial viajaba legible porque HTTP no cifra; eso demuestra por qué exijo TLS". Concretos, propios y documentados: eso es lo que se recuerda.</p>
+
+<h2>Verificación</h2>
+<pre><code># Verificar que la captura tiene lo esperado (dentro de Wireshark)
+# - Estadísticas > Protocol Hierarchy: aparecen TCP, HTTP y DNS.
+# - Filtrar por tcp.port == 80: los 3 paquetes del handshake están.
+# - Filtrar por http.request: las peticiones GET y POST están.
+# - Follow HTTP Stream: el payload del login muestra user y pass falsos.
+
+# Verificar el archivo desde la terminal
+tshark -r capturas/login_http.pcapng -Y "http" -T fields -e http.request.uri | head</code></pre>
+<ul>
+<li>El <code>.pcapng</code> abre en Wireshark y contiene las conversaciones generadas.</li>
+<li>El handshake TCP se identifica y se documenta paso a paso.</li>
+<li>La credencial falsa aparece en el stream HTTP, como hallazgo.</li>
+<li>El informe distingue hechos, análisis y conclusión.</li>
+</ul>
+
+<p class="lesson-end">Siguiente proyecto: Hardening de un servidor Linux.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

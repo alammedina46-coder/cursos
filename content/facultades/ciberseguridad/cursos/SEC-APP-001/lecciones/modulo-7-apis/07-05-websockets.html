@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebSockets y superficies modernas - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 7 · APIs y superficies</span>
+</header>
+<main class="lesson-content">
+<h1>WebSockets y superficies modernas</h1>
+<p class="lead">Los navegadores no solo hablan HTTP: WebSockets mantienen un canal bidireccional en tiempo real, y GraphQL expone las consultas como un solo endpoint flexible. Las dos superficies modernas se prueban distinto a una API REST, y los escáneres clásicos las cubren mal. Esta lección explica cómo funcionan, cuáles son sus riesgos específicos y cómo probarlos a mano.</p>
+
+<blockquote>
+WebSocket y GraphQL no son "otras APIs": son otros contratos. Un WebSocket es una sesión persistente que no se valida request por request; GraphQL te deja pedir exactamente los campos que querés en un solo POST. Las reglas de seguridad de HTTP no se heredan solas; hay que implementarlas de nuevo en cada superficie.
+</blockquote>
+
+<h2>Cómo funciona WebSocket y qué cambia para la seguridad</h2>
+<p>Un <strong>WebSocket</strong> empieza con un HTTP upgrade (<code>GET</code> con el header <code>Upgrade: websocket</code>), y después ambos lados se mandan <em>frames</em> de datos por el mismo socket, sin renegociar nada. Lo que cambia para la seguridad: la autenticación se hace una sola vez durante el upgrade (si no se hace, el socket queda abierto a cualquiera), no hay CSRF clásico pero hay un primo peligroso (CSWSH, abajo), y el tráfico de frames puede no estar cifrado si se usa ws:// en vez de wss://.</p>
+<table>
+<thead>
+<tr><th>Superficie</th><th>Modelo</th><th>Autenticación</th><th>Riesgo típico</th></tr>
+</thead>
+<tbody>
+<tr><td>REST</td><td>Request/response</td><td>En cada request</td><td>BOLA, IDOR</td></tr>
+<tr><td>WebSocket</td><td>Canal persistente</td><td>Solo en el upgrade</td><td>CSWSH, fuga en frames</td></tr>
+<tr><td>GraphQL</td><td>Un endpoint, queries</td><td>Por header en cada POST</td><td>Introspection, N+1, auth por query</td></tr>
+</tbody>
+</table>
+
+<h3>El handshake de upgrade</h3>
+<p>La seguridad de un WebSocket se decide en el <strong>upgrade</strong>: ese primer request HTTP debe validar la sesión (cookie o token) y el origen (<code>Origin</code>). Si el servidor acepta el upgrade sin verificar quién es el cliente, cualquier página puede abrir un socket hacia tu servidor: la puerta de CSWSH. El handshake se ve con el proxy:</p>
+<pre><code># Handshake de WebSocket (lo que ve el servidor)
+GET /ws/chat HTTP/1.1
+Host: 127.0.0.1:3000
+Upgrade: websocket
+Connection: Upgrade
+Origin: http://127.0.0.1:3000
+Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+
+# El servidor responde 101 Switching Protocols
+# y desde ahi fluyen los frames sin validar nada mas</code></pre>
+
+<h2>CSWSH y los riesgos de WebSocket</h2>
+<p>El <strong>CSWSH</strong> (Cross-Site WebSocket Hijacking) es el CSRF de los WebSockets: una página maliciosa abre un socket hacia tu servidor con las cookies del navegador de la víctima (que se mandan solas en el handshake), y el servidor, que no validó el origen ni pidió un token propio del protocolo, le da a esa página un canal con la sesión de la víctima. Los otros riesgos de la superficie: <strong>upgrade sin autenticación</strong> (el socket se abre y después "cada frame se valida", pero si no se validó el upgrade, es de cualquiera), y <strong>fuga de datos en frames</strong> (mensajes sensibles viajando en texto plano por ws://).</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: "el WebSocket lo usa nuestra app, no hace falta validar nada en el upgrade". Resultado: cualquier usuario con un navegador (o un script) puede abrir un socket y recibir los frames de otro usuario si el origen y la sesión no se validaron en el handshake. La corrección: en el upgrade se valida la sesión (cookie/token) y el header Origin contra la allowlist del sitio, y se usa wss:// siempre; si el dato es sensible, también se valida la autorización del usuario por canal.
+</div>
+<table>
+<thead>
+<tr><th>Riesgo</th><th>Cómo se manifiesta</th><th>Prueba</th></tr>
+</thead>
+<tbody>
+<tr><td>CSWSH</td><td>Página ajena abre socket con tu sesión</td><td>Handshake con Origin externo aceptado</td></tr>
+<tr><td>Upgrade sin auth</td><td>Socket abierto sin identificar</td><td>Handshake sin cookie/token, responde 101</td></tr>
+<tr><td>Fuga en frames</td><td>Datos sensibles en texto plano</td><td>Frames visibles sin wss://</td></tr>
+<tr><td>Mensajes no validados</td><td>Inyecciones dentro de frames</td><td>Payloads en el contenido del frame</td></tr>
+</tbody>
+</table>
+
+<h2>GraphQL: introspection, N+1 y autorización por query</h2>
+<p><strong>GraphQL</strong> expone un solo endpoint (generalmente <code>/graphql</code>) donde el cliente arma la query. Tres riesgos específicos: la <strong>introspection</strong> (si está habilitada, el atacante pide el esquema completo: tipos, campos, mutaciones, comentarios) es una mina de información para el reconocimiento; el <strong>N+1</strong> (queries anidadas que disparan miles de consultas a la base, un DoS silencioso) y el <strong>auth por query</strong> (la autorización se valida en la capa de UI y no en cada resolver, así una query que pide campos que el frontend oculta igual funciona). El esqueleto de una query de prueba:</p>
+<pre><code># 1. Introspection: pedir el esquema completo
+curl -s -X POST http://127.0.0.1:3000/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query":"{ __schema { types { name fields { name } } } }"}'
+
+# 2. Auth por query: pedir campos ocultos en la UI
+curl -s -X POST http://127.0.0.1:3000/graphql \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer TOKEN_COMUN" \
+  -d '{"query":"{ user(id: 1) { email passwordHash } }"}'
+
+# 3. N+1: query anidada que multiplica consultas a la base
+curl -s -X POST http://127.0.0.1:3000/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query":"{ users { orders { items { product { reviews } } } } }"}'</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La introspection no siempre es una vulnerabilidad por sí misma: en APIs públicas puede ser una decisión de diseño. El problema es combinarla: un esquema con campos <code>passwordHash</code> o mutaciones de admin, y la capacidad de pedirlos sin autorización por resolver, sí es un hallazgo. Se reporta la cadena, no el detalle aislado.
+</div>
+
+<h3>Límites de profundidad y de tamaño de las queries</h3>
+<p>GraphQL necesita límites propios porque la query la arma el cliente: sin límite de profundidad, una query anidada genera una explosión de consultas a la base (el N+1 se vuelve exponencial); sin límite de complejidad, un solo request puede ser tan caro como mil requests REST. Las defensas son la profundidad máxima de anidamiento, la complejidad calculada por query (cada campo suma un costo) y el rate limit por usuario. En la auditoría, esas protecciones se prueban mandando queries anidadas cada vez más profundas y midiendo la respuesta: si el servidor responde todo sin error ni rechazo, no hay límite.</p>
+
+<h2>Ejemplo completo: auditar un WebSocket y un GraphQL locales</h2>
+<p>La sesión de prueba completa contra un servidor local (127.0.0.1:3000) con chat por WebSocket en /ws/chat y GraphQL en /graphql. Flujo de punta a punta:</p>
+<pre><code># 1. Probar el handshake del WebSocket sin autenticacion
+#    (websocat en la terminal, dentro del laboratorio)
+websocat ws://127.0.0.1:3000/ws/chat
+#    si se conecta sin cookie ni token -> upgrade sin auth
+
+# 2. Probar el origen: handshake con Origin externo
+#    websocat -H "Origin: http://evil.local" ws://127.0.0.1:3000/ws/chat
+#    si responde 101 -> candidato a CSWSH
+
+# 3. GraphQL: verificar la introspection
+curl -s -X POST http://127.0.0.1:3000/graphql \
+  -d '{"query":"{ __typename }"}'
+#    si responde el esquema, la introspection esta abierta
+
+# 4. Auth por query: campo sensible con token de usuario comun
+curl -s -X POST http://127.0.0.1:3000/graphql \
+  -H "Authorization: Bearer TOKEN_COMUN" \
+  -d '{"query":"{ admin { tokens } }"}'
+
+# 5. N+1: profundidad y anidamiento contra la base local
+#    (query anidada del ejemplo, medir tiempo y consultas)
+
+# 6. Registrar cada resultado con su superficie y hallazgo</code></pre>
+<p>La disciplina es la misma que en el resto del curso: cada prueba con su evidencia, y el hallazgo con su severidad y remediación. La diferencia es que las herramientas ahora son websocat y queries GraphQL en vez de gobuster y payloads de SQLi.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El WebSocket se prueba como superficie aparte</strong>: las herramientas REST no lo cubren, así que el tester usa proxies con soporte de frames (Burp con WebSocket) y clientes tipo websocat para el handshake.</li>
+<li><strong>GraphQL se enumera con su propio flujo</strong>: primero la introspection (si está abierta) para conocer el esquema, después autorización por resolver, y al final N+1 con queries medidas.</li>
+<li><strong>El upgrade es el punto de control</strong>: en una revisión de WebSockets, lo primero que se mira es si el handshake valida sesión y origen; todo lo demás se decide ahí.</li>
+<li><strong>La autorización vive en el resolver, no en el frontend</strong>: en GraphQL cada campo se autoriza por resolver; si la UI esconde el campo pero el resolver lo responde, es un hallazgo de autorización, no un error de UI.</li>
+<li><strong>Se reporta el impacto en tiempo real</strong>: un canal de chat o notificaciones con CSWSH expone los mensajes en vivo de otros usuarios; el impacto se explica con ese escenario concreto, no con el nombre técnico.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá un servidor local con un WebSocket en /ws/chat (por ejemplo con la librería ws de Node en 127.0.0.1:3000).</li>
+<li>Conectate con websocat o con el navegador y verificá si el servidor acepta el handshake sin autenticación ni validación de origen.</li>
+<li>Agregá la validación de Origin en el servidor y volvé a probar: anotá qué cambió en la respuesta del handshake.</li>
+<li>Si tenés GraphQL disponible (o creás uno mínimo), pedí el tipo <code>__schema</code> y registrá si la introspection está abierta.</li>
+<li>Redactá un hallazgo por superficie probada (WebSocket y GraphQL) con severidad, evidencia y remediación.</li>
+</ol>
+<p>Si completaste los 5 pasos, probaste dos superficies que los escáneres clásicos ignoran: validaste el handshake de WebSocket y la introspectción de GraphQL, con evidencia reproducible.</p>
+<p class="lesson-end">Siguiente lección: supply chain y dependencias, donde el riesgo se esconde en el código que no escribís.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estados de carga, error y vacío - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 5 · Consumir APIs y autenticación</span>
+</header>
+<main class="lesson-content">
+  <h1>Estados de carga, error y vacío</h1>
+  <p class="lead">Una pantalla que solo sabe mostrar datos no es una pantalla terminada. En el trabajo real tu componente debe explicar qué pasa mientras carga, cuando falla y cuando no hay nada que mostrar.</p>
+
+  <blockquote>Toda petición asíncrona tiene un ciclo de vida: comienza, tarda, y termina o falla. El arte del estado de UI es reflejar ese ciclo sin mentirle al usuario: mientras tanto, carga; si falla, error; si no hay datos, vacío; si los hay, contenido. Mostrar más de un estado a la vez es el error más común.</blockquote>
+
+  <h2>El patrón de estados de UI</h2>
+  <p>Todo componente que consume una API pasa por cuatro estados: <strong>carga</strong>, <strong>error</strong>, <strong>vacío</strong> y <strong>datos</strong>. El truco es guardar el estado en una variable y renderizar uno solo.</p>
+  <pre><code>const [estado, setEstado] = useState('carga'); // carga | error | vacio | datos
+const [pedidos, setPedidos] = useState([]);
+const [error, setError] = useState('');
+
+useEffect(() =&gt; {
+  api.get('/pedidos')
+    .then((res) =&gt; {
+      const lista = res.data.pedidos ?? res.data;
+      setPedidos(lista);
+      setEstado(lista.length === 0 ? 'vacio' : 'datos');
+    })
+    .catch((err) =&gt; {
+      setError('No pudimos cargar tus pedidos');
+      setEstado('error');
+    });
+}, []);</code></pre>
+
+  <h3>¿Por qué un enum de estados y no varios booleanos?</h3>
+  <p>Con un único campo <code>estado</code> es imposible mostrar el skeleton y el error a la vez: la variable solo puede valer una cosa. Con tres booleanos independientes puedes terminar con <code>isLoading</code> y <code>isError</code> verdaderos al mismo tiempo sin quererlo.</p>
+
+  <h2>isLoading e isError como flags</h2>
+  <p>La alternativa de flags booleanos también existe y es la que verás en muchas librerías (por ejemplo, TanStack Query la usa). La ventaja es que es fácil de leer; la desventaja, que combinar estados imposibles depende de ti.</p>
+  <pre><code>const [isLoading, setIsLoading] = useState(true);
+const [isError, setIsError] = useState(false);
+const [data, setData] = useState(null);</code></pre>
+
+  <h2>Renderizar según el estado (early returns)</h2>
+  <p>El componente decide qué dibujar. Es preferible regresar temprano (<code>early return</code>) antes que anidar ternarios profundos que se vuelven ilegibles.</p>
+  <pre><code>if (estado === 'carga') return &lt;SkeletonList /&gt;;
+if (estado === 'error') return &lt;ErrorMensaje mensaje={error} onReintentar={cargar} /&gt;;
+if (estado === 'vacio') return &lt;EstadoVacio /&gt;;
+return &lt;ListaPedidos pedidos={pedidos} /&gt;;</code></pre>
+
+  <h2>Los cuatro estados y su interfaz</h2>
+  <table>
+    <thead>
+      <tr><th>Estado</th><th>Cuándo ocurre</th><th>Qué mostrar</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Carga</td><td>La petición está en vuelo</td><td>Skeleton o spinner</td></tr>
+      <tr><td>Error</td><td>La petición falló</td><td>Mensaje amigable + botón de reintento</td></tr>
+      <tr><td>Vacío</td><td>La respuesta llegó sin datos</td><td>Mensaje + llamada a la acción</td></tr>
+      <tr><td>Datos</td><td>Hay contenido real</td><td>La lista o tabla real</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Skeleton loaders</h2>
+  <p>Un skeleton es una silueta gris que imita la forma del contenido real. Produce la sensación de que la app responde y reduce la percepción de espera, mucho mejor que un spinner genérico en mitad de la pantalla.</p>
+  <pre><code>function SkeletonList() {
+  return (
+    &lt;div className="skeleton-list" aria-busy="true"&gt;
+      {[1, 2, 3].map((n) =&gt; (
+        &lt;div className="skeleton-item" key={n}&gt;
+          &lt;div className="skeleton skeleton-avatar" /&gt;
+          &lt;div className="skeleton skeleton-line" /&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+  <p>El atributo <code>aria-busy="true"</code> avisa a los lectores de pantalla de que la zona está cargando: la accesibilidad también cuenta.</p>
+
+  <h2>Mensajes de error amigables</h2>
+  <p>Los errores se muestran en lenguaje humano, no con el texto crudo del servidor. Ofrece un botón de reintento y guarda el detalle técnico para la consola.</p>
+  <pre><code>function ErrorMensaje({ mensaje, onReintentar }) {
+  return (
+    &lt;div className="callout warn" role="alert"&gt;
+      &lt;p&gt;{mensaje}&lt;/p&gt;
+      &lt;button type="button" onClick={onReintentar}&gt;Reintentar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+  <h3>Traducir códigos HTTP a lenguaje humano</h3>
+  <pre><code>function mensajePara(error) {
+  if (error.response?.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (error.response?.status === 404) return 'No encontramos lo que buscabas.';
+  if (error.response?.status &gt;= 500) return 'Nuestro servidor falló. Intenta en unos minutos.';
+  if (!error.response) return 'No hay conexión. Revisa tu internet.';
+  return 'Algo salió mal.';
+}</code></pre>
+  <p>Un <code>401</code> necesita que el usuario vuelva a autenticarse; un <code>404</code> indica que el recurso no existe; un <code>500</code> es culpa del servidor, no del usuario; y la ausencia de <code>response</code> significa un problema de red.</p>
+
+  <h2>Estados vacíos con mensaje y CTA</h2>
+  <p>Un estado vacío no es un bug: es una oportunidad de guiar al usuario. Incluye un mensaje claro y una llamada a la acción (CTA) para que sepa qué hacer.</p>
+  <pre><code>function EstadoVacio() {
+  return (
+    &lt;div className="estado-vacio"&gt;
+      &lt;p&gt;Aún no tienes pedidos. Cuando hagas uno, lo verás aquí.&lt;/p&gt;
+      &lt;a className="btn" href="/tienda"&gt;Ir a la tienda&lt;/a&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+
+  <h2>Botones deshabilitados durante el envío</h2>
+  <p>Mientras un formulario se envía, el botón debe quedar deshabilitado y mostrar "Enviando..." para impedir peticiones duplicadas (y que el usuario haga doble clic por nerviosismo).</p>
+  <pre><code>const [enviando, setEnviando] = useState(false);
+
+async function onSubmit(e) {
+  e.preventDefault();
+  setEnviando(true);
+  try {
+    await api.post('/auth/login', credenciales);
+  } finally {
+    setEnviando(false);
+  }
+}
+
+&lt;button type="submit" disabled={enviando}&gt;
+  {enviando ? 'Enviando...' : 'Iniciar sesión'}
+&lt;/button&gt;;</code></pre>
+
+  <h3>El estado del botón es otro estado de UI</h3>
+  <p>El mismo principio que gobierna la lista gobierna el botón: mientras la petición corre, la interfaz refleja que algo está pasando y no permite acciones contradictorias.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Prueba cada estado de forma aislada: desactiva la red con las DevTools para ver el error, usa un usuario sin datos para ver el vacío y limita la conexión para ver los skeletons.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> No combines estados: si muestras el skeleton y a la vez el error, la pantalla queda confusa. Un componente debe renderizar un solo estado a la vez.</div>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> <strong>Mostrar el mensaje crudo de Axios o del servidor al usuario.</strong> Textos como <code>Network Error</code> o <code>Request failed with status code 500</code> no le dicen nada a quien usa tu app y filtran información técnica útil para un atacante. <strong>Corrección:</strong> traduce cada código HTTP a un mensaje humano y registra el detalle técnico en <code>console.error</code> o en tu herramienta de monitoreo, nunca en pantalla.</div>
+
+  <h2>Ejemplo completo: lista con los cuatro estados</h2>
+  <p>Armamos el componente <code>Pedidos</code> que consume <code>GET /api/pedidos</code> y cubre todos los estados, con botón de reintento incluido.</p>
+  <pre><code>import { useState, useEffect, useCallback } from 'react';
+import { api } from './api';
+
+export function Pedidos() {
+  const [estado, setEstado] = useState('carga');
+  const [pedidos, setPedidos] = useState([]);
+  const [error, setError] = useState('');
+
+  const cargar = useCallback(async () =&gt; {
+    setEstado('carga');
+    try {
+      const res = await api.get('/pedidos');
+      const lista = res.data.pedidos ?? res.data;
+      setPedidos(lista);
+      setEstado(lista.length ? 'datos' : 'vacio');
+    } catch (err) {
+      setError('No pudimos cargar tus pedidos');
+      setEstado('error');
+    }
+  }, []);
+
+  useEffect(() =&gt; { cargar(); }, [cargar]);
+
+  if (estado === 'carga') return &lt;SkeletonList /&gt;;
+  if (estado === 'error') return &lt;ErrorMensaje mensaje={error} onReintentar={cargar} /&gt;;
+  if (estado === 'vacio') return &lt;EstadoVacio /&gt;;
+
+  return (
+    &lt;ul&gt;
+      {pedidos.map((p) =&gt; (
+        &lt;li key={p.id}&gt;{p.descripcion} - {p.total}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+  <p>Al pulsar "Reintentar", <code>cargar</code> vuelve a poner el estado en <code>carga</code> y repite el ciclo. Así el reintento nunca muestra datos viejos como si fueran nuevos.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En producción no reinventas los estados en cada pantalla: usas librerías como TanStack Query que ya exponen <code>isLoading</code>, <code>isError</code> y <code>error</code>, y componentes reutilizables del design system (<code>&lt;Skeleton /&gt;</code>, <code>&lt;ErrorState /&gt;</code>, <code>&lt;EmptyState /&gt;</code>) que se repiten en todas las vistas. También se escriben tests que simulan cada respuesta del backend (éxito, vacío, error, red caída) para que ningún estado se rompa en silencio. El patrón que aprendiste aquí sigue siendo el mismo; las librerías solo te ahorran escribirlo.</p>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un componente <code>ListaPedidos</code> con los cuatro estados de UI.</li>
+    <li>Usa <code>api.get('/pedidos')</code> de <code>http://localhost:3000/api</code> como fuente de datos.</li>
+    <li>Simula cada estado (offline, sin datos, con datos) y verifica que solo se vea uno por vez.</li>
+  </ol>
+  <p>Con esto tu app comunica claramente lo que sucede en cada momento.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

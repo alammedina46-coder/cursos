@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listas, tuplas, diccionarios y sets - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>Listas, tuplas, diccionarios y sets</h1>
+<p class="lead">Las variables de la lección anterior guardan un solo valor; en datos reales casi nunca trabajás con uno solo. Siempre hay muchos: una columna, una fila, un registro con sus atributos, un catálogo de clientes. Las cuatro estructuras de esta lección son las cajas donde se guardan esos datos, y elegir la correcta cambia la claridad y la velocidad de tu código.</p>
+
+<blockquote>
+La regla de oro: lista para secuencias ordenadas que pueden cambiar, tupla para datos fijos que no se tocan, diccionario para registros con nombre (clave-valor) y set cuando te importa que algo esté o no esté. Elegir bien no es un detalle estético: es rendimiento y menos bugs.
+</blockquote>
+
+<h2>Listas: secuencias mutables</h2>
+<p>Una lista es una colección ordenada y modificable. Se escribe entre corchetes y sus métodos cubren las operaciones del día a día: agregar, sacar, buscar y ordenar:</p>
+<pre><code>ventas = [1200, 900, 1500, 1100]
+ventas.append(1350)          # agrega al final
+print(ventas)                # [1200, 900, 1500, 1100, 1350]
+
+print(len(ventas))           # 5
+print(ventas[0])             # 1200 (primer elemento)
+print(ventas[-1])            # 1350 (último elemento)
+
+ventas.remove(900)           # elimina el valor 900
+print(ventas)                # [1200, 1500, 1100, 1350]
+
+ventas.sort()                # ordena de menor a mayor
+print(ventas)                # [1100, 1200, 1350, 1500]</code></pre>
+<p>El índice empieza en 0: <code>ventas[0]</code> es el primero y <code>ventas[-1]</code> el último. El slicing <code>[inicio:fin]</code> recorta la lista y, ojo, el fin no se incluye:</p>
+<pre><code>print(ventas[1:3])           # [1200, 1350] (posición 1 y 2)
+print(ventas[:2])            # [1100, 1200]
+print(ventas[::2])           # [1100, 1350] (cada dos)</code></pre>
+
+<h3>Copiar listas: la mutabilidad por referencia</h3>
+<p>Las listas se pasan por referencia: si hacés <code>b = a</code>, ambas variables apuntan a la misma lista en memoria, y modificar una modifica la otra. Para crear una copia independiente usá <code>a.copy()</code>, <code>list(a)</code> o el slice completo <code>a[:]</code>:</p>
+<pre><code>original = [1, 2, 3]
+copia = original.copy()
+copia.append(4)
+
+print(original)          # [1, 2, 3]   (intacta)
+print(copia)             # [1, 2, 3, 4]
+
+alias = original
+alias.append(99)
+print(original)          # [1, 2, 3, 99]   (el alias modificó al original)</code></pre>
+<p>No es un bug, es eficiencia. Si una función modifica la lista que recibe, quien llamó ve el cambio; cuando eso no es lo que querés, copiá antes.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: modificar una lista mientras la iterás. <code>for x in lista: lista.remove(x)</code> salta elementos y el resultado es impredecible. La corrección: iterar sobre una copia (<code>for x in lista[:]:</code>) o construir una lista nueva (la lección 01-04 muestra cómo con comprehensions). Otro clásico: usar una lista como clave de diccionario, que falla con <code>TypeError: unhashable type: 'list'</code>; para eso existe la tupla, que es inmutable y sí sirve como clave.
+</div>
+
+<h2>Tuplas: inmutables a propósito</h2>
+<p>Una tupla es como una lista pero no se puede modificar: no tiene <code>append</code> ni <code>remove</code>. Se escribe entre paréntesis y sirve para datos que deben quedar fijos, como coordenadas o valores que representan una sola unidad lógica:</p>
+<pre><code>coordenadas = (-34.6, -58.4)     # latitud, longitud
+cliente = ("Ana", 1988, "ventas@corp.com")
+
+print(coordenadas[0])            # -34.6
+lat, lon = coordenadas           # desempaquetado
+print(lat)                       # -34.6
+
+# coordenadas[0] = 0  → TypeError: 'tuple' object does not support item assignment</code></pre>
+<p>El <em>desempaquetado</em> (asignar una tupla a varias variables de una) es super común al iterar o devolver varios valores de una función. Si tu código intenta modificar una tupla, Python te avisa con un <code>TypeError</code>: ese es el error que te está salvando de un bug silencioso.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Usá tupla cuando un dato no debería cambiar, aunque hoy no te moleste que cambie. Es una declaración de intención que le lee a cualquiera: "esto es fijo". En pandas vas a ver tuplas en índices jerárquicos y en keys de sort, por ejemplo.
+</div>
+
+<h2>Diccionarios: datos con nombre</h2>
+<p>Un diccionario guarda pares clave-valor entre llaves. Es la estructura más parecida a un registro o a una fila de una tabla:</p>
+<pre><code>cliente = {
+    "nombre": "Lucía",
+    "edad": 31,
+    "compras": [120.5, 89.0],
+}
+
+print(cliente["nombre"])         # Lucía
+print(cliente["edad"])           # 31
+cliente["email"] = "lucia@mail.com"
+cliente["edad"] = 32             # actualizar
+
+print(cliente.get("ciudad", "sin dato"))   # "sin dato" (no lanza error)
+print("email" in cliente)        # True
+
+for clave, valor in cliente.items():
+    print(clave, "→", valor)</code></pre>
+<p>Usá <code>get(clave, default)</code> cuando no estés segura o seguro de que la clave exista; <code>cliente["ciudad"]</code> directo lanza <code>KeyError</code>. En la lección 01-05 vas a ver cómo capturar esas excepciones, pero la prevención con <code>get</code> ya te ahorra la mayoría de los sustos.</p>
+
+<h3>Diccionarios y JSON: el mismo idioma</h3>
+<p>Las APIs y los archivos de configuración usan JSON, y un JSON es literalmente un diccionario de Python con texto. Por eso vas a ver esta estructura en cada integración con un servicio:</p>
+<pre><code>import json
+respuesta_api = '{"nombre": "Ana", "region": "Norte"}'
+datos = json.loads(respuesta_api)
+print(datos["region"])           # Norte</code></pre>
+
+<h2>Sets: valores únicos y membresía rápida</h2>
+<p>Un set guarda elementos <strong>sin repetir</strong> y sin orden. Se escribe con llaves pero sin pares clave-valor. Sirve para dos cosas puntuales: sacar duplicados y preguntar "¿está o no está?" a gran velocidad:</p>
+<pre><code>emails = ["a@x.com", "b@x.com", "a@x.com", "c@x.com"]
+unicos = set(emails)
+print(unicos)                    # {'c@x.com', 'a@x.com', 'b@x.com'}
+
+print("a@x.com" in unicos)       # True (búsqueda instantánea)
+print(len(unicos))               # 3
+
+a = {1, 2, 3}
+b = {3, 4, 5}
+print(a &amp; b)                     # {3}  intersección
+print(a | b)                     # {1, 2, 3, 4, 5} unión
+print(a - b)                     # {1, 2} diferencia</code></pre>
+
+<h2>Cuándo usar cada una</h2>
+<p>La elección no es azar: cada estructura existe para un trabajo distinto.</p>
+<table>
+<thead>
+<tr><th>Estructura</th><th>Usala cuando…</th><th>No la uses para…</th></tr>
+</thead>
+<tbody>
+<tr><td><code>list</code></td><td>Necesitás orden y vas a modificar</td><td>Buscar por valor (es lento)</td></tr>
+<tr><td><code>tuple</code></td><td>Los datos son fijos y lógicos juntos</td><td>Almacenar colecciones que crecen</td></tr>
+<tr><td><code>dict</code></td><td>Accedés por nombre de campo</td><td>Guardar muchos registros sin clave</td></tr>
+<tr><td><code>set</code></td><td>Querés únicos o membresía veloz</td><td>Mantener un orden</td></tr>
+</tbody>
+</table>
+
+<h2>Performance: por qué el set gana</h2>
+<p>Buscar un elemento en una lista revisa uno por uno (tiempo O(n)); en un set, Python calcula el hash y salta directo (tiempo O(1)). Con 10 elementos da igual; con un millón de IDs de clientes, la diferencia es de milisegundos a una eternidad:</p>
+<pre><code>ids_lista = list(range(1_000_000))     # lista de un millón
+ids_set = set(ids_lista)
+
+import time
+inicio = time.time()
+print(999_999 in ids_lista)            # True, recorre todo
+print(f"lista: {time.time() - inicio:.4f}s")
+
+inicio = time.time()
+print(999_999 in ids_set)              # True, instantáneo
+print(f"set: {time.time() - inicio:.6f}s")</code></pre>
+<p>La misma lógica aplica a los diccionarios: buscar por clave es directo, buscar por valor recorre todo. Si el diseño de tus datos te obliga a buscar por valor todo el tiempo, probablemente la estructura no es la correcta.</p>
+<table>
+<thead>
+<tr><th>Operación</th><th>Lista</th><th>Set</th><th>Diccionario</th></tr>
+</thead>
+<tbody>
+<tr><td>Buscar un elemento</td><td>O(n) (recorre)</td><td>O(1) (hash)</td><td>O(1) por clave</td></tr>
+<tr><td>Agregar un elemento</td><td>O(1) al final</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Eliminar un elemento</td><td>O(n)</td><td>O(1)</td><td>O(1) por clave</td></tr>
+<tr><td>Mantener el orden</td><td>Sí</td><td>No</td><td>Sí (desde 3.7)</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un set no mantiene orden y un diccionario mantiene el orden de inserción (desde Python 3.7, garantizado). Si tu reporte depende del orden de una lista de valores únicos, ordená el set antes de usarlo: <code>sorted(set(datos))</code>.
+</div>
+
+<h2>Ejemplo completo: deduplicar clientes y armar un resumen</h2>
+<p>Flujo típico de un analista: tenés una lista de pedidos sucios y querés clientes únicos, total por cliente y detección de clientes nuevos:</p>
+<pre><code>pedidos = [
+    {"cliente": "ana", "monto": 250},
+    {"cliente": "lucia", "monto": 120},
+    {"cliente": "ana", "monto": 80},
+    {"cliente": "pedro", "monto": 310},
+]
+
+clientes_unicos = sorted({p["cliente"] for p in pedidos})
+print("Clientes:", clientes_unicos)          # ['ana', 'lucia', 'pedro']
+
+totales = {}
+for p in pedidos:
+    totales[p["cliente"]] = totales.get(p["cliente"], 0) + p["monto"]
+
+for nombre, total in sorted(totales.items()):
+    print(f"{nombre}: {total}")
+
+# ana: 330
+# lucia: 120
+# pedro: 310</code></pre>
+<p>El patrón <code>dict.get(clave, 0) + valor</code> es el acumulador más usado en Python: suma montos por clave sin escribir un <code>if</code> de control de existencia. Lo vas a reutilizar en cada agregación que hagas antes de conocer pandas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Estas cuatro estructuras aparecen en cualquier código de datos en producción:</p>
+<ul>
+<li><strong>En ETL</strong>: leés registros y los vas guardando en listas; cada registro es un diccionario con las columnas como claves.</li>
+<li><strong>En limpieza de datos</strong>: los sets sacan IDs duplicados en una línea y la intersección de sets descubre clientes en dos listas distintas sin bucles anidados.</li>
+<li><strong>En integraciones</strong>: el JSON que devuelve una API es un diccionario; las tuplas aparecen cuando devolvés varios resultados de una función.</li>
+<li><strong>En performance</strong>: en un pipeline con millones de filas, cambiar una búsqueda en lista por una en set o dict puede acelerar el proceso 100 veces, sin cambiar la lógica.</li>
+</ul>
+<p>El equipo valora código que expresa la intención. Cuando un colega lee <code>set(emails)</code> entiende al instante que querés únicos; cuando lee un <code>for</code> de 20 líneas que hace lo mismo, tiene que adivinar. La estructura correcta documenta el código mejor que cualquier comentario.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una lista <code>edades</code> con cinco números y agregá un sexto con <code>append</code>.</li>
+<li>Sacá los duplicados de la lista <code>nombres = ["ana", "luis", "ana", "carla"]</code> usando un set.</li>
+<li>Creá un diccionario <code>producto</code> con <code>nombre</code>, <code>precio</code> y <code>stock</code>; sumá 5 al stock con una actualización.</li>
+<li>Iterá el diccionario con <code>items()</code> e imprimí cada clave y valor con un f-string.</li>
+<li>Verificá con <code>time</code> cuánto tarda buscar un elemento al final de una lista de un millón y comparalo con la búsqueda en el set equivalente.</li>
+</ol>
+<p>Si completaste los 5 pasos, elegís la estructura correcta según lo que necesitás y entendés el costo de cada elección.</p>
+<p class="lesson-end">Dominar estas cuatro cajas es dominar el vocabulario de los datos en Python: orden, inmutabilidad, nombres y unicidad. Con esto ya podés leer y escribir el 80% de cualquier script de análisis.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

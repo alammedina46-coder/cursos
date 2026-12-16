@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 2 · Auditoría de autenticación y sesiones - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 2 · Auditoría de autenticación y sesiones</h1>
+<p class="lead">El acceso a una aplicación se decide en dos piezas: quién demostró ser (autenticación) y cómo lo recordamos entre peticiones (sesión). Un fallo en cualquiera de las dos convierte un login normal en una puerta abierta. En este proyecto vas a auditar ambas en un laboratorio local y a documentar cada hallazgo con severidad.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una sección de reporte profesional sobre autenticación y sesiones: análisis de cookies con sus atributos y flags, pruebas de enumeración de usuarios, fuerza bruta acotada y controlada en el laboratorio, y la validación de la contramedida (bloqueo por intentos, hashing seguro, sesión invalidada).
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>auditar el mecanismo de login de DVWA o de OWASP Juice Shop</strong> en tu laboratorio local: vas a inspeccionar las cookies con sus atributos, probar si se puede enumerar usuarios, hacer una prueba de fuerza bruta acotada y controlada (limitada a pocas combinaciones y solo en el laboratorio), y verificar las defensas. El entregable es la sección "Autenticación y sesiones" de tu reporte de auditoría.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que interpretás una cookie: nombre, valor, atributos <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>.</li>
+<li>Que detectás cuándo una cookie viaja por la URL o por GET.</li>
+<li>Que distinguís enumeración de usuarios de fuerza bruta y las probás con control.</li>
+<li>Que validás la defensa real (bloqueo, hashing, invalidación de sesión).</li>
+<li>Que documentás cada hallazgo con severidad, evidencia y remediación.</li>
+</ul>
+
+<h2>Qué necesitás</h2>
+<p>El laboratorio del Módulo 0 con DVWA o Juice Shop levantado, Burp Suite Community o la pestaña de red del navegador, y Python para el script de prueba acotada. El acceso por defecto de DVWA es <code>admin</code> / <code>password</code>; en Juice Shop el login tiene protección integrada, ideal para comparar defensas.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Autenticación: probar el login</h3>
+<p>Entrá a la página de login de DVWA, abrí Burp Suite en modo intercepción (o la pestaña Red del navegador) y enviá un login con credenciales incorrectas. Observá la petición <code>POST</code> completa:</p>
+<pre><code>POST /login.php HTTP/1.1
+Host: localhost:8080
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&amp;password=incorrecta</code></pre>
+<p>Anotá cómo se envía la contraseña: ¿en el cuerpo del POST (bien), en la URL (mal), en texto plano (observación), con HTTPS (bien)? Este simple registro ya es tu primer hallazgo o tu primera buena práctica confirmada.</p>
+
+<h3>2. Análisis de cookies y sesiones</h3>
+<p>Cuando el login funciona, el servidor responde con una cookie de sesión. En Burp, pestaña de respuesta, y en el navegador, en Application &gt; Cookies, mirá cada atributo de la cookie. Armá la tabla de tu reporte:</p>
+<table>
+<thead>
+<tr><th>Atributo</th><th>Qué protege</th><th>Valor correcto</th><th>Riesgo si falta</th></tr>
+</thead>
+<tbody>
+<tr><td>HttpOnly</td><td>Que JavaScript no pueda leer la cookie</td><td>Presente</td><td>Un XSS roba la sesión</td></tr>
+<tr><td>Secure</td><td>Que solo viaje por HTTPS</td><td>Presente</td><td>Se intercepta en la red</td></tr>
+<tr><td>SameSite</td><td>Que no se envíe en peticiones cross-site</td><td>Strict o Lax</td><td>CSRF más fácil</td></tr>
+<tr><td>Domain</td><td>El dominio para el que vale la cookie</td><td>El mínimo posible</td><td>Alcance excesivo</td></tr>
+<tr><td>Expires</td><td>Persistencia de la sesión</td><td>Sin persistencia larga</td><td>Sesiones eternas</td></tr>
+</tbody>
+</table>
+<p>Mirá también si el token de sesión aparece en la URL (por ejemplo, <code>/panel?session=abc123</code>): si viaja por GET queda en el historial, en los logs del proxy y en las cabeceras de referencia. Eso es un hallazgo medio directo.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No confundas observar con explotar. Inspeccionar cookies, mirar atributos y ver cómo viaja un token es una prueba pasiva y legítima. Robar una sesión viva de otro usuario real, o reutilizar tokens capturados en un sitio ajeno, ya es explotación: se hace únicamente en el laboratorio local con tus propias cuentas, nunca contra usuarios reales.
+</div>
+
+<h3>3. Enumeración de usuarios</h3>
+<p>La enumeración de usuarios ocurre cuando el servidor responde distinto a un usuario existente que a uno inexistente. Probá en DVWA con dos peticiones y compará los mensajes:</p>
+<pre><code>curl -X POST http://localhost:8080/login.php \
+  -d "username=admin&amp;password=mala" 
+curl -X POST http://localhost:8080/login.php \
+  -d "username=usuarioque_no_existe&amp;password=mala"</code></pre>
+<p>Si un mensaje dice "credenciales incorrectas" y el otro "usuario no encontrado", hay enumeración. Ese detalle, sumado al nombre del usuario, reduce el trabajo del atacante. En tu reporte se clasifica como severidad baja-media, pero con un mensaje único es remediable en una línea.</p>
+
+<h3>4. Fuerza bruta acotada y controlada</h3>
+<p>La fuerza bruta se prueba con control estricto: pocas combinaciones, laboratorio local, sin diccionarios masivos. Con Burp Intruder (edición Community) o con un script Python mínimo:</p>
+<pre><code>import requests
+
+URL = "http://localhost:8080/login.php"
+usuarios = ["admin", "usuario1", "prueba"]
+claves = ["password", "123456", "admin", "letmein"]
+
+for u in usuarios:
+    for c in claves:
+        r = requests.post(URL, data={"username": u, "password": c})
+        print(u, c, r.status_code, len(r.text))
+        if "Welcome" in r.text:
+            print("  LOGIN OK - par valido:", u, c)</code></pre>
+<p>Este script solo prueba combinaciones acotadas que vos escribís. Cuando encuentres el par válido, detené la prueba ahí. En tu reporte: la aplicación no tuvo bloqueo por intentos fallidos, lo que habilita esta técnica. La severidad se clasifica considerando la política de contraseñas y la existencia de bloqueo o CAPTCHA.</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+La fuerza bruta real con diccionarios gigantes (rockyou.txt con millones de claves) contra un sitio externo es ilegal y además inútil para aprender: te van a banear la IP y no vas a leer nada. Este proyecto prueba como máximo un puñado de combinaciones escritas a mano, SOLO en el laboratorio local. El objetivo es observar la ausencia de bloqueo, no romper un sistema ajeno.
+</div>
+
+<h3>5. Validar las defensas</h3>
+<p>Ahora la parte que distingue a un auditor: verificar la contramedida. En Juice Shop, repetí el intento de fuerza bruta y observá la respuesta de defensa:</p>
+<table>
+<thead>
+<tr><th>Defensa</th><th>Qué probás</th><th>Cómo verificás</th></tr>
+</thead>
+<tbody>
+<tr><td>Bloqueo por intentos</td><td>Varios fallos seguidos</td><td>Respuesta 429 o cuenta bloqueada</td></tr>
+<tr><td>Hashing de contraseñas</td><td>Cómo se guardan</td><td>Mirar la base de datos local o la doc</td></tr>
+<tr><td>CAPTCHA</td><td>Presenta un reto</td><td>El login pide resolverlo</td></tr>
+<tr><td>Invalidación de sesión</td><td>Logout y recarga</td><td>La cookie vieja ya no vale</td></tr>
+<tr><td>Retardo progresivo</td><td>Espera creciente tras fallos</td><td>Tiempos de respuesta crecientes</td></tr>
+</tbody>
+</table>
+<p>Documentá cuál de estas defensas está presente y cuál falta en el laboratorio. La sección de "remediación" de tu reporte sale de esta tabla: para cada defensa ausente, la recomendación es habilitarla.</p>
+
+<h3>6. Sección del reporte</h3>
+<p>Escribí la sección "Autenticación y sesiones" dentro de tu reporte general:</p>
+<pre><code>## Autenticacion y sesiones
+
+### Hallazgo A - Cookie sin HttpOnly (Media)
+Evidencia: Set-Cookie sin el flag HttpOnly (captura).
+Impacto: Un XSS en el sitio roba la sesion.
+Remediacion: agregar el flag HttpOnly a la cookie.
+
+### Hallazgo B - Enumeracion de usuarios (Baja)
+Evidencia: mensaje distinto para usuario inexistente.
+Impacto: reduce el esfuerzo de un ataque de credenciales.
+Remediacion: mensaje generico de error.
+
+### Buena practica verificada
+El login se envia por POST y las sesiones se invalidan al cerrar.</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Entrá a Juice Shop e inspeccioná su cookie de sesión: ¿qué atributos tiene y cuáles le faltan?</li>
+<li>Probá el login con tres usuarios inventados y anotá si el mensaje de error diferencia.</li>
+<li>Corré el script de fuerza bruta acotada y registrá la respuesta del servidor ante los fallos.</li>
+<li>Cambiá tu contraseña en el laboratorio y verificá que la sesión vieja queda invalidada.</li>
+<li>Escribí un hallazgo con severidad, evidencia y remediación para la cookie sin HttpOnly.</li>
+</ol>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Para probar la invalidación de sesión sin arruinar tus datos: logueate en una pestaña, cerrá sesión, volvé a la página protegida con el historial y mirá si te deja pasar. Si la cookie vieja sigue funcionando, la sesión no se invalidó del lado del servidor, solo del lado del navegador: ese es un hallazgo real y muy frecuente.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>La autenticación se audita primero</strong>: es el perímetro de la aplicación. Un fallo acá anula cualquier otro control, por eso se revisa en la primera ronda de pruebas.</li>
+<li><strong>Se prueban pocas cosas, con evidencia</strong>: el reporte muestra una captura por hallazgo, no veinte intentos. La evidencia es la cookie, la petición y el mensaje; el resto se describe.</li>
+<li><strong>Se verifica la defensa, no solo la falla</strong>: el auditor confirma qué protecciones existen (bloqueo, hashing, invalidación) y documenta cuáles faltan. Un pentest solo de ataques sin revisar defensas es una auditoría a medias.</li>
+<li><strong>El reporte distingue práctica de explotación</strong>: un texto profesional separa la prueba pasiva (mirar cookies) de la activa (probar credenciales) y siempre indica el alcance autorizado.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>Tenés la tabla de atributos de cookies completa para DVWA o Juice Shop, con qué tiene y qué le falta.</li>
+<li>Verificaste si hay enumeración de usuarios con el mensaje de error como evidencia.</li>
+<li>El script de fuerza bruta corrió SOLO contra el laboratorio local y con menos de 20 combinaciones.</li>
+<li>Documentaste al menos una defensa ausente y una buena práctica verificada.</li>
+<li>La sección del reporte tiene severidad, evidencia y remediación por cada hallazgo.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>La sección "Autenticación y sesiones" en tu reporte de auditoría, con los hallazgos A, B y las buenas prácticas.</li>
+<li>Las capturas de la cookie y del mensaje de error como evidencia.</li>
+<li>El script <code>fuerza_bruta_local.py</code> documentado con alcance y límites.</li>
+<li>La tabla de defensas con las presentes y ausentes en el laboratorio.</li>
+<li>El link del repo en tu portafolio.</li>
+</ul>
+
+<p class="lesson-end">Sabés cómo se autentica y cómo se recuerda la sesión. Ahora el siguiente eslabón es el más clásico de todos: la inyección SQL en el laboratorio, que es el Proyecto 3.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

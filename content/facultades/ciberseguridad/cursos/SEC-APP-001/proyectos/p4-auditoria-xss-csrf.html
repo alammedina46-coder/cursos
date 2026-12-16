@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 4 · Auditoría XSS/CSRF con reporte - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 4 · Auditoría XSS/CSRF con reporte</h1>
+<p class="lead">XSS y CSRF son los dos clásicos del lado del navegador: el primero hace que tu página ejecute código ajeno y el segundo hace que el navegador de la víctima envíe peticiones sin que ella se entere. En este proyecto vas a detectar XSS reflejado y almacenado en OWASP Juice Shop, revisar la política CSP y armar el reporte de severidad completo.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una auditoría de cliente completa con reporte de severidad: payloads de XSS reflejado y almacenado probados en Juice Shop, análisis de la Content Security Policy, una prueba de CSRF en el laboratorio y un informe con severidad, evidencia y remediación para cada hallazgo.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a <strong>auditar los problemas de seguridad del lado del navegador en OWASP Juice Shop</strong> (o DVWA) dentro de tu laboratorio local: vas a probar XSS reflejado en los campos de búsqueda, XSS almacenado en los comentarios de productos, revisar qué permite la CSP actual y verificar cómo responde la app a una petición CSRF. El entregable es el reporte de severidad con cada hallazgo.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que distinguís XSS reflejado, almacenado y DOM, y probás los tres.</li>
+<li>Que entendés qué hace una CSP y qué falta cuando no está.</li>
+<li>Que probás CSRF de forma segura y entendés el rol de SameSite.</li>
+<li>Que clasificás cada hallazgo con severidad y prioridad.</li>
+<li>Que redactás un reporte que un desarrollador puede usar para corregir.</li>
+</ul>
+<p>Antes de probar, tené claras las diferencias entre los tres tipos de XSS, porque cada uno se detecta y se remedia distinto:</p>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Dónde vive el payload</th><th>Cuándo se ejecuta</th><th>Remediación clave</th></tr>
+</thead>
+<tbody>
+<tr><td>Reflejado</td><td>En la respuesta de una petición</td><td>Solo al cargar esa respuesta</td><td>Escapar la salida</td></tr>
+<tr><td>Almacenado</td><td>En la base de datos</td><td>En cada visita a la página</td><td>Escapar en guardado y salida</td></tr>
+<tr><td>DOM</td><td>En el código JavaScript del navegador</td><td>Al ejecutar el script del cliente</td><td>No usar innerHTML con datos</td></tr>
+</tbody>
+</table>
+
+<h2>Qué necesitás</h2>
+<p>Juice Shop levantado en Docker (el mismo flujo del Módulo 0), el navegador con sus herramientas de desarrollo y un editor para documentar. Para probar XSS almacenado vas a necesitar una cuenta en Juice Shop (la tienda permite registrarse sin costo).</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. XSS reflejado</h3>
+<p>El XSS reflejado aparece cuando la entrada del usuario se imprime en la respuesta sin escaparse, y no se guarda. En Juice Shop, el buscador es el punto clásico: buscá un texto que no exista y mirá cómo la página te lo devuelve. Probá con un texto inofensivo primero y después con un payload mínimo:</p>
+<pre><code># Buscador de Juice Shop (XSS reflejado)
+buscar:   texto_que_no_existe_123
+buscar:   &lt;script&gt;alert(1)&lt;/script&gt;
+buscar:   &lt;img src=x onerror=alert(document.cookie)&gt;</code></pre>
+<p>Si al buscar el payload se ejecuta el script (una alerta), el reflejado está confirmado. El segundo payload intenta acceder a la cookie: si la cookie tuviera el flag <code>HttpOnly</code> (viste en el Proyecto 2), <code>document.cookie</code> no mostraría nada. Esa es la interacción perfecta entre los dos proyectos.</p>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los payloads de XSS se escapan en HTML al documentarlos: <code>&lt;script&gt;</code> en el reporte se escribe con <code>&amp;lt;script&amp;gt;</code>. Pero en el navegador pegás el payload literal, sin escapado. Es un detalle que confunde a muchos: si copiás el texto escapado al buscador, el navegador no lo interpreta como HTML y la prueba falla sin razón.
+</div>
+
+<h3>2. XSS almacenado</h3>
+<p>El XSS almacenado se guarda en la base y se ejecuta para todos los que ven la página. En Juice Shop, los comentarios de productos son el clásico: registrate, entrá a un producto y dejá un comentario con un payload. Desde ese momento, cada visita a ese producto ejecuta el script:</p>
+<pre><code># Comentario de producto (XSS almacenado)
+Comentario: &lt;script&gt;alert('xss guardado')&lt;/script&gt;
+Comentario: &lt;img src=x onerror="alert('visita el producto')"&gt;</code></pre>
+<p>Refrescá la página del producto desde otra sesión o con las cookies limpias: si el script se ejecuta igual, está almacenado y afecta a cualquiera que lo visite. Este es el XSS más peligroso porque el impacto no depende de engañar a un usuario: la víctima solo tiene que ver la página.</p>
+
+<h3>3. XSS DOM</h3>
+<p>El XSS DOM ocurre cuando el script corre en el navegador y modifica el DOM con entrada no validada, sin que el servidor intervenga. En Juice Shop, buscá en el código JavaScript las partes que escriben contenido dinámico con datos que vienen de la URL o del almacenamiento del navegador. La regla general: cualquier aparición de <code>innerHTML</code> con datos del usuario es candidata:</p>
+<pre><code>// ejemplos de malas practicas que se buscan en el codigo
+elemento.innerHTML = dato_del_usuario;
+elemento.outerHTML = window.location.hash;
+document.write(location.search);</code></pre>
+<p>Probá cambiando la parte de la URL que lee el script y observá si el DOM cambia. Documentá el hallazgo distinto del reflejado: acá el servidor no participa, así que un WAF del servidor no lo detiene. Es el tipo de detalle que demuestra que no solo copiaste payloads.</p>
+
+<h3>4. Revisión de la Content Security Policy</h3>
+<p>La CSP es la cabecera que le dice al navegador qué puede ejecutar. Revisá la respuesta del servidor para ver si existe y qué permite:</p>
+<pre><code>curl -I http://localhost:3000
+# buscar: Content-Security-Policy</code></pre>
+<table>
+<thead>
+<tr><th>Directiva</th><th>Qué restringe</th><th>Ejemplo seguro</th></tr>
+</thead>
+<tbody>
+<tr><td>default-src</td><td>Todo lo que no tenga directiva propia</td><td><code>'self'</code></td></tr>
+<tr><td>script-src</td><td>De dónde puede cargar y ejecutar scripts</td><td><code>'self' 'nonce-random'</code></td></tr>
+<tr><td>style-src</td><td>De dónde puede cargar estilos</td><td><code>'self'</code></td></tr>
+<tr><td>frame-ancestors</td><td>Quién puede enmarcar la página</td><td><code>'none'</code></td></tr>
+<tr><td>object-src</td><td>Plugins y objetos embebidos</td><td><code>'none'</code></td></tr>
+</tbody>
+</table>
+<p>Si no hay cabecera CSP, anotá la ausencia como hallazgo de severidad media-alta. Una CSP bien configurada no bloquea todos los XSS, pero convierte un XSS con payload en un XSS que no ejecuta: es la capa de contención que se suma al escapado correcto.</p>
+
+<h3>5. Prueba de CSRF</h3>
+<p>El CSRF hace que el navegador de la víctima envíe una petición que ella no inició, aprovechando las cookies que viajan solas. Para probarlo en el laboratorio, identificá una acción que cambie estado (cambiar datos de perfil, hacer una compra, borrar un comentario) y simulá la petición desde una página externa. En DVWA el cambio de contraseña es el ejemplo clásico:</p>
+<pre><code># Pagina maliciosa simulada: envia el formulario sin que el usuario lo pida
+&lt;form action="http://localhost:8080/change_pass.php" method="POST"&gt;
+  &lt;input type="hidden" name="password_new" value="clave_del_atacante"&gt;
+  &lt;input type="hidden" name="password_conf" value="clave_del_atacante"&gt;
+&lt;/form&gt;
+&lt;script&gt;document.forms[0].submit()&lt;/script&gt;</code></pre>
+<p>Si la acción se ejecuta sin token anti-CSRF, el hallazgo está confirmado. La mitigación tiene dos capas: un token anti-CSRF en el servidor y la cookie <code>SameSite</code> en <code>Lax</code> o <code>Strict</code> (el atributo que auditaste en el Proyecto 2).</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común al probar CSRF es hacerlo contra el usuario propio sin darse cuenta del alcance: cambiarse la contraseña a uno mismo en el laboratorio para demostrar el mecanismo es válido y controlado. Simular una página maliciosa para que la cargue otra persona real, o usarla contra un sitio ajeno, es un ataque real: se queda siempre en el laboratorio local, con tu propia cuenta y tu propio navegador.
+</div>
+
+<h3>6. Reporte de severidad</h3>
+<p>Armá el reporte final con la tabla de severidad y un párrafo por hallazgo. La tabla resume, el detalle explica:</p>
+<pre><code>| Hallazgo          | Severidad | Ubicacion               | Remediacion              |
+|-------------------|-----------|-------------------------|--------------------------|
+| XSS reflejado     | Media     | Buscador                | Escapar salida + CSP     |
+| XSS almacenado    | Alta      | Comentarios de producto | Escapar en guardado y salida |
+| Ausencia de CSP   | Media     | Cabeceras HTTP          | Agregar CSP estricta     |
+| CSRF en accion    | Alta      | Formulario de cambio    | Token anti-CSRF + SameSite |</code></pre>
+<p>Cada fila de la tabla se expande en una sección con evidencia (captura del payload ejecutándose), impacto (qué podría hacer un atacante) y remediación (qué cambiar y dónde). Ese es el formato que un equipo de desarrollo puede convertir directamente en tickets.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Probá un XSS reflejado en el buscador y otro almacenado en un comentario, y anotá la diferencia de cuándo se ejecuta cada uno.</li>
+<li>Revisá las cabeceras con <code>curl -I</code> y decidí si existe CSP; documentá qué directivas faltan.</li>
+<li>Simulá un formulario CSRF en una página local contra el laboratorio y verificá el resultado.</li>
+<li>Probá el payload de cookie y confirmá si <code>HttpOnly</code> la protege.</li>
+<li>Clasificá tus hallazgos con la tabla de severidad y escribí la remediación de cada uno.</li>
+</ol>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El reporte de severidad se presenta antes del detalle</strong>: la gerencia lee la tabla de hallazgos y el desarrollo lee las secciones. Sin la tabla resumen, el reporte no cumple su función de comunicación.</li>
+<li><strong>La evidencia es una captura del navegador</strong>: un XSS se demuestra con la alerta ejecutándose, un CSRF con la acción cambiada. La captura va en el reporte, no solo el payload.</li>
+<li><strong>La CSP se revisa antes de explotar</strong>: si hay una CSP estricta, el XSS deja de ser explotable y la severidad baja. La revisión de mitigaciones existentes es parte de la auditoría, no un extra.</li>
+<li><strong>Se diferencia vulnerabilidad de exposición</strong>: un XSS almacenado en un producto interno vale menos que el mismo en una página pública. La severidad depende del contexto y del impacto real, no solo del tipo de fallo.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>Probaste al menos un XSS reflejado y uno almacenado, con evidencia de que se ejecutan.</li>
+<li>Documentaste la ausencia o presencia de CSP y qué directivas permiten o bloquean.</li>
+<li>La prueba de CSRF se hizo en el laboratorio con tu propia cuenta y está registrada.</li>
+<li>El reporte tiene la tabla de severidad y una sección detallada por hallazgo.</li>
+<li>Podés explicar en voz alta la diferencia entre reflejado, almacenado y DOM.</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>El reporte de severidad con la tabla de hallazgos y sus secciones detalladas.</li>
+<li>Las capturas de cada payload ejecutándose como evidencia.</li>
+<li>La revisión de la CSP con las directivas analizadas.</li>
+<li>La página de prueba CSRF y su registro de ejecución.</li>
+<li>El link del repo en tu portafolio.</li>
+</ul>
+
+<p class="lesson-end">Ya dominás el ataque al navegador y su reporte. Ahora cambia el rol: pasás al lado defensivo y blindás un servidor web, que es el Proyecto 5.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

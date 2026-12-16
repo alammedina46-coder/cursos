@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tests unitarios con Vitest - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+  <h1>Tests unitarios con Vitest</h1>
+  <p class="lead">Un test unitario prueba una función de forma aislada: entra un dato, sale un resultado, y tú verificas que ese resultado es el correcto. Vitest es la opción moderna y rápida que se integra con Vite.</p>
+
+  <blockquote>La unidad de un test no es el archivo, es el comportamiento: cada test debe verificar un comportamiento concreto y tener un único motivo por el que pueda fallar. Si un test falla, quieres saber exactamente qué se rompió.</blockquote>
+
+  <h2>Qué es un test unitario</h2>
+  <p>Es una porción de código que llama a una función, utilidad o componente con datos de ejemplo y comprueba el resultado esperado. Su gran valor es prevenir regresiones: si rompes algo, el test falla y te avisa al instante.</p>
+  <h3>Las tres cualidades que lo definen</h3>
+  <ul>
+    <li>Rápido: se ejecuta en milisegundos, sin navegador ni servidor.</li>
+    <li>Determinista: mismo entrada, misma salida, siempre.</li>
+    <li>Aislado: no depende de la red ni de una base de datos.</li>
+  </ul>
+  <h3>Qué no es un test unitario</h3>
+  <p>Un test que hace peticiones HTTP reales, que toca una base de datos o que depende del estado de otro test no es unitario. Es lento, frágil y se convierte en una fuente de fallos falsos. La regla: si el test pasa hoy y falla mañana sin que cambie nada de tu código, no es confiable.</p>
+
+  <h2>Instalar Vitest</h2>
+  <p>Se instala como dependencia de desarrollo y se ejecuta con el comando <code>vitest</code>.</p>
+  <pre><code>npm install -D vitest</code></pre>
+  <h3>Por qué Vitest y no otro runner</h3>
+  <p>Vitest usa la misma configuración de Vite que tu proyecto, comparte el <code>vite.config.js</code>, se ejecuta en segundos y tiene una API casi idéntica a Jest. Si tu app ya usa Vite, no necesitas configuración extra para arrancar.</p>
+
+  <h2>Configurar el script</h2>
+  <p>En el <code>package.json</code> añade un script para ejecutar los tests y, si quieres, uno para ver la cobertura.</p>
+  <pre><code>// package.json
+"scripts": {
+  "test": "vitest run",
+  "test:watch": "vitest",
+  "test:coverage": "vitest run --coverage"
+}</code></pre>
+  <h3>Modo watch para desarrollar</h3>
+  <p><code>vitest</code> sin el flag <code>run</code> queda escuchando los cambios y ejecuta solo los tests afectados. Es la herramienta perfecta para el flujo rojo-verde: escribe el test, míralo fallar, implementa la función y míralo pasar.</p>
+
+  <h2>describe, it y expect</h2>
+  <p>La estructura básica es siempre la misma: <code>describe</code> agrupa casos relacionados, <code>it</code> describe un comportamiento concreto y <code>expect</code> compara el resultado real con el esperado.</p>
+  <h3>Estructura básica</h3>
+  <pre><code>import { describe, it, expect } from 'vitest';
+import { formatearPrecio } from './formatos';
+
+describe('formatearPrecio', () =&gt; {
+  it('agrega el simbolo y separa miles', () =&gt; {
+    expect(formatearPrecio(1500)).toBe('$1.500');
+  });
+
+  it('maneja centavos', () =&gt; {
+    expect(formatearPrecio(12.5)).toBe('$12,50');
+  });
+
+  it('lanza error con datos invalidos', () =&gt; {
+    expect(() =&gt; formatearPrecio(-5)).toThrow();
+  });
+});</code></pre>
+  <h3>El ciclo rojo-verde-refactor</h3>
+  <ol>
+    <li><strong>Rojo:</strong> escribes el test y confirmas que falla con el comportamiento actual.</li>
+    <li><strong>Verde:</strong> implementas la función mínima para que pase.</li>
+    <li><strong>Refactor:</strong> mejoras el código manteniendo el test en verde.</li>
+  </ol>
+  <p>Ver un test fallar antes de pasar te asegura que el test realmente detecta el problema y no pasa por casualidad.</p>
+
+  <h2>Probar funciones puras</h2>
+  <p>Las mejores candidatas para tests unitarios son las funciones puras: aquellas que dependen solo de sus argumentos. La validación y el formateo son el ejemplo clásico.</p>
+  <pre><code>// src/utils/validacion.js
+export function esEmailValido(email) {
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+}
+
+// src/utils/validacion.test.js
+import { describe, it, expect } from 'vitest';
+import { esEmailValido } from './validacion';
+
+describe('esEmailValido', () =&gt; {
+  it('acepta un correo correcto', () =&gt; {
+    expect(esEmailValido('ana@correo.com')).toBe(true);
+  });
+
+  it('rechaza un correo sin arroba', () =&gt; {
+    expect(esEmailValido('anacorreo.com')).toBe(false);
+  });
+
+  it('rechaza cadenas vacias', () =&gt; {
+    expect(esEmailValido('')).toBe(false);
+  });
+});</code></pre>
+  <h3>Por qué las funciones puras son tan fáciles de testear</h3>
+  <p>Porque no tienen efectos secundarios: no escriben en la base de datos, no llaman a la red ni dependen del reloj. Misma entrada, misma salida. La mayoría de las empresas separa la lógica pura (formateo, cálculo, validación) en utilidades para poder testearla sin infraestructura.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Nombra tus tests como frases de comportamiento: "acepta un correo correcto" dice qué debería pasar, y si falla sabes exactamente qué se rompió sin leer el código.</div>
+
+  <h2>Más matchers útiles</h2>
+  <p><code>toBe</code> sirve para valores simples, pero los objetos y arrays necesitan comparaciones más profundas.</p>
+  <pre><code>expect(resultado).toEqual({ total: 100, items: 2 });
+expect(lista).toContain('admin');
+expect(fn).toHaveBeenCalled();
+expect(fn).toHaveBeenCalledWith('clave', 42);</code></pre>
+  <h3>Tabla rápida de matchers</h3>
+  <table>
+    <thead><tr><th>Matcher</th><th>Qué comprueba</th><th>Úsalo cuando</th></tr></thead>
+    <tbody>
+      <tr><td>toBe</td><td>Igualdad estricta (===)</td><td>Números, strings, booleanos</td></tr>
+      <tr><td>toEqual</td><td>Igualdad profunda</td><td>Objetos y arrays anidados</td></tr>
+      <tr><td>toContain</td><td>Presencia de un elemento</td><td>Arrays o substrings</td></tr>
+      <tr><td>toThrow</td><td>Que la función lance un error</td><td>Validaciones y entradas inválidas</td></tr>
+      <tr><td>toHaveBeenCalledWith</td><td>Argumentos exactos de un mock</td><td>Verificar llamadas a funciones</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cobertura</h2>
+  <p>La cobertura mide qué porcentaje de tu código ejecutan los tests. No es un objetivo en sí misma, pero un valor muy bajo te avisa de zonas sin proteger.</p>
+  <pre><code>npm run test:coverage
+// Reports: % Stmts, % Funcs, % Lines, % Branches</code></pre>
+  <h3>Qué significa cada columna</h3>
+  <table>
+    <thead><tr><th>Columna</th><th>Qué mide</th></tr></thead>
+    <tbody>
+      <tr><td>Stmts</td><td>Sentencias de código ejecutadas por los tests</td></tr>
+      <tr><td>Funcs</td><td>Funciones que fueron llamadas al menos una vez</td></tr>
+      <tr><td>Lines</td><td>Líneas de código que pasaron por ejecución</td></tr>
+      <tr><td>Branches</td><td>Ramas de if/else y operadores ternarios evaluadas</td></tr>
+    </tbody>
+  </table>
+  <p>Los branches son la columna más importante: un if nunca probado es una rama de comportamiento que puede esconder un bug. Busca cubrir todas las ramas de tus validaciones, no solo el caso principal.</p>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> Una cobertura del 100% no garantiza ausencia de bugs: puedes cubrir cada línea con casos que no prueban nada real. Prioriza los casos de borde: vacíos, valores negativos y entradas mal formadas.</div>
+
+  <h2>Ejemplo completo: test de un carrito de compras</h2>
+  <p>Juntemos todo lo aprendido en un caso real. La función pura suma los precios y aplica un descuento por cantidad.</p>
+  <pre><code>// src/utils/carrito.js
+export function calcularTotal(productos, descuento = 0) {
+  const suma = productos.reduce((acc, p) =&gt; acc + p.precio * p.cantidad, 0);
+  return suma * (1 - descuento);
+}
+
+// src/utils/carrito.test.js
+import { describe, it, expect } from 'vitest';
+import { calcularTotal } from './carrito';
+
+describe('calcularTotal', () =&gt; {
+  it('devuelve 0 con el carrito vacio', () =&gt; {
+    expect(calcularTotal([])).toBe(0);
+  });
+
+  it('suma precios por cantidad', () =&gt; {
+    const productos = [
+      { precio: 100, cantidad: 2 },
+      { precio: 50, cantidad: 1 },
+    ];
+    expect(calcularTotal(productos)).toBe(250);
+  });
+
+  it('aplica descuento cuando se entrega uno', () =&gt; {
+    const productos = [{ precio: 1000, cantidad: 1 }];
+    expect(calcularTotal(productos, 0.1)).toBe(900);
+  });
+
+  it('lanza error si el descuento es invalido', () =&gt; {
+    const productos = [{ precio: 100, cantidad: 1 }];
+    expect(() =&gt; calcularTotal(productos, -0.5)).toThrow();
+  });
+});</code></pre>
+  <p>Nota que el cuarto test espera que la función lance error con un descuento negativo: eso exige una validación en <code>calcularTotal</code>. Ese es el diseño guiado por tests: primero decides el contrato, luego lo implementas.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En un equipo real los tests unitarios viven junto a cada utilidad, en archivos <code>*.test.js</code>, y corren en el CI en cada pull request. El flujo típico: el CI ejecuta <code>npm run test</code>, y si alguna suite falla, el PR no se puede fusionar. Además, muchos equipos exigen que una corrección de bug llegue acompañada del test que lo reproduce, para que el bug no vuelva a aparecer.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón más común es testear la implementación en vez del comportamiento: por ejemplo, escribir un test que se rompe cuando cambias una variable interna o reordenas las líneas, aunque el resultado final sea el mismo. Eso se llama "test acoplado" y castiga la refactorización. Prueba lo que la función debe devolver, nunca cómo lo calcula por dentro.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea una función pura <code>calcularTotal(carrito)</code> que sume los precios de los productos.</li>
+    <li>Escríbele tests con <code>describe</code>, <code>it</code> y <code>expect</code> cubriendo el caso vacío y el caso con descuento.</li>
+    <li>Ejecuta <code>npm run test</code> y verifica que todos los tests pasan.</li>
+  </ol>
+  <p>Con Vitest tu lógica queda protegida contra regresiones.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

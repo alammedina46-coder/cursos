@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git y GitHub - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Git y GitHub</h1>
+<p class="lead">Git es el control de versiones que usa prácticamente toda la industria. Te permite guardar el historial de tu código, volver atrás y colaborar. GitHub es el sitio donde alojas tus repositorios y que usará un reclutador para ver tu portafolio.</p>
+
+<h2>Conceptos clave</h2>
+<ul>
+<li><strong>Repositorio (repo)</strong>: carpeta de tu proyecto vigilada por Git.</li>
+<li><strong>Commit</strong>: una foto del estado de tu código con un mensaje. Es tu "punto de guardado".</li>
+<li><strong>Rama (branch)</strong>: una línea de desarrollo paralela. La principal suele llamarse <code>main</code>.</li>
+<li><strong>Merge</strong>: unir una rama con otra.</li>
+<li><strong>Push</strong>: subir tus commits al repositorio remoto (GitHub).</li>
+<li><strong>Pull</strong>: traer los cambios remotos a tu máquina.</li>
+</ul>
+
+<h2>Instalación y configuración inicial</h2>
+<p>Descarga Git desde <code>git-scm.com</code>. Luego configura tu identidad una sola vez:</p>
+<pre><code>git --version
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu@correo.com"
+git config --global init.defaultBranch main</code></pre>
+
+<h2>El flujo diario (los 3 comandos que usas todo el día)</h2>
+<pre><code>git add .          # 1. Marcar los cambios para guardarlos
+git commit -m "Descripción del cambio"   # 2. Guardarlos con un mensaje
+git push           # 3. Subirlos a GitHub</code></pre>
+<p>Y para recibir los cambios de tu equipo o de otra máquina:</p>
+<pre><code>git pull</code></pre>
+
+<h2>Ver el estado y el historial</h2>
+<pre><code>git status              # qué cambió y qué falta por commitear
+git log --oneline       # historial de commits en una línea
+git diff                # diferencias sin guardar
+git log --oneline --graph --all   # ver ramas visualmente</code></pre>
+
+<h2>Trabajar con ramas (flujo que se usa en los trabajos)</h2>
+<pre><code>git checkout -b feature/login     # crear y cambiarte a una rama nueva
+git branch                          # ver ramas (* = en la que estás)
+git checkout main                   # volver a main
+git merge feature/login             # unir la rama con main
+git branch -d feature/login         # borrar la rama ya unida</code></pre>
+
+<h2>Subir tu primer proyecto a GitHub</h2>
+<ol>
+<li>Crea un repo vacío en GitHub (sin README inicial).</li>
+<li>En tu proyecto ejecuta:
+<pre><code>git init
+git add .
+git commit -m "Primer commit"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/EL_PROYECTO.git
+git push -u origin main</code></pre>
+</li>
+</ol>
+<p>Recomiendo autenticarte con una <strong>Personal Access Token</strong> (GitHub → Settings → Developer settings → Tokens) o con <code>gh</code> / GitHub Desktop, que manejan el login por ti.</p>
+
+<h2>Undo (deshacer) que se usa en la vida real</h2>
+<pre><code>git restore archivo.js        # deshacer cambios de un archivo sin commitear
+git restore --staged archivo  # sacar un archivo del "git add"
+git reset --soft HEAD~1       # deshacer el último commit (mantiene cambios)
+git log --oneline -5          # copiar el hash del commit al que quieres volver
+git checkout HASH -- archivo.js   # recuperar una versión vieja de un archivo</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+<code>git reset --hard</code> borra cambios sin posibilidad de recuperarlos. Nunca lo uses sin saber exactamente qué estás deshaciendo.
+</div>
+
+<h2>El archivo .gitignore</h2>
+<p>Indica a Git qué no debe rastrear: <code>node_modules</code>, archivos <code>.env</code> con secretos, archivos de log, etc.</p>
+<pre><code>node_modules/
+.env
+*.log
+dist/
+</code></pre>
+<p>Crea siempre un <code>.gitignore</code> en proyectos Node (puedes generar uno ya hecho en <code>gitignore.io</code>). <strong>Nunca subas un .env real a GitHub</strong>: es de las primeras cosas que se revisan en una entrevista de seguridad.</p>
+
+<h2>Escribir buenos mensajes de commit</h2>
+<p>Un buen mensaje explica <strong>qué</strong> cambió y <strong>por qué</strong>, en imperativo:</p>
+<pre><code>feat: agregar login con JWT
+fix: corregir error al crear usuarios duplicados
+refactor: extraer lógica de paginación a middleware
+docs: actualizar README con instrucciones de instalación
+test: cubrir validación de email</code></pre>
+
+<h2>Práctica guiada</h2>
+<ol>
+<li>Inicializa un repo en tu carpeta <code>practica-terminal</code>.</li>
+<li>Crea <code>main.js</code>, haz <code>git add .</code> y tu primer commit.</li>
+<li>Crea una rama <code>feature/saludo</code>, agrega una línea al archivo y commitea.</li>
+<li>Vuelve a <code>main</code>, únela con <code>git merge feature/saludo</code> y borra la rama.</li>
+<li>Empuja el proyecto a un repo en GitHub (público, para tu portafolio).</li>
+</ol>
+<p>Con esto dominas el flujo del 95% de los equipos de backend.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP 8, type hints y docstrings - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>PEP 8, type hints y docstrings</h1>
+<p class="lead">Cuando el código es solo tuyo, cualquier estilo sirve. Cuando lo lee un equipo, la consistencia se vuelve parte de la definición de "terminado". PEP 8 es la guía oficial de estilo, los type hints documentan qué espera cada función y los docstrings explican el porqué. Esta lección te enseña a escribir código que otro colega entienda en segundos.</p>
+
+<blockquote>
+En un equipo de datos, tu código se lee diez veces más de lo que se escribe. Un type hint evita una pregunta en la review, un docstring evita una reunión y el estilo PEP 8 evita que el lint falle antes de que el código llegue a producción.
+</blockquote>
+
+<h2>PEP 8: la guía de estilo oficial</h2>
+<p>PEP 8 es el documento de estilo recomendado de Python. Las reglas que más vas a usar en datos:</p>
+<ul>
+<li><strong>Nombres</strong>: variables y funciones en <code>snake_case</code>, clases en <code>CamelCase</code>, constantes en <code>MAYÚSCULAS</code>.</li>
+<li><strong>Espacios</strong>: un espacio alrededor de <code>=</code>, <code>+</code>, <code>-</code>, y después de cada coma en listas y argumentos.</li>
+<li><strong>Líneas</strong>: máximo 79 caracteres (más flexible en equipos: muchos usan 100).</li>
+<li><strong>Importaciones</strong>: cada import en su línea, primero las de la librería estándar, luego terceros, luego propias.</li>
+</ul>
+<pre><code>import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+from mi_proyecto import limpieza
+
+CONSTANTE = 0.05
+
+def calcular_impuesto(precio, tasa=CONSTANTE):
+    return precio * (1 + tasa)</code></pre>
+<p>Los nombres descriptivos son la primera línea de documentación: <code>ventas_totales</code> en vez de <code>vt</code>, <code>es_cliente_activo</code> en vez de <code>a</code>. El código se lee como una oración, no como un jeroglífico.</p>
+
+<h3>isort y la regla de las tres líneas</h3>
+<p>El orden de los imports sigue una regla fija: primero la librería estándar, después las de terceros (NumPy, pandas) y al final las del propio proyecto, cada grupo separado por una línea en blanco. La herramienta <code>isort</code> lo ordena solo:</p>
+<pre><code>pip install isort
+isort mi_proyecto/</code></pre>
+<p>El resultado es el bloque que viste arriba: sin imports de terceros mezclados con los del sistema ni con los propios. En la review, un bloque ordenado se lee de un vistazo y avisa qué depende de qué.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los nombres no van en español e inglés mezclados ni con tildes. El código de un equipo se escribe en inglés o en un español neutro sin acentos, pero siempre consistente. Definilo al inicio del proyecto: los nombres se eligen una vez y se usan para siempre.
+</div>
+
+<h2>Black: el formateador automático</h2>
+<p>Pelear por espacios es una pérdida de tiempo. Black formatea tu código automáticamente y de forma consistente, así nadie discute el estilo en las reviews:</p>
+<pre><code>pip install black
+black mi_proyecto/</code></pre>
+<p>Black toma tu archivo y lo reformatea según sus reglas (comillas dobles, 88 caracteres por línea, etc.). La idea es que el formato deje de ser una decisión humana. El flujo típico: escribís desprolijo, corrés Black, y queda listo para revisión. Casi todos los equipos modernos lo usan junto con el linter <code>ruff</code> para detectar problemas de estilo y errores comunes.</p>
+
+<h2>Type hints</h2>
+<p>Los type hints anotan los tipos esperados de parámetros y retorno. Python no los obliga, pero hacen el código autodocumentado y permiten que herramientas como mypy encuentren errores antes de ejecutar:</p>
+<pre><code>def promedio(numeros: list[float]) -&gt; float:
+    if not numeros:
+        return 0.0
+    return sum(numeros) / len(numeros)
+
+def buscar(ids: list[int], limite: int | None = None) -&gt; list[int]:
+    resultado = ids[:limite] if limite else ids[:]
+    return resultado</code></pre>
+<p>Los hints se escriben con la sintaxis moderna: <code>list[int]</code>, <code>dict[str, float]</code>, <code>tuple[int, int]</code>. Para "puede ser o no", dos estilos:</p>
+<table>
+<thead>
+<tr><th>Expresión</th><th>Significado</th></tr>
+</thead>
+<tbody>
+<tr><td><code>int | None</code></td><td>int o None (Python 3.10+, estilo preferido)</td></tr>
+<tr><td><code>Optional[int]</code></td><td>Equivalente a <code>int | None</code> (estilo clásico)</td></tr>
+<tr><td><code>list[float]</code></td><td>Lista de floats</td></tr>
+<tr><td><code>dict[str, int]</code></td><td>Diccionario con claves str y valores int</td></tr>
+<tr><td><code>Callable[[int], int]</code></td><td>Función que recibe int y devuelve int</td></tr>
+</tbody>
+</table>
+<p>El tipo más frecuente en datos es la tabla: <code>pd.DataFrame</code> y <code>pd.Series</code> se anotan directo. Por eso la mayoría de las funciones de análisis llevan firma de tipo que menciona pandas:</p>
+<pre><code>import pandas as pd
+
+def limpiar_columna(df: pd.DataFrame, columna: str) -&gt; pd.DataFrame:
+    df[columna] = df[columna].fillna(0)
+    return df</code></pre>
+
+<h3>Anotar opcionales y estructuras compuestas</h3>
+<p>Los hints se combinan para describir estructuras reales: listas de diccionarios, valores que pueden faltar, funciones como argumento. La sintaxis moderna usa los genéricos integrados:</p>
+<pre><code>def total_de_clientes(clientes: list[dict]) -&gt; float:
+    return sum(c.get("monto", 0) for c in clientes)
+
+def edad_posible(edad: int | None) -&gt; int:
+    return edad if edad is not None else 0
+
+print(total_de_clientes([{"monto": 100}, {"monto": 50}]))   # 150
+print(edad_posible(None))                                    # 0</code></pre>
+<p>La barra vertical (<code>int | None</code>) se lee "int o None" y es la forma recomendada desde Python 3.10. El hint documenta los casos borde: si una función puede devolver <code>None</code>, el tipo lo dice y cualquiera que la use lo sabe sin leer el cuerpo.</p>
+
+<h2>Docstrings estilo Google</h2>
+<p>Un docstring es la cadena de documentación justo después del <code>def</code>. El estilo Google es el más usado en equipos de datos: secciones <code>Args</code>, <code>Returns</code> y opcionalmente <code>Raises</code>:</p>
+<pre><code>def calcular_roi(inversion: float, ganancia: float) -&gt; float:
+    """Calcula el retorno sobre la inversión.
+
+    Args:
+        inversion: Capital inicial invertido.
+        ganancia: Beneficio obtenido al cierre del periodo.
+
+    Returns:
+        ROI como proporción (0.2 significa 20%).
+        Devuelve 0.0 si la inversión es cero.
+
+    Raises:
+        ValueError: Si la inversión es negativa.
+    """
+    if inversion &lt; 0:
+        raise ValueError("La inversión no puede ser negativa")
+    if inversion == 0:
+        return 0.0
+    return ganancia / inversion</code></pre>
+<p>El docstring no repite el código (eso ya lo dicen los hints): explica el <em>qué</em> y el <em>porqué</em>, los casos borde y las excepciones. Herramientas como Sphinx lo convierten en documentación del equipo automáticamente.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: código con nombres de una letra, sin type hints y con un docstring que repite lo que ya dice la firma (<code>"""Recibe una lista y devuelve un float"""</code>). Ese docstring no aporta nada nuevo. La corrección: hints que documenten el contrato (qué entra, qué sale) y un docstring que explique el porqué, los casos borde y las excepciones. La firma dice el qué; el docstring dice el para qué.
+</div>
+
+<h2>mypy: el type checker</h2>
+<p>mypy lee los type hints y detecta usos inconsistentes sin ejecutar nada. Es el "compilador" que Python no tiene:</p>
+<pre><code>pip install mypy
+mypy mi_proyecto/</code></pre>
+<pre><code># en archivo con error
+def duplicar(numeros: list[int]) -&gt; list[int]:
+    return [n * 2 for n in numeros]
+
+duplicar(["a", "b"])   # mypy lo marca: list[float] esperado</code></pre>
+<p>Si corrés mypy sobre ese archivo, reporta que pasás <code>list[str]</code> donde se espera <code>list[int]</code>. En proyectos grandes, un pipeline de CI corre mypy en cada pull request: el error aparece en la review, no en producción.</p>
+
+<h2>Ejemplo completo: un módulo de métricas bien escrito</h2>
+<p>Una función de análisis con todo lo aprendido: type hints, docstring estilo Google y código PEP 8:</p>
+<pre><code>import numpy as np
+from typing import Sequence
+
+
+def tasa_de_cambio(serie: Sequence[float]) -&gt; float:
+    """Calcula la variación porcentual entre el primero y último valor.
+
+    Args:
+        serie: Valores numéricos en orden temporal.
+
+    Returns:
+        Variación como porcentaje. Devuelve 0.0 si la serie
+        tiene menos de dos valores o empieza en cero.
+
+    Raises:
+        ValueError: Si la serie contiene valores negativos.
+    """
+    if len(serie) &lt; 2:
+        return 0.0
+    if min(serie) &lt; 0:
+        raise ValueError("La serie no puede tener valores negativos")
+    inicio, fin = serie[0], serie[-1]
+    if inicio == 0:
+        return 0.0
+    return (fin - inicio) / inicio * 100
+
+
+serie_ventas = [100.0, 120.0, 150.0]
+print(tasa_de_cambio(serie_ventas))   # 50.0</code></pre>
+<p>Fijate la combinación: el hint dice qué entra y qué sale, el docstring explica los casos borde y el cuerpo es corto y legible. Esa es la "presentación" que un equipo espera en cualquier función que cruza una review.</p>
+
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Qué hace</th><th>Cuándo corre</th></tr>
+</thead>
+<tbody>
+<tr><td><code>black</code></td><td>Formatea el código (espacios, comillas, líneas)</td><td>Antes de cada commit o en el CI</td></tr>
+<tr><td><code>ruff</code></td><td>Lint: estilo y errores comunes</td><td>En el CI y en el editor</td></tr>
+<tr><td><code>isort</code></td><td>Ordena las importaciones</td><td>Junto con black</td></tr>
+<tr><td><code>mypy</code></td><td>Verifica los type hints</td><td>En el CI, antes de la review</td></tr>
+</tbody>
+</table>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>El estilo y la documentación no son adornos académicos, son reglas de convivencia del equipo:</p>
+<ul>
+<li><strong>En pull requests</strong>: el CI corre Black (formato), ruff (estilo y errores) y mypy (tipos) antes de que un humano mire el código. Si falla el lint, no se revisa.</li>
+<li><strong>En el código compartido</strong>: una función sin type hints ni docstring genera preguntas en cada uso: "¿esto devuelve float o DataFrame?". El equipo prefiere respuesta en el código.</li>
+<li><strong>En onboarding</strong>: un colega nuevo aprende los módulos leyendo los docstrings. Si están bien escritos, no necesita preguntarle a nadie.</li>
+<li><strong>En producción</strong>: mypy detecta en el CI el caso de pasar un <code>None</code> donde se espera un número, algo que solo explotaría con datos reales.</li>
+</ul>
+<p>La regla del equipo moderno: el estilo no se discute, se automatiza. Los humanos discuten la lógica y las decisiones de datos; las máquinas se encargan de que el formato sea uniforme.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Renombrá estas variables a snake_case descriptivo: <code>VentasTotal</code>, <code>c</code>, <code>datosUsuarios</code>.</li>
+<li>Escribí una función <code>area_circulo(radio: float) -&gt; float</code> con type hints y un docstring estilo Google.</li>
+<li>Anotá una función que reciba un <code>list[int]</code> y un valor <code>int | None</code> y devuelva un <code>list[int]</code>.</li>
+<li>Instalá Black con <code>pip install black</code> y corré <code>black</code> sobre un archivo con formato desprolijo que escribiste antes.</li>
+<li>Corré <code>mypy</code> sobre un archivo con un hint incorrecto a propósito y leé el error que reporta.</li>
+</ol>
+<p>Si completaste los 5 pasos, tu código ya tiene el estilo y la documentación que espera cualquier equipo de datos.</p>
+<p class="lesson-end">Con PEP 8, type hints y docstrings, tu código deja de ser personal y pasa a ser profesional: listo para revisión, integración y mantenimiento. Cierra el módulo de fundamentos y abre la puerta a NumPy.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

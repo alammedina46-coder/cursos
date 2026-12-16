@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de vulnerabilidades - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 3 · Sistemas y hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Gestión de vulnerabilidades</h1>
+<p class="lead">Detectar una vulnerabilidad no alcanza: hay que clasificarla, decidir si se corrige o se acepta el riesgo, y hacerlo antes de que un atacante la aproveche. La gestión de vulnerabilidades es el ciclo continuo que va del inventario de activos al escaneo, el análisis de riesgo, la corrección y la revalidación. En esta lección vas a aprender a usar los estándares (CVE, CVSS), los escáneres, las líneas base y el proceso de remediación tal como se hace en un equipo de seguridad real.</p>
+
+<blockquote>
+Un escáner de vulnerabilidades no arregla nada: produce listas de hallazgos, muchas de ellas ruido, algunas falsos positivos y unas pocas cosas realmente urgentes. El valor del analista está en traducir esa lista en decisiones: qué se parchea hoy, qué se mitiga con una regla de firewall, qué se acepta con justificación y quién rinde cuentas por cada ítem. La gestión de vulnerabilidades es, en el fondo, gestión de riesgo con fecha de vencimiento.
+</blockquote>
+
+<h2>El ciclo: inventario, escaneo, priorización, remediación</h2>
+<p>La gestión de vulnerabilidades no empieza con el escáner: empieza con saber qué tenés. Sin un inventario de activos (servidores, estaciones, aplicaciones, versiones, IPs), ningún escaneo tiene contexto. El ciclo completo es: inventariar, escanear periódicamente, clasificar hallazgos por criticidad, corregir lo urgente, verificar que la corrección funcionó y repetir. Cada vuelta del ciclo debería reducir la cantidad de vulnerabilidades críticas pendientes.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Qué se hace</th><th>Herramienta típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Inventario</td><td>Relevar activos y versiones</td><td>CMDB, agentes de inventario</td></tr>
+<tr><td>Escaneo</td><td>Detectar vulnerabilidades conocidas</td><td>Nessus, OpenVAS, Qualys</td></tr>
+<tr><td>Priorización</td><td>Clasificar por riesgo y explotabilidad</td><td>CVSS, EPSS, datos de amenazas</td></tr>
+<tr><td>Remediación</td><td>Parchear, mitigar o aceptar</td><td>Gestores de parches, configuración</td></tr>
+<tr><td>Revalidación</td><td>Confirmar que el hallazgo desapareció</td><td>Re-escaneo dirigido</td></tr>
+</tbody>
+</table>
+<p>La fase que casi nadie hace bien es la revalidación: un escáner reporta una vulnerabilidad, se aplica un parche y nadie vuelve a verificar. El re-escaneo dirigido sobre el activo corregido es lo que cierra el ciclo y lo que le da valor al proceso ante una auditoría.</p>
+
+<h3>CVSS y EPSS: entender la puntuación</h3>
+<p>El CVSS (Common Vulnerability Scoring System) puntúa cada vulnerabilidad de 0 a 10 según factores como la complejidad del ataque, el impacto y el vector. Pero el CVSS mide severidad, no urgencia: una vulnerabilidad con CVSS 9.5 en un servidor que no está expuesto a internet puede esperar, mientras que una de CVSS 6.0 explotada activamente en campañas masivas se corrige hoy. Por eso se complementa con datos como EPSS, que estima la probabilidad de explotación en el mundo real.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Cuando tengas una lista de cientos de hallazgos y no sepas por dónde empezar, ordenala por la combinación de tres columnas: si hay exploit público, si el activo está expuesto a internet y cuál es su criticidad para el negocio. Los que tengan las tres en alto se resuelven primero, aunque su CVSS no sea el más alto de la lista. Vas a ver que esa heurística resuelve el 80% de las priorizaciones.
+</div>
+
+<h2>Escaneo de hosts y de aplicaciones</h2>
+<h3>Tipos de escaneo y su alcance</h3>
+<p>No todos los escaneos sirven para lo mismo, y confundirlos produce reportes que no se pueden accionar. El escaneo externo simula la mirada del atacante desde internet y encuentra lo expuesto; el escaneo interno autenticado encuentra lo que está mal configurado dentro, con credenciales de solo lectura; y el escaneo específico de una familia (web, contenedores, Active Directory) profundiza donde el riesgo se concentra. La tabla que sigue te ayuda a elegir el escaneo correcto para cada objetivo.</p>
+<table>
+<thead>
+<tr><th>Tipo de escaneo</th><th>Qué encuentra</th><th>Limitación</th></tr>
+</thead>
+<tbody>
+<tr><td>Externo no autenticado</td><td>Servicios expuestos a internet</td><td>No ve lo interno, banner engañoso</td></tr>
+<tr><td>Interno autenticado</td><td>Software desactualizado y config</td><td>Exige credenciales dedicadas</td></tr>
+<tr><td>Web / DAST</td><td>Fallos de aplicación</td><td>No cubre la infraestructura</td></tr>
+<tr><td>Especializado (cloud, AD)</td><td>Riesgos específicos de la plataforma</td><td>Costo y complejidad mayores</td></tr>
+</tbody>
+</table>
+<p>La combinación práctica en una organización madura: escaneo externo mensual, interno autenticado semanal en activos críticos y escaneos especializados antes de cada cambio de infraestructura importante. Lo que no se escanea es deuda que se acumula.</p>
+<p>Los escáneres de hosts comparan las versiones de software instalado contra bases de conocimiento de vulnerabilidades (como la base CVE del NIST o el feed de los propios fabricantes). Los escáneres de aplicaciones (SAST y DAST, que vas a ver en profundidad en el módulo 7) analizan código y aplicaciones web. En la gestión de vulnerabilidades de infraestructura, el escáner más usado es un escáner de red autenticado: con credenciales, se conecta al sistema y hace inventario real de software.</p>
+<pre><code># Escaneo manual con herramientas de línea de comandos
+# Actualizar la base de datos de NVD (consulta de CVE)
+# Buscar paquetes locales con vulnerabilidades conocidas (Debian/Ubuntu)
+apt list --upgradable
+# Comprobar versiones de servicios expuestos (banner grab)
+curl -sI http://127.0.0.1:8080 | grep -i server
+# Inventario de puertos y versiones
+ss -tulpn
+# Ver las CVE aplicadas a una versión (consulta a la base local)
+cve-check --package openssl --version 3.0.2</code></pre>
+<p>Ese bloque muestra la versión manual de lo que hace un escáner: listar servicios, ver banners de versión y cruzar contra las CVE conocidas. El escáner comercial automatiza todo esto y escala a miles de activos, pero entender el mecanismo te permite validar sus resultados y detectar cuando reporta falsos positivos (por ejemplo, un banner que miente sobre la versión real parcheada).</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Escaneos no autenticados en producción pueden generar caídas de servicios, saturaciones de red o activar el bloqueo de cuentas. Además, sin credenciales, el escáner adivina versiones por el banner y produce muchos falsos positivos. La corrección: escaneo autenticado con cuentas de solo lectura dedicadas, ventanas de escaneo pactadas con los equipos de aplicación y validación de cada hallazgo crítico de forma manual antes de reportarlo.
+</div>
+
+<h2>Priorización: riesgo explotado vs. severidad</h2>
+<p>La lista de un escáner en una organización grande puede tener miles de hallazgos, y corregir todo en paralelo no es viable. La priorización combina tres datos: la severidad (CVSS), la explotabilidad real (si hay exploit público, si se explota activamente, si el activo está expuesto a internet) y la criticidad del activo (¿es un servidor de pagos o una impresora?). Un servidor expuesto a internet con una vulnerabilidad con exploit público y crítica para el negocio se corrige en horas; una vulnerabilidad en un sistema interno aislado puede esperar a la ventana de parches mensual.</p>
+<pre><code># Criterio de priorización simplificado: puntaje de riesgo
+# Riesgo = Severidad (CVSS) x Exposición x Criticidad del activo
+# Ejemplo de cálculo manual
+$cvss = 9.1
+$expuesto = 1.0   # 1.0 = expuesto a internet, 0.3 = red interna
+$criticidad = 0.9 # 1.0 = crítico para el negocio
+$riesgo = $cvss * $expuesto * $criticidad
+Write-Output "Puntaje de riesgo: $($riesgo.ToString('F2'))"</code></pre>
+<p>Ese cálculo es una simplificación, pero captura la idea central: dos vulnerabilidades con el mismo CVSS pueden tener riesgos completamente distintos según dónde viva el activo. Las políticas de SLA se escriben en términos de este puntaje: crítico con exploit activo se resuelve en 48 horas, alto en 7 días, medio en 30.</p>
+
+<h2>Remediación, mitigación y riesgo aceptado</h2>
+<p>No toda vulnerabilidad se arregla con un parche. Las tres salidas posibles para cada hallazgo son: remediación (aplicar el parche o actualizar), mitigación (reducir la exposición sin parchear: cerrar un puerto, aislar el sistema, agregar reglas de firewall) y riesgo aceptado (documentar por qué se decide no corregir, con el dueño del activo firmando la aceptación). Un proceso maduro mantiene un registro de cada hallazgo con su estado y su fecha límite.</p>
+<pre><code># Ejemplo de registro de hallazgos (estructura)
+# id, activo, vulnerabilidad, cve, cvss, sla, estado, responsable, fecha_limite
+hallazgos:
+  - id: "H-2026-0142"
+    activo: "web-prod-01"
+    vulnerabilidad: "OpenSSL vulnerable a logjam"
+    cve: "CVE-2026-2119"
+    cvss: 9.1
+    sla: "48 horas"
+    estado: "en_remediacion"
+    responsable: "equipo-infra"
+    fecha_limite: "2026-08-07"
+  - id: "H-2026-0143"
+    activo: "db-interna-02"
+    vulnerabilidad: "SQL Server desactualizado"
+    cve: "CVE-2025-8888"
+    cvss: 7.5
+    sla: "30 días"
+    estado: "riesgo_aceptado"
+    responsable: "dueño-negocio"
+    fecha_limite: "2026-09-01"</code></pre>
+<p>La gestión de la deuda de seguridad es, literalmente, administrar esa lista: no eliminarla (imposible), sino mantenerla chica, con fechas, con responsables y sin que los hallazgos críticos se queden sin dueño. En las reuniones de seguridad semanales, lo primero que se revisa es esa lista y su evolución.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón más común es "no escaneamos porque nos da miedo lo que vamos a encontrar" o "reportamos solo lo que ya corregimos": ambas cosas esconden el problema y dejan que el atacante lo descubra por nosotros. La corrección: escanear siempre, medir el tiempo de corrección (MTTR) como métrica, y reportar la tendencia: si los críticos bajan semana a semana, el proceso funciona.
+</div>
+
+<h2>Ejemplo completo: ciclo de gestión de una vulnerabilidad crítica</h2>
+<p>El recorrido completo de un hallazgo crítico, desde que el escáner lo detecta hasta que se cierra:</p>
+<pre><code># 1. Escaneo programado detecta el hallazgo
+# 2. Validación manual: confirmar que no es falso positivo
+ss -tulpn | grep :443
+curl -sI https://127.0.0.1 | grep -i server
+# 3. Consultar la CVE y la versión parcheada
+#    CVE-2026-XXXX: afecta nginx &lt; 1.25.4
+apt-cache policy nginx
+# 4. Aplicar el parche en la ventana acordada
+apt update && apt install --only-upgrade nginx
+# 5. Re-escaneo dirigido para confirmar la corrección
+# 6. Cerrar el hallazgo en el registro con evidencia</code></pre>
+<p>La secuencia es corta, pero cada paso tiene su control: la validación manual evita re-trabajo, la ventana acordada evita caídas, y la revalidación es la única prueba aceptada para cerrar el hallazgo. Si el paso 5 falla, el hallazgo vuelve a abierto con una nota.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Escaneo continuo y programado</strong>: se escanea con frecuencia (semanal en infraestructura crítica, mensual en el resto) y se comparan las tendencias de una semana contra otra.</li>
+<li><strong>SLAs por criticidad</strong>: se definen plazos de corrección por nivel de riesgo (48 horas para críticos con exploit activo) y se reportan los que se pasaron de fecha.</li>
+<li><strong>Integración con el ticketing</strong>: cada hallazgo abre un ticket con responsable, y el cierre del ticket exige la evidencia del re-escaneo.</li>
+<li><strong>Informes ejecutivos</strong>: la métrica que ve la gerencia no es la lista de CVEs, sino el porcentaje de hallazgos críticos sin resolver y su tendencia.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá una VM con un servicio desactualizado a propósito (por ejemplo un servidor web viejo en tu laboratorio) y escanealo con un escáner gratuito como OpenVAS o con Nmap con scripts de versión.</li>
+<li>Tomá un hallazgo del escaneo, buscá su CVE y anotá el puntaje CVSS y si existe exploit público.</li>
+<li>Calculá el puntaje de riesgo con el criterio de la lección (severidad por exposición por criticidad) para ese hallazgo.</li>
+<li>Simulá la remediación: actualizá el servicio o cerra el puerto, y volvé a escanear para confirmar que el hallazgo desapareció.</li>
+<li>Redactá un registro de hallazgos de 5 filas con estado, responsable y fecha límite, y marcá cuáles cerrarías.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés correr un ciclo de gestión de vulnerabilidades completo, que es la tarea diaria de un analista de seguridad de infraestructura.</p>
+<p class="lesson-end">Siguiente lección: cómo se protegen las bases de datos, que concentran la información más sensible de cualquier organización.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

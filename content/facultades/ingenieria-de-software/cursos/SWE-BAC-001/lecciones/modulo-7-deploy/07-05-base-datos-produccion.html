@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bases de datos en producción y backups - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 7 · Deploy y producción</span>
+</header>
+<main class="lesson-content">
+<h1>Bases de datos en producción y backups</h1>
+<p class="lead">Tu base de datos local muere contigo: se borra, se pierde, no importa. En producción, la base de datos es el corazón del negocio y perder sus datos puede significar cerrar la empresa. En esta lección vas a mover tu base de datos a la nube, aprender a migrarla con seguridad y a protegerla con backups reales.</p>
+
+<h2>Base de datos local vs gestionada</h2>
+<p>Una <strong>base de datos gestionada</strong> es un servicio de la nube donde el proveedor se encarga del servidor, las actualizaciones, la seguridad y los backups. Tú solo obtienes una URL de conexión y te olvidas de administrar el motor.</p>
+<table>
+  <tr>
+    <th>Aspecto</th>
+    <th>Local (tu máquina)</th>
+    <th>Gestionada (nube)</th>
+  </tr>
+  <tr>
+    <td>Disponibilidad</td>
+    <td>Apaga tu laptop y se cae</td>
+    <td>Disponible 24/7</td>
+  </tr>
+  <tr>
+    <td>Backups</td>
+    <td>No existen</td>
+    <td>Automáticos (diarios o por hora)</td>
+  </tr>
+  <tr>
+    <td>Seguridad</td>
+    <td>Solo protegida por tu red</td>
+    <td>Cifrado en tránsito y en reposo</td>
+  </tr>
+  <tr>
+    <td>Costos</td>
+    <td>Gratis</td>
+    <td>Gratis tier o bajo costo mensual</td>
+  </tr>
+  <tr>
+    <td>Mantenimiento</td>
+    <td>Tú lo administras todo</td>
+    <td>El proveedor actualiza y repara</td>
+  </tr>
+</table>
+
+<h2>Proveedores de BD gestionadas</h2>
+<ul>
+  <li><strong>Supabase:</strong> PostgreSQL con API REST integrada, autenticación y un plan gratuito muy generoso. Ideal para empezar.</li>
+  <li><strong>Neon:</strong> PostgreSQL serverless con branchs (ramas) para desarrollo. Plan gratuito sólido.</li>
+  <li><strong>Railway DB:</strong> PostgreSQL, MySQL o MongoDB con un clic dentro de Railway. Muy cómodo si tu app ya está ahí.</li>
+  <li><strong>MongoDB Atlas:</strong> la base de datos documental gestionada más popular, con cluster gratuito M0.</li>
+  <li><strong>PlanetScale / CockroachDB:</strong> MySQL serverless o compatible con MySQL, orientadas a escala.</li>
+</ul>
+<blockquote>
+  <p><strong>DBaaS</strong> (Database as a Service) es una base de datos entregada como servicio de nube: el proveedor administra hardware, actualizaciones, réplicas y backups, y tú pagas (o usas gratis) solo por lo que consumes.</p>
+</blockquote>
+
+<h2>Crear una BD en la nube y conectar tu API</h2>
+<p>Los pasos son casi idénticos en todos los proveedores:</p>
+<ol>
+  <li>Crea una cuenta y un proyecto nuevo.</li>
+  <li>Genera una base de datos (PostgreSQL, por ejemplo).</li>
+  <li>Copia la <em>connection string</em> (URL de conexión), que incluye usuario, contraseña, host, puerto y nombre de BD.</li>
+  <li>Pégala como <code>DATABASE_URL</code> en tu plataforma de hosting (Render, Railway, Vercel).</li>
+  <li>Conecta desde tu código con Prisma o un pool de PostgreSQL.</li>
+</ol>
+<pre><code>// DATABASE_URL típica de una BD gestionada
+DATABASE_URL=postgresql://usuario:MI_CONTRA@ep-xyz.us-east-2.aws.neon.tech:5432/mibd</code></pre>
+<pre><code>// db.js con Prisma (el ORM más popular en equipos reales)
+const { PrismaClient } = require("@prisma/client");
+
+const prisma = new PrismaClient({
+  log: process.env.NODE_ENV === "production" ? ["error"] : ["query", "error"]
+});
+
+module.exports = prisma;</code></pre>
+<pre><code>// Con conexión directa de pg
+const { Pool } = require("pg");
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false } // requerido por muchas BD en la nube
+});
+
+module.exports = pool;</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> La opción <code>ssl</code> casi siempre es necesaria con bases gestionadas: exigen conexión cifrada. Si olvidas el SSL, verás errores como "The server does not support SSL connections" o timeouts de conexión.</div>
+
+<h2>Migraciones en producción: prisma migrate deploy</h2>
+<p>Una <strong>migración</strong> es un cambio versionado en el esquema de la base de datos (crear una tabla, agregar una columna). En desarrollo usas <code>prisma migrate dev</code>, pero <strong>nunca</strong> lo uses en producción: ese comando puede borrar datos si algo se sale del plan.</p>
+<pre><code># En desarrollo: crea una migración y la aplica
+npx prisma migrate dev --name agregar_tabla_pedidos
+
+# En producción: SOLO aplica las migraciones ya creadas
+npx prisma migrate deploy
+
+# Cómo se ve en el build de una plataforma (Render/Railway)
+# en tu script build:
+npx prisma generate &amp;&amp; npx prisma migrate deploy</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> <code>prisma migrate dev</code> reinicia la base de datos si detecta inconsistencias (te avisa "We need to reset the database"). Si lo ejecutas contra tu BD de producción, perderás todos los datos. En producción solo <code>migrate deploy</code>.</div>
+<p>El flujo real en un equipo:</p>
+<ol>
+  <li>Cambias <code>schema.prisma</code> en una rama.</li>
+  <li>Corres <code>prisma migrate dev --name descripcion</code> localmente, que crea la migración.</li>
+  <li>Subes el cambio (incluida la carpeta <code>prisma/migrations</code>) en el pull request.</li>
+  <li>Al desplegar, el comando de build ejecuta <code>migrate deploy</code> y aplica solo lo nuevo.</li>
+</ol>
+
+<h2>Backups automáticos y manuales</h2>
+<p>Los proveedores gestionados hacen backups automáticos (normalmente diarios, con retención de 7 a 30 días según el plan). Pero tu responsabilidad no termina ahí: también debes poder <strong>restaurar</strong> y, en muchos equipos, se exige un "backup lógico" que puedas descargar.</p>
+<h3>Backup y restauración con pg_dump y psql</h3>
+<pre><code># Backup manual de PostgreSQL a un archivo
+pg_dump --no-owner "$DATABASE_URL" &gt; backup_$(date +%Y%m%d).sql
+
+# En Windows PowerShell, si tienes PostgreSQL instalado localmente:
+# pg_dump "postgresql://usuario:contra@host:5432/mibd" -f backup.sql
+
+# Restaurar en otra base (por ejemplo, tu BD local de pruebas)
+psql "$DATABASE_URL_LOCAL" &lt; backup.sql</code></pre>
+<h3>Backup con Mongo (MongoDB Atlas)</h3>
+<pre><code># Backup lógico de MongoDB
+mongodump --uri "$MONGO_URI" --out ./backup
+
+# Restaurar
+mongorestore --uri "$MONGO_URI" ./backup</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Un backup sin probar una restauración no es un backup: es una esperanza. En equipos serios se hace un <em>drill</em> periódico de restauración para confirmar que los datos vuelven enteros.</div>
+
+<h2>Monitoreo de conexiones y rendimiento</h2>
+<p>Una app en producción puede agotar el límite de conexiones de la BD y empezar a fallar. Algunas señales típicas de problemas:</p>
+<ul>
+  <li>Errores de "too many connections" o <code>connection limit exceeded</code>.</li>
+  <li>Consultas lentas (muchos segundos por query).</li>
+  <li>Timeout de conexión en horarios pico.</li>
+</ul>
+<p>Herramientas de monitoreo del lado de la BD:</p>
+<ul>
+  <li>Supabase y Neon tienen dashboards con uso de CPU, conexiones y consultas lentas.</li>
+  <li>MongoDB Atlas muestra métricas de operaciones y latencia.</li>
+  <li>Herramientas externas: pganalyze, pgHero o Datadog en equipos grandes.</li>
+</ul>
+<pre><code>// Buen hábito: loguear consultas lentas en desarrollo con Prisma
+const prisma = new PrismaClient({
+  log: [
+    { emit: "event", level: "query" }
+  ]
+});
+
+prisma.$on("query", (e) =&gt; {
+  if (e.duration &gt; 200) {
+    console.warn(`Consulta lenta (${e.duration}ms): ${e.query}`);
+  }
+});</code></pre>
+
+<h2>Secretos de la base de datos</h2>
+<ul>
+  <li>La <code>DATABASE_URL</code> contiene la contraseña: es un secreto como el <code>JWT_SECRET</code>.</li>
+  <li>Nunca la pongas en el código, en commits, ni en logs.</li>
+  <li>Define contraseñas fuertes; no uses las que vienen por defecto.</li>
+  <li>Si la URL se filtra, rota la contraseña en el proveedor y actualiza la variable en tu plataforma.</li>
+  <li>Algunos proveedores permiten restringir por IP o crear usuarios de solo lectura para analítica.</li>
+</ul>
+<div class="callout danger"><strong class="tag">Alerta</strong> Los proveedores suelen exponer un "connection string" con contraseña en el panel. Nunca lo guardes en tu repositorio ni lo compartas en chats. Si lo haces por accidente, rota la credencial inmediatamente, incluso si "nadie lo vio".</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Crea una base de datos PostgreSQL gratuita en Supabase o Neon y copia su <code>DATABASE_URL</code>.</li>
+  <li>Actualiza la variable <code>DATABASE_URL</code> en tu app de Render o Railway y redeploy.</li>
+  <li>Crea una migración de Prisma que agregue una tabla nueva y aplícala con <code>migrate deploy</code> en tu entorno de producción.</li>
+  <li>Inserta algunos registros desde tu API y verifica que quedaron en la nube.</li>
+  <li>Haz un <code>pg_dump</code> de tu base y restáurala en una base local de prueba.</li>
+  <li>Revisa en el dashboard de tu proveedor las métricas de conexiones y confirma que los secretos de tu BD nunca estén en el repositorio.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "HSS-SOC-001",
+  "slug": "hss-soc-001",
+  "titulo": "Sociología",
+  "facultad": "HSS",
+  "departamento": "HSS-GEN",
+  "descripcion": "Teorías sociológicas, cultura, socialización, grupos sociales, instituciones, estratificación social y cambio social.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sociología"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sociología en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HSS-SOC.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-SOC-001/config.js",
+  "rutaIndex": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-SOC-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 48,
+  "proyectos": 1,
+  "color": "#be185d"
+}

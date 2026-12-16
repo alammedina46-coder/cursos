@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lazy loading y code splitting - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 7 · Rendimiento y calidad</span>
+</header>
+<main class="lesson-content">
+<h1>Lazy loading y code splitting</h1>
+<p class="lead">Tu aplicación no necesita cargar todo su código a la vez. En esta lección vas a aprender a dividir el JavaScript en partes más pequeñas y a cargarlas solo cuando se necesitan.</p>
+
+<blockquote>El código que no se descarga no puede frenar la carga. El code splitting convierte el bundle único de la aplicación en fragmentos a demanda, de modo que cada pantalla paga solo por lo que usa.</blockquote>
+
+<h2>Qué es el code splitting</h2>
+<p>Code splitting es la técnica de dividir el bundle de la aplicación en varios fragmentos más pequeños. El navegador descarga al inicio solo el código necesario para la pantalla actual y deja el resto para cuando se necesite.</p>
+<p>Sin code splitting, una app de e-commerce descargaría en la portada el código del carrito, de la búsqueda y de la página de producto. Con code splitting, cada pantalla se carga con lo suyo.</p>
+<h3>El problema del bundle gigante</h3>
+<p>Cada kilobyte de JavaScript no solo se descarga: también se compila y se ejecuta, y mientras tanto el hilo principal está ocupado. Un bundle de 800 KB de JavaScript puede duplicar el tiempo hasta que la página es usable, aunque la descarga sea rápida.</p>
+<h3>Qué viaja en cada chunk</h3>
+<p>Cuando divides, el navegador descarga primero el <strong>chunk principal</strong> (router, layout, estilos) y después, en la navegación, los chunks de cada página. El objetivo es que el chunk inicial tenga solo lo necesario para la primera interacción útil.</p>
+
+<h2>import() dinámico</h2>
+<p>El import dinámico es la base de todo. Con él puedes cargar un módulo bajo demanda en lugar de al inicio del archivo.</p>
+<pre><code>async function abrirEditor() {
+  const { Editor } = await import('./Editor');
+  // aquí puedes usar Editor
+}</code></pre>
+<p>El navegador descarga ese módulo solo cuando se ejecuta la función, por ejemplo cuando la persona hace clic en un botón.</p>
+<h3>Cuándo usarlo directamente</h3>
+<p>El import dinámico a secas es ideal para piezas puntuales: un modal de exportación, un editor, una función de impresión. Para páginas completas conviene dejarlo trabajar a React.lazy, que lo envuelve con el renderizado diferido.</p>
+
+<h2>React.lazy y Suspense para rutas</h2>
+<p>En React, el patrón más común es envolver cada página con React.lazy y suspenderla con Suspense. Así cada ruta de tu router se convierte en un chunk propio.</p>
+<pre><code>const Dashboard = React.lazy(() =&gt; import('./pages/Dashboard'));
+const Perfil = React.lazy(() =&gt; import('./pages/Perfil'));</code></pre>
+<pre><code>&lt;Suspense fallback={&lt;div className="spinner"&gt;Cargando...&lt;/div&gt;}&gt;
+  &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+  &lt;Route path="/perfil" element={&lt;Perfil /&gt;} /&gt;
+&lt;/Suspense&gt;</code></pre>
+<p>Suspense recibe un prop fallback que se muestra mientras el chunk se descarga. En aplicaciones grandes se suele crear un componente contenedor con el lazy y el Suspense de cada página, para no repetir el fallback en cada ruta.</p>
+<h3>Un contenedor para cada página</h3>
+<pre><code>function LazyPagina({ importFn, fallback = &lt;p&gt;Cargando pagina...&lt;/p&gt; }) {
+  const Cargada = React.lazy(importFn);
+  return (
+    &lt;Suspense fallback={fallback}&gt;
+      &lt;Cargada /&gt;
+    &lt;/Suspense&gt;
+  );
+}
+
+// Uso en el router
+&lt;Route path="/productos" element={&lt;LazyPagina importFn={() =&gt; import('./pages/Productos')} /&gt;} /&gt;</code></pre>
+<p>Así el fallback vive en un solo lugar y agregar una ruta nueva toma una línea.</p>
+
+<h2>Lazy loading de componentes pesados</h2>
+<p>No solo las rutas se dividen. También conviene dividir componentes pesados que no son visibles al cargar, como un gráfico, un editor de texto o un modal con muchas dependencias.</p>
+<pre><code>const GraficoVentas = React.lazy(() =&gt; import('./GraficoVentas'));
+
+function Panel() {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Preparando el gráfico...&lt;/p&gt;}&gt;
+      &lt;GraficoVentas datos={datos} /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+<p>La librería del gráfico se descargará recién cuando el Panel se renderice.</p>
+<h3>El patrón con condicional</h3>
+<p>Si el componente solo existe en ciertas condiciones (un modal que se abre con un botón), envuelve la condición también: el chunk ni siquiera se pide hasta que se cumple la condición de render.</p>
+
+<h2>Precarga de recursos</h2>
+<p>El navegador permite darle pistas de qué cargar antes y qué cargar cuando haya tiempo libre.</p>
+<h3>Las tres pistas principales</h3>
+<ul>
+<li><strong>preload:</strong> recurso crítico que debe descargarse cuanto antes, como una fuente o una imagen LCP.</li>
+<li><strong>prefetch:</strong> recurso que probablemente se use pronto, por ejemplo la ruta siguiente cuando se prevé la navegación.</li>
+<li><strong>preconnect:</strong> abre la conexión con un dominio antes de hacer peticiones, útil para APIs.</li>
+</ul>
+<h3>Tabla de pistas del navegador</h3>
+<table>
+<thead><tr><th>Pista</th><th>Qué hace</th><th>Cuándo usarla</th></tr></thead>
+<tbody>
+<tr><td>preload</td><td>Descarga inmediata prioritaria</td><td>Fuente crítica o imagen LCP</td></tr>
+<tr><td>prefetch</td><td>Descarga en tiempo libre, sin urgencia</td><td>Ruta probable próxima, recurso futuro</td></tr>
+<tr><td>preconnect</td><td>Anticipa la conexión TCP/TLS con un dominio</td><td>APIs y CDNs que se consultan al inicio</td></tr>
+</tbody>
+</table>
+<pre><code>&lt;link rel="preload" href="/fuentes/Inter.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="preconnect" href="https://api.miapp.com"&gt;</code></pre>
+<p>La regla: preload para lo crítico de hoy, prefetch para lo probable de mañana. Usar preload para todo anula el beneficio y hasta puede empeorar la carga.</p>
+
+<h2>Cuándo conviene dividir</h2>
+<p>No todo merece ser dividido. Dividir agrega peticiones de red y un pequeño costo fijo.</p>
+<h3>Criterio de decisión</h3>
+<ul>
+<li><strong>Conviene dividir:</strong> rutas grandes, librerías pesadas (gráficos, editores), modales con muchas dependencias y páginas que poca gente visita.</li>
+<li><strong>No conviene dividir:</strong> componentes pequeños, código que se usa en la mayoría de las pantallas y recursos que ya se cargan al inicio de todas formas.</li>
+</ul>
+<h3>La regla del viaje del usuario</h3>
+<p>Pregúntate qué necesita una persona para su primera acción útil. Eso va en el bundle inicial. Todo lo demás (dashboard de análisis, editor, perfil) se divide. Es el mismo criterio que usa la industria: la portada debe estar lista en segundos, no el back-office completo.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Usa la pestaña Network de DevTools con filtro JS para ver cuántos chunks descarga tu app. Un buen objetivo es que la portada cargue un bundle pequeño y que cada pantalla grande llegue en su propio chunk.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Un fallback de carga muy lento puede empeorar la experiencia si se divide una ruta clave. Si la ruta es crítica y usada por casi todos, quizá convenga dejarla en el bundle principal.</div>
+
+<h2>Ejemplo completo: una app dividida de punta a punta</h2>
+<p>Una tienda con portada, listado, detalle y un panel de administración. Solo el listado viaja además del chunk inicial.</p>
+<pre><code>import { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+const Listado = lazy(() =&gt; import('./pages/Listado'));
+const Detalle = lazy(() =&gt; import('./pages/Detalle'));
+const PanelAdmin = lazy(() =&gt; import('./pages/PanelAdmin'));
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Suspense fallback={&lt;div className="spinner"&gt;Cargando...&lt;/div&gt;}&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/listado" element={&lt;Listado /&gt;} /&gt;
+          &lt;Route path="/producto/:id" element={&lt;Detalle /&gt;} /&gt;
+          &lt;Route path="/admin" element={&lt;PanelAdmin /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/Suspense&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+<p>Resultado: el PanelAdmin (con todas sus dependencias de gráficos) se descarga solo cuando alguien entra a /admin. El análisis de Network muestra un chunk inicial de 120 KB y chunks por ruta que el resto del equipo puede optimizar por separado.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un proyecto real el code splitting se revisa en el reporte de Lighthouse (la oportunidad "Reduce JavaScript no usado") y en la pestaña Network durante el desarrollo. Es común definir un presupuesto de bundle: el tamaño del chunk inicial se vigila en el CI con herramientas como webpack-bundle-analyzer o el reporte de build de Vite, y un PR que lo supera bloquea la fusión. Así el peso no vuelve a crecer sin discusión.</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón más habitual es dividir en exceso: crear un chunk por cada componente, incluso los minúsculos. Eso llena la red de peticiones pequeñas, agrega latencia por petición y deja el fallback parpadeando en cada navegación. Divide donde el peso lo justifica, no por moda. La medición en Network y Lighthouse decide.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>En tu proyecto, identifica las páginas que no son la portada.</li>
+<li>Convierte una de ellas en un componente con React.lazy y Suspense.</li>
+<li>Abre DevTools y verifica en Network que el chunk se descarga al navegar.</li>
+<li>Prueba que el fallback se muestra mientras carga.</li>
+<li>Mide de nuevo con Lighthouse y compara el LCP antes y después.</li>
+</ol>
+<p class="lesson-end">Dividir el código es una de las victorias más rápidas para mejorar la carga inicial.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

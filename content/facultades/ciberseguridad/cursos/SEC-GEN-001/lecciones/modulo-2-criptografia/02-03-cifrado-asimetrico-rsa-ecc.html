@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cifrado asimétrico: RSA y ECC - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 2 · Criptografía y PKI</span>
+</header>
+<main class="lesson-content">
+<h1>Cifrado asimétrico: RSA y ECC</h1>
+<p class="lead">El cifrado asimétrico resolvió el problema más viejo de la criptografía: cómo compartir una clave sin que nadie en el medio la vea. Con un par de claves, pública y privada, resolvés confidencialidad (cifrar con la pública, descifrar con la privada), autenticación y firmas (firmar con la privada, verificar con la pública). Esta lección te enseña RSA y ECC, sus tamaños equivalentes y por qué hoy la mayoría de la infraestructura se mueve hacia ECC.</p>
+
+<blockquote>
+Lo asimétrico es lento y se usa poco volumen de datos: en la práctica solo intercambia claves de sesión o firma. Lo que sí hace, y es irreemplazable, es permitir que dos partes que no se conocen establezcan confianza sin compartir secretos previos.
+</blockquote>
+
+<h2>El par de claves: pública y privada</h2>
+<p>En el cifrado asimétrico cada parte tiene un <strong>par</strong>: una <strong>clave pública</strong>, que se distribuye libremente, y una <strong>clave privada</strong>, que jamás se comparte. Las propiedades son simétricas en la práctica: lo que cifrás con la pública solo lo descifra la privada, y lo que firmás con la privada lo verifica cualquiera con la pública. Esta inversión es lo que permite tanto proteger como autenticar con la misma infraestructura.</p>
+<table>
+<thead>
+<tr><th>Operación</th><th>Con qué clave</th><th>Qué garantiza</th></tr>
+</thead>
+<tbody>
+<tr><td>Cifrar</td><td>Pública del receptor</td><td>Confidencialidad</td></tr>
+<tr><td>Descifrar</td><td>Privada del receptor</td><td>Solo el receptor lee</td></tr>
+<tr><td>Firmar</td><td>Privada del emisor</td><td>Autenticación y no repudio</td></tr>
+<tr><td>Verificar</td><td>Pública del emisor</td><td>Origen y contenido intactos</td></tr>
+</tbody>
+</table>
+
+<h3>Leer y proteger los archivos de claves</h3>
+<p>Las claves asimétricas viven en archivos con formatos estándar que el analista reconoce. El formato <strong>PEM</strong> es texto con bloques <code>-----BEGIN PRIVATE KEY-----</code> o <code>-----BEGIN PUBLIC KEY-----</code>. La clave privada puede guardarse <strong>sin cifrar</strong> (<code>-nodes</code>) o <strong>cifrada</strong> con una frase de paso; en producción se prefiere cifrada o directamente en un HSM. La regla de permisos es estricta: la privada se lee solo por el dueño, y jamás se sube a un repositorio ni a una máquina compartida.</p>
+<pre><code># Inspeccionar una clave privada sin mostrar el material sensible
+openssl pkey -in rsa_priv.pem -check -noout
+
+# Ver la clave pública de forma legible
+openssl pkey -in rsa_priv.pem -pubout | openssl pkey -pubin -text -noout
+
+# Cifrar una clave privada con una frase de paso
+openssl pkey -in rsa_priv.pem -aes-256-cbc -out rsa_priv_cifrada.pem</code></pre>
+<p>Un detalle que aparece en cada auditoría: los archivos de clave privada deben tener permisos restringidos (<code>600</code> en Linux). Un backup o un archivo de configuración con la privada legible para cualquiera es un hallazgo grave, más común de lo que parece.</p>
+
+<h2>RSA: seguridad basada en factorización</h2>
+<p><strong>RSA</strong> basa su seguridad en la dificultad de factorizar el producto de dos números primos grandes. Su fortaleza depende del tamaño de la clave: 1024 bits se considera roto (se factorizó), 2048 es el mínimo aceptado hoy y 4096 se usa para máxima sensibilidad. A RSA le importa además el <strong>padding</strong>: sin él (RSA "textbook") es vulnerable a ataques matemáticos. Los esquemas seguros son OAEP para cifrar y PSS para firmar.</p>
+<pre><code># Generar una clave RSA de 2048 bits con openssl
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out rsa_priv.pem
+
+# Extraer la clave pública
+openssl pkey -in rsa_priv.pem -pubout -out rsa_pub.pem
+
+# Ver los parámetros de la clave
+openssl pkey -in rsa_priv.pem -text -noout</code></pre>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El tamaño de la clave pública no es el tamaño del mensaje que puede cifrar. Un RSA-2048 con padding OAEP cifra como máximo unos 190 bytes por operación: si intentás cifrar un archivo de varios kilobytes, el comando falla. Ese límite es la razón estructural por la que RSA nunca cifra datos, solo claves de sesión. No lo interpretes como un error de tus comandos: es la naturaleza del algoritmo.
+</div>
+
+<h3>RSA no cifra grandes volúmenes</h3>
+<p>RSA cifra muy poco por operación (una clave de 2048 bits cifra unos 256 bytes con OAEP) y es cientos de veces más lento que AES. Por eso jamás se cifra un archivo entero con RSA: se cifra una <strong>clave de sesión</strong> aleatoria con RSA, y esa clave de sesión cifra los datos con AES. Ese esquema híbrido es el que usa TLS en la práctica.</p>
+<table>
+<thead>
+<tr><th>Paso del esquema híbrido</th><th>Tecnología</th><th>Por qué</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Generar clave de sesión aleatoria</td><td>openssl rand</td><td>Entropía real de 256 bits</td></tr>
+<tr><td>2. Cifrar la clave de sesión</td><td>RSA con la pública del receptor</td><td>Solo el receptor la descifra</td></tr>
+<tr><td>3. Cifrar los datos</td><td>AES con la clave de sesión</td><td>Rapidez para grandes volúmenes</td></tr>
+<tr><td>4. Descifrar en el receptor</td><td>RSA privada + AES</td><td>Orden inverso</td></tr>
+</tbody>
+</table>
+<p>Ese es exactamente el flujo de TLS 1.2 clásico: el intercambio de claves es asimétrico, y el tráfico real es simétrico. La combinación da lo mejor de ambos: la distribución segura de claves y la velocidad del cifrado simétrico.</p>
+
+<h2>ECC: más seguridad con claves más cortas</h2>
+<p>El <strong>cifrado de curva elíptica</strong> (ECC) basa su seguridad en el problema del logaritmo discreto sobre curvas elípticas, para el que no hay ataques tan eficientes como los de factorización. El resultado práctico: una curva P-256 (256 bits) ofrece una seguridad comparable a RSA de 3072 bits, con claves mucho más cortas, más rápidas y con menos uso de red y CPU. En TLS moderno, el intercambio de claves con ECDHE y las firmas ECDSA son el estándar.</p>
+<table>
+<thead>
+<tr><th>Seguridad equivalente</th><th>RSA</th><th>ECC</th></tr>
+</thead>
+<tbody>
+<tr><td>Baja (obsoleta)</td><td>1024 bits</td><td>Curva de 160 bits</td></tr>
+<tr><td>Mínima aceptable</td><td>2048 bits</td><td>P-224 / P-256</td></tr>
+<tr><td>Alta</td><td>3072 bits</td><td>P-384</td></tr>
+<tr><td>Máxima</td><td>7680 bits</td><td>P-521</td></tr>
+</tbody>
+</table>
+
+<h3>ECDH y ECDHE: el intercambio de claves moderno</h3>
+<p>El <strong>intercambio Diffie-Hellman sobre curva elíptica</strong> (ECDH) permite que dos partes acuerden una clave de sesión secreta sin transmitirla nunca. La versión <strong>efímera</strong> (ECDHE) genera claves nuevas en cada sesión, lo que da <strong>forward secrecy</strong>: aunque comprometan la clave privada a largo plazo del servidor, no pueden descifrar sesiones pasadas. La ausencia de forward secrecy es un hallazgo serio en cualquier evaluación TLS.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Cuando veas una suite de cifrado en una captura o en la salida de un análisis TLS, fijate en dos letras: "ECDHE" significa forward secrecy y es lo que querés ver. Una suite con RSA fijo o DH estático para el intercambio de claves es un hallazgo para el informe.
+</div>
+
+<h2>Firmas digitales: el uso que mueve a la infraestructura</h2>
+<p>Firmar no es cifrar: se firma un <strong>hash</strong> de los datos con la clave privada. Quien tenga la pública puede verificar que (1) los datos no cambiaron y (2) la privada correspondiente los firmó. Esto es lo que valida actualizaciones de software, documentos y certificados. ECC firma con ECDSA; RSA firma con RSA-PSS. Ambas son correctas si se usan con los parámetros actuales.</p>
+
+<h3>Los ataques clásicos al asimétrico y cómo se previenen</h3>
+<p>Los ataques a RSA y ECC rara vez atacan la matemática: atacan la implementación y el uso. Sin padding correcto, un cifrado RSA "textbook" es vulnerable a la extrapolación de texto cifrado. Con <strong>claves pequeñas</strong> o compartidas, la factorización o el cálculo del logaritmo discreto se vuelven viables. Y la negligencia más común de todas: exponer la clave privada en un repositorio, un backup o un archivo de configuración. Ningún algoritmo resiste una clave privada que se hizo pública.</p>
+<table>
+<thead>
+<tr><th>Fallo de uso</th><th>Cómo se ataca</th><th>Prevención</th></tr>
+</thead>
+<tbody>
+<tr><td>RSA sin padding (textbook)</td><td>Extrapolación de texto cifrado</td><td>Siempre OAEP para cifrar, PSS para firmar</td></tr>
+<tr><td>Clave pequeña (512/1024)</td><td>Factorización o logaritmo discreto</td><td>Mínimo RSA-2048 o curva P-256</td></tr>
+<tr><td>Clave privada expuesta</td><td>Uso directo de la clave robada</td><td>Cofre de secretos / HSM, permisos mínimos</td></tr>
+<tr><td>Privada en backups sin cifrar</td><td>Robo de backups</td><td>Cifrar y controlar los backups de claves</td></tr>
+</tbody>
+</table>
+<p>La regla que resume la tabla: el asimétrico protege tanto como se protege la clave privada. Toda la matemática del mundo no sirve si la privada terminó en GitHub.</p>
+
+<h2>Ejemplo completo: cifrar, firmar y verificar con RSA y ECC</h2>
+<p>Este flujo usa openssl para ejercitar las cuatro operaciones asimétricas, todo local. Cifrar con la pública y descifrar con la privada demuestra confidencialidad; firmar y verificar demuestra autenticación.</p>
+<pre><code># 1. Claves y mensaje
+echo "documento a proteger" &gt; doc.txt
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out rsa_priv.pem
+openssl pkey -in rsa_priv.pem -pubout -out rsa_pub.pem
+
+# 2. Cifrar con la clave pública (confidencialidad)
+openssl pkeyutl -encrypt -pubin -inkey rsa_pub.pem \
+  -in doc.txt -out doc.enc
+
+# 3. Descifrar con la clave privada
+openssl pkeyutl -decrypt -inkey rsa_priv.pem -in doc.enc -out doc.ok
+diff doc.txt doc.ok &amp;&amp; echo "Cifrado y descifrado OK"
+
+# 4. Firmar el hash con la privada y verificar con la pública
+openssl dgst -sha256 -sign rsa_priv.pem -out doc.sig doc.txt
+openssl dgst -sha256 -verify rsa_pub.pem -signature doc.sig doc.txt
+
+# 5. Generar una clave EC P-256 para ECDSA
+openssl ecparam -name prime256v1 -genkey -noout -out ec_priv.pem
+openssl dgst -sha256 -sign ec_priv.pem -out ec.sig doc.txt</code></pre>
+<p>El paso 4 es la firma: la salida "Verified OK" confirma que el documento vino firmado por quien tiene la privada. El paso 5 muestra que ECC firma con una clave de solo 256 bits.</p>
+
+<h3>Verificación de firmas: cómo se audita un binario</h3>
+<p>En el mundo real, la firma de software se verifica en el momento de la descarga o instalación: el sistema consulta la clave pública del fabricante, verifica la firma del binario y rechaza si no cuadra. Ese mismo flujo, con variantes, es el que está detrás de las actualizaciones firmadas, los paquetes con firma de repositorio y los certificados de código. Cuando un atacante quiere distribuir malware "legítimo", uno de sus objetivos es robar la clave de firma del fabricante: por eso esas claves viven en HSM con controles estrictos.</p>
+<pre><code># Verificar una firma RSA contra la clave pública del firmante
+openssl dgst -sha256 -verify rsa_pub.pem -signature doc.sig doc.txt
+# Salida esperada si la firma es válida: Verified OK
+
+# Probar qué pasa si el documento cambia después de firmar
+echo "tocado" &gt;&gt; doc.txt
+openssl dgst -sha256 -verify rsa_pub.pem -signature doc.sig doc.txt
+# Salida: Verification failure (el documento ya no coincide con la firma)</code></pre>
+<p>Esa prueba de "firmar, modificar, verificar" es la misma que hacés con un hash de integridad, pero con una garantía extra: solo la privada del firmante pudo generar esa firma. Por eso las firmas autentican el origen y no solo el contenido.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se recomienda ECC y ECDHE</strong>: en configuraciones nuevas se priorizan suites con intercambio de claves efímero y firmas ECDSA, y se deshabilitan RSA como intercambio de claves.</li>
+<li><strong>Se vigila el tamaño de las claves</strong>: RSA por debajo de 2048 bits y curvas por debajo de 224 bits son hallazgos críticos de cumplimiento y seguridad.</li>
+<li><strong>Se protegen las claves privadas</strong>: la clave privada de firma se guarda cifrada, con permisos mínimos y, para emisiones importantes, en HSM.</li>
+<li><strong>Se verifica la cadena de confianza</strong>: una firma solo vale si la clave pública del firmante se valida contra una autoridad de confianza; firmar con una clave propia autogenerada no prueba nada.</li>
+<li><strong>Se documenta el esquema</strong>: en el reporte se deja claro qué primitivas y tamaños se usan y cuáles deben migrarse, con plazos sugeridos.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es generar claves y cifrar "a mano" sin el padding correcto, o peor, reutilizar una clave de 512 bits "para el lab". RSA sin OAEP, RSA de 512 bits y curvas débiles son ejemplos de criptografía rota por configuración, no por el algoritmo. La corrección: usá siempre los tamaños y esquemas recomendados (RSA-2048+ con OAEP/PSS, curvas P-256 o superiores), bibliotecas mantenidas y jamás material educativo como configuración de producción.
+</div>
+
+<h2>¿RSA o ECC? Cómo decide un arquitecto de seguridad</h2>
+<p>No hay una respuesta única: depende del ecosistema y de la compatibilidad. ECC es más eficiente y es el estándar para lo nuevo (TLS moderno, firmas, móviles). RSA sigue vigente por compatibilidad con sistemas legados y por ser el que más herramientas y conocimientos previos tiene alrededor. La decisión práctica en una organización suele ser: ECC para todo lo nuevo, y RSA como respaldo de interoperabilidad mientras migra lo viejo.</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>RSA</th><th>ECC</th></tr>
+</thead>
+<tbody>
+<tr><td>Clave equivalente típica</td><td>2048-3072 bits</td><td>P-256</td></tr>
+<tr><td>Rendimiento</td><td>Más lento, claves grandes</td><td>Rápido, claves cortas</td></tr>
+<tr><td>Compatibilidad</td><td>Máxima</td><td>Muy alta hoy</td></tr>
+<tr><td>Uso recomendado</td><td>Legado, interoperabilidad</td><td>Nuevas implementaciones</td></tr>
+</tbody>
+</table>
+<p>Como analista, no necesitás elegir un bando: necesitás leer las suites que negocia cada servidor y saber si cumplen el mínimo moderno. La tabla de equivalentes de esta lección es tu guía para esa lectura.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Generá un par RSA de 2048 bits y uno EC P-256, y compará el tamaño en bytes de ambos archivos de clave pública.</li>
+<li>Cifrá un archivo con la pública RSA y descifralo con la privada; comprobá que el resultado coincide.</li>
+<li>Firmá un documento y verificá la firma; luego modificá el documento y volvé a verificar para ver el rechazo.</li>
+<li>Con <code>echo | openssl s_client -connect ejemplo.com:443</code>, anotá la suite de cifrado negociada e identificá si usa ECDHE.</li>
+<li>Escribí un párrafo explicando por qué se combina RSA o ECC con AES en lugar de cifrarlo todo con asimétrico.</li>
+</ol>
+<p>Si completaste los 5 pasos, manejás el par de claves y las firmas: el puente directo hacia el hashing y la integridad.</p>
+<p class="lesson-end">Siguiente lección: Hashing e integridad de datos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

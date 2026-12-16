@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS Code y extensiones para Python - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>VS Code y extensiones para Python</h1>
+<p class="lead">VS Code es el editor que usa la mayoría de los equipos de datos: gratuito, rápido y con extensiones que lo convierten en un entorno completo para Python. Con la configuración correcta escribes análisis más rápido y detectas errores antes de ejecutar.</p>
+
+<blockquote>
+Un editor no es solo donde escribes código: es donde el editor de errores, el formateador automático y el linter te avisan de los problemas antes de que el script falle. Configurarlo bien al inicio te ahorra horas todos los días.
+</blockquote>
+
+<h2>Instalación y las dos extensiones imprescindibles</h2>
+<p>Descarga VS Code desde <code>code.visualstudio.com</code> y luego instala dos extensiones desde el panel de extensiones (ícono de bloques a la izquierda):</p>
+<ul>
+<li><strong>Python</strong> (de Microsoft): inteligencia para Python, autocompletado, detección del entorno virtual y ejecución con un clic.</li>
+<li><strong>Jupyter</strong> (de Microsoft): editar y ejecutar notebooks desde VS Code sin abrir el navegador.</li>
+</ul>
+<p>Con estas dos tienes el paquete esencial. Otras útiles para datos: <strong>Pylance</strong> (motor de análisis, viene con la extensión Python), <strong>Markdown All in One</strong> (escribir documentación) y <strong>GitLens</strong> (ver quién cambió cada línea).</p>
+
+<h3>El ecosistema de extensiones para datos</h3>
+<p>Cada extensión resuelve un problema concreto. Esta es la selección que un perfil de datos termina usando en el día a día:</p>
+<table>
+<thead>
+<tr><th>Extensión</th><th>Qué aporta</th><th>Cuándo la necesitas</th></tr>
+</thead>
+<tbody>
+<tr><td>Python (Microsoft)</td><td>Intérprete, linter, ejecución</td><td>Siempre, es la base</td></tr>
+<tr><td>Jupyter (Microsoft)</td><td>Notebooks dentro del editor</td><td>Exploración de datos</td></tr>
+<tr><td>Black Formatter</td><td>Formatea el código al guardar</td><td>Estilo consistente de equipo</td></tr>
+<tr><td>GitLens</td><td>Historial de cada línea</td><td>Revisar quién cambió qué</td></tr>
+<tr><td>Data Viewer (pandas)</td><td>Ver DataFrames como grilla</td><td>Inspeccionar datos al debuggear</td></tr>
+</tbody>
+</table>
+<p>No instales extensiones de más: cada una agrega peso y posibles conflictos. La regla es empezar con Python + Jupyter y sumar solo cuando un problema concreto lo pida.</p>
+
+<h2>Seleccionar el entorno virtual correcto</h2>
+<p>VS Code debe saber con qué Python corre tu proyecto. Hay dos maneras de elegirlo:</p>
+<ul>
+<li><strong>Al abrir una carpeta con <code>.venv</code></strong>: VS Code pregunta si quieres seleccionar el entorno virtual como intérprete. Acepta.</li>
+<li><strong>Manual</strong>: <code>Ctrl + Shift + P</code> → "Python: Select Interpreter" → elige el de tu proyecto (el que tiene <code>.venv\Scripts\python.exe</code>).</li>
+</ul>
+<p>En la barra inferior, VS Code muestra el intérprete activo. Si dice <code>Python 3.12 ('.venv': venv)</code>, estás dentro de tu entorno. Si usara el Python global, los imports de tus librerías fallarían con <code>ModuleNotFoundError</code> aunque las hayas instalado.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El error más confuso al empezar: "No module named pandas" cuando pandas SÍ está instalado. La causa es casi siempre el intérprete equivocado: el terminal usa tu entorno virtual pero VS Code ejecuta con el Python global, o al revés. Revisa el intérprete en la barra inferior antes de mirar los imports.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: ignorar el subrayado rojo del linter "porque el código igual corre". Ese subrayado casi siempre adelanta un error real: una variable inexistente, un tipo mal usado, un import que no se va a encontrar. La corrección es tratar el linter como un aliado: detente, lee el mensaje al pasar el mouse, y corrige ahí mismo. Un código que no tiene errores marcados en el editor es un código que falla mucho menos en producción.
+</div>
+
+<h2>Depuración: ejecutar con breakpoints</h2>
+<p>El depurador de VS Code ejecuta tu script línea por línea y te deja inspeccionar variables en cada paso. Es la diferencia entre adivinar un bug y verlo:</p>
+<ol>
+<li>Haz clic en el margen izquierdo de una línea para poner un <strong>breakpoint</strong> (punto rojo).</li>
+<li>Presiona <code>F5</code> (o el botón de depurar). El script se detiene en esa línea.</li>
+<li>En el panel de la izquierda ves las variables locales y sus valores en ese momento.</li>
+<li>Usa <code>F10</code> para avanzar línea por línea y <code>F11</code> para entrar dentro de una función.</li>
+</ol>
+<p>Con datos, el depurador vale oro: puedes pausar antes de un <code>groupby</code> y ver exactamente qué forma tiene tu DataFrame en ese punto, en lugar de imprimir y adivinar. Los controles se resumen así:</p>
+<table>
+<thead>
+<tr><th>Tecla</th><th>Acción</th><th>Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td><code>F5</code></td><td>Inicia o continúa la depuración</td><td>Arrancar y avanzar hasta el próximo breakpoint</td></tr>
+<tr><td><code>F10</code></td><td>Paso sobre (no entra en funciones)</td><td>Seguir el flujo principal</td></tr>
+<tr><td><code>F11</code></td><td>Paso dentro (entra en funciones)</td><td>Revisar qué hace una función interna</td></tr>
+<tr><td><code>Shift + F5</code></td><td>Detiene la depuración</td><td>Salir cuando ya viste el problema</td></tr>
+</tbody>
+</table>
+
+<h2>Atajos que usas todo el día</h2>
+<table>
+<thead>
+<tr><th>Atajo</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Ctrl + Shift + P</code></td><td>Paleta de comandos (todo está ahí)</td></tr>
+<tr><td><code>F5</code></td><td>Ejecutar en modo depuración</td></tr>
+<tr><td><code>Shift + Enter</code></td><td>Envía la línea seleccionada a la consola Python (para probar)</td></tr>
+<tr><td><code>Ctrl + /</code></td><td>Comenta o descomenta la línea</td></tr>
+<tr><td><code>Alt + Shift + F</code></td><td>Formatea el archivo automáticamente</td></tr>
+<tr><td><code>Ctrl + Shift + Ñ</code></td><td>Abre la terminal integrada</td></tr>
+</tbody>
+</table>
+
+<h2>Formateo y estilo automáticos</h2>
+<p>Los equipos de datos escriben código que se ve igual en toda la organización. Para eso VS Code formatea solo al guardar:</p>
+<pre><code># Settings.json de VS Code (Ctrl + Shift + P → "Open User Settings (JSON)")
+{
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  }
+}</code></pre>
+<p>Instala la extensión <strong>Black Formatter</strong> (de Microsoft) y VS Code formateará tu Python con el estándar del ecosistema al guardar cada archivo. El <strong>linter</strong> (que viene con la extensión Python) además te subraya problemas: variables sin usar, importaciones innecesarias, errores de tipado.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+No discutas de estilo en el trabajo: deja que la máquina decida. Configurar el formateador automático el primer día evita el comentario más común en las reviews de código: "esto no pasó por Black". El estilo no es personal, es del equipo.
+</div>
+
+<h2>VS Code con notebooks y datos</h2>
+<p>Con la extensión Jupyter, abres un <code>.ipynb</code> directamente en VS Code: se ve y se ejecuta como en JupyterLab, pero con el autocompletado y el depurador del editor.</p>
+
+<h3>Data Viewer: tus DataFrames como una grilla</h3>
+<p>La integración con datos es donde VS Code brilla: no tienes que imprimir el DataFrame para verlo. Además de ejecutar notebooks, el editor te muestra el contenido de las variables mientras depuras:</p>
+<ul>
+<li><strong>Data Viewer</strong>: al ejecutar pandas, VS Code te ofrece ver el DataFrame en una grilla como Excel (clic en "View Value in Data Viewer").</li>
+<li><strong>Variables</strong>: el panel de variables te muestra qué contienen tus DataFrames en cada punto de la ejecución.</li>
+<li><strong>Python Interactive</strong>: <code>Shift + Enter</code> sobre cualquier código abre una consola interactiva con tu entorno.</li>
+</ul>
+<p>Muchos analistas trabajan la exploración en JupyterLab y el código de producción en VS Code; otros hacen todo en VS Code. Ambas combinaciones son válidas: lo importante es que el intérprete y el entorno sean los correctos.</p>
+
+<h2>Ejemplo completo: encontrar un bug con el depurador</h2>
+<p>Vamos a reproducir el flujo real de depuración. Crea un script con un bug típico de datos y usa el depurador para encontrarlo en vez de adivinar:</p>
+<pre><code># depurar_ventas.py
+ventas = [120, 150, 130, 200, 175]
+promedio = sum(ventas) / len(ventas)
+print(f"Promedio: {promedio}")
+
+total_doble = sum(ventas) * 2
+print(f"Total doble: {total_doble}")</code></pre>
+<p>Ahora el flujo:</p>
+<ol>
+<li>Abre la carpeta del proyecto en VS Code y selecciona el intérprete de tu entorno (lección 00-01).</li>
+<li>Haz clic en el margen de la línea <code>total_doble = ...</code> para poner el breakpoint.</li>
+<li>Presiona <code>F5</code>. El script se detiene justo ahí, con <code>ventas</code>, <code>promedio</code> y <code>total_doble</code> visibles en el panel de variables.</li>
+<li>Inspecciona: el valor de <code>total_doble</code> ya está calculado y podés ver si coincide con lo esperado.</li>
+<li>Corrige el bug, vuelve a correr con <code>F5</code> y confirma que el resultado es el correcto.</li>
+</ol>
+<p>El depurador convierte "no entiendo por qué da este número" en "mirá, en esta línea el valor es exactamente este". Esa visibilidad es la que usan los profesionales en lugar de imprimir variables por todas partes.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, VS Code (o un editor equivalente) es la herramienta del día a día:</p>
+<ul>
+<li><strong>El entorno está declarado en el repo</strong>: al abrir el proyecto, VS Code te ofrece el intérprete y todo funciona sin configurar nada.</li>
+<li><strong>El estilo lo impone el formateador</strong>: Black al guardar, sin discusión de espacios.</li>
+<li><strong>Las extensiones están en un "workspace"</strong>: muchos equipos comparten un archivo <code>.vscode/settings.json</code> en el repo para que todos tengan la misma configuración.</li>
+<li><strong>Los bugs se resuelven con el depurador</strong>, no imprimiendo variables. Cuando un análisis falla en producción, el depurador te muestra el estado exacto del DataFrame en cada paso.</li>
+</ul>
+<p>Si el editor te funciona bien, no piensas en él: es la puerta por la que tu análisis pasa de idea a resultado reproducible.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala las extensiones Python y Jupyter, y el formateador Black.</li>
+<li>Abre tu carpeta de práctica y selecciona el intérprete de tu entorno virtual.</li>
+<li>Crea un script con un bug (una variable mal escrita) y ponle un breakpoint.</li>
+<li>Ejecuta con <code>F5</code> y observa el error en el depurador antes de corregirlo.</li>
+<li>Configura el formato al guardar y escribe código mal formateado para ver cómo Black lo arregla solo.</li>
+</ol>
+<p>Si completaste los 5 pasos, tu editor ya trabaja a tu favor: entorno correcto, formato automático y depuración real.</p>
+<p class="lesson-end">Un buen editor no te escribe el análisis, pero te deja verlo con claridad: errores antes de ejecutar, formato sin discusión y un depurador que muestra la verdad de tus datos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

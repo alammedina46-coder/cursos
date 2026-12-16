@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a React y JSX - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Introducción a React y JSX</h1>
+<p class="lead">React es una <strong>biblioteca de JavaScript para construir interfaces de usuario</strong>. En vez de tocar el DOM a mano con <code>querySelector</code>, describes qué debe dibujar tu app y React se encarga de actualizar la pantalla de forma eficiente. Hoy arrancas tu primer proyecto y escribes tu primer componente.</p>
+
+<blockquote>
+Idea clave: React no te pide que le digas "cómo" actualizar el DOM, sino "qué" quieres ver. El "cómo" (reconciliación, re-render, actualización mínima) lo resuelve React internamente. Tu trabajo se reduce a describir la interfaz como una función de los datos.
+</blockquote>
+
+<h2>¿Qué es React y por qué se usa?</h2>
+<p>React es una <strong>SPA</strong> (Single Page Application): la app carga una sola página HTML y todo lo demás se renderiza con JavaScript. Las interfaces se construyen con <strong>componentes</strong>: piezas reutilizables e independientes (un botón, una tarjeta, una barra de navegación) que se combinan para formar la pantalla completa.</p>
+<ul>
+<li><strong>Declarativo</strong>: dices qué quieres ver, no cómo lograrlo paso a paso.</li>
+<li><strong>Basado en componentes</strong>: el código queda dividido en piezas pequeñas y reutilizables.</li>
+<li><strong>Eficiente</strong>: React actualiza solo lo que cambia gracias al Virtual DOM.</li>
+</ul>
+
+<h3>React vs. bibliotecas de manipulación directa</h3>
+<p>Con JavaScript puro (o jQuery) escribes pasos imperativos: busca el elemento, crea el nodo, agrégalo, quita el viejo. Con React declaras el resultado y el framework deduce los pasos. Por eso en proyectos grandes el código declarativo es más predecible y fácil de razonar.</p>
+
+<h3>React vs. un framework completo</h3>
+<p>A diferencia de Angular o Vue, React es una <strong>biblioteca</strong>, no un framework: no te impone un router, ni un manejo de estado, ni un sistema de estilos. Para eso existen librerías compañeras (React Router, Zustand, TanStack Query) que verás en lecciones siguientes. Esa libertad es su mayor ventaja y, a la vez, su mayor desafío para los equipos novatos.</p>
+
+<h2>El Virtual DOM</h2>
+<p>Manipular el DOM directamente es lento. React mantiene una copia virtual del DOM en memoria: cuando cambia el estado, calcula la diferencia entre el DOM virtual anterior y el nuevo, y aplica <strong>solo esos cambios mínimos</strong> al DOM real. Por eso React escala sin que tu código se convierta en un desastre de manipulación manual.</p>
+
+<h3>Reconciliación en tres pasos</h3>
+<p>Cuando el estado cambia, React repite el mismo ciclo:</p>
+<ul>
+<li><strong>Render:</strong> llama a la función del componente para obtener el nuevo árbol de JSX.</li>
+<li><strong>Diff:</strong> compara el árbol nuevo con el anterior, elemento por elemento.</li>
+<li><strong>Commit:</strong> aplica al DOM real únicamente los nodos que difieren.</li>
+</ul>
+<p>El Virtual DOM es la clave de rendimiento: comparar árboles en memoria es mucho más barato que tocar la página real a ciegas.</p>
+
+<h2>¿Qué es JSX?</h2>
+<p>JSX es la <strong>mezcla de JavaScript y HTML</strong> que usa React. Parece HTML pero es JavaScript: puedes escribir expresiones entre llaves <code>{}</code> y combinar etiquetas con lógica.</p>
+<pre><code>const saludo = "Hola, mundo";
+const titulo = &lt;h1&gt;{saludo}&lt;/h1&gt;;
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+En JSX no usas <code>class</code> (es palabra reservada de JS) sino <code>className</code>, y los atributos van en <strong>camelCase</strong> (<code>onClick</code>, <code>onChange</code>). Además, toda etiqueta debe cerrarse: <code>&lt;img /&gt;</code> en lugar de <code>&lt;img&gt;</code>.
+</div>
+
+<h3>Expresiones dentro de llaves</h3>
+<p>Dentro de <code>{}</code> cabe cualquier expresión de JavaScript: variables, llamadas a funciones, operadores y ternarios. Lo que no cabe es una sentencia (<code>if</code>, <code>for</code>): para eso existen los operadores y los ternarios, que verás en la lección de listas y condiciones.</p>
+
+<h3>HTML vs JSX: diferencias que debes memorizar</h3>
+<table>
+<thead>
+<tr><th>HTML</th><th>JSX</th><th>Motivo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>class="card"</code></td><td><code>className="card"</code></td><td><code>class</code> es palabra reservada de JS</td></tr>
+<tr><td><code>onclick</code></td><td><code>onClick</code></td><td>Los eventos van en camelCase</td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td><code>&lt;img /&gt;</code></td><td>Toda etiqueta se cierra en JSX</td></tr>
+<tr><td><code>style="color: red"</code></td><td><code>style={{ color: "red" }}</code></td><td>Los estilos son objetos, no strings</td></tr>
+<tr><td>Comentarios <code>&lt;!-- --&gt;</code></td><td><code>{/* ... */}</code></td><td>Dentro de JSX los comentarios van en llaves</td></tr>
+</tbody>
+</table>
+
+<h2>Crear una app con Vite</h2>
+<p>Vite es la forma recomendada de arrancar un proyecto React. En la terminal ejecuta:</p>
+<pre><code>npm create vite@latest mi-app
+# Elige framework: React
+# Elige variante: JavaScript
+cd mi-app
+npm install
+npm run dev
+</code></pre>
+<p>Se abre <code>http://localhost:5173</code> con tu app corriendo y recarga en caliente cada vez que guardas.</p>
+
+<h3>Recarga en caliente (HMR)</h3>
+<p>El Hot Module Replacement de Vite reemplaza el módulo que cambiaste sin recargar toda la página: mantiene el estado de la app mientras ves tus cambios al instante. Es una de las razones por las que el flujo de trabajo moderno se siente tan ágil.</p>
+
+<h2>Estructura de archivos</h2>
+<pre><code>mi-app/
+  index.html          # HTML raíz, contiene el div#root
+  src/
+    main.jsx          # punto de entrada: crea la raíz de React
+    App.jsx           # componente raíz de la app
+    index.css         # estilos globales
+</code></pre>
+
+<h3>Reglas de oro del componente</h3>
+<ul>
+<li>Un componente es una <strong>función que devuelve JSX</strong>.</li>
+<li>Su nombre empieza con <strong>mayúscula</strong>; así React lo distingue de una etiqueta HTML.</li>
+<li>Puede devolver una <strong>única raíz</strong>: si hay varias etiquetas, envuélvelas en un fragmento <code>&lt;&gt; ... &lt;/&gt;</code>.</li>
+</ul>
+
+<h2>Tu primer componente</h2>
+<p>Un componente es una <strong>función que devuelve JSX</strong>. Su nombre debe empezar con mayúscula:</p>
+<pre><code>function Bienvenida() {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;¡Bienvenido al curso!&lt;/h2&gt;
+      &lt;p&gt;Primer componente en React.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p>Al reutilizarlo (<code>&lt;Bienvenida /&gt;</code> donde lo necesites), todo el bloque se repite sin duplicar código. Esa es la unidad de reutilización que React pone a tu disposición.</p>
+
+<h2>Cómo renderiza React: createRoot</h2>
+<p>En <code>src/main.jsx</code>, <code>createRoot</code> monta la app dentro del elemento <code>#root</code> del HTML:</p>
+<pre><code>import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+const root = createRoot(document.getElementById("root"));
+root.render(&lt;App /&gt;);
+</code></pre>
+<p>Mientras que <code>App.jsx</code> es el componente raíz que agrupa al resto:</p>
+<pre><code>import Bienvenida from "./Bienvenida.jsx";
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Bienvenida /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;
+</code></pre>
+
+<h3>Función de render como un patrón</h3>
+<p>Piensa en <code>App()</code> como una función que recibe un estado invisible y devuelve el árbol completo de la interfaz. Cuando ese estado cambie, React volverá a llamar a <code>App()</code> con los datos nuevos y re-dibujará lo mínimo necesario. De ahí la frase que repetirás toda tu carrera con React: <em>UI = f(estado)</em>.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Un componente solo puede devolver <strong>una raíz</strong>. Si necesitas varias etiquetas sin envolver en un <code>div</code>, usa fragmentos: <code>&lt;&gt; ... &lt;/&gt;</code>. Los fragmentos no añaden nodos extra al DOM, algo útil cuando necesitas hijos directos en una lista o una tabla.
+</div>
+
+<h2>Ejemplo completo: página de bienvenida</h2>
+<p>Un componente que junta lo aprendido: un título, un botón de llamada a la acción y una lista de pasos. Todo en JSX, sin tocar el DOM:</p>
+<pre><code>function Tarjeta() {
+  return (
+    &lt;section className="card"&gt;
+      &lt;h2&gt;Comienza con React&lt;/h2&gt;
+      &lt;p&gt;Crea tu primera app y explora cada archivo.&lt;/p&gt;
+      &lt;button onClick={() =&gt; console.log("¡Hola desde JSX!")}&gt;
+        Saludar
+      &lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;main&gt;
+      &lt;Bienvenida /&gt;
+      &lt;Tarjeta /&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;
+</code></pre>
+<p>Prueba pulsar <code>Saludar</code> y abre la consola: el manejador <code>onClick</code> es JavaScript puro dentro de JSX. Con eso ya estás escribiendo una app React real, lista para evolucionar con props y estado en la próxima lección.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Un error clásico de principiantes es poner la expresión <strong>sin llaves</strong>: <code>&lt;h2&gt;saludo&lt;/h2&gt;</code> imprime el texto literal "saludo" en pantalla, en lugar del valor de la variable. La variable o expresión siempre va entre llaves: <code>&lt;h2&gt;{saludo}&lt;/h2&gt;</code>. Regla simple: en JSX, si es JavaScript, va dentro de <code>{}</code>.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo real casi nunca escribes la configuración a mano: el proyecto se genera con un template oficial (<code>npm create vite@latest</code>), se versiona con Git y el punto de entrada se mantiene casi idéntico. El componente <code>App</code> suele ser una "cáscara" que solo organiza la estructura (rutas, layout, proveedores), mientras que la lógica de negocio vive en componentes más pequeños. También se usa <strong>ESLint y Prettier</strong> desde el día uno para que el estilo de código sea uniforme, y el código se organiza por características (<code>components/</code>, <code>pages/</code>, <code>hooks/</code>) en lugar de dejar todo en un único archivo.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear la app con <code>npm create vite@latest mi-app</code> eligiendo React y JavaScript, y ejecutar <code>npm install</code> y <code>npm run dev</code>.</li>
+<li>Crear un componente <code>Bienvenida.jsx</code> que devuelva un <code>h2</code> con tu nombre.</li>
+<li>Importarlo en <code>App.jsx</code> y renderizarlo con la sintaxis <code>&lt;Bienvenida /&gt;</code>.</li>
+<li>Cambiar el texto y comprobar la recarga en caliente al guardar.</li>
+<li>Inspeccionar <code>src/main.jsx</code> y explicar con tus palabras qué hace <code>createRoot</code>.</li>
+<li>Probar el error sin llaves: escribir <code>&lt;h2&gt;nombre&lt;/h2&gt;</code> y confirmar que se ve el texto literal en lugar del valor.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

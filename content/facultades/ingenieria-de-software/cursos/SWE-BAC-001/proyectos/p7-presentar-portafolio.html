@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 7 · Cómo presentar tu portafolio - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 7 · Cómo presentar tu portafolio</h1>
+<p class="lead">Ya construiste seis proyectos. Ahora viene la parte que más oportunidades te abre (o te cierra): presentarlos. Un proyecto mal presentado puede parecer código tirado en GitHub; uno bien presentado demuestra profesionalismo antes de la primera llamada. Esta guía te enseña a vender tu trabajo.</p>
+
+<h2>Objetivo</h2>
+<p>No vas a escribir código aquí: vas a preparar la presentación de tu portafolio para que un reclutador o un desarrollador senior entienda en menos de un minuto qué construiste, cómo lo construiste y por qué. Al terminar tendrás:</p>
+<ul>
+<li>Una lista clara de cuántos y cuáles proyectos mostrar.</li>
+<li>Una plantilla de README profesional lista para pegar.</li>
+<li>Criterios de repositorio limpio y commits legibles.</li>
+<li>Un guion de 3 minutos para hablar de tus proyectos.</li>
+<li>Respuestas preparadas para las preguntas más frecuentes.</li>
+</ul>
+
+<blockquote>
+<p>Tu portafolio no demuestra que "sabes programar". Demuestra cómo piensas, cómo decides y cómo comunicas. Un reclutador senior puede saberlo todo con solo ver la estructura de tu repositorio y tu README.</p>
+</blockquote>
+
+<h2>Cuántos proyectos mostrar y cuáles</h2>
+<p>La regla de oro es <strong>calidad sobre cantidad</strong>. Tres proyectos terminados ganan a diez a medias. Con los seis proyectos de este curso, esta es la selección que recomendamos según tu perfil:</p>
+
+<table>
+<thead>
+<tr><th>Cantidad</th><th>Qué mostrar</th><th>Para quién</th></tr>
+</thead>
+<tbody>
+<tr><td>2 proyectos</td><td>API de notas + API de blog con JWT</td><td>Primeros roles o prácticas (junior/trainee)</td></tr>
+<tr><td>3-4 proyectos</td><td>Blog, e-commerce, red social o chat</td><td>Roles junior con 0-1 año de experiencia</td></tr>
+<tr><td>4-5 proyectos</td><td>E-commerce, red social, chat, microservicios</td><td>Roles con más exigencia o stacks específicos</td></tr>
+</tbody>
+</table>
+
+<h3>Reglas de selección</h3>
+<ul>
+<li>Elige los proyectos que <strong>más se parezcan a la empresa</strong> a la que postulas. Si es un banco, destaca e-commerce (transacciones y estados); si es una startup de producto, destaca red social y chat.</li>
+<li>Un proyecto <strong>pinneado</strong> en tu perfil de GitHub es tu carta de presentación: elige el que mejor demuestre tu stack objetivo.</li>
+<li>No escondas los proyectos viejos: muéstralos en orden de dificultad, del más simple al más complejo, para narrar tu progreso.</li>
+<li>Si un proyecto quedó incompleto, mejor no lo muestres hasta terminarlo. Un "work in progress" resta más de lo que suma.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> En tu CV, bajo cada proyecto escribe: 1 línea de qué es, 1 línea del stack y 2-3 bullets con lo más difícil que resolviste (por ejemplo: "transacciones para evitar sobreventa de stock" o "paginación por cursor en el feed").</div>
+
+<h2>README profesional (plantilla)</h2>
+<p>El README es la portada de tu proyecto. Debe poder leerse en 30 segundos y responder tres preguntas: qué es, cómo se ejecuta, y por qué es interesante. Copia esta plantilla y complétala:</p>
+
+<pre><code># API de e-commerce
+
+API REST de una tienda en línea: catálogo, carrito de compras y pedidos con
+control de stock, autenticación JWT y roles de administrador.
+
+## Stack
+- Node.js + Express
+- PostgreSQL + Prisma ORM
+- zod (validación), JWT (autenticación), bcryptjs (contraseñas)
+- Swagger/OpenAPI (documentación)
+- supertest + node:test (pruebas)
+
+## Cómo ejecutar
+1. Levanta la base de datos: `docker compose up -d postgres` (o la que uses)
+2. Crea el archivo `.env` a partir de `.env.example`
+3. `npm install`
+4. `npx prisma migrate dev`
+5. `npm run seed`
+6. `npm run dev`
+7. API en `http://localhost:3000` · Docs en `http://localhost:3000/api-docs`
+
+## Estructura
+    src/
+      modules/
+        auth/       # registro y login (JWT)
+        productos/  # catálogo, categorías, admin
+        carrito/    # carrito de compras
+        pedidos/    # pedidos, estados, transacciones
+
+## Endpoints principales
+| Método | Ruta                    | Acceso      | Descripción              |
+|--------|-------------------------|-------------|--------------------------|
+| POST   | /api/auth/registro      | Público     | Crear cuenta             |
+| POST   | /api/auth/login         | Público     | Iniciar sesión           |
+| GET    | /api/productos          | Público     | Catálogo con paginación  |
+| POST   | /api/carrito/items      | Autenticado | Agregar al carrito       |
+| POST   | /api/pedidos            | Autenticado | Crear pedido (transacción)|
+| PATCH  | /api/admin/pedidos/:id  | Admin       | Cambiar estado           |
+
+## Decisiones técnicas
+- **Precios en Decimal**, nunca floats, para evitar errores de redondeo.
+- **Transacciones** en la creación de pedidos: el stock se descuenta y el
+  pedido se crea de forma atómica.
+- **Validación en el servidor con zod**: el cliente nunca es la fuente de verdad.
+
+## Pruebas
+    npm test
+
+## Scripts
+- `npm run dev`: desarrollo con recarga automática
+- `npm run seed`: datos de ejemplo
+- `npm test`: pruebas automatizadas
+
+## Demo
+[URL pública del deploy] + captura o gif de 15 segundos
+</code></pre>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No copies el README de ChatGPT sin revisarlo. Que las instrucciones funcionen de verdad es tu credibilidad. Antes de entregar, borra tu carpeta <code>node_modules</code>, sigue tu propio README paso a paso y comprueba que todo funcione en una máquina limpia.</div>
+
+<h2>Estructura del repositorio limpia</h2>
+<p>Un repo limpio se lee solo. Verifica estas cosas:</p>
+<ul>
+<li><code>.gitignore</code> correcto: nunca subir <code>node_modules/</code>, <code>.env</code>, bases locales (<code>*.db</code>), logs o archivos de build.</li>
+<li><code>.env.example</code> con TODAS las variables documentadas, sin valores secretos reales.</li>
+<li>Sin archivos basura: nada de <code>test.txt</code>, <code>final-final-v2</code>, carpetas de capturas dentro del repo.</li>
+<li>Una carpeta <code>docs/</code> opcional para la colección de Postman o el diagrama de arquitectura.</li>
+<li>El <code>package.json</code> con scripts útiles: <code>start</code>, <code>dev</code>, <code>seed</code>, <code>test</code>.</li>
+<li>Sin dependencias sin usar: si instalaste algo y no lo usas, quítalo.</li>
+</ul>
+
+<h3>Árbol de ejemplo</h3>
+<pre><code>api-ecommerce/
+├── prisma/
+├── docs/
+├── src/
+├── test/
+├── .env.example
+├── .gitignore
+├── LICENSE              # opcional
+├── package.json
+└── README.md
+</code></pre>
+
+<h2>Historial de git con commits claros</h2>
+<p>Un historial de commits bien escrito es una entrevista silenciosa: muestra cómo avanzas, cómo nombras y si sabes dividir el trabajo. Usa esta convención (estilo Conventional Commits):</p>
+
+<table>
+<thead>
+<tr><th>Tipo</th><th>Cuándo</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>feat</td><td>Nueva funcionalidad</td><td><code>feat: registro de usuarios con JWT</code></td></tr>
+<tr><td>fix</td><td>Corrección de un bug</td><td><code>fix: validar stock al agregar al carrito</code></td></tr>
+<tr><td>refactor</td><td>Cambio sin cambiar comportamiento</td><td><code>refactor: separar servicio de pedidos</code></td></tr>
+<tr><td>docs</td><td>Documentación</td><td><code>docs: agregar endpoints al README</code></td></tr>
+<tr><td>test</td><td>Pruebas</td><td><code>test: casos de transacción de pedidos</code></td></tr>
+<tr><td>chore</td><td>Configuración, dependencias</td><td><code>chore: configurar eslint</code></td></tr>
+</tbody>
+</table>
+
+<h3>Buenas prácticas de commits</h3>
+<ul>
+<li>Commits <strong>pequeños y atómicos</strong>: cada uno hace una sola cosa y el proyecto sigue funcionando después de cada commit.</li>
+<li>Mensajes en <strong>imperativo</strong> ("agregar", "corregir", no "agregué").</li>
+<li>No subir secretos jamás. Si ya subiste uno, rota la clave y reescribe la historia (o, en proyectos nuevos, borra el repo y súbelo de nuevo).</li>
+<li>Commits a lo largo del desarrollo, no un solo commit gigante al final con "proyecto completo".</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Un entrevistador revisa el historial para ver tu proceso. Un commit "fix: ..." seguido de un test que lo cubre dice más de ti que diez proyectos.</div>
+
+<h2>Deploy público con URL</h2>
+<p>Un proyecto que solo corre en tu máquina es mitad de proyecto. Publicarlo demuestra que sabes llevar algo a producción. Opciones gratuitas para tus proyectos:</p>
+<table>
+<thead>
+<tr><th>Plataforma</th><th>Mejor para</th><th>Nota</th></tr>
+</thead>
+<tbody>
+<tr><td>Render</td><td>APIs Node + PostgreSQL gestionado</td><td>El plan gratuito "hiberna" el servicio; despierta al primer request</td></tr>
+<tr><td>Railway</td><td>APIs con base de datos en un solo panel</td><td>Crédito gratuito inicial</td></tr>
+<tr><td>Fly.io</td><td>Proyectos con Docker</td><td>El plan libre tiene límites</td></tr>
+<tr><td>Supabase / Neon</td><td>PostgreSQL en la nube</td><td>Útil cuando tu deploy no trae base incluida</td></tr>
+</tbody>
+</table>
+
+<h3>Antes de publicar</h3>
+<ol>
+<li>Crea la base de datos en la nube y pon la URL en las variables de entorno del deploy.</li>
+<li>Ejecuta las migraciones (Prisma) contra esa base.</li>
+<li>Pega la URL del deploy en el README, en la sección Demo.</li>
+<li>Prueba la URL pública con <code>curl</code> y Postman una última vez.</li>
+<li>Agrega un <code>/health</code> y verifica que responda "ok".</li>
+</ol>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Nunca subas el archivo <code>.env</code> ni peges claves en el README. Las variables de producción se configuran en el panel del deploy, no en el repositorio.</div>
+
+<h2>Tests incluidos</h2>
+<p>Un proyecto con pruebas en su README y un <code>npm test</code> que funciona separa a los estudiantes de los profesionales. Para tus proyectos:</p>
+<ul>
+<li>Incluye pruebas de los casos felices y de los errores esperados (401, 403, 404, 400).</li>
+<li>Documenta cómo correrlas: <code>npm test</code> en la sección Pruebas del README.</li>
+<li>Si es posible, agrega un CI con GitHub Actions que ejecute los tests en cada push.</li>
+<li>Un badge de estado de CI en el README es un detalle que no pasa desapercibido.</li>
+</ul>
+
+<pre><code>name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/api_test
+      JWT_SECRET: clave-de-prueba-para-ci
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx prisma migrate deploy
+      - run: npm test
+</code></pre>
+
+<h2>Capturas y descripción del proyecto</h2>
+<p>Los repos de backend no tienen pantallas bonitas, pero puedes mostrar su valor visualmente:</p>
+<ul>
+<li><strong>Captura de Swagger</strong> en <code>/api-docs</code> mostrando los endpoints.</li>
+<li><strong>Captura de Postman</strong> con una petición y su respuesta.</li>
+<li><strong>Captura de la base de datos</strong> (tablas o diagrama del modelo).</li>
+<li><strong>Video corto (15-30 s)</strong> probando el flujo completo, guardado en la sección Demo del README.</li>
+<li>Una <strong>descripción de una frase</strong> para cada proyecto, lista para pegar en el CV o LinkedIn.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Graba la pantalla mientras pruebas tu API en Postman y súbela a tu repositorio o a un lugar público. Un video de 20 segundos de tu API respondiendo vale más que mil líneas de descripción.</div>
+
+<h2>Cómo hablar de tus proyectos en una entrevista</h2>
+<p>Memoriza este guion de <strong>3 minutos</strong> para tu proyecto principal. El patrón es: contexto, decisión, resultado, aprendizaje.</p>
+
+<ol>
+<li><strong>Contexto (30 s):</strong> "Construí la API de un e-commerce: catálogo con paginación, carrito y pedidos con control de stock. Stack de Node, Express, PostgreSQL con Prisma y JWT."</li>
+<li><strong>Decisión (1 min):</strong> "El reto más grande fue que la creación de un pedido descontara stock de forma atómica. Lo resolví con una transacción de base de datos: si el stock no alcanza, no se crea el pedido. También usé Decimal para los precios y transiciones de estado validadas para los pedidos."</li>
+<li><strong>Resultado (30 s):</strong> "Quedó documentado con Swagger, con tests automatizados y desplegado en una URL pública. Cualquiera puede probarlo."</li>
+<li><strong>Aprendizaje (30 s):</strong> "Aprendí que la validación debe vivir en el servidor y que las transacciones son la base de los sistemas de dinero. Si lo hiciera de nuevo, agregaría una cola para notificaciones y caché de catálogo."</li>
+</ol>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Nunca digas "el proyecto está en GitHub, míralo después". Practica hablar de él. Si no puedes explicarlo en 3 minutos, no es que el proyecto sea malo: es que no te lo has aprendido.</div>
+
+<h2>Preguntas frecuentes sobre el portafolio</h2>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Respuesta sugerida</th></tr>
+</thead>
+<tbody>
+<tr><td>"¿Por qué usaste X y no Y?"</td><td>Nombra el trade-off real: "elegí Prisma por el tipado y las migraciones; elegí JWT porque es stateless y escala sin sesiones en memoria."</td></tr>
+<tr><td>"¿Qué harías diferente?"</td><td>Di una mejora concreta: "agregaría caché con Redis en el catálogo y una cola para los correos de confirmación."</td></tr>
+<tr><td>"¿Qué fue lo más difícil?"</td><td>Cuenta un problema técnico real y cómo lo diagnosticaste (estado de pedidos, transacciones, paginación con cursor).</td></tr>
+<tr><td>"¿Ese código es tuyo?"</td><td>Sé honesto y demuestra que lo entiendes: explícalo línea por línea. No tengas miedo de decir qué parte copiaste de un tutorial y cómo la adaptaste.</td></tr>
+<tr><td>"¿Cómo lo probarías en producción?"</td><td>Habla de tests, healthchecks, logs y métricas: "agregaría monitoreo con logs estructurados y alertas si el /health falla."</td></tr>
+<tr><td>"¿Por qué solo 3 proyectos?"</td><td>"Prefiero mostrar pocos proyectos terminados, probados y desplegados antes que muchos a medias." (Es una fortaleza, no una excusa.)</td></tr>
+</tbody>
+</table>
+
+<h2>Errores a evitar</h2>
+<ul>
+<li><strong>Subir secretos:</strong> el error número uno. Revisa <code>git log</code> y los archivos subidos.</li>
+<li><strong>README vacío o genérico:</strong> "Proyecto de prueba" dice que no te importa.</li>
+<li><strong>Copiar y pegar sin entender:</strong> si no puedes explicar tu código, lo notarán en la primera pregunta técnica.</li>
+<li><strong>Commits gigantes:</strong> un solo commit "todo" destruye la narrativa de tu proceso.</li>
+<li><strong>Mostrar proyectos sin deploy:</strong> al menos uno debería tener URL pública.</li>
+<li><strong>Proyectos con código sin terminar:</strong> mejor menos y pulido.</li>
+<li><strong>Mentir en la experiencia:</strong> la mentira se descubre en la primera pregunta de seguimiento.</li>
+</ul>
+
+<h2>Checklist final del portafolio</h2>
+<ul>
+<li><input type="checkbox" checked> 3-4 proyectos seleccionados, del más simple al más impresionante.</li>
+<li><input type="checkbox" checked> Cada proyecto con README completo y funcional.</li>
+<li><input type="checkbox" checked> Repositorios limpios: .gitignore, .env.example, sin archivos basura.</li>
+<li><input type="checkbox" checked> Historial de commits claros y atómicos.</li>
+<li><input type="checkbox" checked> Al menos un proyecto desplegado con URL pública probada.</li>
+<li><input type="checkbox" checked> Tests que corren con <code>npm test</code> en al menos dos proyectos.</li>
+<li><input type="checkbox" checked> Capturas o video de cada proyecto.</li>
+<li><input type="checkbox" checked> Descripción de una frase por proyecto en tu CV y LinkedIn.</li>
+<li><input type="checkbox" checked> Perfil de GitHub con foto, biografía y proyectos pineados.</li>
+<li><input type="checkbox" checked> Guion de 3 minutos practicado en voz alta para tu proyecto principal.</li>
+<li><input type="checkbox" checked> Respuestas preparadas para las preguntas frecuentes.</li>
+</ul>
+
+<div class="callout tip"><strong class="tag">Tip</strong> El portafolio no es un entregable final: es algo vivo. Después de cada entrevista, anota qué preguntaron y mejora tu README y tu guion con eso. En seis meses tu portafolio será irreconocible, y eso es exactamente lo que debe pasar.</div>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

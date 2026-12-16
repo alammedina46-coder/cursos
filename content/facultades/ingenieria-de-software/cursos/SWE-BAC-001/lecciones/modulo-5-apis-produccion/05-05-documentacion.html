@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentación con Swagger y OpenAPI - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Documentación con Swagger y OpenAPI</h1>
+<p class="lead">Una API sin documentación es un contrato que nadie sabe cómo usar. En los trabajos reales, la documentación es la primera puerta de entrada para frontend, otros equipos y también para ti cuando vuelves a tu código seis meses después. Aquí aprenderás a documentar tus endpoints con OpenAPI y a exponer Swagger UI en Express.</p>
+
+<h2>Por qué documentar APIs</h2>
+<ul>
+<li><strong>El frontend sabe qué enviar y qué recibir</strong>: sin documentación, pierde horas adivinando el formato.</li>
+<li><strong>Equipos nuevos se integran solos</strong>: un buen doc reduce las interrupciones al equipo de backend.</li>
+<li><strong>Tu futuro yo lo agradece</strong>: los contratos quedan escritos, no en tu memoria.</li>
+<li><strong>Pruebas más fáciles</strong>: puedes probar cada endpoint directamente desde la UI de Swagger.</li>
+<li><strong>Impressiona en entrevistas</strong>: una API documentada demuestra que piensas en producción y en el equipo.</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — OpenAPI (antes conocido como Swagger) es una especificación estándar para describir una API en un archivo JSON o YAML: endpoints, métodos, parámetros, esquemas de entrada y salida.
+</blockquote>
+
+<h2>OpenAPI y Swagger UI</h2>
+<p>La relación es sencilla:</p>
+<ul>
+<li><strong>OpenAPI</strong> es el estándar: la "gramática" con la que describes tu API.</li>
+<li><strong>Swagger UI</strong> es la interfaz web que renderiza esa descripción como páginas interactivas y probables.</li>
+<li>Existen herramientas que generan una a partir de la otra en ambos sentidos.</li>
+</ul>
+<p>Instalación en un proyecto Express:</p>
+<pre><code>npm install swagger-jsdoc swagger-ui-express</code></pre>
+
+<h2>Escribir la especificación con swagger-jsdoc</h2>
+<p>El patrón típico: defines los metadatos generales y un arreglo de rutas donde swagger-jsdoc buscará los comentarios <code>@openapi</code> escritos en JSDoc sobre cada ruta.</p>
+<pre><code>// swagger.js
+import swaggerJSDoc from "swagger-jsdoc";
+import swaggerUi from "swagger-ui-express";
+
+const options = {
+  definition: {
+    openapi: "3.0.0",
+    info: {
+      title: "API de Usuarios",
+      version: "1.0.0",
+      description: "API de ejemplo para el curso de backend con Express y Prisma",
+    },
+    servers: [
+      { url: "http://localhost:3000", description: "Desarrollo local" },
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
+  },
+  apis: ["./src/routes/*.js"], // aquí buscará los comentarios JSDoc
+};
+
+const swaggerSpec = swaggerJSDoc(options);
+
+export function configurarSwagger(app) {
+  // /api-docs muestra la UI interactiva
+  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+}</code></pre>
+<p>Y en el archivo principal:</p>
+<pre><code>import express from "express";
+import { configurarSwagger } from "./swagger.js";
+
+const app = express();
+app.use(express.json());
+
+configurarSwagger(app); // ahora http://localhost:3000/api-docs
+
+app.listen(3000, () =&gt; console.log("API en el puerto 3000"));</code></pre>
+
+<h2>Anotar un endpoint con JSDoc</h2>
+<p>Cada ruta lleva un comentario que describe el endpoint, sus parámetros y sus respuestas:</p>
+<pre><code>// routes/usuario.routes.js
+import { Router } from "express";
+
+const router = Router();
+
+/**
+ * @openapi
+ * /api/usuarios:
+ *   post:
+ *     tags:
+ *       - Usuarios
+ *     summary: Crea un nuevo usuario
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/CrearUsuario"
+ *     responses:
+ *       "201":
+ *         description: Usuario creado correctamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/Usuario"
+ *       "400":
+ *         description: Datos de entrada inválidos
+ */
+router.post("/", crearUsuarioHandler);
+
+// Otro endpoint con parámetro de ruta
+/**
+ * @openapi
+ * /api/usuarios/{id}:
+ *   get:
+ *     tags:
+ *       - Usuarios
+ *     summary: Obtiene un usuario por su id
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         description: Identificador del usuario
+ *         schema:
+ *           type: integer
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       "200":
+ *         description: Detalle del usuario
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/Usuario"
+ *       "404":
+ *         description: Usuario no encontrado
+ */
+router.get("/:id", obtenerUsuarioHandler);
+
+export default router;</code></pre>
+
+<h2>Definir los schemas reutilizables</h2>
+<p>Los esquemas se definen una vez en <code>components</code> y se referencian con <code>$ref</code>. Es la misma idea de zod: un solo lugar como fuente de verdad.</p>
+<pre><code>// Puedes agregarlos en el objeto "definition" de swagger.js
+components: {
+  securitySchemes: {
+    bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
+  },
+  schemas: {
+    CrearUsuario: {
+      type: "object",
+      required: ["nombre", "email", "password"],
+      properties: {
+        nombre: { type: "string", minLength: 2, maxLength: 50 },
+        email: { type: "string", format: "email" },
+        password: { type: "string", format: "password", minLength: 8 },
+        rol: { type: "string", enum: ["usuario", "admin"], default: "usuario" },
+      },
+    },
+    Usuario: {
+      type: "object",
+      properties: {
+        id: { type: "integer" },
+        nombre: { type: "string" },
+        email: { type: "string", format: "email" },
+        rol: { type: "string", enum: ["usuario", "admin"] },
+        createdAt: { type: "string", format: "date-time" },
+      },
+    },
+  },
+}</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Mantén la documentación sincronizada con la implementación: en equipos serios la documentación forma parte de la revisión del pull request. Si cambias la forma de un esquema, cambias el JSDoc en el mismo commit.
+</div>
+
+<h2>Endpoints protegidos y respuestas de error</h2>
+<p>La documentación también define la seguridad y los errores, para que el frontend sepa cuándo necesita un token:</p>
+<pre><code>/**
+ * @openapi
+ * /api/usuarios:
+ *   get:
+ *     tags:
+ *       - Usuarios
+ *     summary: Lista usuarios con paginación
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - name: page
+ *         in: query
+ *         schema: { type: integer, default: 1 }
+ *       - name: limit
+ *         in: query
+ *         schema: { type: integer, default: 20, maximum: 100 }
+ *     responses:
+ *       "200":
+ *         description: Listado paginado de usuarios
+ *       "401":
+ *         description: Token de autenticación requerido o inválido
+ */</code></pre>
+
+<h2>Comparación: FastAPI y la documentación automática</h2>
+<p>Otros frameworks generan documentación automáticamente a partir de los tipos. FastAPI (Python) es el ejemplo clásico:</p>
+<pre><code># main.py — Python FastAPI
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI(title="API de Usuarios", version="1.0.0")
+
+class Usuario(BaseModel):
+    nombre: str
+    email: str
+
+@app.post("/usuarios")
+def crear_usuario(usuario: Usuario):
+    return {"id": 1, **usuario.model_dump()}</code></pre>
+<p>Con esto, FastAPI genera automáticamente:</p>
+<ul>
+<li><code>/docs</code>: Swagger UI interactivo.</li>
+<li><code>/redoc</code>: documentación en formato de lectura.</li>
+<li>Validación de tipos en runtime gracias a Pydantic.</li>
+</ul>
+<p>La lección: <strong>el código y la documentación crecen juntos</strong>. Cuanto más declares tus contratos en el código (tipos, esquemas), menos documentación separada tienes que mantener a mano.</p>
+
+<h2>Cómo una buena documentación impresiona en entrevistas</h2>
+<ul>
+<li>Un recruiter o entrevistador puede abrir tu repo, ver <code>/api-docs</code> y probar tus endpoints sin preguntarte nada.</li>
+<li>Demuestra que entiendes el trabajo en equipo: documentas para otros, no solo para ti.</li>
+<li>Refleja estándares de producción: esquemas, códigos de error y seguridad definidos.</li>
+<li>Es un diferenciador: la mayoría de los portfolios tienen código, muy pocos tienen documentación profesional.</li>
+</ul>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La documentación no reemplaza los tests. Un endpoint puede estar perfectamente documentado y estar roto. La documentación describe el contrato; los tests verifican que se cumple.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li>La UI de Swagger se monta en desarrollo siempre y en producción solo en entornos internos (o con autenticación).</li>
+<li>Los esquemas de OpenAPI se generan desde zod o desde tipos compartidos para no duplicar definiciones.</li>
+<li>Existen herramientas que generan clientes (SDKs) a partir del archivo OpenAPI, así el frontend no escribe las peticiones a mano.</li>
+<li>La documentación vive en el repositorio y se revisa en cada pull request.</li>
+</ul>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Documentación desactualizada</strong>: peor que no tener nada, porque el equipo confía en ella.</li>
+<li><strong>No documentar errores</strong>: el frontend no sabe que existe un 401 o un 409.</li>
+<li><strong>Exponer Swagger en producción pública</strong>: revela toda la estructura de tu API a cualquiera.</li>
+<li><strong>Esquemas duplicados a mano</strong>: define una vez y referencía con <code>$ref</code>.</li>
+<li><strong>Documentar solo los casos felices</strong>: omite validaciones, límites y ejemplos de error.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instala <code>swagger-jsdoc</code> y <code>swagger-ui-express</code> en tu proyecto Express.</li>
+<li>Configura <code>swagger.js</code> con la información de tu API y monta la UI en <code>/api-docs</code>.</li>
+<li>Documenta <code>POST /api/usuarios</code> con su requestBody y las respuestas 201 y 400.</li>
+<li>Documenta <code>GET /api/usuarios/:id</code> con el parámetro de ruta y las respuestas 200 y 404.</li>
+<li>Define los schemas <code>CrearUsuario</code> y <code>Usuario</code> en <code>components.schemas</code> y referencialos con <code>$ref</code>.</li>
+<li>Abre <code>http://localhost:3000/api-docs</code>, crea un usuario desde la UI y verifica que la petición funciona tal como está documentada.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

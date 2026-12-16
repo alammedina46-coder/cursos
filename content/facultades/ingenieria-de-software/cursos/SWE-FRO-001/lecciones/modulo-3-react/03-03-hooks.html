@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hooks: useState y useEffect - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 3 · React</span>
+</header>
+<main class="lesson-content">
+<h1>Hooks: useState y useEffect</h1>
+<p class="lead">Los <strong>hooks</strong> son funciones especiales de React que empiezan con <code>use</code> y dan a los componentes superpoderes: memoria (<code>useState</code>) y efectos secundarios (<code>useEffect</code>). Con ellos tu app deja de ser estática y reacciona a clics, datos del servidor y temporizadores.</p>
+
+<blockquote>
+Clave mental: cada render es una "fotografía" del componente. Los hooks se ejecutan de nuevo en cada render, pero React recuerda sus valores entre renders gracias a un registro interno ordenado por posición de llamada. Por eso el orden de los hooks es sagrado: si cambia, React pierde la correspondencia.
+</blockquote>
+
+<h2>¿Qué son los hooks?</h2>
+<p>Son funciones que "enganchan" tu componente a características de React. Se llaman solo <strong>dentro de la función del componente</strong>, nunca en condicionales ni bucles. La regla fundamental:</p>
+<pre><code>// Regla: hooks solo al nivel superior
+function Contador() {
+  const [contador, setContador] = useState(0);
+
+  if (contador &gt; 10) {
+    // Error: hook dentro de un condicional
+    // const [x, setX] = useState(1);
+  }
+
+  return &lt;p&gt;{contador}&lt;/p&gt;;
+}
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Los hooks deben ejecutarse <strong>siempre en el mismo orden</strong> en cada render. Si los pones dentro de un <code>if</code>, un bucle o una función anidada, React pierde el registro y la app se rompe con errores raros.
+</div>
+
+<h3>El registro de hooks detrás de escena</h3>
+<p>Internamente React guarda cada hook en una lista ligada del componente, en el orden en que se llaman. En el primer render crea la lista; en los siguientes compara posición por posición. Si en un render llamas a un hook menos veces que en el anterior, las posiciones dejan de coincidir y los valores se mezclan. El error en consola te lo avisa: <em>"Rendered more hooks than during the previous render"</em>.</p>
+
+<h2>useState: valor y setter</h2>
+<p><code>useState</code> devuelve un array de dos elementos: el <strong>valor actual</strong> y una <strong>función setter</strong> para cambiarlo. Cuando el setter se ejecuta, el componente se re-renderiza con el nuevo valor:</p>
+<pre><code>import { useState } from "react";
+
+function Contador() {
+  const [contador, setContador] = useState(0);
+
+  function aumentar() {
+    setContador(contador + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Has hecho clic {contador} veces&lt;/p&gt;
+      &lt;button onClick={aumentar}&gt;Aumentar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<h3>Estado inicial perezoso</h3>
+<p>Si el valor inicial requiere un cálculo costoso (leer de <code>localStorage</code>, procesar un array grande), pasa una <strong>función</strong> en lugar del valor. React la ejecuta una sola vez, en el montaje, y no vuelve a calcularla en los renders siguientes:</p>
+<pre><code>const [tema, setTema] = useState(() =&gt; {
+  return localStorage.getItem("tema") || "claro";
+});
+</code></pre>
+
+<h2>Cómo actualizar el estado</h2>
+<p>Nunca asignes <code>contador = contador + 1</code>; eso no re-renderiza. Siempre usa el setter. Si el nuevo valor depende del anterior, usa la forma con función:</p>
+<pre><code>setContador((anterior) =&gt; anterior + 1);
+</code></pre>
+<p>Esa forma es obligatoria cuando varios setter se ejecutan seguidos, porque cada uno usa el valor más reciente.</p>
+
+<h3>Batching y stale state</h3>
+<p>React agrupa varios <code>setState</code> de un mismo evento en <strong>un solo re-render</strong> (batching). Por eso, si haces tres veces <code>setContador(contador + 1)</code> en el mismo clic, todas leen el mismo <code>contador</code> de esa fotografía y el resultado es +1, no +3. Con la forma funcional <code>(anterior) =&gt; anterior + 1</code>, cada llamada encadena sobre el valor real, y el resultado sí es +3. Ese fenómeno se llama <strong>stale state</strong>: leer un estado viejo porque el valor aún no se actualizó.</p>
+
+<h2>useEffect: efectos secundarios</h2>
+<p><code>useEffect</code> ejecuta código después de renderizar. Sirve para <strong>cargar datos, temporizadores, listeners o cualquier cosa que toque el mundo exterior</strong>:</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function Reloj() {
+  const [hora, setHora] = useState(new Date().toLocaleTimeString());
+
+  useEffect(() =&gt; {
+    const timer = setInterval(() =&gt; {
+      setHora(new Date().toLocaleTimeString());
+    }, 1000);
+
+    return () =&gt; clearInterval(timer);
+  }, []);
+
+  return &lt;p&gt;Son las {hora}&lt;/p&gt;;
+}
+</code></pre>
+
+<h3>Qué cuenta como efecto y qué no</h3>
+<p>El render y el estado deben ser puros: calcular el total del carrito no es un efecto (se hace con una variable o <code>useMemo</code>), pero suscribirse a un evento o pedir datos sí lo es, porque ocurre <strong>fuera</strong> del flujo de render. La pregunta que te salva: <em>"¿puedo calcularlo con lo que ya tengo durante el render?"</em>. Si sí, no uses un efecto.</p>
+
+<h2>El array de dependencias</h2>
+<p>El segundo argumento de <code>useEffect</code> controla cuándo se vuelve a ejecutar:</p>
+<ul>
+<li><code>[]</code>: solo al montar el componente (y se limpia al desmontar).</li>
+<li><code>[variable]</code>: al montar y cada vez que <code>variable</code> cambie.</li>
+<li>Sin array: después de <strong>cada</strong> render. Suele causar bucles infinitos.</li>
+</ul>
+
+<h3>Referencias que cambian y dependencias</h3>
+<p>Si dentro del efecto usas un valor de estado o prop, debe estar en la lista de dependencias. Si la omites, el efecto leerá un valor viejo (stale closure) capturado en el render en que se creó. Los <strong>closures</strong> de JavaScript capturan variables por valor en el momento de la ejecución: un efecto con dependencias vacías "recuerda" los valores del primer render.</p>
+
+<h2>Limpieza (cleanup)</h2>
+<p>Si el efecto crea un temporizador, un listener o una suscripción, devuelve una función que lo <strong>limpie</strong>. React la llama al desmontar y antes de re-ejecutar el efecto, evitando fugas de memoria:</p>
+<pre><code>useEffect(() =&gt; {
+  window.addEventListener("resize", manejador);
+  return () =&gt; window.removeEventListener("resize", manejador);
+}, []);
+</code></pre>
+
+<h3>Los hooks y cuándo usarlos</h3>
+<table>
+<thead>
+<tr><th>Hook</th><th>Qué hace</th><th>Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>useState</code></td><td>Guarda un valor que cambia</td><td>Contadores, inputs, toggles, cualquier dato de UI</td></tr>
+<tr><td><code>useEffect</code></td><td>Ejecuta código tras el render</td><td>Fetch, temporizadores, listeners, sincronización con el mundo exterior</td></tr>
+<tr><td><code>useRef</code></td><td>Referencia estable que no re-renderiza</td><td>Foco de inputs, guardar valores sin disparar render</td></tr>
+<tr><td><code>useMemo</code></td><td>Cachea un cálculo</td><td>Listas filtradas grandes, cálculos costosos</td></tr>
+<tr><td><code>useCallback</code></td><td>Cachea una función</td><td>Manejadores que se pasan a hijos memoizados</td></tr>
+</tbody>
+</table>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Piensa en <code>useEffect</code> como la respuesta a la pregunta "¿qué tiene que pasar cuando este componente aparece o cuando cambia este dato?". Si puedes calcular algo con estado y renderizado, no necesitas un efecto para ello.
+</div>
+
+<h2>Ejemplo completo: temporizador con useEffect y limpieza</h2>
+<p>Juntamos estado, efecto y cleanup en una app que cuenta segundos y se limpia sola al salir:</p>
+<pre><code>import { useEffect, useState } from "react";
+
+function Cronometro() {
+  const [segundos, setSegundos] = useState(0);
+  const [corriendo, setCorriendo] = useState(false);
+
+  useEffect(() =&gt; {
+    if (!corriendo) return;
+    const timer = setInterval(() =&gt; {
+      setSegundos((s) =&gt; s + 1);
+    }, 1000);
+    return () =&gt; clearInterval(timer);
+  }, [corriendo]);
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;{segundos} segundos&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCorriendo(!corriendo)}&gt;
+        {corriendo ? "Pausar" : "Iniciar"}
+      &lt;/button&gt;
+      &lt;button onClick={() =&gt; setSegundos(0)}&gt;Reiniciar&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Cronometro;
+</code></pre>
+<p>Nota cómo el efecto depende de <code>corriendo</code>: al pausar, React limpia el intervalo; al reanudar, crea uno nuevo. El contador usa la forma funcional <code>(s) =&gt; s + 1</code> para no caer en stale state entre ticks.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error de producción real: <strong>hooks dentro de condicionales</strong>. Un patrón tentador es llamar a <code>useState</code> o <code>useEffect</code> solo cuando cierta condición se cumple. Eso rompe el orden de los hooks en el primer render vs. los siguientes y React lanza el error de hooks. La corrección es mover la condición <strong>dentro</strong> del hook (por ejemplo, <code>if (!corriendo) return;</code> dentro del efecto) o extraerla a un componente hijo que se renderice o no según la condición. Nunca rodees la llamada al hook con un <code>if</code>.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En el día a día laboral los hooks se suelen encapsular en <strong>custom hooks</strong> para no repetir lógica: <code>useFetch</code>, <code>useLocalStorage</code>, <code>useDebounce</code>. Un equipo típico escribe el componente delgado (solo JSX y estado de UI) y extrae la lógica de datos a un hook propio con nombre <code>use...</code>. Además se usan <strong>reglas de eslint-plugin-react-hooks</strong> para que el linter te avise automáticamente si pones un hook en un condicional o si falta una dependencia. Antes de escribir un <code>useEffect</code> con fetch a mano, la mayoría de equipos prefiere <strong>TanStack Query</strong> (lo verás en una lección próxima), que resuelve carga, error y caché.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crear un contador con <code>useState</code> y botones <code>Aumentar</code> y <code>Reiniciar</code>.</li>
+<li>Usar la forma funcional del setter: <code>setContador((a) =&gt; a + 1)</code>.</li>
+<li>Crear un <code>useEffect</code> con temporizador que muestre la hora actual y actualizarla cada segundo.</li>
+<li>Agregar la función de limpieza con <code>clearInterval</code> y comentar qué pasaría si no existiera.</li>
+<li>Probar mover el <code>useState</code> dentro de un <code>if</code> y leer el error de React en consola.</li>
+<li>Construir el <code>Cronometro</code> del ejemplo completo y comprobar que al pausar se detiene el conteo.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de flujo y funciones - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de Python</span>
+</header>
+<main class="lesson-content">
+<h1>Control de flujo y funciones</h1>
+<p class="lead">Los datos crudos no llegan limpios: llegan con valores vacíos, clientes duplicados y condiciones de negocio ("si el cliente es premium, aplicá 10%"). Para expresar esas reglas necesitás dos herramientas: las estructuras de decisión y repetición (if, for, while) y las funciones, que convierten una lógica en una pieza reutilizable con nombre.</p>
+
+<blockquote>
+En el trabajo real de datos, el 90% del código se reduce a dos preguntas: "¿este valor cumple la condición?" (if) y "hacé esto para cada elemento" (for). Las funciones son cómo esas dos preguntas se convierten en piezas que el resto del equipo puede usar sin leer los detalles.
+</blockquote>
+
+<h2>Decisiones: if / elif / else</h2>
+<p>La estructura de decisión evalúa condiciones en orden y ejecuta el primer bloque verdadero. Solo se ejecuta un bloque, nunca dos:</p>
+<pre><code>ventas = 850
+
+if ventas &gt;= 1000:
+    categoria = "premium"
+elif ventas &gt;= 500:
+    categoria = "media"
+else:
+    categoria = "baja"
+
+print(categoria)   # media
+
+es_cliente_activo = True
+mora = 0
+if es_cliente_activo and mora == 0:
+    print("Elegible para crédito")</code></pre>
+<p>Las condiciones admiten los operadores de comparación (<code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) combinados con <code>and</code>, <code>or</code> y <code>not</code>. Ojo con un clásico: <code>==</code> compara, <code>=</code> asigna. Escribir <code>if ventas = 1000</code> es un error de sintaxis en Python (a diferencia de otros lenguajes, que te rompen silenciosamente).</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los valores falsy de Python (que valen <code>False</code> en una condición) son: <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>None</code>. Eso permite escribir <code>if lista:</code> para preguntar "¿está vacía?" y <code>if nombre:</code> para "¿tiene algo escrito?", sin comparaciones explícitas.
+</div>
+
+<h2>Repetición: for y range</h2>
+<p>El <code>for</code> itera sobre cualquier colección. Combinado con <code>range()</code> recorre rangos numéricos, y con <code>enumerate()</code> te da el índice junto al valor:</p>
+<pre><code>clientes = ["ana", "luis", "carla"]
+
+for cliente in clientes:
+    print(cliente.upper())
+
+for i in range(3):
+    print(f"Iteración {i}")
+
+for indice, cliente in enumerate(clientes, start=1):
+    print(f"{indice}. {cliente}")</code></pre>
+<p><code>range(3)</code> genera 0, 1, 2 (el fin no se incluye). <code>range(1, 5, 2)</code> genera 1, 3. Con <code>enumerate</code> armás listas numeradas sin declarar un contador a mano: menos código, menos errores.</p>
+
+<h3>break, continue y la cláusula else de los bucles</h3>
+<p><code>break</code> corta el bucle entero y <code>continue</code> salta a la siguiente iteración. El <code>else</code> de un <code>for</code> corre solo si el bucle terminó sin <code>break</code>, ideal para detectar "no encontré nada":</p>
+<pre><code>pedidos = [120, 450, 30, 900]
+
+for monto in pedidos:
+    if monto &gt; 800:
+        primer_alto = monto
+        break
+print("Primer pedido alto:", primer_alto)   # 900
+
+for monto in [10, 20]:
+    if monto &gt; 800:
+        break
+else:
+    print("Ningún pedido supera los 800")</code></pre>
+<p>El patrón <code>for ... else</code> reemplaza a la variable centinela y el <code>break</code> evita seguir recorriendo datos que ya no hacen falta.</p>
+
+<h2>while: repetición con condición</h2>
+<p>El <code>while</code> repite mientras la condición sea verdadera. Se usa cuando no sabés de antemano cuántas veces vas a iterar. Peligro: si la condición nunca cambia, es un bucle infinito. Por eso en datos se usa mucho menos que <code>for</code>:</p>
+<pre><code>saldo = 1000
+interes = 0.05
+anios = 0
+
+while saldo &lt; 2000:
+    saldo *= (1 + interes)
+    anios += 1
+
+print(anios)               # 15
+print(round(saldo, 2))     # 2078.93</code></pre>
+<p>Este ejemplo calcula en cuántos años un saldo se duplica con interés compuesto. No sabías el número de iteraciones de antemano; el <code>while</code> decide solo cuándo parar.</p>
+
+<table>
+<thead>
+<tr><th>Bucle</th><th>Cuándo usarlo</th><th>Riesgo principal</th></tr>
+</thead>
+<tbody>
+<tr><td><code>for</code> sobre colección</td><td>Sabés sobre qué iterar</td><td>Casi ninguno</td></tr>
+<tr><td><code>for</code> + <code>range</code></td><td>Necesitás índices o un conteo</td><td>Confundir el límite con <code>len</code></td></tr>
+<tr><td><code>while</code></td><td>La cantidad depende de una condición</td><td>Bucle infinito si la condición no cambia</td></tr>
+</tbody>
+</table>
+
+
+<h2>Funciones: def, retorno y parámetros</h2>
+<p>Una función agrupa lógica bajo un nombre. Se define con <code>def</code>, recibe parámetros y devuelve un valor con <code>return</code>. Si no hay <code>return</code>, devuelve <code>None</code>:</p>
+<pre><code>def promedio(numeros):
+    if len(numeros) == 0:
+        return 0.0
+    return sum(numeros) / len(numeros)
+
+print(promedio([10, 20, 30]))      # 20.0
+print(promedio([]))                # 0.0</code></pre>
+<p>Fijate en el caso borde: dividir por cero es <code>ZeroDivisionError</code>, así que la función valida la lista vacía antes. Esa costumbre (pensar en el caso vacío) es la diferencia entre código que corre en tu máquina y código que sobrevive en producción.</p>
+
+<h3>Parámetros por defecto y keyword</h3>
+<p>Los parámetros pueden tener valores por defecto, y podés llamar a la función nombrando los argumentos (keyword) para no depender del orden:</p>
+<pre><code>def aplicar_descuento(precio, descuento=0.10, redondear=True):
+    resultado = precio * (1 - descuento)
+    if redondear:
+        resultado = round(resultado, 2)
+    return resultado
+
+print(aplicar_descuento(100))                  # 90.0
+print(aplicar_descuento(100, descuento=0.25)) # 75.0
+print(aplicar_descuento(100, redondear=False)) # 90.00000000000001</code></pre>
+<p>Los parámetros por defecto convierten funciones rígidas en versátiles: el valor común se asume y el que necesitás ajustar se pasa explícito.</p>
+
+<h2>Retorno y múltiples valores</h2>
+<p>Una función puede devolver varias cosas a la vez; Python las empaqueta en una tupla que se desempaqueta al llamar:</p>
+<pre><code>def analizar(ventas):
+    return sum(ventas), min(ventas), max(ventas)
+
+total, menor, mayor = analizar([120, 80, 150, 90])
+print(f"Total: {total}, Mínimo: {menor}, Máximo: {mayor}")
+# Total: 440, Mínimo: 80, Máximo: 150</code></pre>
+<p>Devolver una tupla es el equivalente de una función "tipo reporte": un solo llamado entrega el resumen completo de una vez.</p>
+
+<h2>Parámetros variables: <code>*args</code> y <code>**kwargs</code></h2>
+<p>Cuando no sabés cuántos argumentos van a llegar, <code>*args</code> junta los posicionales en una tupla y <code>**kwargs</code> los nombrados en un diccionario. Son útiles en funciones genéricas y en código de librerías:</p>
+<pre><code>def sumar_todo(*numeros):
+    return sum(numeros)
+
+print(sumar_todo(1, 2, 3, 4))      # 10
+
+def configurar(**opciones):
+    print(opciones)
+
+configurar(archivo="datos.csv", encoding="utf-8")
+# {'archivo': 'datos.csv', 'encoding': 'utf-8'}</code></pre>
+
+<h2>Ámbitos: local vs. global</h2>
+<p>Las variables definidas dentro de una función son locales: no existen afuera y no chocan con otras del mismo nombre. Las globales, definidas a nivel de módulo, se pueden leer desde adentro pero no reasignar sin la palabra <code>global</code>:</p>
+<pre><code>impuesto = 0.21   # global
+
+def calcular(precio):
+    impuesto = 0.05   # local, no toca a la global
+    return precio * (1 + impuesto)
+
+print(calcular(100))   # 105.0 (usó el 5% local)
+print(impuesto)        # 0.21 (la global intacta)</code></pre>
+<p>La regla práctica en datos: evitá variables globales mutables. Una función debe recibir lo que necesita y devolver el resultado; así se puede testear de forma aislada.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: una variable global mutable (una lista o diccionario a nivel de módulo) que varias funciones modifican "en silencio". El programa corre, pero el estado se vuelve impredecible y los tests se pisan entre sí: lo que una función guardó, otra lo sobrescribe. La corrección: cada función recibe lo que necesita por parámetro y devuelve el resultado; si hace falta compartir estado, devolvelo y pasalo como argumento en la próxima llamada.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Si una función modifica una lista que recibió como parámetro, el cambio se ve afuera (las listas son mutables y se pasan por referencia). Si querés que la función no afecte el original, trabajá con una copia: <code>def procesar(datos):</code> con <code>datos = list(datos)</code> al inicio, o usá <code>datos.copy()</code>.
+</div>
+
+<h2>Ejemplo completo: clasificar clientes con funciones</h2>
+<p>Un analista debe clasificar clientes según su gasto total y su antigüedad, y luego resumir cuántos hay por categoría. Todo el flujo con funciones:</p>
+<pre><code>def clasificar(total_gastado, anios_cliente):
+    if total_gastado &gt;= 10000 and anios_cliente &gt;= 3:
+        return "premium"
+    elif total_gastado &gt;= 5000:
+        return "frecuente"
+    elif anios_cliente &gt;= 1:
+        return "regular"
+    return "nuevo"
+
+clientes = [
+    {"nombre": "Ana", "gasto": 15000, "anios": 4},
+    {"nombre": "Luis", "gasto": 6000, "anios": 2},
+    {"nombre": "Carla", "gasto": 300, "anios": 1},
+    {"nombre": "Pedro", "gasto": 900, "anios": 0},
+]
+
+resumen = {}
+for c in clientes:
+    categoria = clasificar(c["gasto"], c["anios"])
+    resumen[categoria] = resumen.get(categoria, 0) + 1
+    print(f"{c['nombre']}: {categoria}")
+
+print(resumen)
+# Ana: premium
+# Luis: frecuente
+# Carla: regular
+# Pedro: nuevo
+# {'premium': 1, 'frecuente': 1, 'regular': 1, 'nuevo': 1}</code></pre>
+<p>La lógica de negocio vive en una sola función (testeable por separado) y el bucle solo la usa. Si mañana cambia el umbral de premium a 20000, se toca una línea.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>El control de flujo y las funciones estructuran todo pipeline de datos:</p>
+<ul>
+<li><strong>En limpieza</strong>: una función <code>limpiar_texto(valor)</code> que aplica reglas de negocio (recortar, normalizar, marcar nulos) se reutiliza sobre cada columna.</li>
+<li><strong>En features</strong>: cada indicador calculado (edad del cliente, ratio de compras) es una función de una fila, testeable y documentable por separado.</li>
+<li><strong>En testing</strong>: el equipo escribe tests unitarios que llaman a cada función con casos borde (lista vacía, valores nulos) y verifican la salida. Sin funciones, no hay test que valga.</li>
+<li><strong>En revisión</strong>: un <code>for</code> de 30 líneas dentro de otro <code>for</code> se rechaza en cualquier review; se pide extraer la lógica interna a una función con nombre.</li>
+</ul>
+<p>La regla que guía todo: si un bloque de código hace una cosa bien definida, merece ser una función. Al final del día, un proyecto de datos es un conjunto de funciones chicas conectadas por un script principal.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Definí <code>es_mayor_edad(edad)</code> que devuelva un booleano y probala con tres edades distintas.</li>
+<li>Escribí un <code>for</code> que sume los números del 1 al 100 usando <code>range()</code> y verificá que da 5050.</li>
+<li>Creá <code>resumen(datos)</code> que devuelva el total, mínimo y máximo en una tupla y desempaquetala.</li>
+<li>Agregá un parámetro por defecto <code>decimales=2</code> a una función que redondee un resultado.</li>
+<li>Replicá el ejemplo de clasificación con una lista de 5 clientes tuya y sumá el resumen con <code>get</code>.</li>
+</ol>
+<p>Si completaste los 5 pasos, convertís reglas de negocio en funciones y las aplicás sobre colecciones enteras.</p>
+<p class="lesson-end">El control de flujo da lógica a los datos y las funciones la vuelven reutilizable. Este par (decidir y repetir, encapsulado en funciones) es el esqueleto de cualquier análisis que hagas.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

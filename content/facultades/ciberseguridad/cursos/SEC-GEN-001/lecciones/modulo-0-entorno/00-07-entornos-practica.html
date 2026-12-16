@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entornos de práctica: TryHackMe y HTB - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Entornos de práctica: TryHackMe y HTB</h1>
+<p class="lead">Además de tu laboratorio local, existen plataformas online que te dan máquinas y redes para practicar ciberseguridad con permiso explícito: TryHackMe y Hack The Box son las más conocidas. En esta lección vas a aprender qué ofrece cada una, cómo usarlas de forma efectiva y cómo integrarlas a tu rutina de estudio sin caer en el "click farming" de resolver máquinas sin entenderlas.</p>
+
+<blockquote>
+Las plataformas de práctica te dan algo que el tutorial de YouTube no puede: permiso legal para atacar sistemas reales, un camino guiado y una comunidad. Pero su valor no está en cuántas máquinas "pwnéaste", sino en cuántas técnicas entendiste y podés explicar.
+</blockquote>
+
+<h2>Por qué practicar en plataformas online</h2>
+<p>El laboratorio local te da control total, pero las plataformas online te dan variedad: máquinas diseñadas para practicar técnicas concretas, redes completas que simulan infraestructuras reales, y ejercicios guiados que te enseñan metodología de principio a fin. Como además tienen permisos explícitos (sus términos de servicio te autorizan a atacar esos sistemas), son el complemento perfecto y 100% legal de tu laboratorio.</p>
+<table>
+<thead>
+<tr><th>Plataforma</th><th>Enfoque</th><th>Nivel de entrada</th><th>Modelo</th></tr>
+</thead>
+<tbody>
+<tr><td>TryHackMe</td><td>Aprendizaje guiado, salas y ejercicios</td><td>Muy amigable para principiantes</td><td>Freemium</td></tr>
+<tr><td>Hack The Box</td><td>Máquinas y redes con retos reales</td><td>Requiere base previa</td><td>Freemium</td></tr>
+</tbody>
+</table>
+<p>La regla mental es simple: TryHackMe te enseña "cómo se hace" paso a paso; Hack The Box te pone a prueba "si lo sabés hacer" sin tantas ayudas. Empezar por TryHackMe y pasar a HTB cuando ya tengas fundamentos es el camino que recomienda la mayoría de los profesionales.</p>
+
+<h3>Qué podés practicar en cada una</h3>
+<p>TryHackMe tiene salas (rooms) organizadas por tema: fundamentos de Linux, reconocimiento, aplicaciones web, redes, blue team, criptografía y más. HTB ofrece máquinas individuales, retos de criptografía y de binarios, y redes completas (machines, challenges y academias). En ambas vas a encontrar material para practicar exactamente lo que ves en este curso, desde nmap hasta explotación web.</p>
+
+<h2>Cómo arrancar en TryHackMe</h2>
+<p>El arranque en TryHackMe es directo: creás una cuenta gratuita, elegís una sala de nivel "Intro" o "Fundamentals" y seguís la guía. La plataforma te da una máquina virtual (a veces en tu navegador, a veces vía VPN) y un listado de tareas que respondés paso a paso. Es el mejor lugar para consolidar los comandos que viste en la lección 00-06 sin miedo a equivocarte.</p>
+<pre><code># Conexion por VPN a las maquinas de TryHackMe (en el lab de la plataforma)
+sudo openvpn --config thm-us1.ovpn
+# Verificar la conexion una vez levantada la VPN
+ifconfig tun0
+ping -c 4 10.10.10.10
+
+# Reconocimiento basico contra la maquina de practica asignada
+nmap -sV 10.10.10.10</code></pre>
+<p>Fijate que la IP <code>10.10.10.10</code> es de ejemplo: cada sala te asigna su propia IP y su propia VPN. Lo importante del flujo es que conectás a una red aislada de la plataforma, donde todo lo que hagas es legal según sus términos.</p>
+
+<h3>El flujo de una sala: leer, investigar, aplicar</h3>
+<p>Una sala típica te da un objetivo (por ejemplo, "encontrá la bandera escondida en un servidor web"), una IP y una serie de pistas. El valor está en que no te digan los pasos de memoria: te obligan a usar nmap, a probar rutas, a revisar el código de la página y a conectar conceptos. Ese proceso de razonar y buscar es exactamente el músculo que después usás en el trabajo.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Qué hacés</th><th>Herramienta típica</th></tr>
+</thead>
+<tbody>
+<tr><td>Reconocimiento</td><td>Descubrir hosts y servicios del objetivo</td><td>nmap, whois, curl</td></tr>
+<tr><td>Enumeración</td><td>Profundizar en cada servicio encontrado</td><td>dirb, gobuster, curl</td></tr>
+<tr><td>Explotación</td><td>Demostrar la falla con payloads (en el lab)</td><td>Burp, Metasploit, scripts</td></tr>
+<tr><td>Escalada</td><td>Subir privilegios y capturar la bandera</td><td>find, sudo -l, análisis de binarios</td></tr>
+</tbody>
+</table>
+<p>Ese mismo orden de fases es el que seguís en cada sala de TryHackMe y en cada máquina de HTB, y es también el esqueleto de un pentest profesional. Cuanto más lo repitas, más natural te sale.</p>
+
+<h2>Hack The Box y el salto de nivel</h2>
+<p>Hack The Box es más parecido a un examen que a una clase: te dan una máquina y tenés que encontrar la falla por tu cuenta. La plataforma es famosa por sus máquinas de dificultad progresiva (easy, medium, hard, insane) y por sus retos. Para entrar al modo "machines" se usa una VPN o la versión browser, y cada máquina termina con dos banderas: la de usuario y la de root/system.</p>
+<pre><code># Conectar a la red de HTB por VPN
+sudo openvpn --config lab.ovpn
+
+# Verificar la conexion con la IP de tu tunel
+ip addr show tun0
+
+# Metodologia basica contra una maquina del lab
+nmap -sV -T4 10.129.1.100
+# explorar servicios, enumerar, buscar vulnerabilidades y escalar</code></pre>
+<p>La clave de HTB no es la máquina en sí, sino la metodología que te obliga a desarrollar: reconocimiento ordenado, enumeración exhaustiva, explotación y escalada de privilegios. Cuando podés resolver una easy sin pistas y explicar cada paso, ya estás en condiciones de hablar de pentesting en una entrevista junior.</p>
+
+<h3>El ecosistema de apoyo de HTB</h3>
+<p>HTB tiene además su propia academia (HTB Academy) con cursos estructurados que van desde fundamentos hasta explotación avanzada, y una gran comunidad que publica writeups (análisis escritos de cómo se resuelve cada máquina). Leer writeups después de intentar una máquina es una de las mejores formas de aprender: primero te esfuerzo, después entendés lo que te faltó.</p>
+
+<h2>Metodología para aprovechar las plataformas</h2>
+<p>El error más común es convertirse en "máquina collector": resolver muchas sin anotar nada, usando exploits copiados sin entenderlos. Eso no construye carrera. La forma profesional de usar estas plataformas es con método y documentación, igual que un trabajo real.</p>
+<ul>
+<li><strong>Elegí salas/máquinas según tu nivel</strong>: no saltes a HTB insane con una semana de curso; consolidá fundamentos primero.</li>
+<li><strong>Intentá siempre antes de leer la solución</strong>: la frustración controlada es parte del aprendizaje. Anotá dónde te trabaste.</li>
+<li><strong>Documentá cada resolución</strong>: escribí qué encontraste, qué herramienta usaste y por qué, como si fuera un reporte de trabajo.</li>
+<li><strong>Leé writeups de los demás</strong>: compará tu método con el de otros para encontrar caminos más limpios.</li>
+<li><strong>Replicá en tu laboratorio</strong>: cada técnica nueva que aprendas, reproducila en tu Docker o VM local para que sea tuya.</li>
+</ul>
+
+<h3>El valor de la constancia sobre la cantidad</h3>
+<p>Resolver una máquina por semana, con reporte y explicación escrita, te forma más que veinte máquinas resueltas apurado. Los reclutadores y entrevistadores junior suelen preguntar "¿qué máquina resolviste y cómo?" — si tu respuesta es ordenada y demuestra comprensión, eso pesa más que un perfil con cientos de "owns" sin sustancia.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Empezá con las salas "Intro" y "Linux Fundamentals" de TryHackMe: son gratis, guiadas y repiten los comandos de este módulo. Después pasá a las salas de "Web Fundamentals" y "Network Security", y recién ahí evaluá entrar a HTB. El orden importa: base sólida antes de velocidad.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+Las plataformas son legales porque te autorizan a atacar sus sistemas, pero eso NO se extiende a otros sistemas. Usar las mismas técnicas contra una IP de la facultad, del trabajo o de un vecino sigue siendo ilegal, aunque "sea para practicar lo que aprendiste". El permiso de TryHackMe y HTB vale solo dentro de sus redes y máquinas.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón clásico del principiante: usar la suscripción de la plataforma o un writeup para resolver una máquina copiando comandos sin entender, y después ir a "probarlo" contra sitios reales. Eso convierte el aprendizaje en delito y te deja sin habilidades reales. La corrección: pensá cada paso, escribí tus notas, practicá en tu laboratorio y respetá el alcance de la plataforma. El que entiende la técnica no necesita copiar; el que copia sin entender, no aprendió nada y además se arriesga legalmente.
+</div>
+
+<h2>Ejemplo completo: rutina semanal de práctica</h2>
+<p>Para que la teoría se vuelva hábito, te dejo una rutina semanal concreta que combina plataformas y laboratorio propio, con comandos y objetivos claros. Es realista y sostenible: 4-5 horas repartidas en la semana.</p>
+<pre><code># Semana tipica de practica
+# Lunes (45 min): sala Intro de TryHackMe, repasar comandos del modulo
+#   - conectarse por VPN y hacer una sala de fundamentos
+
+# Miercoles (60 min): aplicar en laboratorio local lo aprendido
+#   docker compose up -d
+#   nmap -sV -p 8080 localhost
+#   curl -sI http://localhost:8080/login.php
+
+# Viernes (90 min): una maquina easy de HTB con documentacion
+#   sudo openvpn --config lab.ovpn
+#   nmap -sV -T4 &lt;IP-maquina&gt;
+#   (enumerar, explotar, escalar, guardar banderas)
+
+# Sabado (30 min): escribir el reporte de la maquina
+#   # objetivo, hallazgos, herramientas, paso a paso, leccion aprendida</code></pre>
+<p>Esta rutina equilibra lo guiado (TryHackMe), lo propio (laboratorio local) y el reto (HTB), y siempre termina en documentación. Ese reporte semanal se va a convertir, con el tiempo, en una parte importante de tu portafolio.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las plataformas son CV</strong>: el historial de salas y máquinas resueltas se muestra en entrevistas como evidencia de práctica real.</li>
+<li><strong>La metodología se transfiere</strong>: el orden reconocimiento-enumeración-explotación-escalada que practicás en HTB es el mismo que se usa en pentests profesionales.</li>
+<li><strong>Se documenta para el equipo</strong>: cada hallazgo se reporta con evidencia, igual que en las plataformas se guarda la bandera y el paso a paso.</li>
+<li><strong>Se respeta el alcance siempre</strong>: en el trabajo hay contratos y scope; en las plataformas hay términos de servicio. Las reglas cambian, el respeto al permiso no.</li>
+<li><strong>La comunidad enseña</strong>: escribir y leer writeups, participar en foros y CTF son prácticas que se mantienen en la vida laboral, no solo en el estudio.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá una cuenta gratuita en TryHackMe y completá la sala "Intro" o "Linux Fundamentals".</li>
+<li>Conectate por VPN a la plataforma y ejecutá <code>ifconfig tun0</code> para confirmar la conexión.</li>
+<li>Resolvé una sala que te obligue a usar nmap y anotá los puertos y servicios que descubriste.</li>
+<li>Levantá la misma técnica en tu laboratorio local con Docker y compará el resultado con el de la plataforma.</li>
+<li>Escribí un mini reporte de una página: qué sala resolviste, qué herramientas usaste, qué aprendiste y qué vas a repetir la próxima semana.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya practicaste en una plataforma autorizada, conectaste ese aprendizaje con tu laboratorio y documentaste el proceso como se hace en el trabajo.</p>
+<p class="lesson-end">Siguiente lección: Ética, legalidad y autorización.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

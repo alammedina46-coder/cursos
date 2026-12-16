@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 7 · Reporte GRC y portafolio - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 7 · Reporte GRC y portafolio</h1>
+<p class="lead">El proyecto final une todo el curso: vas a cerrar un reporte de GRC (matriz de riesgo, mapa de controles y recomendaciones) para el "laboratorio empresa" que venís construyendo, y vas a pulir el portafolio completo que vas a presentar en entrevistas. Es el proyecto que convierte seis proyectos técnicos en una historia profesional coherente.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener el reporte de GRC de tu laboratorio (riesgos, controles y cumplimiento frente a ISO 27001 / NIST) y un portafolio terminado: repositorios documentados, perfil de GitHub presentable y un resumen ejecutivo que cuenta quién sos como profesional de ciberseguridad.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Consolidar los hallazgos de los proyectos 1 a 6 en un registro de riesgos.</li>
+<li>Armar una matriz de riesgo y un plan de tratamiento para el laboratorio.</li>
+<li>Mapear controles aplicados frente a ISO 27001 y NIST CSF.</li>
+<li>Escribir el reporte de GRC con recomendaciones priorizadas.</li>
+<li>Publicar y ordenar el portafolio completo para entrevistas.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>Este proyecto es documental: no se tocan máquinas ni herramientas nuevas. Vas a trabajar sobre el material que ya generaste (escaneos, informes, evidencias) y convertirlo en un reporte ejecutivo. El "alcance" del reporte es tu laboratorio, pero tratado como si fuera el activo de una organización pequeña: esa es la mirada de GRC.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El reporte de GRC se escribe para dos lectores a la vez: la dirección (que quiere saber cuánto riesgo hay y qué hacer) y el equipo técnico (que quiere saber qué control implementar). Escribí primero el resumen ejecutivo y después el detalle técnico: si el resumen no se entiende, el reporte falla.
+</div>
+
+<h2>Etapa 1 · Consolidar hallazgos en el registro de riesgos</h2>
+<p>Repasá los proyectos 1 a 6 y convertí los hallazgos técnicos en riesgos. Cada fila del registro tiene activo, amenaza, vulnerabilidad, probabilidad, impacto y nivel. Este es el puente entre el trabajo técnico y el lenguaje de GRC de la lección 09-01:</p>
+<pre><code># grc/registro-riesgos.md
+# Registro de riesgos del laboratorio (alcance: entorno de práctica)
+
+| # | Activo            | Amenaza               | Vulnerabilidad                | Prob. | Impacto | Nivel  |
+|---|-------------------|-----------------------|-------------------------------|-------|---------|--------|
+| 1 | Servidor objetivo | Acceso no autorizado  | Cuenta con contraseña débil   | Alta  | Alto    | Crítico|
+| 2 | Tráfico de red    | Interceptación        | Servicios sin cifrar (HTTP, FTP)| Media| Medio  | Alto   |
+| 3 | Servidor objetivo | Explotación remota    | Servicios con versiones viejas| Media | Alto    | Alto   |
+| 4 | Host de análisis  | Malware               | Falta de aislamiento de red   | Baja  | Medio   | Medio  |
+| 5 | Datos de práctica | Fuga de información   | Sin política de datos propios | Baja  | Bajo    | Bajo   |</code></pre>
+<p>Nota que cada riesgo tiene un origen claro en los proyectos previos: el riesgo 1 nace del Proyecto 6, el 2 del Proyecto 2 y el 3 del Proyecto 1. Esa trazabilidad es la que hace creíble el reporte.</p>
+
+<h2>Etapa 2 · Matriz de riesgo y tratamiento</h2>
+<p>Ubicá cada riesgo en la matriz de probabilidad x impacto y asigná la estrategia de tratamiento (reducir, transferir, aceptar, evitar). Este cuadro es el que se presenta en una reunión:</p>
+<pre><code># Matriz de riesgo del laboratorio
+| Probabilidad \\ Impacto | Bajo    | Medio   | Alto      | Crítico |
+|-------------------------|---------|---------|-----------|---------|
+| Alta                    |         |         | R1 (reducir) |      |
+| Media                   |         | R2 (reducir) | R3 (reducir) |      |
+| Baja                    | R5 (aceptar) | R4 (reducir) |     |      |
+
+Plan de tratamiento priorizado:
+1. R1: aplicar política de contraseñas + MFA en el servidor (reducir).
+2. R3: parchear servicios o eliminar los que no se usan (reducir).
+3. R2: cifrar tráfico con TLS en los servicios web (reducir).
+4. R4: reforzar el aislamiento del sandbox con red host-only (reducir).
+5. R5: aceptar y revisar en 12 meses (aceptar).</code></pre>
+
+<h3>Buenas prácticas del registro</h3>
+<p>Cada fila del registro de riesgos responde cinco preguntas y no puede quedar ninguna en blanco: qué activo se protege, quién lo amenaza, qué debilidad lo expone, qué tan probable es y cuánto dolería. Si una fila no tiene nivel de riesgo asignado, todavía no es un riesgo gestionado: es un pendiente. Revisá que el nivel de cada fila coincida con la matriz y que cada riesgo tenga su estrategia de tratamiento.</p>
+
+<h2>Etapa 3 · Mapa de controles frente a ISO 27001 y NIST</h2>
+<p>Ahora mapeá qué controles ya aplicaste en los proyectos previos contra dos marcos de la lección 09-02. Este mapa es el formato que usan los equipos de cumplimiento para mostrar el estado frente a una certificación:</p>
+<table>
+<thead>
+<tr><th>Control aplicado (proyecto)</th><th>ISO 27001 (Anexo A)</th><th>NIST CSF</th><th>Estado</th></tr>
+</thead>
+<tbody>
+<tr><td>Firewall denegatorio y segmentación (P3)</td><td>A.8.20 Seguridad de redes</td><td>Protect</td><td>Implementado</td></tr>
+<tr><td>Hardening de SSH: claves y sin root (P3)</td><td>A.8.5 Control de acceso</td><td>Protect</td><td>Implementado</td></tr>
+<tr><td>Monitoreo y SIEM (P5)</td><td>A.8.15 Registro de eventos</td><td>Detect</td><td>Implementado</td></tr>
+<tr><td>Plan y simulacro de respuesta (P6)</td><td>A.5.24 Planes de respuesta</td><td>Respond / Recover</td><td>Implementado</td></tr>
+<tr><td>Políticas documentadas (P7)</td><td>A.5.1 Políticas de seguridad</td><td>Govern</td><td>En elaboración</td></tr>
+<tr><td>Conciencia y capacitación (P7)</td><td>A.6.3 Concienciación</td><td>Govern</td><td>Pendiente</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No confundas "implementado" con "certificado". Implementar un control es haberlo puesto en marcha; certificarse es que un organismo externo lo verificó. En tu reporte, marcá el estado real: un control implementado pero nunca auditado se reporta como implementado, no como certificado. Esa honestidad es exactamente lo que un reclutador de GRC quiere ver.
+</div>
+
+<h2>Etapa 4 · Reporte ejecutivo de GRC</h2>
+<p>El entregable central es el reporte. Estructura pensada para que la dirección entienda sin abrir los proyectos técnicos:</p>
+<pre><code># Reporte de GRC del laboratorio de práctica
+Fecha: (fecha) · Responsable: (vos) · Alcance: entorno de práctica
+
+## Resumen ejecutivo
+El laboratorio presenta 5 riesgos identificados: 1 crítico, 2 altos,
+1 medio y 1 bajo. Los críticos se originan en credenciales débiles y
+servicios sin parches. Se recomienda priorizar el plan de tratamiento
+del registro de riesgos y cerrar el mapa de controles pendiente.
+
+## Estado de riesgo
+| Nivel    | Cantidad | Acción requerida        |
+|----------|----------|-------------------------|
+| Crítico  | 1        | Tratar en menos de 30 días |
+| Alto     | 2        | Tratar en 90 días         |
+| Medio    | 1        | Planificar               |
+| Bajo     | 1        | Aceptar y revisar        |
+
+## Controles implementados frente a marcos
+- ISO 27001: 4 controles del Anexo A implementados, 2 pendientes.
+- NIST CSF: funciones Protect, Detect y Respond cubiertas.
+
+## Recomendaciones
+1. Aplicar MFA y política de contraseñas (cierra el riesgo crítico).
+2. Parchear o retirar servicios con versiones viejas.
+3. Cifrar tráfico web y de red con TLS.
+4. Documentar políticas y programa de awareness como pendiente.
+
+## Conclusión
+El laboratorio es un entorno de práctica con controles defensivos
+funcionales. Los hallazgos se tratan con el plan priorizado y el
+portafolio queda listo para demostrar estas habilidades en entrevistas.</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Nunca inventes resultados en el reporte de GRC: no subas niveles de riesgo, no inventes controles "implementados" que no aplicaste y no copies datos de otra organización. El reporte describe tu laboratorio real; si un entrevistador hace una pregunta técnica sobre algo que está escrito, tenés que poder sostenerlo con la evidencia del proyecto. Un GRC que inventa números no es un GRC.
+</div>
+
+<h2>Etapa 5 · Publicar el portafolio</h2>
+<p>El último paso es dejar el portafolio presentable. Cada proyecto de los seis anteriores ya tiene su repositorio y su README. Ahora: revisá que todos tengan un buen README, que no haya credenciales ni datos reales, y agregá un <code>README.md</code> general que ordene todo y cuente tu historia.</p>
+<pre><code># Perfil / README general del portafolio
+
+## Quién soy
+Analista de ciberseguridad en formación: blue team, SOC y GRC.
+Entornos propios y práctica autorizada, siempre documentada.
+
+## Proyectos
+1. Laboratorio y postura de red -> enlace al repositorio
+2. Análisis de tráfico con Wireshark -> enlace
+3. Hardening de un servidor Linux -> enlace
+4. Análisis de malware en sandbox -> enlace
+5. Caza de amenazas con SIEM -> enlace
+6. Simulación de respuesta a incidentes -> enlace
+7. Reporte GRC y portafolio -> este documento
+
+## Herramientas
+Wireshark, Nmap, Linux (ufw/SSH), REMnux, ELK/Wazuh, NIST SP 800-61.
+
+## Contacto
+(perfil de LinkedIn o correo, sin datos sensibles)</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Antes de publicar, pasá una revisión de datos: busca en tus repositorios contraseñas, IPs reales que no sean del laboratorio y capturas con datos personales. Un portafolio sin credenciales ni datos reales es la señal más clara de profesionalismo en ciberseguridad. Si algo aparece, se borra y se regenera la captura.
+</div>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>Repositorio <code>reporte-grc</code> con registro de riesgos, matriz y reporte.</li>
+<li>El reporte ejecutivo <code>grc/reporte-grc.md</code>.</li>
+<li>El mapa de controles frente a ISO 27001 y NIST.</li>
+<li>Los seis repositorios anteriores ordenados y documentados.</li>
+<li>El README general del portafolio en tu perfil de GitHub.</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>Este proyecto es tu resumen de treinta segundos: "monté un laboratorio aislado, endurecí un servidor, analicé tráfico y malware, monté un SIEM, simuleé una respuesta a incidentes y cerré todo con un reporte de GRC que mapea los controles contra ISO 27001 y NIST". Si además decís "los riesgos críticos eran credenciales débiles y servicios sin parches", demostrás que entendés el ciclo completo: técnico y de gestión. Ese recorrido de los siete proyectos es tu historia profesional.</p>
+
+<h3>Criterios de aceptación</h3>
+<p>El portafolio cierra cuando el reporte y la publicación cumplen con los criterios de un trabajo presentable:</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Evidencia requerida</th></tr>
+</thead>
+<tbody>
+<tr><td>Registro de riesgos</td><td>Cinco riesgos con nivel y estrategia asignados</td></tr>
+<tr><td>Marcos citados</td><td>ISO 27001 y NIST referenciados en el mapa de controles</td></tr>
+<tr><td>Reporte ejecutivo</td><td>Resumen, estado de riesgo y recomendaciones priorizadas</td></tr>
+<tr><td>Sin datos sensibles</td><td>Búsqueda sin credenciales ni datos reales en el repositorio</td></tr>
+</tbody>
+</table>
+
+<h2>Verificación</h2>
+<pre><code># Verificar el portafolio
+ls grc/                                  # registro, matriz y reporte
+grep -c "^|" grc/registro-riesgos.md     # registros de riesgo presentes
+grep -c "ISO 27001" grc/reporte-grc.md   # referencia al marco presente
+grep -c "NIST" grc/reporte-grc.md        # referencia a NIST presente
+
+# Revisión de datos sensibles (no debe haber coincidencias)
+grep -rniE "contraseña|password|usuario:admin" grc/ 2>/dev/null | head
+
+# Cada proyecto anterior tiene README
+for d in ../p1-* ../p2-* ../p3-* ../p4-* ../p5-* ../p6-*; do
+  test -f "$d/README.md" && echo "OK $d" || echo "FALTA $d"
+done</code></pre>
+<ul>
+<li>El registro de riesgos tiene los cinco riesgos con nivel asignado.</li>
+<li>La matriz y el mapa de controles citan ISO 27001 y NIST.</li>
+<li>El reporte tiene resumen ejecutivo y recomendaciones priorizadas.</li>
+<li>Los siete repositorios están documentados y sin datos reales.</li>
+</ul>
+
+<p class="lesson-end">Proyecto 7 completado. ¡Tu portafolio de ciberseguridad está listo!</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

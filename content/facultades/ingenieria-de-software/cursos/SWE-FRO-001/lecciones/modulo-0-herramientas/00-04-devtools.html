@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El navegador y sus DevTools - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>El navegador y sus DevTools</h1>
+<p class="lead">Las DevTools (herramientas de desarrollo) del navegador son el instrumento de trabajo número uno del frontend developer. Aquí inspeccionas el HTML, pruebas CSS en vivo, ves las peticiones de red, revisas rendimiento y encuentras errores. Este módulo se aprende tocando: abre Chrome, presiona F12 y experimenta con cada panel.</p>
+
+<blockquote>
+Las DevTools son el "modo ver" del navegador: te muestran exactamente cómo interpretó tu HTML, tu CSS y tu JavaScript, y te dejan experimentar sin miedo antes de tocar el código.
+</blockquote>
+
+<h2>Cómo abrir las DevTools</h2>
+<pre><code>F12  o  Ctrl + Shift + I    # abrir y cerrar
+Ctrl + Shift + C            # inspeccionar un elemento directamente
+Ctrl + Shift + J            # ir directo a la consola</code></pre>
+<p>Con <code>Ctrl + Shift + C</code> activás el modo inspección: el cursor se vuelve un selector y, al hacer clic sobre cualquier parte de la página, se abre el panel Elements con ese elemento resaltado. Es el acceso directo que más vas a usar.</p>
+
+<h3>Los paneles que importan</h3>
+<p>Chrome tiene varios paneles, pero el frontend vive en cuatro: <strong>Elements</strong> (HTML y CSS), <strong>Console</strong> (errores y código en vivo), <strong>Network</strong> (peticiones al servidor) y <strong>Performance</strong> (velocidad). Los demás (Sources, Application, Memory) se usan en casos puntuales. Empezá por dominar estos cuatro.</p>
+
+<table>
+<thead>
+<tr><th>Panel</th><th>Qué muestra</th><th>Cuándo lo usás</th></tr>
+</thead>
+<tbody>
+<tr><td>Elements</td><td>HTML interpretado y CSS aplicado</td><td>Para arreglar estilos y estructura</td></tr>
+<tr><td>Console</td><td>Errores, logs y JS en vivo</td><td>Para depurar lógica y errores</td></tr>
+<tr><td>Network</td><td>Todas las peticiones de red</td><td>Para revisar APIs y archivos</td></tr>
+<tr><td>Performance</td><td>Tiempo de cada tarea</td><td>Para páginas lentas</td></tr>
+</tbody>
+</table>
+
+<h2>El panel Elements (HTML y CSS)</h2>
+<p>Este es el panel más usado. Muestra el HTML como el navegador lo interpreta y el CSS aplicado a cada elemento.</p>
+<ul>
+<li><strong>Inspeccionar</strong>: con el cursor (Ctrl+Shift+C) haces clic en un elemento de la página y lo ves en el panel.</li>
+<li><strong>Editar HTML en vivo</strong>: doble clic sobre una etiqueta y escribes. Los cambios se ven al instante.</li>
+<li><strong>Estilos en vivo</strong>: en la pestaña "Styles" modificas o agregas CSS y se aplica sin recargar. Ideal para probar colores y tamaños antes de tocar el código.</li>
+<li><strong>Computado</strong>: muestra el CSS final calculado (margenes, tamaño, posición).</li>
+</ul>
+
+<h3>El truco del "Computado"</h3>
+<p>Cuando un elemento no queda donde querés, la culpa suele ser de un margin, un padding o un <code>position</code> que viene de un padre. La pestaña "Computed" te da el valor final que el navegador calculó después de resolver toda la cascada. Si un estilo "no funciona", revisá Computed: ahí ves si otra regla lo está pisando y desde qué selector.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Usa DevTools para <strong>diagnosticar</strong>, no para corregir: los cambios en vivo no se guardan en tu código. Una vez que encuentras el estilo correcto, pásalo a tu CSS.
+</div>
+
+<h2>El panel Console</h2>
+<p>Aquí aparecen los <code>console.log</code> y los errores de JavaScript. También puedes escribir código en él:</p>
+<pre><code>console.log("hola")
+document.querySelector("h1").innerText   // lee el título de la página
+fetch("/api").then(r =&gt; r.json()).then(console.log)</code></pre>
+<p>La consola es una <strong>REPL</strong>: un lugar donde escribís JavaScript y se ejecuta al instante, sin guardar nada. Es perfecta para probar expresiones, leer propiedades del DOM o hacer una petición rápida antes de escribir el código en tu proyecto.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un error rojo en la consola casi siempre dice el archivo y la línea exacta (ej. <code>App.jsx:12</code>). Haz clic en él para ir al código. No ignores los errores: casi todos significan algo roto.
+</div>
+
+<h3>Los tipos de mensaje</h3>
+<p>La consola distingue por color: los <strong>errores</strong> (rojo) indican algo que rompió la ejecución, las <strong>advertencias</strong> (amarillo) son problemas que no rompen pero conviene revisar, y los <strong>logs</strong> (neutros) son los <code>console.log</code> que dejaste para seguir el flujo. Si una advertencia aparece al cargar una página, casi siempre es de una librería que se queja de algo que hacés mal.</p>
+
+<h2>El panel Network (red)</h2>
+<p>Registra todas las peticiones que hace la página: archivos, imágenes, datos de una API, etc. Te permite:</p>
+<ul>
+<li>Ver <strong>cada petición</strong>, su estado (200, 404, 500) y cuánto tardó.</li>
+<li>Ver la <strong>respuesta de una API</strong>: clic en la petición → pestaña "Response" o "Preview".</li>
+<li>Revisar las <strong>cabeceras</strong> (Headers): qué se envió y qué devolvió el servidor.</li>
+<li>Detectar problemas de <strong>CORS</strong>: si la petición falla por CORS lo verás aquí con un error de red.</li>
+</ul>
+<p>Activa "Preserve log" y "Disable cache" para depurar mejor. Es imprescindible cuando tu frontend consume APIs (módulo 5).</p>
+
+<h3>La diferencia entre 200, 404 y 500</h3>
+<p>El código de estado te dice cómo terminó la petición. <strong>200</strong> significa que todo salió bien. <strong>404</strong> significa que la URL no existe (o el backend no encontró lo que pediste). <strong>500</strong> significa que el servidor se cayó procesando tu pedido. Ver un 404 en una API no es "romper la página": es que pediste una ruta que no existe. Network te da esa respuesta sin que tengas que adivinar.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: depurar a ciegas. Un frontend pide datos a una API y la página queda vacía, y en vez de mirar Network, se cambia el HTML o se agregan <code>console.log</code> al azar. La corrección: abrí Network, buscá la petición que falla, mirá el código de estado y la pestaña Response. Ahí ves si el problema es del frontend (mala URL, CORS) o del backend (500), y sabés exactamente a quién le toca arreglarlo.
+</div>
+
+<h2>El panel Performance</h2>
+<p>Graba la ejecución de la página y muestra cuánto tiempo tarda cada tarea. Úsalo cuando una página "se siente lenta" para encontrar el cuello de botella (un script enorme, renderizados repetidos, etc.).</p>
+
+<h3>Cómo leer un registro de Performance</h3>
+<p>Cuando grabás, el panel dibuja una línea de tiempo con cada tarea. Las barras largas son las sospechosas: un script que tarda mucho, una imagen gigante o un <code>fetch</code> que bloquea. No necesitás entender cada detalle; buscá la barra más larga y esa es la pista del problema. Lo veremos a fondo en el Módulo 7.</p>
+
+<h2>Modo responsive y Lighthouse</h2>
+<ul>
+<li><strong>Toggle device toolbar</strong> (ícono de celular): simula celulares y tablets. Ahí verificas tu diseño responsive (Módulo 1).</li>
+<li><strong>Lighthouse</strong> (pestaña aparte o "Run audits"): genera un reporte de rendimiento, accesibilidad, SEO y buenas prácticas con puntaje. Lo usamos en el Módulo 7.</li>
+</ul>
+
+<h2>Ejemplo completo: depurar un botón que no responde</h2>
+<p>Armemos el flujo de depuración de punta a punta sobre un caso real: un botón que al hacer clic no hace nada.</p>
+<ol>
+<li>Abrite las DevTools con <code>Ctrl + Shift + I</code> y andá a la consola. Si hay un error rojo, ahí está la primera pista.</li>
+<li>Con <code>Ctrl + Shift + C</code> hacé clic sobre el botón para verlo en Elements: ¿está el evento enlazado? ¿el botón está dentro de un <code>&lt;form&gt;</code> que recarga la página?</li>
+<li>En Network, recargá y verificá si la página hace una petición al hacer clic (y con qué estado termina).</li>
+<li>En la consola, probá manualmente: <code>document.querySelector("button").click()</code>. Si así funciona, el problema es del manejador del evento, no del botón.</li>
+</ol>
+<p>Ese orden (consola → elementos → red) es el mismo que usa un developer profesional para no perder horas mirando el lugar equivocado.</p>
+
+<h2>Flujo de depuración recomendado</h2>
+<ol>
+<li>Inspecciona el elemento con problemas en <strong>Elements</strong>.</li>
+<li>Prueba CSS en vivo hasta que se vea bien.</li>
+<li>Si el problema es de datos, revisa <strong>Network</strong> y luego <strong>Console</strong>.</li>
+<li>Pasa la corrección a tu código y guarda.</li>
+</ol>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, las DevTools no son solo para depurar tu propio código: son la primera herramienta al investigar un bug reportado. La práctica estándar es reproducir el problema en la consola, identificar si el error es del frontend o del backend mirando Network, y pasarle al otro equipo la evidencia (código de estado, mensaje de error, captura de la petición).</p>
+<ul>
+<li><strong>Cuando llega un bug</strong>: abrís DevTools, reproducís, y documentás el error exacto antes de tocar código.</li>
+<li><strong>Cuando una API falla</strong>: Network te dice si el problema es tuyo (mala URL, CORS) o del backend (500), y eso define a quién se le asigna la tarea.</li>
+<li><strong>Cuando revisás código ajeno</strong>: la consola y Network te muestran qué pasa en runtime, cosas que el código por sí solo no cuenta.</li>
+</ul>
+<p>Dominar DevTools es de las habilidades que más pesan en una entrevista técnica: es la prueba de que no adivinás, investigás.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Abre cualquier página web y usa <code>Ctrl+Shift+C</code> para inspeccionar un botón.</li>
+<li>En "Styles", cambia el color de fondo del botón en vivo.</li>
+<li>Ve a la consola y escribe <code>console.log(document.querySelector("h1").innerText)</code>.</li>
+<li>En Network, recarga la página y encuentra una petición de tipo <code>xhr/fetch</code> (si la hay).</li>
+<li>Cambia al modo dispositivo y revisa cómo se ve la página en un celular.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés moverte por los cuatro paneles que usas todos los días.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

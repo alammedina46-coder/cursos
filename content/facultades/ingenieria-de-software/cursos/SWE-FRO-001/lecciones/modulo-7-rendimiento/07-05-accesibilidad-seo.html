@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accesibilidad avanzada (WCAG) y SEO - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 7 · Rendimiento y calidad</span>
+</header>
+<main class="lesson-content">
+<h1>Accesibilidad avanzada (WCAG) y SEO</h1>
+<p class="lead">Una buena página se usa con teclado, se lee con lectores de pantalla y la entienden los buscadores. En esta lección vas a dominar los principios WCAG y los fundamentos de SEO que un frontend profesional aplica todos los días.</p>
+
+<blockquote>La accesibilidad no es un extra para una minoría: es la medida de la calidad de un producto. Un lector de pantalla, un buscador y un usuario con teclado comparten algo: solo pueden entender lo que está estructurado con semántica clara.</blockquote>
+
+<h2>Los cuatro principios WCAG</h2>
+<p>Las Pautas de Accesibilidad al Contenido Web (WCAG) se organizan en cuatro principios. Una interfaz debe cumplirlos para considerarse accesible.</p>
+<h3>Los principios en detalle</h3>
+<ul>
+<li><strong>Perceptible:</strong> la información debe poder percibirse, por ejemplo que las imágenes tengan texto alternativo.</li>
+<li><strong>Operable:</strong> la interfaz debe poder usarse, por ejemplo con teclado y sin límites de tiempo injustos.</li>
+<li><strong>Comprensible:</strong> la información y la operación deben ser claras y predecibles.</li>
+<li><strong>Robusto:</strong> el contenido debe ser interpretable por distintos navegadores y tecnologías de asistencia.</li>
+</ul>
+<h3>Los niveles de conformidad</h3>
+<p>WCAG define tres niveles: <strong>A</strong> (lo mínimo), <strong>AA</strong> (el estándar que exige la mayoría de los contratos y leyes) y <strong>AAA</strong> (el más exigente, para productos muy especializados). Cuando un cliente pide "accesibilidad", casi siempre se refiere a nivel AA.</p>
+
+<h2>Navegación con teclado</h2>
+<p>Toda funcionalidad que funciona con clic debe funcionar con teclado: Tab para avanzar, Shift+Tab para retroceder y Enter o Espacio para activar.</p>
+<h3>Las tres reglas de oro</h3>
+<ul>
+<li>Usa elementos reales: botones para acciones y enlaces para navegación.</li>
+<li>No elimines el outline. Si lo estilizas, que siga siendo visible.</li>
+<li>Asegúrate de que el foco recorra en un orden lógico.</li>
+</ul>
+<pre><code>a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}</code></pre>
+<h3>Focus-visible y el outline</h3>
+<p>El outline es la única señal visual de dónde está el teclado. Esconderlo con <code>outline: none</code> deja al usuario sin mapa. La propiedad <code>:focus-visible</code> te permite mostrarlo solo cuando se navega con teclado y ocultarlo tras un clic de mouse, que es lo que esperan los diseños modernos.</p>
+
+<h2>aria-*, alt y roles</h2>
+<p>aria-* aporta información a tecnologías de asistencia cuando el HTML no alcanza. Se usa para lo que el HTML nativo no expresa.</p>
+<pre><code>&lt;button class="btn-cerrar" aria-label="Cerrar"&gt;X&lt;/button&gt;
+
+&lt;div role="alert" aria-live="polite"&gt;Tu carrito tiene 3 productos&lt;/div&gt;</code></pre>
+<h3>El HTML nativo primero</h3>
+<p>Antes de agregar aria, pregúntate si el elemento correcto ya lo dice todo: un <code>button</code> real, una etiqueta <code>&lt;label&gt;</code> asociada o un <code>&lt;nav&gt;</code> semántico. aria solo debe añadir lo que el HTML no puede expresar. El alt de una imagen debe describir su contenido o función. Si la imagen es decorativa, alt="" le indica al lector de pantalla que la ignore.</p>
+<pre><code>&lt;img src="grafico-ventas.png" alt="Gráfico de ventas de marzo, con un aumento del 15 por ciento"&gt;
+&lt;img src="textura-decorativa.png" alt=""&gt;</code></pre>
+
+<h2>Contraste de color</h2>
+<p>El nivel AA exige una relación de contraste de al menos 4.5 a 1 para texto normal y 3 a 1 para texto grande. Herramientas como axe DevTools y el verificador de contraste de Chrome te indican si un color cumple.</p>
+<h3>Ratios exigidos por WCAG</h3>
+<table>
+<thead><tr><th>Elemento</th><th>Ratio mínimo (AA)</th><th>Ejemplo típico</th></tr></thead>
+<tbody>
+<tr><td>Texto normal</td><td>4.5 : 1</td><td>Párrafos, etiquetas, botones</td></tr>
+<tr><td>Texto grande (24px+ o 18px negrita)</td><td>3 : 1</td><td>Títulos, encabezados</td></tr>
+<tr><td>Componentes UI e iconos</td><td>3 : 1</td><td>Iconos, bordes, estados de foco</td></tr>
+</tbody>
+</table>
+<h3>Errores de contraste frecuentes</h3>
+<ul>
+<li>No uses el color como única señal: un error debe mostrar también un mensaje o un ícono.</li>
+<li>Verifica contraste sobre el color de fondo real, no sobre blanco por defecto.</li>
+<li>El texto sobre imágenes y degradados es el caso más fácil de romper.</li>
+</ul>
+
+<h2>Fundamentos de SEO</h2>
+<p>El SEO técnico es responsabilidad del frontend. Tres pilares: HTML semántico, metadatos y una estructura que los buscadores puedan leer.</p>
+<h3>Los pilares del SEO técnico</h3>
+<ul>
+<li><strong>HTML semántico:</strong> usa header, nav, main, section, article, aside y footer. Un solo h1 por página y los títulos en jerarquía.</li>
+<li><strong>Metatags:</strong> title descriptivo y una meta description clara por página.</li>
+<li><strong>Open Graph:</strong> controla cómo se ve tu enlace cuando se comparte en redes.</li>
+<li><strong>Sitemap y robots:</strong> un sitemap.xml y robots.txt ayudan a los buscadores a rastrear.</li>
+</ul>
+<pre><code>&lt;meta name="description" content="Tienda de zapatillas para correr con envío gratis"&gt;
+
+&lt;meta property="og:title" content="RunStore - Zapatillas para correr"&gt;
+&lt;meta property="og:description" content="Compra zapatillas de running con envío gratis"&gt;
+&lt;meta property="og:type" content="website"&gt;</code></pre>
+<h3>Semántica y accesibilidad se encuentran</h3>
+<p>El h1 único, los encabezados en orden y los landmarks no son solo para SEO: el lector de pantalla navega por la misma estructura. Optimizar para el buscador y para la tecnología de asistencia es, en gran parte, el mismo trabajo.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Instala la extensión axe DevTools y ejecútala en cada página. Detecta problemas de contraste, de aria y de jerarquía de encabezados que los humanos no vemos a simple vista.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> No agregues aria-label a todo. El HTML nativo (button, input, label, nav) ya transmite mucha información. Los atributos aria mal usados confunden a los lectores de pantalla.</div>
+
+<h2>Ejemplo completo: hacer accesible un modal</h2>
+<p>Un modal es la pieza que más suele fallar en accesibilidad. El antes y el después del mismo componente.</p>
+<h3>Paso 1: el modal inaccesible</h3>
+<pre><code>&lt;div className="modal"&gt;
+  &lt;h2&gt;Eliminar producto&lt;/h2&gt;
+  &lt;p&gt;Esta acción no se puede deshacer.&lt;/p&gt;
+  &lt;button onClick={cerrar}&gt;X&lt;/button&gt;
+  &lt;button onClick={eliminar}&gt;Eliminar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<h3>Paso 2: el modal accesible</h3>
+<pre><code>&lt;div
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="titulo-modal"
+  aria-describedby="descripcion-modal"&gt;
+  &lt;h2 id="titulo-modal"&gt;Eliminar producto&lt;/h2&gt;
+  &lt;p id="descripcion-modal"&gt;Esta acción no se puede deshacer.&lt;/p&gt;
+  &lt;button onClick={cerrar} aria-label="Cerrar el modal"&gt;X&lt;/button&gt;
+  &lt;button onClick={eliminar}&gt;Eliminar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<h3>Paso 3: el foco</h3>
+<p>Falta lo que ninguna etiqueta resuelve sola: al abrir, el foco debe entrar al modal; al cerrar, debe volver al botón que lo abrió. Eso se programa con una referencia y el método <code>focus()</code>. El foco atrapado dentro del modal y la tecla Escape para cerrar completan la pieza.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo profesional la accesibilidad se prueba como parte del flujo: axe corre en cada página dentro del CI, se revisa la navegación por teclado en la revisión del PR y se automatizan tests de roles accesibles con Testing Library o Playwright (getByRole, getByLabelText). En clientes con obligación legal, el producto pasa además una auditoría externa de nivel AA. El SEO se monitorea con Search Console y se revisan los datos estructurados antes de cada release.</p>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error más común es tratar la accesibilidad como una capa de etiquetas sueltas: "le pongo alt a las imágenes y un aria-label y listo". Pero el daño mayor lo hace lo que no se ve: un div que debería ser un button, un modal sin foco atrapado, un formulario sin label asociado. La accesibilidad es estructura y comportamiento, no decoración. Si el elemento correcto ya expresa el significado, no agregues aria encima: duplica información y confunde.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Ejecuta axe DevTools en una página de tu proyecto y anota los hallazgos.</li>
+<li>Corrige el contraste de todos los textos que fallen el nivel AA.</li>
+<li>Revisa que puedas recorrer tu app completa con teclado.</li>
+<li>Agrega alt descriptivos a todas las imágenes.</li>
+<li>Revisa que haya un solo h1 y que los títulos sigan jerarquía.</li>
+</ol>
+<p class="lesson-end">Accesibilidad y SEO no son extras: son parte de la calidad de un producto real.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

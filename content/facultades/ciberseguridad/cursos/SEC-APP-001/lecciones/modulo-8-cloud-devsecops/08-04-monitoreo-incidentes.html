@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoreo, logging y respuesta a incidentes - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>Monitoreo, logging y respuesta a incidentes</h1>
+<p class="lead">Ninguna defensa es perfecta: en algún momento algo va a fallar, y en ese momento lo único que separa un susto de una catástrofe es si tus logs registraron el ataque, si tu monitoreo lo detectó y si tenés un plan para responder. Esta lección te enseña las tres piernas de la postura defensiva: logs estructurados que no mienten, detección de anomalías que avisa a tiempo y un playbook de respuesta con pasos claros desde la detección hasta las lecciones aprendidas.</p>
+
+<blockquote>
+Un incidente de seguridad no empieza cuando el atacante entra: empieza cuando vos te enterás. Todo el trabajo de monitoreo y logging tiene un único objetivo: achicar el tiempo entre que algo pasa y que alguien lo sabe, para que la respuesta sea una decisión y no un pánico.
+</blockquote>
+
+<h2>Logs estructurados: la materia prima de la detección</h2>
+<p>Un log mal hecho es una línea de texto imposible de consultar; un <strong>log estructurado</strong> es un documento JSON con campos definidos: timestamp, nivel, servicio, usuario, IP, resultado. La diferencia es operativa: los logs estructurados se filtran, se agregan y se alertan automáticamente, mientras que el texto libre solo se lee a mano cuando ya es tarde. Si tus logs no tienen campos, no podés escribir la consulta que detecta el ataque.</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Log de texto plano</th><th>Log estructurado (JSON)</th></tr>
+</thead>
+<tbody>
+<tr><td>Formato</td><td>Línea con texto libre</td><td>Documento con campos</td></tr>
+<tr><td>Consulta</td><td>Grep con suerte</td><td>Filtro por campo exacto</td></tr>
+<tr><td>Agregación</td><td>Imposible de agrupar</td><td>Se agrupa por usuario, IP, servicio</td></tr>
+<tr><td>Alertas</td><td>Regex frágiles</td><td>Reglas por valor de campo</td></tr>
+</tbody>
+</table>
+<p>Los campos mínimos de un log de seguridad son: la fecha con zona horaria en UTC, el evento (login, error, cambio de permiso), el actor (usuario o servicio), el origen (IP), el resultado (éxito o falla) y un identificador de correlación que permita seguir la cadena de un request por todos los servicios. Sin el identificador de correlación, cada servicio cuenta una historia aislada y el recorrido completo del atacante queda invisible.</p>
+
+<h3>Qué se loguea y qué no</h3>
+<p>Se loguean los eventos relevantes a la seguridad: autenticaciones y sus fallas, cambios de permisos y de configuración, accesos a datos sensibles, errores de aplicación y acciones administrativas. No se loguean datos sensibles en claro: ni contraseñas, ni tokens, ni números de tarjeta, ni datos personales de más. El log estructurado debe permitir detectar un ataque sin convertirse él mismo en una fuga de datos.</p>
+
+<h3>La falla de login como señal</h3>
+<p>El patrón más rentable de la detección es la cantidad de fallas de login: cien intentos fallidos desde una misma IP en cinco minutos no son un usuario distraído, son un ataque de fuerza bruta o una campaña de credenciales. Esa métrica, agregada y vigilada, es la base de las reglas de alerta más comunes de cualquier SIEM.</p>
+
+<h2>SIEM y SOAR: dónde viven las alertas</h2>
+<p>Cuando los logs de muchas fuentes (servidores web, base de datos, firewall, servicios de nube) se juntan en un solo lugar, se habla de un <strong>SIEM</strong> (Security Information and Event Management): concentra, normaliza y correlaciona los eventos, y dispara alertas según reglas. El <strong>SOAR</strong> (Security Orchestration, Automation and Response) va un paso más allá: automatiza las respuestas repetitivas, como aislar una IP o revocar una sesión. Son herramientas distintas: el SIEM detecta, el SOAR actúa.</p>
+<table>
+<thead>
+<tr><th>Función</th><th>SIEM</th><th>SOAR</th></tr>
+</thead>
+<tbody>
+<tr><td>Rol</td><td>Detectar y correlacionar</td><td>Orquestar y responder</td></tr>
+<tr><td>Entrada</td><td>Logs de muchas fuentes</td><td>Alertas del SIEM</td></tr>
+<tr><td>Salida</td><td>Alerta y ticket</td><td>Acción automática o guiada</td></tr>
+<tr><td>Ejemplos</td><td>Wazuh, Splunk, Elastic Security</td><td>Shuffle, TheHive, Demisto</td></tr>
+</tbody>
+</table>
+<p>No hace falta una suite corporativa para aprender: <strong>Wazuh</strong> y <strong>Elastic Security</strong> corren en tu máquina con Docker, y con ellas podés recibir logs de un laboratorio local y escribir reglas de detección reales. La lógica de las reglas es siempre la misma: "si este conjunto de eventos ocurre en esta ventana de tiempo, alertá con esta severidad".</p>
+
+<h3>Detección de anomalías</h3>
+<p>Además de reglas explícitas (un patrón conocido), existe la detección por desviación de lo normal: el tráfico de una cuenta se comporta distinto, un servicio lee datos a las 3 de la mañana, el volumen de requests se multiplica de golpe. Las plataformas modernas usan modelos que aprenden la línea base y marcan lo que se sale de ella. La advertencia es la misma que en el resto del curso: la anomalía es una pista, no una prueba; cada alerta requiere verificación antes de actuar.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del blue team es el "logging sin lectura": loguear todo, saturar el SIEM de eventos y no tener a nadie mirando las alertas, de modo que el incidente real se pierde entre decenas de miles de eventos rutinarios. La corrección: los logs se revisan con reglas de alerta que ya tienen prioridad, se establece un nivel de severidad por evento, y se hace un ejercicio mensual de "buscar el ataque escondido" en los logs del mes, para que el equipo no pierda la práctica de mirar.
+</div>
+
+<h2>El playbook de respuesta a incidentes</h2>
+<p>Un <strong>playbook</strong> es la lista escrita de pasos a seguir cuando se confirma un incidente. Su valor no es técnico sino humano: en el momento del pánico, nadie piensa claro, y el playbook es el que piensa. El ciclo estándar tiene cinco fases, y la mayoría de los equipos lo adoptan del modelo del NIST: <strong>preparación, detección y análisis, contención, erradicación y recuperación, y lecciones aprendidas</strong>. Las cinco fases se practican, no se improvisan.</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Qué se hace</th><th>Pregunta clave</th></tr>
+</thead>
+<tbody>
+<tr><td>Detección</td><td>Confirmar que el evento es real</td><td>¿Esto es un ataque o un error?</td></tr>
+<tr><td>Contención</td><td>Detener la propagación</td><td>¿Cómo corto el daño sin borrar evidencia?</td></tr>
+<tr><td>Erradicación</td><td>Quitar la causa raíz</td><td>¿Qué hay que eliminar para que no vuelva?</td></tr>
+<tr><td>Recuperación</td><td>Volver a operar con control</td><td>¿El sistema quedó limpio y verificado?</td></tr>
+<tr><td>Lecciones</td><td>Documentar y mejorar</td><td>¿Qué cambiamos para que no se repita?</td></tr>
+</tbody>
+</table>
+<p>Un buen playbook define también quién hace cada cosa: quién declara el incidente, quién se comunica con la dirección, quién preserva la evidencia y quién habla con los servicios externos. Sin roles asignados, la fase más rápida del incidente es la de echarse la culpa entre todos.</p>
+
+<h3>Contención: la decisión más importante</h3>
+<p>La contención tiene una tensión constante: cortar rápido puede destruir evidencia (apagar el servidor, por ejemplo) y no cortar permite que el atacante siga. La práctica profesional es contener de lo más a lo menos invasivo: primero aislar por red o revocar sesiones (evidencia intacta), y recién después apagar o restaurar. Cada decisión de contención se registra con hora y responsable.</p>
+
+<h2>Ejemplo completo: de la anomalía al informe</h2>
+<p>Un flujo completo y realista: tus logs de una app en Node.js registran una anomalía, una regla de detección la alerta y un playbook la lleva hasta el cierre. Primero, el log estructurado que dispara la alerta.</p>
+<pre><code>{"ts":"2026-03-11T03:14:00Z","event":"login.fail","user":"admin",
+ "ip":"198.51.100.7","result":"denied","count":"300"}</code></pre>
+<p>Ese evento (trescientas fallas de login en la cuenta admin desde una IP externa, a las 3 de la mañana) cruza la regla de fuerza bruta del SIEM y genera una alerta crítica. El playbook de contención indica: bloquear esa IP en el WAF, suspender la cuenta <code>admin</code> y preservar los logs de la ventana de tiempo. La erradicación busca el origen (por ejemplo, una clave de API filtrada que el atacante reutiliza) y la rotación de esa clave la corta de raíz.</p>
+<pre><code># Contencion: bloquear IP en el firewall de red
+ufw deny from 198.51.100.7
+
+# Preservar evidencia: copia inmodificable de los logs
+sudo cp /var/log/app.log /evidence/incidente-20260311.log
+chmod 444 /evidence/incidente-20260311.log</code></pre>
+<p>El cierre del ciclo es el informe con lecciones aprendidas: se rotó la clave, se agregó MFA a la cuenta admin y se cambió la regla de detección para alertar también sobre intentos lentos y distribuidos, que el atacante suele usar para no levantar el umbral.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se practica con simulacros</strong>: los incidentes se ensayan con ejercicios programados (como apagar un servicio "por accidente") para que el playbook se pruebe antes de la emergencia real.</li>
+<li><strong>Se preserva evidencia desde el minuto uno</strong>: todo log relevante se copia en un lugar fuera del sistema afectado, con marca de tiempo y permisos de solo lectura.</li>
+<li><strong>Se alerta por prioridad</strong>: no todas las alertas son un incidente; el equipo define qué nivel requiere despertar a alguien y cuál espera a la mañana.</li>
+<li><strong>Se cierra con acciones reales</strong>: cada lección aprendida termina en un cambio concreto y un responsable, para que la próxima vez el mismo error cueste menos.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí un log estructurado en JSON que registre un intento de login exitoso, con los campos mínimos de la lección.</li>
+<li>Inventá una regla de detección para el SIEM: "más de 20 fallas de login desde una misma IP en 10 minutos" y describí qué alerta generaría.</li>
+<li>Escribí el playbook de contención de tres pasos para un caso de fuerza bruta sobre una cuenta admin.</li>
+<li>Redactá las dos primeras entradas de "lecciones aprendidas" para ese incidente, con acción concreta y responsable.</li>
+<li>Explicá en un párrafo por qué la contención por red es preferible a apagar el servidor de inmediato.</li>
+</ol>
+<p>Si completaste los 5 pasos, recorriste el ciclo completo de un analista de blue team: log, alerta, contención y mejora continua.</p>
+<p class="lesson-end">Siguiente lección: WAF y mitigaciones de red, la última línea de defensa frente al tráfico malicioso.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

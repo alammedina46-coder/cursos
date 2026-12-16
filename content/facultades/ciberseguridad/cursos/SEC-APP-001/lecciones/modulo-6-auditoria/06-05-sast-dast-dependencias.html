@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAST, DAST y análisis de dependencias - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 6 · Auditoría y pentesting</span>
+</header>
+<main class="lesson-content">
+<h1>SAST, DAST y análisis de dependencias</h1>
+<p class="lead">No todo el testing de seguridad es un pentest a mano: la mayor parte de las vulnerabilidades se cazan antes, con herramientas que corren en el ciclo de desarrollo. SAST lee el código, DAST ataca la app corriendo, y el SCA mira las dependencias. Esta lección te explica qué detecta cada una, con qué herramientas reales y en qué momento del ciclo conviene cada una.</p>
+
+<blockquote>
+La tríada SAST, DAST y SCA cubre tres momentos distintos: el código cuando se escribe, la app cuando corre y las librerías cuando se actualizan. Una app que solo usa una de las tres tiene dos tercios de su superficie sin cubrir, por más que la herramienta sea la mejor del mercado.
+</blockquote>
+
+<h2>SAST: análisis estático del código</h2>
+<p>El <strong>SAST</strong> (Static Application Security Testing) analiza el código fuente sin ejecutarlo: busca patrones peligrosos, concatenación de SQL, uso inseguro de funciones, secretos hardcodeados. Corre en el CI, cada vez que hay un pull request, y devuelve hallazgos con línea de código exacta. Por eso el falso positivo es su principal problema: sin código que ejecutar, la herramienta ve "posible" donde el tester ve "imposible por el contexto".</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Lenguaje</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>Semgrep</td><td>Multi-lenguaje</td><td>Reglas custom y scans rápidos en CI</td></tr>
+<tr><td>CodeQL</td><td>Multi-lenguaje</td><td>Análisis profundo tipo query (GitHub)</td></tr>
+<tr><td>Bandit</td><td>Python</td><td>Scans de seguridad en proyectos Python</td></tr>
+<tr><td>BrakeMan / RuboCop</td><td>Ruby</td><td>Scans por framework</td></tr>
+<tr><td>ESLint security</td><td>JavaScript</td><td>Reglas de seguridad dentro del lint</td></tr>
+</tbody>
+</table>
+<p>El flujo real del SAST: correrlo en el CI, bloquear merge si hay severidad crítica, y que el desarrollador vea el hallazgo en su propio pipeline. La clave no es la herramienta sino el <strong>feedback loop corto</strong>: si el resultado llega tres días después, ya nadie lo lee.</p>
+
+<h3>Un scan de SAST real con Bandit</h3>
+<pre><code># Instalar y correr Bandit sobre un proyecto Python
+pip install bandit
+bandit -r app/ -f html -o bandit.html
+
+# Semgrep con reglas por defecto de OWASP
+semgrep --config=auto app/</code></pre>
+<p>Los hallazgos típicos: concatenación de SQL, uso de <code>eval</code>, secretos en variables, funciones de pickle sobre input externo. Cada uno se revisa a mano porque el SAST no conoce el contexto del negocio.</p>
+
+<h2>DAST: análisis dinámico de la app corriendo</h2>
+<p>El <strong>DAST</strong> (Dynamic Application Security Testing) ataca la aplicación por fuera, como un atacante, sin ver el código: dispara requests, prueba payloads y mira las respuestas. Detecta lo que el SAST no puede (fallas de configuración, inyecciones reales, problemas del stack) y no le importa el lenguaje. Sus límites: no ve código muerto, no cubre flujos que requieren lógica de negocio compleja, y puede generar ruido o impacto si se corre contra producción sin cuidado.</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Tipo</th><th>Cuándo</th></tr>
+</thead>
+<tbody>
+<tr><td>OWASP ZAP</td><td>DAST + proxy, open source</td><td>Scans automáticos y en CI</td></tr>
+<tr><td>Burp Suite Active</td><td>DAST + proxy comercial</td><td>Pentests y escaneos dirigidos</td></tr>
+<tr><td>Nikto</td><td>Escáner de servidor web</td><td>Configuración y archivos sensibles</td></tr>
+<tr><td>sqlmap (asistido)</td><td>Detección de SQLi</td><td>Confirmar SQLi detectada a mano</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El DAST contra producción puede degradar el servicio, insertar datos de prueba o disparar alertas del SOC. La regla profesional: DAST sobre staging o entornos de prueba; si se corre contra producción, se hace con autorización explícita, en ventana acordada y con la intensidad acotada. La salida de un DAST nunca es el reporte final: es la lista de candidatos para las pruebas manuales.
+</div>
+
+<h3>El ciclo de feedback del DAST</h3>
+<p>El DAST no es "escaneo anual": es un ciclo. Se corre en cada release sobre staging, los hallazgos nuevos se trian (falso positivo, confirmado, a mejorar) y los confirmados pasan al backlog con su severidad. Ese ciclo es el que hace que las fallas de configuración y las inyecciones básicas no lleguen a producción. La métrica que se mira es la tendencia por release, no el número absoluto de un escaneo aislado: si en tres releases seguidos el DAST no encuentra nada nuevo, o la app está muy bien, o el DAST no está viendo lo que pasa (ruta sin sesión, flujos que el spider no recorre).</p>
+
+<h2>SCA: análisis de dependencias y supply chain</h2>
+<p>El <strong>SCA</strong> (Software Composition Analysis) mira lo que trajiste del mundo: las librerías de terceros, sus versiones y sus vulnerabilidades conocidas. Cada <code>requirements.txt</code> o <code>package-lock.json</code> arrastra decenas de librerías, y cada una tiene su historial de CVEs. El SCA compara tus versiones contra las bases de datos de vulnerabilidades (NVD, GitHub Advisory) y te dice "esta librería tiene CVE-2024-XXXX y la versión corregida es la Y".</p>
+<table>
+<thead>
+<tr><th>Herramienta</th><th>Ecosistema</th><th>Salida típica</th></tr>
+</thead>
+<tbody>
+<tr><td>OWASP Dependency-Check</td><td>Java, .NET, Python, JS</td><td>Reporte HTML con CVEs por dependencia</td></tr>
+<tr><td>npm audit</td><td>Node.js</td><td>Tabla de severidad y versión a corregir</td></tr>
+<tr><td>pip-audit</td><td>Python</td><td>CVEs en el entorno instalado</td></tr>
+<tr><td>Trivy / Grype</td><td>Contenedores y OS</td><td>CVEs en imágenes y paquetes</td></tr>
+<tr><td>Dependabot (GitHub)</td><td>Multi</td><td>PR automáticos de actualización</td></tr>
+</tbody>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: correr el SCA una vez al año, "justo antes del pentest", y recibir 400 CVEs de golpe sin que nadie pueda priorizarlos. Resultado: parálisis, PRs que nadie revisa y la mitad de los CVEs viejos siguen en producción. La corrección: el SCA corre en cada build del CI, las dependencias se actualizan incrementalmente, y se prioriza por severidad, explotabilidad real y exposición de la librería (una librería solo usada en build no tiene el mismo riesgo que una que procesa input del usuario).
+</div>
+
+<h2>Cuándo usar cada una</h2>
+<p>Las tres responden a preguntas distintas y se complementan en el ciclo de vida:</p>
+<ul>
+<li><strong>SAST</strong>: desde el primer commit. Corre en cada PR, ideal antes del merge.</li>
+<li><strong>SCA</strong>: en cada build y con alertas automáticas al actualizar dependencias.</li>
+<li><strong>DAST</strong>: en cada release, sobre staging, y después como complemento de los pentests periódicos.</li>
+</ul>
+<p>La combinación correcta no es "elegir la mejor herramienta", es cubrir los tres momentos: escribir (SAST), actualizar (SCA) y correr (DAST). Las vulnerabilidades que el SAST no ve (configuración, lógica) las ve el DAST; las que el DAST no ve (código muerto, deuda) las ve el SAST; y las que ninguno ve, las dependencias desactualizadas, las ve el SCA.</p>
+
+<h2>Ejemplo completo: pipeline de seguridad en un proyecto Node</h2>
+<p>El flujo completo de testing automático para una app Node de ejemplo, de punta a punta, listo para correr en CI. Combinás SAST (Semgrep), SCA (npm audit) y DAST (ZAP en modo headless) contra el entorno de staging:</p>
+<pre><code># 1. SCA: revisar dependencias en el pipeline
+npm audit --audit-level=high
+
+# 2. SAST: reglas de seguridad de Semgrep
+semgrep --config=auto src/
+
+# 3. Versión del lockfile como artefacto verificable
+npm ci
+
+# 4. DAST sobre el entorno de staging (dentro de alcance)
+docker run -t ghcr.io/zaproxy/zaproxy zap-baseline.py \
+  -t http://127.0.0.1:3000 -r zap-report.html
+
+# 5. Revisión de hallazgos: falso positivo vs real
+#    (cada alerta de ZAP se valida a mano antes de reportar)
+
+# 6. Si hay bloqueo de severidad critica, el pipeline falla
+#    y el PR no se mergea hasta corregir o justificar</code></pre>
+<p>Notá la disciplina: el pipeline bloquea solo lo crítico (evitando parálisis), el DAST corre sobre staging (no producción) y la salida de cada herramienta es un insumo de revisión manual, no el veredicto final.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El CI es el lugar natural</strong>: las tres herramientas viven en el pipeline, no en la máquina de un analista que corre comandos sueltos una vez al mes.</li>
+<li><strong>Priorización por contexto</strong>: un CVE en una librería que nunca recibe input del usuario se difiere; uno en la librería de parseo de requests se arregla el mismo día. La severidad del CVE solo es el punto de partida.</li>
+<li><strong>Falsos positivos gestionados</strong>: hay un proceso para marcar un hallazgo como "falso positivo justificado" con la razón escrita, para que nadie lo re-abra cada semana.</li>
+<li><strong>La salida alimenta al pentest</strong>: los hallazgos del DAST y del SAST se cruzan con la sesión manual de la WSTG; el pentest confirma y mide impacto, no empieza de cero.</li>
+<li><strong>Métricas de tendencia</strong>: se mide la cantidad de hallazgos por release a lo largo del tiempo. Si baja, la inversión en herramientas está funcionando; si sube, hay un problema cultural, no de herramienta.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un proyecto Python mínimo con un archivo <code>app.py</code> que tenga una concatenación de SQL a propósito y un <code>eval</code>.</li>
+<li>Corré <code>pip install bandit</code> y ejecutá <code>bandit -r .</code>; anotá los dos hallazgos que encuentra y su severidad.</li>
+<li>En el mismo proyecto creá un <code>requirements.txt</code> con una versión vieja de una librería conocida y corré <code>pip-audit</code> para ver el CVE reportado.</li>
+<li>Levantá la DVWA local y corré el baseline de ZAP (<code>zap-baseline.py -t http://127.0.0.1/DVWA</code>) o, si no tenés Docker, escaneá a mano con <code>nikto -h 127.0.0.1</code>.</li>
+<li>Redactá un email al equipo de desarrollo con los 3 hallazgos más importantes de tus scans, ordenados por severidad y con remediación en una línea por cada uno.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés armar un ciclo automático de seguridad: SCA al actualizar, SAST al escribir y DAST al desplegar, con criterio para separar lo real de lo que es ruido.</p>
+<p class="lesson-end">Siguiente lección: red teaming y reportes de auditoría, donde todo el trabajo se convierte en un informe accionable.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

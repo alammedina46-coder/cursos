@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cifrado simétrico: AES y cifrado en bloque - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 2 · Criptografía y PKI</span>
+</header>
+<main class="lesson-content">
+<h1>Cifrado simétrico: AES y cifrado en bloque</h1>
+<p class="lead">El cifrado simétrico es el caballo de batalla de la confidencialidad: es el que cifra tu disco, tu Wi-Fi y casi todo el tráfico TLS después del handshake. AES es el estándar global, y para entenderlo como analista no hace falta resolver matemática: hace falta entender los bloques, los modos de operación y por qué una elección equivocada de modo vuelve inseguro hasta el mejor algoritmo. Esta lección te enseña eso, con práctica real en openssl y Python.</p>
+
+<blockquote>
+AES cifra bloques, no flujos. La diferencia entre cifrar bien y mal casi nunca está en AES: está en el modo de operación, en el vector de inicialización y en cómo se maneja la clave. El algoritmo es seguro; el uso, muchas veces no.
+</blockquote>
+
+<h2>Cifrado en bloque: la unidad mínima</h2>
+<p><strong>AES</strong> (Advanced Encryption Standard) trabaja sobre bloques fijos de 128 bits y admite claves de 128, 192 o 256 bits. Un texto de 3 bytes no se cifra "de una vez": se rellena (padding) hasta completar el bloque. El tamaño de clave define la fortaleza bruta: una clave de 128 bits ya es intratable por fuerza bruta con la tecnología actual, y la de 256 se usa para datos de máxima sensibilidad.</p>
+<table>
+<thead>
+<tr><th>Clave</th><th>Bloque</th><th>Uso habitual</th><th>Estado</th></tr>
+</thead>
+<tbody>
+<tr><td>AES-128</td><td>128 bits</td><td>Protección general</td><td>Seguro</td></tr>
+<tr><td>AES-192</td><td>128 bits</td><td>Uso gubernamental</td><td>Seguro</td></tr>
+<tr><td>AES-256</td><td>128 bits</td><td>Datos sensibles y máximo secreto</td><td>Seguro</td></tr>
+</tbody>
+</table>
+
+<h3>El padding y el vector de inicialización</h3>
+<p>El <strong>padding</strong> rellena el último bloque para que entre completo; los esquemas modernos (como PKCS#7) lo hacen reversible. El <strong>vector de inicialización</strong> (IV) o <strong>nonce</strong> es un valor único que se mezcla con el primer bloque: si reutilizás el mismo IV con la misma clave, dos mensajes cifrados iguales producen cifrados idénticos y eso filtra información. Un IV nunca debe repetirse, y normalmente se genera aleatorio por mensaje.</p>
+<pre><code># Ver el tamaño de bloque y clave de AES en la línea de openssl
+openssl list -cipher-algorithms | grep -i aes</code></pre>
+
+<h3>Por qué el tamaño de clave importa</h3>
+<p>El tamaño de la clave define el espacio de búsqueda de un atacante que quiere romperla por fuerza bruta: probar todas las combinaciones. Con AES-128 hay 2^128 posibilidades; con AES-256, 2^256. Aunque AES-128 sigue siendo seguro hoy, la regla del mundo real es simple: para datos de valor, AES-256; para todo lo demás, AES-128 es aceptable pero cada vez se prefiere el mayor tamaño como estándar de "mejor práctica" en auditorías.</p>
+
+<h2>Modos de operación: el corazón del problema</h2>
+<p>El modo de operación define cómo se encadenan los bloques. Hay modos de museo y modos modernos, y la diferencia le importa al analista porque aparece en cada evaluación de configuración.</p>
+<table>
+<thead>
+<tr><th>Modo</th><th>Cómo encadena</th><th>Estado para uso general</th></tr>
+</thead>
+<tbody>
+<tr><td>ECB</td><td>Cada bloque cifra igual, sin encadenar</td><td>Inseguro: muestra patrones</td></tr>
+<tr><td>CBC</td><td>Cada bloque se mezcla con el anterior</td><td>Legado; requiere IV único y autenticación</td></tr>
+<tr><td>CTR</td><td>Convierte el bloque en flujo</td><td>Seguro, pero sin autenticación por sí solo</td></tr>
+<tr><td>GCM</td><td>Cifra y autentica a la vez (AEAD)</td><td>Recomendado para TLS y datos modernos</td></tr>
+</tbody>
+</table>
+
+<h3>Por qué GCM se impuso en el mundo real</h3>
+<p>Los modos de cifrado solos solo garantizan confidencialidad: un atacante puede modificar datos cifrados sin romper el cifrado. Los modos <strong>AEAD</strong> (Authenticated Encryption with Associated Data) como <strong>GCM</strong> agregan autenticación e integridad en una sola operación. Por eso el tráfico TLS moderno y los estándares actuales exigen AEAD: cifrar sin autenticar es dejar la puerta de atrás abierta.</p>
+
+<div class="callout tip">
+<strong class="tag">Consejo</strong>
+Para recordar la regla de oro del cifrado simétrico, grabá tres frases: el IV nunca se reutiliza, el modo siempre es AEAD cuando podés elegir, y la clave nunca se guarda junto a los datos. Esas tres reglas cubren más del 90% de los errores de implementación que aparecen en las auditorías reales de cifrado.
+</div>
+
+<h3>Cifrar no es autenticar: el ataque al texto cifrado</h3>
+<p>Si un sistema cifra con CBC pero sin verificar la integridad, un atacante puede manipular el texto cifrado y cambiar el significado de los datos descifrados sin que nadie lo note. Ese ataque se llama <strong>manipulación de bits</strong> (bit flipping) y funciona porque el modo CBC encadena bloques de forma predecible. La lección es contundente: confidencialidad sin integridad no es seguridad, y por eso los sistemas modernos exigen modos que cifren y autentiquen juntos.</p>
+<table>
+<thead>
+<tr><th>Modo</th><th>Confidencialidad</th><th>Integridad</th><th>Autenticación</th></tr>
+</thead>
+<tbody>
+<tr><td>ECB</td><td>Parcial (muestra patrones)</td><td>No</td><td>No</td></tr>
+<tr><td>CBC</td><td>Sí</td><td>No</td><td>No</td></tr>
+<tr><td>CTR</td><td>Sí</td><td>No</td><td>No</td></tr>
+<tr><td>GCM (AEAD)</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+</tbody>
+</table>
+<p>Esa tabla es el argumento de por qué GCM gana: es el único modo de la lista que cubre los tres ejes. Cuando un estándar te exige "cifrado autenticado", está pidiendo exactamente esto.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+AES-ECB es el ejemplo clásico que se enseña "porque es simple", pero es un anti-patrón peligroso: como el mismo bloque produce siempre el mismo cifrado, los patrones del texto (una silueta, un logo, repetir regiones) sobreviven al cifrado y se leen a simple vista. Nunca lo uses para datos reales, ni siquiera en el laboratorio de práctica con información ajena.
+</div>
+
+<h2>Derivación de claves: no uses tu contraseña directo</h2>
+<p>Cifrar con una contraseña no significa usar esa contraseña como clave de AES: las contraseñas humanas tienen poca entropía y AES exige 32 bytes aleatorios para AES-256. La solución es un <strong>KDF</strong> (key derivation function), como <strong>PBKDF2</strong> con sal y muchas iteraciones, que transforma la contraseña en una clave robusta y dificulta el ataque por fuerza bruta. En openssl, la opción <code>-pbkdf2</code> hace exactamente eso.</p>
+
+<h2>ChaCha20: el competidor de AES que el mundo usa</h2>
+<p>No todo el cifrado simétrico es AES. <strong>ChaCha20</strong> es un cifrado moderno de la familia de los flujos, muy rápido en dispositivos sin aceleración de hardware para AES, y su versión autenticada <strong>ChaCha20-Poly1305</strong> es un estándar en TLS (es la suite preferida en muchas configuraciones de Android y en WireGuard, que viste en el módulo 1). Saber que existe es útil porque en las auditorías aparece junto a AES como opción válida y moderna.</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>AES-GCM</th><th>ChaCha20-Poly1305</th></tr>
+</thead>
+<tbody>
+<tr><td>Tipo</td><td>Cifrado en bloque en modo AEAD</td><td>Cifrado de flujo con autenticación</td></tr>
+<tr><td>Rendimiento</td><td>Excelente con hardware AES-NI</td><td>Excelente sin aceleración de hardware</td></tr>
+<tr><td>Uso típico</td><td>TLS, discos, cifrado general</td><td>TLS (mobile), WireGuard, DNS-over-HTTPS</td></tr>
+<tr><td>Estado</td><td>Seguro</td><td>Seguro</td></tr>
+</tbody>
+</table>
+<p>La elección entre ambos suele estar en la plataforma, no en la seguridad: ambos son sólidos. El analista los conoce para leer suites de cifrado y para recomendar el más adecuado al hardware del cliente.</p>
+
+<h2>Ejemplo completo: cifrar y descifrar con AES</h2>
+<p>Este flujo cifra un archivo con AES-256 en modo CBC (con PBKDF2) y con GCM, y lo descifra, todo en local. Observá cómo los parámetros (IV y sal) se guardan para poder descifrar después.</p>
+<pre><code># 1. Cifrar con AES-256-CBC y derivación PBKDF2
+echo "secreto de prueba" &gt; datos.txt
+openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt \
+  -in datos.txt -out datos.enc
+
+# 2. Descifrar (pide la misma contraseña)
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 \
+  -in datos.enc -out datos-decriptado.txt
+
+# 3. Comparar que el contenido volvió intacto
+diff datos.txt datos-decriptado.txt &amp;&amp; echo "OK: coincide"
+
+# 4. Ver que el archivo cifrado NO se puede leer
+cat datos.enc</code></pre>
+<p>El <code>diff</code> confirma el ciclo completo: cifrar y descifrar devuelve el texto original. Y el <code>cat</code> del archivo cifrado muestra por qué la confidencialidad funciona: solo se ven bytes sin sentido.</p>
+
+<h3>Dónde se esconde AES en una infraestructura</h3>
+<p>AES está en todos lados, y el analista lo busca por estados de datos: en el disco cifrado (BitLocker y LUKS usan AES), en el tráfico de red (TLS negocia suites con AES-GCM), en las bases de datos (cifrado transparente con AES) y en los backups. Cuando una política pide "cifrado en reposo", lo que suele estar exigiendo es AES-256 aplicado a los datos almacenados, con claves gestionadas aparte.</p>
+<table>
+<thead>
+<tr><th>Tecnología</th><th>Modo habitual</th><th>Qué cifra</th></tr>
+</thead>
+<tbody>
+<tr><td>BitLocker / LUKS</td><td>AES-XTS</td><td>Disco completo</td></tr>
+<tr><td>TLS 1.2+</td><td>AES-GCM</td><td>Tráfico en tránsito</td></tr>
+<tr><td>Wi-Fi WPA2/WPA3</td><td>AES-CCMP / AES-GCM</td><td>Tráfico inalámbrico</td></tr>
+<tr><td>Bases de datos</td><td>AES-256 (TDE)</td><td>Datos almacenados</td></tr>
+<tr><td>Archivos / backups</td><td>AES-256-CBC o GCM</td><td>Archivos individuales</td></tr>
+</tbody>
+</table>
+<p>Esa lista no es para memorizar, es para reconocer: cuando en un informe veas "XTS", "GCM" o "CCMP", sabés que estás ante AES en su forma autenticada y moderna, y cuando veas "ECB" o "CBC sin autenticación", tenés un hallazgo.</p>
+
+<h3>El mismo flujo en Python con la librería cryptography</h3>
+<p>En Python, la librería estándar de terceros <code>cryptography</code> expone AES-GCM con la API correcta. Practicá este patrón en tu laboratorio, cifrando solo datos tuyos.</p>
+<pre><code># cifrar_gcm.py - ejemplo de laboratorio
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import os
+
+clave = AESGCM.generate_key(bit_length=256)   # 32 bytes aleatorios
+nonce = os.urandom(12)                        # 12 bytes para GCM
+aesgcm = AESGCM(clave)
+
+texto = b"mensaje de prueba"
+cifrado = aesgcm.encrypt(nonce, texto, None)
+
+# Para descifrar hacen falta la clave y el nonce
+decifrado = aesgcm.decrypt(nonce, cifrado, None)
+print(decifrado.decode())</code></pre>
+<p>El nonce se genera una vez por cifrado y se guarda junto con el texto cifrado (suele viajar en los primeros bytes del archivo). Con la clave correcta y el nonce, descifrar es inmediato.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se eligen modos AEAD por defecto</strong>: en configuraciones nuevas se usa AES-GCM (o ChaCha20-Poly1305); CBC queda solo para sistemas legados que hay que migrar.</li>
+<li><strong>Se audita la configuración de TLS</strong>: las suites de cifrado que negocia cada servidor se revisan con herramientas de análisis y se exige AES-GCM como mínimo.</li>
+<li><strong>Se gestiona la rotación de claves</strong>: las claves de cifrado en reposo se rotan con calendario, y las claves comprometidas se invalidan y reemplazan de inmediato.</li>
+<li><strong>Se separa el almacenamiento de la clave</strong>: la clave se guarda en un cofre de secretos o HSM, nunca en el mismo sistema que los datos cifrados ni en el código fuente.</li>
+<li><strong>Se documentan los parámetros</strong>: algoritmo, modo, tamaño de clave, KDF e iteraciones quedan escritos para poder descifrar los datos dentro de cinco años, no solo hoy.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón del principiante es cifrar con AES y después perder la clave, o peor, guardar la clave en el mismo script que cifra ("para que sea más cómodo"). Un cifrado cuya clave está al lado de los datos es teatro. La corrección: la clave vive en un lugar separado y controlado (cofre de secretos, HSM, o al menos un archivo con permisos mínimos), se respalda de forma segura y se prueba el proceso de descifrado antes de depender de él.
+</div>
+
+<h2>Cómo se testea el cifrado antes de confiar en él</h2>
+<p>Antes de adoptar un esquema de cifrado en una organización, el equipo de seguridad lo prueba: se cifran datos de prueba, se modifican bytes del archivo cifrado y se verifica que el descifrado falle (si el modo es AEAD) o que la integridad se detecte. Esa prueba con <strong>tampering</strong> es la que demuestra si el esquema detecta manipulación o si solo esconde el contenido. Un cifrado que no detecta cambios es, en la práctica, un cifrado a medias.</p>
+<pre><code># Probar la detección de manipulación en modo autenticado
+# 1. Cifrar un archivo (con GCM o CBC con HMAC)
+openssl enc -aes-256-gcm -pbkdf2 -in datos.txt -out datos.enc
+
+# 2. Cambiar un byte del archivo cifrado
+printf "X" | dd of=datos.enc bs=1 seek=10 count=1 conv=notrunc
+
+# 3. Intentar descifrar: el modo autenticado debe fallar
+openssl enc -d -aes-256-gcm -pbkdf2 -in datos.enc -out salida.txt</code></pre>
+<p>Si el descifrado falla con un error de autenticación, el esquema está cumpliendo su trabajo: detectó que alguien tocó los datos. Esa misma lógica de "cifrar, romper, verificar" se aplica en las evaluaciones de soluciones de cifrado antes de comprarlas.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Cifrá un archivo con <code>openssl enc -aes-256-cbc -pbkdf2</code> y descifralo con la contraseña correcta.</li>
+<li>Intentá descifrar el mismo archivo con una contraseña equivocada y anotá el error que aparece.</li>
+<li>Probá cifrar un archivo con la opción <code>-aes-128-cbc</code> y compará el tamaño de la salida con la versión de 256 bits.</li>
+<li>En Python, cifrá y descifrá un mensaje con AES-GCM y comprobá qué pasa si modificás un byte del texto cifrado antes de descifrar.</li>
+<li>Escribí un párrafo explicando por qué se usa GCM en lugar de CBC en los sistemas modernos, mencionando confidencialidad e integridad.</li>
+</ol>
+<p>Si completaste los 5 pasos, sabés elegir y operar el cifrado simétrico correcto: la base para entender el asimétrico y el intercambio de claves.</p>
+<p class="lesson-end">Siguiente lección: Cifrado asimétrico: RSA y ECC.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

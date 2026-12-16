@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON y formatos de datos - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos del backend</span>
+</header>
+<main class="lesson-content">
+<h1>JSON y formatos de datos</h1>
+<p class="lead">Si el backend es la cocina del restaurante, JSON es el plato que se sirve: el formato estándar en el que la API intercambia información. Aprender JSON a fondo te evita una infinidad de bugs de integración.</p>
+
+<h2>¿Qué es JSON?</h2>
+<p>JSON (JavaScript Object Notation) es un formato de texto para representar datos estructurados. Aunque nació de JavaScript, hoy es un estándar independiente soportado por todos los lenguajes. Su mayor virtud: es <strong>legible por humanos</strong> y <strong>fácil de procesar por máquinas</strong>.</p>
+
+<blockquote>
+<p>JSON es texto plano que sigue reglas estrictas: un documento JSON puede contener solo un valor, y ese valor puede ser un objeto, un arreglo, o un dato primitivo (texto, número, booleano o nulo).</p>
+</blockquote>
+
+<p>En el backend, JSON aparece en tres lugares clave:</p>
+<ul>
+<li>En el <strong>cuerpo de las peticiones</strong> (el cliente envía JSON al servidor).</li>
+<li>En el <strong>cuerpo de las respuestas</strong> (el servidor devuelve JSON al cliente).</li>
+<li>En <strong>archivos de configuración</strong> y persistencia simple.</li>
+</ul>
+
+<h2>Sintaxis válida vs inválida</h2>
+<p>JSON es estricto. Reglas básicas:</p>
+<ul>
+<li>Los nombres de las propiedades van <strong>siempre entre comillas dobles</strong>.</li>
+<li>Los valores de texto van entre <strong>comillas dobles</strong>, nunca simples.</li>
+<li>No se permiten comentarios ni comas finales.</li>
+<li>El documento debe ser un único valor válido.</li>
+</ul>
+
+<p>Ejemplo <strong>válido</strong>:</p>
+<pre><code>{
+  "nombre": "Ana",
+  "edad": 30,
+  "activo": true,
+  "email": null,
+  "hobbies": ["leer", "correr"]
+}
+</code></pre>
+
+<p>Ejemplos <strong>inválidos</strong> y por qué:</p>
+<pre><code>{ nombre: "Ana" }              // ERROR: falta comillas dobles en "nombre"
+{"nombre": 'Ana'}               // ERROR: comillas simples en el valor
+{"nombre": "Ana",}              // ERROR: coma final
+{"nombre": "Ana", // comentario} // ERROR: no hay comentarios
+{"edad": undefined}             // ERROR: undefined no es un valor JSON
+</code></pre>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> Las comas finales y los comentarios son válidos en JavaScript pero NO en JSON. Muchos bugs vienen de copiar un objeto de JavaScript a un archivo JSON sin ajustarlo. En JSON, las reglas son innegociables.</div>
+
+<h2>Los tipos de datos de JSON</h2>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Ejemplo</th><th>Notas</th></tr>
+</thead>
+<tbody>
+<tr><td>Texto (string)</td><td><code>"hola mundo"</code></td><td>Siempre entre comillas dobles</td></tr>
+<tr><td>Número</td><td><code>42</code>, <code>3.14</code>, <code>-10</code></td><td>Enteros y decimales; no se usan comillas</td></tr>
+<tr><td>Booleano</td><td><code>true</code> / <code>false</code></td><td>Minúsculas obligatorias</td></tr>
+<tr><td>Nulo</td><td><code>null</code></td><td>Significa "sin valor"</td></tr>
+<tr><td>Arreglo</td><td><code>[1, 2, 3]</code></td><td>Lista ordenada, entre corchetes</td></tr>
+<tr><td>Objeto</td><td><code>{"clave": "valor"}</code></td><td>Colección de pares clave-valor, entre llaves</td></tr>
+</tbody>
+</table>
+
+<h3>Un detalle importante: ¿los números tienen comillas?</h3>
+<p>No. <code>42</code> es un número. <code>"42"</code> es un texto. La diferencia importa muchísimo en el backend: si guardas un id como texto, las comparaciones y las búsquedas pueden comportarse distinto. Decide el tipo correcto desde el diseño.</p>
+
+<h3>Cómo representar fechas</h3>
+<p>JSON no tiene un tipo nativo de fecha. La convención internacional es usar el <strong>formato ISO 8601 en UTC</strong>: <code>"2026-08-05T14:30:00Z"</code>. Cuando diseñes una API, define tu convención de fechas y cúmplela siempre.</p>
+
+<h2>Anidación y arreglos</h2>
+<p>Los objetos JSON pueden contener objetos y arreglos en cualquier nivel. Esto permite representar estructuras complejas con naturalidad.</p>
+
+<pre><code>{
+  "id": 42,
+  "nombre": "Ana",
+  "direccion": {
+    "calle": "Av. Siempre Viva 123",
+    "ciudad": "Buenos Aires",
+    "pais": "Argentina"
+  },
+  "pedidos": [
+    {"id": 100, "total": 250.5, "estado": "enviado"},
+    {"id": 101, "total": 89.9, "estado": "pendiente"}
+  ],
+  "etiquetas": ["vip", "nueva-cliente"]
+}
+</code></pre>
+
+<p>Para leer esa estructura en JavaScript, accedes por las llaves y los índices:</p>
+<pre><code>const data = { ... }; // lo que devuelve la API
+console.log(data.nombre);            // Ana
+console.log(data.direccion.ciudad);  // Buenos Aires
+console.log(data.pedidos[0].total);  // 250.5
+console.log(data.etiquetas[1]);      // nueva-cliente
+</code></pre>
+
+<h2>Serializar y parsear en Node.js</h2>
+<p>En el backend trabajas con <strong>objetos en memoria</strong> (JavaScript, Python, etc.) y necesitas convertirlos a texto JSON para enviarlos, y viceversa. Esas dos operaciones se llaman:</p>
+<ul>
+<li><strong>Serializar</strong> (stringify): objeto → texto JSON.</li>
+<li><strong>Parsear</strong> (parse): texto JSON → objeto.</li>
+</ul>
+
+<p>Con Node.js:</p>
+<pre><code>const usuario = {
+  id: 42,
+  nombre: "Ana",
+  activo: true
+};
+
+// Serializar: objeto a texto JSON
+const texto = JSON.stringify(usuario);
+console.log(texto);
+// {"id":42,"nombre":"Ana","activo":true}
+
+// Parsear: texto JSON a objeto
+const copia = JSON.parse(texto);
+console.log(copia.nombre); // Ana
+</code></pre>
+
+<h3>JSON.stringify con opciones</h3>
+<p>El segundo parámetro es un filtro (poco usado) y el tercero es la indentación para "pretty print":</p>
+<pre><code>const textoBonito = JSON.stringify(usuario, null, 2);
+console.log(textoBonito);
+// {
+//   "id": 42,
+//   "nombre": "Ana",
+//   "activo": true
+// }
+</code></pre>
+
+<h3>Cuándo falla JSON.parse</h3>
+<p><code>JSON.parse</code> lanza una excepción si el texto no es JSON válido. En producción, las peticiones vienen del mundo exterior: siempre debes protegerte.</p>
+<pre><code>const textoRecibido = '{"nombre": "Ana",}'; // JSON inválido
+
+try {
+  const dato = JSON.parse(textoRecibido);
+  console.log(dato);
+} catch (error) {
+  console.error("JSON inválido recibido:", error.message);
+  // JSON inválido recibido: Expected double-quoted property name in JSON
+}
+</code></pre>
+
+<div class="callout tip"><strong class="tag">Tip</strong> En un servidor real nunca hagas <code>JSON.parse</code> sobre el cuerpo de una petición sin protección. Los frameworks (Express con <code>express.json()</code>, FastAPI con Pydantic) lo hacen por ti y devuelven un 400 automático cuando el JSON está mal formado.</div>
+
+<h2>Cómo se ve una API que responde JSON</h2>
+<p>Cuando tu servidor responde, además del cuerpo JSON envía la cabecera <code>Content-Type: application/json</code>. Así el cliente sabe cómo interpretar lo que recibe.</p>
+
+<pre><code>HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: max-age=60
+
+[{"id":1,"nombre":"Ana"},{"id":2,"nombre":"Luis"}]
+</code></pre>
+
+<p>Y el cliente procesa la respuesta en su código. Con <code>fetch</code>:</p>
+<pre><code>const respuesta = await fetch("https://api.miapp.com/usuarios");
+if (!respuesta.ok) {
+  throw new Error(`Error HTTP ${respuesta.status}`);
+}
+const usuarios = await respuesta.json();
+console.log(usuarios.length); // 2
+</code></pre>
+
+<h2>JSON vs XML</h2>
+<p>Antes de JSON, XML era el formato rey de la web. Aún existe en sistemas bancarios y de facturación. Comparémoslos:</p>
+
+<table>
+<thead>
+<tr><th>Aspecto</th><th>JSON</th><th>XML</th></tr>
+</thead>
+<tbody>
+<tr><td>Legibilidad</td><td>Compacto y fácil de leer</td><td>Verboso, con etiquetas de apertura y cierre</td></tr>
+<tr><td>Tipos de datos</td><td>Nativos (número, booleano, null)</td><td>Todo es texto; los tipos hay que declararlos aparte</td></tr>
+<tr><td>Parser</td><td>Ligero y rápido</td><td>Más pesado y complejo</td></tr>
+<tr><td>Atributos</td><td>No existe el concepto</td><td>Las etiquetas pueden tener atributos</td></tr>
+<tr><td>Uso actual</td><td>APIs modernas</td><td>Sistemas legacy, SOAP, documentos con esquema estricto</td></tr>
+</tbody>
+</table>
+
+<p>El mismo dato en XML:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;usuarios&gt;
+  &lt;usuario id="1"&gt;
+    &lt;nombre&gt;Ana&lt;/nombre&gt;
+  &lt;/usuario&gt;
+  &lt;usuario id="2"&gt;
+    &lt;nombre&gt;Luis&lt;/nombre&gt;
+  &lt;/usuario&gt;
+&lt;/usuarios&gt;
+</code></pre>
+<p>Mismo dato en JSON:</p>
+<pre><code>[
+  {"id": 1, "nombre": "Ana"},
+  {"id": 2, "nombre": "Luis"}
+]
+</code></pre>
+<p>Se ve por qué JSON ganó: menos ruido, mismos datos.</p>
+
+<h2>Otros formatos que conviene conocer</h2>
+<h3>application/x-www-form-urlencoded</h3>
+<p>Es lo que envía un formulario HTML clásico: pares clave-valor con formato <code>clave=valor&amp;clave2=valor2</code>. Simple, pero no sirve para estructuras anidadas ni binarios.</p>
+
+<h3>multipart/form-data</h3>
+<p>Se usa cuando hay <strong>archivos</strong> (imágenes, documentos). Divide la petición en partes, cada una con su propio Content-Type. En Express se maneja con multer; en FastAPI, con <code>UploadFile</code>.</p>
+
+<h3>Texto plano y otros</h3>
+<p>A veces una API devuelve texto plano, CSV (para exportaciones) o protocol buffers (binario, para alto rendimiento). La regla: <strong>usa JSON por defecto</strong> y elige otro formato solo cuando haya una razón concreta.</p>
+
+<h2>Errores y pitfalls comunes</h2>
+<ul>
+<li><strong>Confundir tipos:</strong> <code>"42"</code> vs <code>42</code>. Siempre valida los tipos al recibir datos.</li>
+<li><strong>JSON inválido por comas o comillas:</strong> sobre todo al escribir archivos o respuestas a mano.</li>
+<li><strong>No proteger JSON.parse:</strong> un cuerpo inválido derriba todo el request (o peor, el proceso).</li>
+<li><strong>Devolver fechas en formatos locales:</strong> usa ISO 8601 en UTC, siempre.</li>
+<li><strong>Datos no serializables:</strong> en JavaScript, <code>undefined</code>, <code>NaN</code> y <code>Infinity</code> se convierten a <code>null</code> o desaparecen al hacer stringify. En Node, los objetos <code>BigInt</code> directamente lanzan un error.</li>
+<li><strong>Olvidar Content-Type:</strong> si el servidor responde JSON sin <code>Content-Type: application/json</code>, el cliente puede no parsearlo.</li>
+</ul>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Al escribir código HTML como el de esta lección, los caracteres <code>&lt;</code>, <code>&gt;</code> y <code>&amp;</code> dentro de bloques de código deben escaparse, porque de lo contrario el navegador los interpreta como etiquetas.</div>
+
+<h2>Mini ejercicio</h2>
+<p>Practiquemos JSON de verdad. Si tienes Node instalado, haz los pasos en un archivo <code>ejercicio-json.js</code>; si no, escribe las respuestas en papel.</p>
+<ol>
+<li>Escribe un objeto JavaScript que represente un producto: id, nombre, precio (decimal), disponible (booleano) y una lista de etiquetas. Conviértelo a JSON con <code>JSON.stringify</code> e imprímelo.</li>
+<li>Corrige este JSON inválido a mano: <code>{"producto": "Café", 'precio': 4.5, tags: ["bebida",]} </code> — anota los 4 errores que encuentres.</li>
+<li>Con el JSON corregido, pásalo por <code>JSON.parse</code> y accede al precio y a la primera etiqueta.</li>
+<li>Recibe este JSON de una API y extrae con código el nombre del tercer pedido: <code>{"usuario":"Ana","pedidos":[{"nombre":"a"},{"nombre":"b"},{"nombre":"c"}]}</code>.</li>
+<li>Escribe la representación en XML y luego en JSON de un objeto "mascota" con nombre, edad y si está vacunada. ¿Cuál es más legible para ti y por qué?</li>
+<li>Piensa en un caso real donde usarías <code>multipart/form-data</code> en lugar de JSON, y explica en una línea la diferencia.</li>
+</ol>
+<p>Cuando completes el ejercicio, JSON ya no será un misterio: será tu formato de trabajo diario.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

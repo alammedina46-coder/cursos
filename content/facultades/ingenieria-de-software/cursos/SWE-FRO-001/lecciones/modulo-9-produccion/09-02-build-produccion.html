@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build de producción y variables de entorno - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Build de producción y variables de entorno</h1>
+<p class="lead">La app que corre en desarrollo no es la misma que se publica. En esta lección vas a entender qué hace el build de producción, qué guarda la carpeta dist y cómo configurar variables de entorno sin exponer secretos.</p>
+
+<blockquote>Lo que ves en desarrollo y lo que llega al usuario son dos productos distintos: uno está pensado para escribir rápido y el otro para cargar rápido. Entender esa diferencia separa a quien publica apps de quien solo escribe código.</blockquote>
+
+<h2>Qué hace el build de producción</h2>
+<p>Al ejecutar npm run build, Vite transforma tu proyecto en la versión optimizada para producción. El resultado se guarda en la carpeta dist.</p>
+<pre><code>npm run build</code></pre>
+<ul>
+<li><strong>Minificación:</strong> elimina espacios, comentarios y nombres largos del JavaScript y CSS para reducir el peso.</li>
+<li><strong>Tree shaking:</strong> elimina código que no se usa, como funciones de librerías que nunca importaste.</li>
+<li><strong>Hashes:</strong> agrega una huella única al nombre de cada archivo, como app-9f2c1a.js. Cuando el código cambia, el nombre cambia y el navegador descarga la versión nueva sin problemas de caché.</li>
+<li><strong>División de código:</strong> separa los chunks que configuraste con lazy loading.</li>
+</ul>
+
+<h3>Qué optimiza cada etapa</h3>
+<table>
+<thead>
+<tr><th>Optimización</th><th>Qué hace</th><th>Beneficio</th></tr>
+</thead>
+<tbody>
+<tr><td>Minificación</td><td>Comprime el código</td><td>Archivos más livianos, carga más rápida</td></tr>
+<tr><td>Tree shaking</td><td>Elimina lo no usado</td><td>Menos código descargado</td></tr>
+<tr><td>Hashes</td><td>Nombre único por versión</td><td>Sin problemas de caché al actualizar</td></tr>
+<tr><td>División de código</td><td>Chunks por página</td><td>El usuario carga solo lo que necesita</td></tr>
+</tbody>
+</table>
+
+<h2>La carpeta dist</h2>
+<p>dist es el resultado final: archivos HTML, CSS y JS listos para servirse. Esta carpeta no se edita a mano, no se sube a Git (está en .gitignore) y no se toca. La genera el build cada vez.</p>
+<pre><code>dist/
+  index.html
+  assets/
+    index-9f2c1a.js
+    index-5d8b2e.css
+    Dashboard-3a7e9f.js</code></pre>
+<p>Cuando desplegaste en Vercel o Netlify, la plataforma ejecutó el build y subió exactamente esta carpeta.</p>
+
+<h3>Por qué no se sube a Git</h3>
+<p>dist es un producto derivado: se genera siempre desde el código fuente con el mismo comando. Subirla al repositorio significa guardar dos copias de la verdad (el código y su resultado), que se desincronizan en cuanto alguien cambia uno solo. La regla es simple: el repo guarda las fuentes, el build produce los artefactos.</p>
+
+<h2>Variables de entorno en desarrollo</h2>
+<p>Las variables de entorno guardan configuraciones que cambian según el entorno, como la URL de la API. En Vite se escriben en un archivo .env en la raíz del proyecto.</p>
+<pre><code># .env (desarrollo local)
+VITE_API_URL=http://localhost:3000/api</code></pre>
+<pre><code>// En tu código
+const API_URL = import.meta.env.VITE_API_URL;</code></pre>
+<p>Solo las variables que empiezan con VITE_ quedan visibles en el frontend. Las demás no se incluyen en el build.</p>
+
+<h3>El objeto import.meta.env</h3>
+<p>Vite expone las variables de entorno a tu código a través de <code>import.meta.env</code>. Las que empiezan con <code>VITE_</code> son las únicas que el frontend puede leer; el prefijo es la frontera de seguridad. Si tu servicio usa <code>VITE_API_URL</code>, el mismo archivo de servicios funciona en desarrollo y en producción sin tocar una línea.</p>
+
+<h2>Variables de entorno de producción</h2>
+<p>En producción no se usa el .env local. Las variables se configuran en el panel de la plataforma de deploy, en el apartado Environment Variables.</p>
+<pre><code># En Vercel o Netlify, en la sección Environment Variables
+VITE_API_URL=https://api.miapp.com</code></pre>
+<p>En el build, Vite reemplaza import.meta.env.VITE_API_URL por el valor que haya en la plataforma. El mismo código, sin cambios, funciona con URLs distintas en cada entorno.</p>
+
+<h3>Un código, muchos entornos</h3>
+<p>Ese es el punto central: no se edita el código por entorno, se editan las variables. Desarrollo, pruebas y producción comparten los mismos archivos fuente; lo único que cambia es el valor que se inyecta en el build. Los equipos configuran un entorno por ambiente y el pipeline decide cuál usar en cada deploy.</p>
+
+<h2>Secretos y variables públicas</h2>
+<p>Importante: todo lo que empiece con VITE_ viaja en el bundle y cualquiera puede leerlo desde el navegador.</p>
+<ul>
+<li><strong>Público (puede ir en VITE_):</strong> URL de la API, claves públicas de mapas o analytics.</li>
+<li><strong>Privado (nunca en VITE_):</strong> contraseñas de base de datos, tokens de servidor, claves secretas.</li>
+</ul>
+<p>Los secretos se manejan del lado del backend. El frontend solo recibe datos públicos.</p>
+
+<h3>Qué puede ir en VITE_ y qué no</h3>
+<table>
+<thead>
+<tr><th>Tipo</th><th>Ejemplo</th><th>¿Puede ir en VITE_?</th></tr>
+</thead>
+<tbody>
+<tr><td>URL pública</td><td>VITE_API_URL</td><td>Sí</td></tr>
+<tr><td>Clave pública de mapas</td><td>VITE_MAPS_KEY</td><td>Sí</td></tr>
+<tr><td>Token de servidor</td><td>SECRETO_DB</td><td>No, solo backend</td></tr>
+<tr><td>Clave privada de pago</td><td>TOKEN_PASARELA</td><td>No, solo backend</td></tr>
+</tbody>
+</table>
+
+<h2>Base path</h2>
+<p>Si tu app se sirve desde la raíz, no hay nada que configurar. Pero si vive en una subcarpeta, como https://mi-sitio.com/app, se configura el base en vite.config.js.</p>
+<pre><code>export default defineConfig({
+  base: "/app/",
+  plugins: [react()],
+});</code></pre>
+<p>El base ajusta las rutas de los assets dentro del HTML para que las imágenes y scripts apunten al lugar correcto.</p>
+
+<h3>Cuándo hace falta tocarlo</h3>
+<p>La mayoría de los deploys de Vercel y Netlify se sirven desde la raíz del dominio y no necesitan base. El base se vuelve relevante cuando el sitio vive dentro de una ruta (una carpeta de una web existente) o en un dominio con varios proyectos. Si los assets se rompen al abrir la app, el primer sospechoso es esta configuración.</p>
+
+<h2>Probar el build con npm run preview</h2>
+<p>Después de construir, Vite ofrece un servidor local que sirve exactamente la carpeta dist. Es la forma correcta de probar la versión de producción antes de desplegar.</p>
+<pre><code>npm run build
+npm run preview</code></pre>
+<p>Preview abre tu app optimizada en http://localhost:4173. Prueba aquí la navegación, el lazy loading y las variables de entorno, porque es lo que va a ver el usuario real.</p>
+
+<h3>Qué probar en preview</h3>
+<p>La navegación entre páginas (para detectar rutas rotas), el lazy loading (para ver los chunks cargando) y los servicios que usan variables de entorno (para confirmar que llegó el valor correcto). Si algo falla en preview, fallará en producción: es tu última red de seguridad antes de gastar un deploy.</p>
+
+<h2>Ejemplo completo: de .env a producción</h2>
+<p>Recorramos el flujo completo con un caso real de tu curso.</p>
+<pre><code>// 1. En desarrollo creas tu .env
+// VITE_API_URL=http://localhost:3000/api
+
+// 2. Tu servicio usa la variable
+const API_URL = import.meta.env.VITE_API_URL;
+
+export async function obtenerProductos(): Promise&lt;Producto[]&gt; {
+  const res = await fetch(`${API_URL}/productos`);
+  if (!res.ok) throw new Error("No se pudieron cargar los productos");
+  return res.json();
+}</code></pre>
+<p>Después del build:</p>
+<ol>
+<li>Ejecutas <code>npm run build</code> y revisas la carpeta <code>dist</code>.</li>
+<li>Confirmas los nombres con hash y los chunks de las páginas lazy.</li>
+<li>Configuras <code>VITE_API_URL=https://api.miapp.com</code> en el panel de Vercel o Netlify.</li>
+<li>Despliegas y el build inyecta la URL de producción.</li>
+<li>El mismo servicio que corría contra localhost ahora habla con la API real.</li>
+</ol>
+<p>Ningún archivo de código cambió entre entornos: solo la variable.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo, los entornos se configuran una vez y el pipeline los usa de forma automática: desarrollo apunta a la API de pruebas, producción a la API real, y los valores se guardan en el panel de la plataforma con acceso restringido. Nadie comparte el <code>.env</code> por chat ni lo sube al repo; cada persona genera el suyo local y la plataforma gestiona los demás. El build y el preview corren en cada pull request antes de la revisión.</p>
+
+<div class="callout tip"><strong class="tag">Tip</strong> Antes de cada deploy ejecuta npm run build y npm run preview en tu máquina. Detectas errores de producción sin gastar un deploy.</div>
+
+<div class="callout warn"><strong class="tag">Cuidado</strong> Si cambias una variable de entorno en la plataforma, el deploy debe volver a construir. Las variables se inyectan en el build, no en el navegador, así que el cambio no es inmediato.</div>
+
+<div class="callout danger"><strong class="tag">Alerta</strong> El error grave en este tema es subir el archivo <code>.env</code> al repositorio o usar variables <code>VITE_</code> para secretos reales. El archivo <code>.env</code> debe estar en el <code>.gitignore</code>: si se publica, cualquiera que clone tu repo lee tus configuraciones y, si contiene un token, ese token queda comprometido. La corrección es rotar el secreto, eliminar el archivo del historial y mover todo lo privado al backend, que sí puede manejar variables sin exponerlas al navegador.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un archivo .env con VITE_API_URL apuntando a tu API de desarrollo.</li>
+<li>Usa import.meta.env.VITE_API_URL en tu servicio de datos.</li>
+<li>Ejecuta npm run build y explora la carpeta dist.</li>
+<li>Revisa los nombres con hash y comprueba que hay un chunk por cada página lazy.</li>
+<li>Ejecuta npm run preview y prueba la app como lo haría un usuario.</li>
+</ol>
+<p class="lesson-end">Ahora sabes exactamente qué se publica y cómo controlar cada entorno.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "LNG-COM-001",
+  "slug": "lng-com-001",
+  "titulo": "Comunicación oral",
+  "facultad": "LNG",
+  "departamento": "LNG-GEN",
+  "descripcion": "Técnicas de comunicación verbal y no verbal, organización de discursos, manejo del escenario, persuasión y presentación de ideas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de comunicación oral"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de comunicación oral en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LNG-COM.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-COM-001/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-COM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 27,
+  "proyectos": 1,
+  "color": "#0f766e"
+}

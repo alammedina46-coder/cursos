@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en AWS, Azure y GCP - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad en AWS, Azure y GCP</h1>
+<p class="lead">Los tres grandes proveedores de nube —AWS, Azure y GCP— resuelven los mismos problemas con nombres distintos: redes, identidades, almacenamiento, monitoreo. Aprender a traducir entre ellos es la habilidad más rentable del área, porque las empresas usan uno, dos o los tres a la vez. Esta lección recorre las piezas de seguridad equivalentes en cada plataforma y cómo se revisan con sus líneas de comando.</p>
+
+<blockquote>
+No hay que aprender tres mundos separados: hay que aprender un solo modelo de seguridad en la nube y saber dónde está cada pieza en cada proveedor. Un security group de AWS, un network security group de Azure y una firewall rule de GCP son el mismo concepto con tres manuales.
+</blockquote>
+
+<h2>El mapa de equivalencias entre proveedores</h2>
+<p>Antes de comparar detalles, conviene tener el mapa de traducción. Cada proveedor estructura sus servicios parecido: un servicio de máquinas, uno de objetos, uno de identidades, uno de monitoreo y uno de gestión de secretos. Saber nombrar la pieza en cada plataforma es la mitad del trabajo.</p>
+<table>
+<thead>
+<tr><th>Concepto</th><th>AWS</th><th>Azure</th><th>GCP</th></tr>
+</thead>
+<tbody>
+<tr><td>Identidades</td><td>IAM, roles y policies</td><td>Entra ID (Azure AD)</td><td>IAM y Cloud Identity</td></tr>
+<tr><td>Almacenamiento de objetos</td><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr>
+<tr><td>Máquinas virtuales</td><td>EC2</td><td>Azure Virtual Machines</td><td>Compute Engine</td></tr>
+<tr><td>Firewall virtual</td><td>Security groups</td><td>Network Security Groups</td><td>Firewall rules (VPC)</td></tr>
+<tr><td>Secretos</td><td>Secrets Manager</td><td>Key Vault</td><td>Secret Manager</td></tr>
+<tr><td>Monitoreo de postura</td><td>Security Hub</td><td>Defender for Cloud</td><td>Security Command Center</td></tr>
+<tr><td>Logs de auditoría</td><td>CloudTrail</td><td>Azure Monitor / Activity Log</td><td>Cloud Audit Logs</td></tr>
+</tbody>
+</table>
+<p>La lista se estira mucho más, pero el patrón queda claro: cuando sabés qué servicio cumple cada rol, el resto es consultar la documentación para el nombre exacto y la sintaxis de configuración.</p>
+
+<h3>Los servicios gestionados y la reducción de superficie</h3>
+<p>Una regla práctica de seguridad en los tres proveedores: preferir el servicio gestionado cuando existe. Una base de datos gestionada (RDS, Azure SQL, Cloud SQL) tiene parcheo, cifrado y backup por defecto que una máquina con PostgreSQL instalado a mano no tiene. Menos superficie que administrar, menos errores que cometer.</p>
+
+<h2>La red en cada plataforma</h2>
+<p>El firewall virtual es donde se ve la disciplina: cada máquina o subred expuesta es una puerta al atacante. Las tres plataformas siguen la misma filosofía: negar por defecto y permitir lo mínimo y justificado. La práctica de auditoría es listar las reglas y preguntar por cada una "por qué está abierto esto".</p>
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El hallazgo más repetido en las auditorías de los tres proveedores es el puerto de base de datos (3306, 5432, 1433) abierto a 0.0.0.0/0 o a 0.0.0.0/0 en algún grupo de red. Un proveedor no puede salvarte de una regla mal escrita: la plataforma te deja hacerlo y tu política es la que lo impide. La corrección es doble: revisión de reglas en el pipeline y segmentación de redes que separe lo privado de lo público.
+</div>
+<p>Las tres plataformas ofrecen también VPC privadas, VPN y nubes privadas virtuales para aislamiento total. El diseño recomendado es que los recursos que no deben ser públicos nunca tengan IP pública ni ruta de entrada desde internet.</p>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+Administrar la nube a mano desde la consola web es el origen de la mayoría de los desvíos: nadie sabe quién abrió qué, los cambios no se versionan y el entorno termina siendo un mapa mental que vive en una sola cabeza. La corrección es infraestructura como código: los recursos se declaran en Terraform o en las plantillas del proveedor, se revisan en pull requests y se despliegan por pipeline. La consola queda para emergencias y exploración, nunca para el día a día de la configuración de seguridad.
+</div>
+
+<h2>Datos: cifrado en reposo y en tránsito</h2>
+<p>El cifrado de datos es responsabilidad del cliente incluso cuando el proveedor lo ofrece gestionado. La buena noticia: en los tres proveedores el cifrado en reposo está activo por defecto para los servicios principales, y las claves pueden ser gestionadas por el proveedor (SSE-S3, Azure managed keys, Google-managed keys) o por el cliente (KMS, Key Vault, Cloud KMS).</p>
+<table>
+<thead>
+<tr><th>Decisión</th><th>Recomendado</th><th>Error típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Cifrado en reposo</td><td>Activo por defecto en todos los servicios</td><td>Desactivarlo "para que sea más rápido"</td></tr>
+<tr><td>Claves de cifrado</td><td>Gestionadas por el cliente (KMS)</td><td>Usar siempre la misma clave de cuenta</td></tr>
+<tr><td>Cifrado en tránsito</td><td>TLS obligatorio en todo</td><td>Conectar servicios internos sin TLS</td></tr>
+<tr><td>Rotación de claves</td><td>Automática o por calendario</td><td>Claves de 2015 todavía en uso</td></tr>
+</tbody>
+</table>
+<p>La auditoría de datos en la nube revisa tres preguntas: ¿qué hay guardado, dónde está cifrado y quién puede leerlo? Las herramientas de postura de cada proveedor responden las tres en un dashboard: recursos sin cifrar, buckets con acceso público y claves sin rotar.</p>
+
+<h3>Los logs de auditoría: la prueba de lo que pasó</h3>
+<p>Cada proveedor registra las acciones administrativas: AWS con <strong>CloudTrail</strong>, Azure con el <strong>Activity Log</strong> y GCP con <strong>Cloud Audit Logs</strong>. Esos logs son la materia prima de la respuesta a incidentes: quién creó qué, quién abrió qué regla y cuándo. Un entorno de nube sin auditoría activada es un incidente que nunca se va a poder explicar.</p>
+
+<h2>Las diferencias que importan al operar</h2>
+<p>Más allá de las equivalencias, cada proveedor tiene matices que se aprenden operando: AWS es el más usado y el que más documentación y certificaciones tiene; Azure se integra con el mundo Windows y con el directorio corporativo (Entra ID), lo que lo hace natural en empresas con Office; GCP se destaca en datos y machine learning, con un modelo de red global unificado. Para el profesional de seguridad, la diferencia práctica está en dónde trabaja la empresa, no en cuál "es mejor".</p>
+<table>
+<thead>
+<tr><th>Área</th><th>AWS</th><th>Azure</th><th>GCP</th></tr>
+</thead>
+<tbody>
+<tr><td>Detección de amenazas</td><td>GuardDuty</td><td>Microsoft Defender for Cloud</td><td>Security Command Center</td></tr>
+<tr><td>Directorio corporativo</td><td>IAM + SSO</td><td>Entra ID (nativo AD)</td><td>Cloud Identity / Workspace</td></tr>
+<tr><td>Compliance principal</td><td>Artifact, Well-Architected</td><td>Service Trust Portal</td><td>Compliance Reports Manager</td></tr>
+<tr><td>Infraestructura como código</td><td>CloudFormation</td><td>ARM / Bicep</td><td>Deployment Manager</td></tr>
+</tbody>
+</table>
+<p>El patrón de la tabla vale más que los nombres: cada proveedor tiene detección de amenazas, directorio, compliance e IaC, y el profesional que aprende a encontrar la pieza en un proveedor sabe buscarla en los otros dos. La especialización profunda viene después, con la certificación del proveedor que use tu empresa.</p>
+<p>Las certificaciones (AWS Certified Security, Azure Security Engineer, GCP Professional Cloud Security) no validan magia: validan que sabés nombrar y configurar estas piezas en ese proveedor. El camino recomendado es dominar un proveedor en profundidad y tener un mapa claro de los otros dos, que es exactamente el nivel que se pide en la mayoría de los puestos de seguridad en la nube.</p>
+
+<h3>El costo de la complejidad multi-nube</h3>
+<p>Operar dos o tres nubes a la vez multiplica la superficie y la carga: políticas distintas, herramientas distintas, permisos que no se traducen. Las empresas multi-nube lo hacen por necesidad (adquisiciones, capacidades específicas) y el equipo de seguridad responde con una capa de abstracción: políticas en lenguaje común, infraestructura como código con Terraform que habla con todos y monitoreo centralizado. La nube única de un proveedor es más simple de asegurar; la multi-nube requiere más disciplina, no más herramientas.</p>
+
+<h2>Ejemplo completo: revisar la exposición con las tres CLIs</h2>
+<p>Un flujo de auditoría básico repetido en los tres proveedores, sobre cuentas propias. Las tres líneas de comando hacen lo mismo: verificar la identidad activa, listar el almacenamiento y comprobar el acceso público de un recurso de prueba.</p>
+<pre><code># AWS: identidad y bucket público
+aws sts get-caller-identity
+aws s3 ls
+aws s3 ls s3://bucket-de-prueba --no-sign-request
+
+# Azure: suscripciones y blob con acceso público
+az account show
+az storage account list
+az storage blob list --account-name micuenta --container-name pruebas
+
+# GCP: proyecto y bucket con acceso público
+gcloud config list project
+gcloud storage ls
+gcloud storage ls gs://bucket-de-prueba</code></pre>
+<p>El patrón de las tres es idéntico: primero saber con qué identidad estás trabajando (porque el error de cuenta equivocada es el más común), después listar lo que existe y finalmente probar el acceso sin credenciales para detectar exposición. Dominar este patrón en un proveedor hace que los otros dos se aprendan por analogía.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Las tres CLIs son instalables localmente y las tres funcionan con credenciales de prueba: las de AWS con el free tier, Azure con su crédito inicial y GCP con los USD 300 de prueba. Configurar las tres en tu máquina y repetir el mismo ejercicio de auditoría en cada una es el mejor entrenamiento de traducción que existe, todo dentro de tus cuentas.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se aprende el proveedor de la empresa</strong>: la mayoría de las empresas usa uno principal; el profesional de seguridad lo domina y conoce las equivalencias de los otros dos para migrar o interoperar.</li>
+<li><strong>Se centraliza la postura</strong>: una herramienta de CSPM (o el nativo del proveedor) consolida los hallazgos de las cuentas en un solo reporte con severidad y dueño.</li>
+<li><strong>Se automatiza el despliegue seguro</strong>: Terraform declara la infraestructura con políticas de seguridad incorporadas, y el escaneo de la configuración corre antes del deploy.</li>
+<li><strong>Se auditan los logs</strong>: los logs de auditoría de cada proveedor se integran al SIEM de la organización y alimentan alertas de acciones administrativas inusuales.</li>
+<li><strong>Se validan las configuraciones con benchmarks</strong>: el CIS publica benchmarks específicos para AWS, Azure y GCP, y la postura se mide contra ellos de forma continua.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá la CLI de uno de los proveedores (la de AWS o GCP) y autenticate contra tu cuenta de prueba.</li>
+<li>Repetí el patrón de auditoría de esta lección: identidad, lista de recursos y prueba de acceso público.</li>
+<li>Creá un bucket público, detectalo con el comando de acceso sin credenciales y corregilo con el bloqueo de acceso público.</li>
+<li>Activá el cifrado en reposo en un recurso de tu cuenta y verificá con la CLI que quedó cifrado.</li>
+<li>Escribí un párrafo que traduzca entre proveedores: cómo se llama el servicio de identidades, el de almacenamiento y el de auditoría en cada uno.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya operás la seguridad de una plataforma de nube real y sabés traducir sus conceptos a las otras dos.</p>
+<p class="lesson-end">Siguiente lección: IAM en la nube.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

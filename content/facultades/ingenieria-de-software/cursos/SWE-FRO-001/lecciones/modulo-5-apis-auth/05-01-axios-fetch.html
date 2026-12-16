@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axios y Fetch avanzado con interceptores - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 5 · Consumir APIs y autenticación</span>
+</header>
+<main class="lesson-content">
+  <h1>Axios y Fetch avanzado con interceptores</h1>
+  <p class="lead">Hasta ahora has consumido APIs con <code>fetch</code> de forma directa. En esta lección vas a ver por qué en proyectos reales se prefiere Axios, cómo crear una instancia configurada con la URL real del backend del curso y cómo los interceptores evitan repetir el código de autenticación en cada petición.</p>
+
+  <blockquote>Una petición HTTP es un mensaje con tres partes: <strong>URL</strong>, <strong>método</strong> y <strong>cabeceras</strong> (más un cuerpo opcional). Un cliente HTTP como <code>fetch</code> o Axios no hace otra cosa que automatizar la construcción de esos mensajes. Por eso existen los interceptores: son el punto donde la librería te deja tocar cada mensaje antes de enviarlo y después de recibirlo, una sola vez, para toda la aplicación.</blockquote>
+
+  <h2>¿Qué diferencia hay entre fetch y Axios?</h2>
+  <p>Ambos hacen lo mismo: enviar peticiones HTTP y recibir respuestas. La diferencia está en el nivel de comodidad y en las facilidades que te dan para construir aplicaciones grandes.</p>
+  <table>
+    <thead>
+      <tr><th>Característica</th><th>fetch (nativo)</th><th>Axios</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Convierte la respuesta a JSON</td><td>No: tienes que llamar a <code>.json()</code> a mano</td><td>Sí: llega lista en <code>res.data</code></td></tr>
+      <tr><td>Errores HTTP (404, 500)</td><td>No lanzan excepción; hay que revisar <code>res.ok</code></td><td>Lanzan error con <code>error.response.status</code></td></tr>
+      <tr><td>Interceptores</td><td>No incluidos</td><td>Sí, de petición y de respuesta</td></tr>
+      <tr><td>Timeout global</td><td>No: hay que usar <code>AbortController</code> en cada llamada</td><td>Sí, se configura una vez en la instancia</td></tr>
+      <tr><td>Cancelación de peticiones</td><td><code>AbortController</code></td><td><code>AbortController</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>¿Cuándo conviene cada uno?</h3>
+  <ul>
+    <li><strong>fetch</strong>: cuando no quieres ninguna dependencia o trabajas en un proyecto pequeño sin autenticación.</li>
+    <li><strong>Axios</strong>: cuando todas las peticiones comparten baseURL, token y lógica de errores, que es exactamente nuestro caso.</li>
+    <li>En este módulo usaremos Axios porque es la librería que encontrarás con más frecuencia en los trabajos reales.</li>
+  </ul>
+
+  <h2>Instalar Axios</h2>
+  <p>Axios se instala con npm en la carpeta de tu proyecto React. Es un paquete de cliente, así que debe aparecer en <code>dependencies</code>, no en <code>devDependencies</code>.</p>
+  <pre><code>npm install axios</code></pre>
+
+  <h2>Crear una instancia con baseURL</h2>
+  <p>El backend del curso hermano de este portal corre en <code>http://localhost:3000</code> y toda su API vive bajo el prefijo <code>/api</code>. En lugar de escribir la URL completa en cada llamada, creamos una instancia de Axios con la <code>baseURL</code> configurada una sola vez.</p>
+  <pre><code>import axios from 'axios';
+
+export const api = axios.create({
+  baseURL: 'http://localhost:3000/api',
+  timeout: 10000,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+// Uso en cualquier archivo del proyecto:
+api.post('/auth/login', { email, password });
+api.get('/productos');</code></pre>
+
+  <h3>Por qué es obligatorio el prefijo /api</h3>
+  <p>El proyecto de backend enruta su API bajo <code>/api</code>: si escribes <code>http://localhost:3000</code> sin el prefijo, obtienes un 404 o la página por defecto del servidor. Es un error clásico que se arregla en segundos cuando entiendes el contrato real de tu backend.</p>
+
+  <h2>Interceptor de petición: agregar el token</h2>
+  <p>Un interceptor de petición se ejecuta antes de enviar cada llamada. Aquí leemos el token guardado (la clave es <code>token</code>) y lo añadimos como cabecera <code>Authorization</code>, sin tocar el resto del código del proyecto.</p>
+  <pre><code>api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = 'Bearer ' + token;
+  }
+  return config;
+});</code></pre>
+
+  <h3>Qué significa el esquema Bearer</h3>
+  <p>La cabecera se escribe como <code>Authorization: Bearer eyJhbGci...</code>. La palabra <strong>Bearer</strong> le dice al servidor: "el portador de este token es quien me autentica". Si envías el token por otro sitio (por ejemplo en la URL), lo expondrías en los logs y en el historial del navegador.</p>
+
+  <h2>Interceptor de respuesta: manejar el 401</h2>
+  <p>Cuando el token expira, el backend responde con 401. El interceptor de respuesta lo detecta. En el proyecto del curso no existe endpoint de refresh, así que la acción correcta es limpiar la sesión y redirigir al login.</p>
+  <pre><code>api.interceptors.response.use(
+  (response) =&gt; response,
+  (error) =&gt; {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);</code></pre>
+
+  <h3>El refresh como mejora opcional</h3>
+  <p>El flujo de access token + refresh token se explica de forma conceptual en el Módulo 4 del backend, pero el proyecto del curso <strong>no lo implementa</strong>: no existe <code>/api/refresh</code>. Si algún día tu API sí lo expone, el interceptor de respuesta puede renovar el token y reintentar la petición original. Si no lo tiene, como en nuestro caso, usa solo el token de acceso y redirige al login al recibir 401.</p>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> El proyecto del curso no expone un endpoint <code>/api/refresh</code>. No intentes llamarlo porque obtendrás un 404. El refresh se enseña como concepto para que lo reconozcas en otros proyectos, pero con esta API se usa un único token.</div>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> <strong>Bucle infinito en el interceptor de refresh.</strong> Si dentro del interceptor de respuesta vuelves a llamar a la misma instancia de Axios y ese reintento vuelve a responder 401, el interceptor se dispara otra vez y el ciclo no termina: la app se queda haciendo peticiones en cadena hasta colgarse. <strong>Corrección:</strong> marca la petición reintentada con una bandera (por ejemplo <code>_retry</code>) y solo reintenta una vez, o excluye la URL de refresh del interceptor. En el proyecto del curso, que no tiene refresh, la corrección es aún más simple: al recibir 401 limpias la sesión y rediriges, sin reintentar.</div>
+
+  <h2>Timeouts y errores de red</h2>
+  <p>El <code>timeout</code> de la instancia corta la petición si el servidor tarda demasiado. Los errores de red (sin conexión, servidor caído) lanzan un error que no tiene <code>response</code>. Saber distinguir los tres tipos de error es lo que te permite dar mensajes útiles.</p>
+  <pre><code>try {
+  const res = await api.get('/productos', {
+    params: { pagina: 1, limite: 10 },
+  });
+  console.log(res.data.productos);
+} catch (error) {
+  if (error.response) {
+    console.log('El servidor respondió con estado', error.response.status);
+  } else if (error.request) {
+    console.log('No se recibió respuesta del servidor');
+  } else {
+    console.log('Error al configurar la petición', error.message);
+  }
+}</code></pre>
+
+  <h3>Los tres tipos de error de Axios</h3>
+  <ul>
+    <li><code>error.response</code>: el servidor respondió con un estado HTTP (404, 401, 500...).</li>
+    <li><code>error.request</code>: la petición se envió pero no llegó respuesta (servidor caído o timeout).</li>
+    <li>Ninguno de los dos: el fallo ocurrió al construir la petición, antes de enviarla.</li>
+  </ul>
+
+  <h2>Ejemplo completo: un módulo de API listo para producción</h2>
+  <p>Vamos a armar el archivo <code>api.js</code> que usarás en todo el módulo: instancia, interceptor de token e interceptor de 401, todo en un solo lugar.</p>
+  <pre><code>import axios from 'axios';
+
+export const api = axios.create({
+  baseURL: 'http://localhost:3000/api',
+  timeout: 10000,
+});
+
+api.interceptors.request.use((config) =&gt; {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = 'Bearer ' + token;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) =&gt; response,
+  (error) =&gt; {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);</code></pre>
+  <p>Y un componente que consume el endpoint protegido <code>GET /api/pedidos</code>, que devuelve los pedidos del usuario logueado (puede llegar como array o como <code>{ pedidos: [...] }</code>):</p>
+  <pre><code>import { useState, useEffect } from 'react';
+import { api } from './api';
+
+export function Pedidos() {
+  const [pedidos, setPedidos] = useState([]);
+
+  useEffect(() =&gt; {
+    api.get('/pedidos')
+      .then((res) =&gt; setPedidos(res.data.pedidos ?? res.data))
+      .catch((error) =&gt; console.error('No se pudieron cargar los pedidos', error));
+  }, []);
+
+  return (
+    &lt;ul&gt;
+      {pedidos.map((p) =&gt; (
+        &lt;li key={p.id}&gt;{p.descripcion}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En los equipos de producción suele existir un único archivo de configuración del cliente HTTP (por ejemplo <code>src/services/api.js</code>) que todos los demás importan. Ese archivo concentra las convenciones: baseURL por entorno (desarrollo, staging, producción), cabeceras comunes, interceptores de autenticación y un manejo de errores centralizado que registra en herramientas de monitoreo. Los interceptores no sustituyen el manejo de errores de cada componente: centralizan la parte transversal (auth, logs, métricas) y dejan los mensajes de interfaz en manos de la pantalla que los necesita.</p>
+
+  <h2>Resumen de buenas prácticas</h2>
+  <ul>
+    <li>Una sola instancia de Axios con <code>baseURL: 'http://localhost:3000/api'</code> y <code>timeout</code>.</li>
+    <li>Interceptor de petición para inyectar el token en cada llamada.</li>
+    <li>Interceptor de respuesta para limpiar la sesión ante un 401 (y hacer refresh solo si tu API lo expone).</li>
+    <li>Siempre distinguir entre error de red y error HTTP.</li>
+    <li>Nunca guardes secretos en el código ni envíes tokens por la URL: las cabeceras son el lugar correcto.</li>
+  </ul>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Instala Axios en tu proyecto y crea una instancia con <code>baseURL: 'http://localhost:3000/api'</code>.</li>
+    <li>Configura un interceptor de petición que agregue <code>Authorization</code> si existe un token en <code>localStorage</code>.</li>
+    <li>Llama a <code>POST /api/auth/registro</code> con datos de prueba, guarda la clave <code>token</code> de la respuesta y luego pide <code>GET /api/pedidos</code> para comprobar que el encabezado se añade solo.</li>
+  </ol>
+  <p>Con esto ya tienes la base para hablar con la API del curso hermano de backend de este portal.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

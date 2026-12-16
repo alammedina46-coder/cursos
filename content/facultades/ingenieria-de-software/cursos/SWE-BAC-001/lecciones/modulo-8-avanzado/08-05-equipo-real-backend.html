@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo se trabaja en un equipo real de backend - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cómo se trabaja en un equipo real de backend</h1>
+<p class="lead">Saber programar es solo la mitad del trabajo de un backend developer. El resto es trabajar con otras personas: tickets, pull requests, code reviews, reuniones, ambientes de producción y responder cuando algo se rompe a las 3 de la mañana. En esta lección vas a ver el día a día real de un equipo de backend para llegar preparado a tu primer trabajo.</p>
+
+<h2>El día a día de un backend developer</h2>
+<p>Un día típico mezcla código con colaboración:</p>
+<ol>
+  <li>Reunión corta de equipo (daily standup): qué hiciste ayer, qué harás hoy, con qué te bloqueaste.</li>
+  <li>Elegir un ticket (tarea) del tablero, aclarar dudas de requisitos con el product owner.</li>
+  <li>Implementar el cambio en una rama nueva, con tests.</li>
+  <li>Abrir un pull request y esperar el code review de tus compañeros.</li>
+  <li>Revisar los pull requests de otros.</li>
+  <li>Desplegar (o revisar que el deploy automático haya ido bien).</li>
+  <li>Responder incidentes y apoyar a otros equipos (frontend) que consumen tu API.</li>
+</ol>
+<blockquote>
+  <p>El trabajo de un backend no termina cuando el código compila: termina cuando el cambio está en producción, funcionando, monitoreado y documentado.</p>
+</blockquote>
+
+<h2>Cómo se organiza el trabajo: sprints y tickets</h2>
+<p>La mayoría de los equipos usa metodologías ágiles. En un <strong>sprint</strong> (ciclo de 1 a 2 semanas) el equipo se compromete a completar un conjunto de tickets. Las herramientas típicas son Jira, Linear o Trello.</p>
+<table>
+  <tr>
+    <th>Concepto</th>
+    <th>Qué es</th>
+    <th>Ejemplo real</th>
+  </tr>
+  <tr>
+    <td>Epic</td>
+    <td>Objetivo grande de negocio</td>
+    <td>"Sistema de pagos"</td>
+  </tr>
+  <tr>
+    <td>Story</td>
+    <td>Función con valor para el usuario</td>
+    <td>"Como cliente, quiero pagar con tarjeta"</td>
+  </tr>
+  <tr>
+    <td>Task / Bug</td>
+    <td>Cambio técnico o corrección</td>
+    <td>"Crear endpoint POST /pagos", "Arreglar 500 en login"</td>
+  </tr>
+</table>
+<p>Un ticket de backend bien escrito define: el problema, los criterios de aceptación, las rutas a tocar, y qué pruebas lo validan. Si el ticket no está claro, preguntas antes de escribir código, no después.</p>
+
+<h2>Git flow y pull requests</h2>
+<p>En el trabajo real, <strong>nadie</strong> hace push directo a <code>main</code>. El flujo estándar es: rama de feature, pull request, code review, merge. El deploy sale de <code>main</code> (o de una rama de release).</p>
+<pre><code># Flujo de trabajo típico con GitHub
+git checkout -b feat/crear-endpoint-pagos
+
+git add .
+git commit -m "feat(pagos): agregar endpoint POST /pagos"
+
+git push origin feat/crear-endpoint-pagos
+# Abres el Pull Request en GitHub y pides review</code></pre>
+<pre><code># Mensajes de commit con estilo convencional
+# feat: nueva funcionalidad
+# fix: corrección de bug
+# refactor: cambio interno sin cambiar comportamiento
+# docs: solo documentación
+# test: solo pruebas</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Mantén los pull requests pequeños y con un solo propósito. Un PR de 30 líneas se revisa y se mergea en minutos; uno de 3.000 líneas acumula contexto, se bloquea semanas y termina con conflictos gigantes.</div>
+
+<h2>Code review: qué se revisa y cómo recibir crítica</h2>
+<p>El <strong>code review</strong> es la lectura del código de otro desarrollador antes de integrarlo. No es un examen: es la mejor herramienta para atrapar bugs, mejorar calidad y compartir conocimiento.</p>
+<h3>Qué se revisa en un PR de backend</h3>
+<ul>
+  <li><strong>Correctitud:</strong> ¿el endpoint hace lo que dice el ticket?</li>
+  <li><strong>Casos borde:</strong> ¿qué pasa con inputs inválidos, usuarios no autenticados, datos vacíos?</li>
+  <li><strong>Seguridad:</strong> ¿hay validación, inyección SQL, secretos, CORS abierto?</li>
+  <li><strong>Rendimiento:</strong> ¿hay consultas N+1, falta de índices, trabajo pesado en el request?</li>
+  <li><strong>Errores:</strong> ¿los errores se manejan y se loguean correctamente?</li>
+  <li><strong>Tests:</strong> ¿cubre los casos importantes?</li>
+  <li><strong>Legibilidad:</strong> ¿un compañero lo entiende sin que se lo expliques?</li>
+</ul>
+<h3>Cómo recibir crítica (y sobrevivir)</h3>
+<ul>
+  <li>El comentario es sobre el código, no sobre ti.</li>
+  <li>No te pongas a la defensiva: pregunta el porqué y agradece las observaciones.</li>
+  <li>Usa los comentarios para aprender patrones del equipo.</li>
+  <li>Si no estás de acuerdo, argumenta con datos y alternativas, no con "a mí me funciona".</li>
+</ul>
+<div class="callout warn"><strong class="tag">Cuidado</strong> El error clásico del junior es responder "ya lo arreglo después" ante comentarios y mergear igual. En un equipo real, los PRs aprobados solo cuando los comentarios se resuelven. Aprende a pedir review cuando tu código está listo, no cuando "casi" está.</div>
+
+<h2>Documentación: tu API también se lee</h2>
+<p>Tu API la consumen otros: frontend, otras apps, otros equipos. Sin documentación, cada integración es un adivinar. Las formas más comunes:</p>
+<ul>
+  <li><strong>OpenAPI/Swagger:</strong> especificación que describe endpoints, parámetros y respuestas; puede generar UI interactiva automáticamente.</li>
+  <li><strong>README del repo:</strong> cómo correr el proyecto, variables de entorno, scripts.</li>
+  <li><strong>Docs en el código:</strong> JSDoc en funciones complejas y decisiones de diseño (ADRs).</li>
+</ul>
+<pre><code>// Ejemplo de documentación JSDoc en un servicio
+/**
+ * Crea un pedido y encola el email de confirmación.
+ * @param {Object} datos - { userId, items[], total }
+ * @returns {Promise&lt;Object&gt;} el pedido creado en la base de datos
+ * @throws {Error} si el stock no alcanza
+ */
+async function crearPedido(datos) {
+  // implementación...
+}</code></pre>
+
+<h2>Ambientes: dev, staging y producción</h2>
+<p>Un equipo serio no despliega directamente a producción. El código viaja por <strong>ambientes</strong>:</p>
+<table>
+  <tr>
+    <th>Ambiente</th>
+    <th>Para qué</th>
+    <th>Datos</th>
+  </tr>
+  <tr>
+    <td>dev</td>
+    <td>Desarrollo diario de cada persona</td>
+    <td>Local o datos de prueba</td>
+  </tr>
+  <tr>
+    <td>staging (qa)</td>
+    <td>Probar casi como producción, revisar integraciones</td>
+    <td>Datos sintéticos o copia anónima</td>
+  </tr>
+  <tr>
+    <td>production</td>
+    <td>Usuarios reales</td>
+    <td>Datos reales</td>
+  </tr>
+</table>
+<pre><code># Cada ambiente tiene sus variables de entorno
+# En la plataforma de hosting creas "environments" distintos
+# dev:    DATABASE_URL=postgres://dev/...   NODE_ENV=development
+# staging:DATABASE_URL=postgres://qa/...    NODE_ENV=production
+# prod:   DATABASE_URL=postgres://prod/...  NODE_ENV=production</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> El error más caro de un junior: correr <code>prisma migrate dev</code> o ejecutar un script de prueba contra producción, o apuntar la app local a la BD de producción. Nunca mezcles ambientes: verifica siempre qué <code>DATABASE_URL</code> y qué <code>NODE_ENV</code> estás usando antes de tocar datos.</div>
+
+<h2>Incidentes y debugging en producción</h2>
+<p>Las cosas se rompen, incluso con buen proceso. Cuando pasa, lo importante no es culpar a alguien, sino restaurar el servicio y aprender:</p>
+<ol>
+  <li>Detecta el problema (monitores, alertas, usuarios reportando).</li>
+  <li>Diagnostica con logs, métricas y trazas.</li>
+  <li>Mitiga rápido (rollback, feature flag, reiniciar servicio).</li>
+  <li>Corrige la causa raíz con un PR y tests.</li>
+  <li>Documenta el incidente y qué cambiará para que no se repita.</li>
+</ol>
+<pre><code># Lo primero que miras en un incidente: los logs con hora
+# 2026-08-05T03:12:01Z ERROR connection limit exceeded
+# 2026-08-05T03:12:02Z ERROR pool "default" full
+# Conclusión rápida: la BD llegó al límite de conexiones.
+# Mitigación típica: reducir pool size + subir límite de la BD.</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Aprende a leer logs con filtros: <code>grep ERROR</code>, buscar por usuario o por endpoint, comparar con la hora exacta del fallo. En sistemas modernos se usan herramientas de trazabilidad (Datadog, Sentry, Grafana) que correlacionan todo automáticamente.</div>
+
+<h2>Soft skills que piden (y cuentan en la entrevista)</h2>
+<ul>
+  <li><strong>Comunicación clara:</strong> explicar problemas técnicos a no técnicos y a otros devs.</li>
+  <li><strong>Curiosidad y aprendizaje:</strong> leer docs, probar, preguntar con criterio.</li>
+  <li><strong>Trabajo en equipo:</strong> colaborar en PRs, compartir conocimiento, pedir ayuda a tiempo.</li>
+  <li><strong>Gestión de la frustración:</strong> los bugs aparecen; la diferencia es cómo los atacas.</li>
+  <li><strong>Empatía con el usuario:</strong> tus decisiones de rendimiento y errores se sienten en el cliente final.</li>
+</ul>
+
+<h2>Qué se evalúa en entrevistas técnicas y cómo prepararte</h2>
+<p>En una entrevista de backend junior/trainee suelen evaluar:</p>
+<table>
+  <tr>
+    <th>Tema</th>
+    <th>Qué preguntan</th>
+  </tr>
+  <tr>
+    <td>HTTP y REST</td>
+    <td>Verbos, códigos de estado, diferencias entre GET y POST, idempotencia</td>
+  </tr>
+  <tr>
+    <td>Node y Express</td>
+    <td>Middlewares, manejo de errores, ciclo de vida del request</td>
+  </tr>
+  <tr>
+    <td>Bases de datos</td>
+    <td>SQL básico, relaciones, índices, por qué no N+1</td>
+  </tr>
+  <tr>
+    <td>Autenticación</td>
+    <td>JWT vs sesiones, hashing de contraseñas, flujo de login</td>
+  </tr>
+  <tr>
+    <td>Testing</td>
+    <td>Unit vs integration, qué casos son importantes</td>
+  </tr>
+  <tr>
+    <td>Sistema (live coding)</td>
+    <td>Diseñar un endpoint, una cola o un sistema simple en una pizarra o editor</td>
+  </tr>
+</table>
+<p>Cómo prepararte:</p>
+<ul>
+  <li>Ten 2 o 3 proyectos reales publicados (con deploy, BD y tests) para mostrar.</li>
+  <li>Practica explicar tus propios proyectos: qué problema resolviste y qué decidiste y por qué.</li>
+  <li>Resuelve ejercicios de live coding hablando en voz alta: comunica el razonamiento, no solo el resultado.</li>
+  <li>Domina tu stack elegido en profundidad antes que muchas cosas a medias.</li>
+</ul>
+<div class="callout warn"><strong class="tag">Cuidado</strong> El entrevistador prefiere "no lo sé, pero lo resolvería así..." a respuestas inventadas. Decir que no sabes y proponer el método para averiguarlo demuestra honestidad y método, las dos cosas que se buscan.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Escribe un ticket de ejemplo (tarea) para un endpoint nuevo, con criterios de aceptación claros.</li>
+  <li>Implementa ese endpoint en una rama de feature de tu proyecto y ábrelo como pull request.</li>
+  <li>Escribe 5 comentarios de code review sobre ese PR como si fueras otra persona (correctitud, seguridad, errores, tests, legibilidad).</li>
+  <li>Corrige los comentarios que encontraste y actualiza el PR.</li>
+  <li>Documenta el endpoint con JSDoc y un README de cómo levantarlo con sus variables de entorno.</li>
+  <li>Redacta el plan de respuesta a un incidente hipotético ("la API responde 500 tras un deploy") en 5 pasos, con qué revisarías primero.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

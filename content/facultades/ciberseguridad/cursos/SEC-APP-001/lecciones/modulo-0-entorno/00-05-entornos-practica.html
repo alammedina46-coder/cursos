@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entornos de práctica: DVWA, Juice Shop y WebGoat - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Entornos de práctica: DVWA, Juice Shop y WebGoat</h1>
+<p class="lead">No se aprende seguridad leyendo: se aprende atacando, y atacar exige un campo de tiro legal. Existen tres laboratorios clásicos que son vulnerables a propósito y corren en tu máquina con Docker: DVWA (PHP clásico), Juice Shop (tienda JavaScript moderna) y WebGoat (entrenamiento guiado de OWASP). Esta lección te enseña qué es cada uno, cómo levantarlo y qué vulnerabilidad practicar en cada uno.</p>
+
+<blockquote>
+Un laboratorio vulnerable no es un juguete: es el simulador donde entrenás el ojo clínico. Si aprendés a encontrar los fallos en estos entornos diseñados para fallar, después los vas a reconocer en aplicaciones reales.
+</blockquote>
+
+<h2>Qué es DVWA</h2>
+<p><strong>DVWA</strong> (Damn Vulnerable Web Application) es una aplicación PHP clásica, voluntariamente insegura. Es la más simple de las tres y la mejor para aprender los fundamentos, porque cada página demuestra una vulnerabilidad aislada: SQLi, XSS reflejado, XSS almacenado, command injection, file upload y más. Tiene un selector de <strong>nivel de seguridad</strong> (bajo, medio, alto, imposible) que permite ver la misma función vulnerable, mal corregida y bien corregida.</p>
+<table>
+<thead>
+<tr><th>Laboratorio</th><th>Tecnología</th><th>Estilo</th><th>Ideal para</th></tr>
+</thead>
+<tbody>
+<tr><td>DVWA</td><td>PHP + MySQL</td><td>Páginas aisladas por vulnerabilidad</td><td>Fundamentos y niveles de dificultad</td></tr>
+<tr><td>Juice Shop</td><td>Node.js + Angular</td><td>Tienda realista completa</td><td>Vulnerabilidades modernas y challenges</td></tr>
+<tr><td>WebGoat</td><td>Java + Spring</td><td>Curso guiado con lecciones</td><td>Aprender OWASP paso a paso</td></tr>
+</tbody>
+</table>
+
+<h3>El selector de nivel de DVWA</h3>
+<p>El concepto de <strong>nivel</strong> es central en seguridad: la misma consulta SQL se escribe de cuatro formas, desde la concatenación directa (vulnerable) hasta la consulta parametrizada (segura). Cambiar el nivel en DVWA no cambia la página, cambia la calidad de la defensa. Es la mejor manera de entender por qué las mitigaciones funcionan: viendo la misma función fallar, medio fallar y no fallar.</p>
+<p>El nivel "imposible" es el más valioso de los cuatro, aunque parezca contradictorio: no se practica atacándolo, se practica leyéndolo. Cada corrección de DVWA usa una técnica real de la industria (consulta parametrizada, token anti-CSRF, validación estricta), y comparar el código vulnerable del nivel "low" con el seguro del nivel "imposible" enseña exactamente qué cambia entre un sistema roto y uno arreglado.</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Cómo defiende</th><th>Para qué sirve practicar</th></tr>
+</thead>
+<tbody>
+<tr><td>Low</td><td>Sin defensa</td><td>Ver la vulnerabilidad pura y fácil</td></tr>
+<tr><td>Medium</td><td>Defensa débil y evadible</td><td>Ver el filtro y saltarlo</td></tr>
+<tr><td>High</td><td>Defensa fuerte</td><td>Entender qué bloquea y qué no</td></tr>
+<tr><td>Impossible</td><td>Mitigación correcta</td><td>Leer el código seguro como referencia</td></tr>
+</tbody>
+</table>
+
+<h2>Qué es Juice Shop</h2>
+<p><strong>OWASP Juice Shop</strong> es una tienda online moderna en Node.js y Angular, diseñada como un juego de challenges puntuados: cada vulnerabilidad es un "desafío" que otorga puntos, ordenados por dificultad y con pistas. No hay niveles que cambiar: la app es vulnerable "como si fuera real", con lógica de negocio, APIs REST, carrito, cupones, reviews y admin hidden. Es el campo ideal para vulnerabilidades modernas: XSS DOM, broken access control, deserialización, problemas de lógica y problemas de JWT.</p>
+
+<h3>La lógica de challenges</h3>
+<p>Juice Shop convierte la práctica en un juego con objetivos: "devolver el perfil de otro usuario", "lograr que el carrito diga que el total es cero", "acceder al panel de administración". Cada challenge tiene dificultad (estrella) y muchas pistas que se desbloquean con puntos. Esa estructura de metas es la más parecida a un programa de bug bounty: sabés que la falla existe, y tu trabajo es encontrarla.</p>
+
+<h2>Qué es WebGoat</h2>
+<p><strong>WebGoat</strong> es la herramienta de entrenamiento de OWASP: una serie de lecciones interactivas con teoría, código vulnerable y un objetivo que resolver en cada una. A diferencia de DVWA y Juice Shop, WebGoat te guía: cada lección explica la vulnerabilidad, te da el ejercicio y valida si lo resolviste. Viene acompañado de <strong>WebWolf</strong>, un servidor auxiliar para recibir peticiones y archivos del propio atacante.</p>
+
+<h3>Por qué empezar por DVWA y terminar en Juice Shop</h3>
+<p>El orden recomendado de práctica es DVWA primero (fundamentos aislados, niveles de dificultad), luego WebGoat (conceptos guiados de OWASP) y por último Juice Shop (aplicación completa con lógica real). Cada uno exige un nivel de integración distinto: en DVWA el fallo está aislado, en Juice Shop hay que encadenar conocimiento.</p>
+
+<h2>Levantarlos con Docker</h2>
+<p>Los tres corren como contenedores de Docker, aislados del sistema. Docker descarga la imagen y expone el puerto al host; el laboratorio queda disponible en el navegador en localhost. Los puertos que se usan en el curso son los estándar de cada imagen.</p>
+<pre><code># DVWA (PHP)
+docker run -d -p 8080:80 vulnerables/web-dvwa
+
+# Juice Shop (Node)
+docker run -d -p 3000:3000 bkimminich/juice-shop
+
+# WebGoat + WebWolf (Java)
+docker run -d -p 8081:8080 -p 9090:9090 webgoat/goatandwolf</code></pre>
+<p>Verificá con <code>docker ps</code> que los contenedores estén arriba y abrí cada uno en el navegador: DVWA en <code>http://127.0.0.1:8080</code>, Juice Shop en <code>http://127.0.0.1:3000</code> y WebGoat en <code>http://127.0.0.1:8081/WebGoat</code>.</p>
+
+<h3>Credenciales y primeros pasos</h3>
+<p>DVWA pide setup inicial (botón "Create/Reset Database") y luego login con <code>admin/password</code>. WebGoat pide crear una cuenta nueva en el primer ingreso. Juice Shop no pide cuenta: se explora como tienda anónima. Antes de atacar nada conviene bajar el nivel de DVWA a "low" para empezar con la versión más clara.</p>
+<p>Un detalle práctico de Juice Shop: al registrarse, la app crea una cuenta real con la que podés practicar lógica de negocio y broken access control con datos propios. Y WebGoat además guarda el progreso de las lecciones, así que conviene apuntar las soluciones de cada ejercicio en un cuaderno de campo, como se haría en una auditoría real.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es usar estos laboratorios contra servidores públicos o "levantar" la imagen en una red que no es solo tuya. Un contenedor vulnerable expuesto en una red compartida (café, universidad, empresa) es un riesgo que otro puede explotar. La corrección: correr los laboratorios solo en localhost (<code>-p 127.0.0.1:puerto</code>) y no dejar el contenedor corriendo cuando no lo usás.
+</div>
+
+<h2>Ejemplo completo: levantar DVWA y hacer el setup</h2>
+<p>Flujo de punta a punta para tener DVWA listo, desde la descarga hasta la primera sesión logueada.</p>
+<pre><code># 1. Descargar y correr el contenedor en localhost
+docker run -d --name dvwa-lab -p 127.0.0.1:8080:80 vulnerables/web-dvwa
+
+# 2. Confirmar que está corriendo
+docker ps --filter name=dvwa-lab
+
+# 3. Abrir en el navegador
+start http://127.0.0.1:8080
+
+# 4. Clic en "Create/Reset Database" (el setup crea las tablas)
+# 5. Login con admin / password
+# 6. Ir a DVWA Security y setear nivel "low"
+# 7. Navegar a "SQL Injection" y probar el payload clásico:
+#    http://127.0.0.1:8080/vulnerabilities/sqli/?id=1'or'1'='1</code></pre>
+<p>Cuando la consulta <code>id=1'or'1'='1</code> devuelve más de un usuario, el lab está listo y podés empezar a practicar SQLi en un entorno legal.</p>
+<p>Ese payload es el "hola mundo" de la seguridad web: cierra el string de la consulta, agrega una condición siempre verdadera y comenta el resto. En DVWA nivel low lo verás funcionar a la primera; en niveles más altos aprenderás por qué deja de funcionar. Guardar ese contraste en la memoria es más valioso que memorizar el payload: el payload cambia, el porqué no.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El lab se documenta</strong>: en un proyecto real de pentest se registra qué laboratorios y qué versiones se usaron, porque las técnicas cambian entre versiones.</li>
+<li><strong>Se practica la misma vulnerabilidad en los tres</strong>: por ejemplo SQLi en DVWA, WebGoat y Juice Shop, para ver cómo cambia el payload según la tecnología (SQL clásico, ORM, NoSQL).</li>
+<li><strong>Se usa el nivel "imposible" como referencia</strong>: cuando una función parece inquebrantable, se mira cómo la resolvió el nivel imposible de DVWA para aprender la mitigación correcta.</li>
+<li><strong>Se reciclan los hallazgos</strong>: los writeups personales de cada lab se convierten en apuntes y en ejemplos para el portafolio de auditoría.</li>
+<li><strong>Se respeta el tiempo de cada lab</strong>: DVWA se domina rápido pero se entiende profundo; Juice Shop es un pozo sin fondo de challenges. El plan de estudio del curso alterna los tres para que ninguna habilidad se oxide.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA con Docker y completá el setup inicial hasta tener la sesión logueada.</li>
+<li>Cambiá el nivel de seguridad de DVWA a "low" y navegá por las secciones del menú izquierdo; anotá qué vulnerabilidad muestra cada una.</li>
+<li>Levantá Juice Shop y resolvé el challenge más fácil: la nota del CEO escondida en la tienda.</li>
+<li>Levantá WebGoat y completá las dos primeras lecciones de la sección "General"; guardá las respuestas que te pidió.</li>
+<li>Escribí un párrafo comparando los tres laboratorios: cuál te sirvió para entender la vulnerabilidad, cuál para el flujo completo y cuál para la lógica de negocio.</li>
+</ol>
+<p>Una pista para el paso 3 de Juice Shop: el challenge de la nota del CEO se resuelve mirando los pedidos, no el HTML de la página de inicio. Y en WebGoat, los ejercicios de "General" enseñan el manejo del proxy y de los conceptos básicos antes de pasar a las vulnerabilidades concretas.</p>
+<p>Si completaste los 5 pasos, tenés tu campo de tiro completo y legal, y el resto del curso se practica ahí.</p>
+<p class="lesson-end">Siguiente lección: Linux y la terminal, el lenguaje donde vive la herramienta.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP ZAP: escaneo automatizado - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>OWASP ZAP: escaneo automatizado</h1>
+<p class="lead">El análisis manual con Burp encuentra lo que un escáner no ve, pero el escáner encuentra lo que un humano se perdería por puro volumen. OWASP ZAP (Zed Attack Proxy) es la herramienta de escaneo automatizado de la fundación OWASP: gratuita, abierta y estándar en la industria. Esta lección te enseña a instalarla, configurar un contexto, correr un Active Scan y, sobre todo, a leer sus alertas sin caer en falsos positivos.</p>
+
+<blockquote>
+Un escáner no "hackea": enumera. ZAP manda miles de peticiones, compara respuestas y marca lo que parece raro. El valor real no está en correr el escaneo, sino en interpretar sus alertas: clasificar, confirmar y descartar.
+</blockquote>
+
+<h2>Qué es OWASP ZAP y cómo se instala</h2>
+<p>ZAP se instala con el instalador oficial desde la web de OWASP (zaproxy.org) y requiere Java. Al abrirlo se elige persistir el estado en una sesión; lo importante es que, igual que Burp, escucha en un proxy local (<code>127.0.0.1:8080</code> por defecto) y también tiene su propio navegador integrado. Es un proxy de intercepción, pero su especialidad es la automatización: el Active Scan y el spider.</p>
+<table>
+<thead>
+<tr><th>Componente</th><th>Qué hace</th><th>Cuándo se usa</th></tr>
+</thead>
+<tbody>
+<tr><td>Spider</td><td>Recorre la app siguiendo enlaces</td><td>Descubrir páginas y endpoints</td></tr>
+<tr><td>Active Scan</td><td>Lanza ataques de prueba</td><td>Buscar vulnerabilidades conocidas</td></tr>
+<tr><td>Contexto</td><td>Define el scope del objetivo</td><td>Limitar el escaneo a lo permitido</td></tr>
+<tr><td>Alertas</td><td>Registra los hallazgos</td><td>Revisar y priorizar resultados</td></tr>
+<tr><td>Breakpoints</td><td>Intercepta peticiones</td><td>Trabajo manual dentro de ZAP</td></tr>
+</tbody>
+</table>
+
+<h3>La diferencia con Burp</h3>
+<p>Burp y ZAP hacen lo mismo en lo básico, pero se complementan: Burp es superior para el trabajo manual fino (Repeater, extensiones), mientras que ZAP trae un escáner activo de calidad, gratis, con reglas de OWASP. Muchos analistas usan Burp para el análisis manual y ZAP para el barrido automático, y reportan ambos. En este curso verás los dos porque en el trabajo real aparecen los dos.</p>
+<h3>El panel de ZAP de un vistazo</h3>
+<p>La interfaz de ZAP tiene tres zonas que se usan todos los días: el árbol de <strong>Sites</strong> a la izquierda (el mapa de lo descubierto), el panel central con las pestañas de <strong>Request/Response</strong> (el tráfico crudo) y la pestaña de <strong>Alerts</strong> a la derecha (los hallazgos). Más abajo, la pestaña <strong>History</strong> registra cada petición que pasó por el proxy, y la pestaña <strong>Scripts</strong> permite automatizar con scripts propios. Aprender a moverse entre History, Request y Alerts es aprender a trabajar con ZAP.</p>
+
+<h2>Spider y Active Scan: el flujo de escaneo</h2>
+<p>El flujo típico de ZAP tiene tres fases. Primero, la navegación: se recorre la app como un usuario normal para que ZAP conozca los endpoints. Segundo, el <strong>Spider</strong>: ZAP sigue enlaces y descubre rutas ocultas, a veces muy útiles. Tercero, el <strong>Active Scan</strong>: ZAP reenvía peticiones con payloads de ataque contra cada parámetro y cada endpoint descubierto. El Active Scan es el que produce las alertas.</p>
+<ol>
+<li>Configurar el contexto y marcar el dominio objetivo (por ejemplo <code>http://127.0.0.1:8080</code>).</li>
+<li>Explorar: el navegador integrado recorre la app logueada como usuario.</li>
+<li>Correr el Spider para descubrir rutas adicionales.</li>
+<li>Correr el Active Scan sobre el contexto y esperar a que termine.</li>
+<li>Revisar las alertas por riesgo, confirmar cada una y descartar los falsos positivos.</li>
+</ol>
+
+<h3>Configurar un contexto correctamente</h3>
+<p>El <strong>contexto</strong> es la delimitación del objetivo: dominio, tecnología, credenciales de login. Configurarlo mal es el error número uno: o se escanea de más (alcanzando recursos ajenos) o se escanea de menos (dejando fuera el login, que suele ser lo más interesante). En el contexto se puede definir la autenticación para que ZAP escanee como usuario logueado y no solo la página pública.</p>
+<p>La autenticación en el contexto es lo que separa un escaneo superficial de uno útil: la mayoría de las vulnerabilidades reales viven detrás del login. ZAP permite definir el endpoint de login, las credenciales y la condición de sesión (por ejemplo, un patrón en la cookie) para que el escáner mantenga la sesión durante el barrido. Sin eso, ZAP escanea solo la página pública y el informe queda ciego a lo importante.</p>
+
+<h2>Cómo se clasifican las alertas</h2>
+<p>ZAP clasifica los hallazgos en cuatro niveles de riesgo y los muestra en la pestaña "Alerts". La lectura correcta no es "cuántas alertas hay" sino "cuáles son reales, explotables y de qué riesgo". Una alerta High de SQL Injection confirmada vale más que diez alerts Informational sobre headers.</p>
+<table>
+<thead>
+<tr><th>Nivel</th><th>Color</th><th>Qué indica</th><th>Acción típica</th></tr>
+</thead>
+<tbody>
+<tr><td>High</td><td>Rojo</td><td>Vulnerabilidad explotable</td><td>Confirmar a mano y reportar</td></tr>
+<tr><td>Medium</td><td>Naranja</td><td>Riesgo con condiciones</td><td>Analizar contexto y confirmar</td></tr>
+<tr><td>Low</td><td>Amarillo</td><td>Debilidad menor o informativa</td><td>Agrupar y mencionar</td></tr>
+<tr><td>Informational</td><td>Azul</td><td>Dato del servidor</td><td>Anotar, rara vez corregir</td></tr>
+</tbody>
+</table>
+
+<h3>Falsos positivos y cómo confirmarlos</h3>
+<p>ZAP no es un oráculo: marca señales, y muchas son falsas alarmas. Un "SQL Injection" de ZAP puede ser un parámetro que devuelve un error genérico. La regla profesional es que <strong>ninguna alerta se reporta sin confirmación manual</strong>: se reproduce el request en ZAP, se repite en Repeater o en curl, y solo se reporta si el exploit real funciona. Descartar falsos positivos es una habilidad que se entrena, y el lab de este curso es el campo de práctica.</p>
+<p>Los casos de falso positivo más comunes son tres. El <strong>encabezado de servidor expuesto</strong>: muchas alertas "informational" solo describen una versión visible, que no siempre es explotable. El <strong>contenido de cookies sin flags</strong>: en apps donde las cookies son de sesión sin datos sensibles, el riesgo real es menor. Y el <strong>error en parámetros que el servidor rechaza por tipo</strong>: un payload que provoca un error 500 genérico no es una inyección. Antes de reportar, el analista mira si el fallo demuestra algo más que "la página se queja".</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es lanzar un Active Scan contra un dominio de producción sin autorización "para ver qué sale". Un escaneo activo envía payloads de ataque reales: es tan invasivo como un ataque y deja evidencias en los logs. La corrección: el Active Scan solo se ejecuta dentro de un contexto autorizado y, en este curso, únicamente contra los laboratorios locales DVWA, Juice Shop y WebGoat en 127.0.0.1.
+</div>
+
+<h2>Ejemplo completo: escanear DVWA local</h2>
+<p>Este flujo escanea el laboratorio DVWA local de forma controlada. Se asume que DVWA corre en <code>http://127.0.0.1:8080</code>.</p>
+<pre><code># 1. Abrir ZAP y crear una nueva sesión persistente
+# 2. Crear contexto: botón derecho sobre el sitio ->
+#    Add to Context -&gt; nuevo contexto "dvwa-lab"
+# 3. Marcar el contexto como "In Scope"
+
+# 4. Navegar con el navegador integrado a http://127.0.0.1:8080/login.php
+#    e iniciar sesión (admin / password en seguridad baja)
+
+# 5. Botón derecho sobre el sitio -> Spider: dejar correr
+#    (descubre rutas como /vulnerabilities/sqli/)
+
+# 6. Botón derecho sobre el sitio -> Active Scan
+#    Estrategia: "Fast" para empezar; luego "Balanced"
+
+# 7. Pestaña Alerts: revisar por nivel de riesgo.
+#    Un hallazgo típico: SQL Injection en id de
+#    /vulnerabilities/sqli/?id=1</code></pre>
+<p>Al terminar, ZAP muestra decenas de alertas. El siguiente paso profesional es coger la de SQL Injection, reproducirla con curl y confirmar:</p>
+<pre><code>curl -s "http://127.0.0.1:8080/vulnerabilities/sqli/?id=1'&amp;Submit=Submit" \
+  -b "PHPSESSID=abc123; security=low" | grep -i "error\|mysql"</code></pre>
+<p>Si el curl devuelve líneas con mensajes de error de MySQL o con datos de más, la alerta de ZAP se confirma como hallazgo real. Si la respuesta es idéntica a la normal o el error desaparece al probar a mano, se marca como falso positivo y se anota el motivo. Ese ciclo "el escáner señala, el humano confirma" es el ritmo de todo el trabajo automatizado.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El escaneo es un primer paso, no el informe</strong>: ZAP se usa para generar candidatos, y cada candidato se valida manualmente antes de entrar al reporte.</li>
+<li><strong>Se delimita el scope con contexto</strong>: jamás se escanea todo el dominio si el contrato dice "solo la app y no el portal"; el contexto es la garantía técnica de ese límite.</li>
+<li><strong>Se corre en ventanas de mantenimiento</strong>: en entornos reales el Active Scan se coordina porque genera carga y ruido en los logs.</li>
+<li><strong>Se exportan las evidencias</strong>: el reporte de ZAP (HTML/JSON) se adjunta al informe, pero siempre anotado: qué se confirmó, qué fue falso positivo y qué falta probar.</li>
+<li><strong>Se revisa el reporte de ZAP antes de entregarlo</strong>: el exportado en bruto incluye ruido; el analista lo edita para dejar solo los hallazgos confirmados y las anotaciones de descarte.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalá OWASP ZAP y creá una sesión persistente llamada "lab".</li>
+<li>Levantá DVWA local (lección 00-05) y configurá un contexto con el dominio <code>127.0.0.1:8080</code> marcado como In Scope.</li>
+<li>Logueate como usuario y corré el Spider; anotá tres rutas que descubrió y que no visitaste a mano.</li>
+<li>Corré el Active Scan en modo Fast y listá las alertas por nivel de riesgo (High, Medium, Low).</li>
+<li>Elegí una alerta High o Medium y verificá si es falso positivo: reproducí el request con curl y documentá qué encontraste.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya convertís un escaneo automático en un análisis con criterio: sabés correr la máquina y sabés desconfiar de ella.</p>
+<p class="lesson-end">Siguiente lección: los entornos de práctica DVWA, Juice Shop y WebGoat.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

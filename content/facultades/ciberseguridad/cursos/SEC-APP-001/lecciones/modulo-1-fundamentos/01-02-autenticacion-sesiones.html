@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autenticación y sesiones: cookies y JWT - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de seguridad</span>
+</header>
+<main class="lesson-content">
+<h1>Autenticación y sesiones: cookies y JWT</h1>
+<p class="lead">El login es la puerta de todo el sistema: si la autenticación falla, no importa cuán bien esté protegido el resto. La mayoría de las apps mantienen el estado con cookies de sesión; las APIs modernas, con tokens JWT. Esta lección te enseña el flujo completo de autenticación, los atributos de seguridad de las cookies, y qué mirar en un JWT para no confiar en un token manipulable.</p>
+
+<blockquote>
+Autenticar es verificar quién sos; autorizar es decidir qué podés hacer. Primero se prueba la identidad (contraseña, MFA, token) y después se concede el acceso. Mezclar las dos cosas es el origen de la mitad de los hallazgos de seguridad del Módulo 1.
+</blockquote>
+
+<h2>El flujo de login y la sesión</h2>
+<p>El flujo clásico de autenticación web tiene cuatro pasos. El usuario envía credenciales por POST; el servidor las valida contra su almacenamiento de contraseñas (con hash, como verás en 01-04); si son correctas, el servidor crea un <strong>identificador de sesión</strong> único, lo guarda en su lado y lo entrega al navegador en una cookie; en cada request siguiente el navegador devuelve esa cookie y el servidor la usa para reconocer al usuario sin volver a pedir la contraseña.</p>
+<table>
+<thead>
+<tr><th>Paso</th><th>Quién</th><th>Qué ocurre</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Cliente</td><td>Envía usuario y contraseña por POST</td></tr>
+<tr><td>2</td><td>Servidor</td><td>Valida credenciales contra el hash</td></tr>
+<tr><td>3</td><td>Servidor</td><td>Crea session ID, lo guarda y lo envía como cookie</td></tr>
+<tr><td>4</td><td>Cliente</td><td>Manda la cookie en cada request posterior</td></tr>
+</tbody>
+</table>
+
+<h3>Sesiones server-side vs tokens stateless</h3>
+<p>Hay dos filosofías de estado. Las <strong>sesiones server-side</strong> guardan el estado en el servidor (memoria o base de datos) y solo envían el ID al cliente: son fáciles de revocar, pero requieren guardar datos. Los <strong>tokens stateless</strong> (como JWT) llevan toda la información dentro del token: el servidor no guarda nada, solo verifica la firma. Cada enfoque tiene sus riesgos, y el analista debe saber cuál se está usando para saber dónde mirar.</p>
+<p>La diferencia práctica aparece en la revocación: con sesión server-side, cerrar sesión o bloquear a un usuario es borrar el registro del servidor; con un JWT, el servidor no tiene registro que borrar, y el token sigue válido hasta que expire o entre en una lista de revocación. Esa asimetría explica muchos hallazgos de "logout que no invalida": en apps con JWT sin lista negra, el token robado sigue sirviendo aunque el usuario "cierre sesión".</p>
+<table>
+<thead>
+<tr><th>Propiedad</th><th>Sesión server-side</th><th>Token stateless (JWT)</th></tr>
+</thead>
+<tbody>
+<tr><td>Dónde vive el estado</td><td>En el servidor</td><td>En el propio token</td></tr>
+<tr><td>Revocar acceso</td><td>Borrar la sesión</td><td>Necesita lista de revocación</td></tr>
+<tr><td>Escalado</td><td>Compartir estado entre servidores</td><td>Sin estado, más simple</td></tr>
+<tr><td>Riesgo típico</td><td>Session ID predecible</td><td>Firma débil o no verificada</td></tr>
+</tbody>
+</table>
+
+<h2>Cookies de sesión y sus atributos</h2>
+<p>Una cookie es un par nombre-valor que el servidor ordena guardar con <code>Set-Cookie</code> y que el navegador reenvía con <code>Cookie</code>. Lo que hace segura (o insegura) a una cookie son sus <strong>atributos</strong>. Tres de ellos definen el riesgo: <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite</code>.</p>
+<pre><code>Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600</code></pre>
+<table>
+<thead>
+<tr><th>Atributo</th><th>Qué impide</th><th>Si falta</th></tr>
+</thead>
+<tbody>
+<tr><td>HttpOnly</td><td>JavaScript lea la cookie</td><td>XSS puede robar la sesión</td></tr>
+<tr><td>Secure</td><td>Envío por HTTP en claro</td><td>La cookie viaja legible</td></tr>
+<tr><td>SameSite</td><td>Envío en requests de otros sitios</td><td>Riesgo de CSRF (Módulo 3)</td></tr>
+<tr><td>Path/Max-Age</td><td>Alcance y vigencia</td><td>Cookies eternas y de todo el sitio</td></tr>
+</tbody>
+</table>
+
+<h3>Leer una cookie como analista</h3>
+<p>Una cookie de sesión sin <code>HttpOnly</code> ya es un hallazgo pendiente para el módulo de XSS. Una sin <code>Secure</code> compromete la confidencialidad. Una predecible o sin expiración es candidata a robo y reutilización (session fixation o hijacking). El analista, ante cada login, se pregunta: ¿cómo viaja la sesión, cuánto dura y quién puede leerla?</p>
+<p>Para responder esas preguntas basta el request de login y su respuesta: el <code>Set-Cookie</code> dice todo lo que hay que saber. La costumbre de revisar esa cabecera en cada aplicación que se audita se vuelve automática con la práctica, y es de los primeros reflejos que se entrenan en el lab.</p>
+
+<h2>Introducción a JWT</h2>
+<p><strong>JWT</strong> (JSON Web Token) es un token en tres partes separadas por puntos: el <strong>header</strong> (algoritmo y tipo), el <strong>payload</strong> (datos del usuario) y la <strong>firma</strong> (que garantiza que nadie alteró las dos primeras). Cada parte va en base64url. El JWT se envía típicamente en la cabecera <code>Authorization: Bearer ...</code>. La clave está en la firma: el payload se puede leer cualquiera, pero solo el servidor con el secreto puede firmarlo válidamente.</p>
+<pre><code># Estructura de un JWT (ejemplo didáctico)
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+.eyJzdWIiOiIxMjM0NSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxNzE3MDAwMDAwfQ
+.firma_firma_firma
+
+# Decodificado, el payload es legible:
+# { "sub": "12345", "role": "user", "exp": 1717000000 }</code></pre>
+
+<h3>Los tres riesgos clásicos del JWT</h3>
+<p>El analista mira tres cosas en un JWT. Primero, el <strong>algoritmo</strong>: si acepta <code>none</code>, se puede forjar sin firma. Segundo, el <strong>secreto</strong>: si es débil, se puede adivinar por fuerza bruta. Tercero, el <strong>payload</strong>: el servidor debe confiar solo en datos firmados, no en lo que diga el token por sí mismo. Un token que diga <code>"role": "admin"</code> no vale nada si la firma se puede falsificar.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón típico es guardar el rol o los permisos en el payload del JWT y confiar en ellos sin verificar la firma, o aceptar un JWT con <code>"alg": "none"</code> para "que sea más simple". La corrección: verificar siempre la firma con el secreto del servidor, validar la expiración (<code>exp</code>) y nunca tomar decisiones de autorización de un payload no verificado.
+</div>
+
+<h2>Ejemplo completo: inspeccionar y verificar un JWT</h2>
+<p>Este flujo muestra cómo se ve un JWT en tráfico real contra un servicio local, cómo se decodifica y cómo se detecta un token manipulado. Todo contra localhost.</p>
+<pre><code># 1. Login a un servicio local y capturar el token
+curl -s -X POST http://127.0.0.1:3000/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"demo@juice.local","password":"demo123"}'
+# -> {"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ..."}
+
+# 2. Usar el token en una API protegida
+curl -s http://127.0.0.1:3000/rest/user/whoami \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ..."
+
+# 3. Decodificar el payload (parte del medio, base64url)
+echo "eyJzdWIiOiJ..." | base64 -d
+# -> {"sub":"demo@juice.local","iat":1717000000}
+
+# 4. Probar el ataque: cambiar el sub y reenviar SIN firma válida
+#    -> si el servidor acepta el token alterado, hay un bug
+#    -> si responde 401/403, la firma se verifica bien</code></pre>
+<p>Ese último paso separa una implementación segura de una insegura: el servidor que valida la firma rechaza cualquier alteración del payload, aunque el token "se vea" bien.</p>
+<p>Otro detalle que se prueba en el lab es la expiración: un JWT sin <code>exp</code> en el payload, o con una expiración de años, es un hallazgo aunque la firma sea válida. El token no solo debe estar firmado: debe tener vigencia acotada, y el servidor debe rechazar los expirados. Ese par de pruebas (manipulación de payload y expiración) resume la mitad del análisis de JWT en una auditoría.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se auditan los atributos de la cookie en cada login</strong>: la revisión de sesión empieza por leer el <code>Set-Cookie</code> y verificar HttpOnly, Secure y SameSite.</li>
+<li><strong>Se prueba la rotación y expiración</strong>: ¿qué pasa si uso una sesión vieja? ¿El logout invalida el token en el servidor o solo borra la cookie del navegador?</li>
+<li><strong>Se distingue cookie de JWT</strong>: cada mecanismo tiene su checklist; confundirlos lleva a reportar hallazgos que no aplican.</li>
+<li><strong>Se valida la firma como condición de diseño</strong>: en una revisión de código se busca dónde se verifica (o no) la firma del JWT antes de confiar en su payload.</li>
+<li><strong>Se prueba la reutilización de sesión</strong>: un hallazgo clásico es que el logout solo borra la cookie del navegador y el token sigue vivo en el servidor; se verifica guardando la sesión y usándola después del "logout".</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá Juice Shop local y hacé login; con el proxy (Burp o ZAP) capturá el <code>Set-Cookie</code> de la respuesta.</li>
+<li>Listá los atributos de esa cookie y explicá cuáles de seguridad están presentes y cuáles no.</li>
+<li>Copiá el token de respuesta, decodificá su payload con <code>base64</code> en la terminal y anotá qué datos expone.</li>
+<li>Modificá un campo del payload y reenviá el token contra el endpoint <code>/rest/user/whoami</code>; documentá qué respondió el servidor.</li>
+<li>Escribí un párrafo comparando la sesión con cookie de DVWA contra el JWT de Juice Shop: dónde vive el estado y qué se ataca en cada caso.</li>
+</ol>
+<p>Si querés ir un paso más allá, repetí el paso 4 pero cambiando el valor de <code>exp</code> por uno ya pasado: si el servidor lo acepta, tenés un hallazgo adicional de expiración no validada.</p>
+<p>Si completaste los 5 pasos, ya sabés leer una sesión y un token como lo hace un analista: atributos, payload, firma y prueba de manipulación.</p>
+<p class="lesson-end">Siguiente lección: autorización y control de acceso, qué puede hacer cada usuario.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

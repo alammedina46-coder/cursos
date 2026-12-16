@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 4 · Dashboard con autenticación - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 4 · Dashboard con autenticación</h1>
+<p class="lead">Este es el proyecto que separa a quien "hace páginas" de quien construye aplicaciones reales: un panel privado con login y registro que consume una API con tokens. Aquí conectas el frontend con el backend del curso y aprendes a proteger rutas como en un producto de verdad.</p>
+
+<h2>Objetivo</h2>
+<p>Vas a construir un <strong>dashboard con autenticación</strong> contra la API del curso de backend (que corre en <code>http://localhost:3000</code> con CORS habilitado). El login y el registro llaman a los endpoints <code>/api/auth/login</code> y <code>/api/auth/registro</code>, que devuelven un token en la clave <code>token</code>. Con ese token proteges rutas con <code>RequireAuth</code>, muestras un sidebar de navegación y una página de datos que llama a la API enviando el token en el header <code>Authorization</code>.</p>
+<p>Este proyecto demuestra autenticación con tokens, rutas protegidas y consumo de APIs. Usa las lecciones del Módulo 5 (autenticación con tokens, protección de rutas y estados de sesión) y del Módulo 3 (React Router, hooks y estado global). El backend que usarás es el del curso hermano de backend.</p>
+
+<h2>Requisitos funcionales</h2>
+<ul>
+<li>Página de login que envía <code>POST /api/auth/login</code> y guarda el token en <code>localStorage</code>.</li>
+<li>Página de registro que envía <code>POST /api/auth/registro</code> con nombre, email y contraseña.</li>
+<li>Rutas protegidas: sin token, redirige a <code>/login</code>.</li>
+<li>Sidebar con navegación entre el inicio del dashboard y la página de datos.</li>
+<li>Página de datos que hace una petición con el token en el header <code>Authorization</code>.</li>
+<li>Botón de cerrar sesión que limpia el token y devuelve al login.</li>
+<li>Manejo de errores del servidor (credenciales inválidas, campos faltantes).</li>
+</ul>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Crea la app e instala React Router</h3>
+<pre><code>npm create vite@latest dashboard-auth
+
+# Elige: React y JavaScript
+cd dashboard-auth
+npm install
+npm install react-router-dom
+npm run dev</code></pre>
+<p>Recuerda tener corriendo el backend del curso en <code>http://localhost:3000</code> (las rutas usan el prefijo <code>/api</code>) para probar el login y el registro.</p>
+
+<h3>2. Contexto de autenticación</h3>
+<p>Crea <code>src/AuthContext.jsx</code> para guardar el token y exponer login, registro y cierre de sesión:</p>
+<pre><code>import { createContext, useContext, useState } from "react";
+
+const API = "http://localhost:3000/api";
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+  const [token, setToken] = useState(() =&gt; localStorage.getItem("accessToken"));
+
+  const guardarSesion = (nuevoToken) =&gt; {
+    localStorage.setItem("accessToken", nuevoToken);
+    setToken(nuevoToken);
+  };
+
+  const peticion = async (ruta, cuerpo) =&gt; {
+    const res = await fetch(API + ruta, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cuerpo)
+    });
+    const datos = await res.json();
+    if (!res.ok) throw new Error(datos.mensaje || "Algo salió mal.");
+    guardarSesion(datos.token);
+  };
+
+  const login = (email, password) =&gt; peticion("/auth/login", { email, password });
+  const registro = (email, password, nombre) =&gt;
+    peticion("/auth/registro", { email, password, nombre });
+
+  const cerrarSesion = () =&gt; {
+    localStorage.removeItem("accessToken");
+    setToken(null);
+  };
+
+  return (
+    &lt;AuthContext.Provider value={{ token, login, registro, cerrarSesion }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+export const useAuth = () =&gt; useContext(AuthContext);</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Las rutas deben coincidir con tu backend. El backend del curso sirve los endpoints bajo el prefijo <code>/api/...</code>, que ya está incluido en la constante <code>API</code>. Si algún día usas otra API, revisa su documentación y ajusta <code>API</code> y las rutas en consecuencia.</div>
+
+<h3>3. Componente <code>RequireAuth</code></h3>
+<p>Crea <code>src/components/RequireAuth.jsx</code>: si no hay token, redirige al login. Si lo hay, deja que la ruta anidada se renderice con <code>&lt;Outlet /&gt;</code>:</p>
+<pre><code>import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+
+export default function RequireAuth() {
+  const { token } = useAuth();
+  return token ? &lt;Outlet /&gt; : &lt;Navigate to="/login" replace /&gt;;
+}</code></pre>
+
+<h3>4. Rutas en <code>App.jsx</code></h3>
+<p>Define las rutas públicas y las protegidas anidadas bajo <code>RequireAuth</code>:</p>
+<pre><code>import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./AuthContext";
+import RequireAuth from "./components/RequireAuth";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Datos from "./pages/Datos";
+
+export default function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;AuthProvider&gt;
+        &lt;Routes&gt;
+          &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+          &lt;Route element={&lt;RequireAuth /&gt;}&gt;
+            &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+            &lt;Route path="/datos" element={&lt;Datos /&gt;} /&gt;
+          &lt;/Route&gt;
+          &lt;Route path="*" element={&lt;Navigate to="/dashboard" /&gt;} /&gt;
+        &lt;/Routes&gt;
+      &lt;/AuthProvider&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+
+<h3>5. Página de login</h3>
+<p>Crea <code>src/pages/Login.jsx</code> con el formulario controlado y manejo de errores:</p>
+<pre><code>import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+
+export default function Login() {
+  const { login } = useAuth();
+  const navegar = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const enviar = async (e) =&gt; {
+    e.preventDefault();
+    try {
+      await login(email, password);
+      navegar("/dashboard");
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  return (
+    &lt;form onSubmit={enviar} className="autenticacion"&gt;
+      &lt;h1&gt;Iniciar sesión&lt;/h1&gt;
+      {error &amp;&amp; &lt;p className="error"&gt;{error}&lt;/p&gt;}
+      &lt;input type="email" value={email} onChange={(e) =&gt; setEmail(e.target.value)} placeholder="Email" /&gt;
+      &lt;input type="password" value={password} onChange={(e) =&gt; setPassword(e.target.value)} placeholder="Contraseña" /&gt;
+      &lt;button&gt;Entrar&lt;/button&gt;
+      &lt;p&gt;¿No tienes cuenta? &lt;Link to="/registro"&gt;Regístrate&lt;/Link&gt;&lt;/p&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+<p>Crea también <code>src/pages/Registro.jsx</code> con el mismo patrón, agregando un campo <code>nombre</code> y llamando <code>registro(email, password, nombre)</code>. Añade la ruta <code>/registro</code> al <code>Routes</code>.</p>
+<div class="callout tip"><strong class="tag">Tip</strong> Nunca guardes el token en el estado solo: guárdalo también en <code>localStorage</code> y léelo como valor inicial del estado. Así, al recargar la página, la sesión se restaura y el usuario no vuelve a iniciar sesión.</div>
+
+<h3>6. Dashboard con sidebar y página de datos</h3>
+<p>Crea <code>src/pages/Dashboard.jsx</code> con el sidebar, enlaces con <code>NavLink</code> y el botón de cerrar sesión:</p>
+<pre><code>import { NavLink } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+
+export default function Dashboard() {
+  const { cerrarSesion } = useAuth();
+
+  return (
+    &lt;div className="dashboard"&gt;
+      &lt;aside className="sidebar"&gt;
+        &lt;NavLink to="/dashboard"&gt;Inicio&lt;/NavLink&gt;
+        &lt;NavLink to="/datos"&gt;Mis datos&lt;/NavLink&gt;
+        &lt;button onClick={cerrarSesion}&gt;Cerrar sesión&lt;/button&gt;
+      &lt;/aside&gt;
+      &lt;main&gt;&lt;h1&gt;Panel de control&lt;/h1&gt;&lt;p&gt;Bienvenido a tu dashboard.&lt;/p&gt;&lt;/main&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<p>Crea <code>src/pages/Datos.jsx</code>, que llama a la ruta protegida <code>GET /api/pedidos</code> del e-commerce del curso con el token en el header <code>Authorization</code> y maneja los estados de carga y error:</p>
+<pre><code>import { useEffect, useState } from "react";
+import { useAuth } from "../AuthContext";
+
+const API = "http://localhost:3000/api";
+
+export default function Datos() {
+  const { token } = useAuth();
+  const [pedidos, setPedidos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() =&gt; {
+    const cargar = async () =&gt; {
+      try {
+        const res = await fetch(API + "/pedidos", {
+          headers: { Authorization: "Bearer " + token }
+        });
+        if (!res.ok) throw new Error("Token inválido o expirado.");
+        const datos = await res.json();
+        setPedidos(Array.isArray(datos) ? datos : datos.pedidos || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setCargando(false);
+      }
+    };
+    cargar();
+  }, [token]);
+
+  if (cargando) return &lt;p&gt;Cargando...&lt;/p&gt;;
+  if (error) return &lt;p className="error"&gt;{error}&lt;/p&gt;;
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Mis pedidos&lt;/h1&gt;
+      {pedidos.length === 0 ? (
+        &lt;p&gt;Todavía no tienes pedidos.&lt;/p&gt;
+      ) : (
+        pedidos.map((p) =&gt; (
+          &lt;p key={p.id}&gt;Pedido #{p.id} - {p.estado}&lt;/p&gt;
+        ))
+      )}
+    &lt;/div&gt;
+  );
+}</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> <code>GET /api/pedidos</code> es la ruta protegida del e-commerce del curso de backend: devuelve los pedidos del usuario logueado. Si usas otra API, apunta <code>fetch</code> a cualquiera de sus rutas autenticadas. Lo importante es que el token viaje en el header <code>Authorization: Bearer ...</code>.</div>
+
+<h2>Verificación</h2>
+<ul>
+<li>Con el backend corriendo, el registro crea un usuario y te lleva al dashboard.</li>
+<li>El login con credenciales incorrectas muestra un mensaje de error.</li>
+<li>Sin token, la URL <code>/dashboard</code> redirige a <code>/login</code>.</li>
+<li>Al recargar la página con sesión activa, sigues dentro del dashboard.</li>
+<li>La página de datos responde con la información protegida.</li>
+<li>Con el token borrado manualmente en DevTools, la página de datos muestra el error.</li>
+<li>Cerrar sesión limpia el token y vuelve al login.</li>
+</ul>
+
+<h2>Mejoras sugeridas</h2>
+<ul>
+<li>Interceptor de fetch que agregue el token automáticamente a cada petición.</li>
+<li>Manejo de expiración del token con redirección automática al login.</li>
+<li>Estado global con Zustand en lugar de Context.</li>
+<li>Página de "perfil" con edición de datos.</li>
+<li>Diseño del dashboard con Tailwind (como en el Proyecto 3).</li>
+<li>Variable de entorno <code>VITE_API_URL</code> para no hardcodear la URL.</li>
+</ul>
+
+<h2>Checklist de entrega</h2>
+<ol>
+<li>App con React Router instalado y rutas configuradas.</li>
+<li>Contexto de autenticación con token en localStorage.</li>
+<li>Login y registro conectados a <code>/api/auth/login</code> y <code>/api/auth/registro</code>.</li>
+<li>Rutas protegidas con <code>RequireAuth</code>.</li>
+<li>Sidebar con navegación y botón de cerrar sesión.</li>
+<li>Página de datos que envía el token en el header <code>Authorization</code>.</li>
+<li>Manejo de estados de carga, error y vacío.</li>
+<li>Repositorio en GitHub con README explicando cómo levantar el backend.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

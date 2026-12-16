@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pruebas manuales y herramientas de desarrollo - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 6 · Testing</span>
+</header>
+<main class="lesson-content">
+  <h1>Pruebas manuales y herramientas de desarrollo</h1>
+  <p class="lead">Antes de escribir un solo test automatizado, tienes que dominar la prueba manual: es lo que haces a diario y lo que te avisa de inmediato cuando algo se rompe. En esta lección aprendes a probar con método, no al azar.</p>
+
+  <blockquote>Un test automatizado solo puede comprobar lo que antes comprobaste a mano. El orden mental del profesional es siempre el mismo: explorar el problema a mano, entenderlo, y después convertirlo en una prueba repetible.</blockquote>
+
+  <h2>El lugar de la prueba manual en la estrategia de calidad</h2>
+  <p>La automatización no reemplaza a la prueba manual: la complementa. Los tests unitarios y E2E cubren la lógica y los flujos críticos, pero la experiencia percibida, el diseño y los casos raros del mundo real solo los ve un humano con criterio.</p>
+  <h3>Qué detecta mejor un humano que una máquina</h3>
+  <ul>
+    <li><strong>Sensación de uso:</strong> si una animación se siente lenta o un botón parece "muerto" aunque funcione.</li>
+    <li><strong>Errores de diseño:</strong> texto cortado, espaciados raros, íconos desalineados.</li>
+    <li><strong>Casos de borde reales:</strong> un nombre con tilde, una fecha rara, un texto con formato raro pegado en un formulario.</li>
+  </ul>
+  <h3>La pirámide de testing y su base manual</h3>
+  <table>
+    <thead>
+      <tr><th>Nivel de prueba</th><th>Qué cubre</th><th>Velocidad</th><th>Coste</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Manual</td><td>Experiencia, diseño, casos raros</td><td>Minutos</td><td>Alto, depende de una persona</td></tr>
+      <tr><td>Unitario</td><td>Funciones y lógica aislada</td><td>Milisegundos</td><td>Bajo</td></tr>
+      <tr><td>Componente</td><td>Interfaz e interacción de una pieza</td><td>Segundos</td><td>Medio</td></tr>
+      <tr><td>E2E</td><td>Flujos completos en navegador real</td><td>Minutos</td><td>Alto</td></tr>
+    </tbody>
+  </table>
+  <p>La prueba manual es la base de esa pirámide: define qué vale la pena automatizar y detecta lo que ningún test programado puede ver.</p>
+
+  <h2>Qué se prueba a mano</h2>
+  <p>La prueba manual cubre lo que las herramientas automatizadas no ven fácilmente: la sensación de uso, los detalles visuales y los casos extremos del mundo real.</p>
+  <h3>Flujo completo</h3>
+  <p>Recorre los caminos que haría un usuario real, sin atajos: registrarse, entrar, crear un recurso y salir sin errores. Los bugs suelen aparecer en la transición entre pantallas, no dentro de una pantalla aislada.</p>
+  <h3>Responsividad</h3>
+  <p>Probar en móvil, tablet y escritorio; revisar la barra de navegación y las tablas. No basta con encoger la ventana: usa el modo dispositivo de DevTools y, si puedes, un teléfono real para sentir el tamaño de los toques.</p>
+  <h3>Errores de red y navegación</h3>
+  <ul>
+    <li><strong>Errores de red:</strong> apagar el backend y verificar que los mensajes de error se muestran bien.</li>
+    <li><strong>Recarga y navegación:</strong> recargar en una ruta interna y usar los botones atrás/adelante del navegador.</li>
+    <li><strong>Seguridad básica:</strong> rutas protegidas que rechazan a usuarios sin sesión.</li>
+  </ul>
+
+  <h2>Cómo probar formularios y estados</h2>
+  <p>Los formularios merecen atención especial: envía datos vacíos, con formato inválido y con contraseñas cortas. Cada caso debe mostrar el mensaje de error correcto sin romper la pantalla.</p>
+  <h3>Una lista mental para cada formulario</h3>
+  <pre><code>// Lista mental para cada formulario
+email invalido        -&gt; mensaje de error
+password corta        -&gt; mensaje de error
+envio duplicado       -&gt; boton deshabilitado
+error del servidor    -&gt; mensaje amigable + reintento</code></pre>
+  <h3>Estados de carga y vacíos</h3>
+  <p>Prueba también los estados intermedios: el spinner mientras se envía, la lista vacía cuando no hay resultados y el botón deshabilitado mientras la petición está en curso. Son los estados que más se olvidan y los que más se ven en producción.</p>
+
+  <h2>Probar en varios navegadores</h2>
+  <p>El CSS y JavaScript pueden comportarse distinto en Chrome, Firefox y Safari. Aunque no tengas todos los dispositivos, al menos abre la app en dos navegadores diferentes antes de entregar.</p>
+  <h3>Qué revisar en cada navegador</h3>
+  <ul>
+    <li>Verifica que las fuentes y los iconos se cargan igual.</li>
+    <li>Prueba los formularios de fecha, archivos y contraseñas en cada navegador.</li>
+    <li>Revisa la consola en busca de errores específicos por navegador.</li>
+  </ul>
+  <h3>Matriz de navegadores mínima</h3>
+  <table>
+    <thead><tr><th>Escenario</th><th>Qué comprobar</th><th>Frecuencia</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome (escritorio)</td><td>Funcionalidad completa y DevTools</td><td>Cada entrega</td></tr>
+      <tr><td>Firefox o Safari</td><td>Render, formularios y fuentes</td><td>Cada entrega</td></tr>
+      <tr><td>Móvil (Chrome/Android)</td><td>Toques, menú hamburguesa, teclado</td><td>Una vez por feature</td></tr>
+    </tbody>
+  </table>
+
+  <h2>DevTools para detectar errores</h2>
+  <p>La pestaña <strong>Consola</strong> muestra errores de JavaScript y de red; la pestaña <strong>Red</strong> te deja ver el estado de cada petición, su duración y el cuerpo de la respuesta. Son tus dos mejores amigos.</p>
+  <h3>La pestaña Red</h3>
+  <p>Filtra por tipo (XHR/Fetch), ordena por duración y haz clic en cada petición para ver el estado HTTP, los encabezados y la respuesta. Una petición con estado 500 no es un bug del navegador: es la pista de que el backend falló.</p>
+  <h3>Pasos cuando algo falla</h3>
+  <pre><code>// Pasos cuando algo falla
+1. Abrir DevTools con F12.
+2. Ir a la pestaña Red y reproducir el error.
+3. Buscar la petición en rojo y leer su estado.
+4. Ver el error exacto en la Consola.
+5. Reproducir en modo incognito para descartar cache.</code></pre>
+  <h3>Sources y Application</h3>
+  <p>Con <strong>Sources</strong> puedes pausar la ejecución y revisar variables en el momento exacto del fallo. En <strong>Application</strong> inspeccionas localStorage, cookies y la caché: muchas veces "el bug" es un dato viejo guardado ahí.</p>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Acostúmbrate a probar en modo incognito o con sesiones limpias: la cache y las cookies del navegador esconden muchísimos bugs que solo aparecen para usuarios nuevos.</div>
+
+  <h2>Cuándo automatizar</h2>
+  <p>No todo merece un test automatizado. Automatiza lo que se rompe seguido, lo que es crítico y lo que es aburrido de repetir; deja lo manual para lo visual y lo experimental.</p>
+  <h3>Criterio para decidir</h3>
+  <ul>
+    <li>Automatiza: validaciones, flujos de login, cálculo de precios.</li>
+    <li>Manual: colores, animaciones, sensación general, casos de diseño.</li>
+    <li>Regla práctica: si lo probaste a mano más de tres veces, merece un test.</li>
+  </ul>
+  <h3>La prueba manual no desaparece</h3>
+  <p>Incluso con una suite enorme de tests, todo equipo serio hace un smoke test manual antes de publicar: entrar, navegar, comprar. Es el último filtro que revisa que el producto se siente bien, no solo que funciona.</p>
+
+  <h2>Lista de verificación de pruebas manuales</h2>
+  <pre><code>[] Registro con datos validos
+[] Registro con datos invalidos
+[] Login correcto e incorrecto
+[] Rutas protegidas sin sesion
+[] Error de red con backend apagado
+[] Recarga de pagina en ruta interna
+[] Responsividad en movil y escritorio
+[] Dos navegadores distintos
+[] Consola sin errores</code></pre>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> "Probé y funcionaba" no es una prueba reproducible. Escribe qué probaste, en qué navegador y con qué datos; así tus compañeros y tú pueden repetir el mismo escenario.</div>
+
+  <h2>Ejemplo completo: una sesión de QA manual documentada</h2>
+  <p>Imagina que te entregan una app de reservas para validar antes de publicar. Una sesión profesional de prueba manual sigue estos pasos.</p>
+  <h3>Preparación</h3>
+  <pre><code># check-qa.md
+Proyecto: ReservasApp - Fecha: 2026-08-05
+Entorno: local (npm run dev)
+Navegadores: Chrome 128, Safari 17
+Datos de prueba: ana@correo.com / secreta</code></pre>
+  <h3>Ejecución y registro de hallazgos</h3>
+  <pre><code>[OK] 1. Login con credenciales validas.
+[BUG] 2. Login con email invalido: el mensaje aparece en ingles.
+[BUG] 3. Recarga en /reserva/12: cae a la portada, pierde el estado.
+[OK] 4. Backend apagado: el modal muestra error amigable.
+[PEND] 5. Probar en movil con teclado real.</code></pre>
+  <h3>Cierre</h3>
+  <p>Cada bug se anota con pasos para reproducir, resultado esperado, resultado obtenido y captura de la consola. Ese documento es oro: alimenta los tests automatizados de las siguientes lecciones y le da contexto al equipo.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En un equipo profesional la prueba manual no es improvisada: se organiza con una <strong>matriz de pruebas</strong> (checklist versionado en el repo), se reparte entre quien desarrolló la feature y quien no, y se anota en el ticket de trabajo. Los hallazgos graves bloquean la entrega y los menores entran como tickets propios. Además, cada bug reproducible a mano se convierte en una tarea para automatizar en la próxima iteración.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> El anti-patrón clásico es probar solo el "camino feliz" con tus propios datos: con tu correo ya registrado, tu sesión iniciada y el backend encendido. El bug vive en el camino triste: sesión expirada, datos vacíos, backend caído. Prueba siempre lo que falla antes que lo que funciona.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Recorre el flujo completo de tu app (registro, login, crear recurso) y anota cada bug que encuentres.</li>
+    <li>Apaga el backend y verifica que los errores se muestran con mensajes amigables.</li>
+    <li>Crea tu propia lista de verificación para tu proyecto y úsala antes de cada entrega.</li>
+  </ol>
+  <p>Con una rutina de pruebas manuales, entregas con confianza y menos sustos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

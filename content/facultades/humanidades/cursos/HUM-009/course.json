@@ -1,0 +1,38 @@
+{
+  "id": "HUM-009",
+  "slug": "hum-009",
+  "titulo": "Historia universal",
+  "facultad": "HUM",
+  "departamento": "HUM-GEN",
+  "descripcion": "Prehistoria, civilizaciones antiguas, Edad Media, Edad Moderna, Revolución Industrial, guerras mundiales y mundo contemporáneo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de historia universal"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de historia universal en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HUM-009.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades/cursos/HUM-009/config.js",
+  "rutaIndex": "content/facultades/humanidades/cursos/HUM-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 30,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

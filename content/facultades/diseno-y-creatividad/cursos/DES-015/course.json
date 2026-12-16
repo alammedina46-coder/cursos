@@ -1,0 +1,38 @@
+{
+  "id": "DES-015",
+  "slug": "des-015",
+  "titulo": "Fotografía",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Cámara, exposición, apertura, obturación, ISO, composición, iluminación natural y artificial, edición básica y flujo de trabajo fotográfico.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fotografía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fotografía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-015.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-015/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-015/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 25,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

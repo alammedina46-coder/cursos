@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linux y terminal para seguridad - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Linux y terminal para seguridad</h1>
+<p class="lead">Casi todas las herramientas de ciberseguridad corren en Linux, y la terminal es donde vive el trabajo del analista: analizar logs, navegar el filesystem, manejar permisos y administrar servicios. En esta lección vas a dominar los comandos esenciales de Linux orientados a seguridad, desde navegación y búsqueda hasta permisos, procesos y red, siempre practicando en tu laboratorio propio.</p>
+
+<blockquote>
+La terminal no es un atajo ni un misterio: es el idioma del sistema. El analista que domina Linux puede leer lo que el sistema le cuenta, y eso vale más que mil herramientas gráficas. Todo lo que ves en una GUI, en el trabajo real lo vas a tener que hacer por comandos.
+</blockquote>
+
+<h2>El shell y el sistema de archivos</h2>
+<p>Linux es un sistema de archivos único, organizado como un árbol que arranca en <code>/</code>. Todo —programas, configuraciones, dispositivos, logs— es un archivo o un directorio dentro de ese árbol. El shell (bash es el más común) es el programa que interpreta tus comandos. Cuando entendés esta estructura, casi todo lo demás tiene sentido.</p>
+<table>
+<thead>
+<tr><th>Directorio</th><th>Qué contiene</th><th>Relevancia para seguridad</th></tr>
+</thead>
+<tbody>
+<tr><td>/etc</td><td>Configuración del sistema</td><td>Archivos de config de servicios y usuarios</td></tr>
+<tr><td>/var/log</td><td>Logs del sistema y aplicaciones</td><td>La mina de oro del analista defensivo</td></tr>
+<tr><td>/tmp</td><td>Archivos temporales</td><td>Donde los atacantes suelen esconderse</td></tr>
+<tr><td>/home</td><td>Directorios de los usuarios</td><td>Datos y config de cada cuenta</td></tr>
+</tbody>
+</table>
+<p>Navegar con <code>cd</code>, ver con <code>ls</code> y saber dónde estás con <code>pwd</code> son el punto de partida. Pero la parte interesante para seguridad es otra: poder buscar archivos, mirar procesos, revisar logs y entender quién puede hacer qué.</p>
+
+<h3>Comandos de navegación y lectura</h3>
+<pre><code># Navegacion y listado
+pwd                      # donde estoy
+ls -la /etc              # listado detallado y ocultos
+cd /var/log              # cambiar de directorio
+cat /etc/passwd          # ver archivo completo
+less /var/log/syslog     # leer paginado (q para salir)
+head -5 /etc/passwd
+tail -10 /var/log/auth.log</code></pre>
+<p><code>cat</code>, <code>less</code>, <code>head</code> y <code>tail</code> cubren casi todas las lecturas que vas a hacer. <code>tail -f</code> es el favorito del analista: sigue un log en vivo mientras algo pasa.</p>
+
+<h2>Búsqueda y filtrado: find y grep</h2>
+<p>El trabajo diario del analista es encontrar agujas en pajaros: un archivo sospechoso, una línea de log concreta, un proceso oculto. <code>find</code> busca archivos por nombre, tamaño, fecha o permisos. <code>grep</code> filtra líneas de texto dentro de archivos o de la salida de otros comandos. Los dos juntos son una de las combinaciones más usadas del oficio.</p>
+<pre><code># Buscar archivos: find
+find / -name "*.sh" -type f 2>/dev/null
+find /tmp -type f -mmin -60
+find /home -name "*.php" -perm -o+w
+
+# Filtrar lineas de logs: grep
+sudo grep "Failed password" /var/log/auth.log | tail -10
+sudo grep -i "error" /var/log/syslog | head -20
+ss -tlnp | grep ":80"</code></pre>
+<p>El <code>2>/dev/null</code> descarta los errores de permisos para que la búsqueda no llene la pantalla. <code>grep -i</code> ignora mayúsculas. Combinando <code>find</code> con <code>-mmin</code> (modificado hace minutos) o <code>-perm</code> (permisos específicos), un analista encuentra archivos recién creados o scripts ejecutables sospechosos en tiempo récord.</p>
+
+<h3>Encontrar archivos recientes y raros</h3>
+<p>En una investigación, lo primero que se busca son archivos modificados en una ventana de tiempo o en lugares donde no deberían estar: <code>/tmp</code>, <code>/dev/shm</code>, <code>/var/tmp</code>. Esos directorios son escondites clásicos. Practicar esta búsqueda sobre tu laboratorio te da el reflejo de qué mirar cuando sospechás que algo pasó.</p>
+
+<h2>Permisos y propiedad: chmod, chown y sudo</h2>
+<p>Linux protege los archivos con permisos: lectura (r), escritura (w) y ejecución (x) para el dueño, el grupo y el resto. Entender permisos es esencial en seguridad porque la mayoría de las malas configuraciones de acceso son permisos mal puestos. <code>chmod</code> los cambia, <code>chown</code> cambia el dueño y <code>sudo</code> ejecuta comandos con privilegios elevados.</p>
+<table>
+<thead>
+<tr><th>Símbolo</th><th>Significado</th><th>Ejemplo numérico</th></tr>
+</thead>
+<tbody>
+<tr><td>r (4)</td><td>Lectura</td><td>600 = dueño rw, nadie más</td></tr>
+<tr><td>w (2)</td><td>Escritura</td><td>644 = dueño rw, grupo y resto r</td></tr>
+<tr><td>x (1)</td><td>Ejecución</td><td>755 = dueño rwx, grupo y resto rx</td></tr>
+</tbody>
+</table>
+<pre><code># Ver permisos
+ls -la archivo.txt
+
+# Cambiar permisos (numerico y simbolico)
+chmod 600 archivo-secreto.txt
+chmod +x script.sh
+
+# Cambiar dueno
+sudo chown root:root /etc/servicio.conf
+
+# Ejecutar con privilegios y cambiar de usuario
+sudo systemctl status ssh
+sudo -i   # sesion de root (usar con cuidado)</code></pre>
+<p>El anti-patrón de seguridad clásico es un archivo de configuración sensible con permisos 777 (todo el mundo lo puede leer y escribir). Con <code>find / -perm -o+w -type f 2>/dev/null | grep -v /proc</code> podés detectar archivos con permisos excesivos en tu propio sistema, que es un ejercicio defensivo clásico.</p>
+
+<h3>El menor privilegio como filosofía</h3>
+<p>La regla de oro se llama <strong>menor privilegio</strong>: cada usuario y proceso corre con los permisos mínimos necesarios para su tarea. El usuario normal no es root; los servicios no corren como root; los archivos confidenciales no son legibles por todo el mundo. Esa regla, aplicada sistemáticamente, evita la mayoría de los accesos indebidos. En el trabajo real, "¿por qué este proceso tiene permisos tan amplios?" es una pregunta que se hace todos los días.</p>
+
+<h2>Procesos, servicios y red</h2>
+<p>El analista necesita saber qué está corriendo en el sistema. <code>ps</code> lista procesos, <code>systemctl</code> administra servicios, <code>ss</code> muestra conexiones de red y puertos en escucha, e <code>iptables</code> configura las reglas de firewall del kernel. Con estas cuatro herramientas cubrís el panorama: procesos, servicios, red y control de tráfico.</p>
+<pre><code># Procesos
+ps aux | grep -i "nc\|ncat\|meterpreter"
+ps aux --sort=-%cpu | head -10
+
+# Servicios
+sudo systemctl list-units --type=service --state=running
+sudo systemctl status ssh
+
+# Red
+ss -tlnp
+ss -tuna
+sudo lsof -i :8080
+
+# Firewall (ejemplo de regla: bloquear 22 desde fuera)
+sudo iptables -A INPUT -p tcp --dport 22 -j DROP
+sudo iptables -L -n -v</code></pre>
+<p>Fijate cómo cada comando responde una pregunta de seguridad: ¿hay un proceso raro corriendo?, ¿qué servicios están activos?, ¿qué puertos escuchan?, ¿qué tráfico está permitido? Un atacante que logra acceso deja huellas en alguna de esas cuatro capas, y el analista que las revisa puede encontrarlas.</p>
+
+<h3>iptables como primera defensa</h3>
+<p>El firewall de Linux (iptables o nftables) es la primera capa de defensa local. Las reglas se evalúan en orden y definen qué tráfico se acepta, se rechaza o se deja caer. En este curso vas a verlo en profundidad en el módulo de redes; acá alcanza con entender que el control de tráfico es parte del trabajo cotidiano del analista de sistemas.</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El mejor amigo del analista es <code>man</code>: <code>man grep</code>, <code>man find</code>, <code>man iptables</code>. En el trabajo real nadie se sabe todos los flags de memoria; la habilidad es saber que existe la opción, buscar cómo se escribe y probarla en el laboratorio antes de usarla en producción.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+Ejecutar comandos con <code>sudo</code> sin entender qué hacen es una de las formas más comunes de romper un sistema. Un <code>chmod -R 777 /</code> o un <code>rm -rf</code> con la ruta mal escrita puede dejar la máquina inutilizable, y en producción puede ser un incidente grave. Antes de cada comando con privilegios: preguntate qué hace, contra qué ruta apunta y qué pasa si falla. Y nunca pruebes comandos destructivos sin snapshot o contenedor.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico del principiante en Linux: tomar un comando copiado de internet "para arreglar algo" sin leerlo, o ejecutar scripts descargados directamente con <code>curl | sudo bash</code>. Ese reflejo puede instalar malware, borrar datos o abrir el sistema a un atacante. La corrección: leé siempre el script, descargalo y revisalo antes de ejecutarlo, y desconfiá de cualquier comando que combine <code>sudo</code> con <code>curl</code>, <code>wget</code> o una tubería directa a una shell. En seguridad, la desconfianza metódica es una virtud profesional.
+</div>
+
+<h2>Ejemplo completo: análisis de una sesión sospechosa</h2>
+<p>Vamos a juntar todo en un flujo realista: simulás que hay actividad rara en tu sistema y lo investigás con las herramientas de esta lección, todo sobre tu propia máquina o contenedor.</p>
+<pre><code># 1. Ver procesos sospechosos y conexiones activas
+ps aux | grep -iE "nc|bash -i|python.*socket"
+ss -tuna | grep ESTAB
+
+# 2. Revisar logins recientes y errores de autenticacion
+sudo last -10
+sudo grep "Accepted password" /var/log/auth.log | tail -5
+
+# 3. Buscar archivos recien modificados en directorios de escondite
+find /tmp /var/tmp /dev/shm -type f -mmin -120 2>/dev/null
+
+# 4. Revisar tareas programadas que no conozcas
+ls -la /etc/cron.d/ && cat /etc/cron.d/*
+
+# 5. Confirmar la configuracion de red y firewall
+ss -tlnp
+sudo iptables -L -n -v | head -20</code></pre>
+<p>Este es el esqueleto de un triage inicial de sistema: procesos, conexiones, autenticaciones, archivos recientes, cron y red. En el trabajo real, ese recorrido se hace en minutos y se documenta; acá lo practicás tranquilo en tu laboratorio hasta que te salga natural.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se documenta el comando y su salida</strong>: en incidentes y auditorías, la evidencia es cada comando y su resultado, guardado con fecha y hora.</li>
+<li><strong>Se trabaja por menor privilegio</strong>: los analistas corren con su usuario normal y usan sudo solo para lo puntual; los servicios corren sin privilegios.</li>
+<li><strong>Se usan logs centralizados</strong>: los logs locales se envían a un SIEM, porque en un sistema comprometido el atacante puede borrar los logs locales.</li>
+<li><strong>Se busca el patrón, no la casualidad</strong>: un proceso raro se valida con más datos antes de declarar un incidente; los falsos positivos se descartan con método.</li>
+<li><strong>Se restaura y se aprende</strong>: cada hallazgo en el laboratorio se practica hasta dominarlo; en el trabajo, la práctica se repite en entornos de prueba antes de tocar producción.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Usá <code>ls -la</code>, <code>cat</code> y <code>less</code> para explorar <code>/etc</code> y <code>/var/log</code> en tu laboratorio, y anotá tres archivos de configuración y tres logs que te resulten útiles.</li>
+<li>Ejecutá <code>find / -name "*.log" -type f 2>/dev/null</code> y contá cuántos logs encontrás.</li>
+<li>Revisá los últimos 10 intentos de login fallidos con <code>sudo grep "Failed password" /var/log/auth.log | tail -10</code>.</li>
+<li>Listá los procesos que más CPU usan con <code>ps aux --sort=-%cpu</code> y los puertos en escucha con <code>ss -tlnp</code>.</li>
+<li>Escribí en un párrafo qué conclusiones de seguridad sacás de tu propio sistema: qué servicios, qué permisos y qué riesgos ves.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya exploraste tu sistema como un analista, encontraste logs, permisos y servicios, y empezaste a razonar sobre tu propia postura de seguridad.</p>
+<p class="lesson-end">Siguiente lección: Entornos de práctica: TryHackMe y HTB.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

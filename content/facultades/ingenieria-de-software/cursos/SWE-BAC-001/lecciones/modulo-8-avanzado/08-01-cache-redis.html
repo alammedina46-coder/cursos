@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cache con Redis - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 8 · Temas avanzados y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cache con Redis</h1>
+<p class="lead">Hay datos que tu API calcula cada vez, aunque no cambien nunca: el perfil de un usuario, el catálogo de productos, el precio de un servicio. Calcularlos de nuevo en cada request es lento y caro. Aquí entra la caché, y Redis es el estándar de la industria para guardarla. En esta lección vas a entender por qué importa, cómo funciona Redis y cómo acelerar tu API de verdad.</p>
+
+<h2>¿Por qué importa la caché?</h2>
+<p>Imagina un endpoint que consulta la base de datos, hace cálculos y arma una respuesta de 500 ms. Con 10.000 usuarios por hora, eso son horas de trabajo de tu servidor y de tu base de datos. Si el dato no cambia cada segundo, ¿por qué no calcularlo una vez y servir la respuesta guardada en los siguientes requests?</p>
+<blockquote>
+  <p><strong>Caché</strong> es el almacenamiento temporal de datos costosos de obtener o calcular, para que las siguientes peticiones del mismo dato sean casi instantáneas.</p>
+</blockquote>
+<p>Beneficios concretos:</p>
+<ul>
+  <li>Latencia de respuesta drásticamente menor (de 500 ms a 5 ms).</li>
+  <li>Menos carga sobre la base de datos.</li>
+  <li>Tu API responde aunque la BD esté momentáneamente lenta.</li>
+</ul>
+<div class="callout warn"><strong class="tag">Cuidado</strong> La caché sirve para datos que se leen mucho y cambian poco. No cachees contraseñas, datos por usuario sin TTL razonable, ni respuestas de operaciones que deben verse al instante (como un saldo justo después de una compra).</div>
+
+<h2>¿Qué es Redis?</h2>
+<p>Redis es una base de datos <strong>clave-valor en memoria</strong>. Todo vive en RAM, por eso es rapidísima. A diferencia de PostgreSQL, no está pensada para el dato canónico de tu negocio, sino para cosas que deben ser instantáneas: caché, sesiones, colas, contadores.</p>
+<blockquote>
+  <p><strong>Redis</strong> es un almacén de estructuras de datos en memoria, de código abierto, que se usa como caché, base de datos y cola de mensajes.</p>
+</blockquote>
+<p>Sus estructuras principales:</p>
+<table>
+  <tr>
+    <th>Estructura</th>
+    <th>Comando típico</th>
+    <th>Uso real</th>
+  </tr>
+  <tr>
+    <td>String</td>
+    <td>SET / GET</td>
+    <td>Caché de un JSON, contador, flags</td>
+  </tr>
+  <tr>
+    <td>Hash</td>
+    <td>HSET / HGET</td>
+    <td>Objeto con campos (ej: perfil de usuario)</td>
+  </tr>
+  <tr>
+    <td>List</td>
+    <td>LPUSH / RPOP</td>
+    <td>Colas simples de trabajo</td>
+  </tr>
+  <tr>
+    <td>Set</td>
+    <td>SADD / SMEMBERS</td>
+    <td>Conjuntos sin duplicados, relaciones</td>
+  </tr>
+  <tr>
+    <td>Sorted Set</td>
+    <td>ZADD / ZRANGE</td>
+    <td>Rankings, colas con prioridad</td>
+  </tr>
+</table>
+
+<h2>Levantar Redis con Docker</h2>
+<pre><code># Levantar un Redis para desarrollo
+docker run --name redis-dev -p 6379:6379 -d redis:7-alpine
+
+# Verlo en acción con el cliente de consola
+docker exec -it redis-dev redis-cli</code></pre>
+<pre><code># O incluirlo en tu docker-compose
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> Redis por defecto no tiene contraseña (accede cualquiera que alcance el puerto). En desarrollo local está bien; en producción usa Redis gestionado (Upstash, Redis Cloud, Railway Redis) que maneja autenticación y backups.</div>
+
+<h2>Comandos básicos de Redis</h2>
+<pre><code># En redis-cli
+SET saludo "hola mundo"     # guarda un string
+GET saludo                  # "hola mundo"
+SET perfil:1 '{"nombre":"Ana","rol":"admin"}'
+EXPIRE perfil:1 60          # expira en 60 segundos
+TTL perfil:1                # tiempo de vida restante
+DEL perfil:1                # borra la clave
+INCR contador_visitas       # incrementa un número en 1
+SETEX token:abc 300 "data"  # SET + EXPIRE en un solo comando</code></pre>
+<p>Esto mismo desde Node con la librería <code>ioredis</code>:</p>
+<pre><code>// redisClient.js
+const Redis = require("ioredis");
+
+// En producción, REDIS_URL lo da tu proveedor de Redis
+const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
+
+redis.on("connect", () =&gt; console.log("Redis conectado"));
+redis.on("error", (err) =&gt; console.error("Redis error:", err.message));
+
+module.exports = redis;</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Redis es en memoria: si se cae o se reinicia, pierde todo lo que no se haya persistido. Por eso se usa para caché (recuperable) y no como fuente de verdad. Que Redis falle no debe tumbar tu API: tu código debe tolerar que la caché no esté.</div>
+
+<h2>Cache de respuestas de una API (cache aside)</h2>
+<p>El patrón más usado se llama <strong>cache aside</strong> (caché al lado): antes de calcular, consulta la caché; si no está (miss), calcula, guarda y responde; si está (hit), responde directo.</p>
+<pre><code>// routes/productos.js
+const { Router } = require("express");
+const redis = require("../redisClient");
+const prisma = require("../db");
+
+const router = Router();
+const TTL = 60 * 5; // 5 minutos
+
+// GET /productos/populares
+router.get("/populares", async (req, res, next) =&gt; {
+  const cacheKey = "productos:populares";
+
+  try {
+    // 1. Intenta leer de caché
+    const cached = await redis.get(cacheKey);
+    if (cached) {
+      return res.json({ source: "cache", data: JSON.parse(cached) });
+    }
+
+    // 2. Miss: consulta la base de datos (costo real)
+    const productos = await prisma.producto.findMany({
+      orderBy: { visitas: "desc" },
+      take: 10
+    });
+
+    // 3. Guarda en caché con expiración
+    await redis.set(cacheKey, JSON.stringify(productos), "EX", TTL);
+
+    res.json({ source: "db", data: productos });
+  } catch (err) {
+    next(err);
+  }
+});
+
+module.exports = router;</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> El error más común en producción es que el cache-alias falla y la API se cae por una excepción de Redis. Envuelve siempre la lectura/escritura en try/catch y, si Redis falla, responde desde la base de datos: una API lenta es mejor que una API caída.</div>
+
+<h2>Invalidación: el TTL y el borrado al escribir</h2>
+<p>La caché se vuelve un problema cuando el dato cambia y tu API sigue sirviendo el valor viejo. Hay dos estrategias complementarias:</p>
+<ul>
+  <li><strong>TTL (tiempo de vida):</strong> cada clave expira sola. Para datos que cambian poco, un TTL de minutos u horas es suficiente.</li>
+  <li><strong>Invalidación activa:</strong> al escribir/modificar el dato, borras (o actualizas) la clave de caché relacionada.</li>
+</ul>
+<pre><code>// routes/productos.js (continuación)
+const CACHE_KEY = "productos:populares";
+
+// POST /productos  → crear producto nuevo
+router.post("/", async (req, res, next) =&gt; {
+  try {
+    const nuevo = await prisma.producto.create({ data: req.body });
+
+    // El listado popular cambió: invalidamos la caché
+    await redis.del(CACHE_KEY);
+
+    res.status(201).json(nuevo);
+  } catch (err) {
+    next(err);
+  }
+});</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> Olvidar invalidar la caché al escribir es el bug silencioso más común: los datos se actualizan en la BD pero la API sigue respondiendo datos viejos durante el TTL. Regla práctica: toda operación de escritura debe revisar qué claves de caché quedan obsoletas.</div>
+
+<h2>Cache de consultas de base de datos</h2>
+<p>Las consultas caras (joins grandes, agregaciones, reportes) son candidatas perfectas. Guarda la <em>respuesta</em> con una clave derivada de la consulta:</p>
+<pre><code>// routes/reportes.js
+router.get("/ventas-por-dia", async (req, res, next) =&gt; {
+  const cacheKey = `reporte:ventas-por-dia:${req.query.desde || "default"}`;
+  const TTL = 60 * 10; // 10 minutos
+
+  try {
+    const cached = await redis.get(cacheKey);
+    if (cached) return res.json(JSON.parse(cached));
+
+    const resultado = await prisma.$queryRaw`
+      SELECT DATE(fecha) as dia, SUM(total) as total
+      FROM ventas
+      WHERE fecha &gt;= ${req.query.desde || "2024-01-01"}
+      GROUP BY DATE(fecha)
+      ORDER BY dia DESC
+    `;
+
+    await redis.set(cacheKey, JSON.stringify(resultado), "EX", TTL);
+    res.json(resultado);
+  } catch (err) {
+    next(err);
+  }
+});</code></pre>
+
+<h2>El patrón cache aside, resumido</h2>
+<table>
+  <tr>
+    <th>Paso</th>
+    <th>Acción</th>
+    <th>Red?</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Consultar clave en Redis</td>
+    <td>Sí, pero ~1 ms</td>
+  </tr>
+  <tr>
+    <td>2a Hit</td>
+    <td>Devolver valor de caché</td>
+    <td>Termina aquí</td>
+  </tr>
+  <tr>
+    <td>2b Miss</td>
+    <td>Consultar BD y calcular (lento)</td>
+    <td>Sí</td>
+  </tr>
+  <tr>
+    <td>3b</td>
+    <td>Guardar en Redis con TTL</td>
+    <td>Sí</td>
+  </tr>
+  <tr>
+    <td>4b</td>
+    <td>Responder al cliente</td>
+    <td>—</td>
+  </tr>
+</table>
+
+<h2>Cómo se usa en un trabajo real</h2>
+<ul>
+  <li>Respuestas de endpoints públicos con datos que cambian poco (catálogo, precios, configuraciones).</li>
+  <li>Almacenamiento de sesiones para que tu app no dependa de memoria local (útil si escalas a varias instancias).</li>
+  <li>Rate limiting distribuido (contar requests por usuario con <code>INCR</code> + <code>EXPIRE</code>).</li>
+  <li>Colas de trabajos (que verás en la siguiente lección con BullMQ).</li>
+  <li>En equipos con múltiples instancias de la API, Redis centraliza el caché para que todas lean de la misma fuente.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Levanta Redis con Docker y compruébalo con <code>redis-cli ping</code> (debe responder <code>PONG</code>).</li>
+  <li>Instala <code>ioredis</code> y crea el cliente que conecta a <code>redis://localhost:6379</code>.</li>
+  <li>Agrega un endpoint <code>GET /productos/populares</code> que lea de caché con el patrón cache aside.</li>
+  <li>Ejecuta el endpoint dos veces y verifica que en la primera respuesta sale <code>source: "db"</code> y en la segunda <code>source: "cache"</code>.</li>
+  <li>Agrega invalidation: al crear un producto, borra la clave de caché y repite la llamada.</li>
+  <li>Detén el contenedor de Redis y verifica que tu API sigue respondiendo (desde la BD), aunque más lento.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardening del servidor web - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 5 · Hardening</span>
+</header>
+<main class="lesson-content">
+<h1>Hardening del servidor web</h1>
+<p class="lead">Un servidor web es la puerta de entrada de toda tu infraestructura: si está mal configurado, las aplicaciones más seguras del mundo caen igual. El hardening es el arte de cerrar puertas que no usás, de no mostrar información de más y de hacer que el tráfico cifrado sea obligatorio. Esta lección recorre Nginx y Apache seguros, TLS bien configurado, headers, usuario sin privilegios y firewall.</p>
+
+<blockquote>
+El atacante no necesita romper tu aplicación si tu servidor le dice qué versión corre, le permite enumerar directorios o le sirve archivos de respaldo sobre HTTP plano. La mayor parte del hardening no es instalar nada nuevo: es quitar lo que sobra y configurar lo que ya tenés con intención. Un servidor seguro es aburrido: no le cuenta nada a nadie.
+</blockquote>
+
+<h2>Qué significa "endurecer" un servidor</h2>
+<p>Hardening es reducir la superficie de ataque: menos servicios activos, menos puertos abiertos, menos módulos cargados, menos información en las respuestas. El proceso es sistemático: se instala solo lo necesario, se actualiza, se configura con el principio de mínimo privilegio y se valida con escaneos. La línea base de un servidor web moderno incluye eliminar módulos que no se usan, desactivar listados de directorio y limitar métodos HTTP al mínimo necesario.</p>
+<table>
+<thead>
+<tr><th>Área</th><th>Acción típica</th><th>Riesgo que mitiga</th></tr>
+</thead>
+<tbody>
+<tr><td>Versiones</td><td>Ocultar banner y versión</td><td>Búsqueda de exploits por versión</td></tr>
+<tr><td>Directorios</td><td>Desactivar autoindex</td><td>Enumeración de archivos y backups</td></tr>
+<tr><td>Métodos HTTP</td><td>Solo GET, HEAD y POST</td><td>Explotación de métodos no usados</td></tr>
+<tr><td>Módulos</td><td>Quitar los no necesarios</td><td>Mayor superficie de código</td></tr>
+<tr><td>Privilegios</td><td>Usuario dedicado sin shell</td><td>Escalamiento si se compromete</td></tr>
+</tbody>
+</table>
+<p>Cada elemento de esa tabla se puede auditar con un escaneo simple: un <code>curl -I</code> revela el banner y los headers, y un <code>gobuster</code> o <code>dirb</code> revela si los listados de directorio están abiertos. El hardening se valida probando lo que el atacante va a probar.</p>
+
+<h3>Servidor web seguro: Nginx</h3>
+<p>La pieza central de Nginx es el bloque <code>server</code>. La configuración segura incluye desactivar la versión en los headers, ocultar el tipo de servidor, definir <code>server_tokens off</code> y limitar los métodos HTTP permitidos con <code>limit_except</code> para los endpoints que no deben escribir.</p>
+<pre><code>server {
+    listen 443 ssl;
+    server_name ejemplo.local;
+
+    server_tokens off;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    location / {
+        limit_except GET HEAD POST { deny all; }
+        autoindex off;
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $host;
+    }
+}</code></pre>
+<p>Ese bloque responde a las decisiones del módulo 3: headers de seguridad, TLS moderno, sin listado de directorios y métodos acotados. En Apache los equivalentes son <code>ServerTokens Prod</code>, <code>Options -Indexes</code> y <code>&lt;LimitExcept&gt;</code>. Lo importante es el patrón: cada directiva responde a una clase de ataque concreta.</p>
+
+<h2>TLS correcto: solo TLS 1.2+ y 1.3</h2>
+<p>El cifrado en tránsito dejó de ser opcional: sin HTTPS, cada contraseña y cookie viaja en claro por la red, y un atacante en la misma red las captura. La configuración mínima aceptable en 2026 es TLS 1.2 con suites fuertes y TLS 1.3 cuando el ecosistema lo permita; TLS 1.0 y 1.1 están rotas (POODLE, BEAST) y deben desactivarse. Se valida con herramientas externas como SSL Labs y con <code>openssl s_client</code> local.</p>
+<table>
+<thead>
+<tr><th>Versión TLS</th><th>Estado</th><th>Vulnerabilidades</th></tr>
+</thead>
+<tbody>
+<tr><td>TLS 1.0</td><td>Retirada</td><td>BEAST, POODLE, alargamiento de handshake</td></tr>
+<tr><td>TLS 1.1</td><td>Retirada</td><td>Hereda fallas de 1.0</td></tr>
+<tr><td>TLS 1.2</td><td>Permitida</td><td>Con suites débiles, atacable</td></tr>
+<tr><td>TLS 1.3</td><td>Recomendada</td><td>Ninguna conocida, reduce handshake</td></tr>
+</tbody>
+</table>
+<p>Además de la versión, importan el <strong>certificado</strong> (de una CA reconocida, con cadena completa) y el <strong>HSTS</strong>: el header <code>Strict-Transport-Security</code> le dice al navegador que nunca vuelva a visitar el sitio por HTTP, matando los ataques de downgrade y el robo de cookies por HTTPS estricto.</p>
+
+<h3>Validar la configuración con openssl</h3>
+<p>Antes de poner un servidor en producción se prueba el handshake localmente: <code>openssl s_client -connect 127.0.0.1:443 -tls1_3</code> confirma que el servidor negocia TLS 1.3, y probar con <code>-tls1</code> o <code>-tls1_1</code> debe fallar. Esa diferencia entre "negocia" y "falla" es la prueba concreta de que el servidor no acepta protocolos viejos.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Dejar un segundo servidor HTTP escuchando en el puerto 80 que redirige con <code>redirect permanent</code> pero sin HSTS, o peor, configurar el servidor con el banner por defecto que revela "nginx/1.24.0", es el anti-patrón clásico de hardening. La corrección: usar HSTS con <code>includeSubDomains</code> y <code>preload</code> cuando corresponda, ocultar la versión con <code>server_tokens off</code>, y en Apache <code>ServerTokens Prod</code> junto con <code>ServerSignature Off</code>.
+</div>
+
+<h2>Usuario sin privilegios y firewall</h2>
+<p>El proceso del servidor web nunca corre como <code>root</code>: si una vulnerabilidad permite ejecutar código, el atacante hereda los permisos del proceso. La práctica es crear un usuario dedicado sin shell de login (<code>www-data</code> en Debian/Ubuntu, <code>nginx</code> en RPM) y darle acceso solo a lo que necesita: el directorio raíz de la web y nada más. Los archivos del sitio tampoco pueden ser de escritura para ese usuario: separar lectura (servir) de escritura (deploy).</p>
+<pre><code># Usuario dedicado sin shell y sin home
+useradd -r -s /usr/sbin/nologin -d /var/www appweb
+chown -R root:appweb /var/www/sitio
+chmod -R 755 /var/www/sitio
+# Firewall: solo 80, 443 y SSH
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw allow 22/tcp
+ufw enable</code></pre>
+<p>Ese bloque muestra el mínimo: proceso sin privilegios, permisos de archivos correctos (el sitio es de solo lectura para el usuario de servicio) y firewall cerrado a los tres puertos que el servidor realmente usa. El firewall no detiene a un atacante con acceso al servicio, pero corta el tráfico hacia servicios internos que nunca debieron estar expuestos.</p>
+
+<h2>Apache: las directivas equivalentes</h2>
+<p>Apache cubre el mismo terreno con directivas distintas. <code>ServerTokens Prod</code> oculta la versión y <code>ServerSignature Off</code> evita la firma en las páginas de error. <code>Options -Indexes</code> desactiva el listado de directorios y <code>LimitExcept</code> restringe los métodos HTTP. La diferencia con Nginx es conceptual, no de seguridad: ambos servidores necesitan las mismas decisiones, solo cambia la sintaxis.</p>
+<h3>Configuración por virtual host</h3>
+<p>La configuración segura se declara por <code>VirtualHost</code> y no solo en el archivo global, para que cada sitio tenga sus headers y su política de TLS. Los bloques <code>Directory</code> con permisos restrictivos por carpeta y el proceso corriendo como <code>www-data</code> completan el patrón de mínimo privilegio. La auditoría de Apache usa <code>apachectl -t</code> para validar la sintaxis antes de recargar, el equivalente a probar la configuración antes de aplicarla.</p>
+<pre><code>ServerTokens Prod
+ServerSignature Off
+&lt;VirtualHost *:443&gt;
+    Options -Indexes
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    SSLEngine on
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SSLCipherSuite HIGH:!aNULL:!MD5
+&lt;/VirtualHost&gt;</code></pre>
+
+<h2>Ejemplo completo: hardening de Nginx de punta a punta</h2>
+<p>La secuencia completa de endurecer un servidor recién instalado, desde los paquetes hasta la validación:</p>
+<pre><code>apt update
+apt install nginx
+# 1. Quitar la versión de los headers
+sed -i 's/#server_tokens off;/server_tokens off;/' /etc/nginx/nginx.conf
+# 2. Configurar el virtual host seguro (ver bloque anterior)
+nano /etc/nginx/sites-available/ejemplo
+ln -s /etc/nginx/sites-available/ejemplo /etc/nginx/sites-enabled/
+# 3. Configurar TLS con certbot
+certbot --nginx -d ejemplo.local
+# 4. Deshabilitar módulos y listado de directorios no usados
+# 5. Validar: probar handshake TLS y métodos no permitidos
+curl -I https://127.0.0.1 -k
+openssl s_client -connect 127.0.0.1:443 -tls1_1 &lt;/dev/null 2&gt;&amp;1 | head -1</code></pre>
+<p>El paso 5 es el más importante del proceso: el hardening no termina cuando la configuración está escrita, sino cuando el escaneo confirma que los protocolos viejos fallan, que el banner no revela la versión y que los métodos no usados dan error. Todo el ciclo se puede repetir como checklist de auditoría.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Checklists de hardening</strong>: se parte de guías como el CIS Benchmark para Nginx o Apache, y se marca cada ítem con evidencia (config y salida de escaneo).</li>
+<li><strong>Automatización con infraestructura como código</strong>: la configuración segura se define en Ansible, Terraform o el pipeline de CI/CD, para que ningún servidor se levante a mano.</li>
+<li><strong>Escaneo continuo</strong>: TLS se revalida tras cada cambio de certificado o configuración, y las versiones se monitorean para aplicar parches de seguridad en ventana corta.</li>
+<li><strong>Documentación de desviaciones</strong>: cada excepción al hardening (un puerto extra, un header distinto) se registra con su justificación, porque el auditor necesita saber qué se desvió y por qué.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá Nginx (o Apache) en una VM o en Docker local y accedé con <code>curl -I http://127.0.0.1</code>: anotá qué revela el banner.</li>
+<li>Activá <code>server_tokens off</code> (o <code>ServerTokens Prod</code>) y verificá con el mismo <code>curl</code> que el header ya no muestra la versión.</li>
+<li>Desactivá el listado de directorios y creá una carpeta sin <code>index.html</code>: comprobá que el navegador ya no la lista.</li>
+<li>Configurá un vhost con TLS 1.2/1.3 y probá con <code>openssl s_client -tls1</code> que TLS 1.0 es rechazado.</li>
+<li>Redactá un checklist de 10 ítems de hardening para un servidor web y marcá cuáles verificaste en los pasos anteriores.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya endurecés un servidor real y sabés validar cada cambio como lo haría un auditor.</p>
+<p class="lesson-end">Siguiente lección: cómo configurar de forma segura los frameworks que corren detrás del servidor.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "id": "SEC-GEN-017",
+  "slug": "sec-gen-017",
+  "titulo": "Gobierno y cumplimiento",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Gobierno de TI, cumplimiento normativo, marcos (ISO 27001, NIST CSF, SOC2, PCI-DSS, GDPR), auditoría de seguridad, controles de seguridad, documentación de cumplimiento.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gobierno y cumplimiento"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gobierno y cumplimiento en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gobierno de TI",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "IT Governance",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Marcos de cumplimiento (ISO 27001, NIST CSF, SOC2, PCI-DSS, GDPR)",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "ISO 27001",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "NIST CSF",
+          "archivo": "L004.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "SOC2 y PCI-DSS",
+          "archivo": "L005.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "GDPR",
+          "archivo": "L006.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Auditoría de seguridad",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Auditorías internas y externas",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L009.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Controles de seguridad",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Controles preventivos y correctivos",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L011.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Documentación de cumplimiento",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Evidencias y documentación",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto: Plan de cumplimiento ISO 27001",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Alcances y controles",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Certificación",
+          "archivo": "L015.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-017/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-017/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 15,
+  "proyectos": 0,
+  "color": "#ef4444"
+}

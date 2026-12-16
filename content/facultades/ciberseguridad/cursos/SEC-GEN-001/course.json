@@ -1,0 +1,37 @@
+{
+  "id": "SEC-GEN-001",
+  "slug": "ciberseguridad",
+  "titulo": "Curso Completo de Ciberseguridad",
+  "facultad": "SEC",
+  "departamento": "SEC-GEN",
+  "descripcion": "Aprende ciberseguridad desde cero hasta nivel laboral: redes y protocolos, criptografía, hardening de sistemas, malware, blue team y SOC, respuesta a incidentes y forense, aplicaciones, cloud y DevSecOps, y GRC, con proyectos de portafolio.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de curso completo de ciberseguridad"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de curso completo de ciberseguridad en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SEC-GEN.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/config.js",
+  "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 10,
+  "leccionesTotales": 57,
+  "proyectos": 7,
+  "color": "#ef4444"
+}

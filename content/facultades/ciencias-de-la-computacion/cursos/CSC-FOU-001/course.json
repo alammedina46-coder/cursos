@@ -1,0 +1,38 @@
+{
+  "id": "CSC-FOU-001",
+  "slug": "csc-fou-001",
+  "titulo": "Introducción a la computación",
+  "facultad": "CSC",
+  "departamento": "CSC-GEN",
+  "descripcion": "Historia de la computación, hardware, software, sistemas operativos, redes, algoritmos y fundamentos de programación.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la computación"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la computación en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CSC-FOU.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-001/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 8,
+  "leccionesTotales": 29,
+  "proyectos": 1,
+  "color": "#818cf8"
+}

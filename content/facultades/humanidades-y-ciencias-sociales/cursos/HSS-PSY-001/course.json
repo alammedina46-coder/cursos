@@ -1,0 +1,38 @@
+{
+  "id": "HSS-PSY-001",
+  "slug": "hss-psy-001",
+  "titulo": "Introducción a la psicología",
+  "facultad": "HSS",
+  "departamento": "HSS-GEN",
+  "descripcion": "Historia de la psicología, escuelas psicológicas, desarrollo humano, personalidad, aprendizaje, memoria y psicología social.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la psicología"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la psicología en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HSS-PSY.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-001/config.js",
+  "rutaIndex": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 21,
+  "proyectos": 1,
+  "color": "#be185d"
+}

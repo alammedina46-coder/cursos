@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 1 · Análisis exploratorio de un dataset - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Proyectos para tu portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 1 · Análisis exploratorio de un dataset</h1>
+<p class="lead">El primer proyecto de un portafolio de datos casi siempre es un análisis exploratorio (EDA): tomás un dataset real, lo entendés, lo describís y contás qué esconde. Es la puerta de entrada a cualquier puesto junior porque muestra cómo pensás: antes de modelar hay que saber qué hay en los datos, y eso es exactamente lo que hace un analista el día uno.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener un análisis completo y reproducible de un dataset público: estructura de carpetas profesional, carga con pandas, descripción de variables, detección de nulos y duplicados, visualización de distribuciones y correlaciones, y un README que comunica las conclusiones en lenguaje claro.
+</blockquote>
+
+<h2>Objetivo del proyecto</h2>
+<p>Vas a construir un <strong>análisis exploratorio completo</strong> de un dataset público, organizado en la estructura estándar del rubro (<code>data/raw</code>, <code>notebooks</code>, <code>imagenes</code>) y con un README de análisis como entregable principal. El objetivo no es "hacer gráficos", sino tomar decisiones de negocio informadas por los datos y dejarlas escritas.</p>
+
+<h2>Qué demuestra este proyecto</h2>
+<ul>
+<li>Que elegís un dataset real y lo cargás correctamente con pandas.</li>
+<li>Que detectás datos faltantes, duplicados y tipos incorrectos.</li>
+<li>Que interpretás distribuciones y correlaciones con Matplotlib y Seaborn.</li>
+<li>Que comunicás conclusiones en un README, no solo en un cuaderno.</li>
+<li>Que organizás tu trabajo en una estructura de carpetas profesional.</li>
+</ul>
+
+<h2>Elegí tu dataset</h2>
+<p>Podés usar un dataset de scikit-learn (cero descargas, ideal para practicar la mecánica) o uno real de Kaggle (más parecido a lo que vas a encontrar trabajando). Para este ejemplo usamos el dataset <strong>Telco Customer Churn</strong> de Kaggle, muy famoso en el mundo laboral porque permite preguntas de negocio reales: qué clientes se van y por qué.</p>
+<table>
+<thead>
+<tr><th>Opción</th><th>Ventaja</th><th>Uso recomendado</th></tr>
+</thead>
+<tbody>
+<tr><td>load_iris de scikit-learn</td><td>Viene con Python, limpio y pequeño</td><td>Practicar la mecánica del EDA</td></tr>
+<tr><td>Telco Customer Churn (Kaggle)</td><td>Datos reales, con categóricas y nulos</td><td>Mostrar en tu portafolio</td></tr>
+<tr><td>Otro de Kaggle que te interese</td><td>Lo elegís por interés genuino</td><td>La opción que más vas a defender en una entrevista</td></tr>
+</tbody>
+</table>
+<p>Descargá el dataset de ventas o churn que elijas desde Kaggle y guardalo en <code>data/raw/</code>. Si usás Iris, no descargás nada: entra solo.</p>
+
+<h2>Pasos del proyecto</h2>
+<h3>1. Estructura de carpetas</h3>
+<p>Un proyecto de datos tiene una organización estándar que se repite en toda la industria. Creá esta estructura dentro de tu repositorio:</p>
+<pre><code>mi-primer-eda/
+├── data/
+│   ├── raw/            # datos originales, no se tocan
+│   └── processed/      # datos limpios (por ahora vacía)
+├── notebooks/
+│   └── 01_eda.ipynb    # el cuaderno con el análisis
+├── imagenes/           # gráficos exportados
+└── README.md           # el informe final</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Los datos crudos (<code>data/raw</code>) nunca se modifican: son tu fuente de verdad. Cualquier transformación se guarda aparte. Esta convención te ahorra el error más común del principiante: "ya no me acuerdo cómo era el dato original".
+</div>
+
+<h3>2. Cargar los datos con pandas</h3>
+<p>Creá un cuaderno nuevo en <code>notebooks/01_eda.ipynb</code> y empezá cargando el dataset. Si usás el CSV de Kaggle:</p>
+<pre><code>import pandas as pd
+
+ruta = "../data/raw/telco_churn.csv"
+df = pd.read_csv(ruta)
+
+print(df.shape)
+print(df.head())</code></pre>
+<p>Si preferís empezar con el dataset de Iris de scikit-learn, cargalo así:</p>
+<pre><code>from sklearn.datasets import load_iris
+
+iris = load_iris()
+df = pd.DataFrame(iris.data, columns=iris.feature_names)
+df["especie"] = iris.target
+print(df.shape)</code></pre>
+<p>El primer paso de todo análisis es confirmar <code>shape</code> (filas y columnas) y mirar las primeras filas con <code>head()</code>. A partir de acá, todas las decisiones se toman sobre lo que muestran estos datos.</p>
+
+<h3>3. Describir los datos</h3>
+<p>Antes de graficar hay que conocer las variables. <code>info()</code> muestra tipos y nulos por columna; <code>describe()</code> resume las numéricas; <code>nunique()</code> cuenta valores distintos:</p>
+<pre><code>print(df.info())
+print(df.describe(include="all").T)
+print(df.nunique())</code></pre>
+<table>
+<thead>
+<tr><th>Función</th><th>Qué responde</th></tr>
+</thead>
+<tbody>
+<tr><td><code>df.shape</code></td><td>Cuántas filas y columnas tiene la tabla</td></tr>
+<tr><td><code>df.info()</code></td><td>Tipos y nulos de cada columna</td></tr>
+<tr><td><code>df.describe()</code></td><td>Resumen estadístico de las numéricas</td></tr>
+<tr><td><code>df.nunique()</code></td><td>Valores distintos por columna</td></tr>
+<tr><td><code>df["col"].value_counts()</code></td><td>Frecuencia de cada categoría</td></tr>
+</tbody>
+</table>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No saltees este paso "aburrido". La mayoría de los errores de análisis nacen de no mirar los tipos: una columna de precios guardada como texto (<code>object</code>) no suma, y una fecha como string no ordena. <code>info()</code> te lo dice en una línea.
+</div>
+
+<h3>4. Detectar nulos y duplicados</h3>
+<p>Ahora el control de calidad de los datos: cuántos faltantes hay por columna, cuántas filas duplicadas y qué porcentaje representan:</p>
+<pre><code>nulos = df.isna().sum()
+duplicados = df.duplicated().sum()
+
+print("Valores nulos por columna:")
+print(nulos)
+print(f"\nTotal de filas: {len(df)}")
+print(f"Filas duplicadas: {duplicados}")
+print(f"Porcentaje de nulos: {nulos.sum() / len(df) * 100:.2f}%")</code></pre>
+<p>Registrá estos números: van a reaparecer en la verificación. En este proyecto alcanza con <strong>identificar</strong> los problemas; corregirlos con un pipeline reutilizable es el Proyecto 2.</p>
+
+<h3>5. Visualizar distribuciones</h3>
+<p>Con Matplotlib y Seaborn mirá cómo se distribuye cada variable. Los histogramas muestran la forma (simétrica, sesgada, bimodal) y los boxplots los valores atípicos:</p>
+<pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+df.hist(figsize=(10, 6), bins=20)
+plt.tight_layout()
+plt.savefig("../imagenes/distribuciones.png")
+plt.show()
+
+plt.figure(figsize=(8, 4))
+sns.boxplot(data=df, orient="h")
+plt.tight_layout()
+plt.savefig("../imagenes/boxplots.png")
+plt.show()</code></pre>
+<p>Todo gráfico que tenga un hallazgo se exporta a <code>imagenes/</code>: esas imágenes son las que ilustran tu README y son las primeras que mira un reclutador.</p>
+
+<h3>6. Explorar correlaciones</h3>
+<p>La correlación mide si dos variables se mueven juntas. El heatmap es el gráfico estrella de cualquier EDA porque resume las relaciones de todas las columnas numéricas de un vistazo:</p>
+<pre><code>plt.figure(figsize=(8, 6))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.tight_layout()
+plt.savefig("../imagenes/correlaciones.png")
+plt.show()</code></pre>
+<p>Buscá correlaciones altas (cerca de 1 o de -1): son las que después explican por qué un modelo "ya sabía" la respuesta sin entrenar. Una correlación fuerte entre dos variables es información de negocio, no un detalle técnico.</p>
+
+<h3>7. Mirar las variables categóricas</h3>
+<p>Las categóricas no se resumen con medias: se cuentan. <code>value_counts()</code> muestra cuántos casos hay por categoría, un <code>countplot</code> lo visualiza, y <code>groupby()</code> cruza una categoría con una numérica. Con el dataset de churn, la columna <code>Contract</code> es la más reveladora:</p>
+<pre><code>print(df["Contract"].value_counts())
+
+plt.figure(figsize=(6, 4))
+sns.countplot(data=df, x="Contract")
+plt.tight_layout()
+plt.savefig("../imagenes/contratos.png")
+plt.show()
+
+print(df.groupby("Contract")[["MonthlyCharges"]].mean())</code></pre>
+<p>Ese último bloque suele destapar el hallazgo central de todo el análisis: si los clientes con contrato mensual pagan más cargos mensuales, ahí hay una pista de negocio que después se valida con más profundidad.</p>
+
+<h3>8. Conclusiones en el README</h3>
+<p>El README es el entregable más importante. Contá el análisis como si lo presentaras en una reunión: qué preguntaste, qué encontraste y qué recomendarías. Estructura mínima:</p>
+<pre><code># Análisis exploratorio: Telco Customer Churn
+
+## Pregunta de negocio
+¿Qué características distinguen a los clientes que se dan de baja?
+
+## Datos
+- Fuente: Kaggle (Telco Customer Churn)
+- Filas y columnas: 7043 x 21
+- Nulos detectados: X por columna; duplicados: Y
+
+## Hallazgos principales
+- La mayoría de los clientes tienen contratos mensuales y son los que más se dan de baja.
+- El tipo de contrato es la variable que más diferencia a los grupos.
+
+## Conclusiones y próximos pasos
+- Recomendación: ofrecer plan anual a los clientes de contrato mensual.
+- Próximo paso: construir un modelo de churn (Proyecto 5).</code></pre>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elegí una variable numérica y calculá su media, mediana y desvío con <code>describe()</code>.</li>
+<li>Buscá la columna con más valores nulos y anotá qué porcentaje del total representa.</li>
+<li>Creá un scatter entre las dos variables con mayor correlación y explicá qué se ve.</li>
+<li>Escribí una conclusión de tres líneas que un gerente pueda leer sin abrir el cuaderno.</li>
+</ol>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El error más común en un EDA de principiante es graficar todo sin responder ninguna pregunta. "Muchos gráficos" no es análisis: cada gráfico debe existir para responder una pregunta, y el README tiene que decirlo. Si no sabés qué pregunta responde un gráfico, ese gráfico sobra.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>El EDA se comparte como informe</strong>: el equipo lee el README, no las celdas. Las visualizaciones se comentan en reuniones, no en el cuaderno.</li>
+<li><strong>Se documenta la fuente</strong>: en un trabajo real, cada dataset tiene origen, fecha y responsable. Acostumbrate a dejarlo escrito desde ahora.</li>
+<li><strong>El EDA define la estimación</strong>: con el EDA terminado, el equipo decide si el proyecto sigue, qué modelo conviene y cuánto trabajo queda.</li>
+<li><strong>Se entrega en el formato que pide el negocio</strong>: a veces un PDF con gráficos, a veces un dashboard. La técnica cambia, la pregunta de fondo no.</li>
+</ul>
+
+<h2>Verificación</h2>
+<ul>
+<li>El cuaderno corre de punta a punta sin errores y muestra <code>shape</code>, <code>info</code>, <code>describe</code> y los conteos de nulos y duplicados.</li>
+<li>Hay al menos un histograma, un boxplot y un heatmap de correlaciones guardados en <code>imagenes/</code>.</li>
+<li>El README tiene preguntas de negocio, hallazgos y una recomendación concreta.</li>
+<li>La estructura de carpetas respeta <code>data/raw</code>, <code>notebooks</code> e <code>imagenes</code>.</li>
+<li>Podés explicar en voz alta qué significa cada gráfico (si no podés, el análisis no está terminado).</li>
+</ul>
+
+<h2>Qué entregar</h2>
+<ul>
+<li>Repositorio de GitHub llamado <code>eda-telco-churn</code> (o el nombre de tu dataset) con el README en la raíz.</li>
+<li>El cuaderno <code>notebooks/01_eda.ipynb</code> subido y ejecutado (con las celdas con salida visible).</li>
+<li>Los gráficos exportados en <code>imagenes/</code> y referenciados desde el README.</li>
+<li>Un <code>.gitignore</code> que excluya <code>.venv</code> y los archivos pesados de <code>data/raw</code>.</li>
+<li>El link del repositorio en tu perfil de GitHub y en tu CV.</li>
+</ul>
+
+<p class="lesson-end">Listo, ya tenés tu primer proyecto de portafolio. El siguiente paso natural es formalizar la limpieza que acá solo detectaste: ese es el Proyecto 2.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

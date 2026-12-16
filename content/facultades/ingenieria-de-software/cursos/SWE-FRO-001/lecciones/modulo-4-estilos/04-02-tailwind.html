@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailwind CSS - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 4 · Estilos modernos</span>
+</header>
+<main class="lesson-content">
+<h1>Tailwind CSS</h1>
+<p class="lead">Tailwind es un framework <strong>utility-first</strong>: en vez de escribir clases CSS propias, combinas utilidades atómicas dentro del HTML. Es la forma de estilizar más usada en proyectos React actuales. Hoy lo instalas con Vite y aprendes las clases esenciales, responsive y dark mode.</p>
+
+<blockquote>
+El utility-first cambia tu mentalidad: dejas de nombrar componentes CSS (<code>.card</code>) y empiezas a componer comportamientos visuales directamente en el JSX. El diseño se vuelve declarativo y siempre visible en el markup.
+</blockquote>
+
+<h2>Qué es utility-first</h2>
+<p>En vez de definir una clase <code>.card</code> y llenarla de propiedades, escribes cada propiedad como una utilidad en el atributo <code>class</code>:</p>
+<pre><code>&lt;div className="bg-white p-4 rounded-lg shadow"&gt;
+  &lt;h3 className="text-lg font-bold"&gt;Tarjeta&lt;/h3&gt;
+  &lt;p className="text-gray-600"&gt;Contenido&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+<p>Cada utilidad es una regla CSS de una sola propiedad: <code>p-4</code> es padding de 1rem, <code>rounded-lg</code> es border-radius grande, <code>shadow</code> es una sombra ya pensada.</p>
+
+<h3>La escala consistente</h3>
+<p>Todas las utilidades usan la misma escala de valores: <code>p-1</code> (4px), <code>p-2</code> (8px), <code>p-4</code> (16px), <code>p-6</code> (24px). Eso fuerza consistencia en todo el proyecto: nadie inventa un padding de 13px porque no existe en la escala. El resultado es un diseño visualmente uniforme casi sin esfuerzo.</p>
+
+<h2>Instalar con Vite</h2>
+<p>Con el plugin oficial <code>@tailwindcss/vite</code> la instalación es mínima:</p>
+<pre><code>npm install tailwindcss @tailwindcss/vite
+</code></pre>
+<p>Luego agrega el plugin a <code>vite.config.js</code>:</p>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+</code></pre>
+<p>Y en tu CSS principal solo importas Tailwind:</p>
+<pre><code>@import "tailwindcss";
+</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Solo se incluyen en el CSS final las utilidades que Tailwind encuentra en tus archivos (scan automático). Si defines una clase de forma dinámica con texto armado a mano (<code>bg-{color}</code> con variables), Tailwind no la detecta y el estilo no existirá. Siempre escribe el nombre completo de la clase.
+</div>
+
+<h3>Clases dinámicas que se pierden</h3>
+<pre><code>// Mal: Tailwind no puede leer la variable en tiempo de build
+const color = "blue";
+&lt;button className={`bg-${color}-500`}&gt;Guardar&lt;/button&gt;
+
+// Bien: la clase completa aparece literal en el código
+&lt;button className="bg-blue-500"&gt;Guardar&lt;/button&gt;
+</code></pre>
+
+<h2>Clases más usadas</h2>
+<p>Estas cubren el 90% de los casos diarios:</p>
+<ul>
+<li><strong>Layout</strong>: <code>flex</code>, <code>grid</code>, <code>items-center</code>, <code>justify-between</code>, <code>gap-4</code>.</li>
+<li><strong>Espaciado</strong>: <code>p-2</code>, <code>px-4</code>, <code>py-2</code>, <code>m-0</code>, <code>mt-6</code>.</li>
+<li><strong>Tipografía</strong>: <code>text-sm</code>, <code>text-2xl</code>, <code>font-bold</code>, <code>text-center</code>.</li>
+<li><strong>Color</strong>: <code>bg-blue-500</code>, <code>text-gray-700</code>, <code>border-red-400</code>.</li>
+<li><strong>Bordes</strong>: <code>rounded</code>, <code>rounded-full</code>, <code>border</code>.</li>
+</ul>
+<pre><code>&lt;div className="flex items-center justify-between gap-4 p-4 rounded-lg shadow"&gt;
+  &lt;span className="text-xl font-bold"&gt;Catálogo&lt;/span&gt;
+  &lt;button className="bg-blue-500 hover:bg-blue-600 text-white rounded px-4 py-2"&gt;
+    Agregar
+  &lt;/button&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h3>Tabla de utilidades por categoría</h3>
+<table>
+<thead>
+<tr><th>Categoría</th><th>Clases</th><th>Qué hacen</th></tr>
+</thead>
+<tbody>
+<tr><td>Display</td><td><code>flex</code>, <code>grid</code>, <code>block</code>, <code>hidden</code></td><td>Tipo de caja del elemento</td></tr>
+<tr><td>Spacing</td><td><code>p-4</code>, <code>px-2</code>, <code>m-0</code>, <code>gap-3</code></td><td>Padding, margin y separación</td></tr>
+<tr><td>Tamaño</td><td><code>w-full</code>, <code>w-1/2</code>, <code>h-10</code>, <code>max-w-lg</code></td><td>Anchos y altos</td></tr>
+<tr><td>Tipografía</td><td><code>text-sm</code>, <code>font-bold</code>, <code>text-center</code></td><td>Tamaño, peso y alineación</td></tr>
+<tr><td>Color</td><td><code>bg-*</code>, <code>text-*</code>, <code>border-*</code></td><td>Fondos, textos y bordes</td></tr>
+<tr><td>Bordes</td><td><code>rounded</code>, <code>rounded-full</code>, <code>border</code></td><td>Radios y grosores</td></tr>
+<tr><td>Efectos</td><td><code>shadow</code>, <code>opacity-50</code>, <code>blur-sm</code></td><td>Sombra y filtros</td></tr>
+</tbody>
+</table>
+
+<h2>Hover y variantes</h2>
+<p>El prefijo <code>hover:</code> aplica la utilidad solo al pasar el cursor. Funciona igual con <code>focus:</code>, <code>active:</code> y muchas más:</p>
+<pre><code>&lt;button className="bg-blue-500 hover:bg-blue-600 focus:ring-2"&gt;
+  Guardar
+&lt;/button&gt;
+</code></pre>
+
+<h3>Variantes que usas a diario</h3>
+<ul>
+<li><code>hover:</code> y <code>focus:</code>: interacción.</li>
+<li><code>active:</code>: al presionar.</li>
+<li><code>disabled:</code>: elementos deshabilitados.</li>
+<li><code>dark:</code>: tema oscuro.</li>
+<li><code>group-hover:</code>: cuando un contenedor padre recibe hover (combinado con la clase <code>group</code>).</li>
+<li><code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>: breakpoints responsive.</li>
+</ul>
+
+<h2>Responsive con prefijos sm/md/lg</h2>
+<p>Prefijos de breakpoint aplican la clase desde ese tamaño de pantalla en adelante. Primero escribes el estilo base (móvil) y luego vas sumando:</p>
+<pre><code>&lt;div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"&gt;
+  &lt;Tarjeta /&gt;
+  &lt;Tarjeta /&gt;
+  &lt;Tarjeta /&gt;
+&lt;/div&gt;
+</code></pre>
+<p>En móvil: 1 columna. En pantallas medianas: 2. En grandes: 3. Sin escribir un solo media query.</p>
+
+<h3>La filosofía mobile-first</h3>
+<p>El estilo base es para la pantalla más pequeña, y cada prefijo agrega reglas hacia arriba. Ese orden evita CSS redundante y es la misma filosofía que usa Bootstrap y la mayoría de sistemas modernos. Practica leyendo las clases de izquierda a derecha: primero el móvil, luego cada breakpoint.</p>
+
+<h2>Dark mode con clase</h2>
+<p>En <code>vite.config.js</code> configuras la estrategia y en el CSS el modo por clase:</p>
+<pre><code>@import "tailwindcss";
+@custom-variant dark (&amp;:where(.dark, .dark *));
+</code></pre>
+<p>Y en el HTML marcas la variante <code>dark:</code> para el modo oscuro:</p>
+<pre><code>&lt;div className="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100"&gt;
+  Contenido con ambos temas
+&lt;/div&gt;
+</code></pre>
+
+<h3>Alternar el tema desde React</h3>
+<pre><code>function App() {
+  const [oscuro, setOscuro] = useState(false);
+
+  return (
+    &lt;div className={oscuro ? "dark" : ""}&gt;
+      &lt;button
+        className="bg-blue-500 dark:bg-blue-700 text-white px-4 py-2 rounded"
+        onClick={() =&gt; setOscuro(!oscuro)}
+      &gt;
+        Alternar tema
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Con utilidades, el CSS global casi desaparece: no hay colisiones de nombres ni archivos de estilos por componente. El HTML es más largo, pero todo lo que un componente necesita se ve en una sola vista. Ese es el trade-off real frente a CSS puro.
+</div>
+
+<h2>Ventajas y desventajas vs CSS puro</h2>
+<ul>
+<li><strong>Ventajas</strong>: rápido de escribir, consistente (escala de espaciados y colores), sin conflictos de especificidad, responsive sin media queries, elimina CSS no usado en el build.</li>
+<li><strong>Desventajas</strong>: HTML verboso, curva de recordar clases, y si necesitas lógica CSS compleja (estados avanzados), puedes acabar peleando contra la propia utilidad.</li>
+</ul>
+
+<h3>Cuándo conviene y cuándo no</h3>
+<table>
+<thead>
+<tr><th>Situación</th><th>Tailwind</th><th>CSS puro / Modules</th></tr>
+</thead>
+<tbody>
+<tr><td>Prototipos y dashboards</td><td>Muy recomendado</td><td>Correcto pero más lento</td></tr>
+<tr><td>Design system con componentes propios</td><td>Posible con composición</td><td>Natural con tokens</td></tr>
+<tr><td>Animaciones y estados complejos</td><td>Posible, algo forzado</td><td>Más cómodo</td></tr>
+<tr><td>Equipos con poca curva de aprendizaje CSS</td><td>Curva corta si dominas la escala</td><td>Requiere más conocimiento</td></tr>
+</tbody>
+</table>
+
+<h2>Ejemplo completo: tarjeta de producto con Tailwind</h2>
+<p>Una tarjeta responsiva con imagen, título, precio, botón con hover y variantes de tema. Todo con utilidades:</p>
+<pre><code>function TarjetaProducto({ nombre, precio, enStock }) {
+  return (
+    &lt;article className="max-w-sm mx-auto bg-white dark:bg-gray-800 rounded-xl shadow p-6"&gt;
+      &lt;h3 className="text-xl font-bold text-gray-900 dark:text-gray-100"&gt;
+        {nombre}
+      &lt;/h3&gt;
+      &lt;p className="mt-1 text-2xl font-semibold text-blue-600 dark:text-blue-400"&gt;
+        ${precio}
+      &lt;/p&gt;
+      &lt;p
+        className={`mt-2 text-sm ${
+          enStock ? "text-green-600" : "text-red-600"
+        }`}
+      &gt;
+        {enStock ? "Disponible" : "Sin stock"}
+      &lt;/p&gt;
+      &lt;button
+        disabled={!enStock}
+        className="mt-4 w-full bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 text-white font-medium rounded-lg px-4 py-2 transition"
+      &gt;
+        Agregar al carrito
+      &lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+</code></pre>
+<p>Fíjate en las condiciones con plantillas (estado del texto) y en <code>disabled:</code>: Tailwind te deja expresar todo el estado del componente en el mismo atributo <code>className</code>, sin hojas de estilos adicionales.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Error de producción: <strong>construir nombres de clase en tiempo de ejecución</strong>, como <code>bg-${color}-500</code> o <code>text-${tamaño}</code>. Tailwind detecta clases en el código fuente en tiempo de build: si el nombre no aparece completo como texto, la utilidad no se genera y el elemento queda sin estilo, sin ningún error visible. La corrección: escribe siempre la clase literal o usa un mapa de nombres completos (<code>const colores = { azul: "bg-blue-500", rojo: "bg-red-500" }</code>) para que Tailwind las encuentre.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En equipos reales Tailwind se configura con un tema propio (<code>@theme</code> o <code>tailwind.config</code>): los colores de marca y las fuentes del design system reemplazan a los default, y se crean <strong>componentes compuestos</strong> (<code>BtnPrimario</code>, <code>Card</code>) con clases reutilizables para no repetir bloques largos. Herramientas como <strong>clsx</strong> o <strong>tailwind-merge</strong> unen clases condicionales sin conflictos, y el <strong>Prettier con el plugin de Tailwind</strong> ordena las clases para mantener diffs limpios en Git. Muchos equipos hoy combinan Tailwind con la convención <strong>shadcn/ui</strong> para generar componentes base copiables.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Instalar <code>tailwindcss</code> y <code>@tailwindcss/vite</code> y configurar el plugin en <code>vite.config.js</code>.</li>
+<li>Importar <code>@import "tailwindcss";</code> en tu CSS principal y comprobar que se genera el build.</li>
+<li>Crear una tarjeta con <code>flex</code>, <code>p-4</code>, <code>rounded-lg</code>, <code>shadow</code> y <code>bg-white</code>.</li>
+<li>Hacerla responsive con <code>grid-cols-1 md:grid-cols-2 lg:grid-cols-3</code>.</li>
+<li>Activar la variante <code>dark:</code> y agregar estilos de dark mode a la tarjeta.</li>
+<li>Construir la tarjeta del ejemplo completo con el botón deshabilitado cuando no hay stock.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

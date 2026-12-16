@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Injection y SSTI - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 2 · Inyección</span>
+</header>
+<main class="lesson-content">
+<h1>Command Injection y SSTI</h1>
+<p class="lead">Hay dos inyecciones más allá de la base de datos que dan control total sobre el servidor. La primera, command injection, mete el input dentro de un comando del sistema operativo. La segunda, SSTI (Server-Side Template Injection), mete el input dentro de una plantilla que el servidor procesa. En ambos casos el atacante termina ejecutando código con los privilegios de la aplicación.</p>
+
+<blockquote>
+Cuando el servidor arma un comando o una plantilla concatenando input, la diferencia entre "dato" y "código" desaparece. Un <code>;</code> bien puesto ejecuta otro comando; un <code>{{ ... }}</code> bien puesto ejecuta Python dentro del servidor. Son las inyecciones con el impacto más alto del OWASP Top 10: control total del host.
+</blockquote>
+
+<h2>Command injection: ejecutar comandos del sistema</h2>
+<p>Ocurre cuando el código pasa input a funciones que ejecutan comandos del sistema: <code>os.system</code> y <code>subprocess</code> con shell en Python, <code>exec</code> en PHP, <code>child_process</code> con <code>shell: true</code> en Node. El caso clásico es un ping o un traceroute:</p>
+<pre><code>import os
+host = request.args.get("host")
+os.system("ping -c 1 " + host)</code></pre>
+<p>El atacante no necesita conocer el comando: solo necesita insertar un separador y su propio comando:</p>
+<pre><code>127.0.0.1; whoami
+127.0.0.1 &amp;&amp; cat /etc/passwd
+127.0.0.1 $(id)</code></pre>
+
+<h3>Símbolos que separan comandos</h3>
+<p>Cada shell tiene sus separadores y cada uno se usa en un contexto distinto. La tabla resume los más comunes y su efecto:</p>
+<table>
+<thead>
+<tr><th>Símbolo</th><th>Qué hace</th><th>Ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>;</code></td><td>Ejecuta el segundo comando siempre</td><td><code>127.0.0.1; whoami</code></td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Ejecuta solo si el primero tuvo éxito</td><td><code>127.0.0.1 &amp;&amp; whoami</code></td></tr>
+<tr><td><code>|</code></td><td>Pasa la salida del primero al segundo</td><td><code>127.0.0.1 | whoami</code></td></tr>
+<tr><td><code>$( )</code></td><td>Ejecuta dentro de la sustitución</td><td><code>127.0.0.1 $(id)</code></td></tr>
+</tbody>
+</table>
+
+<h3>Qué se puede hacer con una inyección de comandos</h3>
+<p>El impacto depende de los privilegios del proceso de la aplicación: leer archivos sensibles, exfiltrar la base de datos, instalar malware, pivotar hacia la red interna o, si la app corre como root, tomar el host completo. En <strong>blind command injection</strong> la salida del comando no vuelve al atacante (por ejemplo, porque solo se ejecuta un ping en segundo plano), pero el comando igual se ejecuta: se detecta con demoras (<code>sleep 5</code>) o haciendo que el servidor haga una petición de salida que el atacante controla.</p>
+
+<h3>Funciones que ejecutan comandos según el lenguaje</h3>
+<p>El problema no es la función sino cómo se llama. La regla: si la función pasa por un shell y el input está adentro, hay inyección. Las funciones que van al shell directamente son las más peligrosas:</p>
+<table>
+<thead>
+<tr><th>Lenguaje</th><th>Función</th><th>Cuándo es peligrosa</th></tr>
+</thead>
+<tbody>
+<tr><td>Python</td><td><code>os.system</code>, <code>os.popen</code></td><td>Siempre que el input entre al string</td></tr>
+<tr><td>Python</td><td><code>subprocess</code> con <code>shell=True</code></td><td>Habilita el shell, mismo riesgo</td></tr>
+<tr><td>PHP</td><td><code>system</code>, <code>exec</code>, <code>shell_exec</code></td><td>Pasaje directo por el shell</td></tr>
+<tr><td>Node</td><td><code>child_process.exec</code></td><td>Pasaje directo por el shell</td></tr>
+</tbody>
+</table>
+
+<h3>El mismo bug en PHP y en Node</h3>
+<p>El patrón vulnerable es idéntico en todos los lenguajes: concatenar input en el comando. En PHP con un ping y en Node con un traceroute:</p>
+<pre><code>&lt;?php
+$host = $_GET["host"];
+system("ping -c 1 " . $host);   // VULNERABLE
+?&gt;
+
+// Node.js
+const { exec } = require("child_process");
+exec("ping -c 1 " + host, (e, out) =&gt; console.log(out));   // VULNERABLE</code></pre>
+<p>En Node la versión segura es <code>execFile</code> o <code>spawn</code> con un array de argumentos, que no pasa por el shell. En PHP no existe ese equivalente directo: la única salida es no usar <code>system</code> ni <code>exec</code> con input y, si se necesita, validar el host contra una allowlist.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Filtrar caracteres peligrosos no es seguro: hay mil formas de escribir el mismo comando sin el símbolo filtrado (codificación, variables de entorno, <code>$IFS</code> en vez de espacios). Si el input llega al shell, tarde o temprano alguien encuentra la combinación que pasa el filtro. La regla es no usar el shell con input del usuario, no "sanear" el shell.
+</div>
+
+<h2>SSTI: inyección de plantillas del servidor</h2>
+<p>Los frameworks como Flask, Django o Angular usan motores de plantillas que mezclan HTML con código. El error clásico es concatenar el input del usuario dentro de la plantilla en lugar de pasarlo como variable. Con Jinja2 en Flask:</p>
+<pre><code>from jinja2 import Template
+usuario = request.args.get("nombre")
+html = Template("Hola, " + usuario).render()</code></pre>
+<p>Un input normal devuelve un saludo; un input con llaves se evalúa como código de plantilla:</p>
+<pre><code>{{ 7*7 }}
+{{ config }}
+{{ self.__init__.__globals__['os'].popen('id').read() }}</code></pre>
+<p>El primero imprime 49, el segundo vuelca la configuración de la app y el tercero ejecuta el comando <code>id</code> del sistema. De un 49 inocente a ejecución de comandos hay un solo paso.</p>
+
+<h3>De {{7*7}} a ejecución de comandos</h3>
+<p>El truco es que los motores de plantilla exponen el objeto Python subyacente: desde <code>self</code> se recorre <code>__init__</code>, <code>__globals__</code>, se llega al módulo <code>os</code> y se llama <code>popen</code>. El atacante no necesita saber el lenguaje: los payloads de SSTI están armados para cada motor (Jinja2, Twig, Freemarker, Velocity) y funcionan como receta de cocina.</p>
+<table>
+<thead>
+<tr><th>Motor</th><th>Frameworks</th><th>Payload de prueba</th></tr>
+</thead>
+<tbody>
+<tr><td>Jinja2</td><td>Flask</td><td><code>{{ 7*7 }}</code></td></tr>
+<tr><td>Twig</td><td>Symfony, PHP</td><td><code>{{ 7*7 }}</code></td></tr>
+<tr><td>Freemarker</td><td>Java</td><td><code>&lt;#assign x=7&gt;${x*7}</code></td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se detecta el SSTI en una auditoría</h3>
+<p>La detección se hace por escalones, igual que con cualquier inyección: primero el payload inofensivo para confirmar el canal, después los payloads de lectura y al final la ejecución de comandos, siempre en un laboratorio autorizado:</p>
+<ol>
+<li>Enviar una operación aritmética (<code>{{ 7*7 }}</code>) y ver si la página responde <code>49</code>.</li>
+<li>Probar expresiones del motor (<code>{{ 7*'7' }}</code>) que revelan el motor por el error.</li>
+<li>Enumerar objetos expuestos (<code>{{ config }}</code>, <code>{{ self }}</code>) buscando acceso a módulos del sistema.</li>
+<li>Encadenar hasta <code>popen</code> y confirmar la ejecución de un comando inocuo como <code>id</code> o <code>whoami</code>.</li>
+</ol>
+<p>El paso 1 es el más importante: si un input cualquiera se evalúa como expresión, ya tenés el hallazgo y la gravedad máxima, sin necesidad de llegar al paso 4.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón es creer que "filtrar palabras peligrosas" arregla el SSTI. Prohibir <code>os</code> o <code>import</code> no sirve: los payloads se ofuscan, se arman por partes o usan atributos equivalentes que el filtro no conoce. La corrección es estructural, no de lista negra: nunca construir la plantilla con input del usuario. El input se pasa como variable al render, y la plantilla en sí es siempre código fijo del equipo.
+</div>
+
+<h2>Ejemplo completo: formulario vulnerable y su versión segura</h2>
+<p>Un formulario de Flask que saluda al usuario y hace un ping. Primero lo vulnerable:</p>
+<pre><code>from flask import Flask, request
+from jinja2 import Template
+import os
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    nombre = request.args.get("nombre", "anonimo")
+    host = request.args.get("host", "127.0.0.1")
+    os.system("ping -c 1 " + host)
+    return Template("&lt;h1&gt;Hola, " + nombre + "&lt;/h1&gt;").render()</code></pre>
+<p>Con dos parámetros en la URL se ejecuta un comando y se lee el resultado de la plantilla:</p>
+<pre><code>curl -s "http://127.0.0.1:5000/?nombre={{ 7*7 }}&amp;host=127.0.0.1; whoami"</code></pre>
+<p>La versión segura elimina las dos inyecciones: subprocess sin shell para el comando y render con variable para la plantilla:</p>
+<pre><code>from flask import Flask, request
+import subprocess
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    nombre = request.args.get("nombre", "anonimo")
+    host = request.args.get("host", "127.0.0.1")
+    subprocess.run(["ping", "-c", "1", host])
+    return render_template("saludo.html", nombre=nombre)</code></pre>
+<p><code>subprocess.run</code> con lista de argumentos no pasa por el shell: el "comando" <code>127.0.0.1; whoami</code> se busca como un argumento literal que no existe. Y <code>render_template</code> con <code>nombre=nombre</code> mete el input como dato dentro de una plantilla fija, donde <code>{{ nombre }}</code> se escapa por defecto. Las dos clases de inyección, cerradas de raíz.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Al buscar en el código</strong>: se hace grep de <code>os.system</code>, <code>os.popen</code>, <code>subprocess</code> con <code>shell=True</code>, <code>exec(</code> y de concatenaciones dentro de <code>Template(</code> o <code>tpl.render</code>.</li>
+<li><strong>Al probar</strong>: se dispara primero el payload inofensivo (<code>{{ 7*7 }}</code> o <code>sleep 5</code>) y solo después se escala a lectura de archivos y ejecución real, siempre en un laboratorio autorizado.</li>
+<li><strong>Con la app en la nube</strong>: se revisa si el proceso corre como root o con una cuenta con demasiados privilegios: eso convierte una inyección en compromiso total del host.</li>
+<li><strong>En la mitigación</strong>: se elimina el uso de shell con input, se usa subprocess con argumentos y se congela la plantilla como código fijo, sin interpolación de input.</li>
+<li><strong>En el informe</strong>: para command injection se documenta el comando que se pudo ejecutar y el separador usado; para SSTI, el payload aritmético que confirmó el motor y, si llegó, el comando ejecutado.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá DVWA en Docker y entrá a la sección Command Injection en <code>http://127.0.0.1:8080</code>.</li>
+<li>En el campo de ping, probá <code>127.0.0.1; whoami</code> y anotá la salida que aparece debajo del formulario.</li>
+<li>Probar variantes: <code>127.0.0.1 &amp;&amp; hostname</code>, <code>127.0.0.1 | ls</code> y <code>127.0.0.1 $(id)</code>.</li>
+<li>Subí el nivel a medium y repetí el paso 2: el filtro bloquea el <code>;</code>, así que probá con <code>127.0.0.1 &amp;&amp; whoami</code> y explicá qué pasó.</li>
+<li>En Juice Shop, buscá la funcionalidad que ejecuta un ping o un comando y determiná si su entrada está validada leyendo la respuesta de la API.</li>
+</ol>
+<p>Si completaste los 5 pasos, distinguiste comandos, separadores y por qué el shell con input es la puerta más ancha de todas.</p>
+<p class="lesson-end">Siguiente lección: SSRF, cuando el servidor navega por nosotros.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

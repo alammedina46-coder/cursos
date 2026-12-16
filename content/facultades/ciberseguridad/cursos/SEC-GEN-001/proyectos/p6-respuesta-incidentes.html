@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto 6 · Simulación de respuesta a incidentes - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Proyectos · Portafolio</span>
+</header>
+<main class="lesson-content">
+<h1>Proyecto 6 · Simulación de respuesta a incidentes</h1>
+<p class="lead">La respuesta a incidentes es el momento donde todo se junta: detección, análisis, contención, erradicación y recuperación. En este proyecto vas a simular un incidente completo en tu laboratorio siguiendo el marco NIST SP 800-61: vas a detectar una intrusión simulada, contenerla, documentar cada paso con evidencia y entregar el informe de incidente que usarías en un trabajo real.</p>
+
+<blockquote>
+Al terminar este proyecto vas a tener una simulación de incidente documentada de punta a punta siguiendo el ciclo del NIST SP 800-61 (preparación, detección y análisis, contención y erradicación, recuperación, lecciones aprendidas) y un informe de incidente profesional que demuestra cómo pensás bajo presión.
+</blockquote>
+
+<h2>Objetivos del proyecto</h2>
+<ul>
+<li>Definir un plan de respuesta a incidentes para tu laboratorio.</li>
+<li>Simular una intrusión realista en tus propias máquinas.</li>
+<li>Detectar el incidente con las herramientas que ya montaste.</li>
+<li>Contener, erradicar y recuperar siguiendo el plan.</li>
+<li>Escribir el informe de incidente y las lecciones aprendidas.</li>
+</ul>
+
+<h2>Alcance y preparación</h2>
+<p>El incidente se simula dentro del laboratorio: la máquina objetivo recibe la intrusión y tu máquina analista (con el SIEM del Proyecto 5 y las herramientas de red) hace el trabajo de detección y respuesta. El escenario es realista pero controlado: una cuenta débil comprometida, un archivo sospechoso y una conexión saliente. Todo contra tus propias VMs.</p>
+<div class="callout danger">
+<strong class="tag">Seguridad</strong>
+Simular un incidente (o un ataque) en sistemas ajenos es ilegal, aunque sea "para practicar". Toda la simulación de este proyecto ocurre en tus máquinas y bajo tu control, con la posibilidad de revertir snapshots en cualquier momento. Esa frontera entre el laboratorio y lo ajeno es la regla ética que se evalúa en toda entrevista.
+</div>
+
+<h2>Etapa 1 · El plan de respuesta (preparación)</h2>
+<p>La respuesta a incidentes no se improvisa: se prepara. Antes de simular, definís el plan de tu laboratorio siguiendo las fases del NIST SP 800-61. El plan establece roles (en tu caso, vos sos todo el equipo), canales y prioridades:</p>
+<pre><code>PLAN DE RESPUESTA A INCIDENTES - LABORATORIO
+Versión 1.0
+
+## Roles
+- Analista: quien detecta y responde (en el lab, un solo rol).
+- Documentador: registra evidencia y plazos (mismo rol, disciplina).
+
+## Clasificación de incidentes
+- Baja: sospecha sin evidencia. Media: evidencia de actividad maliciosa.
+- Alta: impacto en integridad o disponibilidad. Crítica: compromiso confirmado.
+
+## Flujo del incidente
+1. Detección y análisis (fuente, alcance, evidencia).
+2. Contención (aislar el host o la cuenta).
+3. Erradicación (eliminar la causa).
+4. Recuperación (restaurar y verificar).
+5. Lecciones aprendidas (qué cambia en el plan).</code></pre>
+<p>La clasificación de severidad es la que decide la urgencia de cada respuesta:</p>
+<table>
+<thead>
+<tr><th>Severidad</th><th>Qué implica</th><th>Respuesta</th></tr>
+</thead>
+<tbody>
+<tr><td>Crítica</td><td>Compromiso confirmado</td><td>Contención inmediata, activar el plan completo</td></tr>
+<tr><td>Alta</td><td>Evidencia de actividad maliciosa</td><td>Analizar y contener en el día</td></tr>
+<tr><td>Media</td><td>Sospecha con indicios</td><td>Investigar y documentar</td></tr>
+<tr><td>Baja</td><td>Anomalía sin impacto</td><td>Registrar y monitorear</td></tr>
+</tbody>
+</table>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+En un trabajo real, el plan se prueba con simulacros antes de necesitarlo. Este proyecto es exactamente eso: un simulacro. Si encontrás que tu plan tiene huecos (por ejemplo, no sabés cómo aislar el host), anotalo como lección aprendida: los simulacros existen para encontrar esos huecos en un entorno seguro.
+</div>
+
+<h2>Etapa 2 · Simular la intrusión</h2>
+<p>Montá el escenario del incidente en la máquina objetivo: una cuenta débil, un archivo sospechoso descargado y una conexión saliente a una IP de comando y control falsa. Todo con contenido inventado y bajo tu control.</p>
+<pre><code># En la máquina objetivo del laboratorio (escenario simulado)
+# 1. Cuenta con contraseña débil (configurada para el ejercicio)
+sudo useradd -m -s /bin/bash debil
+echo 'debil:123456' | sudo chpasswd
+
+# 2. Archivo sospechoso descargado
+mkdir -p /tmp/actualizacion
+echo "payload" > /tmp/actualizacion/updater.sh
+
+# 3. Conexión saliente simulada a un C2 falso (IP privada del lab)
+curl -I --max-time 3 http://192.168.56.250:8080 2>/dev/null || true</code></pre>
+<p>El incidente queda así: una cuenta débil, un script raro en /tmp y una conexión saliente a una IP que no debería existir. Esa combinación es el incidente que vas a "descubrir" como analista.</p>
+
+<h2>Etapa 3 · Detección y análisis</h2>
+<p>Como analista, revisás los logs y las herramientas del laboratorio hasta encontrar el patrón. La detección se hace con las mismas herramientas de los proyectos anteriores: el SIEM para autenticación y las consultas para conexiones salientes.</p>
+<pre><code># Desde la máquina analista
+# 1. Logs de autenticación: ver los inicios de sesión de la cuenta débil
+grep "debil" /var/log/auth.log | tail -10
+
+# 2. Conexiones salientes sospechosas (en la máquina objetivo)
+ss -tulpn | grep 8080 || ss -tnp | grep 192.168.56.250
+
+# 3. El script en /tmp: archivos recientes sospechosos
+find /tmp -name "*.sh" -newer /etc/hostname 2>/dev/null
+
+# 4. Conservar evidencia (hash y copia, sin ejecutar)
+sha256sum /tmp/actualizacion/updater.sh > evidencias/hash.txt
+cp /tmp/actualizacion/updater.sh evidencias/</code></pre>
+<h3>Registrar la línea de tiempo</h3>
+<p>La evidencia más importante del análisis es la línea de tiempo: qué pasó y en qué orden. Registrá cada evento con su hora:</p>
+<pre><code># Linea de tiempo del incidente (evidencias/cronologia.md)
+| Hora      | Evento                                            |
+|-----------|---------------------------------------------------|
+| 10:02     | Cuenta "debil" inicia sesión con contraseña débil |
+| 10:05     | Script "updater.sh" creado en /tmp                |
+| 10:07     | Conexión saliente a 192.168.56.250:8080           |
+| 10:20     | Analista detecta el patrón y documenta evidencia  |</code></pre>
+
+<h2>Etapa 4 · Contención, erradicación y recuperación</h2>
+<p>Con la evidencia documentada, se actúa por fases. Primero la <strong>contención</strong>: detener el daño y el avance. Después la <strong>erradicación</strong>: eliminar la causa. Después la <strong>recuperación</strong>: volver al estado normal y verificar.</p>
+<pre><code># 1. CONTENCIÓN: aislar y deshabilitar la cuenta comprometida
+sudo passwd -l debil                 # bloquear la cuenta
+sudo ufw deny out to 192.168.56.250  # cortar el C2 simulado
+
+# 2. ERRADICACIÓN: eliminar el script y sus rastros
+sudo rm -rf /tmp/actualizacion
+sudo grep -R "updater" /var/log 2>/dev/null | head   # verificar rastros
+
+# 3. RECUPERACIÓN: devolver la máquina a estado limpio y probar
+sudo systemctl status ssh --no-pager | head -5   # servicios normales
+sudo ufw status verbose                          # firewall activo</code></pre>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La contención y la erradicación van en ese orden por una razón: si borrás la causa (erradicación) antes de aislar el acceso (contención), el atacante puede volver a ejecutarla. Y si aislás sin documentar la evidencia antes, perdés el rastro. Primero evidencia, después contención, después erradicación.
+</div>
+
+<h2>Etapa 5 · Informe de incidente y lecciones aprendidas</h2>
+<p>El informe de incidente es el entregable estrella del proyecto. Sigue la estructura del NIST SP 800-61 y es el documento que se lee en una reunión de dirección:</p>
+<pre><code># Informe de incidente - SIM-2026-001
+
+## Resumen ejecutivo
+Se detectó el compromiso de una cuenta con contraseña débil en una
+máquina del laboratorio, seguido de la creación de un script
+sospechoso y una conexión saliente a una IP de C2 simulada. La cuenta
+fue bloqueada, el script eliminado y la conexión cortada.
+
+## Clasificación: ALTA (compromiso confirmado en host de práctica).
+
+## Línea de tiempo
+(tabla de la etapa 3, con la hora de contención y erradicación)
+
+## Detección y análisis
+- Fuentes: logs de autenticación, conexiones y sistema de archivos.
+- Evidencia conservada: hash del script y copia en evidencias/.
+
+## Contención y erradicación
+- Contención: cuenta bloqueada + regla de firewall contra el C2.
+- Erradicación: script eliminado y rastros verificados.
+
+## Recuperación
+- Servicios verificados y firewall activo. Host operativo.
+
+## Lecciones aprendidas
+1. La cuenta débil existía porque no hubo control de contraseñas:
+   implementar política de contraseñas y MFA.
+2. El SIEM debió alertar antes: crear regla de correlación para
+   conexiones a IPs internas inusuales.
+3. El plan funcionó, pero falta probar la restauración de backups:
+   incorporar al próximo simulacro.</code></pre>
+
+<h2>Entregables para tu portafolio</h2>
+<ul>
+<li>Repositorio <code>simulacion-respuesta-incidentes</code> con todo el expediente.</li>
+<li>El plan de respuesta <code>planes/plan-ri.md</code>.</li>
+<li>El informe de incidente <code>incidentes/SIM-2026-001.md</code>.</li>
+<li>Evidencias conservadas (hash, copia del script, cronología).</li>
+<li>README que explica el escenario y cómo se replica.</li>
+</ul>
+
+<h2>Cómo se presenta en una entrevista</h2>
+<p>La pregunta "¿cómo responderías a un incidente de ransomware?" se responde con las fases de este proyecto: contener primero (aislar el host), analizar con evidencia, erradicar, recuperar desde backups limpios y cerrar con lecciones aprendidas. Lo que más se valora es el orden: evidencia antes de contención, contención antes de erradicación. Si además mencionás que la recuperación se prueba con un simulacro, demostrás madurez de SOC.</p>
+
+<h3>Criterios de aceptación</h3>
+<p>El incidente queda bien documentado cuando el expediente cumple estos criterios:</p>
+<table>
+<thead>
+<tr><th>Criterio</th><th>Evidencia requerida</th></tr>
+</thead>
+<tbody>
+<tr><td>Plan definido</td><td>Plan de respuesta con roles y clasificación</td></tr>
+<tr><td>Evidencia conservada</td><td>Hash y copia del script en <code>evidencias/</code></td></tr>
+<tr><td>Contención verificada</td><td>Cuenta bloqueada y C2 cortado por firewall</td></tr>
+<tr><td>Informe completo</td><td>Estructura NIST SP 800-61 con lecciones aprendidas</td></tr>
+</tbody>
+</table>
+
+<h2>Verificación</h2>
+<pre><code># Verificar el estado después de la respuesta
+sudo passwd -S debil                      # debe mostrar bloqueada (L)
+sudo ufw status verbose                   # regla contra el C2 activa
+ls -la /tmp/actualizacion 2>/dev/null     # debe no existir
+sha256sum -c evidencias/hash.txt 2>/dev/null   # evidencia intacta
+
+# Verificar que el incidente se documentó completo
+ls incidentes/                            # informe del incidente
+grep -c "Lecciones aprendidas" incidentes/SIM-2026-001.md   # >= 1</code></pre>
+<ul>
+<li>La cuenta quedó bloqueada y el C2 simulado cortado por firewall.</li>
+<li>El script fue eliminado y su evidencia conservada.</li>
+<li>El informe sigue la estructura del NIST SP 800-61.</li>
+<li>Hay lecciones aprendidas concretas que alimentan el plan.</li>
+</ul>
+
+<p class="lesson-end">Siguiente proyecto: Reporte GRC y portafolio.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../assets/js/lesson.js"></script>
+</body>
+</html>

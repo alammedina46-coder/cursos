@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevistas técnicas de seguridad - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 9 · Trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Entrevistas técnicas de seguridad</h1>
+<p class="lead">La entrevista técnica es donde todo el curso se resume en una hora: te van a preguntar conceptos que aprendiste en los primeros módulos y te van a pedir que pienses en voz alta sobre un ejercicio práctico. La buena noticia es que las preguntas de seguridad de aplicaciones se repiten muchísimo, y prepararse es más eficiente que en casi cualquier otro campo. Esta lección repasa las preguntas clásicas, los ejercicios típicos y cómo presentar tu portafolio con estructura.</p>
+
+<blockquote>
+En una entrevista de seguridad no esperan que sepas todo: esperan que pienses como analista. La diferencia entre un candidato y otro no es el dato memorizado sino el método: cómo estructurás el ataque, cómo justificás la severidad y cómo admitís lo que no sabés.
+</blockquote>
+
+<h2>Las preguntas conceptuales que se repiten</h2>
+<p>Ciertas preguntas aparecen en casi toda entrevista de seguridad web porque son filtros rápidos de base. Prepararlas bien es obligatorio, y la buena noticia es que este curso las cubrió todas. La regla para responder: definición corta, diferencia clave y un ejemplo concreto. Nada de discursos de diez minutos.</p>
+<table>
+<thead>
+<tr><th>Pregunta clásica</th><th>Respuesta corta esperada</th></tr>
+</thead>
+<tbody>
+<tr><td>¿Diferencia entre XSS y CSRF?</td><td>XSS ejecuta código en el navegador de la víctima; CSRF envía peticiones en nombre de la víctima sin que ejecute código.</td></tr>
+<tr><td>¿Cómo funciona TLS?</td><td>Handshake: se negocian parámetros, se autentica el servidor con certificado y se deriva una clave de sesión simétrica.</td></tr>
+<tr><td>¿Autenticación vs autorización?</td><td>La primera verifica quién sos; la segunda verifica qué podés hacer. Autenticarse no garantiza permiso.</td></tr>
+<tr><td>¿Qué es una inyección SQL?</td><td>Datos del usuario interpretados como código SQL por falta de parametrización.</td></tr>
+</tbody>
+</table>
+<p>La pregunta de XSS vs CSRF es tan común que merece dominarla de memoria: XSS se ejecuta en el cliente y roba la sesión; CSRF abusa de la confianza del navegador en la sesión ya autenticada. La respuesta que distingue al candidato agrega la mitigación de cada una: escapar la salida para XSS, token anti-CSRF y cookies SameSite para CSRF.</p>
+
+<h3>Las preguntas de seguimiento</h3>
+<p>El entrevistador no se queda con la primera respuesta: pregunta "¿y cómo lo explotarías?", "¿y cómo lo mitigarías?", "¿y qué pasa si..." para ver el límite de tu conocimiento. La forma de prepararse es practicar la cadena completa para cada concepto: definición, ejemplo de ataque, ejemplo de defensa y un matiz (por ejemplo, cuándo la mitigación falla). El matiz es lo que convierte una respuesta correcta en una respuesta de profesional.</p>
+
+<h2>Autenticación vs autorización en profundidad</h2>
+<p>La distinción authn/authz es un clásico porque casi todo error serio de autorización nace de confundirlas: un sistema verifica quién es el usuario (autenticación) y asume que eso alcanza para darle acceso a todo. La <strong>autorización</strong> es una decisión aparte, por recurso: el usuario autenticado como "cliente" no tiene permiso de leer facturas ajenas ni de llamar al endpoint de administración.</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Autenticación</th><th>Autorización</th></tr>
+</thead>
+<tbody>
+<tr><td>Responde a</td><td>¿Quién sos?</td><td>¿Qué podés hacer?</td></tr>
+<tr><td>Se verifica</td><td>Una vez, al iniciar sesión</td><td>En cada acceso a un recurso</td></tr>
+<tr><td>Falla típica</td><td>Contraseñas débiles</td><td>IDOR y broken access control</td></tr>
+<tr><td>En la entrevista</td><td>Mencioná hashing y MFA</td><td>Mencioná checks por endpoint y por objeto</td></tr>
+</tbody>
+</table>
+<p>En la entrevista, el candidato que distingue las dos puede explicar un hallazgo real: "la app autenticaba bien, pero no autorizaba; cualquier usuario logueado podía leer el recurso de otro cambiando el ID". Esa frase resume la clase de vulnerabilidad más común del OWASP Top 10 y demuestra que pensás en capas.</p>
+
+<h3>El ejemplo de TLS para responder con estructura</h3>
+<p>Para TLS, la respuesta con estructura tiene tres momentos: el <strong>handshake</strong> negocia la versión del protocolo y los algoritmos; el <strong>certificado</strong> autentica al servidor (y opcionalmente al cliente) contra una autoridad de confianza; y de ahí se deriva una <strong>clave de sesión simétrica</strong> que cifra el tráfico, con el algoritmo de intercambio (por ejemplo ECDHE) protegiendo el secreto incluso si la clave privada se filtra después. El matiz de nivel superior: el cifrado perfecto hacia adelante y por qué importa.</p>
+
+<h2>Los ejercicios prácticos típicos</h2>
+<p>La mayoría de las entrevistas de seguridad incluyen una parte práctica: analizar un snippet, revisar una configuración o armar un ataque sobre un laboratorio. El patrón de respuesta que se espera es siempre el mismo y se puede practicar: <strong>leer el contexto, identificar el dato que entra sin validar o se usa mal, explicar el impacto y proponer la corrección</strong>.</p>
+<pre><code>// Ejercicio tipico: analizar este fragmento de una app de prueba
+app.get("/perfil", function (req, res) {
+  var id = req.query.id;
+  var sql = "SELECT * FROM perfiles WHERE id = " + id;
+  db.query(sql, function (err, fila) {
+    res.send(fila);
+  });
+});</code></pre>
+<p>El fragmento es una inyección SQL clásica: el parámetro <code>id</code> entra directo a la consulta sin parametrizar. La respuesta completa del candidato: señala el dato de entrada sin sanitizar, describe la inyección (<code>id=1 OR 1=1</code>), explica el impacto (leer todos los perfiles) y propone la corrección con consultas parametrizadas. Ese es el flujo que el entrevistador quiere oír, en voz alta y ordenado.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón de la entrevista práctica es el "cazador callado": quedarse en silencio pensando veinte minutos y entregar una respuesta perfecta sin que el entrevistador haya escuchado el razonamiento. En seguridad, el método importa más que la respuesta final, y el entrevistador no puede evaluar lo que no escucha. La corrección es pensar en voz alta desde el primer segundo: "veo un parámetro en la URL, se concatena en una consulta, eso es inyección SQL, probaría con un payload de prueba y corregiría con parámetros". Aunque te equivoques en el final, el recorrido ordenado se evalúa.
+</div>
+
+<h2>Ejemplo completo: resolver un ejercicio de entrevista</h2>
+<p>Un flujo completo de resolución de un ejercicio típico: un snippet con un problema de autorización. El objetivo es mostrar la estructura de respuesta completa que se espera, de la lectura a la corrección.</p>
+<pre><code># Problema: un endpoint que devuelve el detalle de una orden.
+# GET /api/ordenes/123
+# Codigo: return db.find({ id: req.params.id })
+
+# Razonamiento en voz alta:
+# 1. El parametro id llega de la URL sin validar (inyeccion NoSQL posible).
+# 2. Peor aun: el codigo no verifica a quien pertenece la orden.
+# 3. Con un id ajeno, el endpoint devuelve la orden de otro usuario (IDOR).
+# 4. Impacto: fuga de datos de clientes.
+# 5. Correccion: verificar que orden.usuario == usuario de la sesion.</code></pre>
+<p>La estructura es la que se practica en esta lección: contexto, entrada sin validar, decisión de autorización ausente, impacto y corrección. El candidato que responde así demuestra que no memorizó respuestas sino que tiene método, que es exactamente lo que busca una entrevista técnica de seguridad.</p>
+
+<h2>Cómo presentar tu portafolio</h2>
+<p>El portafolio se presenta en la entrevista con la misma estructura que un reporte: primero el resultado en una frase, después el recorrido, y al final la evidencia. La fórmula probada es "problema, método, hallazgo": "Audité la autenticación de una app de prueba (problema), seguí el checklist de ASVS con Burp Suite (método) y encontré dos fallas de sesión que documenté con evidencia y remediación (hallazgo)".</p>
+<table>
+<thead>
+<tr><th>Pieza del portafolio</th><th>Qué demuestra</th><th>Cómo se cuenta en 1 minuto</th></tr>
+</thead>
+<tbody>
+<tr><td>Laboratorio con Docker</td><td>Entorno, autonomía</td><td>"Levanté un lab reproducible con Docker"</td></tr>
+<tr><td>Reporte de auditoría</td><td>Método y comunicación</td><td>"Audité una app y entregué un reporte con severidades"</td></tr>
+<tr><td>Ejercicios de bug bounty</td><td>Trabajo con reglas reales</td><td>"Reporté dos hallazgos en programas autorizados"</td></tr>
+</tbody>
+</table>
+<p>La regla de oro para el portafolio: cada pieza se puede contar en un minuto, con un resultado medible y sin exagerar. El entrevistador hace preguntas de seguimiento, así que cada afirmación del portafolio tiene que resistir dos preguntas de profundidad. Si no resiste, mejor no incluirlo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se practica en voz alta</strong>: las entrevistas se ensayan respondiendo las preguntas de esta lección grabándose; el nerviosismo baja cuando el discurso ya se dijo diez veces.</li>
+<li><strong>Se preparan tres historias</strong>: el candidato lleva tres casos de su portafolio (un laboratorio, un reporte, un hallazgo) y elige cuál contar según la rama del puesto.</li>
+<li><strong>Se pregunta al final</strong>: preguntar sobre el equipo, las herramientas y los procesos de la empresa demuestra interés real y deja mejor impresión que el silencio.</li>
+<li><strong>Se admite lo que no se sabe</strong>: decir "eso no lo probé, pero lo resolvería así" vale más que inventar; el entrevistador técnico detecta el bluff al instante.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Respondé en voz alta y en menos de dos minutos la diferencia entre XSS y CSRF, con ejemplo y mitigación de cada uno.</li>
+<li>Escribí tu respuesta estructurada para "¿cómo funciona TLS?" con los tres momentos del handshake.</li>
+<li>Analizá el snippet de inyección de la lección en voz alta, siguiendo la estructura contexto, entrada, impacto y corrección.</li>
+<li>Escribí un portafolio de tres piezas con la fórmula problema, método, hallazgo y cronometrate a contarlo en un minuto.</li>
+<li>Armá una lista de cinco preguntas para hacer al entrevistador sobre el rol y las herramientas de seguridad del equipo.</li>
+</ol>
+<p>Si completaste los 5 pasos, preparaste lo que sí se puede preparar: conceptos con estructura, ejercicios con método y un portafolio que se cuenta con seguridad.</p>
+<p class="lesson-end">Esta es la última lección del curso: con esto cerraste el camino de la base técnica al rol profesional de seguridad web.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

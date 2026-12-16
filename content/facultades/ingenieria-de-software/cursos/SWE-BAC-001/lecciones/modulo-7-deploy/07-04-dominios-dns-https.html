@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dominios, DNS y HTTPS - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 7 · Deploy y producción</span>
+</header>
+<main class="lesson-content">
+<h1>Dominios, DNS y HTTPS</h1>
+<p class="lead">Tu API ya vive en la nube con un dominio gratuito tipo <code>tu-api.onrender.com</code>. Pero un producto real necesita su propio nombre: <code>api.miproyecto.com</code>. En esta lección vas a entender cómo funciona el sistema de nombres de internet (DNS), cómo conectar un dominio propio a tu app y por qué HTTPS no es opcional: es obligatorio.</p>
+
+<h2>¿Qué es un dominio?</h2>
+<p>Un <strong>dominio</strong> es un nombre legible para humanos que apunta a una dirección de internet, como <code>google.com</code>. Detrás de ese nombre hay una dirección IP (ej: <code>142.250.72.14</code>), que es lo que los servidores realmente usan para encontrarse.</p>
+<blockquote>
+  <p><strong>DNS</strong> (Sistema de Nombres de Dominio) es el "directorio telefónico" de internet: traduce nombres como <code>miproyecto.com</code> en direcciones IP que las máquinas pueden usar.</p>
+</blockquote>
+<p>Partes de un dominio:</p>
+<ul>
+  <li><code>.com</code>: TLD (dominio de nivel superior).</li>
+  <li><code>miproyecto</code>: el nombre que tú eliges y registras.</li>
+  <li><code>api</code>: subdominio. Puedes tener <code>miproyecto.com</code>, <code>www.miproyecto.com</code>, <code>api.miproyecto.com</code>.</li>
+</ul>
+<p>Compras dominios en registradores como Namecheap, GoDaddy, Cloudflare o Google Domains. Cuestan entre 5 y 15 dólares al año.</p>
+
+<h2>Registros DNS: A y CNAME</h2>
+<p>Cuando compras un dominio, debes configurar <em>registros</em> en el panel de DNS que digan a dónde apunta cada nombre. Los dos que más vas a usar son:</p>
+<table>
+  <tr>
+    <th>Registro</th>
+    <th>Qué hace</th>
+    <th>Uso típico</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>Apunta un nombre a una dirección IP (IPv4)</td>
+    <td>Apuntar <code>miproyecto.com</code> a un servidor VPS con IP fija</td>
+  </tr>
+  <tr>
+    <td>CNAME</td>
+    <td>Apunta un nombre a otro nombre</td>
+    <td>Apuntar <code>api.miproyecto.com</code> a <code>tu-api.onrender.com</code></td>
+  </tr>
+  <tr>
+    <td>AAAA</td>
+    <td>Igual que A pero con IPv6</td>
+    <td>Servidores con IPv6</td>
+  </tr>
+  <tr>
+    <td>TXT</td>
+    <td>Texto arbitrario, usado para verificación y seguridad</td>
+    <td>Verificar que eres dueño del dominio, SPF para emails</td>
+  </tr>
+</table>
+<div class="callout tip"><strong class="tag">Tip</strong> Para una app en una PaaS como Render o Railway, casi siempre usarás un CNAME: apuntas tu subdominio al dominio gratuito que la plataforma te dio. No necesitas saber la IP porque la plataforma la maneja y la cambia cuando quiere.</div>
+
+<h2>Conectar tu dominio en Render, Railway y Vercel</h2>
+<h3>Render</h3>
+<ol>
+  <li>En tu Web Service, entra en <em>Settings</em> → <em>Custom Domains</em>.</li>
+  <li>Agrega <code>api.miproyecto.com</code>. Render te dará un target tipo <code>tu-api.onrender.com</code>.</li>
+  <li>En tu registrador, crea un registro CNAME con nombre <code>api</code> y valor <code>tu-api.onrender.com</code>.</li>
+  <li>Espera la propagación (de minutos a unas horas) y Render emitirá el certificado automáticamente.</li>
+</ol>
+<h3>Railway</h3>
+<ol>
+  <li>En tu servicio, ve a <em>Settings</em> → <em>Networking</em> → <em>Custom Domains</em>.</li>
+  <li>Agrega el dominio y Railway te mostrará el target <code>tu-app.up.railway.app</code>.</li>
+  <li>Crea el CNAME correspondiente en tu registrador y marca que tu dominio principal ya apunta bien.</li>
+</ol>
+<div class="callout warn"><strong class="tag">Cuidado</strong> La propagación del DNS no es inmediata. Puede tardar desde 5 minutos hasta 48 horas según el registrador y los DNS intermedios. No te desesperes: usa herramientas como <code>nslookup api.miproyecto.com</code> o dns.google para verificar.</div>
+
+<h2>¿Qué es HTTPS y por qué es obligatorio?</h2>
+<p><strong>HTTP</strong> envía los datos en texto plano: cualquier persona en la ruta (router, ISP, WiFi pública) puede leer lo que viaja. <strong>HTTPS</strong> cifra la conexión con TLS (el protocolo que antes se llamaba SSL).</p>
+<blockquote>
+  <p><strong>HTTPS</strong> es HTTP ejecutado sobre una capa de cifrado TLS, que garantiza confidencialidad (nadie lee), integridad (nadie altera) y autenticación (hablas con el servidor correcto).</p>
+</blockquote>
+<p>Si tu API maneja contraseñas, tokens o datos personales, HTTPS no es negociable. Además:</p>
+<ul>
+  <li>Los navegadores marcan los sitios HTTP como "No seguros".</li>
+  <li>Las cookies seguras (<code>Secure</code>) solo se envían por HTTPS.</li>
+  <li>Muchas APIs de terceros y navegadores bloquean peticiones mixtas.</li>
+</ul>
+<div class="callout danger"><strong class="tag">Alerta</strong> Si tu frontend está en HTTPS y tu API en HTTP, el navegador bloquea la llamada por <strong>contenido mixto</strong> (mixed content). Nunca mezcles: todo tu stack debe hablar HTTPS.</div>
+
+<h2>Certificados TLS y Let's Encrypt</h2>
+<p>Para servir HTTPS necesitas un <strong>certificado digital</strong>: un archivo que demuestra que <code>api.miproyecto.com</code> es realmente tuyo. Lo emiten <em>Autoridades Certificadoras</em> (CA). Las buenas noticias: hoy son gratis y automáticos.</p>
+<p><strong>Let's Encrypt</strong> es una autoridad certificadora sin fines de lucro que emite certificados gratuitos con validez de 90 días y renovación automática. Si despliegas en Render, Railway o Vercel con un dominio conectado, la plataforma emite y renueva el certificado por ti, sin que hagas nada.</p>
+<pre><code># Si administras tu propio VPS, usarías certbot (el cliente de Let's Encrypt)
+sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d api.miproyecto.com
+
+# Renovación automática con cron (certbot lo configura solo)
+certbot renew</code></pre>
+<div class="callout tip"><strong class="tag">Tip</strong> En una PaaS no verás nunca un certificado "a mano": la plataforma emite Let's Encrypt automáticamente cuando agregas tu dominio. Tu trabajo es solo conectar el CNAME correctamente.</div>
+
+<h2>CORS en producción con tu dominio</h2>
+<p>Cuando tu frontend vive en <code>https://miproyecto.com</code> y tu API en <code>https://api.miproyecto.com</code>, tu CORS debe permitir exactamente el origen del frontend. Recuerda que el origen incluye el protocolo y el puerto:</p>
+<pre><code>// CORS correcto en producción
+const corsOptions = {
+  origin: [
+    "https://miproyecto.com",
+    "https://www.miproyecto.com"
+  ],
+  credentials: true
+};
+
+app.use(cors(corsOptions));</code></pre>
+<pre><code>// Ejemplo del error que verás en el navegador si CORS está mal
+// Access to fetch at 'https://api.miproyecto.com/...' from origin
+// 'https://miproyecto.com' has been blocked by CORS policy</code></pre>
+<div class="callout warn"><strong class="tag">Cuidado</strong> <code>https://miproyecto.com</code> y <code>https://www.miproyecto.com</code> son orígenes distintos. Si tus usuarios pueden entrar por ambos, agrega los dos al CORS, o mejor, haz un redirect de uno a otro para que todos usen un único dominio canónico.</div>
+
+<h2>Cookies seguras en HTTPS</h2>
+<p>Cuando usas autenticación por cookies, la configuración cambia según el entorno. En producción con HTTPS debes activar las banderas <code>Secure</code> y, según tu diseño, <code>SameSite</code>:</p>
+<pre><code>// cookies con httpOnly y Secure en producción
+const isProd = process.env.NODE_ENV === "production";
+
+res.cookie("session", token, {
+  httpOnly: true,          // el JS del navegador no la puede leer
+  secure: isProd,          // solo viaja por HTTPS en producción
+  sameSite: "lax",         // protege contra CSRF
+  maxAge: 1000 * 60 * 60 * 24 // 24 horas
+});</code></pre>
+<pre><code>// Al verificar la cookie en tus middlewares
+// recuerda que el frontend puede estar en otro subdominio:
+// app.use(cookieParser());
+// req.cookies.session → el token de sesión</code></pre>
+<div class="callout danger"><strong class="tag">Alerta</strong> Una cookie con <code>Secure</code> simplemente no se envía por HTTP. Si pruebas en localhost sin HTTPS, tu cookie de sesión "desaparecerá". La solución estándar: usa <code>secure: process.env.NODE_ENV === "production"</code> para que en desarrollo funcione sin HTTPS.</div>
+
+<h2>Mini ejercicio</h2>
+<ol>
+  <li>Registra un dominio (o usa uno que ya tengas) y compra el subdominio <code>api.</code> que usarás.</li>
+  <li>Conecta <code>api.tudominio.com</code> a tu app de Render o Railway mediante un registro CNAME.</li>
+  <li>Verifica con <code>nslookup api.tudominio.com</code> que el CNAME apunta al dominio de la plataforma.</li>
+  <li>Comprueba que <code>https://api.tudominio.com/health</code> responde y que el candado HTTPS aparece.</li>
+  <li>Actualiza el CORS de tu API para permitir el origen real de tu frontend.</li>
+  <li>Cambia tus cookies de sesión para que usen <code>secure</code> solo en producción y vuelve a probar el login.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "LRN-006",
+  "slug": "lrn-006",
+  "titulo": "Lectura académica",
+  "facultad": "LRN",
+  "departamento": "LRN-GEN",
+  "descripcion": "Estrategias de lectura, comprensión lectora, análisis de textos, síntesis, esquematización y lectura crítica de material académico.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de lectura académica"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de lectura académica en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LRN-006.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-006/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 17,
+  "proyectos": 1,
+  "color": "#059669"
+}

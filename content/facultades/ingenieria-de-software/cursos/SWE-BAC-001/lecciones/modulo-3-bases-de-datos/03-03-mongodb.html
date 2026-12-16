@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MongoDB - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 3 · Bases de datos</span>
+</header>
+<main class="lesson-content">
+<h1>MongoDB</h1>
+<p class="lead">MongoDB es la base NoSQL documental más famosa del mundo. En vez de tablas y filas, usa colecciones y documentos JSON. En esta lección vas a entender cuándo tiene sentido usarla, cómo hacer CRUD, y (lo más importante) cuándo NO deberías elegirla.</p>
+
+<h2>Qué es NoSQL y qué es una base documental</h2>
+<p>NoSQL es una categoría de bases de datos que no usan el modelo tabular clásico. MongoDB es del tipo <strong>documental</strong>: cada registro es un documento JSON (BSON internamente) con estructura flexible.</p>
+<blockquote>Una base documental guarda datos en documentos autodescriptivos. Cada documento puede tener campos distintos, anidar otros documentos y arrays, sin un esquema fijo obligatorio.</blockquote>
+<p>Un usuario en MongoDB se ve así:</p>
+<pre><code>{
+  "_id": "65f2c1a4e8b0a1b2c3d4e5f6",
+  "nombre": "Ana López",
+  "email": "ana@correo.com",
+  "direccion": { "ciudad": "Lima", "pais": "Perú" },
+  "intereses": ["backend", "sql", "docker"],
+  "creado_en": "2026-01-15T10:00:00Z"
+}</code></pre>
+<p>Fijate la diferencia clave: la dirección es un objeto anidado y los intereses son un array, todo dentro del mismo documento. En SQL esto serían tablas y relaciones.</p>
+
+<h2>Colecciones y documentos</h2>
+<table>
+<tr><th>SQL</th><th>MongoDB</th></tr>
+<tr><td>Tabla</td><td>Colección</td></tr>
+<tr><td>Fila</td><td>Documento</td></tr>
+<tr><td>Columna</td><td>Campo</td></tr>
+<tr><td>Clave primaria</td><td>_id</td></tr>
+<tr><td>JOIN</td><td>$lookup (o datos anidados)</td></tr>
+</table>
+<p>El <code>_id</code> es obligatorio y único en cada documento. Si no lo indicás, MongoDB lo genera como ObjectId automáticamente.</p>
+
+<h2>Diferencias clave con SQL</h2>
+<ul>
+<li>En SQL, todas las filas de una tabla comparten columnas; en MongoDB, cada documento puede tener campos distintos.</li>
+<li>En SQL las relaciones se hacen con claves foráneas y JOIN; en MongoDB se prefiere anidar o referenciar por id.</li>
+<li>En SQL el esquema se define antes de insertar; en MongoDB el esquema lo define la aplicación.</li>
+<li>En SQL las transacciones multi-tabla son el pan de cada día; en MongoDB existen pero se usan con menos frecuencia.</li>
+</ul>
+
+<h2>Levantar MongoDB con Docker</h2>
+<pre><code>docker run --name mi-mongo \
+  -p 27017:27017 \
+  -d mongo:7</code></pre>
+<p>Y la consola:</p>
+<pre><code>docker exec -it mi-mongo mongosh</code></pre>
+
+<h2>CRUD con comandos</h2>
+<p>Dentro de mongosh elegís (o creás) una base y una colección de forma implícita:</p>
+<pre><code>use tienda
+
+// CREAR (insert)
+db.usuarios.insertOne({
+  nombre: "Ana López",
+  email: "ana@correo.com",
+  edad: 28
+});
+
+// Insertar varios
+db.usuarios.insertMany([
+  { nombre: "Carlos", email: "carlos@correo.com" },
+  { nombre: "María", email: "maria@correo.com" }
+]);</code></pre>
+<h3>Leer (find)</h3>
+<pre><code>// Todos
+db.usuarios.find();
+
+// Con filtro: edad mayor o igual a 18
+db.usuarios.find({ edad: { $gte: 18 } });
+
+// Email exacto
+db.usuarios.findOne({ email: "ana@correo.com" });
+
+// Proyección: solo algunos campos
+db.usuarios.find({}, { nombre: 1, email: 1, _id: 0 });</code></pre>
+<h3>Actualizar (update)</h3>
+<pre><code>// Actualizar un campo
+db.usuarios.updateOne(
+  { email: "ana@correo.com" },
+  { $set: { edad: 29 } }
+);
+
+// Operadores comunes: $inc, $push, $unset
+db.usuarios.updateOne(
+  { email: "ana@correo.com" },
+  { $inc: { visitas: 1 } }
+);</code></pre>
+<h3>Borrar (delete)</h3>
+<pre><code>db.usuarios.deleteOne({ email: "maria@correo.com" });
+db.usuarios.deleteMany({ edad: { $lt: 18 } });</code></pre>
+
+<h2>Filtros y operadores</h2>
+<p>El filtro es un objeto JSON con operadores:</p>
+<pre><code>db.pedidos.find({ total: { $gt: 100 } });        // mayor que
+db.pedidos.find({ estado: { $in: ["pagado", "enviado"] } });
+db.usuarios.find({ nombre: /^Ana/ });            // regex
+db.pedidos.find({ total: { $gte: 50, $lte: 200 } });</code></pre>
+
+<h2>Índices en MongoDB</h2>
+<p>Igual que en SQL, las consultas frecuentes necesitan índices. Se crean sobre campos:</p>
+<pre><code>db.usuarios.createIndex({ email: 1 });       // 1 = ascendente
+db.usuarios.createIndex({ email: 1 }, { unique: true });  // único</code></pre>
+<p>Sin índice sobre email, cada búsqueda recorre la colección entera. En colecciones grandes, eso es catastrófico.</p>
+
+<h2>Cuándo usar MongoDB vs PostgreSQL</h2>
+<p>Esta es la pregunta que te van a hacer en entrevistas. La respuesta honesta:</p>
+<table>
+<tr><th>Usá MongoDB</th><th>Usá PostgreSQL</th></tr>
+<tr><td>Datos con estructura variable o que evolucionan rápido</td><td>Datos con relaciones y reglas claras (usuarios, pedidos, facturas)</td></tr>
+<tr><td>Documentos anidados que se leen completos</td><td>Reportes, agregaciones con joins, dinero</td></tr>
+<tr><td>Prototipos donde el esquema todavía no está definido</td><td>Cualquier sistema financiero o con integridad estricta</td></tr>
+<tr><td>Big data / datos de eventos con mucha escritura</td><td>Cuando necesitás transacciones multi-tabla fuertes</td></tr>
+</table>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El 80% de los proyectos funcionan mejor con PostgreSQL. Elegir MongoDB "porque es moderno" sin una razón concreta es un error típico de junior. En un e-commerce con pedidos y productos, PostgreSQL es la elección natural. MongoDB brilla en casos puntuales: catálogos flexibles, analíticas, apps con datos anidados profundos.
+</div>
+
+<h2>Esquemas flexibles y sus riesgos</h2>
+<p>La flexibilidad de MongoDB tiene un costo. Sin esquema en la base, el esquema vive en el código de tu app. Los problemas típicos:</p>
+<ul>
+<li>Un documento de 2019 tiene campos que el código de 2026 ya no entiende.</li>
+<li>Dos equipos guardan el mismo campo con nombres distintos (<code>nombre</code> vs <code>fullName</code>).</li>
+<li>Campos opcionales que nadie se acuerda de setear, y el código explota con undefined.</li>
+</ul>
+<p>Por eso, en el trabajo se usan librerías de validación de esquema (Mongoose o zod) incluso con MongoDB. El esquema no está en la base, pero sí en el contrato de datos.</p>
+
+<h2>Compass</h2>
+<p>MongoDB Compass es la interfaz gráfica oficial. Te deja:</p>
+<ul>
+<li>Ver colecciones y documentos sin escribir comandos.</li>
+<li>Explorar la estructura de los datos (análisis de esquema).</li>
+<li>Crear índices y probar queries visualmente.</li>
+<li>Importar y exportar datos en JSON y CSV.</li>
+</ul>
+<p>Descargala en el sitio oficial de MongoDB. Es la herramienta que usan los equipos para inspeccionar datos en desarrollo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>Los equipos que usan MongoDB casi siempre acceden por un ODM como Mongoose (ver lección 03-04), que define el esquema en código. En producción suele correr en un servicio gestionado como MongoDB Atlas, con réplicas y backups automáticos. La inspección de datos se hace con Compass o con queries en una consola con permisos limitados.</p>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li>Elegir MongoDB para datos relacionales de dinero o facturación.</li>
+<li>No crear índices y tener queries de segundos.</li>
+<li>Confiar en la flexibilidad y terminar con datos inconsistentes.</li>
+<li>Anidar documentos demasiado profundos y que crezcan sin control (límite de 16 MB por documento).</li>
+<li>Usar la misma base para dev y producción sin separar.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levanta MongoDB con Docker y ábrele mongosh.</li>
+<li>Crea la colección productos e inserta 5 documentos con campos distintos (alguno sin precio, otro con stock).</li>
+<li>Haz un find que traiga los productos con precio mayor a 50, ordenados por nombre.</li>
+<li>Crea un índice único sobre el campo sku e intenta insertar un duplicado para ver el error.</li>
+<li>Actualiza el stock de un producto con $inc.</li>
+<li>Borra todos los productos con stock 0 y verifica con find.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

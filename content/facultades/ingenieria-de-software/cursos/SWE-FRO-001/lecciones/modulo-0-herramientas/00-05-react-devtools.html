@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React DevTools y depuración - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>React DevTools y depuración</h1>
+<p class="lead">Las DevTools normales muestran el HTML final, pero React tiene su propia extensión que te muestra el "árbol de componentes": los props, el estado y qué causó cada renderizado. Es la herramienta clave para depurar una app de React.</p>
+
+<blockquote>
+Mientras las DevTools del navegador ven el resultado (el HTML renderizado), React DevTools ve la causa: el árbol de componentes, sus props y su estado, tal como tu código los definió.
+</blockquote>
+
+<h2>Instalación</h2>
+<ol>
+<li>Instala la extensión <strong>React Developer Tools</strong> en Chrome o Edge (oficial de Meta).</li>
+<li>Abre una app de React y presiona F12.</li>
+<li>Verás dos pestañas nuevas: <strong>Components</strong> y <strong>Profiler</strong>.</li>
+</ol>
+<p>La extensión solo aparece cuando la página detecta React. Si abrís una web que no usa React, no verás las pestañas: eso en sí mismo ya es un dato útil para saber si un sitio está hecho con React o no.</p>
+
+<h3>Si no aparecen las pestañas</h3>
+<p>El motivo más común es que estés en una página que no es de React, o que la extensión esté desactivada para ese sitio. Verificá que el ícono de React Developer Tools esté "activo" (sin tachado) en la barra de extensiones. Otra causa frecuente: estás mirando un <code>build</code> de producción sin el flag de desarrollo; en esos casos React DevTools igual funciona, pero con menos información.</p>
+
+<h2>El panel Components</h2>
+<p>En vez de ver etiquetas HTML, ves tu árbol de componentes tal como los escribiste:</p>
+<pre><code>App
+  Header
+  ProductList
+    ProductCard
+    ProductCard
+  Footer</code></pre>
+<ul>
+<li><strong>Props</strong>: a la derecha, cada componente muestra sus props recibidas. Verifica si llegaron los datos correctos.</li>
+<li><strong>Hooks (estado)</strong>: con el componente seleccionado, en la pestaña "Hooks" ves <code>useState</code>, <code>useEffect</code>, etc., y sus valores actuales.</li>
+<li><strong>Editar estado en vivo</strong>: puedes cambiar el valor de un estado desde DevTools y ver la UI reaccionar.</li>
+</ul>
+
+<h3>Por qué el árbol de componentes importa</h3>
+<p>React se basa en la composición: una pantalla es un árbol de componentes que reciben datos de arriba hacia abajo. Cuando algo se ve mal, el árbol te dice quién es el "padre" que debió pasar los datos y quién es el "hijo" que esperaba recibirlos. Con el árbol en pantalla, un bug de datos se reduce a una pregunta: ¿en qué nivel del árbol se perdió el dato?</p>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El 80% de los bugs de React son "los datos que esperaba no están ahí". Con Components: selecciona el componente, mira sus props y su estado, y verás al instante si el problema es de datos o de renderizado.
+</div>
+
+<table>
+<thead>
+<tr><th>Problema</th><th>Qué mirar</th><th>Qué revela</th></tr>
+</thead>
+<tbody>
+<tr><td>Componente vacío</td><td>Props</td><td>Si llegó <code>undefined</code>, el padre no pasó el dato</td></tr>
+<tr><td>Estado que no cambia</td><td>Hooks</td><td>Si el valor no muta, el evento no está bien enlazado</td></tr>
+<tr><td>UI lenta</td><td>Profiler</td><td>Qué componente se re-renderiza de más</td></tr>
+<tr><td>Condición que falla</td><td>Props + Hooks</td><td>El valor real que se evalúa en el <code>if</code></td></tr>
+</tbody>
+</table>
+
+<h2>El panel Profiler</h2>
+<p>Graba interacciones y muestra <strong>cuántas veces se renderizó cada componente</strong> y cuánto tardó. Te ayuda a encontrar renders innecesarios (problema clásico de rendimiento). Lo veremos a fondo en el Módulo 7, pero aquí lo practicas:</p>
+<ol>
+<li>Clic en "Start profiling".</li>
+<li>Interactúa con la app (escribe en un input, haz clic en botones).</li>
+<li>Clic en "Stop profiling".</li>
+<li>Revisa qué componentes se renderizaron y cuánto tiempo consumieron.</li>
+</ol>
+
+<h3>Qué es un "re-render innecesario"</h3>
+<p>React vuelve a ejecutar un componente cuando cambian sus props o su estado. Si un componente padre se actualiza, por defecto React vuelve a renderizar a todos sus hijos, aunque ellos no hayan cambiado nada. El Profiler pinta de colores los re-renders: si ves que un componente pesado se renderiza al cambiar un input que no tiene nada que ver, ese es el cuello de botella. En el Módulo 7 aprenderás las técnicas para evitarlo (memoización).</p>
+
+<h2>Depuración con breakpoints en VS Code</h2>
+<p>El <code>console.log</code> es útil pero a veces necesitas detener la ejecución. En VS Code:</p>
+<ol>
+<li>Instala la extensión <strong>Chrome DevTools</strong> (marca Microsoft).</li>
+<li>Abre tu proyecto con <code>npm run dev</code>.</li>
+<li>Configura un script de depuración en <code>.vscode/launch.json</code> con <code>"url": "http://localhost:5173"</code>.</li>
+<li>Haz clic en el margen izquierdo de una línea de tu código para poner un punto rojo (breakpoint).</li>
+<li>Pulsa F5 y ejecuta la app: se detendrá en el breakpoint y podrás inspeccionar variables.</li>
+</ol>
+
+<h3>La diferencia entre console.log y un breakpoint</h3>
+<p><code>console.log</code> solo imprime valores en el momento en que pasa. Un <strong>breakpoint pausa la ejecución</strong> en esa línea exacta, y ahí podés mirar todas las variables del ámbito, avanzar paso a paso (<code>F10</code>) y entrar a las funciones (<code>F11</code>). Cuando no sabés en qué momento un valor se corrompe, un breakpoint lo delata mejor que una docena de logs.</p>
+
+<h2>Ejemplo completo: depurar un contador que no suma</h2>
+<p>Armemos una depuración de punta a punta con un componente real:</p>
+<pre><code>function Contador() {
+  const [count, setCount] = useState(0)
+
+  function sumar() {
+    setCount(count + 1)
+    console.log("valor esperado:", count + 1)
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;p&gt;Contador: {count}&lt;/p&gt;
+      &lt;button onClick={sumar}&gt;Sumar&lt;/button&gt;
+    &lt;/div&gt;
+  )
+}</code></pre>
+<p>Si el contador no sube, el flujo de depuración es: abrí React DevTools → seleccioná <code>Contador</code> → mirá el hook <code>useState</code>: el estado ¿está en <code>0</code>? Si el evento <code>onClick</code> no dispara, poné un breakpoint en <code>sumar</code> y verificá que entre. Si entra y el estado no cambia, el problema está en cómo se actualiza (atención con <code>setCount</code> y estados derivados). Ahí tenés la causa exacta, sin adivinar.</p>
+
+<h2>Trucos de consola que aceleran tu depuración</h2>
+<pre><code>console.log("valor", valor)        // normal
+console.table(usuarios)            // tablas: ideal para arrays de objetos
+console.log({ valor })             // muestra el nombre de la variable
+console.error("falló la carga")    // errores en rojo
+debugger                           // pausa el código ahí (como un breakpoint)</code></pre>
+
+<h3>console.table es tu mejor amigo con arrays</h3>
+<p>Cuando depuras una lista de productos o usuarios, <code>console.log(usuarios)</code> te muestra un array anidado difícil de leer. <code>console.table(usuarios)</code> lo dibuja como una tabla con columnas, y de un vistazo ves qué campo viene <code>undefined</code> o con el tipo equivocado. Es el atajo más subestimado de la consola.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón real: depurar a los gritos con <code>console.log</code> adentro de un componente que se renderiza en cada cambio de estado. Si el log está dentro del componente (no de un evento), se imprime en cada render y el console se llena de basura que no te dice nada. La corrección: logueá <em>fuera</em> del render, en el evento que dispara el cambio, o usá el panel Components para mirar el estado directamente. Y nunca dejes esos logs en el commit.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+No dejes <code>console.log</code> ni <code>debugger</code> en el código que subes a producción. Acostúmbrate a borrarlos antes de un commit (los linters como ESLint te lo recuerdan con la regla <code>no-console</code>).
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de React, la depuración tiene un orden establecido que acelera las cosas:</p>
+<ul>
+<li><strong>Primero se reproduce</strong>: nadie "arregla a ciegas". Se abre la app, se llega al estado que falla y se documenta el comportamiento.</li>
+<li><strong>Después se inspecciona con React DevTools</strong>: el árbol de componentes, las props y el estado se revisan antes de tocar código.</li>
+<li><strong>Los bugs de datos se resuelven en el componente padre</strong>: si el hijo recibe <code>undefined</code>, la corrección está donde se construyen los datos, no donde se pintan.</li>
+<li><strong>Los bugs de rendimiento se cazan con el Profiler</strong>: se graba, se encuentra el re-render innecesario y se aplica memoización.</li>
+</ul>
+<p>Cuando el código llega a revisión de PR, los logs de depuración se borraron y los componentes quedan limpios. Esa disciplina de "dejar el código como lo encontraste" es lo que distingue a un dev junior de uno senior.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea una app con Vite + React (ver lección 00-03) y ejecuta <code>npm run dev</code>.</li>
+<li>Abre React DevTools y ubica los componentes <code>App</code> y <code>Header</code> en el panel Components.</li>
+<li>Agrega un <code>useState</code> con un contador y observa su valor en la pestaña Hooks.</li>
+<li>Usa el Profiler para grabar unos clics en el contador.</li>
+<li>Pon un <code>debugger</code> en un evento y abre la app con el depurador de VS Code.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabés ver el interior de una app de React y cazar sus bugs.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

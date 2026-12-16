@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en la nube: AWS, Azure y GCP - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 8 · Cloud y DevSecOps</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad en la nube: AWS, Azure y GCP</h1>
+<p class="lead">Casi toda aplicación moderna se ejecuta en la nube: los servidores ya no son máquinas en un rack sino recursos virtuales que se crean y destruyen con una API. Esa flexibilidad cambia la seguridad de forma profunda: ahora la frontera no es un firewall de perímetro sino una configuración, y el error más caro del mundo suele ser un bucket de almacenamiento abierto al público. Esta lección te da el mapa de responsabilidades y las piezas de seguridad más importantes de AWS, Azure y GCP.</p>
+
+<blockquote>
+En la nube no se "protege el edificio", se protegen las decisiones de configuración: quién puede leer cada objeto, quién puede hablar con cada instancia y qué identidad ejecuta cada servicio. El atacante moderno no fuerza puertas, busca una política mal escrita.
+</blockquote>
+
+<h2>El modelo de responsabilidad compartida</h2>
+<p>El principio que ordena toda la seguridad en la nube es la <strong>responsabilidad compartida</strong>: el proveedor garantiza la seguridad <em>de</em> la nube (los centros de datos, la virtualización, el hardware) y el cliente es responsable de la seguridad <em>en</em> la nube (los datos, las identidades, la configuración de los servicios que contrata). La frontera exacta cambia según el servicio: con infraestructura como servicio (IaaS, como una máquina virtual) el cliente controla el sistema operativo completo; con software como servicio (SaaS, como un email corporativo) el cliente casi solo controla quién puede entrar.</p>
+<table>
+<thead>
+<tr><th>Servicio</th><th>Ejemplo real</th><th>De quién es el sistema operativo</th><th>De quién son los datos</th></tr>
+</thead>
+<tbody>
+<tr><td>IaaS</td><td>EC2 de AWS, Compute Engine de GCP</td><td>Del cliente</td><td>Del cliente</td></tr>
+<tr><td>PaaS</td><td>Heroku, App Service de Azure</td><td>Del proveedor</td><td>Del cliente</td></tr>
+<tr><td>SaaS</td><td>Gmail, Office 365</td><td>Del proveedor</td><td>Del cliente</td></tr>
+</tbody>
+</table>
+<p>El error clásico es asumir que "está en AWS, entonces AWS lo protege". AWS protege el hipervisor, no tu base de datos abierta a internet. Todo incidente serio de fuga en la nube empieza con una frase del auditado: "pensamos que eso lo cubría el proveedor".</p>
+
+<h3>Lo que siempre es del proveedor</h3>
+<p>La seguridad física de los centros de datos, la redundancia eléctrica, el aislamiento entre clientes (multi-tenancy) y el cifrado en tránsito de su propia red son responsabilidad del proveedor. Estos controles se auditan de forma externa y constante, y son el motivo por el que un centro de datos de un proveedor grande es más seguro que un rack en una oficina: el proveedor tiene presupuesto, especialistas y procesos que una startup no puede replicar.</p>
+
+<h3>Lo que siempre es tuyo</h3>
+<p>El resto es responsabilidad del cliente: las identidades, los datos y su cifrado, la red, los respaldos y la respuesta a incidentes. En la práctica, más del 95% de las vulnerabilidades graves de la nube no son fallas de los proveedores sino configuraciones del cliente: buckets abiertos, puertos expuestos y permisos demasiado amplios.</p>
+
+<h2>Security groups y la red como configuración</h2>
+<p>En AWS un <strong>security group</strong> es un firewall virtual por instancia: define qué tráfico de entrada y salida se permite, con protocolo, puerto y dirección de origen. En Azure el equivalente son los network security groups y en GCP las firewall rules de la red VPC. A diferencia del firewall de un servidor físico, se configuran con la misma API que crea las máquinas, y por eso se versionan, se automatizan y también se equivocan.</p>
+<table>
+<thead>
+<tr><th>Pregunta</th><th>Security group (AWS)</th><th>Network ACL (AWS)</th></tr>
+</thead>
+<tbody>
+<tr><td>Nivel</td><td>Por instancia</td><td>Por subred</td></tr>
+<tr><td>Estado</td><td>Stateful: la respuesta se permite sola</td><td>Stateless: hay que permitir ida y vuelta</td></tr>
+<tr><td>Regla por defecto</td><td>Deniega todo lo no permitido</td><td>Deniega todo lo no permitido</td></tr>
+<tr><td>Reglas</td><td>Solo "allow"</td><td>"Allow" y "deny"</td></tr>
+</tbody>
+</table>
+<p>La regla de oro es permitir lo mínimo: el puerto 22 (SSH) solo desde la IP de la oficina, el 443 (HTTPS) desde 0.0.0.0/0 solo si es un servidor público, y jamás exponer bases de datos (3306, 5432, 1433) a internet.</p>
+
+<h3>Una regla de ejemplo</h3>
+<p>Cuando creás una máquina con la línea de comandos de AWS, el security group se declara como parte de la definición del recurso. Lo importante no es el comando sino la decisión: cada puerto abierto tiene que tener una justificación, y esa justificación debería vivir en el código que lo crea.</p>
+<pre><code>aws ec2 authorize-security-group-ingress \
+  --group-id sg-0123456789abcdef0 \
+  --protocol tcp --port 443 --cidr 0.0.0.0/0
+
+aws ec2 authorize-security-group-ingress \
+  --group-id sg-0123456789abcdef0 \
+  --protocol tcp --port 22 --cidr 203.0.113.10/32</code></pre>
+<p>El primer comando abre HTTPS a todo internet, que es correcto para un servidor web público. El segundo abre SSH únicamente a una IP de oficina (<code>/32</code>), no a todo el mundo. Esa diferencia de un sufijo es la diferencia entre administrable y comprometido.</p>
+
+<h2>S3 y los buckets públicos</h2>
+<p>Los <strong>buckets de S3</strong> son contenedores de objetos (archivos, fotos, backups) que pueden ser privados o públicos. El problema es que el valor por defecto no basta: un bucket se vuelve público por una política de acceso mal escrita, por una ACL abierta o porque se subió un archivo con permisos públicos. Los ejemplos reales son escandalosos y sirven de catálogo de errores a evitar.</p>
+<table>
+<thead>
+<tr><th>Caso real</th><th>Qué se expuso</th><th>Cómo se detectó</th></tr>
+</thead>
+<tbody>
+<tr><td>Fuga de datos de una gran consultora</td><td>Contraseñas y secretos internos</td><td>Escáner de buckets públicos</td></tr>
+<tr><td>Gigante del comercio chino</td><td>Datos personales de millones de clientes</td><td>URL de bucket indexable</td></tr>
+<tr><td>Plataforma de pagos</td><td>Claves de API de un entorno de pruebas</td><td>Enumeración de nombres de bucket</td></tr>
+</tbody>
+</table>
+<p>Estos incidentes comparten un patrón: el bucket se abrió "para que un socio lo leyera", quedó abierto, y nadie lo revisó hasta que un investigador lo encontró. La lección técnica: el acceso público debe ser la excepción declarada, nunca el resultado de un copy-paste.</p>
+
+<h3>Cómo se revisa un bucket</h3>
+<p>La forma más simple de saber si un bucket es público es preguntarle al propio servicio. Si un bucket permite lectura sin credenciales, cualquier persona puede listar sus objetos. Esto se prueba de forma legítima sobre recursos que te pertenecen, o dentro de un alcance autorizado.</p>
+<pre><code>aws s3 ls s3://mi-bucket-de-pruebas --no-sign-request</code></pre>
+<p>Si el comando devuelve una lista de objetos, el bucket es de lectura pública. La corrección inmediata es bloquear todo el acceso público a nivel de cuenta y usar políticas explícitas solo para lo que debe ser público (como un sitio estático o recursos de front-end).</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+El anti-patrón más caro de la nube es el bucket "de archivos compartidos" abierto al mundo: subir backups con datos de clientes, volcados de base de datos o claves a un bucket público y asumir que "la URL es larga y difícil de adivinar". Los escáneres no adivinan: enumeran nombres comunes y listan las políticas. La corrección es triple: bloquear el acceso público por defecto a nivel de cuenta, activar el cifrado en reposo y revisar en cada deploy si algún recurso de almacenamiento quedó expuesto.
+</div>
+
+<h2>Roles de servicio e identidades</h2>
+<p>En la nube la identidad no es solo la de las personas: los programas también actúan. Lo correcto es que cada servicio use una identidad de máquina (un <strong>rol</strong>) con permisos mínimos, en lugar de credenciales estáticas pegadas en un archivo de configuración. Los roles pueden asumirse sin guardar contraseñas: el servicio recibe credenciales temporales y las renueva solo.</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Usuario IAM</th><th>Rol IAM</th></tr>
+</thead>
+<tbody>
+<tr><td>Para quién</td><td>Personas</td><td>Servicios, aplicaciones</td></tr>
+<tr><td>Credenciales</td><td>Contraseña o access keys</td><td>Asunción con tokens temporales</td></tr>
+<tr><td>Ciclo de vida</td><td>Se crea y se elimina a mano</td><td>Se asume y expira solo</td></tr>
+<tr><td>Riesgo típico</td><td>Keys rotadas nunca</td><td>Permisos demasiado amplios</td></tr>
+</tbody>
+</table>
+<p>La regla práctica: las personas usan usuarios con multi-factor, los servicios usan roles con permisos mínimos. Cuando una máquina EC2 necesita leer de un bucket, se le asigna un rol con una política que permita solo <code>s3:GetObject</code> sobre ese bucket, y nada más. Nunca se pegan las access keys de la cuenta raíz en un archivo de la aplicación.</p>
+
+<h3>El riesgo de la cuenta raíz</h3>
+<p>La cuenta raíz de AWS (o el tenant root de Azure) es la identidad todopoderosa. La recomendación estándar es no usarla para nada diario: se activa el multi-factor, se rotan las credenciales y se usa solo para tareas de emergencia. Todo lo demás se hace con roles delegados. El atacante que consigue una access key de la cuenta raíz no necesita "exploitar" nada más: ya tiene la nube entera.</p>
+
+<h2>Ejemplo completo: auditar la exposición de un recurso</h2>
+<p>Un flujo real de análisis empieza revisando qué está expuesto y con qué permisos. Este ejemplo corre contra una cuenta propia y usa herramientas reales de AWS: primero se listan los buckets, luego se revisa la política de uno de ellos y se prueba si admite lectura anónima.</p>
+<pre><code>aws s3 ls
+aws s3api get-bucket-acl --bucket mi-bucket-de-pruebas
+aws s3api get-bucket-policy --bucket mi-bucket-de-pruebas
+aws s3 ls s3://mi-bucket-de-pruebas --no-sign-request</code></pre>
+<p>La secuencia completa el ciclo: listar para saber qué existe, revisar la ACL y la política para entender las reglas declaradas, y probar la lectura anónima para verificar el comportamiento real. Entre la política declarada y el comportamiento real aparece la brecha que explota el atacante. Si encontrás lectura anónima, el siguiente paso es revocar y verificar de nuevo.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte del inventario</strong>: no se puede asegurar lo que no se conoce. La primera tarea en un proyecto de nube es listar todos los recursos y su configuración (buckets, security groups, identidades).</li>
+<li><strong>Se revisa con herramientas</strong>: servicios como Cloud Security Posture Management escanean la configuración contra benchmarks (CIS, por ejemplo) y marcan los hallazgos con severidad.</li>
+<li><strong>Se automatiza la remediación</strong>: el fix no se hace a mano en la consola, se escribe como política de infraestructura como código (por ejemplo Terraform o CloudFormation) y se despliega con revisión.</li>
+<li><strong>Se repite la verificación</strong>: cada cambio de configuración se vuelve a escanear en el pipeline, para que un bucket abierto no vuelva a aparecer dos meses después.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Creá un bucket de S3 en una cuenta de prueba y subí un archivo de texto con datos ficticios.</li>
+<li>Probá listarlo con <code>aws s3 ls s3://nombre-del-bucket --no-sign-request</code> y anotá qué devuelve.</li>
+<li>Aplicá una política que permita lectura pública solo a ese archivo y repetí el comando; anotá la diferencia.</li>
+<li>Creá un security group que permita el puerto 22 solo desde tu IP y documentá por qué el puerto 3306 de MySQL no debería abrirse a 0.0.0.0/0.</li>
+<li>Escribí en un párrafo qué le dirías a un desarrollador que quiere "abrir rápido" un backup de la base de datos para compartirlo con un consultor.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya pensás en la nube como configuración: qué está expuesto, quién lo puede leer y cómo se corrige con el mínimo cambio.</p>
+<p class="lesson-end">Siguiente lección: IAM y gestión de permisos, la pieza que decide quién puede hacer qué.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

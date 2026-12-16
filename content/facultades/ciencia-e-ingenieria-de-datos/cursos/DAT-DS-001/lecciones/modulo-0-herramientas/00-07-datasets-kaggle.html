@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datasets y fuentes de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 0 · Herramientas esenciales</span>
+</header>
+<main class="lesson-content">
+<h1>Datasets y fuentes de datos</h1>
+<p class="lead">La ciencia de datos empieza con los datos: sin un dataset bueno, el mejor modelo no sirve. Saber dónde buscar datos de calidad, entender su licencia y saber cargarlos es la primera habilidad práctica de un profesional de datos.</p>
+
+<blockquote>
+El 80% del tiempo de un proyecto de datos se gasta encontrando, limpiando y entendiendo datos. Cuanto mejor conozcas las fuentes y sus particularidades, menos tiempo pierdes en la parte que menos te enseñan los cursos.
+</blockquote>
+
+<h2>Las fuentes de datos más usadas</h2>
+<p>No todos los datasets son iguales: hay de práctica, de negocio y de investigación. Estas son las fuentes que un profesional de datos usa con más frecuencia:</p>
+<table>
+<thead>
+<tr><th>Fuente</th><th>Qué encontrarás</th><th>Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td>Kaggle</td><td>Datasets de competiciones y comunidad</td><td>Práctica y portafolio</td></tr>
+<tr><td>UCI Machine Learning Repository</td><td>Datasets clásicos de ML</td><td>Benchmarks académicos</td></tr>
+<tr><td>Datos abiertos del gobierno (datos.gob.ar, data.gov)</td><td>Datos públicos oficiales</td><td>Análisis de políticas y demografía</td></tr>
+<tr><td>Our World in Data</td><td>Series históricas globales</td><td>Informes y visualizaciones</td></tr>
+<tr><td>Hugging Face Datasets</td><td>Datasets modernos para ML/NLP</td><td>Machine learning avanzado</td></tr>
+</tbody>
+</table>
+<p>La elección de la fuente depende del objetivo: para practicar y armar un portafolio, Kaggle es inmejorable; para un proyecto que deba citar una fuente oficial, los portales de datos abiertos del gobierno son el lugar natural.</p>
+
+<h3>Datos abiertos: la fuente que nadie te va a dar</h3>
+<p>Los portales de datos abiertos (como datos.gob.ar) publican información oficial en CSV y JSON, con licencias que permiten reutilizarla. La regla de oro de estas fuentes: <strong>el dato trae su propia documentación</strong> (diccionario de columnas, frecuencia de actualización, ámbito geográfico). Léela antes de analizar, porque un CSV oficial puede tener fechas en formato distinto al que esperas.</p>
+
+<h2>Descargar datos con código (y no a mano)</h2>
+<p>Un profesional no descarga datasets con el navegador: escribe código que lo hace, así el proceso queda documentado y reproducible. Para datasets públicos, HTTP simple alcanza:</p>
+<pre><code>import requests
+from pathlib import Path
+
+url = "https://raw.githubusercontent.com/.../datos.csv"
+ruta = Path("data/raw/ventas.csv")
+ruta.parent.mkdir(parents=True, exist_ok=True)
+ruta.write_bytes(requests.get(url).content)</code></pre>
+<p>Fíjate en la estructura: los datos crudos van en <code>data/raw/</code> (lo que se descarga sin tocar) y los procesados en <code>data/processed/</code>. Separar los datos de entrada del análisis es una convención de los proyectos profesionales.</p>
+
+<h3>Kaggle con la API</h3>
+<p>Kaggle tiene su propia API para descargar datasets por línea de comandos:</p>
+<pre><code>pip install kaggle
+kaggle datasets download -d "usuario/nombre-dataset"
+# o desde Python
+import kagglehub
+ruta = kagglehub.dataset_download("usuario/nombre-dataset")</code></pre>
+<p>La ventaja: queda registrado qué dataset descargaste y la descarga se puede repetir con el mismo comando. Es la manera de hacer reproducible incluso el origen de los datos.</p>
+
+<h2>Leer el dataset al instante</h2>
+<p>Antes de analizar nada, quieres un primer vistazo: ¿cuántas filas? ¿qué columnas? ¿hay nulos? pandas (que verás en profundidad en el Módulo 3) responde en tres líneas:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data/raw/ventas.csv")
+print(df.shape)          # (filas, columnas)
+print(df.head())         # primeras 5 filas
+print(df.info())         # tipos de cada columna y nulos</code></pre>
+<p>Con <code>head()</code>, <code>info()</code> y <code>shape</code> ya sabes si el dataset sirve o si hay que buscar otro: dimensión, tipos y valores faltantes son el chequeo inicial de cualquier análisis.</p>
+
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+Un dataset puede verse enorme y ser inútil: columnas vacías, fechas en formato inconsistente, valores duplicados. No confíes en el tamaño ni en la descripción: el <code>info()</code> y el <code>head()</code> te dicen la verdad. Es el primer filtro de calidad que un analista hace siempre.
+</div>
+
+<h3>Los controles de calidad que nunca fallan</h3>
+<p>Antes de invertir tiempo en un dataset, corre el mismo chequeo en este orden:</p>
+<table>
+<thead>
+<tr><th>Chequeo</th><th>Código</th><th>Qué te dice</th></tr>
+</thead>
+<tbody>
+<tr><td>Dimensión</td><td><code>df.shape</code></td><td>Filas y columnas reales</td></tr>
+<tr><td>Tipos y nulos</td><td><code>df.info()</code></td><td>Columnas mal leídas, faltantes</td></tr>
+<tr><td>Muestra</td><td><code>df.head(5)</code></td><td>Cómo se ve el dato real</td></tr>
+<tr><td>Faltantes por columna</td><td><code>df.isna().sum()</code></td><td>Dónde hay huecos</td></tr>
+<tr><td>Duplicados</td><td><code>df.duplicated().sum()</code></td><td>Filas repetidas que ensucian</td></tr>
+</tbody>
+</table>
+<p>Este bloque de cinco chequeos es tu plantilla mental: corrés estos comandos sobre cualquier dataset nuevo y en menos de un minuto sabés si sirve y qué hay que limpiar.</p>
+
+<h2>Licencias y datos sensibles</h2>
+<p>Usar datos ajenos implica respetar su licencia. Tres reglas que debes conocer:</p>
+<ul>
+<li><strong>Leer la licencia</strong>: cada dataset indica si puedes usarlo comercialmente, atribuirlo, o compartir derivados. Kaggle lo muestra en la página del dataset.</li>
+<li><strong>No exponer datos personales</strong>: si el dataset tiene DNI, correos o ubicaciones identificables, no lo subas a un repo público ni lo dejes en un dashboard abierto.</li>
+<li><strong>Documentar la fuente</strong>: un README que dice "datos de Kaggle, licencia CC BY, descargado el 2026-01-15" es la práctica profesional. Tu yo del futuro lo agradecerá.</li>
+</ul>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: bajar un dataset, meterlo directo al repo público y darlo por listo. Dos problemas: primero, si el dato tiene información personal (nombres, correos, ubicaciones), lo estás exponiendo sin darte cuenta, y Git conserva el historial. Segundo, sin la licencia y la fecha documentadas, nadie puede saber si es legal reutilizarlo. La corrección: leer la licencia, chequear que no haya datos personales, y documentar origen y fecha en el README antes de compartir nada.
+</div>
+
+<h2>Crear tus propios datos de práctica</h2>
+<p>Para practicar sin depender de internet, puedes generar datos sintéticos. NumPy y pandas permiten crear datasets realistas al instante:</p>
+<pre><code>import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)   # semilla fija: reproducible
+df = pd.DataFrame({
+    "fecha": pd.date_range("2025-01-01", periods=100),
+    "ventas": rng.integers(100, 500, 100),
+    "region": rng.choice(["Norte", "Sur", "Este"], 100),
+})
+df.to_csv("data/raw/ventas_simuladas.csv", index=False)</code></pre>
+<p>La <strong>semilla</strong> (<code>42</code>) hace que los números aleatorios sean siempre los mismos: cada ejecución genera el mismo dataset. Eso es imprescindible para que tus ejercicios y tus tests sean reproducibles. Generar datos sintéticos es además la manera de probar un pipeline cuando todavía no tenés el dato real.</p>
+
+<h2>La estructura de datos en un proyecto</h2>
+<p>Los proyectos de datos serios ordenan sus datos en carpetas con roles claros:</p>
+<pre><code>proyecto/
+├── data/
+│   ├── raw/          # datos originales, sin tocar
+│   ├── processed/    # datos limpios y listos para analizar
+│   └── external/     # datos de fuentes externas
+├── notebooks/        # exploración en Jupyter
+├── src/              # código reutilizable
+└── output/           # resultados y figuras generadas</code></pre>
+<p>Esa estructura (inspirada en la guía de buenas prácticas de datos de la comunidad) es la que verás en muchos repositorios profesionales y la que usaremos en los proyectos de este curso: <code>raw/</code> es intocable, <code>processed/</code> es lo que se analiza, <code>output/</code> es lo que se comparte.</p>
+
+<h2>Ejemplo completo: dataset público de punta a punta</h2>
+<p>Vamos a unir descarga, estructura y primer chequeo en un flujo que funciona de principio a fin, usando el dataset público de aeropuertos de OpenFlights (un CSV real alojado en GitHub). Primero el script que descarga y guarda el dato crudo:</p>
+<pre><code>import requests
+from pathlib import Path
+
+url = "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat"
+ruta = Path("data/raw/airports.dat")
+ruta.parent.mkdir(parents=True, exist_ok=True)
+ruta.write_bytes(requests.get(url).content)
+print("Descargado en", ruta)</code></pre>
+<p>Luego el chequeo rápido de calidad:</p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv(
+    "data/raw/airports.dat",
+    header=None,
+    names=["id", "nombre", "ciudad", "pais", "iata", "icao", "lat", "lon", "alt", "tz", "dst", "zona", "tipo", "fuente"],
+)
+print("Dimensiones:", df.shape)
+print("Nulos totales:", df.isna().sum().sum())
+print("Países distintos:", df["pais"].nunique())
+print(df[["nombre", "ciudad", "pais", "iata"]].head())</code></pre>
+<p>Y por último el registro de procedencia en el README del proyecto, con fuente, licencia y fecha de descarga. El flujo completo queda así: <strong>descarga con código</strong> (reproducible), <strong>almacenamiento en raw</strong> (dato original intacto), <strong>chequeo de calidad</strong> (dimensión, nulos, muestra) y <strong>documentación de origen</strong>.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<p>En un equipo de datos, "conseguir los datos" es una etapa formal del proyecto:</p>
+<ul>
+<li><strong>El origen se documenta</strong>: la fuente, la fecha de descarga y la licencia quedan en el README o en un archivo de metadatos.</li>
+<li><strong>La descarga se automatiza</strong>: un script descarga y guarda en <code>data/raw/</code> con su fecha, para que cualquiera repita el proceso.</li>
+<li><strong>Los datos crudos no se modifican</strong>: toda limpieza produce un archivo nuevo en <code>processed/</code>. Si necesitas volver al dato original, sigue ahí intacto.</li>
+<li><strong>Los datos sensibles no salen de la infraestructura</strong>: en empresas reales, los datos de clientes viven en bases internas y el análisis corre sobre copias anonimizadas, nunca en tu laptop con acceso público.</li>
+</ul>
+<p>Esta disciplina de las fuentes y de los datos crudos es lo que separa un proyecto de práctica de un proceso de datos profesional.</p>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Elige un dataset público de Kaggle o de datos abiertos de tu país y descárgalo.</li>
+<li>Escríbelo en <code>data/raw/</code> dentro de una carpeta de proyecto.</li>
+<li>Cárgalo con pandas y responde: ¿cuántas filas y columnas tiene? ¿qué tipos hay?</li>
+<li>Identifica cuántas columnas tienen valores faltantes con <code>df.isna().sum()</code>.</li>
+<li>Documenta en un README: fuente, fecha de descarga y licencia.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya sabes encontrar, descargar, inspeccionar y documentar datos: el punto de partida de todo análisis.</p>
+<p class="lesson-end">Un buen análisis empieza con un buen dato y un dato documentado. La fuente, la licencia y el estado de calidad no son papeles: son parte del resultado.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguridad en APIs - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 7 · Seguridad de aplicaciones</span>
+</header>
+<main class="lesson-content">
+<h1>Seguridad en APIs</h1>
+<p class="lead">Hoy casi todo el tráfico que importa pasa por APIs: las apps móviles, los front-end, las integraciones entre sistemas y los botones de terceros hablan HTTP/JSON, no HTML. Eso convierte a la API en el borde más expuesto de la organización y en el objetivo favorito del atacante automático. Esta lección cubre la autenticación, la autorización, la limitación de uso y los errores típicos de exponer lógica de negocio por una API.</p>
+
+<blockquote>
+Una API no es "una página sin diseño": es una puerta programática a tus datos y a tu lógica. Lo que en una web se protege ocultando botones, en una API se protege con decisiones: quién puede llamar, cuánto puede llamar y qué puede leer. Todo lo que tu endpoint acepta, tu atacante también lo acepta.
+</blockquote>
+
+<h2>El mapa de riesgo de una API</h2>
+<p>El OWASP publica el <strong>API Security Top 10</strong>, la versión específica para interfaces programáticas. Aunque se solapa con el Top 10 general, tiene un foco propio en problemas que explotan la naturaleza de las APIs: autorización de objetos a nivel de función (BFLA), asignación masiva de propiedades, abuso de confianza y consumo de recursos sin límite.</p>
+<table>
+<thead>
+<tr><th>Riesgo (API Top 10)</th><th>Qué es</th><th>Ejemplo real</th></tr>
+</thead>
+<tbody>
+<tr><td>Broken Object Level Auth</td><td>No validar propiedad del objeto</td><td>Leer la cuenta de otro con su id</td></tr>
+<tr><td>Broken Function Level Auth</td><td>No validar permisos de la función</td><td>Un usuario común borrando datos</td></tr>
+<tr><td>Unrestricted Resource Consumption</td><td>Sin límites de uso ni tasa</td><td>Agotar la API con peticiones</td></tr>
+<tr><td>Mass Assignment</td><td>Aceptar campos de más</td><td>Cambiar <code>admin</code> con un body extra</td></tr>
+<tr><td>Security Misconfiguration</td><td>Config por defecto o expuesta</td><td>Documentación interna pública</td></tr>
+</tbody>
+</table>
+<p>El hilo conductor: la API es un contrato entre máquinas, y la máquina atacante no tiene vergüenza ni paciencia. Enviar un body con un campo <code>admin=true</code> es gratis, iterar ids es gratis y llamar mil veces por segundo también, salvo que el servidor se defienda por diseño.</p>
+
+<h3>Autenticación entre servicios</h3>
+<p>Cuando una API habla con otra, la autenticación no puede ser "el usuario se loguea". Se usa <strong>OAuth 2.0</strong> con flujos de cliente (client credentials), claves de API con secretos o mTLS. El punto común: cada consumidor tiene una identidad propia, con permisos mínimos, y su credencial se rota y se revoca como cualquier otra.</p>
+
+<h2>Autenticación y autorización en la práctica</h2>
+<p>Para APIs públicas que representan usuarios humanos, el flujo estándar es <strong>OAuth 2.0 + OpenID Connect</strong>: el cliente redirige al usuario al proveedor de identidad, obtiene un token de acceso y lo manda en cada petición. Para integraciones entre sistemas, el flujo <strong>client credentials</strong> emite un token para la propia aplicación sin intermediario humano. En ambos casos, el servidor de recursos (tu API) valida el token antes de ejecutar nada.</p>
+<table>
+<thead>
+<tr><th>Flujo OAuth 2.0</th><th>Para quién</th><th>Token de</th></tr>
+</thead>
+<tbody>
+<tr><td>Authorization Code + PKCE</td><td>Aplicaciones con usuario humano</td><td>Acceso en nombre del usuario</td></tr>
+<tr><td>Client Credentials</td><td>Servicios entre sí</td><td>Acceso de la aplicación</td></tr>
+<tr><td>Device Authorization</td><td>Smart TVs, consolas</td><td>Usuario confirma en otro dispositivo</td></tr>
+</tbody>
+</table>
+<p>La disciplina de autorización en la API se resume en tres validaciones por petición: el token es válido (firma, expiración, audiencia), el sujeto del token tiene permiso para la operación (rol o scope) y el objeto sobre el que opera le pertenece (IDOR). Faltar la tercera es el hallazgo más común en las auditorías de APIs.</p>
+
+<h3>El anti-patrón del scope mal usado</h3>
+<p>Los <strong>scopes</strong> son permisos declarados en el token (por ejemplo <code>read</code>, <code>write</code>). El error es pedir el scope más amplio para todo o no verificar el scope en el servidor y confiar en que "solo el front usa ese endpoint". El servidor de recursos es la última línea: verifica el scope sobre cada operación, sin importar cómo se llamó a la API.</p>
+
+<h2>Rate limiting y protección de recursos</h2>
+<p>Sin límites, una API es un recurso gratis para el atacante: fuerza bruta de contraseñas, scraping de datos, agotamiento de presupuesto de cómputo. El <strong>rate limiting</strong> limita cuántas peticiones acepta un cliente en una ventana de tiempo y responde <code>429 Too Many Requests</code> cuando se excede. Se configura por IP, por token, por cuenta o por clave de API, según el caso.</p>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+El rate limit se define por la persona, no solo por la IP: las IPs se comparten (una oficina completa detrás de un NAT) y los atacantes las rotan. Limitar por token o cuenta permite proteger la lógica sin castigar a usuarios legítimos. Los límites se exponen con los headers estándar <code>RateLimit-Limit</code> y <code>RateLimit-Remaining</code> para que el cliente pueda adaptarse.
+</div>
+<p>Además del rate limiting, una API segura impone límites en la respuesta (paginación obligatoria), límites de tamaño de body, y rechaza payloads sospechosos antes de procesarlos. El objetivo es que ningún parámetro de la petición pueda hacer trabajar al servidor sin control.</p>
+
+<h2>Validación de entradas, control de respuestas y monitoreo</h2>
+<p>Una API recibe datos que una persona jamás teclearía en un formulario: millones de bytes, campos de más, tipos inesperados. Por eso la validación en la API es más estricta que en la web: se valida el esquema del body contra el contrato (con OpenAPI se genera la validación automática), se limitan los tamaños y se rechaza todo lo que no se espera. El patrón es <strong>allowlist</strong>: solo lo que está permitido pasa, todo lo demás se rechaza.</p>
+<table>
+<thead>
+<tr><th>Control de entrada</th><th>Qué previene</th><th>Cómo se hace</th></tr>
+</thead>
+<tbody>
+<tr><td>Validación de esquema</td><td>Mass assignment, tipos raros</td><td>Validar contra el spec OpenAPI</td></tr>
+<tr><td>Límite de tamaño</td><td>DoS por payloads gigantes</td><td>Limitar bytes del body y del JSON</td></tr>
+<tr><td>Sanitización de salida</td><td>XSS reflejado en datos de la API</td><td>Escapar según el contexto de consumo</td></tr>
+<tr><td>Rate limit por identidad</td><td>Scraping y fuerza bruta</td><td>Límites por token y por cuenta</td></tr>
+</tbody>
+</table>
+<p>El otro lado es la respuesta: las APIs no devuelven stack traces ni detalles de la base de datos; devuelven errores estructurados y genéricos, con un código de estado correcto. Un 500 con un traceback de Python es información gratuita para el atacante y un hallazgo de auditoría seguro.</p>
+<p>El <strong>monitoreo</strong> del tráfico de la API detecta abuso: picos de peticiones, errores 401 en masa, patrones de scraping. El <strong>versionado</strong> (URL o header de versión) permite evolucionar sin romper a los consumidores. Y la <strong>deprecación</strong> planeada evita que las versiones viejas queden vivas para siempre como superficie sin mantenimiento: se anuncia, se mide el uso y se apaga con fecha.</p>
+<table>
+<thead>
+<tr><th>Práctica</th><th>Qué evita</th><th>Cómo se hace</th></tr>
+</thead>
+<tbody>
+<tr><td>Logging de la API</td><td>Incidentes sin evidencia</td><td>Registrar método, ruta, estado y tiempo</td></tr>
+<tr><td>Alertas de abuso</td><td>Scraping y fuerza bruta sostenidos</td><td>Umbrales por endpoint y por cliente</td></tr>
+<tr><td>Versionado</td><td>Romper consumidores con cada cambio</td><td>Versión en la ruta o en el header</td></tr>
+<tr><td>Deprecación planificada</td><td>Versiones huérfanas sin parche</td><td>Anuncio, métricas y fecha de apagado</td></tr>
+</tbody>
+</table>
+<p>En el trabajo real, el monitoreo de la API alimenta el SOC: un volumen anómalo de peticiones a un endpoint de búsqueda suele ser un scraper antes de ser un incidente. Las alertas se calibran con el tráfico normal de cada endpoint, igual que se calibran los umbrales del resto del monitoreo.</p>
+
+<h3>La lógica de negocio expuesta</h3>
+<p>El mayor riesgo de una API es que exponga operaciones de negocio que en la web estaban escondidas detrás de formularios: transferir dinero, cambiar roles, reembolsar órdenes. La autorización de cada operación se revisa con la pregunta del analista: "¿qué pasa si llamo a esta ruta con otra cuenta o sin el scope?". Esa prueba manual es la que encuentra lo que ningún escáner ve.</p>
+
+<h2>Ejemplo completo: API con autenticación y rate limit</h2>
+<p>Un flujo de integración entre servicios usando OAuth 2.0 client credentials. Primero el consumidor pide un token al emisor; después llama a la API con ese token en el header. Los comandos son reales y corren contra un proveedor de identidad propio (por ejemplo Keycloak en tu laboratorio).</p>
+<pre><code># 1. Obtener un token de acceso con client credentials
+curl -X POST https://identidad.ejemplo.local/realms/mi-realm/protocol/openid-connect/token \
+  -d grant_type=client_credentials \
+  -d client_id=servicio-billing \
+  -d client_secret="secreto-del-cliente" \
+  --cacert ca.pem
+
+# 2. Llamar a la API con el token obtenido
+curl -X GET https://api.ejemplo.local/facturas/123 \
+  -H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6Ii4uLiJ9..." \
+  --cacert ca.pem
+
+# 3. La API responde 401 si el token no es válido o 429 si excediste el límite
+#    -H "Content-Type: application/json" para enviar body JSON</code></pre>
+<p>El servidor de recursos recibe el token y lo valida contra la clave pública del emisor, sin necesidad de llamar al emisor en cada petición: esa es la magia de los tokens con firma. La API verifica el scope del token contra la operación pedida y el dueño del recurso contra la sesión. Todo lo que falle devuelve el código HTTP correcto y un cuerpo de error con formato uniforme, sin filtrar internals.</p>
+
+<div class="callout warn">
+<strong class="tag">Ojo</strong>
+El error de exponer el error: una API que responde <code>400 "contraseña incorrecta"</code> para credenciales malas y <code>404 "usuario inexistente"</code> para usuarios que no existen, le entrega al atacante un oráculo de enumeración. La corrección es mensajes genéricos de error (misma respuesta para ambos casos) y códigos de estado coherentes que no revelen cuál parte de la validación falló.
+</div>
+<div class="callout danger">
+<strong class="tag">Anti-patrón</strong>
+La API que se dejó sin autenticación "porque la iban a integrar después" es el patrón que alimenta los scrapers y las fugas: el endpoint de datos quedó accesible a internet, la documentación también, y nadie lo tocó por meses. La corrección es por diseño: autenticación y autorización se definen en el primer endpoint, los límites de uso se configuran desde el día uno, y las APIs internas se publican solo en redes privadas o con autenticación de servicio. No hay "después" que valga para la seguridad de una interfaz pública.
+</div>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se parte de un gateway o servicio de identidad</strong>: el tráfico pasa por una capa que hace autenticación, logging y rate limit, y el backend se concentra en la lógica.</li>
+<li><strong>Se documenta con OpenAPI y se valida</strong>: el spec de la API se versiona, se usa para generar clientes, para importar a las herramientas de prueba y para validar que el body no traiga campos de más (anti mass assignment).</li>
+<li><strong>Se prueban los casos de autorización a mano</strong>: cada recurso se prueba con cuentas ajenas y con tokens sin scope, no solo con el caso feliz.</li>
+<li><strong>Se monitorea el abuso</strong>: alertas por tasa anómala, por errores 401 repetidos y por endpoints sensibles golpeados desde IPs nuevas forman parte del SOC de la organización.</li>
+<li><strong>Se versionan y se deprecan con plan</strong>: romper una API rompe a tus clientes, y una versión vieja sin deprecación es una superficie sin mantenimiento; las versiones se deprecan con aviso y métricas de uso.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá Keycloak en Docker con un realm de prueba y creá un cliente con flujo client credentials.</li>
+<li>Pedí un token con curl al endpoint de token de tu realm y fijate en las partes del JWT devuelto.</li>
+<li>Creá un endpoint propio en cualquier framework con FastAPI o Express que valide el token y devuelva un 401 si falta o es inválido.</li>
+<li>Configurá un rate limit de 5 peticiones por minuto en ese endpoint y verificá que la sexta devuelve 429.</li>
+<li>Probá enviar un body con campos extra al endpoint y escribí un párrafo sobre por qué la asignación masiva es peligrosa.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya tenés una API con autenticación por token y control de uso, y conocés el ciclo completo del consumidor.</p>
+<p class="lesson-end">Siguiente lección: Contraseñas y gestión de secretos.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

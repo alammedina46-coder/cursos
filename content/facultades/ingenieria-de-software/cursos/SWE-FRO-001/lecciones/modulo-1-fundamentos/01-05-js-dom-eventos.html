@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript en el navegador: DOM y eventos - Curso Completo de Frontend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Frontend</span>
+  <span class="lesson-tag">Módulo 1 · Fundamentos de la web</span>
+</header>
+<main class="lesson-content">
+  <h1>JavaScript en el navegador: DOM y eventos</h1>
+  <p class="lead">JavaScript convierte una página estática en una aplicación interactiva. Para lograrlo necesitas dos herramientas: el DOM, que te permite leer y modificar la página, y los eventos, que te permiten reaccionar a las acciones de la persona usuaria.</p>
+
+  <blockquote>El navegador construye el DOM como un árbol de nodos: cada etiqueta del HTML se convierte en un objeto con propiedades y métodos. Tu trabajo como desarrollador es encontrar esos nodos, leerlos y modificarlos. JavaScript y HTML no hablan el mismo idioma: el DOM es el puente.</blockquote>
+
+  <h2>Qué es el DOM</h2>
+  <p>El DOM (Document Object Model) es una representación del HTML en memoria. Con JavaScript puedes buscarlo, leerlo y modificarlo en tiempo real.</p>
+
+  <h3>El DOM es vivo, no un retrato</h3>
+  <p>El DOM no es una copia estática del HTML: es un objeto en memoria que el navegador actualiza al instante. Cuando modificas un nodo, la pantalla refleja el cambio sin recargar. Por eso puedes construir interfaces que cambian según lo que hace la persona usuaria: borrar mensajes, abrir modales, actualizar contadores. Todo eso es manipulación de nodos.</p>
+
+  <h2>Buscar elementos con querySelector</h2>
+  <p><code>document.querySelector</code> devuelve el primer elemento que coincida con un selector CSS:</p>
+  <pre><code>const titulo = document.querySelector("#titulo");
+const boton = document.querySelector(".btn-enviar");
+const enlaces = document.querySelectorAll("nav a");</code></pre>
+
+  <h3>querySelector vs getElementById</h3>
+  <p>Existen funciones clásicas como <code>getElementById</code>, pero <code>querySelector</code> y <code>querySelectorAll</code> aceptan cualquier selector CSS (clases, atributos, combinadores), así que solo necesitas recordar una sintaxis: la de CSS. Como regla, <code>querySelector</code> devuelve el primero que encuentra y <code>querySelectorAll</code> devuelve una NodeList que se recorre con <code>forEach</code> o con <code>Array.from()</code> si necesitas métodos de arrays.</p>
+
+  <h2>textContent e innerHTML</h2>
+  <p><strong>textContent</strong> cambia el texto de un elemento; <strong>innerHTML</strong> cambia su contenido como HTML. Prefiere textContent cuando solo vayas a escribir texto.</p>
+  <pre><code>const mensaje = document.querySelector("#mensaje");
+mensaje.textContent = "¡Registro correcto!";
+
+const lista = document.querySelector("#lista");
+lista.innerHTML = "&lt;li&gt;Nuevo elemento&lt;/li&gt;";</code></pre>
+
+  <h3>Cuándo usar cada uno</h3>
+  <p>Regla de oro: si el contenido contiene datos de la persona usuaria (un nombre, un comentario, una búsqueda), usa <code>textContent</code> siempre. Si necesitas construir HTML con etiquetas y tú controlas el contenido, puedes usar <code>innerHTML</code>, pero procura acotar el HTML generado. La diferencia de seguridad es enorme y se llama XSS (cross-site scripting), que verás en el callout de abajo.</p>
+
+  <h2>Cambiar clases con classList</h2>
+  <p>Para mostrar u ocultar elementos, togglear estilos o añadir estados, usa <code>classList</code>:</p>
+  <pre><code>const modal = document.querySelector("#modal");
+modal.classList.add("visible");
+modal.classList.remove("visible");
+modal.classList.toggle("visible");</code></pre>
+
+  <h3>El patrón de las clases de estado</h3>
+  <p>En proyectos reales casi nunca manipulas el estilo directamente desde JavaScript (<code>element.style.color</code> se usa poco). En su lugar, defines clases CSS como <code>.visible</code>, <code>.activo</code>, <code>.error</code> y las añades o quitas con classList. El CSS decide cómo se ve cada estado y el JavaScript solo decide qué estado toca. Así los estilos quedan todos en CSS y el JS no mezcla presentación con lógica.</p>
+
+  <h2>Escuchar eventos con addEventListener</h2>
+  <p>Los eventos son señales que el navegador emite cuando algo ocurre. Escucha con <code>addEventListener</code>:</p>
+  <pre><code>const boton = document.querySelector("#saludar");
+
+boton.addEventListener("click", () =&gt; {
+  alert("¡Hola!");
+});</code></pre>
+
+  <h3>Qué es el event object</h3>
+  <p>Cada vez que se dispara un evento, el navegador entrega un objeto con información: qué elemento lo disparó (<code>event.target</code>), qué tecla fue (keydown), la posición del ratón (mousemove) o las coordenadas del clic. Ese objeto se recibe como primer parámetro de la función. Lo usarás constantemente, sobre todo con formularios (<code>event.preventDefault()</code>) y con delegación (lección del módulo 2).</p>
+
+  <h2>Eventos de clic y de submit</h2>
+  <ul>
+    <li><strong>click:</strong> se dispara al pulsar un elemento.</li>
+    <li><strong>submit:</strong> se dispara al enviar un formulario.</li>
+  </ul>
+  <p>En un formulario debes frenar el envío con <code>event.preventDefault()</code> para validar o mostrar el resultado sin recargar la página.</p>
+  <pre><code>const formulario = document.querySelector("#registro");
+
+formulario.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  const nombre = document.querySelector("#nombre").value;
+  const resultado = document.querySelector("#resultado");
+  resultado.textContent = "Hola, " + nombre;
+});</code></pre>
+
+  <h3>Qué pasa sin preventDefault</h3>
+  <p>Por defecto, un formulario envía los datos por HTTP y <strong>recarga la página</strong>. Con una SPA o una página que quieres mantener, esa recarga tira todo el estado de JavaScript y vuelve a pintar el documento. <code>event.preventDefault()</code> cancela ese comportamiento nativo y te deja el control: validas, muestras errores o llamas a una API sin perder la página. Es, junto con querySelector, el método que más verás en formularios.</p>
+
+  <h2>Ejemplo completo</h2>
+  <p>Arma una mini aplicación de lista de tareas que junta todo lo aprendido: buscar elementos, escuchar eventos, leer valores, crear elementos y cambiar clases:</p>
+  <pre><code>&lt;form id="tareas"&gt;
+  &lt;input type="text" id="nuevaTarea" placeholder="Escribe una tarea"&gt;
+  &lt;button type="submit"&gt;Añadir&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id="lista"&gt;&lt;/ul&gt;
+&lt;p id="mensaje"&gt;&lt;/p&gt;
+
+const formulario = document.querySelector("#tareas");
+const lista = document.querySelector("#lista");
+const mensaje = document.querySelector("#mensaje");
+
+formulario.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  const campo = document.querySelector("#nuevaTarea");
+  const texto = campo.value.trim();
+
+  if (texto === "") {
+    mensaje.textContent = "La tarea no puede estar vacía.";
+    mensaje.classList.add("error");
+    return;
+  }
+
+  const item = document.createElement("li");
+  item.textContent = texto;
+  item.classList.add("tarea");
+  lista.append(item);
+  campo.value = "";
+  mensaje.textContent = "";
+  mensaje.classList.remove("error");
+});</code></pre>
+  <p>Este ejemplo usa creación de nodos (<code>createElement</code> + <code>append</code>), que verás a fondo en el módulo 2, y aplica la regla de siempre: <code>textContent</code> para datos de la persona usuaria. Nada de esta lista podría romper la página si escribes HTML en el campo.</p>
+
+  <h2>Cómo se hace en un trabajo real</h2>
+  <p>En el trabajo, la manipulación directa del DOM se suele delegar en frameworks (React, Vue, etc.), pero la base es exactamente esta: leer un valor, reaccionar a un evento y actualizar la pantalla. Además, se aplican tres normas diarias: 1) validar y limpiar la entrada con <code>trim()</code> antes de usarla, 2) no construir HTML con datos del usuario (siempre textContent), y 3) mostrar estados: "cargando", "vacío", "error" y "éxito", porque una interfaz que solo sabe mostrar el resultado bueno parece rota cuando algo falla.</p>
+
+  <div class="callout danger"><strong class="tag">Alerta</strong> Antipatrón real: usar <code>innerHTML</code> con datos de la persona usuaria. Si alguien escribe <code>&lt;img src=x onerror="alert('hackeado')"&gt;</code> y tu código lo inserta con innerHTML, el navegador ejecuta el script de la víctima. Es el ataque XSS. Corrección: si solo es texto, <code>textContent</code>; si necesitas construir HTML, hazlo con nodos creados con <code>createElement</code>, que nunca se interpretan como código.</div>
+
+  <div class="callout tip"><strong class="tag">Tip</strong> Usa <code>textContent</code> siempre que escribas datos de la persona usuaria. Nunca los metas en <code>innerHTML</code>, porque podrías permitir inyecciones de HTML o script.</div>
+
+  <div class="callout warn"><strong class="tag">Cuidado</strong> El script que manipula el DOM debe ejecutarse después de que el HTML esté cargado. Colócalo al final del <code>&lt;body&gt;</code> o usa el atributo <code>defer</code> en la etiqueta <code>&lt;script&gt;</code>.</div>
+
+  <h2>Mini ejercicio</h2>
+  <ol>
+    <li>Crea un documento con un <code>&lt;input&gt;</code> y un <code>&lt;button&gt;</code>.</li>
+    <li>Con <code>querySelector</code> captura el botón.</li>
+    <li>Escucha su evento <code>click</code> y guarda el texto del campo en una variable.</li>
+    <li>Si el campo está vacío, muestra un mensaje de error con una clase <code>error</code>.</li>
+    <li>Muestra el texto en un <code>&lt;p&gt;</code> con <code>textContent</code>.</li>
+    <li>Añade otro botón que vacíe el campo y borre el mensaje con <code>classList</code>.</li>
+  </ol>
+  <p>Ya puedes crear interacciones básicas. En la siguiente lección harás que toda tu página se adapte a cualquier pantalla.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

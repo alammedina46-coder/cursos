@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validación de entradas con zod - Curso Completo de Backend</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Backend</span>
+  <span class="lesson-tag">Módulo 5 · APIs de producción</span>
+</header>
+<main class="lesson-content">
+<h1>Validación de entradas con zod</h1>
+<p class="lead">Todo lo que llega a tu API viene del exterior: formularios, apps móviles, otros servidores o atacantes. Nunca confíes en el cliente. En esta lección aprenderás a validar cada entrada con <code>zod</code>, la librería que hoy es estándar de la industria para validar y tipar en el backend con Node y TypeScript.</p>
+
+<h2>Por qué validar en el backend</h2>
+<p>Cuando un usuario teclea algo en un formulario del frontend, ese formulario puede validarse en el navegador. Pero esa validación es solo <strong>cosmética</strong>: cualquiera puede abrir las herramientas de desarrollador, modificar la petición y enviar lo que quiera.</p>
+<p>El backend es la <strong>última línea de defensa</strong>. Si no validas aquí:</p>
+<ul>
+<li>Guardarás datos basura en la base de datos (emails sin <code>@</code>, edades negativas, nombres de 5.000 caracteres).</li>
+<li>Puedes romper tu propia base de datos o provocar errores 500.</li>
+<li>Permites ataques como inyección de datos maliciosos o abuso de recursos.</li>
+<li>Los datos inválidos llegan a otras partes del sistema (reportes, otros microservicios).</li>
+</ul>
+<blockquote>
+<strong>Definición</strong> — Validar es comprobar que un valor cumple un contrato (tipo, formato, rango) antes de que el sistema lo procese o almacene.
+</blockquote>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+La validación del frontend mejora la experiencia de usuario. La validación del backend protege tu sistema. Necesitas ambas; nunca una en lugar de la otra.
+</div>
+
+<h2>zod: el estándar moderno</h2>
+<p><code>zod</code> es una librería de validación basada en esquemas, escrita en TypeScript. Define el "contrato" de tus datos como un esquema y luego lo usa para validar, dar errores legibles y hasta inferir tipos.</p>
+<pre><code>npm install zod</code></pre>
+<p>Sus ventajas frente a validar "a mano" con <code>if</code>s:</p>
+<ul>
+<li>Declarativo: describes la forma del dato, no cómo recorrerlo.</li>
+<li>Tipado en TypeScript: el tipo se infiere del esquema (sin duplicar código).</li>
+<li>Errores claros y en español configurable.</li>
+<li>Composición: esquemas que se combinan y reutilizan.</li>
+<li>Parsea y transforma: puede convertir <code>"42"</code> a número 42 al validar.</li>
+</ul>
+
+<h2>Esquemas básicos</h2>
+<h3>Tipos primitivos</h3>
+<pre><code>import { z } from "zod";
+
+// Tipos básicos
+const nombre = z.string();          // solo texto
+const edad = z.number();            // solo número
+const esAdmin = z.boolean();        // true o false
+const tags = z.array(z.string());   // lista de textos
+const perfil = z.object({           // objeto con campos
+  bio: z.string(),
+});</code></pre>
+<h3>Restricciones comunes</h3>
+<pre><code>// Mínimos, máximos y longitud
+const nombre = z.string().min(2).max(50);
+const edad = z.number().min(18).max(120);
+
+// Formato de email (se valida con un patrón estándar)
+const email = z.string().email();
+
+// Valores únicos de una lista (enum)
+const rol = z.enum(["usuario", "admin", "moderador"]);
+
+// Valores opcionales y con valor por defecto
+const telefono = z.string().optional();       // puede no venir
+const activo = z.boolean().default(true);     // si no viene, vale true
+
+// Unión de tipos (nullable)
+const direccion = z.string().nullable();      // "texto" o null</code></pre>
+<p>Cada restricción tiene su mensaje de error por defecto, pero puedes personalizarlo:</p>
+<pre><code>const email = z.string().email({
+  message: "El correo no tiene un formato válido",
+});
+const password = z.string().min(8, {
+  message: "La contraseña debe tener al menos 8 caracteres",
+});</code></pre>
+
+<h2>Validar el body, params y query en Express</h2>
+<p>Una API recibe datos por tres vías principales, y las tres deben validarse:</p>
+<ul>
+<li><code>req.body</code>: lo que envía el cliente en el JSON.</li>
+<li><code>req.params</code>: los valores de la URL (p. ej. <code>/users/7</code> → <code>id = 7</code>).</li>
+<li><code>req.query</code>: los parámetros de consulta (p. ej. <code>?page=2&amp;limit=10</code>).</li>
+</ul>
+<p>Una buena práctica es crear <strong>middlewares de validación</strong> reutilizables:</p>
+<pre><code>// middlewares/validate.js
+import { z } from "zod";
+
+// Devuelve un middleware que valida la parte indicada
+export function validate(schema, parte = "body") {
+  return (req, res, next) =&gt; {
+    const resultado = schema.safeParse(req[parte]);
+    if (!resultado.success) {
+      return res.status(400).json({
+        error: {
+          message: "Datos de entrada inválidos",
+          code: "VALIDATION_ERROR",
+          detalles: resultado.error.issues, // lista de errores con campo y mensaje
+        },
+      });
+    }
+    // Reemplaza el dato original por el ya validado y normalizado
+    req[parte] = resultado.data;
+    next();
+  };
+}</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Usa <code>safeParse</code> en vez de <code>parse</code> en producción: <code>parse</code> lanza una excepción que debes capturar con try/catch, mientras que <code>safeParse</code> devuelve un objeto con <code>success</code> y te da control total del error.
+</div>
+
+<h2>Esquema de usuario aplicado en Express</h2>
+<p>Primero definimos los esquemas de forma separada para reutilizarlos en varios endpoints:</p>
+<pre><code>// schemas/usuarioSchema.js
+import { z } from "zod";
+
+export const crearUsuarioSchema = z.object({
+  nombre: z.string().min(2, "El nombre es muy corto").max(50),
+  email: z.string().email("Correo inválido"),
+  password: z.string().min(8, "Mínimo 8 caracteres").max(72),
+  rol: z.enum(["usuario", "admin"]).default("usuario"),
+});
+
+// Params y query también tienen sus propios esquemas
+export const idParamsSchema = z.object({
+  id: z.coerce.number().int().positive(), // convierte "7" a 7
+});
+
+export const listarUsuariosQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+});</code></pre>
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+<code>z.coerce.number()</code> convierte automáticamente el texto <code>"7"</code> que llega en la URL al número <code>7</code>. En Express los params y query siempre llegan como strings, así que esto te ahorra conversiones manuales y errores de tipo.
+</div>
+<p>Ahora aplicamos los middlewares en las rutas:</p>
+<pre><code>// routes/usuario.routes.js
+import { Router } from "express";
+import { validate } from "../middlewares/validate.js";
+import { crearUsuarioSchema, idParamsSchema } from "../schemas/usuarioSchema.js";
+import { Usuario } from "../models/usuario.js";
+
+const router = Router();
+
+// POST /api/usuarios  — el body se valida antes de tocar la BD
+router.post("/", validate(crearUsuarioSchema), async (req, res) =&gt; {
+  const { nombre, email, password, rol } = req.body; // ya validados
+  const usuario = await Usuario.create({ nombre, email, password, rol });
+  res.status(201).json({ data: usuario });
+});
+
+// GET /api/usuarios/:id — el param id se valida
+router.get("/:id", validate(idParamsSchema, "params"), async (req, res) =&gt; {
+  const usuario = await Usuario.findByPk(req.params.id);
+  if (!usuario) {
+    return res.status(404).json({ error: { message: "Usuario no encontrado" } });
+  }
+  res.json({ data: usuario });
+});
+
+// GET /api/usuarios — el query se valida
+router.get("/", validate(listarUsuariosQuerySchema, "query"), async (req, res) =&gt; {
+  const { page, limit } = req.query;
+  res.json({ data: [], page, limit });
+});</code></pre>
+<p>Si el cliente envía un body inválido, por ejemplo <code>{ "email": "esto-no-es-correo" }</code>, la respuesta será un 400 con la lista de problemas:</p>
+<pre><code>{
+  "error": {
+    "message": "Datos de entrada inválidos",
+    "code": "VALIDATION_ERROR",
+    "detalles": [
+      {
+        "path": ["email"],
+        "message": "Correo inválido"
+      },
+      {
+        "path": ["nombre"],
+        "message": "El nombre es muy corto"
+      }
+    ]
+  }
+}</code></pre>
+
+<h2>Transformaciones y validaciones cruzadas</h2>
+<p>zod no solo comprueba, también <strong>transforma</strong> los datos durante la validación:</p>
+<pre><code>// Recorta espacios, normaliza el email y hashea después (en otra capa)
+const usuarioEsquema = z.object({
+  nombre: z.string().trim().min(2),
+  email: z.string().trim().toLowerCase().email(),
+  password: z.string().min(8),
+  // Validación cruzada: confirmar que password coincide con confirmarPassword
+}).refine((datos) =&gt; datos.password === datos.confirmarPassword, {
+  path: ["confirmarPassword"],
+  message: "Las contraseñas no coinciden",
+});</code></pre>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Validar <code>min(8)</code> en zod no es suficiente en un trabajo real: la contraseña debe cifrarse con un hash (bcrypt/argon2) antes de guardarse, nunca en texto plano. La validación comprueba forma y formato; el cifrado protege el contenido.
+</div>
+
+<h2>TypeScript inferido (mención)</h2>
+<p>La joya de zod es que el tipo se <strong>infiere</strong> del esquema. No defines el tipo a mano dos veces (una en TypeScript y otra en el esquema):</p>
+<pre><code>import { z } from "zod";
+
+const crearUsuarioSchema = z.object({
+  nombre: z.string().min(2),
+  email: z.string().email(),
+});
+
+// El tipo se genera solo a partir del esquema
+type CrearUsuarioInput = z.infer&lt;typeof crearUsuarioSchema&gt;;
+
+// Ahora la función recibe datos YA validados y tipados
+function guardarUsuario(datos: CrearUsuarioInput) {
+  // aquí datos.nombre es string y datos.email es string válido
+}</code></pre>
+<p>Este es uno de los motivos por los que zod ganó la industria: <strong>un solo lugar</strong> define la verdad, y el compilador te acompaña en todo el resto del proyecto.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ol>
+<li>Los esquemas viven en carpetas <code>schemas/</code> o <code>validators/</code>, separados de las rutas.</li>
+<li>Un middleware genérico de validación se aplica a body, params y query en cada ruta.</li>
+<li>Los errores de validación siempre responden con status 400 y una estructura JSON fija que el frontend ya sabe leer.</li>
+<li>Los esquemas se reutilizan también para documentar la API (Swagger) y para tipar las funciones de servicio.</li>
+<li>Se escriben tests unitarios por cada esquema importante.</li>
+</ol>
+
+<h2>Pitfalls comunes</h2>
+<ul>
+<li><strong>Validar solo el body</strong> y olvidar params y query. Un <code>id = "abc"</code> en la URL también puede romper tu base de datos.</li>
+<li><strong>Usar <code>parse</code> sin try/catch</strong>, lo que genera errores 500 en lugar de 400.</li>
+<li><strong>Confiar en el tipo de TypeScript</strong> como si fuera validación en runtime. TypeScript desaparece al compilar; zod es quien valida en ejecución.</li>
+<li><strong>No limitar longitudes</strong>: un nombre de 1 MB puede saturar tu base de datos o tu log.</li>
+<li><strong>Normalizar tarde</strong>: recorta espacios y baja emails en la entrada, no al leerlos después.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Crea un proyecto Node con <code>npm init -y</code> e instala <code>express</code> y <code>zod</code>.</li>
+<li>Define un esquema <code>crearProductoSchema</code> con: <code>nombre</code> (string, min 3, max 100), <code>precio</code> (number, mayor que 0), <code>stock</code> (number int, min 0) y <code>categorias</code> (array de strings no vacío).</li>
+<li>Crea el middleware <code>validate</code> que valide el body y devuelva 400 con detalles si falla.</li>
+<li>Crea un endpoint <code>POST /api/productos</code> que use el middleware y responda 201 con los datos validados.</li>
+<li>Agrega un endpoint <code>GET /api/productos/:id</code> que valide el id con <code>z.coerce.number().int().positive()</code> en "params".</li>
+<li>Prueba con Postman: envía un body inválido y comprueba que recibes 400 con los errores por campo.</li>
+</ol>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

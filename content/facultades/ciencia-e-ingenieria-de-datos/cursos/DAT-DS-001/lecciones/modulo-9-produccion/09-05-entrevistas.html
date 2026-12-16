@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevistas técnicas y casos de negocio - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Entrevistas técnicas y casos de negocio</h1>
+<p class="lead">Saber ciencia de datos te consigue la entrevista; saber comunicarla te consigue el trabajo. Las entrevistas de datos evalúan tres cosas: conceptos, práctica y forma de pensar frente a un problema abierto. En esta lección vas a ver qué te pueden preguntar, cómo estructurar una respuesta y cómo preparar un caso de negocio completo.</p>
+
+<blockquote>
+La entrevista de ciencia de datos no busca que respondas todo perfecto: busca ver cómo pensás. Los entrevistadores quieren escucharte razonar en voz alta, hacer preguntas y reconocer qué no sabés. El silencio es el único error que no se perdona.
+</blockquote>
+
+<h2>Preguntas típicas de ciencia de datos</h2>
+<p>Hay preguntas que se repiten en casi todas las entrevistas. No hace falta memorizarlas: hace falta entenderlas bien para poder explicarlas con tus palabras. Estas son las más frecuentes:</p>
+<table>
+<thead>
+<tr><th>Tema</th><th>Pregunta típica</th><th>Qué quiere escuchar el entrevistador</th></tr>
+</thead>
+<tbody>
+<tr><td>Estadística</td><td>¿Qué es el p-value?</td><td>Que expliques el concepto sin fórmulas de memoria</td></tr>
+<tr><td>ML</td><td>¿Qué es el overfitting y cómo lo evitás?</td><td>Que menciones validación y generalización, no solo la definición</td></tr>
+<tr><td>ML</td><td>¿Diferencias entre precision y recall?</td><td>Que los relaciones con el costo del error</td></tr>
+<tr><td>SQL</td><td>Escribí una consulta con JOIN</td><td>Que ordenes la consulta y expliques por qué</td></tr>
+<tr><td>Negocio</td><td>Resolvé este caso de negocio</td><td>Que preguntes antes de proponer un modelo</td></tr>
+</tbody>
+</table>
+<p>Una buena estrategia para cada respuesta: definición simple, un ejemplo concreto y una limitación. Por ejemplo, para overfitting: "es cuando el modelo memoriza los datos de entrenamiento y falla en datos nuevos; se evita con validación cruzada y regularización; la limitación es que modelos muy simples pueden quedarse cortos".</p>
+
+<h3>Las etapas de una entrevista de datos</h3>
+<p>Una entrevista de datos casi nunca es una sola conversación. Conocer las etapas te quita la sorpresa y te deja preparar cada una por separado:</p>
+<table>
+<thead>
+<tr><th>Etapa</th><th>Qué evalúa</th><th>Cómo prepararla</th></tr>
+</thead>
+<tbody>
+<tr><td>Recursos humanos</td><td>Motivación, experiencia, disponibilidad</td><td>Historia clara de tus proyectos</td></tr>
+<tr><td>Técnica (conceptos)</td><td>Estadística, ML, SQL</td><td>Repasar con la estructura definición-ejemplo-limitación</td></tr>
+<tr><td>Caso de negocio</td><td>Cómo pensás un problema abierto</td><td>Practicar formula-evalúa-comunica en voz alta</td></tr>
+<tr><td>Portafolio</td><td>Qué sabés construir de verdad</td><td>Recorrido de tres minutos por proyecto</td></tr>
+</tbody>
+</table>
+<p>Cada etapa abre la siguiente: no se llega al caso de negocio sin pasar una buena conversación inicial, y el caso abre la puerta al portafolio.</p>
+
+<h2>Cómo estructurar una respuesta</h2>
+<p>Las respuestas de una entrevista de datos se piensan en tres bloques. Este patrón funciona tanto para preguntas de concepto como para casos grandes:</p>
+<ol>
+<li><strong>Formula</strong>: entendé y reformulá el problema con tus palabras. "Lo que necesitamos decidir es a qué clientes llamar para retenerlos, con la información de la que disponemos hoy."</li>
+<li><strong>Evalúa</strong>: pensá qué datos existen, qué método encaja y qué significa que el resultado sea bueno. "Con la tabla de clientes y su historial, un modelo de clasificación puede dar una probabilidad de abandono; la medida de éxito es cuántos de los que el sistema marca realmente se iban a ir."</li>
+<li><strong>Comunica</strong>: cerrá con el valor para el negocio. "Si el sistema marca 200 clientes y 160 se iban a ir, el equipo de retención gana foco y dinero."</li>
+</ol>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El mayor error en un caso de negocio es lanzarse a proponer un modelo sin entender el problema. Hacer preguntas no es señal de debilidad: es exactamente lo que hace un buen profesional. "¿Cuántos clientes hay?", "¿tenemos datos de quién se fue antes?", "¿qué puede hacer el equipo con la respuesta?" son preguntas que suman puntos.
+</div>
+
+<h2>Ejemplo de caso de negocio completo</h2>
+<p>Un caso típico que te pueden dar en una entrevista: "La empresa de telecomunicaciones pierde clientes cada mes. Querés ayudarlos. ¿Cómo lo encarás?" Una respuesta completa con el patrón formula-evalúa-comunica:</p>
+<pre><code># FÓRMULA
+# Preguntas primero: definición de churn (¿no paga? ¿cancela? ¿cuántos meses sin usar?),
+# qué pueden hacer con el resultado, cuánto cuesta retener un cliente.
+
+# EVALÚA
+# Datos disponibles: características del cliente (antigüedad, plan, consumo),
+# historial de llamadas al soporte, datos de los que ya se fueron.
+# Método: clasificación binaria (logístico o random forest) para probabilidad de churn.
+# Métricas: recall sobre precision, porque queremos encontrar a la mayoría
+# de los que se van, aunque marquemos algunos de más.
+# Validación: con datos de los últimos meses, no solo del pasado.
+
+# COMUNICA
+# Entregable: una lista semanal con los clientes de mayor riesgo y el porqué.
+# Impacto: llamar a 200 clientes correctos en vez de llamar a todos al azar.
+# Riesgo: el modelo envejece, hay que reentrenarlo con datos nuevos.</code></pre>
+<p>Fijate que no hace falta mencionar un algoritmo sofisticado: se gana la entrevista explicando el razonamiento, la métrica correcta y el uso real del resultado.</p>
+
+<h2>Preguntas frecuentes de SQL</h2>
+<p>El SQL aparece en casi todas las entrevistas de datos, porque es la puerta de entrada a los datos. Los clásicos son <code>SELECT</code>, <code>JOIN</code>, <code>GROUP BY</code> y ventanas. Un ejemplo típico: contar llamadas por cliente, solo de clientes activos.</p>
+<pre><code>SELECT c.cliente_id,
+       COUNT(ll.llamada_id) AS total_llamadas
+FROM clientes AS c
+LEFT JOIN llamadas AS ll ON c.cliente_id = ll.cliente_id
+WHERE c.activo = 1
+GROUP BY c.cliente_id
+ORDER BY total_llamadas DESC;</code></pre>
+<p>El <code>LEFT JOIN</code> se elige para no perder clientes sin llamadas (quedan con cero). Explicalo en voz alta: el entrevistador valora más el razonamiento que la sintaxis perfecta.</p>
+
+<h2>Qué mostrar en un portafolio</h2>
+<p>Tu portafolio es la prueba de que sabés hacer lo que decís. No hace falta que sea gigante: tres proyectos bien hechos pesan más que veinte proyectos a medias. Las piezas que más valoran los reclutadores:</p>
+<ul>
+<li><strong>Un proyecto completo de punta a punta</strong>: problema, datos, análisis, modelo y una app publicada en Hugging Face que cualquiera pueda probar.</li>
+<li><strong>Código limpio y reproducible</strong>: scripts en vez de solo notebooks, con README, <code>requirements.txt</code> y documentación de cómo correrlo.</li>
+<li><strong>Una visualización memorable</strong>: un gráfico que cuente una historia clara de una decisión de negocio.</li>
+<li><strong>Git bien usado</strong>: commits con mensajes claros y ramas, como en un equipo real.</li>
+</ul>
+<p>Regla simple: si un reclutador abre tu proyecto y no puede entender en cinco minutos qué problema resolviste y cómo, falta comunicación. El README se escribe pensando en esa persona, no en vos.</p>
+
+<h3>Errores típicos en un portafolio</h3>
+<p>Más que una lista de aciertos, el portafolio se arruina con detalles que se evitan fácil:</p>
+<ul>
+<li><strong>Solo notebooks</strong>: sin scripts no hay forma de correr el proyecto, y sin scripts no hay trabajo de producción.</li>
+<li><strong>Datos que no se pueden compartir</strong>: usá datasets públicos o sintéticos; el reclutador no puede pedir tu base de la empresa.</li>
+<li><strong>Sin historia</strong>: "entrené un random forest con 0.87 de exactitud" no cuenta nada. "Bajamos la pérdida de clientes identificando a los de mayor riesgo" sí.</li>
+<li><strong>Proyectos a medias</strong>: tres terminados valen más que diez empezados. Un proyecto cerrado con una app publicada demuestra más.</li>
+</ul>
+
+<h2>Honestidad y proceso</h2>
+<p>Nadie sabe todo. La honestidad es una de las cualidades que más se evalúa, a veces en silencio: decir "no usé esa técnica, pero puedo explicar cómo la investigaría" vale más que inventar. El proceso que se espera de un junior o de un profesional con un poco de experiencia:</p>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: inflar o inventar resultados en la entrevista o en el portafolio. Afirmar una exactitud que no mediste, o un proyecto que no terminaste, se descubre en la primera pregunta de seguimiento ("¿cómo validaste eso?"). La corrección es la honestidad: "lo conozco de los cursos, no lo apliqué en producción" puntúa mejor que una cifra inventada que no podés sostener.
+</div>
+<ul>
+<li><strong>Decís qué sabés y qué no</strong>: "esto no lo apliqué en producción, lo conozco de los cursos".</li>
+<li><strong>Razonás en voz alta</strong>: aunque te equivoques, el entrevistador ve tu camino.</li>
+<li><strong>Pedís claridad</strong>: "¿la pregunta es sobre la métrica o sobre el modelo?"</li>
+<li><strong>Conectás con el negocio</strong>: cada técnica se justifica por el problema, no por la moda.</li>
+<li><strong>Cerrás con una pregunta</strong>: "¿qué es lo que más le importa al equipo hoy?" demuestra interés real.</li>
+</ul>
+
+<h2>Ejemplo completo</h2>
+<p>Una entrevista ficticia con el patrón completo. Pregunta: "¿Cómo medirías el éxito de un modelo de recomendación de productos?"</p>
+<pre><code># FORMULA
+# "Antes de hablar de métricas: ¿qué buscamos? ¿Que el usuario compre más,
+# que gaste más tiempo, o que encuentre más rápido lo que busca?
+# La métrica correcta depende de la respuesta del negocio."
+
+# EVALÚA
+# Si la meta es ventas: medir con A/B test la tasa de compra con y sin el modelo.
+# Si la meta es descubrimiento: precisión de las recomendaciones vistas y clicadas.
+# Y siempre un ojo en la retención: si las recomendaciones empeoran la experiencia,
+# la métrica de corto plazo miente.
+
+# COMUNICA
+# "El éxito no es un número solo: es comparar el modelo nuevo contra el actual
+# en un A/B test con un umbral decidido antes de empezar, y acompañarlo de
+# métricas de experiencia para que una buena cifra no esconda un mal producto."</code></pre>
+<p>Con esta estructura, aunque no sepas la métrica "perfecta", demostrás exactamente lo que un equipo quiere: pensás primero en el negocio y después en la técnica.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Las entrevistas de datos tienen varias etapas</strong>: llamada con recursos humanos, entrevista técnica, caso práctico y, a veces, presentación de tu portafolio al equipo.</li>
+<li><strong>El caso práctico se resuelve hablando</strong>: aunque lo hagas en papel, pensás en voz alta. El entrevistador acompaña y a veces te guía: eso no te resta.</li>
+<li><strong>Se valora la actitud</strong>: pedir ayuda durante el caso, reconocer errores y mantener la calma puntúan tanto como la respuesta.</li>
+<li><strong>El portafolio se presenta, no se manda a leer</strong>: prepará un recorrido de tres minutos por cada proyecto: problema, decisión y resultado.</li>
+<li><strong>Las preguntas tuyas importan</strong>: preguntar por el equipo, los datos y los proyectos reales cierra la entrevista mostrando interés de verdad.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Anotá las cinco preguntas teóricas que más te intimidan y prepará la estructura definición-ejemplo-limitación para cada una.</li>
+<li>Resolvé un caso de negocio en voz alta usando formula-evalúa-comunica: "una tienda online quiere predecir qué clientes van a dejar de comprar".</li>
+<li>Escribí una consulta SQL con un <code>JOIN</code> y un <code>GROUP BY</code> explicando cada parte en una línea.</li>
+<li>Armá el README de tu proyecto estrella pensado para un reclutador que lo abre por primera vez.</li>
+<li>Practicá la presentación de tres minutos de ese proyecto en voz alta, cronometrado.</li>
+</ol>
+<p class="lesson-end">Si completaste los 5 pasos, tenés lo necesario para enfrentar una entrevista de datos con estructura, honestidad y confianza. Ese es el cierre del curso: el resto es práctica real, una entrevista a la vez.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

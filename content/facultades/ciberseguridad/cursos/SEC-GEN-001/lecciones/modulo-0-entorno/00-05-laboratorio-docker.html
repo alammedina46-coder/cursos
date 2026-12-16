@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio local con Docker - Curso Completo de Ciberseguridad</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciberseguridad</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del profesional</span>
+</header>
+<main class="lesson-content">
+<h1>Laboratorio local con Docker</h1>
+<p class="lead">Para practicar ciberseguridad de forma legal y segura necesitás un laboratorio propio, y Docker es la forma más rápida de armarlo: levantás servicios vulnerables a propósito, aplicaciones de práctica y redes aisladas con un par de comandos. En esta lección vas a aprender los fundamentos de Docker —imágenes, contenedores, redes y volúmenes— y vas a montar tu primer laboratorio de análisis.</p>
+
+<blockquote>
+El laboratorio es el gimnasio del profesional de seguridad: todo lo que no practiques acá, no lo vas a saber hacer con responsabilidad en un trabajo real. Docker te permite crear, romper y volver a crear entornos en segundos, sin ensuciar tu sistema.
+</blockquote>
+
+<h2>Por qué un laboratorio local y por qué Docker</h2>
+<p>La regla de oro de la práctica es simple: se ataca solo lo que te pertenece o lo que está autorizado. Un laboratorio local te da un terreno de juego infinito: podés levantar una máquina vulnerable, probar técnicas y derribarla sin consecuencias. Docker lo hace aún más fácil porque cada servicio vive en un contenedor aislado: si lo rompés, lo borrás y lo volvés a crear.</p>
+<table>
+<thead>
+<tr><th>Componente</th><th>Qué es</th><th>Comparación simple</th></tr>
+</thead>
+<tbody>
+<tr><td>Imagen</td><td>Plantilla con el sistema y la aplicación</td><td>Receta de cocina</td></tr>
+<tr><td>Contenedor</td><td>Instancia en ejecución de una imagen</td><td>El plato ya cocinado</td></tr>
+<tr><td>Red</td><td>Cómo se comunican los contenedores</td><td>Calles entre casas</td></tr>
+<tr><td>Volumen</td><td>Datos persistentes fuera del contenedor</td><td>Despensa que sobrevive al plato</td></tr>
+</tbody>
+</table>
+<p>Con esta metáfora mental ya podés razonar los comandos: "descargar la receta", "cocinar el plato", "conectar los vecinos" y "guardar la comida para después". Todo el resto de Docker se apoya en esas cuatro ideas.</p>
+
+<h3>Dónde juega Docker en la ciberseguridad</h3>
+<p>Docker te sirve para tres cosas en este curso: montar <strong>aplicaciones vulnerables de práctica</strong> (como DVWA, Juice Shop o Metasploitable en contenedor), levantar <strong>servicios de análisis</strong> (un servidor web, una base de datos para practicar consultas y logs) y entender cómo funcionan los <strong>entornos de despliegue reales</strong>, que cada vez más se basan en contenedores. Ese conocimiento te va a acompañar en los módulos de hardening y DevSecOps.</p>
+
+<h2>Primeros pasos con Docker</h2>
+<p>Para seguir esta lección necesitás Docker instalado en tu sistema (Windows, macOS o Linux). La instalación varía, pero el punto de partida común es verificar que el demonio funcione y que puedas correr tu primer contenedor. Todo lo que sigue son comandos reales para tu terminal.</p>
+<pre><code># Verificar la instalacion
+docker --version
+docker run --rm hello-world
+
+# Descargar una imagen y ver las que tenes
+docker pull nginx:alpine
+docker images
+
+# Correr un contenedor de nginx en segundo plano
+docker run -d --name web-lab -p 8080:80 nginx:alpine
+
+# Ver los contenedores activos y los logs
+docker ps
+docker logs web-lab</code></pre>
+<p>El comando <code>docker run -p 8080:80</code> mapea el puerto 8080 de tu máquina al puerto 80 del contenedor: así podés abrir http://localhost:8080 y ver el servidor. El flag <code>-d</code> lo corre en segundo plano y <code>--name</code> le da un nombre para referirte a él después.</p>
+<table>
+<thead>
+<tr><th>Comando</th><th>Qué hace</th></tr>
+</thead>
+<tbody>
+<tr><td><code>docker pull &lt;imagen&gt;</code></td><td>Descarga una imagen sin ejecutarla</td></tr>
+<tr><td><code>docker run -d --name lab -p 8080:80 &lt;imagen&gt;</code></td><td>Corre un contenedor en segundo plano con puerto mapeado</td></tr>
+<tr><td><code>docker ps</code></td><td>Lista los contenedores en marcha</td></tr>
+<tr><td><code>docker exec -it &lt;nombre&gt; sh</code></td><td>Abre una terminal dentro del contenedor</td></tr>
+<tr><td><code>docker logs &lt;nombre&gt;</code></td><td>Muestra la salida de logs del contenedor</td></tr>
+<tr><td><code>docker stop / rm</code></td><td>Detiene y borra un contenedor</td></tr>
+</tbody>
+</table>
+
+<h3>Entrar al contenedor y ejecutar comandos</h3>
+<p>Con <code>docker exec</code> podés ejecutar comandos dentro de un contenedor en marcha, y con la variante interactiva (<code>-it</code>) abrís una terminal adentro. Es la forma principal de inspeccionar un sistema contenedorizado.</p>
+<pre><code># Ejecutar un comando puntual dentro del contenedor
+docker exec web-lab uname -a
+docker exec web-lab cat /etc/os-release
+
+# Abrir una shell interactiva dentro del contenedor
+docker exec -it web-lab sh
+
+# Dentro de la shell ya podes usar comandos normales
+ls /usr/share/nginx/html
+exit</code></pre>
+<p>Fijate que cada contenedor tiene su propio filesystem y procesos: lo que pasa adentro no toca tu sistema anfitrión. Esa es la base del aislamiento que hace seguro practicar.</p>
+
+<h2>Levantando un laboratorio vulnerable con Docker Compose</h2>
+<p>Cuando el laboratorio tiene varios servicios (una web vulnerable, una base de datos, un proxy), conviene definirlo con <strong>Docker Compose</strong>: un archivo <code>docker-compose.yml</code> que describe todos los servicios, sus puertos, redes y dependencias, y que se levanta con un solo comando. Es la forma profesional de armar entornos reproducibles.</p>
+<pre><code># docker-compose.yml - laboratorio de practica local
+version: "3.8"
+services:
+  web:
+    image: vulnerables/web-dvwa
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=dvwa
+      - DB_USER=dvwa
+      - DB_PASSWORD=password
+  db:
+    image: mariadb:10.5
+    environment:
+      - MARIADB_ROOT_PASSWORD=root
+      - MARIADB_DATABASE=dvwa
+    volumes:
+      - lab-data:/var/lib/mysql
+volumes:
+  lab-data:</code></pre>
+<p>Con ese archivo, el comando <code>docker compose up -d</code> levanta la web y la base de datos, las conecta por la red interna y las expone en el puerto 8080. Para apagar el laboratorio completo: <code>docker compose down</code>. El volumen <code>lab-data</code> conserva la base de datos aunque borres los contenedores.</p>
+
+<h3>Redes en Docker</h3>
+<p>Docker crea redes por defecto para que los contenedores se encuentren por nombre. Esto es clave para entender cómo los servicios hablan entre sí: la web puede conectarse a <code>db</code> por su nombre de servicio, sin exponer la base a internet. En el trabajo real vas a ver este mismo patrón: exponer solo lo necesario y mantener el resto en la red interna.</p>
+<pre><code># Crear una red propia y conectar contenedores
+docker network create lab-net
+docker network ls
+docker network inspect lab-net</code></pre>
+
+<div class="callout tip">
+<strong class="tag">Tip</strong>
+Antes de practicar una técnica sobre un contenedor, tomá un snapshot conceptual: en Docker podés simularlo reiniciando el contenedor (<code>docker restart</code>) o recreándolo desde la misma imagen. Si rompés el laboratorio, la solución siempre es: <code>docker compose down</code> y <code>docker compose up -d</code>. Ese ciclo de romper y reconstruir es tu superpoder de práctica.
+</div>
+
+<div class="callout warn">
+<strong class="tag">Atención</strong>
+Los contenedores no son "imposibles de atacar": comparten el kernel con el anfitrión y una mala configuración (por ejemplo, montar el socket de Docker en el contenedor, o correr como root) puede romper el aislamiento. En tu laboratorio está bien practicar, pero aprendé la regla desde ahora: los contenedores reducen la superficie, no la eliminan, y en producción se configuran con el principio de menor privilegio.
+</div>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón del principiante: levantar imágenes vulnerables en el equipo de producción o en una red compartida (la wifi de la facultad, la red de la empresa) y exponerlas en puertos abiertos. Una instancia de DVWA o Metasploitable en una red ajena es un imán de ataques y un riesgo legal. La corrección: el laboratorio va en tu máquina local o en una red aislada propia, con puertos mapeados solo a localhost, y se apaga cuando no lo usás. Practicar bien es practicar en un entorno que controlás vos.
+</div>
+
+<h2>Ejemplo completo: montar, practicar y limpiar un laboratorio</h2>
+<p>Este es el flujo completo que vas a repetir en todo el curso: crear el laboratorio, practicar una técnica sencilla contra él y dejar el entorno limpio al terminar. Todos los comandos son reales y los corrés contra tus propios servicios.</p>
+<pre><code># 1. Levantar el laboratorio definido en docker-compose.yml
+docker compose up -d
+
+# 2. Verificar que este vivo y mapear puertos
+docker ps
+curl -sI http://localhost:8080/login.php | head -5
+
+# 3. Practicar: descubrir el servicio (contra tu propio lab)
+nmap -sV -p 8080 localhost
+
+# 4. Ver los logs del contenedor web
+docker logs --tail 20 web
+
+# 5. Apagar todo y limpiar recursos que no se usan
+docker compose down
+docker system prune -f</code></pre>
+<p>El paso 5 es importante: los laboratorios se apagan y se limpian. Un profesional no deja servicios vulnerables corriendo por descuido, ni siquiera en su propia máquina.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se usa infraestructura como código</strong>: los laboratorios y entornos se definen con archivos (Compose, Dockerfile, Terraform) y se versionan en git, no se arman a mano.</li>
+<li><strong>Se aíslan los entornos</strong>: desarrollo, test y producción viven en redes y hosts separados, con reglas claras de acceso entre ellos.</li>
+<li><strong>Se aplica menor privilegio</strong>: los contenedores corren con usuarios sin root, recursos limitados y solo los puertos que necesitan.</li>
+<li><strong>Se gestionan vulnerabilidades</strong>: las imágenes se escanean y actualizan; una imagen vieja con fallas conocidas es un hallazgo común en auditorías.</li>
+<li><strong>Se registra la huella</strong>: en pentest y análisis, los entornos y las imágenes usadas quedan documentados para reproducir el trabajo.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Verificá que Docker esté instalado corriendo <code>docker --version</code> y ejecutá <code>docker run --rm hello-world</code>.</li>
+<li>Levantá un contenedor de nginx en el puerto 8080 y abrí http://localhost:8080 en tu navegador.</li>
+<li>Entrá con <code>docker exec -it</code> a la shell del contenedor y explorá su filesystem con <code>ls</code> y <code>cat /etc/os-release</code>.</li>
+<li>Armá un archivo <code>docker-compose.yml</code> con un servicio web y una base de datos, y levantalo con <code>docker compose up -d</code>.</li>
+<li>Practicá un escaneo <code>nmap -sV</code> contra tu propio contenedor, apagá todo con <code>docker compose down</code> y escribí qué aprendiste de la arquitectura.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya tenés un laboratorio local funcional, reproducible y legal: la base sobre la que vas a practicar todas las técnicas del curso.</p>
+<p class="lesson-end">Siguiente lección: Linux y terminal para seguridad.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

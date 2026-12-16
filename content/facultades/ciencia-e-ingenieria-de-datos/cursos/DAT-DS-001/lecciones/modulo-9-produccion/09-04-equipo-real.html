@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo se trabaja en un equipo real de datos - Curso Completo de Ciencia de Datos</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Ciencia de Datos</span>
+  <span class="lesson-tag">Módulo 9 · Producción y trabajo real</span>
+</header>
+<main class="lesson-content">
+<h1>Cómo se trabaja en un equipo real de datos</h1>
+<p class="lead">La parte más importante de un trabajo en datos no es el modelo: es cómo se coordina con otras personas. En una empresa real, tu código comparte repositorio, tus resultados se explican a gente de marketing y tu modelo se discute en reuniones con fechas de entrega. Esta lección te muestra los roles, el flujo de trabajo y las costumbres de un equipo de datos día a día.</p>
+
+<blockquote>
+Un equipo de datos no existe para entrenar modelos: existe para responder preguntas del negocio con datos. Cada modelo, dashboard o análisis tiene que terminar en una decisión que alguien toma. Si no hay decisión, no hay trabajo de datos.
+</blockquote>
+
+<h2>Los roles del equipo</h2>
+<p>No todos hacen lo mismo. En equipos chicos una persona hace de todo; en equipos grandes hay especialización. Conocer los roles te sirve para saber dónde querés encajar y con quién vas a hablar:</p>
+<table>
+<thead>
+<tr><th>Rol</th><th>Qué hace</th><th>Herramientas típicas</th></tr>
+</thead>
+<tbody>
+<tr><td>Data Analyst</td><td>Describe qué pasó: informes, dashboards, métricas</td><td>SQL, Excel, Power BI / Tableau</td></tr>
+<tr><td>Data Scientist</td><td>Predice y explica: modelos, experimentos, análisis</td><td>Python, pandas, scikit-learn</td></tr>
+<tr><td>ML Engineer</td><td>Lleva el modelo a producción y lo mantiene</td><td>FastAPI, Docker, nube, CI/CD</td></tr>
+<tr><td>Data Engineer</td><td>Consigue y ordena los datos: pipelines de datos</td><td>SQL, Airflow, Spark, bases de datos</td></tr>
+</tbody>
+</table>
+<p>En la práctica los límites se difuminan, y los equipos se ayudan. Un data scientist que además sabe escribir una API o un data engineer que entiende de métricas valen oro.</p>
+
+<h3>Ejemplo: quién hace qué en un proyecto de churn</h3>
+<p>Tomá el caso de la lección anterior: la empresa quiere retener clientes. Cada rol toca una parte distinta del mismo proyecto, y todos dependen del trabajo de los demás:</p>
+<table>
+<thead>
+<tr><th>Fase</th><th>Responsable</th><th>Entregable</th></tr>
+</thead>
+<tbody>
+<tr><td>Definir qué es churn y qué puede hacer retención</td><td>Analista + negocio</td><td>Criterio de éxito acordado</td></tr>
+<tr><td>Unir datos de clientes, llamadas y cobros</td><td>Data engineer</td><td>Tabla única de entrenamiento</td></tr>
+<tr><td>Probar modelos y elegir el mejor</td><td>Data scientist</td><td>Modelo y métricas</td></tr>
+<tr><td>Exponer la API y desplegarla</td><td>ML engineer</td><td>Endpoint en producción</td></tr>
+<tr><td>Presentar la lista semanal de riesgo</td><td>Analista</td><td>Dashboard para retención</td></tr>
+</tbody>
+</table>
+<p>Fijate que el modelo es solo una de las cinco piezas. Saber dónde termina tu trabajo y dónde empieza el de los demás es parte de la entrevista (lección 09-05) y del día a día.</p>
+
+<h2>El ciclo de trabajo de un proyecto</h2>
+<p>Todo proyecto de datos sigue una estructura, aunque cada equipo le ponga nombres propios. Aprenderla te evita el error más común del principiante: correr a entrenar un modelo antes de entender el problema.</p>
+<ol>
+<li><strong>Descubrimiento</strong>: entender qué necesita el negocio. ¿Qué pregunta hay que responder? ¿Con qué dato se decide? ¿Qué haría la persona con la respuesta?</li>
+<li><strong>Datos</strong>: conseguir, limpiar y entender los datos disponibles. Cuánto hay, de qué calidad y qué se puede responder con eso.</li>
+<li><strong>Modelo o análisis</strong>: la parte que te gusta: explorar, probar y entrenar. Acá se gasta la menor parte del tiempo si el equipo está bien organizado.</li>
+<li><strong>Validación con el negocio</strong>: mostrar resultados a las personas que decidirán. Pregunta clave: "¿esto responde tu pregunta? ¿Te sirve para decidir?"</li>
+<li><strong>Implementación y seguimiento</strong>: pasar a producción, monitorear y revisar si el resultado se sigue usando.</li>
+</ol>
+<div class="callout warn">
+<strong class="tag">Cuidado</strong>
+El modelo más bonito del mundo no vale nada si nadie lo usa. La validación con el negocio no es un trámite al final: es el momento donde se descubre si entendiste bien el problema. Presentá temprano, presentá simple, y preguntá "¿esto es útil?" antes de pulir detalles técnicos.
+</div>
+
+<h2>Comunicar resultados a personas no técnicas</h2>
+<p>Tu jefa de marketing no quiere una matriz de confusión: quiere saber "¿a quién llamar esta semana para retener clientes?". Comunicar bien es la habilidad que más te va a diferenciar. Tres reglas que funcionan:</p>
+<ul>
+<li><strong>El mensaje primero, el detalle después</strong>: empezás con "podemos reducir pérdidas de clientes un 15%", y recién después explicás cómo.</li>
+<li><strong>Traducí a dinero o a acción</strong>: cada métrica técnica tiene un equivalente de negocio. Exactitud 0.9 significa "de cada 10 clientes que el sistema marca, 9 en promedio se iban a ir".</li>
+<li><strong>Mostrá un ejemplo concreto</strong>: en vez de hablar de promedios, mostrá un caso real: "este cliente se iba a ir, y el modelo lo detectó". Las historias convencen más que las métricas.</li>
+</ul>
+
+<h2>Git y code review</h2>
+<p>Todo código vive en un repositorio y se comparte con el equipo. El flujo básico que se repite todos los días:</p>
+<pre><code>git checkout -b feature/pipeline-churn   # rama para el cambio
+git add train_model.py metricas_v1.json  # agrego los archivos
+git commit -m "Agrega pipeline de churn v1"
+git push origin feature/pipeline-churn   # subo la rama</code></pre>
+<p>El <strong>code review</strong> es que otra persona del equipo revise tu cambio antes de que se una a la rama principal. No es para buscar culpables: es la mejor manera de atrapar errores, compartir conocimiento y mejorar el código. Qué se revisa en un equipo de datos:</p>
+<ul>
+<li>Que el código sea reproducible (semilla fija, <code>requirements.txt</code> actualizado).</li>
+<li>Que no haya secretos ni rutas absolutas de tu computadora.</li>
+<li>Que los nombres de funciones y variables sean claros.</li>
+<li>Que el cambio venga con su prueba o su métrica de validación.</li>
+</ul>
+
+<h3>El flujo de un pull request paso a paso</h3>
+<p>El pull request (PR) es la carta de presentación de tu trabajo en un equipo. El flujo completo, sin atajos:</p>
+<ol>
+<li><strong>Creás la rama</strong> con un nombre que describa el cambio: <code>feature/churn-pipeline</code>.</li>
+<li><strong>Committeás</strong> con mensajes pequeños y claros: "Agrega imputador al pipeline".</li>
+<li><strong>Subís la rama</strong> y abrís el PR contra la principal.</li>
+<li><strong>El revisor comenta</strong>: respondés, corregís y volvés a subir. Se repite hasta que pasa.</li>
+<li><strong>Merge y borrado</strong>: se integra a la principal y se elimina la rama.</li>
+</ol>
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Anti-patrón típico: el código que "funciona en mi máquina". El científico que entrena en su notebook, no sube nada al repositorio y cuando se va de vacaciones nadie puede reproducir el modelo. La corrección es el flujo de arriba: ramas, PR con revisión, <code>requirements.txt</code> congelado y el script (no el notebook) compartido. Si otro miembro del equipo no puede correr tu proyecto en 15 minutos, no está terminado.
+</div>
+
+<h2>Documentación: tu yo del futuro te lo agradece</h2>
+<p>La documentación no es un lujo: es lo que permite que el proyecto siga vivo cuando te vas de vacaciones. En datos, los tres documentos mínimos son:</p>
+<ul>
+<li><strong>README del repositorio</strong>: cómo instalar, cómo correr, dónde están los datos y el modelo.</li>
+<li><strong>Registro del modelo</strong>: versión, métricas, fecha, datos usados para entrenar y por qué se eligió.</li>
+<li><strong>Diccionario de datos</strong>: qué significa cada columna y de dónde viene. Sin esto, el equipo no sabe si una variable es confiable.</li>
+</ul>
+<p>La regla de oro: si tuvieras que retomar este proyecto dentro de seis meses sin recordar nada, ¿podrías? Si la respuesta es no, falta documentación.</p>
+
+<h2>Agilidad y reuniones</h2>
+<p>La mayoría de los equipos de datos usa alguna forma de <strong>agilidad</strong> (Scrum o similar) para organizarse. Las reuniones típicas y su propósito:</p>
+<table>
+<thead>
+<tr><th>Reunión</th><th>Frecuencia</th><th>Para qué sirve</th></tr>
+</thead>
+<tbody>
+<tr><td>Daily (stand-up)</td><td>A diario, 15 min</td><td>Qué hice ayer, qué hago hoy, qué me bloquea</td></tr>
+<tr><td>Planificación</td><td>Cada 1-2 semanas</td><td>Elegir qué tareas entran al ciclo</td></tr>
+<tr><td>Demo / revisión</td><td>Cada ciclo</td><td>Mostrar avances al negocio y recibir feedback</td></tr>
+<tr><td>Retrospectiva</td><td>Cada ciclo</td><td>Qué mejorar del proceso del equipo</td></tr>
+</tbody>
+</table>
+<p>Las tareas se escriben como <strong>tickets</strong> con un criterio de "hecho" claro. Un buen ticket de datos no dice "hacer un modelo": dice "reducir la pérdida de clientes identificando un 80% de los que se van, validado con datos de los últimos 3 meses".</p>
+
+<h2>Ejemplo completo</h2>
+<p>Un sprint típico de un data scientist en un equipo real, semana a semana:</p>
+<pre><code>Semana 1:
+  Lunes:  daily, planificación. Toma el ticket "análisis de churn".
+  Martes a jueves: descubre los datos, arma un primer análisis,
+  presenta al negocio una hipótesis inicial con un dashboard simple.
+  Viernes: escribe el ticket con lo aprendido y actualiza la documentación.
+
+Semana 2:
+  Lunes:  arma el pipeline y lo sube a git en una rama.
+  Martes: manda el pull request y espera el code review.
+  Miércoles: corrige comentarios, junta el pipeline a la rama principal.
+  Jueves: presenta los resultados al negocio con métricas traducidas.
+  Viernes: retrospectiva, planifica el siguiente ciclo.</code></pre>
+<p>Fijate cuánto del trabajo es comunicación y coordinación: los modelos se entrenan en horas, pero entender, validar y comunicar lleva semanas.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se empieza por el problema, no por el modelo</strong>: los equipos maduros rechazan pedidos que no tengan una pregunta y un criterio de éxito claros.</li>
+<li><strong>Los errores se comparten</strong>: en las retrospectivas se habla de lo que salió mal sin culpas. El objetivo es mejorar el sistema, no señalar a nadie.</li>
+<li><strong>El código es del equipo, no tuyo</strong>: se revisa, se mejora y cualquiera lo puede entender. El ego no tiene lugar en un code review.</li>
+<li><strong>Se pregunta mucho</strong>: "¿para qué sirve esto?" es la pregunta más frecuente y más valiosa del trabajo de datos.</li>
+<li><strong>Se dice "no sé"</strong>: pedir ayuda a tiempo es mejor que entregar tarde algo incorrecto. En los equipos buenos, pedir ayuda es bien visto.</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Escribí un ticket de proyecto de datos con un problema concreto, un criterio de éxito y el dato que decidiría.</li>
+<li>Identificá qué rol haría cada parte de ese proyecto (analista, científico, ML engineer, data engineer).</li>
+<li>Explicá tu último proyecto de datos en tres frases a alguien que no sepa nada de datos: mensaje, acción y ejemplo.</li>
+<li>Creá un README para uno de tus proyectos con instrucciones de instalación y ejecución.</li>
+<li>Simulá un code review: mirá un script tuyo anterior y anotá tres mejoras de reproducibilidad o claridad.</li>
+</ol>
+<p class="lesson-end">Si completaste los 5 pasos, ya tenés la mentalidad de trabajo de un equipo de datos. La última lección: cómo demostrar todo esto en una entrevista.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>

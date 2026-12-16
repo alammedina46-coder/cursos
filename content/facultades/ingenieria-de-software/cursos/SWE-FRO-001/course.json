@@ -1,0 +1,37 @@
+{
+  "id": "SWE-FRO-001",
+  "slug": "frontend",
+  "titulo": "Curso Completo de Frontend",
+  "facultad": "SWE",
+  "departamento": "SWE-GEN",
+  "descripcion": "Todo el frontend: herramientas, HTML/CSS/JavaScript, React, Tailwind, consumo de APIs, testing, rendimiento y TypeScript. Incluye proyectos conectados a las APIs del curso de backend.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de curso completo de frontend"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de curso completo de frontend en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_SWE-FRO.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 10,
+  "leccionesTotales": 54,
+  "proyectos": 7,
+  "color": "#14b8a6"
+}

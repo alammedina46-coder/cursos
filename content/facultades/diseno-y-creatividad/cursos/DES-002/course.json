@@ -1,0 +1,38 @@
+{
+  "id": "DES-002",
+  "slug": "des-002",
+  "titulo": "Teoría del color",
+  "facultad": "DES",
+  "departamento": "DES-GEN",
+  "descripcion": "Rueda de colores, armonías cromáticas, psicología del color, contraste, accesibilidad y aplicación en interfaces y branding.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de teoría del color"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de teoría del color en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_DES-002.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/diseno-y-creatividad/cursos/DES-002/config.js",
+  "rutaIndex": "content/facultades/diseno-y-creatividad/cursos/DES-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#7c3aed"
+}

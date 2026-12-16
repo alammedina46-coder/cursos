@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducción a la seguridad web - Curso Completo de Seguridad Web</title>
+<link rel="stylesheet" href="../../../../../assets/css/style.css">
+</head>
+<body class="lesson-page">
+<header class="lesson-topbar">
+  <span class="course-name">Curso Completo de Seguridad Web</span>
+  <span class="lesson-tag">Módulo 0 · Entorno del analista</span>
+</header>
+<main class="lesson-content">
+<h1>Introducción a la seguridad web</h1>
+<p class="lead">Toda aplicación que se conecta a internet es, en algún momento, un objetivo. La seguridad web estudia cómo esos sistemas pueden ser atacados, cómo se previenen los ataques y cómo se demuestra que un problema existe antes de que un atacante lo explote. Esta lección te da el mapa completo del curso: qué es la seguridad de aplicaciones web, por qué importa y qué rol vas a aprender a ocupar.</p>
+
+<blockquote>
+La seguridad no es una característica que se agrega al final del desarrollo: es una propiedad que se diseña, se prueba y se mantiene. El analista de seguridad web encuentra los errores que el desarrollo no vio, y los reporta antes de que otros los exploten.
+</blockquote>
+
+<h2>Qué es la seguridad de aplicaciones web</h2>
+<p>La <strong>seguridad de aplicaciones web</strong> (web application security) es la disciplina que estudia las vulnerabilidades de los sitios y servicios web: cómo se descubren, cómo se explotan y cómo se corrigen. No se limita al código: abarca la configuración del servidor, las bases de datos, las cookies, las APIs y la lógica de negocio. A diferencia de la seguridad de red, que protege perímetros, la seguridad web se concentra en el software que las personas usan a través del navegador.</p>
+<table>
+<thead>
+<tr><th>Aspecto</th><th>Seguridad de red</th><th>Seguridad web</th></tr>
+</thead>
+<tbody>
+<tr><td>Qué protege</td><td>Rutas, firewalls, segmentos</td><td>Aplicaciones, sesiones, datos</td></tr>
+<tr><td>Objetivo</td><td>Que nadie entre a la red</td><td>Que nadie abuse del software</td></tr>
+<tr><td>Herramientas</td><td>Firewall, IDS, VPN</td><td>Proxy, scanner, tests de inyección</td></tr>
+<tr><td>Foco de este curso</td><td>Contexto</td><td>Núcleo</td></tr>
+</tbody>
+</table>
+
+<h3>Las tres capas que se atacan</h3>
+<p>Toda aplicación web tiene tres capas que el analista debe conocer: el <strong>cliente</strong> (el navegador y su JavaScript), el <strong>servidor</strong> (que procesa la lógica y los datos) y la <strong>base de datos</strong> (que guarda el estado). Cada capa tiene vulnerabilidades propias: XSS en el cliente, inyecciones y errores de lógica en el servidor, y consultas peligrosas en la base de datos. Un buen analista no solo sabe explotar una capa, sino seguir el dato de principio a fin.</p>
+
+<h3>Por qué la web es el objetivo más común</h3>
+<p>Las aplicaciones web están expuestas a internet por definición: si están en producción, cualquiera puede hablar con ellas. Además, concentran lo valioso: cuentas, tarjetas, datos personales, secretos de negocio. Y su superficie es enorme: cada parámetro de cada request es un lugar donde un error puede esconderse. Por eso el atacante no necesita "entrar": los bugs se alcanzan desde afuera, con las herramientas públicas que aprenderás a usar en este módulo.</p>
+
+<h2>La tríada CIA</h2>
+<p>El objetivo de toda medida de seguridad se resume en tres palabras: <strong>Confidencialidad</strong>, <strong>Integridad</strong> y <strong>Disponibilidad</strong> (CIA por sus siglas en inglés). Casi toda vulnerabilidad que vas a estudiar en el curso viola al menos uno de estos pilares.</p>
+<table>
+<thead>
+<tr><th>Pilar</th><th>Qué garantiza</th><th>Ejemplo de violación</th></tr>
+</thead>
+<tbody>
+<tr><td>Confidencialidad</td><td>Que solo quien debe ver, vea</td><td>Fuga de datos por IDOR</td></tr>
+<tr><td>Integridad</td><td>Que los datos no se modifiquen sin permiso</td><td>Alterar un precio en una petición</td></tr>
+<tr><td>Disponibilidad</td><td>Que el servicio esté cuando se necesita</td><td>Denegación de servicio (DoS)</td></tr>
+</tbody>
+</table>
+
+<h3>Ejemplos concretos de cada pilar</h3>
+<p>Una cookie robada rompe la <strong>confidencialidad</strong> de una sesión. Un atacante que cambia el parámetro de su rol de "usuario" a "admin" rompe la <strong>integridad</strong> de la autorización. Un script que envía miles de peticiones hasta agotar el servidor rompe la <strong>disponibilidad</strong>. Cuando te pregunten en una entrevista "¿qué protege la seguridad web?", la respuesta corta siempre empieza por la tríada.</p>
+
+<h3>Más allá de la CIA: autenticación y no repudio</h3>
+<p>En aplicaciones web se agregan dos propiedades complementarias: la <strong>autenticación</strong> (verificar quién es el usuario) y el <strong>no repudio</strong> (que una acción no se pueda negar después). Sin autenticación fuerte, la confidencialidad y la integridad no tienen sentido: cualquiera puede hacerse pasar por cualquiera. Verás esto en profundidad en el Módulo 4, pero el concepto guía todo el análisis desde ahora.</p>
+
+<h2>Vectores de ataque y por qué importa la seguridad</h2>
+<p>Un <strong>vector de ataque</strong> es el camino por el que el atacante llega al dato. Los vectores web se clasifican por el canal que usan: la petición HTTP manipulada, el navegador de la víctima, la sesión, la API o la cadena de suministro. Entender el vector ayuda a elegir la defensa correcta.</p>
+<ul>
+<li><strong>Entrada de usuario</strong>: formularios, URLs, headers, archivos subidos.</li>
+<li><strong>Salida al navegador</strong>: contenido que se refleja o se guarda y se muestra sin filtrar.</li>
+<li><strong>Identidad</strong>: contraseñas débiles, sesiones predecibles, tokens robados.</li>
+<li><strong>Configuración</strong>: headers ausentes, cifrado débil, directorios expuestos.</li>
+<li><strong>Cadena de suministro</strong>: librerías con vulnerabilidades conocidas.</li>
+</ul>
+<p>El costo de ignorar esto es medible: un incidente de seguridad promedio cuesta millones en respuesta, multas y pérdida de confianza. Para el analista individual, significa que el conocimiento técnico tiene un valor laboral directo y creciente.</p>
+
+<h3>La probabilidad vs el impacto</h3>
+<p>No todas las vulnerabilidades valen lo mismo. El trabajo del analista es priorizar: una vulnerabilidad con alta probabilidad de explotación y alto impacto merece más atención que una rara y de bajo impacto. Esta lógica de riesgo es la base de los reportes que escribirás en los módulos finales.</p>
+
+<h2>Roles en seguridad: quién hace qué</h2>
+<p>El mercado de seguridad web se divide en roles con herramientas y objetivos distintos. Conviene ubicarse: todos comparten base técnica, pero cada uno responde a un objetivo diferente.</p>
+<table>
+<thead>
+<tr><th>Rol</th><th>Objetivo</th><th>Herramientas típicas</th></tr>
+</thead>
+<tbody>
+<tr><td>Pentester</td><td>Encontrar y explotar vulnerabilidades con autorización</td><td>Burp Suite, ZAP, nmap</td></tr>
+<tr><td>AppSec</td><td>Prevenir vulnerabilidades en el desarrollo</td><td>SAST, revisiones de código, threat modeling</td></tr>
+<tr><td>Blue team</td><td>Detectar y responder a ataques en producción</td><td>SIEM, logs, WAF, monitoreo</td></tr>
+<tr><td>Bug bounty hunter</td><td>Reportar fallos en programas públicos</td><td>Proxy, scripts, OSINT</td></tr>
+</tbody>
+</table>
+
+<h3>Dónde empieza un analista</h3>
+<p>La mayoría de las carreras de seguridad arrancan en el pentesting y el análisis de vulnerabilidades, porque ahí se desarrolla el ojo para los detalles. Luego se ramifica hacia AppSec (más cerca del desarrollo), blue team (más cerca de operaciones) o red teaming (más cerca del ataque simulado). Este curso sigue ese camino: primero el entorno, luego los fundamentos, después las vulnerabilidades y al final el trabajo real.</p>
+
+<div class="callout danger">
+<strong class="tag">Alerta</strong>
+Probar ataques contra sitios ajenos sin autorización escrita es un delito en casi todos los países, aunque la intención sea "solo aprender". El anti-patrón típico del principiante es probar técnicas contra la web de cualquier empresa "para practicar". La corrección: nunca atacar un sistema que no te pertenezca o que no esté dentro de un programa de bug bounty autorizado. Todo el curso se practica en localhost con DVWA, Juice Shop y WebGoat, que son vulnerables a propósito y legales de atacar.
+</div>
+
+<h2>Ejemplo completo: tu primera mirada a un objetivo</h2>
+<p>Un analista empieza a ver un objetivo por sus cabeceras y respuestas. Este flujo corre contra el laboratorio local DVWA (que levantarás en la lección 00-05), y muestra el primer paso de todo análisis: observar qué responde el servidor.</p>
+<pre><code>curl -sI http://127.0.0.1:8080/login.php
+# HTTP/1.1 200 OK
+# Server: Apache/2.4.41 (Ubuntu)
+# X-Powered-By: PHP/7.4.3
+# Set-Cookie: PHPSESSID=abc123; path=/
+# Content-Type: text/html; charset=UTF-8
+
+curl -s http://127.0.0.1:8080/login.php | grep -i "form"
+# &lt;form action="login.php" method="post"&gt;
+# &lt;input type="text" name="username"&gt;
+# &lt;input type="password" name="password"&gt;</code></pre>
+<p>Con dos comandos obtuviste información valiosa: la versión del servidor, el motor del lenguaje, la cookie de sesión y la estructura del formulario de login. Cada dato alimenta las siguientes fases de reconocimiento que verás en el Módulo 6.</p>
+
+<h2>Cómo se hace en un trabajo real</h2>
+<ul>
+<li><strong>Se trabaja con autorización</strong>: antes de tocar nada se firma un alcance (scope) que define qué sistemas, qué horarios y qué técnicas están permitidas.</li>
+<li><strong>Se registra todo</strong>: cada request, cada payload y cada hallazgo se documenta para poder reproducirlo y para que el cliente pueda validarlo.</li>
+<li><strong>Se prioriza por riesgo</strong>: los hallazgos se ordenan por probabilidad e impacto, no por el orden en que se encontraron.</li>
+<li><strong>El reporte es el producto</strong>: un hallazgo sin un paso a paso claro no sirve. La evidencia reproducible vale más que la "demostración casual".</li>
+</ul>
+
+<h2>Mini ejercicio</h2>
+<ol>
+<li>Levantá tu navegador y abrí cualquier sitio que uses a diario; abrí las herramientas de desarrollador (F12) y pestaña Network.</li>
+<li>Recargá la página y observá los primeros requests: anotá el método, el estado y el tipo de recurso de tres peticiones distintas.</li>
+<li>Identificá en esas peticiones dónde viaja información sensible: cookies, tokens en la URL o cabeceras de autorización.</li>
+<li>Pensá qué pasaría si alguien pudiera leer o modificar esa información en tránsito, y clasificá cada riesgo como confidencialidad, integridad o disponibilidad.</li>
+<li>Buscá en la página el formulario de login y describí en un párrafo cómo lo atacarías si no tuvieras las credenciales, sin ejecutar nada.</li>
+</ol>
+<p>Si completaste los 5 pasos, ya estás pensando como un analista: observaste tráfico, ubicaste datos sensibles y razonaste en términos de la tríada CIA.</p>
+<p class="lesson-end">Siguiente lección: HTTP, HTTPS y TLS, el idioma que habla toda aplicación web.</p>
+</main>
+<footer class="lesson-nav">
+  <a id="prevLesson" class="nav-link prev">← Anterior</a>
+  <button id="markDone" class="btn-done">Marcar como completada</button>
+  <a id="nextLesson" class="nav-link next">Siguiente →</a>
+</footer>
+<script src="../../../../../assets/js/lesson.js"></script>
+</body>
+</html>
