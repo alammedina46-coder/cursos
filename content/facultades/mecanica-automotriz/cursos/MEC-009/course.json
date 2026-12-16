@@ -1,0 +1,143 @@
+{
+  "id": "MEC-009",
+  "slug": "mec-009",
+  "titulo": "Gestión de Taller Automotriz",
+  "facultad": "MEC",
+  "departamento": "MEC-GEN",
+  "descripcion": "Administración de taller mecánico: operaciones, gestión de citas, presupuestos, relaciones con proveedores de repuestos, atención al cliente, marketing para talleres y experiencia del cliente. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de taller automotriz"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de taller automotriz en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MEC-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Operaciones de taller",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Organización del taller mecánico",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de citas y agenda de servicios",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Presupuestos y cotizaciones de reparación",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Órdenes de trabajo y seguimiento",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Operaciones diarias del taller",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Proveedores y repuestos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión de inventarios de repuestos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Relación con proveedores de autopartes",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Control de calidad de repuestos",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Logística de entrega de piezas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de garantías y devoluciones",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Marketing y experiencia del cliente",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Marketing para talleres automotrices",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Atención al cliente y servicio post-venta",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Programas de fidelidad y mantenimiento",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: plan de negocio de taller automotriz",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/mecanica-automotriz/cursos/MEC-009/config.js",
+  "rutaIndex": "content/facultades/mecanica-automotriz/cursos/MEC-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0984e3"
+}

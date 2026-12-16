@@ -1,0 +1,150 @@
+{
+  "id": "MED-007",
+  "slug": "med-007",
+  "titulo": "Medicina Preventiva y Salud Pública",
+  "facultad": "MED",
+  "departamento": "MED-GEN",
+  "descripcion": "Estrategias de prevención de enfermedades, promoción de la salud, epidemiología básica y políticas de salud poblacional.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de medicina preventiva y salud pública"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de medicina preventiva y salud pública en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MED-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de Salud Pública",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es la salud pública?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Determinantes de la salud",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Epidemiología descriptiva",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Prevención de Enfermedades",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Niveles de prevención (primaria, secundaria, terciaria)",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Vacunación poblacional",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cribado y detección precoz",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Promoción de la Salud",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estilos de vida saludables",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Educación para la salud",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Prevención de enfermedades crónicas",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Sistemas de Salud",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Organización de los servicios de salud",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cobertura universal y equidad",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-007/config.js",
+  "rutaIndex": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#dc2626"
+}

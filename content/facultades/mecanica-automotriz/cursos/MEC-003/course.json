@@ -1,0 +1,144 @@
+{
+  "id": "MEC-003",
+  "slug": "mec-003",
+  "titulo": "Sistemas de Frenos y Suspensión",
+  "facultad": "MEC",
+  "departamento": "MEC-GEN",
+  "descripcion": "Sistemas de frenado: frenos de disco y tambor, ABS, componentes de suspensión, amortiguadores, dirección y alineación. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sistemas de frenos y suspensión"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sistemas de frenos y suspensión en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MEC-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Sistema de frenos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Frenos de disco y tambor",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pastillas, zapatas y discos de freno",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Líquido de frenos y purgado",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Sistema ABS y control de tracción",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Mantenimiento y reparación de frenos",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Suspensión y dirección",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Componentes de suspensión (amortiguadores, resortes)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Dirección y cremallera",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Alineación y balanceo de ruedas",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Suspensión independiente y dependiente",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Diagnóstico de problemas de suspensión",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Ruedas y neumáticos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de neumáticos y especificaciones",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Rotación y cambio de neumáticos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Presión y desgaste de neumáticos",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: servicio completo de frenos y suspensión",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/mecanica-automotriz/cursos/MEC-003/config.js",
+  "rutaIndex": "content/facultades/mecanica-automotriz/cursos/MEC-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0984e3"
+}

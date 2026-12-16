@@ -1,0 +1,188 @@
+{
+  "id": "IAI-RES-002",
+  "slug": "iai-res-002",
+  "titulo": "Evaluación de modelos de IA",
+  "facultad": "IAI",
+  "departamento": "IAI-GEN",
+  "descripcion": "Métricas de evaluación (precisión, recuento, F1, AUC-ROC, MAE, RMSE, R²), benchmarks, validación cruzada, prueba A/B, evaluación de modelos generativos, equidad y sesgo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de evaluación de modelos de ia"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de evaluación de modelos de ia en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IAI-RES.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Métricas de clasificación",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Precisión y recuento",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "F1-score",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Matriz de confusión",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Métricas de regresión",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "MAE y RMSE",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "R²",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Métricas de error",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Benchmarks",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Benchmarks de IA",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "GLUE y SuperGLUE",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Comparación de modelos",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Validación cruzada",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cross-validation",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Stratified k-fold",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Leave-one-out",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Pruebas A/B",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "A/B testing",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Experimentos controlados",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Significancia estadística",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Equidad y sesgo en IA",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Fairness",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Detección de sesgo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Comparativa de modelos de clasificación",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-RES-002/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-RES-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 18,
+  "proyectos": 0,
+  "color": "#a855f7"
+}

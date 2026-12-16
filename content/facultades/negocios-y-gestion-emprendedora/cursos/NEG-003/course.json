@@ -1,0 +1,144 @@
+{
+  "id": "NEG-003",
+  "slug": "neg-003",
+  "titulo": "Gestión de Operaciones",
+  "facultad": "NEG",
+  "departamento": "NEG-GEN",
+  "descripcion": "Cómo gestionar las operaciones diarias de tu negocio: procesos, proveedores, inventario, calidad y eficiencia operativa para emprendedores. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de operaciones"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de operaciones en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_NEG-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Procesos operativos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué son las operaciones de un negocio",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Mapear tus procesos clave",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estandarizar procedimientos",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Eliminar cuellos de botella",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Mejorar la eficiencia operativa",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Proveedores e inventario",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Seleccionar proveedores confiables",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Negociar con proveedores",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de inventario básico",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Control de stock y almacén",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Logística y entrega",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Calidad y eficiencia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estándares de calidad en tu negocio",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Control de calidad de productos/servicios",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Reducir desperdicios y costos",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Operaciones sostenibles",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-003/config.js",
+  "rutaIndex": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}

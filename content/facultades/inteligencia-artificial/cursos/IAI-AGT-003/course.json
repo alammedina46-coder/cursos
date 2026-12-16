@@ -1,0 +1,183 @@
+{
+  "id": "IAI-AGT-003",
+  "slug": "iai-agt-003",
+  "titulo": "Sistemas multiagente",
+  "facultad": "IAI",
+  "departamento": "IAI-GEN",
+  "descripcion": "Sistemas de múltiples agentes, comunicación entre agentes, coordinación, negociación, subastas, mecanismos de consenso, aplicaciones en simulación y robótica.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de sistemas multiagente"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de sistemas multiagente en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IAI-AGT.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Sistemas multiagente",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "MAS",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Agentes múltiples",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Interacción agente-agente",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Comunicación entre agentes",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Comunicación",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Lenguajes de agentes",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Protocolos",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Coordinación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Coordinación",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planificación conjunta",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Sincronización",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Negociación y subastas",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Negociación",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Subastas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Mecanismos de mercado",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Mecanismos de consenso",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Consenso",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Acuerdo distribuido",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Byzantine fault tolerance",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Aplicaciones en simulación",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Simulación multiagente",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Simulación de tráfico con agentes autónomos",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-AGT-003/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-AGT-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#a855f7"
+}

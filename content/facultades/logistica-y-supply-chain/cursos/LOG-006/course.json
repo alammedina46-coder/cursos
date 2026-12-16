@@ -1,0 +1,143 @@
+{
+  "id": "LOG-006",
+  "slug": "log-006",
+  "titulo": "Logística Inversa y Sostenibilidad",
+  "facultad": "LOG",
+  "departamento": "LOG-GEN",
+  "descripcion": "Retornos de productos, reciclaje, economía circular, embalajes sostenibles, logística verde, gestión de residuos y sostenibilidad en la cadena de suministro. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de logística inversa y sostenibilidad"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de logística inversa y sostenibilidad en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LOG-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Logística inversa",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "¿Qué es la logística inversa?",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de retornos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Reacondicionamiento y remanufactura",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Reciclaje de productos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Gestión de residuos",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Economía circular y embalajes",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Economía circular en logística",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Embalajes sostenibles",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Reducción de residuos de embalaje",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Logística verde",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Huella de carbono en logística",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Sostenibilidad en supply chain",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cadena de suministro sostenible",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Compras sostenibles",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Certificaciones ambientales",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Reportes de sostenibilidad",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/logistica-y-supply-chain/cursos/LOG-006/config.js",
+  "rutaIndex": "content/facultades/logistica-y-supply-chain/cursos/LOG-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#7c2d12"
+}

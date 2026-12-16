@@ -1,0 +1,175 @@
+{
+  "id": "MAT-CAL-001",
+  "slug": "mat-cal-001",
+  "titulo": "Cálculo diferencial",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Límites, continuidad, derivada, reglas de derivación, aplicaciones de la derivada (máximos, mínimos, tasas de cambio).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de cálculo diferencial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de cálculo diferencial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-CAL.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Límites",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Concepto de límite",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cálculo de límites",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Límites laterales",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Límites en el infinito",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Continuidad",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Derivada",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Derivada como tasa de cambio",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Definición formal de derivada",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Interpretación geométrica",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Regla del potencia",
+          "archivo": "L009.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Reglas de derivación",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Regla del producto",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Regla del cociente",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Regla de la cadena",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Derivadas de funciones trigonométricas",
+          "archivo": "L013.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Derivadas de funciones exponenciales y logarítmicas",
+          "archivo": "L014.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Aplicaciones de la derivada",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tasas de cambio relacionadas",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Máximos y mínimos locales",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Optimización",
+          "archivo": "L017.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Optimización de una lata cilíndrica",
+          "archivo": "L018.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-CAL-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-CAL-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 18,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

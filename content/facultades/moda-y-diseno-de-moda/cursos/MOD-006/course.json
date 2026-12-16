@@ -1,0 +1,143 @@
+{
+  "id": "MOD-006",
+  "slug": "mod-006",
+  "titulo": "Marketing y Branding de Moda",
+  "facultad": "MOD",
+  "departamento": "MOD-GEN",
+  "descripcion": "Marketing para marcas de moda: posicionamiento, identidad de marca, comunicación de moda, redes sociales, marketing de influencers, lanzamiento de colecciones y estrategia de marca. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de marketing y branding de moda"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de marketing y branding de moda en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MOD-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Identidad y posicionamiento de marca",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Creación de marca de moda",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Posicionamiento y propuesta de valor",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Identidad visual de marca",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Storytelling de moda",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Estrategia de marca a largo plazo",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Comunicación y redes sociales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Marketing de moda en redes sociales",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Influencers y embajadores de marca",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Campañas de publicidad de moda",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Relaciones públicas y prensa de moda",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Eventos de moda y desfiles",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Lanzamiento y estrategia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Lanzamiento de colecciones",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "E-commerce de moda",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de mercado de moda",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: plan de marketing de moda",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-006/config.js",
+  "rutaIndex": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#6c5ce7"
+}

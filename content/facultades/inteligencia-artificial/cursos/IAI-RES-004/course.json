@@ -1,0 +1,183 @@
+{
+  "id": "IAI-RES-004",
+  "slug": "iai-res-004",
+  "titulo": "IA multimodal",
+  "facultad": "IAI",
+  "departamento": "IAI-GEN",
+  "descripcion": "Modelos que procesan múltiples modalidades (texto, imagen, audio, video), CLIP, DALL-E, modelos de visión-lenguaje, generación multimodal, alineación entre modalidades.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ia multimodal"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ia multimodal en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IAI-RES.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Modelos multimodales",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Multimodalidad",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Varios tipos de datos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Fusión de modalidades",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "CLIP",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "CLIP",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Contraste imagen-texto",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Zero-shot classification",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Visión-lenguaje",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelos visión-lenguaje",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Visual Question Answering",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Image captioning",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Generación multimodal",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Generación multimodal",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Texto e imagen juntos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Audio y video",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Alineación entre modalidades",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Alineación",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Espacio compartido",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Embeddings compartidos",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Aplicaciones",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Asistentes multimodales",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Asistente multimodal",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-RES-004/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-RES-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#a855f7"
+}

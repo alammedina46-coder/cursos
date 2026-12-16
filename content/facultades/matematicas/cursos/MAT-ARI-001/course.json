@@ -1,0 +1,37 @@
+{
+  "id": "MAT-ARI-001",
+  "slug": "mat-ari-001",
+  "titulo": "Aritmética desde cero",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Curso introductorio de aritmética para personas sin conocimientos previos de matemáticas. Cubre números naturales, las cuatro operaciones básicas, propiedades, números enteros, fracciones, decimales, porcentajes y resolución de problemas cotidianos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0",
+  "nivelesProfundidad": [
+    "L0"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de aritmética desde cero"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de aritmética desde cero en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-ARI.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-ARI-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-ARI-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 11,
+  "leccionesTotales": 50,
+  "proyectos": 1,
+  "color": "#2dd4bf"
+}

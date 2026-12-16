@@ -1,0 +1,143 @@
+{
+  "id": "JOY-006",
+  "slug": "joy-006",
+  "titulo": "Grabado y Decoración de Metales",
+  "facultad": "JOY",
+  "departamento": "JOY-GEN",
+  "descripcion": "Técnicas de decoración de metales: grabado a mano y mecánico, repujado, cincelado, patinado, oxidación, texturizado y técnicas de decoración superficial. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de grabado y decoración de metales"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de grabado y decoración de metales en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_JOY-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Grabado y cincelado",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Grabado a mano con buril",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Grabado mecánico y pantógrafo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Repujado y cincelado en relieve",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Grabado químico y ácidos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Técnicas de grabado fino y detallado",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Decoración superficial",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Patinado y oxidación de metales",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Texturizado (martillado, granado, arena)",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Acabados mate, cepillado y espejo",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Combinación de acabados en una pieza",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Decoración con inlays y otros metales",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Proyectos decorativos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Pieza con grabado personalizado",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Pieza con repujado y textura",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Pieza con patinado y acabado especial",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: pieza decorativa completa",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/joyeria-y-orfebreria/cursos/JOY-006/config.js",
+  "rutaIndex": "content/facultades/joyeria-y-orfebreria/cursos/JOY-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ffeaa7"
+}

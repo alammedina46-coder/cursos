@@ -1,0 +1,162 @@
+{
+  "id": "HLT-003",
+  "slug": "hlt-003",
+  "titulo": "Biomecánica",
+  "facultad": "HLT",
+  "departamento": "HLT-GEN",
+  "descripcion": "Aplicación de la mecánica al cuerpo humano, movimiento articular, fuerzas en el cuerpo, análisis del movimiento, ergonomía, prevención de lesiones biomecánicas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de biomecánica"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de biomecánica en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HLT-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Mecánica del cuerpo humano",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Leyes de Newton aplicadas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Fuerzas en el cuerpo",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Palancas articulares",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Movimiento articular",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de articulaciones",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Rangos de movimiento",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Planos y ejes del movimiento",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Análisis del movimiento",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cinetica y cinemática",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Centro de gravedad",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Estabilidad corporal",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Ergonomía y prevención",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Principios ergonómicos",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Postura y ergonomía",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Prevención de lesiones biomecánicas",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Análisis biomecánico de un gesto deportivo",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/salud-y-rendimiento/cursos/HLT-003/config.js",
+  "rutaIndex": "content/facultades/salud-y-rendimiento/cursos/HLT-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 16,
+  "proyectos": 0,
+  "color": "#dc2626"
+}

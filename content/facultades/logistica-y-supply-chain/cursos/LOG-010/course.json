@@ -1,0 +1,144 @@
+{
+  "id": "LOG-010",
+  "slug": "log-010",
+  "titulo": "Optimización y Análisis de Supply Chain",
+  "facultad": "LOG",
+  "departamento": "LOG-GEN",
+  "descripcion": "Modelado de cadenas de suministro, simulación, optimización de redes, planificación de la demanda, S&OP, análisis de escenarios y mejora continua. Nivel L3-L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de optimización y análisis de supply chain"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de optimización y análisis de supply chain en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LOG-010.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Modelado y simulación",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelado de cadenas de suministro",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Simulación de redes logísticas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Análisis de cuellos de botella",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Optimización de ubicación de instalaciones",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Diseño de redes de distribución",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Planificación y S&OP",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planificación de la demanda",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Planificación de ventas y operaciones (S&OP)",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Planificación integrada de negocio",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Planificación de la producción",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Planificación de abastecimiento",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Análisis y mejora continua",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Análisis de escenarios",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Indicadores clave de desempeño (KPI)",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Mejora continua (Lean, Six Sigma)",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Futuro de la optimización de supply chain",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/logistica-y-supply-chain/cursos/LOG-010/config.js",
+  "rutaIndex": "content/facultades/logistica-y-supply-chain/cursos/LOG-010/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#7c2d12"
+}

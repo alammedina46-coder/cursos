@@ -1,0 +1,150 @@
+{
+  "id": "PSY-002",
+  "slug": "psy-002",
+  "titulo": "Trastornos de Ansiedad y Depresión",
+  "facultad": "PSY",
+  "departamento": "PSY-GEN",
+  "descripcion": "Estudio de los trastornos de ansiedad y del estado de ánimo: características, evaluación, intervenciones basadas en evidencia y prevención.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de trastornos de ansiedad y depresión"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de trastornos de ansiedad y depresión en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PSY-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Trastornos de Ansiedad",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Trastorno de ansiedad generalizada",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trastorno de pánico y agorafobia",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Fobias específicas y sociales",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Trastornos del Estado de Ánimo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Trastorno depresivo mayor",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trastorno distímico",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Trastorno bipolar",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Intervención Basada en Evidencia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Terapia cognitivo-conductual",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Activación conductual y exposición",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Técnicas de relajación y afrontamiento",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Prevención y Autocuidado",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Prevención de recaídas",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Autocuidado del terapeuta",
+          "archivo": "L014.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-002/config.js",
+  "rutaIndex": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#be185d"
+}

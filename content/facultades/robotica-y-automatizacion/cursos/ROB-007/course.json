@@ -1,0 +1,144 @@
+{
+  "id": "ROB-007",
+  "slug": "rob-007",
+  "titulo": "Brazo Robótico y Manipulación",
+  "facultad": "ROB",
+  "departamento": "ROB-GEN",
+  "descripcion": "Diseño de brazos robóticos, cinemática de manipuladores, control de precisión, agarrado de objetos, ensamblaje y aplicaciones industriales. Nivel L2-L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de brazo robótico y manipulación"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de brazo robótico y manipulación en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ROB-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Diseño de brazos robóticos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Grados de libertad",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estructura de manipuladores",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Juntas y acoplamientos",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Reductores y transmisiones",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Efectores finales",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Cinemática de manipuladores",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cinemática directa del brazo",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cinemática inversa del brazo",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Jacobián y singularidades",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Espacio de trabajo",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Destreza y manipulación",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Control de precisión",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Control de posición",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Control de fuerza",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Agarrado y sujeción",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tareas de ensamblaje",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/robotica-y-automatizacion/cursos/ROB-007/config.js",
+  "rutaIndex": "content/facultades/robotica-y-automatizacion/cursos/ROB-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e11d48"
+}

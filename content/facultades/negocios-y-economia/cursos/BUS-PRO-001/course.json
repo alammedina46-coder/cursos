@@ -1,0 +1,152 @@
+{
+  "id": "BUS-PRO-001",
+  "slug": "bus-pro-001",
+  "titulo": "Emprendimiento",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Proceso emprendedor, generación de ideas, validación de oportunidades, modelo de negocio, plan de negocio, financiación emprendedora, lanzamiento de startups.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de emprendimiento"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de emprendimiento en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-PRO.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Proceso emprendedor",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Mentalidad emprendedora",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Generación de ideas",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Técnicas de generación de ideas",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación de ideas",
+          "archivo": "L004.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L005.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Validación y modelo de negocio",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Validación de oportunidades",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Modelo de negocio",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L008.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Plan de negocio y financiación",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Plan de negocio",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Financiación emprendedora",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L011.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Lanzamiento de startups",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Lanzamiento de una startup",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Plan de negocio para una startup",
+          "archivo": "L013.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-PRO-001/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-PRO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}

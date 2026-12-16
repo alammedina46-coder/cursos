@@ -1,0 +1,188 @@
+{
+  "id": "MAT-STA-001",
+  "slug": "mat-sta-001",
+  "titulo": "Estadística descriptiva",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Medidas de tendencia central, dispersión, formas de distribución, gráficos estadísticos, análisis exploratorio de datos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de estadística descriptiva"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de estadística descriptiva en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-STA.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Tipos de datos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Datos cualitativos y cuantitativos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Niveles de medición",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Tablas de frecuencias",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Gráficos de frecuencias",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Medidas de tendencia central",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Media aritmética",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Mediana",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Moda",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Medidas de posición",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Medidas de dispersión",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Rango y rango intercuartílico",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Varianza",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Desviación estándar",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Coeficiente de variación",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Gráficos estadísticos",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Histogramas",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diagramas de caja",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gráficos de barras y sectores",
+          "archivo": "L015.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Diagramas de dispersión",
+          "archivo": "L016.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Análisis exploratorio",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Identificación de outliers",
+          "archivo": "L017.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Formas de distribución",
+          "archivo": "L018.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Análisis de un dataset público",
+          "archivo": "L019.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-STA-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-STA-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 19,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

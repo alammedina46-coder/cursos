@@ -1,0 +1,183 @@
+{
+  "id": "MAT-NUM-001",
+  "slug": "mat-num-001",
+  "titulo": "Teoría de números avanzada",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Teorema de los restos chinos, reciprocidad cuadrática, fracciones continuas, números algebraicos, campos numéricos (intro).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de teoría de números avanzada"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de teoría de números avanzada en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-NUM.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Teorema de restos chinos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sistemas de congruencias",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Teorema de restos chinos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Aplicaciones",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Reciprocidad cuadrática",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Residuos cuadráticos",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Legendre y Jacobi",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Teorema de reciprocidad cuadrática",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Fracciones continuas",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Fracciones continuas simples",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Fracciones continuas periódicas",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Aproximación de irracionales",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Números algebraicos",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Números algebraicos y trascendentes",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cuerpos de números",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Enteros algebraicos",
+          "archivo": "L012.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Campos numéricos",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Extensiones de cuerpos",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Grado de una extensión",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Teorema fundamental",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Aplicaciones en criptografía",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Criptografía y teoría de números",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Criptografía basada en teoría de números",
+          "archivo": "L017.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-NUM-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-NUM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

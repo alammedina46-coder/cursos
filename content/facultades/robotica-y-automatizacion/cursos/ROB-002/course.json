@@ -1,0 +1,143 @@
+{
+  "id": "ROB-002",
+  "slug": "rob-002",
+  "titulo": "Programación de Robots",
+  "facultad": "ROB",
+  "departamento": "ROB-GEN",
+  "descripcion": "Lenguajes de programación para robótica, sistemas operativos robóticos (ROS), control de comportamientos y simulación de entornos robóticos. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de programación de robots"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de programación de robots en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_ROB-002.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Lenguajes de programación robótica",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Python para robótica",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "C++ en sistemas embebidos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "ROS (Robot Operating System)",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Nodos y tópicos en ROS",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Servicios y acciones en ROS",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Control de comportamientos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Arquitecturas de control",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Máquinas de estado",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Comportamiento reactivo",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Planificación de tareas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Ejecución y monitoreo",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Simulación robótica",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gazebo y simuladores",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Modelado de entornos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Robots virtuales",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Pruebas en simulación",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/robotica-y-automatizacion/cursos/ROB-002/config.js",
+  "rutaIndex": "content/facultades/robotica-y-automatizacion/cursos/ROB-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#e11d48"
+}

@@ -1,0 +1,144 @@
+{
+  "id": "BUS-OPS-003",
+  "slug": "bus-ops-003",
+  "titulo": "Gestión de proyectos",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Gestión de proyectos, ciclo de vida del proyecto, alcance, tiempo, costo, calidad, recursos, riesgos, comunicaciones, partes interesadas, metodologías (PMBOK, ágil).",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de proyectos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de proyectos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-OPS.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gestión de proyectos y ciclo de vida",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a la gestión de proyectos",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Ciclo de vida del proyecto",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Alcance, tiempo y costo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión del alcance",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión del tiempo",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión del costo",
+          "archivo": "L006.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L007.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Calidad, recursos y riesgos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión de la calidad",
+          "archivo": "L008.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de recursos y riesgos",
+          "archivo": "L009.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L010.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Comunicaciones y metodologías",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Comunicaciones y partes interesadas",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Metodologías (PMBOK, ágil)",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Plan de gestión de proyectos",
+          "archivo": "L013.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-OPS-003/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-OPS-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 13,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}

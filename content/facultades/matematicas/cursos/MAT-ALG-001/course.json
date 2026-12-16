@@ -1,0 +1,38 @@
+{
+  "id": "MAT-ALG-001",
+  "slug": "mat-alg-001",
+  "titulo": "Álgebra elemental",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Números enteros, operaciones con enteros, valor absoluto, orden de operaciones, expresiones algebraicas básicas, ecuaciones lineales de una variable.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de álgebra elemental"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de álgebra elemental en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-ALG.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-ALG-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-ALG-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 10,
+  "leccionesTotales": 38,
+  "proyectos": 1,
+  "color": "#2dd4bf"
+}

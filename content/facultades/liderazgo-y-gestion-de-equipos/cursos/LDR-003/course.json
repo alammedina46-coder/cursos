@@ -1,0 +1,144 @@
+{
+  "id": "LDR-003",
+  "slug": "ldr-003",
+  "titulo": "Liderazgo Situacional",
+  "facultad": "LDR",
+  "departamento": "LDR-GEN",
+  "descripcion": "Cómo adaptar tu estilo de liderazgo según la situación, el nivel de madurez del equipo y el tipo de tarea, basado en el modelo de liderazgo situacional. Nivel L1-L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de liderazgo situacional"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de liderazgo situacional en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LDR-003.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Modelo de liderazgo situacional",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es el liderazgo situacional",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Cuatro estilos de liderazgo situacional",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Niveles de madurez del colaborador",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Diagnosticar la situación",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Adaptar tu estilo al colaborador",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Aplicar el liderazgo situacional",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Dirigir (estilo S1)",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Convencer (estilo S2)",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Participar (estilo S3)",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Delegar (estilo S4)",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Cambiar de estilo según el contexto",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Liderazgo flexible",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reconocer cuándo cambiar de estilo",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Liderar equipos diversos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Liderazgo en diferentes culturas",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Desarrollar flexibilidad de liderazgo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-003/config.js",
+  "rutaIndex": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ea580c"
+}

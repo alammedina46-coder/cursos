@@ -1,0 +1,144 @@
+{
+  "id": "LDR-001",
+  "slug": "ldr-001",
+  "titulo": "Fundamentos de Liderazgo",
+  "facultad": "LDR",
+  "departamento": "LDR-GEN",
+  "descripcion": "Introducción al liderazgo: qué es un líder, estilos de liderazgo, diferencias entre líder y jefe, autoconocimiento y primeros pasos para liderar equipos. Curso de nivel L0 para personas sin experiencia en liderazgo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fundamentos de liderazgo"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fundamentos de liderazgo en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_LDR-001.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Qué es el liderazgo",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Definición de liderazgo",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Líder vs jefe o jefe de área",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Importancia del liderazgo en equipos",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Mitos sobre el liderazgo",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "El ecosistema del liderazgo",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estilos de liderazgo",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Liderazgo autocrático",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Liderazgo democrático",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Liderazgo laissez-faire",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Liderazgo transformacional",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Cuándo usar cada estilo",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Autoconocimiento del líder",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Conocer tus fortalezas y debilidades",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Inteligencia emocional del líder",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Valores y principios de liderazgo",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tu primer rol de liderazgo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-001/config.js",
+  "rutaIndex": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ea580c"
+}

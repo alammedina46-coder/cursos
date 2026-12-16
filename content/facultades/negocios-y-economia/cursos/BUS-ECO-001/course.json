@@ -1,0 +1,38 @@
+{
+  "id": "BUS-ECO-001",
+  "slug": "bus-eco-001",
+  "titulo": "Fundamentos de economía",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Oferta y demanda, equilibrio de mercado, indicadores macroeconómicos, inflación, desempleo, PIB y sistemas económicos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de fundamentos de economía"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de fundamentos de economía en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-ECO.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-ECO-001/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-ECO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 19,
+  "proyectos": 1,
+  "color": "#1d4ed8"
+}

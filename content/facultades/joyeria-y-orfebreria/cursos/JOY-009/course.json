@@ -1,0 +1,143 @@
+{
+  "id": "JOY-009",
+  "slug": "joy-009",
+  "titulo": "Gestión de Taller y Negocio de Joyería",
+  "facultad": "JOY",
+  "departamento": "JOY-GEN",
+  "descripcion": "Administración de taller de joyería: operaciones, gestión de inventarios de metales y piedras, ventas, atención al cliente, marketing para joyerías y experiencia de compra. Nivel L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L4",
+  "nivelesProfundidad": [
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gestión de taller y negocio de joyería"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gestión de taller y negocio de joyería en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_JOY-009.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Operaciones de taller",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Organización del taller de joyería",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de inventarios de metales y piedras",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Control de calidad en producción",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Seguridad y almacenamiento de materiales valiosos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Operaciones diarias del taller",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Ventas y atención al cliente",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Venta de joyas y atención al cliente",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diseño personalizado para clientes",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Marketing para joyerías",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Redes sociales y e-commerce de joyería",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Experiencia de compra en joyería",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Finanzas y estrategia",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estado de resultados de un taller de joyería",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Precios y márgenes en joyería",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de personal y aprendices",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: plan de negocio de joyería",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/joyeria-y-orfebreria/cursos/JOY-009/config.js",
+  "rutaIndex": "content/facultades/joyeria-y-orfebreria/cursos/JOY-009/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ffeaa7"
+}

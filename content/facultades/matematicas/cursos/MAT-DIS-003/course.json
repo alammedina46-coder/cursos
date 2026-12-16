@@ -1,0 +1,183 @@
+{
+  "id": "MAT-DIS-003",
+  "slug": "mat-dis-003",
+  "titulo": "Teoría de números",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Divisibilidad, números primos, congruencias, teorema fundamental de la aritmética, criptografía básica (RSA), funciones arithméticas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": [
+    "L2",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de teoría de números"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de teoría de números en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-DIS.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Divisibilidad",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Divisibilidad en los enteros",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Algoritmo de Euclides",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Mínimo común múltiplo",
+          "archivo": "L003.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Números primos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Números primos",
+          "archivo": "L004.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Teorema de Euclides sobre primos",
+          "archivo": "L005.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Criba de Eratóstenes",
+          "archivo": "L006.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Congruencias",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Congruencias modulares",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Propiedades de congruencias",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Ecuaciones congruenciales",
+          "archivo": "L009.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Teorema fundamental",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Teorema fundamental de la aritmética",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Descomposición en factores primos",
+          "archivo": "L011.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Criptografía básica",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Cifrado RSA básico",
+          "archivo": "L012.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Generación de claves RSA",
+          "archivo": "L013.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cifrado y descifrado RSA",
+          "archivo": "L014.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Funciones arithméticas",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Función phi de Euler",
+          "archivo": "L015.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Teorema de Euler",
+          "archivo": "L016.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Implementación de cifrado RSA simple",
+          "archivo": "L017.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-DIS-003/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-DIS-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 17,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

@@ -1,0 +1,230 @@
+{
+  "id": "BUS-ADM-001",
+  "slug": "bus-adm-001",
+  "titulo": "Administración de empresas",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Funciones de la administración (planear, organizar, dirigir, controlar), estructuras organizacionales, liderazgo, toma de decisiones, gestión de recursos, cultura organizacional.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de administración de empresas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de administración de empresas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-ADM.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Funciones de la administración",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planear: definición y tipos de planes",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Organizar: estructura y departamento",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Dirigir: liderazgo y motivación",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Controlar: seguimiento y corrección",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estructuras organizacionales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de estructuras organizacionales",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Centralización y descentralización",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Departamentalización",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L009.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Liderazgo",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Estilos de liderazgo",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Liderazgo situacional",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Liderazgo transformacional",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L013.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Toma de decisiones",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Proceso de toma de decisiones",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Técnicas de decisión",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Decisiones bajo incertidumbre",
+          "archivo": "L016.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 4",
+          "archivo": "L017.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Gestión de recursos",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Gestión de recursos humanos",
+          "archivo": "L018.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Gestión de recursos financieros",
+          "archivo": "L019.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de recursos materiales",
+          "archivo": "L020.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Evaluación módulo 5",
+          "archivo": "L021.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Cultura organizacional",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Qué es la cultura organizacional",
+          "archivo": "L022.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Elementos de la cultura",
+          "archivo": "L023.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Cambio cultural",
+          "archivo": "L024.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Plan administrativo para una pequeña empresa",
+          "archivo": "L025.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-ADM-001/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-ADM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 25,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}

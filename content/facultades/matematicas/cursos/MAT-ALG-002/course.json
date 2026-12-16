@@ -1,0 +1,200 @@
+{
+  "id": "MAT-ALG-002",
+  "slug": "mat-alg-002",
+  "titulo": "Ecuaciones y desigualdades",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Ecuaciones lineales de una y dos variables, desigualdades lineales, sistemas de ecuaciones lineales, aplicación a problemas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de ecuaciones y desigualdades"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de ecuaciones y desigualdades en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-ALG.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Ecuaciones lineales una variable",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Planteo de ecuaciones lineales",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Resolución por despeje",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Ecuaciones con fracciones",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Ecuaciones con paréntesis",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Problemas con ecuaciones lineales",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Desigualdades lineales",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Desigualdades de primer grado",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Representación en recta numérica",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Desigualdades compuestas",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Problemas con desigualdades",
+          "archivo": "L009.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Ecuaciones con dos variables",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Ecuaciones de dos variables",
+          "archivo": "L010.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Graficar rectas en el plano",
+          "archivo": "L011.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Pendiente e intersecciones",
+          "archivo": "L012.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Ecuación general de la recta",
+          "archivo": "L013.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Sistemas de ecuaciones",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sistemas de dos ecuaciones lineales",
+          "archivo": "L014.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Método de sustitución",
+          "archivo": "L015.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Método de igualación",
+          "archivo": "L016.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Método de reducción",
+          "archivo": "L017.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Problemas con sistemas",
+          "archivo": "L018.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Aplicaciones a problemas",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Modelado con ecuaciones",
+          "archivo": "L019.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Modelado con sistemas de ecuaciones",
+          "archivo": "L020.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Proyecto: Comparación de planes telefónicos",
+          "archivo": "L021.html",
+          "orden": 3
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-ALG-002/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-ALG-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 21,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "BUS-FIN-001",
+  "slug": "bus-fin-001",
+  "titulo": "Finanzas personales",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Presupuesto personal, ahorro, inversión básica, crédito, deudas, seguros y planificación financiera a largo plazo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de finanzas personales"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de finanzas personales en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-FIN.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-FIN-001/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-FIN-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 18,
+  "proyectos": 1,
+  "color": "#1d4ed8"
+}

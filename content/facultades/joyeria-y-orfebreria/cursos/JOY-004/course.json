@@ -1,0 +1,143 @@
+{
+  "id": "JOY-004",
+  "slug": "joy-004",
+  "titulo": "Gemas y Piedras Preciosas",
+  "facultad": "JOY",
+  "departamento": "JOY-GEN",
+  "descripcion": "Conocimiento de gemas: diamantes, zafiros, rubíes, esmeraldas, perlas, evaluación de calidad (4C), identificación de piedras, tratamientos y selección de gemas para joyería. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de gemas y piedras preciosas"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de gemas y piedras preciosas en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_JOY-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gemas preciosas",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Diamantes: los 4C (corte, color, claridad, quilate)",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Zafiros, rubíes y esmeraldas",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Piedras semipreciosas",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Perlas y materiales orgánicos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Piedras sintéticas y tratadas",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Evaluación e identificación",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Identificación visual de gemas",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Uso de lupa y herramientas gemológicas",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Certificados de gemología",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tratamientos y mejoras de gemas",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Ética y comercio de gemas (conflicto, sostenible)",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Selección y montaje",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Selección de gemas para joyería",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Corte de gemas y brillantes",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Combinación de piedras en piezas",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: pieza con gema seleccionada",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/joyeria-y-orfebreria/cursos/JOY-004/config.js",
+  "rutaIndex": "content/facultades/joyeria-y-orfebreria/cursos/JOY-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#ffeaa7"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "MAT-LIN-003",
+  "slug": "mat-lin-003",
+  "titulo": "Álgebra lineal",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Vectores, matrices, sistemas lineales, determinantes, espacios vectoriales, transformaciones lineales, autovalores.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L3",
+  "nivelesProfundidad": [
+    "L1",
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de álgebra lineal"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de álgebra lineal en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-LIN.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Vectores y operaciones",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Vectores en R^n",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Operaciones con vectores",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Producto punto",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Vectores unitarios",
+          "archivo": "L004.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Matrices",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Matrices y operaciones",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Multiplicación de matrices",
+          "archivo": "L006.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Matriz inversa",
+          "archivo": "L007.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Matriz transpuesta",
+          "archivo": "L008.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Sistemas lineales",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sistemas de ecuaciones lineales",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Eliminación de Gauss",
+          "archivo": "L010.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Matriz escalonada",
+          "archivo": "L011.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Sistemas homogéneos",
+          "archivo": "L012.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Determinantes",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Determinante de 2x2 y 3x3",
+          "archivo": "L013.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Propiedades de determinantes",
+          "archivo": "L014.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Regla de Cramer",
+          "archivo": "L015.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Espacios vectoriales",
+      "orden": 5,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Espacios vectoriales",
+          "archivo": "L016.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Subespacios",
+          "archivo": "L017.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Lineal independencia",
+          "archivo": "L018.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Base y dimensión",
+          "archivo": "L019.html",
+          "orden": 4
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Transformaciones lineales",
+      "orden": 6,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Transformaciones lineales",
+          "archivo": "L020.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Núcleo e imagen",
+          "archivo": "L021.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Matriz de una transformación",
+          "archivo": "L022.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "titulo": "Autovalores",
+      "orden": 7,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Autovalores y autovectores",
+          "archivo": "L023.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Diagonalización",
+          "archivo": "L024.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Aplicaciones en ML",
+          "archivo": "L025.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto: Reducción de dimensionalidad con PCA",
+          "archivo": "L026.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-LIN-003/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-LIN-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 7,
+  "leccionesTotales": 26,
+  "proyectos": 0,
+  "color": "#2dd4bf"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "PEL-004",
+  "slug": "pel-004",
+  "titulo": "Peinados y Recogidos para Eventos",
+  "facultad": "PEL",
+  "departamento": "PEL-GEN",
+  "descripcion": "Peinados para ocasiones especiales: bodas, fiestas, eventos formales, recogidos elaborados, trenzas decorativas, accesorios para el cabello y peinado de novia. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de peinados y recogidos para eventos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de peinados y recogidos para eventos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PEL-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Peinados para eventos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Recogidos elegantes y formales",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Trenzas decorativas y trenzas de raíz",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Moños y chignons",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Peinados sueltos con ondas y rizos",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Peinados con accesorios (tiaras, horquillas, flores)",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Peinado de novia y novio",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Peinados de novia: estilos clásicos y modernos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Peinados de madrina y damas de honor",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Peinado de novio y groomsmen",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Prueba de peinado y coordinación con el vestido",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Peinado para el día del evento",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Estilismo para eventos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Coordinación peinado-maquillaje-vestido",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Durabilidad y fijación de peinados",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Gestión de clientes para eventos",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: peinado de evento completo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/peluqueria-y-estetica/cursos/PEL-004/config.js",
+  "rutaIndex": "content/facultades/peluqueria-y-estetica/cursos/PEL-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#a29bfe"
+}

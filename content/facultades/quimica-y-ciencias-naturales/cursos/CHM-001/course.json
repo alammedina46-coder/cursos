@@ -1,0 +1,38 @@
+{
+  "id": "CHM-001",
+  "slug": "chm-001",
+  "titulo": "Química general",
+  "facultad": "CHM",
+  "departamento": "CHM-GEN",
+  "descripcion": "Estructura atómica, tabla periódica, enlaces químicos, reacciones químicas, estequiometría, soluciones y ácidos y bases.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de química general"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de química general en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_CHM-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-001/config.js",
+  "rutaIndex": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 35,
+  "proyectos": 1,
+  "color": "#0d9488"
+}

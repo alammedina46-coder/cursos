@@ -1,0 +1,144 @@
+{
+  "id": "MEC-007",
+  "slug": "mec-007",
+  "titulo": "Mantenimiento de Vehículos Híbridos y Eléctricos",
+  "facultad": "MEC",
+  "departamento": "MEC-GEN",
+  "descripcion": "Vehículos híbridos y eléctricos: sistemas de alta tensión, baterías de litio, motores eléctricos, sistemas de frenado regenerativo, carga y seguridad en vehículos electrificados. Nivel L3-L4.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3-L4",
+  "nivelesProfundidad": [
+    "L3",
+    "L4"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de mantenimiento de vehículos híbridos y eléctricos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de mantenimiento de vehículos híbridos y eléctricos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MEC-007.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Vehículos híbridos y eléctricos",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tipos de vehículos electrificados (HEV, PHEV, BEV)",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Sistemas de alta tensión y seguridad",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Baterías de ion de litio y gestión",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Motores eléctricos y controladores",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Sistemas de carga y estaciones de carga",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Mantenimiento y seguridad",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Mantenimiento de vehículos híbridos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Mantenimiento de vehículos eléctricos",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Frenado regenerativo",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Procedimientos de seguridad en alta tensión",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Diagnóstico de sistemas electrificados",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Futuro de la movilidad",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Tendencias en movilidad eléctrica",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Infraestructura de carga",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Reciclaje de baterías y sostenibilidad",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: servicio de vehículo híbrido/eléctrico",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/mecanica-automotriz/cursos/MEC-007/config.js",
+  "rutaIndex": "content/facultades/mecanica-automotriz/cursos/MEC-007/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#0984e3"
+}

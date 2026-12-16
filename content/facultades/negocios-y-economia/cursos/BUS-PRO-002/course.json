@@ -1,0 +1,126 @@
+{
+  "id": "BUS-PRO-002",
+  "slug": "bus-pro-002",
+  "titulo": "Modelos de negocio",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Canvas de modelo de negocio, propuestas de valor, segmentos de clientes, canales, flujos de ingresos, estructura de costos, recursos clave, actividades clave, socios clave.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": [
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de modelos de negocio"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de modelos de negocio en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-PRO.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Canvas de modelo de negocio",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción al Canvas",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Propuesta de valor y segmentos",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Propuesta de valor",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Segmentos de clientes",
+          "archivo": "L004.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L005.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Canales, ingresos y costos",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Canales y flujos de ingresos",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Estructura de costos",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L008.html",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Recursos, actividades y socios",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Recursos, actividades y socios clave",
+          "archivo": "L009.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Proyecto: Canvas de modelo de negocio para una idea propia",
+          "archivo": "L010.html",
+          "orden": 2
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-PRO-002/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-PRO-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 10,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}

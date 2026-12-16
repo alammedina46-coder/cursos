@@ -1,0 +1,38 @@
+{
+  "id": "HLT-001",
+  "slug": "hlt-001",
+  "titulo": "Anatomía humana",
+  "facultad": "HLT",
+  "departamento": "HLT-GEN",
+  "descripcion": "Sistemas óseo, muscular, circulatorio, respiratorio, digestivo, nervioso, endocrino, excretor y reproductivo del cuerpo humano.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de anatomía humana"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de anatomía humana en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_HLT-001.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/salud-y-rendimiento/cursos/HLT-001/config.js",
+  "rutaIndex": "content/facultades/salud-y-rendimiento/cursos/HLT-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 26,
+  "proyectos": 1,
+  "color": "#dc2626"
+}

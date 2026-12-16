@@ -1,0 +1,143 @@
+{
+  "id": "PEL-006",
+  "slug": "pel-006",
+  "titulo": "Maquillaje Básico y Avanzado",
+  "facultad": "PEL",
+  "departamento": "PEL-GEN",
+  "descripcion": "Técnicas de maquillaje: base, corrector, contorneado, iluminado, maquillaje de ojos, labios, cejas, maquillaje para diferentes ocasiones y uso de productos profesionales. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": [
+    "L3"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de maquillaje básico y avanzado"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de maquillaje básico y avanzado en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_PEL-006.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Maquillaje básico",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Preparación de la piel para el maquillaje",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Base y corrector: aplicación y tonos",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Polvos, bronceador y colorete",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Contorneado e iluminado",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Ceja: depilación, diseño y relleno",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Maquillaje de ojos y labios",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Sombras de ojos y técnicas de aplicación",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Delineador y máscara de pestañas",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Pestañas postizas",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Labios: contorno, color y acabados",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Maquillaje para diferentes formas de rostro",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Maquillaje para ocasiones",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Maquillaje de día y de noche",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Maquillaje para eventos y bodas",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Maquillaje para fotos y video",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Proyecto final: look de maquillaje completo",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/peluqueria-y-estetica/cursos/PEL-006/config.js",
+  "rutaIndex": "content/facultades/peluqueria-y-estetica/cursos/PEL-006/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#a29bfe"
+}

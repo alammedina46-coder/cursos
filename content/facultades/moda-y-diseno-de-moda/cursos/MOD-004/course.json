@@ -1,0 +1,143 @@
+{
+  "id": "MOD-004",
+  "slug": "mod-004",
+  "titulo": "Textiles y Materiales",
+  "facultad": "MOD",
+  "departamento": "MOD-GEN",
+  "descripcion": "Conocimiento de fibras naturales y sintéticas, tejidos, estampados, tinturería, sostenibilidad de materiales, selección de telas para diferentes prendas y cuidado de tejidos. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": [
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de textiles y materiales"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de textiles y materiales en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MOD-004.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fibras y materiales",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Fibras naturales (algodón, lana, seda, lino)",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Fibras sintéticas (poliéster, nailon, acrílico)",
+          "archivo": "L002.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Fibras artificiales (rayón, viscosa, lyocell)",
+          "archivo": "L003.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Tejidos de punto y de urdimbre",
+          "archivo": "L004.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "No tejidos y materiales técnicos",
+          "archivo": "L005.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estampados y tinturería",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Técnicas de estampado",
+          "archivo": "L006.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Tintorería y teñido de telas",
+          "archivo": "L007.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Dibujo de estampados y repetidos",
+          "archivo": "L008.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Digital print y estampado textil",
+          "archivo": "L009.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Cuidado y mantenimiento de telas",
+          "archivo": "L010.html",
+          "orden": 5
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Selección y sostenibilidad",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Selección de telas por tipo de prenda",
+          "archivo": "L011.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Materiales sostenibles y ecológicos",
+          "archivo": "L012.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Certificaciones textiles",
+          "archivo": "L013.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Economía circular en textiles",
+          "archivo": "L014.html",
+          "orden": 4
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-004/config.js",
+  "rutaIndex": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-004/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 14,
+  "proyectos": 0,
+  "color": "#6c5ce7"
+}

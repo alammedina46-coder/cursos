@@ -1,0 +1,38 @@
+{
+  "id": "BUS-ACC-001",
+  "slug": "bus-acc-001",
+  "titulo": "Contabilidad desde cero",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Partida doble, libros contables, estados financieros, balance general, estado de resultados y flujo de efectivo.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de contabilidad desde cero"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de contabilidad desde cero en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-ACC.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-ACC-001/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-ACC-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 1,
+  "leccionesTotales": 21,
+  "proyectos": 1,
+  "color": "#1d4ed8"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "MAT-DIS-002",
+  "slug": "mat-dis-002",
+  "titulo": "Lógica matemática",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Lógica proposicional, conectivos lógicos, tablas de verdad, equivalencias lógicas, cuantificadores, lógica de predicados, demostraciones formales.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de lógica matemática"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de lógica matemática en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-DIS.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-DIS-002/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-DIS-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 3,
+  "leccionesTotales": 17,
+  "proyectos": 1,
+  "color": "#2dd4bf"
+}

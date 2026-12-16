@@ -1,0 +1,38 @@
+{
+  "id": "MAT-GEO-001",
+  "slug": "mat-geo-001",
+  "titulo": "Geometría plana y espacial",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Puntos, rectas, ángulos, triángulos, cuadriláteros, círculos, perímetro, área, volumen de sólidos simples.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de geometría plana y espacial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de geometría plana y espacial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-GEO.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-GEO-001/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-GEO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 20,
+  "proyectos": 1,
+  "color": "#2dd4bf"
+}

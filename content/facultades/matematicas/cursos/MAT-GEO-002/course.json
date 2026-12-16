@@ -1,0 +1,38 @@
+{
+  "id": "MAT-GEO-002",
+  "slug": "mat-geo-002",
+  "titulo": "Trigonometría",
+  "facultad": "MAT",
+  "departamento": "MAT-GEN",
+  "descripcion": "Razones trigonométricas en triángulos rectángulos, círculo unitario, identidades básicas, resolución de triángulos.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de trigonometría"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de trigonometría en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_MAT-GEO.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/matematicas/cursos/MAT-GEO-002/config.js",
+  "rutaIndex": "content/facultades/matematicas/cursos/MAT-GEO-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 15,
+  "proyectos": 1,
+  "color": "#2dd4bf"
+}

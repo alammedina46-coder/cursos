@@ -1,0 +1,38 @@
+{
+  "id": "IAI-FOU-002",
+  "slug": "iai-fou-002",
+  "titulo": "Historia y evolución de la IA",
+  "facultad": "IAI",
+  "departamento": "IAI-GEN",
+  "descripcion": "Orígenes de la IA, hitos históricos, invierno de la IA, aprendizaje profundo, IA generativa y futuro de la inteligencia artificial.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de historia y evolución de la ia"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de historia y evolución de la ia en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IAI-FOU.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-002/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 23,
+  "proyectos": 1,
+  "color": "#a855f7"
+}

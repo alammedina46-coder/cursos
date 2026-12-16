@@ -1,0 +1,38 @@
+{
+  "id": "IAI-FOU-001",
+  "slug": "iai-fou-001",
+  "titulo": "Introducción a la inteligencia artificial",
+  "facultad": "IAI",
+  "departamento": "IAI-GEN",
+  "descripcion": "Historia de la IA, tipos de IA, aprendizaje automático, redes neuronales, ética de la IA y aplicaciones prácticas.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L0-L1",
+  "nivelesProfundidad": [
+    "L0",
+    "L1"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de introducción a la inteligencia artificial"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de introducción a la inteligencia artificial en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_IAI-FOU.md",
+  "modulos": [],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-001/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 5,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#a855f7"
+}

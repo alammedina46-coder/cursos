@@ -1,0 +1,133 @@
+{
+  "id": "BUS-OPS-002",
+  "slug": "bus-ops-002",
+  "titulo": "Recursos humanos",
+  "facultad": "BUS",
+  "departamento": "BUS-GEN",
+  "descripcion": "Gestión de recursos humanos, reclutamiento y selección, capacitación y desarrollo, evaluación de desempeño, compensación y beneficios, relaciones laborales, cultura organizacional.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1-L2",
+  "nivelesProfundidad": [
+    "L1",
+    "L2"
+  ],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender los fundamentos de recursos humanos"
+  ],
+  "competencias": [
+    "Aplicar conocimientos de recursos humanos en la práctica"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "docs/COURSE_BUS-OPS.md",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Gestión de RRHH",
+      "orden": 1,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Introducción a RRHH",
+          "archivo": "L001.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 1",
+          "archivo": "L002.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Reclutamiento y selección",
+      "orden": 2,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Reclutamiento y selección",
+          "archivo": "L003.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 2",
+          "archivo": "L004.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Capacitación y desarrollo",
+      "orden": 3,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Capacitación y desarrollo",
+          "archivo": "L005.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Evaluación módulo 3",
+          "archivo": "L006.html",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Desempeño, compensación y relaciones",
+      "orden": 4,
+      "lecciones": [
+        {
+          "id": "L001",
+          "titulo": "Evaluación de desempeño",
+          "archivo": "L007.html",
+          "orden": 1
+        },
+        {
+          "id": "L002",
+          "titulo": "Compensación y beneficios",
+          "archivo": "L008.html",
+          "orden": 2
+        },
+        {
+          "id": "L003",
+          "titulo": "Relaciones laborales",
+          "archivo": "L009.html",
+          "orden": 3
+        },
+        {
+          "id": "L004",
+          "titulo": "Cultura organizacional",
+          "archivo": "L010.html",
+          "orden": 4
+        },
+        {
+          "id": "L005",
+          "titulo": "Proyecto: Plan de recursos humanos para una empresa",
+          "archivo": "L011.html",
+          "orden": 5
+        }
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/negocios-y-economia/cursos/BUS-OPS-002/config.js",
+  "rutaIndex": "content/facultades/negocios-y-economia/cursos/BUS-OPS-002/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 4,
+  "leccionesTotales": 11,
+  "proyectos": 0,
+  "color": "#1d4ed8"
+}
