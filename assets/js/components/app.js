@@ -245,6 +245,16 @@
         var lesson = lessons[self2.state.lessonIndex];
         window.OK.EvaluationUI.open(self2.state.current, lesson.leccion, "formative");
       };
+      document.getElementById("projectBtn").onclick = function () {
+        if (!self2.state.current || !self2.state.current.config) return;
+        var lessons = window.OK.CourseData.flatLessons(self2.state.current.config);
+        var lesson = lessons[self2.state.lessonIndex];
+        window.OK.ProjectUI.open(self2.state.current, lesson.leccion, "Proyecto integrador del curso");
+      };
+      document.getElementById("reviewBtn").onclick = function () {
+        if (!self2.state.current) return;
+        window.OK.ReviewUI.open(self2.state.current);
+      };
 
       // Toggle de tema.
       var themeBtn = document.getElementById("themeToggleBtn");
