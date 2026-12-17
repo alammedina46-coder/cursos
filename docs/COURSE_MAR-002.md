@@ -1,88 +1,70 @@
-# Biología Marina y Ecología de Ecosistemas
+# COURSE_MAR-002
 
-**ID:** MAR-002
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Biología Marina y Ecología de Ecosistemas
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-002/index.html
-**Ficha académica:** docs/COURSE_MAR-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Biología Marina y Ecología de Ecosistemas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estudio de los organismos marinos, sus interacciones y la ecología de ecosistemas oceánicos y costeros.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-002 |
+| **slug** | biologia-marina-y-ecologia-de-ecosistemas |
+| **title** | Biología Marina y Ecología de Ecosistemas |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Estudio de los organismos marinos, sus interacciones y la ecología de ecosistemas oceánicos y costeros. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de biología marina y ecología de ecosistemas.
+- Aplicar los conceptos de biología marina y ecología de ecosistemas en casos prácticos.
+- Evaluar los resultados de aprendizaje de biología marina y ecología de ecosistemas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de biología marina y ecología de ecosistemas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en biología marina y ecología de ecosistemas.
+- Identificar elementos clave de biología marina y ecología de ecosistemas.
+- Describir procesos relacionados con biología marina y ecología de ecosistemas.
+- Aplicar biología marina y ecología de ecosistemas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Organismos Marinos
-- Fitoplancton y zooplancton (`L001.html`)
-- Invertebrados marinos (`L002.html`)
-- Peces marinos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Ecología de Ecosistemas
-- Cadenas y redes tróficas marinas (`L005.html`)
-- Productividad primaria marina (`L006.html`)
-- Interacciones entre especies (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Ecosistemas Costeros y Oceánicos
-- Ecosistemas de aguas someras (`L009.html`)
-- Ecosistemas de aguas profundas (`L010.html`)
-- Ecosistemas pelágicos y bentónicos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Conservación Marina
-- Amenazas a la biodiversidad marina (`L013.html`)
-- Áreas marinas protegidas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

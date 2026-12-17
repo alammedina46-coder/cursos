@@ -1,86 +1,70 @@
-# Análisis de Inversiones
+# COURSE_FIN-004
 
-**ID:** FIN-004
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Análisis de Inversiones
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-004/index.html
-**Ficha académica:** docs/COURSE_FIN-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Análisis de Inversiones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis fundamental y técnico, valoración de activos, carteras de inversión, gestión de portafolios, rendimiento y riesgo. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-004 |
+| **slug** | analisis-de-inversiones |
+| **title** | Análisis de Inversiones |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Análisis de inversiones, análisis fundamental, análisis técnico, gestión de carteras, diversificación, relación riesgo-retorno y evaluación de activos. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de análisis de inversiones.
+- Aplicar los conceptos de análisis de inversiones en casos prácticos.
+- Evaluar los resultados de aprendizaje de análisis de inversiones.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de análisis de inversiones en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en análisis de inversiones.
+- Identificar elementos clave de análisis de inversiones.
+- Describir procesos relacionados con análisis de inversiones.
+- Aplicar análisis de inversiones en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Análisis fundamental
-- Análisis de empresas (`L001.html`)
-- Valoración por flujos de caja (`L002.html`)
-- Múltiplos de valoración (`L003.html`)
-- Análisis de sectores (`L004.html`)
-- Análisis macroeconómico (`L005.html`)
-
-### Módulo 2: Análisis técnico
-- Gráficos y patrones (`L006.html`)
-- Indicadores técnicos (`L007.html`)
-- Análisis de tendencias (`L008.html`)
-- Volumen y liquidez (`L009.html`)
-- Señales de compra y venta (`L010.html`)
-
-### Módulo 3: Gestión de portafolios
-- Diversificación (`L011.html`)
-- Asignación de activos (`L012.html`)
-- Riesgo y rendimiento (`L013.html`)
-- Rebalanceo de cartera (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

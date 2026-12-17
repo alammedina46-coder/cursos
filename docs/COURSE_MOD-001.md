@@ -1,86 +1,70 @@
-# Fundamentos de Diseño de Moda
+# COURSE_MOD-001
 
-**ID:** MOD-001
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Diseño de Moda
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-001/index.html
-**Ficha académica:** docs/COURSE_MOD-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Moda y Diseño de Moda**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción al diseño de moda: historia de la moda, dibujo de figuras de moda, selección de telas, confección básica, patronaje y fundamentos de creación de colecciones. Curso de nivel L0 para personas sin experiencia en moda.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de fundamentos de diseño de moda.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de fundamentos de diseño de moda en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-001 |
+| **slug** | fundamentos-de-moda-y-diseno-de-moda |
+| **title** | Fundamentos de Moda y Diseño de Moda |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Fundamentos de moda y diseño: historia de la moda, dibujo e ilustración de moda, conocimiento de telas, patronaje, confección, y desarrollo de colecciones. Curso de nivel L0. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en fundamentos de diseño de moda.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Introducción a la moda
-- Historia de la moda y el vestido (`L001.html`)
-- Ciclos y tendencias de moda (`L002.html`)
-- Figuras de moda y croquis (`L003.html`)
-- Tipos de telas y materiales (`L004.html`)
-- Herramientas de diseño y confección (`L005.html`)
-
-### Módulo 2: Dibujo y representación de moda
-- Dibujo de figuras de moda (`L006.html`)
-- Técnicas de ilustración de moda (`L007.html`)
-- Representación de telas y texturas (`L008.html`)
-- Planos técnicos y fichas de producto (`L009.html`)
-- Colección cápsula y moodboard (`L010.html`)
-
-### Módulo 3: Confección básica
-- Máquina de coser y puntadas básicas (`L011.html`)
-- Confección de prendas simples (`L012.html`)
-- Acabados y dobladillos (`L013.html`)
-- Proyecto final: prenda básica (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-001.
+- Comprender los fundamentos de fundamentos de moda y diseño de moda.
+- Aplicar los conceptos de fundamentos de moda y diseño de moda en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de moda y diseño de moda.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de fundamentos de moda y diseño de moda.
+- Describir procesos relacionados con fundamentos de moda y diseño de moda.
+- Aplicar fundamentos de moda y diseño de moda en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Gastronomía y Turismo Culinario
+# COURSE_TUR-006
 
-**ID:** TUR-006
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Gastronomía y Turismo Culinario
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-006/index.html
-**Ficha académica:** docs/COURSE_TUR-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Eventos y Convenciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gastronomía local e internacional, rutas gastronómicas, turismo de alimentos, mercados, festivales culinarios, maridaje y experiencia gastronómica. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gastronomía y turismo culinario.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gastronomía y turismo culinario en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-006 |
+| **slug** | eventos-y-convenciones |
+| **title** | Eventos y Convenciones |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Organización de eventos, congresos, ferias, industria MICE, planificación de eventos y gestión de exposiciones. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en gastronomía y turismo culinario.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Gastronomía y cultura alimentaria
-- Gastronomía como producto turístico (`L001.html`)
-- Cocina local y regional (`L002.html`)
-- Cocina internacional (`L003.html`)
-- Ingredientes y productos locales (`L004.html`)
-- Técnicas culinarias tradicionales (`L005.html`)
-
-### Módulo 2: Turismo culinario
-- Rutas gastronómicas (`L006.html`)
-- Mercados y puestos de comida (`L007.html`)
-- Festivales culinarios (`L008.html`)
-- undefined (`L009.html`)
-- Clases de cocina para turistas (`L010.html`)
-
-### Módulo 3: Experiencia gastronómica
-- Maridaje y sensorialidad (`L011.html`)
-- Restaurantes como atractivo (`L012.html`)
-- Street food y gastronomía callejera (`L013.html`)
-- Futuro del turismo culinario (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-006.
+- Comprender los fundamentos de eventos y convenciones.
+- Aplicar los conceptos de eventos y convenciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de eventos y convenciones.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de eventos y convenciones.
+- Describir procesos relacionados con eventos y convenciones.
+- Aplicar eventos y convenciones en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

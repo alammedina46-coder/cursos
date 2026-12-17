@@ -1,86 +1,70 @@
-# Comunicación Efectiva
+# COURSE_COM-001
 
-**ID:** COM-001
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Comunicación Efectiva
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-001/index.html
-**Ficha académica:** docs/COURSE_COM-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Comunicación Efectiva**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la comunicación: cómo expresar tus ideas con claridad, escuchar activamente, dar y recibir retroalimentación y comunicarte mejor en el trabajo y los negocios. Curso de nivel L0 para personas sin experiencia en comunicación.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-001 |
+| **slug** | comunicacion-efectiva |
+| **title** | Comunicación Efectiva |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Curso introductorio de comunicación para negocios. Cubre fundamentos de comunicación, expresión oral y escrita, escucha activa y cómo comunicar mejor en el trabajo. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de comunicación efectiva.
+- Aplicar los conceptos de comunicación efectiva en casos prácticos.
+- Evaluar los resultados de aprendizaje de comunicación efectiva.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de comunicación efectiva en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en comunicación efectiva.
+- Identificar elementos clave de comunicación efectiva.
+- Describir procesos relacionados con comunicación efectiva.
+- Aplicar comunicación efectiva en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de comunicación
-- Qué es la comunicación efectiva (`L001.html`)
-- Elementos de la comunicación (`L002.html`)
-- Barreras de la comunicación (`L003.html`)
-- Comunicación verbal y no verbal (`L004.html`)
-- El contexto en la comunicación (`L005.html`)
-
-### Módulo 2: Expresar con claridad
-- Organizar tus ideas antes de hablar (`L006.html`)
-- Usar un lenguaje claro y sencillo (`L007.html`)
-- Estructurar un mensaje (inicio, nudo, desenlace) (`L008.html`)
-- Evitar ambigüedades y malentendidos (`L009.html`)
-- Practicar la expresión oral (`L010.html`)
-
-### Módulo 3: Escuchar activamente
-- Qué es la escucha activa (`L011.html`)
-- Técnicas de escucha activa (`L012.html`)
-- Hacer preguntas para comprender (`L013.html`)
-- Dar retroalimentación constructiva (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

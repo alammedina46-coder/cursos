@@ -1,86 +1,70 @@
-# Financiamiento para Startups
+# COURSE_EMP-006
 
-**ID:** EMP-006
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Financiamiento para Startups
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-006/index.html
-**Ficha académica:** docs/COURSE_EMP-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Financiamiento para Startups**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fuentes de financiamiento para emprendimientos: bootstrap, amigos y familia, inversionistas ángeles, capital de riesgo, crowdfunding y fondos gubernamentales. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-006 |
+| **slug** | financiamiento-para-startups |
+| **title** | Financiamiento para Startups |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Tipos de financiamiento para startups, cómo presentar a inversionistas y conseguir capital semilla. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de financiamiento para startups.
+- Aplicar los conceptos de financiamiento para startups en casos prácticos.
+- Evaluar los resultados de aprendizaje de financiamiento para startups.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de financiamiento para startups en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en financiamiento para startups.
+- Identificar elementos clave de financiamiento para startups.
+- Describir procesos relacionados con financiamiento para startups.
+- Aplicar financiamiento para startups en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tipos de financiamiento
-- Bootstrap y autofinanciamiento (`L001.html`)
-- Amigos, familiares y tontos (FFF) (`L002.html`)
-- Inversionistas ángeles (`L003.html`)
-- Capital de riesgo (VC) (`L004.html`)
-- Crowdfunding y mecenas (`L005.html`)
-
-### Módulo 2: Preparar la ronda
-- Cuándo buscar financiamiento externo (`L006.html`)
-- Cuánto dinero necesitas realmente (`L007.html`)
-- Valuación de tu startup (`L008.html`)
-- Preparar tu material de inversión (`L009.html`)
-- Buscar y contactar inversionistas (`L010.html`)
-
-### Módulo 3: Términos y acuerdos
-- Term sheet y acuerdos de inversión (`L011.html`)
-- Dilución y participación accionaria (`L012.html`)
-- Cláusulas clave de inversión (`L013.html`)
-- Gestionar la relación con inversionistas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

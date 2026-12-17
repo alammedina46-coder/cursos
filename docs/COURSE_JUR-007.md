@@ -1,88 +1,70 @@
-# Resolución de Disputas Online (ODR)
+# COURSE_JUR-007
 
-**ID:** JUR-007
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Resolución de Disputas Online (ODR)
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-007/index.html
-**Ficha académica:** docs/COURSE_JUR-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Resolución de Disputas Online (ODR)**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Mecanismos de resolución de disputas en línea: mediación virtual, arbitraje electrónico, plataformas ODR, negociación asistida por tecnología y justicia digital.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-007 |
+| **slug** | resolucion-de-disputas-online-odr |
+| **title** | Resolución de Disputas Online (ODR) |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Mecanismos de resolución de disputas en línea: mediación virtual, arbitraje electrónico, plataformas ODR, negociación asistida por tecnología y justicia digital. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de resolución de disputas online (odr).
+- Aplicar los conceptos de resolución de disputas online (odr) en casos prácticos.
+- Evaluar los resultados de aprendizaje de resolución de disputas online (odr).
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de resolución de disputas online (odr) en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en resolución de disputas online (odr).
+- Identificar elementos clave de resolución de disputas online (odr).
+- Describir procesos relacionados con resolución de disputas online (odr).
+- Aplicar resolución de disputas online (odr) en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: ODR Fundamentos
-- ¿Qué es la ODR? (`L001.html`)
-- Mediación virtual (`L002.html`)
-- Arbitraje electrónico (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Plataformas ODR
-- Plataformas de resolución online (`L005.html`)
-- Negociación asistida por IA (`L006.html`)
-- Firma de acuerdos digitales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Justicia Digital
-- Tribunales en línea (`L009.html`)
-- Justicia predictiva (`L010.html`)
-- Acceso a la justicia digital (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto ODR
-- Diseño de proceso ODR (`L013.html`)
-- Implementación de plataforma (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

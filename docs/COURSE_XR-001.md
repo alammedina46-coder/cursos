@@ -1,88 +1,70 @@
-# Introducción a la Realidad Extendida
+# COURSE_XR-001
 
-**ID:** XR-001
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Realidad Extendida
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-001/index.html
-**Ficha académica:** docs/COURSE_XR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Realidad Extendida**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de realidad virtual, aumentada y mixta: hardware, software, conceptos básicos y desarrollo de experiencias inmersivas. Curso de nivel L0 para personas sin conocimientos previos de XR.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-001 |
+| **slug** | introduccion-a-la-realidad-extendida |
+| **title** | Introducción a la Realidad Extendida |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Fundamentos de realidad virtual, aumentada y mixta: hardware, software, conceptos básicos y desarrollo de experiencias inmersivas. Curso de nivel L0 para personas sin conocimientos previos de XR. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la realidad extendida.
+- Aplicar los conceptos de introducción a la realidad extendida en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la realidad extendida.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la realidad extendida en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la realidad extendida.
+- Identificar elementos clave de introducción a la realidad extendida.
+- Describir procesos relacionados con introducción a la realidad extendida.
+- Aplicar introducción a la realidad extendida en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos XR
-- ¿Qué es la Realidad Extendida? (`L001.html`)
-- Realidad Virtual vs Aumentada vs Mixta (`L002.html`)
-- Historia y evolución de XR (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Hardware XR
-- Gafas y visores de realidad virtual (`L005.html`)
-- Dispositivos de realidad aumentada (`L006.html`)
-- Controladores y sensores (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Software y Motores
-- Motores de desarrollo XR (`L009.html`)
-- Unity y Unreal Engine para XR (`L010.html`)
-- WebXR y desarrollo web inmersivo (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Experiencia Inmersiva Básica
-- Diseño de experiencia de usuario inmersiva (`L013.html`)
-- Tu primera escena XR (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

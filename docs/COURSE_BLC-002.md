@@ -1,88 +1,70 @@
-# Criptografía para Blockchain
+# COURSE_BLC-002
 
-**ID:** BLC-002
-**Facultad:** BLC
-**Departamento:** N/A
-**Descripción del Departamento:** Criptografía para Blockchain
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/blc-002/index.html
-**Ficha académica:** docs/COURSE_BLC-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Criptografía para Blockchain**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Criptografía aplicada a blockchain: funciones hash, firmas digitales, esquemas de prueba de trabajo, criptografía asimétrica y seguridad criptográfica en redes descentralizadas.
+| Campo | Valor |
+|-------|-------|
+| **id** | BLC-002 |
+| **slug** | criptografia-para-blockchain |
+| **title** | Criptografía para Blockchain |
+| **faculty_id** | BLC |
+| **department_id** | BLC-blc |
+| **description** | Criptografía aplicada a blockchain: funciones hash, firmas digitales, esquemas de prueba de trabajo, criptografía asimétrica y seguridad criptográfica en redes descentralizadas. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de criptografía para blockchain.
+- Aplicar los conceptos de criptografía para blockchain en casos prácticos.
+- Evaluar los resultados de aprendizaje de criptografía para blockchain.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de criptografía para blockchain en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en criptografía para blockchain.
+- Identificar elementos clave de criptografía para blockchain.
+- Describir procesos relacionados con criptografía para blockchain.
+- Aplicar criptografía para blockchain en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Funciones Hash y Criptografía
-- Funciones hash criptográficas (`L001.html`)
-- Merkle trees (`L002.html`)
-- Criptografía de clave pública (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Firmas Digitales
-- Esquemas de firma digital (`L005.html`)
-- Verificación de firmas (`L006.html`)
-- Seguridad de claves (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Prueba de Trabajo
-- Proof of Work (`L009.html`)
-- Minería de bloques (`L010.html`)
-- Dificultad y ajuste (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Seguridad Criptográfica
-- Ataques criptográficos (`L013.html`)
-- Mejores prácticas de seguridad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BLC-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

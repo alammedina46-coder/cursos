@@ -1,86 +1,70 @@
-# Salida y Evolución Emprendedora
+# COURSE_EMP-010
 
-**ID:** EMP-010
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Salida y Evolución Emprendedora
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-010/index.html
-**Ficha académica:** docs/COURSE_EMP-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Salida y Evolución Emprendedora**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Opciones de salida para emprendedores: venta de la empresa, fusión, sucesión familiar, cierre ordenado y evolucionar hacia nuevos proyectos. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-010 |
+| **slug** | salida-y-evolucion-emprendedora |
+| **title** | Salida y Evolución Emprendedora |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Opciones de salida para emprendedores, venta de empresa, fusión y evolución del negocio. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de salida y evolución emprendedora.
+- Aplicar los conceptos de salida y evolución emprendedora en casos prácticos.
+- Evaluar los resultados de aprendizaje de salida y evolución emprendedora.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de salida y evolución emprendedora en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en salida y evolución emprendedora.
+- Identificar elementos clave de salida y evolución emprendedora.
+- Describir procesos relacionados con salida y evolución emprendedora.
+- Aplicar salida y evolución emprendedora en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Opciones de salida
-- Qué es una salida (exit) para emprendedores (`L001.html`)
-- Venta de la empresa (M&A) (`L002.html`)
-- Fusiones y adquisiciones (`L003.html`)
-- Oferta pública (IPO) para startups (`L004.html`)
-- Compra de tu participación por socios (`L005.html`)
-
-### Módulo 2: Preparar la salida
-- Valuación para venta de empresa (`L006.html`)
-- Documentación y auditoría previa (`L007.html`)
-- Negociar términos de salida (`L008.html`)
-- Transición ordenada al comprador (`L009.html`)
-- Aspectos fiscales de la salida (`L010.html`)
-
-### Módulo 3: Después de la salida
-- Vida después de vender tu empresa (`L011.html`)
-- Invertir las ganancias de la salida (`L012.html`)
-- Emprender de nuevo (serial founder) (`L013.html`)
-- Mentorizar a nuevos emprendedores (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

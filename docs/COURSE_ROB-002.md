@@ -1,86 +1,70 @@
-# Programación de Robots
+# COURSE_ROB-002
 
-**ID:** ROB-002
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Programación de Robots
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-002/index.html
-**Ficha académica:** docs/COURSE_ROB-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Programación de Robots**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Lenguajes de programación para robótica, sistemas operativos robóticos (ROS), control de comportamientos y simulación de entornos robóticos. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-002 |
+| **slug** | programacion-de-robots |
+| **title** | Programación de Robots |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Lenguajes de programación para robótica, sistemas operativos robóticos (ROS), control de comportamientos y simulación de entornos robóticos. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de programación de robots.
+- Aplicar los conceptos de programación de robots en casos prácticos.
+- Evaluar los resultados de aprendizaje de programación de robots.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de programación de robots en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en programación de robots.
+- Identificar elementos clave de programación de robots.
+- Describir procesos relacionados con programación de robots.
+- Aplicar programación de robots en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Lenguajes de programación robótica
-- Python para robótica (`L001.html`)
-- C++ en sistemas embebidos (`L002.html`)
-- ROS (Robot Operating System) (`L003.html`)
-- Nodos y tópicos en ROS (`L004.html`)
-- Servicios y acciones en ROS (`L005.html`)
-
-### Módulo 2: Control de comportamientos
-- Arquitecturas de control (`L006.html`)
-- Máquinas de estado (`L007.html`)
-- Comportamiento reactivo (`L008.html`)
-- Planificación de tareas (`L009.html`)
-- Ejecución y monitoreo (`L010.html`)
-
-### Módulo 3: Simulación robótica
-- Gazebo y simuladores (`L011.html`)
-- Modelado de entornos (`L012.html`)
-- Robots virtuales (`L013.html`)
-- Pruebas en simulación (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

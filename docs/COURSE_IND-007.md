@@ -1,86 +1,70 @@
-# Logística de Producción y Supply Chain
+# COURSE_IND-007
 
-**ID:** IND-007
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Logística de Producción y Supply Chain
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-007/index.html
-**Ficha académica:** docs/COURSE_IND-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Seguridad e Higiene Industrial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Logística interna de planta, manejo de materiales, almacenes de producción, kanban, logística de abastecimiento, integración con supply chain y distribución. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de logística de producción y supply chain.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de logística de producción y supply chain en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-007 |
+| **slug** | seguridad-e-higiene-industrial |
+| **title** | Seguridad e Higiene Industrial |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Seguridad e higiene industrial, prevención de riesgos laborales, seguridad ocupacional, equipos de protección y normas de seguridad. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en logística de producción y supply chain.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Logística interna
-- Manejo de materiales (`L001.html`)
-- Almacenes de producción (`L002.html`)
-- Logística de línea de ensamblaje (`L003.html`)
-- Suministro en línea (line feeding) (`L004.html`)
-- Kanban en producción (`L005.html`)
-
-### Módulo 2: Abastecimiento y distribución
-- Logística de abastecimiento (`L006.html`)
-- Gestión de proveedores (`L007.html`)
-- Logística de distribución (`L008.html`)
-- Transporte interno y externo (`L009.html`)
-- Integración con supply chain (`L010.html`)
-
-### Módulo 3: Optimización logística
-- Ubicación de instalaciones (`L011.html`)
-- Diseño de redes logísticas (`L012.html`)
-- Indicadores logísticos de producción (`L013.html`)
-- Mejora continua logística (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-007.
+- Comprender los fundamentos de seguridad e higiene industrial.
+- Aplicar los conceptos de seguridad e higiene industrial en casos prácticos.
+- Evaluar los resultados de aprendizaje de seguridad e higiene industrial.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de seguridad e higiene industrial.
+- Describir procesos relacionados con seguridad e higiene industrial.
+- Aplicar seguridad e higiene industrial en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

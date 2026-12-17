@@ -1,86 +1,70 @@
-# Mercados Financieros
+# COURSE_FIN-003
 
-**ID:** FIN-003
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Mercados Financieros
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-003/index.html
-**Ficha académica:** docs/COURSE_FIN-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Mercados Financieros**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Bolsas de valores, bonos, derivados, mercados de divisas, materias primas, intermediarios financieros y regulación de mercados. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-003 |
+| **slug** | mercados-financieros |
+| **title** | Mercados Financieros |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Mercados de capitales, mercado de valores, renta fija, renta variable, derivados financieros, futuros, opciones y swaps. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de mercados financieros.
+- Aplicar los conceptos de mercados financieros en casos prácticos.
+- Evaluar los resultados de aprendizaje de mercados financieros.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de mercados financieros en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en mercados financieros.
+- Identificar elementos clave de mercados financieros.
+- Describir procesos relacionados con mercados financieros.
+- Aplicar mercados financieros en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Bolsas y mercados de valores
-- Mercado de acciones (`L001.html`)
-- Índices bursátiles (`L002.html`)
-- Operación en bolsa (`L003.html`)
-- Brokers y plataformas (`L004.html`)
-- Regulación de mercados (`L005.html`)
-
-### Módulo 2: Renta fija y derivados
-- Bonos y deuda (`L006.html`)
-- Opciones y futuros (`L007.html`)
-- Swaps y productos estructurados (`L008.html`)
-- Mercado de divisas (Forex) (`L009.html`)
-- Materias primas (`L010.html`)
-
-### Módulo 3: Intermediarios y regulación
-- Bancos de inversión (`L011.html`)
-- Casas de bolsa (`L012.html`)
-- Bancos centrales (`L013.html`)
-- Supervisión financiera (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

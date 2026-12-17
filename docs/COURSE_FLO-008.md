@@ -1,86 +1,70 @@
-# Arte Floral y Escultura con Plantas
+# COURSE_FLO-008
 
-**ID:** FLO-008
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Arte Floral y Escultura con Plantas
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-008/index.html
-**Ficha académica:** docs/COURSE_FLO-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Arte Floral y Escultura con Plantas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Arte floral contemporáneo: esculturas con plantas, instalaciones vivas, arte con musgo, paredes verdes y composiciones florales como obra de arte. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-008 |
+| **slug** | arte-floral-y-escultura-con-plantas |
+| **title** | Arte Floral y Escultura con Plantas |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Arte floral, escultura con plantas, instalaciones florales, arte efímero y creatividad con materiales vegetales. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de arte floral y escultura con plantas.
+- Aplicar los conceptos de arte floral y escultura con plantas en casos prácticos.
+- Evaluar los resultados de aprendizaje de arte floral y escultura con plantas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de arte floral y escultura con plantas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en arte floral y escultura con plantas.
+- Identificar elementos clave de arte floral y escultura con plantas.
+- Describir procesos relacionados con arte floral y escultura con plantas.
+- Aplicar arte floral y escultura con plantas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Arte floral contemporáneo
-- Esculturas con plantas y flores (`L001.html`)
-- Instalaciones vivas y arte efímero (`L002.html`)
-- Arte con musgo y líquenes (`L003.html`)
-- Paredes verdes y jardines verticales artísticos (`L004.html`)
-- Composiciones florales como obra de arte (`L005.html`)
-
-### Módulo 2: Técnicas artísticas
-- Técnicas de montaje y estructura (`L006.html`)
-- Uso de materiales no florales en arte floral (`L007.html`)
-- Iluminación en instalaciones florales (`L008.html`)
-- Arte floral para galerías y exposiciones (`L009.html`)
-- Documentación y fotografía de arte floral (`L010.html`)
-
-### Módulo 3: Proyectos artísticos
-- Instalación floral para espacio público (`L011.html`)
-- Escultura viva para jardín (`L012.html`)
-- Proyecto de arte floral temático (`L013.html`)
-- Proyecto final: obra de arte floral completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

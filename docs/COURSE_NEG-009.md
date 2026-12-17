@@ -1,86 +1,70 @@
-# Sostenibilidad Empresarial
+# COURSE_NEG-009
 
-**ID:** NEG-009
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Sostenibilidad Empresarial
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-009/index.html
-**Ficha académica:** docs/COURSE_NEG-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sostenibilidad Empresarial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo hacer tu negocio sostenible ambiental, social y económicamente, prácticas ESG, responsabilidad social y crear valor a largo plazo. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-009 |
+| **slug** | sostenibilidad-empresarial |
+| **title** | Sostenibilidad Empresarial |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Cómo crear negocios sostenibles, responsables social y ambientalmente, y rentables a largo plazo. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sostenibilidad empresarial.
+- Aplicar los conceptos de sostenibilidad empresarial en casos prácticos.
+- Evaluar los resultados de aprendizaje de sostenibilidad empresarial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sostenibilidad empresarial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en sostenibilidad empresarial.
+- Identificar elementos clave de sostenibilidad empresarial.
+- Describir procesos relacionados con sostenibilidad empresarial.
+- Aplicar sostenibilidad empresarial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sostenibilidad en el negocio
-- Qué es la sostenibilidad empresarial (`L001.html`)
-- Principios ESG (ambiental, social, gobernanza) (`L002.html`)
-- Negocio sostenible vs negocio tradicional (`L003.html`)
-- Beneficios de ser una empresa sostenible (`L004.html`)
-- Objetivos de Desarrollo Sostenible (ODS) (`L005.html`)
-
-### Módulo 2: Prácticas sostenibles
-- Reducir huella de carbono (`L006.html`)
-- Gestión de residuos y reciclaje (`L007.html`)
-- Cadena de suministro sostenible (`L008.html`)
-- Productos y servicios sostenibles (`L009.html`)
-- Eficiencia energética en el negocio (`L010.html`)
-
-### Módulo 3: Valor a largo plazo
-- Responsabilidad social corporativa (`L011.html`)
-- Impacto social de tu negocio (`L012.html`)
-- Reportar sostenibilidad (`L013.html`)
-- Construir un legado empresarial sostenible (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

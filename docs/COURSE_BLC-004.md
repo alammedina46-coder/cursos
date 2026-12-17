@@ -1,88 +1,70 @@
-# Bitcoin y Criptomonedas
+# COURSE_BLC-004
 
-**ID:** BLC-004
-**Facultad:** BLC
-**Departamento:** N/A
-**Descripción del Departamento:** Bitcoin y Criptomonedas
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/blc-004/index.html
-**Ficha académica:** docs/COURSE_BLC-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Bitcoin y Criptomonedas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Bitcoin en profundidad: historia, funcionamiento, minería, billeteras, exchanges, trading, regulación y otras criptomonedas principales (Ethereum, Litecoin, etc.).
+| Campo | Valor |
+|-------|-------|
+| **id** | BLC-004 |
+| **slug** | bitcoin-y-criptomonedas |
+| **title** | Bitcoin y Criptomonedas |
+| **faculty_id** | BLC |
+| **department_id** | BLC-blc |
+| **description** | Bitcoin en profundidad: historia, funcionamiento, minería, billeteras, exchanges, trading, regulación y otras criptomonedas principales. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de bitcoin y criptomonedas.
+- Aplicar los conceptos de bitcoin y criptomonedas en casos prácticos.
+- Evaluar los resultados de aprendizaje de bitcoin y criptomonedas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de bitcoin y criptomonedas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en bitcoin y criptomonedas.
+- Identificar elementos clave de bitcoin y criptomonedas.
+- Describir procesos relacionados con bitcoin y criptomonedas.
+- Aplicar bitcoin y criptomonedas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Bitcoin en Profundidad
-- Historia de Bitcoin (`L001.html`)
-- Whitepaper de Bitcoin (`L002.html`)
-- Minería de Bitcoin (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Billeteras y Exchanges
-- Tipos de billeteras (`L005.html`)
-- Exchanges centralizados y descentralizados (`L006.html`)
-- Compra y venta de criptomonedas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Altcoins y Tokens
-- Ethereum y contratos inteligentes (`L009.html`)
-- Litecoin, Ripple y otras altcoins (`L010.html`)
-- Tokens y estándares (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Trading y Regulación
-- Trading de criptomonedas (`L013.html`)
-- Regulación y cumplimiento (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BLC-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

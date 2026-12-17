@@ -1,112 +1,100 @@
-# COURSE_DES_010.md
+# COURSE_DES_010
+
+**Ficha académica y contenido del curso: Figma**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-010
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-FIG
-**descripcionDept:** Figma
-**nivel:** L1
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 2-3 semanas
-**url:** cursos-l1-l4/figma/
-**fichaAcademica:** docs/COURSE_DES_010.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-010 |
+| **slug** | figma |
+| **title** | Figma |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Figma como herramienta de diseño, frames, componentes, variantes, auto-layout, prototipado, colaboración en tiempo real, entrega a desarrollo (handoff). Curso de nivel L1 para dominar Figma. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Figma como herramienta de diseño, frames, componentes, variantes, auto-layout, prototipado, colaboración en tiempo real, entrega a desarrollo (handoff).
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-008 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Usar Figma para diseñar interfaces
-- Crear componentes y variantes
-- Aplicar auto-layout
-- Prototipar
-- Hacer handoff a desarrollo
+---
 
-## Competencias
-- Diseñar interfaces en Figma
-- Crear sistemas de componentes
-- Colaborar en tiempo real
-- Entregar diseños a desarrolladores
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en figma.
+- Comprender los fundamentos de figma.
+- Aplicar los conceptos de figma en casos prácticos.
+- Evaluar los resultados de aprendizaje de figma.
 
-## Duración
-2-3 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Figma básico
-- [Introducción a Figma] (lección 11)
-- [Interfaz de Figma] (lección 12)
-- [Navegación en Figma] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de figma.
+- Describir procesos relacionados con figma.
+- Aplicar figma en situaciones reales.
 
-### Módulo 2: Frames y componentes
-- [Frames y artboards] (lección 21)
-- [Componentes básicos] (lección 22)
-- [Instancias de componentes] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Variantes
-- [Creación de variantes] (lección 31)
-- [Gestión de variantes] (lección 32)
-- [Propiedades de variantes] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Auto-layout
-- [Auto-layout básico] (lección 41)
-- [Anidamiento de auto-layout] (lección 42)
-- [Responsive design con auto-layout] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Prototipado
-- [Prototipos en Figma] (lección 51)
-- [Interacciones de prototipo] (lección 52)
-- [Compartir prototipos] (lección 53)
-- [Evaluación módulo 5] (lección 54)
+---
 
-### Módulo 6: Colaboración y handoff
-- [Colaboración en tiempo real] (lección 61)
-- [Comentarios y revisión] (lección 62)
-- [Handoff a desarrollo] (lección 63)
-- [Proyecto: Prototipo de aplicación en Figma] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Prototipo de aplicación en Figma — diseño completo con prototipo navegable y handoff.
+Proyectos: 1   
 
-## Bibliografía
-- McGaw (2020) Figma for UI Designers
-- Figma (2023) Figma Help Center
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

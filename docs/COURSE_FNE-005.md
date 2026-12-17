@@ -1,86 +1,70 @@
-# Financiamiento y Crédito
+# COURSE_FNE-005
 
-**ID:** FNE-005
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Financiamiento y Crédito
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-005/index.html
-**Ficha académica:** docs/COURSE_FNE-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Financiamiento y Crédito**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fuentes de financiamiento para emprendimientos: créditos bancarios, microcréditos, fondos de garantía, inversionistas y cómo solicitar financiamiento con éxito. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-005 |
+| **slug** | financiamiento-y-credito |
+| **title** | Financiamiento y Crédito |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Tipos de financiamiento, cómo obtener créditos y gestionar la deuda de tu empresa emprendedora. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de financiamiento y crédito.
+- Aplicar los conceptos de financiamiento y crédito en casos prácticos.
+- Evaluar los resultados de aprendizaje de financiamiento y crédito.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de financiamiento y crédito en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en financiamiento y crédito.
+- Identificar elementos clave de financiamiento y crédito.
+- Describir procesos relacionados con financiamiento y crédito.
+- Aplicar financiamiento y crédito en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fuentes de financiamiento
-- Tipos de financiamiento para emprendedores (`L001.html`)
-- Créditos bancarios para pymes (`L002.html`)
-- Microcréditos y fondos de garantía (`L003.html`)
-- Financiamiento gubernamental (`L004.html`)
-- Inversionistas ángeles y capital de riesgo (`L005.html`)
-
-### Módulo 2: Solicitar crédito
-- Preparar tu solicitud de crédito (`L006.html`)
-- Documentación requerida (`L007.html`)
-- Proyecciones financieras para el banco (`L008.html`)
-- Garantías y avales (`L009.html`)
-- Negociar tasas y condiciones (`L010.html`)
-
-### Módulo 3: Gestionar la deuda
-- Uso responsable del crédito (`L011.html`)
-- Pagar a tiempo y mantener historial (`L012.html`)
-- Refinanciar deudas (`L013.html`)
-- Evitar el sobreendeudamiento del negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

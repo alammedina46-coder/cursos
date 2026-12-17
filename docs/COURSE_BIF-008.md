@@ -1,88 +1,70 @@
-# Algoritmos Bioinformáticos
+# COURSE_BIF-008
 
-**ID:** BIF-008
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Algoritmos Bioinformáticos
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-008/index.html
-**Ficha académica:** docs/COURSE_BIF-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Algoritmos Bioinformáticos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Algoritmos para análisis de secuencias y estructuras: alineamiento de secuencias (Needleman-Wunsch, Smith-Waterman, BLAST), árboles de sustitución, modelos de Markov ocultos y algoritmos de ensamblado.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-008 |
+| **slug** | algoritmos-bioinformaticos |
+| **title** | Algoritmos Bioinformáticos |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Algoritmos para análisis de secuencias y estructuras: alineamiento de secuencias (Needleman-Wunsch, Smith-Waterman, BLAST), árboles de sustitución, modelos de Markov ocultos y algoritmos de ensamblado. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de algoritmos bioinformáticos.
+- Aplicar los conceptos de algoritmos bioinformáticos en casos prácticos.
+- Evaluar los resultados de aprendizaje de algoritmos bioinformáticos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de algoritmos bioinformáticos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en algoritmos bioinformáticos.
+- Identificar elementos clave de algoritmos bioinformáticos.
+- Describir procesos relacionados con algoritmos bioinformáticos.
+- Aplicar algoritmos bioinformáticos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Alineamiento de Secuencias
-- Needleman-Wunsch y Smith-Waterman (`L001.html`)
-- Alineamiento de múltiples secuencias (`L002.html`)
-- BLAST y búsqueda de homólogos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Modelos Probabilísticos
-- Modelos de Markov ocultos (HMM) (`L005.html`)
-- Perfiles HMM y familias de proteínas (`L006.html`)
-- Predicción de genes (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Árboles y Grafos
-- Árboles filogenéticos computacionales (`L009.html`)
-- Grafos de des Bruijn (`L010.html`)
-- Algoritmos de ensamblado (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Optimización y Heurísticas
-- Heurísticas para búsqueda de secuencias (`L013.html`)
-- Complejidad y escalabilidad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

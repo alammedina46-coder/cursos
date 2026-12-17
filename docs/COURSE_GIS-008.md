@@ -1,88 +1,70 @@
-# GIS Ambiental y Gestión de Recursos Naturales
+# COURSE_GIS-008
 
-**ID:** GIS-008
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** GIS Ambiental y Gestión de Recursos Naturales
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-008/index.html
-**Ficha académica:** docs/COURSE_GIS-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: GIS Ambiental y Gestión de Recursos Naturales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Aplicación de SIG en gestión ambiental: inventario de recursos naturales, áreas protegidas, análisis de impacto ambiental, conservación de biodiversidad y gestión forestal.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-008 |
+| **slug** | gis-ambiental-y-gestion-de-recursos-naturales |
+| **title** | GIS Ambiental y Gestión de Recursos Naturales |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Aplicación de SIG en gestión ambiental: inventario de recursos naturales, áreas protegidas, análisis de impacto ambiental, conservación de biodiversidad y gestión forestal. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gis ambiental y gestión de recursos naturales.
+- Aplicar los conceptos de gis ambiental y gestión de recursos naturales en casos prácticos.
+- Evaluar los resultados de aprendizaje de gis ambiental y gestión de recursos naturales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gis ambiental y gestión de recursos naturales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en gis ambiental y gestión de recursos naturales.
+- Identificar elementos clave de gis ambiental y gestión de recursos naturales.
+- Describir procesos relacionados con gis ambiental y gestión de recursos naturales.
+- Aplicar gis ambiental y gestión de recursos naturales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Gestión Ambiental con SIG
-- Inventario de recursos naturales (`L001.html`)
-- Áreas protegidas y conservación (`L002.html`)
-- Análisis de hábitat (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Impacto Ambiental
-- Estudios de impacto ambiental (`L005.html`)
-- Análisis de vulnerabilidad (`L006.html`)
-- Mitigación y restauración (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Recursos Hídricos y Forestales
-- Cuencas y gestión del agua (`L009.html`)
-- Inventario forestal (`L010.html`)
-- Cambio de uso de suelo (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Planificación Ambiental
-- Ordenamiento ambiental del territorio (`L013.html`)
-- Indicadores de sostenibilidad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,88 +1,70 @@
-# Proyecto de Ciencias Marinas Aplicado
+# COURSE_MAR-010
 
-**ID:** MAR-010
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto de Ciencias Marinas Aplicado
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-010/index.html
-**Ficha académica:** docs/COURSE_MAR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto de Ciencias Marinas Aplicado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de ciencias marinas: definición del problema, recolección de datos de campo, análisis y presentación de resultados.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-010 |
+| **slug** | proyecto-de-ciencias-marinas-aplicado |
+| **title** | Proyecto de Ciencias Marinas Aplicado |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Desarrollo de un proyecto integral de ciencias marinas: definición del problema, recolección de datos de campo, análisis y presentación de resultados. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto de ciencias marinas aplicado.
+- Aplicar los conceptos de proyecto de ciencias marinas aplicado en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de ciencias marinas aplicado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto de ciencias marinas aplicado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto de ciencias marinas aplicado.
+- Identificar elementos clave de proyecto de ciencias marinas aplicado.
+- Describir procesos relacionados con proyecto de ciencias marinas aplicado.
+- Aplicar proyecto de ciencias marinas aplicado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto
-- Planteamiento del problema marino (`L001.html`)
-- Objetivos y alcances del proyecto (`L002.html`)
-- Plan de trabajo y cronograma (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Recolección de Datos
-- Muestreo de campo marino (`L005.html`)
-- Técnicas de muestreo biológico (`L006.html`)
-- Muestreo de agua y sedimentos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Análisis y Resultados
-- Análisis de datos marinos (`L009.html`)
-- Interpretación de resultados (`L010.html`)
-- Hallazgos y conclusiones (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación Final
-- Informe técnico de ciencias marinas (`L013.html`)
-- Defensa del proyecto marino (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

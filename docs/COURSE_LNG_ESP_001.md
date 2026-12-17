@@ -1,9 +1,10 @@
-# COURSE_LNG_ESP_001.md
+# COURSE_LNG_ESP_001
+
 **Ficha académica y contenido del curso: Español: escritura y gramática**
 
-Versión: 1.0.0  
-Estado: Borrador para revisión  
-Última actualización: 6 de diciembre de 2026
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
@@ -12,151 +13,88 @@ Estado: Borrador para revisión
 | Campo | Valor |
 |-------|-------|
 | **id** | LNG-ESP-001 |
-| **slug** | espanol-escritura-gramatica |
+| **slug** | espanol-escritura-y-gramatica |
 | **title** | Español: escritura y gramática |
 | **faculty_id** | LNG |
 | **department_id** | LNG-ESP |
-| **description** | Curso introductorio de lengua española para nivel L0-L1. Cubre ortografía, puntuación, gramática española, estructura de oraciones, párrafos, redacción básica y estilos de escritura. |
-| **academic_level** | L0 |
-| **depth_levels** | ["L0", "L1"] |
-| **audience** | ["beginners", "estudiantes", "personas_que_quieren_mejorar_escritura"] |
-| **estimated_duration** | 4-6 semanas (30-40 horas de estudio) |
+| **description** | Reglas de ortografía, acentuación, puntuación, estructura de la oración, partes del discurso y redacción de textos académicos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
 | **version** | 1.0.0 |
 | **status** | draft |
 | **last_reviewed** | null |
 | **reviewer** | null |
 
-### Prerrequisitos
-| Curso | Tipo | Razón |
-|-------|------|-------|
-| Ninguno | — | Este es un curso de nivel L0. No se presupone conocimiento previo. |
+---
 
-### Objetivos de aprendizaje
-1. Escribir con ortografía y puntuación correctas.
-2. Aplicar las reglas de gramática española.
-3. Estructurar oraciones y párrafos correctamente.
-4. Redactar textos básicos claros y coherentes.
-5. Identificar y corregir errores comunes de escritura.
+## 2. Prerrequisitos
 
-### Competencias
-- Escribir textos claros y correctos en español.
-- Aplicar reglas de ortografía y puntuación.
-- Estructurar ideas por escrito de forma lógica.
-
-### Módulos
-7 módulos (ver sección 2).
-
-### Evaluaciones
-- Diagnóstica (al inicio).
-- Formativa (al final de cada módulo).
-- Práctica (ejercicios en cada lección).
-- Integradora (proyecto final).
-- Final (examen de dominio).
-
-### Proyecto final
-**"Ensayo corto en español"**: El estudiante escribe un texto de 500-800 palabras aplicando ortografía, puntuación y gramática correctas, con estructura de introducción, desarrollo y conclusión.
-
-### Bibliografía
-- RAE (2010). *Ortografía de la lengua española*. Espasa Calpe.
-- Seco, M. (2000). *Diccionario de dudas y dificultades de la lengua española*. Espasa Calpe.
+- Ninguno (none): Ninguno
 
 ---
 
-## 2. Estructura de módulos
+## 3. Objetivos de Aprendizaje
 
-| Módulo | ID | Título | Unidad conceptual | Lecciones |
-|--------|----|--------|-------------------|-----------|
-| M01 | LNG-ESP-001-M01 | Ortografía | Reglas de acentuación, letras difíciles (b/v, g/j, y/ll) | L001-L003 |
-| M02 | LNG-ESP-001-M02 | Puntuación | Uso del punto, coma, punto y coma, dos puntos, paréntesis | L004-L006 |
-| M03 | LNG-ESP-001-M03 | Gramática española | Partes de la oración, concordancia, verbos | L007-L009 |
-| M04 | LNG-ESP-001-M04 | Estructura de oraciones | Sujeto, predicado, tipos de oraciones | L010-L012 |
-| M05 | LNG-ESP-001-M05 | Párrafos | Idea principal, ideas secundarias, conectores | L013-L015 |
-| M06 | LNG-ESP-001-M06 | Redacción básica | Textos descriptivos, narrativos, expositivos | L016-L018 |
-| M07 | LNG-ESP-001-M07 | Estilos de escritura | Estilo formal, informal, académico, literario | L019-L020 |
-
-Total: 20 lecciones.
+- Comprender los fundamentos de español: escritura y gramática.
+- Aplicar los conceptos de español: escritura y gramática en casos prácticos.
+- Evaluar los resultados de aprendizaje de español: escritura y gramática.
 
 ---
 
-## 3. Contenido de lecciones
+## 4. Competencias
 
-Cada lección sigue el estándar de 13 bloques:
-
-1. Título
-2. Objetivos específicos
-3. Conocimientos previos
-4. Introducción y contexto
-5. Explicación conceptual
-6. Desarrollo detallado
-7. Ejemplos
-8. Errores frecuentes
-9. Aplicaciones reales
-10. Resumen
-11. Ejercicios
-12. Evaluación
-13. Fuentes
+- Identificar elementos clave de español: escritura y gramática.
+- Describir procesos relacionados con español: escritura y gramática.
+- Aplicar español: escritura y gramática en situaciones reales.
 
 ---
 
-### Módulo 1 — Ortografía
+## 5. Módulos y Lecciones
 
-#### Lección L001 — Acentuación básica: agudas, graves y esdrújulas
-
-| Bloque | Contenido |
-|--------|-----------|
-| **1. Título** | Acentuación básica: agudas, graves y esdrújulas |
-| **2. Objetivos específicos** | - Identificar la sílaba tónica de una palabra.<br>- Clasificar palabras en agudas, graves y esdrújulas.<br>- Aplicar las reglas de acentuación ortográfica. |
-| **3. Conocimientos previos** | Ninguno (nivel L0). Se sabe leer y escribir en español. |
-| **4. Introducción y contexto** | El acento ortográfico es la tilde (´) que se escribe sobre una vocal para indicar la sílaba tónica. No todas las palabras llevan tilde; depende de su clasificación y de su terminación. |
-| **5. Explicación conceptual** | - Palabras agudas: sílaba tónica es la última. Llevan tilde si terminan en vocal, n o s (ej: café, ratón, jamás).<br>- Palabras graves (o llanas): sílaba tónica es la penúltima. Llevan tilde si no terminan en vocal, n o s (ej: lápiz, árbol, césped).<br>- Palabras esdrújulas: sílaba tónica es la antepenúltima. Siempre llevan tilde (ej: rápidamente, fútbol, cámara). |
-| **6. Desarrollo detallado** | - Separar la palabra en sílabas.<br>- Identificar cuál sílaba se pronuncia con más fuerza (sílaba tónica).<br>- Clasificar la palabra según la posición de la sílaba tónica.<br>- Aplicar la regla de tilde según la clasificación y la letra final. |
-| **7. Ejemplos** | Ejemplo 1: "ca-fé" → aguda, termina en vocal → lleva tilde: café.<br>Ejemplo 2: "lápiz" → grave, termina en consonante distinta de n/s → lleva tilde: lápiz.<br>Ejemplo 3: "rá-pi-da-men-te" → esdrújula → siempre lleva tilde: rápidamente. |
-| **8. Errores frecuentes** | - Poner tilde en palabras agudas que terminan en consonante (ej: "papél" incorrecto).<br>- Olvidar la tilde en palabras graves que terminan en consonante (ej: "lapiz" incorrecto).<br>- No poner tilde en esdrújulas (ej: "rapidamente" incorrecto). |
-| **9. Aplicaciones reales** | Escribir correos electrónicos, redactar mensajes, completar formularios, escribir en redes sociales con ortografía correcta. |
-| **10. Resumen** | Las palabras agudas llevan tilde si terminan en vocal, n o s. Las graves llevan tilde si no terminan en vocal, n o s. Las esdrújulas siempre llevan tilde. |
-| **11. Ejercicios** | a) Clasifica y acentúa: cancion, reloj, avion, heroico, facilmente.<br>b) Escribe 3 palabras agudas con tilde, 3 graves con tilde y 2 esdrújulas. |
-| **12. Evaluación** | Pregunta 1 (opción múltiple): ¿Cuál de estas palabras es esdrújula? a) canción, b) lápiz, c) rápidamente, d) coméreme.<br>Pregunta 2 (respuesta corta): ¿Lleva tilde la palabra "estudiante"? Justifica. |
-| **13. Fuentes** | - RAE (2010). *Ortografía de la lengua española*. Cap. 3.<br>- FundéuRAE. "Acentuación ortográfica". |
-
-*(Lecciones L002 a L020 con la misma estructura de 13 bloques pendientes de desarrollo completo)*
+Módulos: 4   
+Lecciones totales: 30   
 
 ---
 
-## 4. Estados de progreso del estudiante
+## 6. Proyecto Final
 
-| Estado | Descripción |
-|--------|-------------|
-| `not_started` | El estudiante no ha comenzado el curso. |
-| `in_progress` | El estudiante está cursando al menos una lección. |
-| `completed` | El estudiante ha terminado todas las lecciones y evaluaciones. |
-| `certified` | El estudiante ha aprobado la evaluación final y recibió certificación. |
+Proyectos: 1   
 
 ---
 
-## 5. Checklist de publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
-| # | Ítem | Estado |
-|---|------|--------|
-| 1 | Ficha académica completa (17 campos) | ✅ |
-| 2 | Prerrequisitos definidos | ✅ |
-| 3 | Objetivos de aprendizaje medibles | ✅ |
-| 4 | Competencias definidas | ✅ |
-| 5 | Módulos estructurados | ✅ |
-| 6 | Lecciones con 13 bloques | ⏳ Pendiente de desarrollo completo |
-| 7 | Evaluación diagnóstica definida | ✅ |
-| 8 | Evaluación formativa por módulo | ✅ |
-| 9 | Proyecto final definido | ✅ |
-| 10 | Bibliografía verificable | ✅ |
-| 11 | Control de versiones (semver) | ✅ |
-| 12 | Estado y revisor asignados | ✅ |
-| 13 | Duración estimada definida | ✅ |
-
-**Progreso: 12/13 ítems**
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 6. Control de versiones
+## 8. 5 Tipos de Evaluación
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 6 de diciembre de 2026 | Versión inicial de la ficha académica | Sistema Open Knowledge |
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

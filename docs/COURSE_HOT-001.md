@@ -1,86 +1,70 @@
-# Fundamentos de Hotelería
+# COURSE_HOT-001
 
-**ID:** HOT-001
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Hotelería
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-001/index.html
-**Ficha académica:** docs/COURSE_HOT-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Hotelería y Hospitalidad**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción a la industria hotelera: tipos de alojamiento, operaciones básicas, atención al huésped, gestión de recepción y fundamentos de servicio al cliente. Curso de nivel L0 para personas sin experiencia en hotelería.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de fundamentos de hotelería.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de fundamentos de hotelería en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-001 |
+| **slug** | introduccion-a-la-hoteleria-y-hospitalidad |
+| **title** | Introducción a la Hotelería y Hospitalidad |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Fundamentos de hotelería y hospitalidad: operaciones hoteleras, atención al cliente, recepción, limpieza, alimentos y bebidas, y gestión hotelera. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en fundamentos de hotelería.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Introducción a la hotelería
-- Historia y evolución de la hotelería (`L001.html`)
-- Tipos de alojamiento hotelero (`L002.html`)
-- Clasificación de hoteles (`L003.html`)
-- Estructura organizativa hotelera (`L004.html`)
-- Departamentos del hotel (`L005.html`)
-
-### Módulo 2: Operaciones de recepción
-- Check-in y check-out (`L006.html`)
-- Reservas y gestión de habitaciones (`L007.html`)
-- Check-in anticipado y salida tardía (`L008.html`)
-- Overbooking y gestión de ocupación (`L009.html`)
-- Manejo de quejas en recepción (`L010.html`)
-
-### Módulo 3: Atención al huésped
-- Servicio al cliente en hotelería (`L011.html`)
-- Comunicación con huéspedes (`L012.html`)
-- Personalización del servicio (`L013.html`)
-- Fidelización de huéspedes (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-001.
+- Comprender los fundamentos de introducción a la hotelería y hospitalidad.
+- Aplicar los conceptos de introducción a la hotelería y hospitalidad en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la hotelería y hospitalidad.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de introducción a la hotelería y hospitalidad.
+- Describir procesos relacionados con introducción a la hotelería y hospitalidad.
+- Aplicar introducción a la hotelería y hospitalidad en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

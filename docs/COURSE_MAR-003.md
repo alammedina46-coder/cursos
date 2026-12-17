@@ -1,88 +1,70 @@
-# Oceanografía Física y Química
+# COURSE_MAR-003
 
-**ID:** MAR-003
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Oceanografía Física y Química
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-003/index.html
-**Ficha académica:** docs/COURSE_MAR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Oceanografía Física y Química**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Propiedades físicas y químicas del agua de mar, circulación oceánica, interacción océano-atmósfera y clima.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-003 |
+| **slug** | oceanografia-fisica-y-quimica |
+| **title** | Oceanografía Física y Química |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Propiedades físicas y químicas del agua de mar, circulación oceánica, interacción océano-atmósfera y clima. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de oceanografía física y química.
+- Aplicar los conceptos de oceanografía física y química en casos prácticos.
+- Evaluar los resultados de aprendizaje de oceanografía física y química.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de oceanografía física y química en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en oceanografía física y química.
+- Identificar elementos clave de oceanografía física y química.
+- Describir procesos relacionados con oceanografía física y química.
+- Aplicar oceanografía física y química en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Propiedades del Agua de Mar
-- Composición química del agua de mar (`L001.html`)
-- Salinidad, temperatura y densidad (`L002.html`)
-- Gases disueltos y pH (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Circulación Oceánica
-- Circulación de superficie (`L005.html`)
-- Circulación profunda (`L006.html`)
-- Giros oceánicos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Océano y Clima
-- Interacción océano-atmósfera (`L009.html`)
-- El Niño y La Niña (`L010.html`)
-- Cambio climático y océanos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Métodos de Medición
-- Instrumentos oceanográficos (`L013.html`)
-- Análisis de datos oceanográficos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

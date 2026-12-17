@@ -1,86 +1,70 @@
-# Moda Digital y Tecnología
+# COURSE_MOD-010
 
-**ID:** MOD-010
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Moda Digital y Tecnología
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-010/index.html
-**Ficha académica:** docs/COURSE_MOD-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Moda Digital y Tecnología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tecnología en moda: diseño digital (CLO 3D, Illustrator), impresión 3D en moda, realidad aumentada para prueba virtual, e-commerce de moda y transformación digital de la industria. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-010 |
+| **slug** | moda-digital-y-tecnologia |
+| **title** | Moda Digital y Tecnología |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Moda digital, diseño asistido por computadora, impresión 3D en moda, realidad aumentada y tecnología aplicada al vestuario. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de moda digital y tecnología.
+- Aplicar los conceptos de moda digital y tecnología en casos prácticos.
+- Evaluar los resultados de aprendizaje de moda digital y tecnología.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de moda digital y tecnología en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en moda digital y tecnología.
+- Identificar elementos clave de moda digital y tecnología.
+- Describir procesos relacionados con moda digital y tecnología.
+- Aplicar moda digital y tecnología en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño digital de moda
-- Software de diseño de moda (Illustrator, CLO 3D) (`L001.html`)
-- Patronaje digital (`L002.html`)
-- Simulación de prendas en 3D (`L003.html`)
-- Pruebas virtuales y ajuste digital (`L004.html`)
-- Presentación de colecciones digitales (`L005.html`)
-
-### Módulo 2: Tecnologías emergentes
-- Impresión 3D en moda y accesorios (`L006.html`)
-- Realidad aumentada y prueba virtual (`L007.html`)
-- Telas inteligentes y wearables (`L008.html`)
-- Blockchain y trazabilidad en moda (`L009.html`)
-- Inteligencia artificial en diseño de moda (`L010.html`)
-
-### Módulo 3: E-commerce y transformación digital
-- E-commerce de moda (`L011.html`)
-- Marketing digital para marcas de moda (`L012.html`)
-- Experiencia de compra online (`L013.html`)
-- Futuro de la moda digital (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

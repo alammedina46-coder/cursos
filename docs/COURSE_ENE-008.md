@@ -1,86 +1,70 @@
-# Redes Eléctricas y Microgrids
+# COURSE_ENE-008
 
-**ID:** ENE-008
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Redes Eléctricas y Microgrids
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-008/index.html
-**Ficha académica:** docs/COURSE_ENE-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Redes Inteligentes y Smart Grid**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas de distribución, microredes, generación distribuida, gestión de la demanda, almacenamiento en red, estabilidad y regulación. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de redes eléctricas y microgrids.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de redes eléctricas y microgrids en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-008 |
+| **slug** | redes-inteligentes-y-smart-grid |
+| **title** | Redes Inteligentes y Smart Grid |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Redes inteligentes, smart grid, medición avanzada, gestión de la demanda, respuesta a la demanda y modernización de redes eléctricas. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en redes eléctricas y microgrids.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Sistemas de distribución
-- Redes de transmisión y distribución (`L001.html`)
-- Subestaciones eléctricas (`L002.html`)
-- Protección de redes (`L003.html`)
-- Calidad de la energía (`L004.html`)
-- Pérdidas en la red (`L005.html`)
-
-### Módulo 2: Microredes y generación distribuida
-- Qué es una microred (`L006.html`)
-- Generación distribuida (`L007.html`)
-- Operación en isla y conectada (`L008.html`)
-- Control de microredes (`L009.html`)
-- Interconexión a la red principal (`L010.html`)
-
-### Módulo 3: Gestión de la demanda
-- Gestión de la demanda (DSM) (`L011.html`)
-- Respuesta a la demanda (`L012.html`)
-- Estabilidad de la red con renovables (`L013.html`)
-- Regulación de redes inteligentes (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-008.
+- Comprender los fundamentos de redes inteligentes y smart grid.
+- Aplicar los conceptos de redes inteligentes y smart grid en casos prácticos.
+- Evaluar los resultados de aprendizaje de redes inteligentes y smart grid.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de redes inteligentes y smart grid.
+- Describir procesos relacionados con redes inteligentes y smart grid.
+- Aplicar redes inteligentes y smart grid en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

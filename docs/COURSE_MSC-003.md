@@ -1,66 +1,100 @@
 # COURSE_MSC-003
 
-**ID:** MSC-003
-**Facultad:** MSC
-**Departamento:** MSC-CERAM
-**Descripción del departamento:** Cerámicas y Vidrios
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/msc-003/index.html
-**Ficha académica:** docs/COURSE_MSC-003.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Propiedades, procesamiento y aplicaciones de cerámicas y vidrios: estructura, sinterización, refractarios y materiales avanzados.
-**Prerrequisitos:**
-- MSC-001 (obligatorio)
-- MSC-002 (recomendado)
-**Objetivos:**
-- Entender estructura de cerámicas
-- Aplicar procesamiento de cerámicas
-- Conocer propiedades y aplicaciones
-- Diseñar proyectos cerámicos
-**Competencias:**
-- Describir estructura de cerámicas
-- Aplicar sinterización y procesamiento
-- Seleccionar cerámicas para aplicaciones específicas
-**Audiencia:** Estudiantes de ciencia de materiales, ingeniería de materiales y nanotecnología
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Estructura de Cerámicas (4 lecciones)
-- Procesamiento de Cerámicas (4 lecciones)
-- Propiedades y Aplicaciones (4 lecciones)
-- Proyecto Cerámico (2 lecciones)
-  - Módulo 1, Lección 1: Estructura cristalina de cerámicas (L001.html)
-  - Módulo 1, Lección 2: Enlaces iónicos y covalentes en cerámicas (L002.html)
-  - Módulo 1, Lección 3: Defectos y difusión en cerámicas (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Polvos cerámicos y compactación (L005.html)
-  - Módulo 2, Lección 2: Sinterización y cocción (L006.html)
-  - Módulo 2, Lección 3: Vidrios y vidroceraámicas (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Propiedades mecánicas y térmicas (L009.html)
-  - Módulo 3, Lección 2: Cerámicas refractarias y abrasivas (L010.html)
-  - Módulo 3, Lección 3: Cerámicas biomédicas y electrónicas (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Diseño de pieza cerámica (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Objeto cerámico funcional (L014.html)
-**Proyecto final:** Pieza cerámica funcional con procesamiento, sinterización y análisis de propiedades.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Cerámicas y Vidrios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | MSC-003 |
+| **slug** | ceramicas-y-vidrios |
+| **title** | Cerámicas y Vidrios |
+| **faculty_id** | MSC |
+| **department_id** | MSC-msc |
+| **description** | Propiedades, procesamiento y aplicaciones de cerámicas y vidrios: estructura, sinterización, refractarios y materiales avanzados. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de cerámicas y vidrios.
+- Aplicar los conceptos de cerámicas y vidrios en casos prácticos.
+- Evaluar los resultados de aprendizaje de cerámicas y vidrios.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de cerámicas y vidrios.
+- Describir procesos relacionados con cerámicas y vidrios.
+- Aplicar cerámicas y vidrios en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

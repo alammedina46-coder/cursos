@@ -1,86 +1,70 @@
-# Gestión de Riesgos Financieros
+# COURSE_FIN-007
 
-**ID:** FIN-007
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Riesgos Financieros
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-007/index.html
-**Ficha académica:** docs/COURSE_FIN-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Tesorería y Gestión de Efectivo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Identificación, medición y mitigación de riesgos de mercado, crédito, operacional y liquidez. Cobertura, derivados y Basel. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gestión de riesgos financieros.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gestión de riesgos financieros en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-007 |
+| **slug** | tesoreria-y-gestion-de-efectivo |
+| **title** | Tesorería y Gestión de Efectivo |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Tesorería corporativa, gestión de liquidez, cobros y pagos, conciliación bancaria, inversiones de corto plazo y política de efectivo. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en gestión de riesgos financieros.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Tipos de riesgo financiero
-- Riesgo de mercado (`L001.html`)
-- Riesgo de crédito (`L002.html`)
-- Riesgo operacional (`L003.html`)
-- Riesgo de liquidez (`L004.html`)
-- Riesgo sistémico (`L005.html`)
-
-### Módulo 2: Medición de riesgos
-- Valor en riesgo (VaR) (`L006.html`)
-- Pruebas de estrés (`L007.html`)
-- Scoring crediticio (`L008.html`)
-- Modelos de riesgo (`L009.html`)
-- Reportes de riesgo (`L010.html`)
-
-### Módulo 3: Mitigación y cobertura
-- Estrategias de cobertura (`L011.html`)
-- Derivados para gestión de riesgo (`L012.html`)
-- Normativa Basel (`L013.html`)
-- Cultura de riesgo (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-007.
+- Comprender los fundamentos de tesorería y gestión de efectivo.
+- Aplicar los conceptos de tesorería y gestión de efectivo en casos prácticos.
+- Evaluar los resultados de aprendizaje de tesorería y gestión de efectivo.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de tesorería y gestión de efectivo.
+- Describir procesos relacionados con tesorería y gestión de efectivo.
+- Aplicar tesorería y gestión de efectivo en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Fundamentos de Floristería
+# COURSE_FLO-001
 
-**ID:** FLO-001
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Floristería
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-001/index.html
-**Ficha académica:** docs/COURSE_FLO-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Floristería y Jardinería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción a la floristería: tipos de flores y plantas, herramientas básicas, técnicas de arreglos florales sencillos, cuidado de flores cortadas y fundamentos de composición floral. Curso de nivel L0 para personas sin experiencia en floristería.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de fundamentos de floristería.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de fundamentos de floristería en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-001 |
+| **slug** | fundamentos-de-floristeria-y-jardineria |
+| **title** | Fundamentos de Floristería y Jardinería |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Fundamentos de floristería y jardinería: tipos de flores, arreglos florales básicos, composición floral, jardinería, plantas de interior, y paisajismo básico. Curso de nivel L0. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en fundamentos de floristería.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Introducción a la floristería
-- Historia de la floristería y el arte floral (`L001.html`)
-- Tipos de flores y plantas de corte (`L002.html`)
-- Plantas de interior y exterior (`L003.html`)
-- Herramientas y equipamiento básico (`L004.html`)
-- Cuidado y conservación de flores cortadas (`L005.html`)
-
-### Módulo 2: Arreglos florales básicos
-- Ramos de flores simples (`L006.html`)
-- Centros de mesa básicos (`L007.html`)
-- Composición floral con espuma floral (`L008.html`)
-- Arreglos en floreros y jarrones (`L009.html`)
-- Proyecto final: arreglo floral básico (`L010.html`)
-
-### Módulo 3: Colores y composición
-- Teoría del color aplicada a flores (`L011.html`)
-- Equilibrio y proporción en arreglos (`L012.html`)
-- Estilos de arreglos florales (`L013.html`)
-- Hábitos de trabajo en floristería (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-001.
+- Comprender los fundamentos de fundamentos de floristería y jardinería.
+- Aplicar los conceptos de fundamentos de floristería y jardinería en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de floristería y jardinería.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de fundamentos de floristería y jardinería.
+- Describir procesos relacionados con fundamentos de floristería y jardinería.
+- Aplicar fundamentos de floristería y jardinería en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,105 +1,100 @@
-# COURSE_DES_005.md
+# COURSE_DES_005
+
+**Ficha académica y contenido del curso: Diseño editorial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-005
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-EDI
-**descripcionDept:** Diseño Editorial
-**nivel:** L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 4-6 semanas
-**url:** cursos-l1-l4/diseno-editorial/
-**fichaAcademica:** docs/COURSE_DES_005.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-005 |
+| **slug** | diseno-editorial |
+| **title** | Diseño editorial |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Diseño de publicaciones, libros, revistas, periódicos, diseño de página, cuadrículas, tipografía editorial, flujo de trabajo editorial, preparación para impresión. Curso de nivel L2 para diseñar publicaciones profesionales. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Diseño de publicaciones, libros, revistas, periódicos, diseño de página, cuadrículas, tipografía editorial, flujo de trabajo editorial, preparación para impresión.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-004 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Diseñar publicaciones
-- Usar cuadrículas
-- Aplicar tipografía editorial
-- Gestionar flujo editorial
-- Preparar archivos para impresión
+---
 
-## Competencias
-- Diseñar libros y revistas
-- Crear sistemas de página
-- Preparar archivos para imprenta
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en diseño editorial.
+- Comprender los fundamentos de diseño editorial.
+- Aplicar los conceptos de diseño editorial en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño editorial.
 
-## Duración
-4-6 semanas
+---
 
-## Módulos y Lecciones (20 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Diseño de publicaciones
-- [Libros y revistas] (lección 11)
-- [Periódicos y boletines] (lección 12)
-- [Estructura de publicaciones] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de diseño editorial.
+- Describir procesos relacionados con diseño editorial.
+- Aplicar diseño editorial en situaciones reales.
 
-### Módulo 2: Cuadrículas
-- [Sistemas de cuadrícula] (lección 21)
-- [Columnas y márgenes] (lección 22)
-- [Aplicación de cuadrículas] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Tipografía editorial
-- [Tipografía para publicaciones] (lección 31)
-- [Jerarquía tipográfica editorial] (lección 32)
-- [Combinación de fuentes] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Flujo de trabajo editorial
-- [Proceso editorial] (lección 41)
-- [Colaboración en diseño editorial] (lección 42)
-- [Control de versiones] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 5   
+Lecciones totales: 20   
 
-### Módulo 5: Preparación para impresión
-- [Archivos para imprenta] (lección 51)
-- [Color de impresión] (lección 52)
-- [Acabados y encuadernación] (lección 53)
-- [Proyecto: Diseño de una revista] (lección 54)
+---
 
-## Proyecto Final
-Diseño de una revista — maquetación completa de una publicación periódica con múltiples secciones.
+## 6. Proyecto Final
 
-## Bibliografía
-- Samara (2016) Typography Workbook
-- McCrae (2011) Book Design
+Proyectos: 1   
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+---
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+## 7. Checklist de Publicación (13 ítems)
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

@@ -1,80 +1,100 @@
-# Psicología organizacional
+# COURSE_HSS_PSY-006
 
-**Facultad:** HSS — Ciencias Sociales
-**Departamento:** HSS-GEN
-**Nivel:** L2 (Intermedio)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hss-psy-006/
-**Ficha académica:** docs/COURSE_HSS_PSY-006.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Psicología organizacional**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Psicología en el lugar de trabajo, selección de personal, entrenamiento, evaluación de desempeño, motivación laboral, liderazgo, clima organizacional, bienestar en el trabajo. Curso de nivel L2 sobre psicología aplicada a organizaciones.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HSS-PSY-006 |
+| **slug** | psicologia-organizacional |
+| **title** | Psicología organizacional |
+| **faculty_id** | HSS |
+| **department_id** | HSS-PSY |
+| **description** | Psicología en el lugar de trabajo, selección de personal, entrenamiento, evaluación de desempeño, motivación laboral, liderazgo, clima organizacional, bienestar en el trabajo. Curso de nivel L2 sobre psicología aplicada a organizaciones. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de psicología organizacional
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de psicología organizacional
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Intermedio interesados en ciencias sociales.
+- Comprender los fundamentos de psicología organizacional.
+- Aplicar los conceptos de psicología organizacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de psicología organizacional.
 
-## Módulos y lecciones
+---
 
-El curso contiene 8 módulos con un total de 32 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de psicología organizacional.
+- Describir procesos relacionados con psicología organizacional.
+- Aplicar psicología organizacional en situaciones reales.
 
-Proyecto integrador de Psicología organizacional.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Psicología organizacional
-- Referencias adicionales del área
+Módulos: 8   
+Lecciones totales: 32   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

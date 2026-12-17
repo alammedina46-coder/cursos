@@ -1,86 +1,70 @@
-# Catering y Eventos Gastronómicos
+# COURSE_GAST-009
 
-**ID:** GAST-009
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Catering y Eventos Gastronómicos
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-009/index.html
-**Ficha académica:** docs/COURSE_GAST-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Catering y Eventos Gastronómicos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Servicio de catering: planificación de eventos, menús para ocasiones especiales, logística de transporte de alimentos, servicio en sitio, montaje y desmontaje, y coordinación con clientes y proveedores. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-009 |
+| **slug** | catering-y-eventos-gastronomicos |
+| **title** | Catering y Eventos Gastronómicos |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Operaciones de catering, eventos gastronómicos, logística de servicio externo, menú para eventos y gestión de proveedores de alimentos. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de catering y eventos gastronómicos.
+- Aplicar los conceptos de catering y eventos gastronómicos en casos prácticos.
+- Evaluar los resultados de aprendizaje de catering y eventos gastronómicos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de catering y eventos gastronómicos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en catering y eventos gastronómicos.
+- Identificar elementos clave de catering y eventos gastronómicos.
+- Describir procesos relacionados con catering y eventos gastronómicos.
+- Aplicar catering y eventos gastronómicos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Planificación de catering
-- Tipos de servicio de catering (`L001.html`)
-- Brief del cliente y requisitos del evento (`L002.html`)
-- Diseño de menú para eventos (`L003.html`)
-- Cálculo de porciones y cantidades (`L004.html`)
-- Presupuesto y cotización de catering (`L005.html`)
-
-### Módulo 2: Logística y ejecución
-- Transporte y conservación de alimentos (`L006.html`)
-- Montaje y desmontaje de servicio (`L007.html`)
-- Personal para eventos y uniformes (`L008.html`)
-- Equipamiento portátil y cocina móvil (`L009.html`)
-- Gestión de imprevistos en eventos (`L010.html`)
-
-### Módulo 3: Cierre y evaluación
-- Servicio durante el evento (`L011.html`)
-- Desmontaje y limpieza post-evento (`L012.html`)
-- Facturación y cobro (`L013.html`)
-- Evaluación de satisfacción del cliente (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

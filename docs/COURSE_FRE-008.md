@@ -1,86 +1,70 @@
-# Productividad Freelance
+# COURSE_FRE-008
 
-**ID:** FRE-008
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Productividad Freelance
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-008/index.html
-**Ficha académica:** docs/COURSE_FRE-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Productividad Freelance**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión del tiempo, organización de proyectos, herramientas de productividad, evitar el aislamiento y mantener el equilibrio entre vida y trabajo como freelancer. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-008 |
+| **slug** | productividad-freelance |
+| **title** | Productividad Freelance |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Herramientas y técnicas de productividad para freelancers, gestión del tiempo y organización de flujo de trabajo. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de productividad freelance.
+- Aplicar los conceptos de productividad freelance en casos prácticos.
+- Evaluar los resultados de aprendizaje de productividad freelance.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de productividad freelance en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en productividad freelance.
+- Identificar elementos clave de productividad freelance.
+- Describir procesos relacionados con productividad freelance.
+- Aplicar productividad freelance en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Gestión del tiempo
-- Técnicas de gestión del tiempo (`L001.html`)
-- Bloques de trabajo profundo (`L002.html`)
-- Evitar la procrastinación (`L003.html`)
-- Establecer horarios de trabajo (`L004.html`)
-- Gestionar múltiples proyectos (`L005.html`)
-
-### Módulo 2: Herramientas de productividad
-- Gestión de proyectos (Trello, Asana) (`L006.html`)
-- Control de tiempo (Toggl, Harvest) (`L007.html`)
-- Comunicación y colaboración (`L008.html`)
-- Almacenamiento en la nube (`L009.html`)
-- Automatización de tareas repetitivas (`L010.html`)
-
-### Módulo 3: Bienestar del freelancer
-- Evitar el agotamiento (burnout) (`L011.html`)
-- Espacio de trabajo ergonómico (`L012.html`)
-- Límites entre vida personal y laboral (`L013.html`)
-- Mantener la motivación a largo plazo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

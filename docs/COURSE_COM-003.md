@@ -1,86 +1,70 @@
-# Comunicación Persuasiva
+# COURSE_COM-003
 
-**ID:** COM-003
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Comunicación Persuasiva
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-003/index.html
-**Ficha académica:** docs/COURSE_COM-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Comunicación Persuasiva**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo persuadir e influir éticamente, usar técnicas de retórica, construir argumentos convincentes y lograr que otros estén de acuerdo contigo. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-003 |
+| **slug** | comunicacion-persuasiva |
+| **title** | Comunicación Persuasiva |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Cómo persuadir éticamente, usar técnicas de retórica y construir argumentos convincentes. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de comunicación persuasiva.
+- Aplicar los conceptos de comunicación persuasiva en casos prácticos.
+- Evaluar los resultados de aprendizaje de comunicación persuasiva.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de comunicación persuasiva en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en comunicación persuasiva.
+- Identificar elementos clave de comunicación persuasiva.
+- Describir procesos relacionados con comunicación persuasiva.
+- Aplicar comunicación persuasiva en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de persuasión
-- Qué es la persuasión ética (`L001.html`)
-- Diferencia entre persuadir y manipular (`L002.html`)
-- Los tres modos de persuasión (ético, patético, lógico) (`L003.html`)
-- Construir credibilidad con tu audiencia (`L004.html`)
-- Conectar emocionalmente (`L005.html`)
-
-### Módulo 2: Argumentos convincentes
-- Estructurar un argumento sólido (`L006.html`)
-- Usar evidencia y pruebas (`L007.html`)
-- Anticipar contraargumentos (`L008.html`)
-- Lenguaje persuasivo (`L009.html`)
-- Practicar argumentos persuasivos (`L010.html`)
-
-### Módulo 3: Influir en otros
-- Principios de influencia (Cialdini) (`L011.html`)
-- Persuadir en conversaciones individuales (`L012.html`)
-- Persuadir en grupos y reuniones (`L013.html`)
-- Medir tu influencia (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

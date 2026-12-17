@@ -1,86 +1,70 @@
-# Organización de Eventos y Congresos
+# COURSE_TUR-005
 
-**ID:** TUR-005
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Organización de Eventos y Congresos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-005/index.html
-**Ficha académica:** docs/COURSE_TUR-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Turismo Sostenible**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Planificación de eventos, MICE (reuniones, incentivos, conferencias, exposiciones), logística de eventos, proveedores, presupuestos y ejecución de congresos. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de organización de eventos y congresos.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de organización de eventos y congresos en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-005 |
+| **slug** | turismo-sostenible |
+| **title** | Turismo Sostenible |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Turismo sostenible, turismo responsable, ecoturismo, turismo comunitario, conservación y turismo de bajo impacto. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en organización de eventos y congresos.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Industria MICE
-- ¿Qué es MICE? (`L001.html`)
-- Tipos de eventos corporativos (`L002.html`)
-- Congresos y convenciones (`L003.html`)
-- Ferias y exposiciones (`L004.html`)
-- Incentivos y team building (`L005.html`)
-
-### Módulo 2: Planificación de eventos
-- Ciclo de planificación de eventos (`L006.html`)
-- Selección de sedes y venues (`L007.html`)
-- Logística de eventos (`L008.html`)
-- Proveedores y contratación (`L009.html`)
-- Presupuesto de eventos (`L010.html`)
-
-### Módulo 3: Ejecución y evaluación
-- Operativo del día del evento (`L011.html`)
-- Registro y acreditación (`L012.html`)
-- Evaluación post-evento (`L013.html`)
-- Tendencias en eventos (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-005.
+- Comprender los fundamentos de turismo sostenible.
+- Aplicar los conceptos de turismo sostenible en casos prácticos.
+- Evaluar los resultados de aprendizaje de turismo sostenible.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de turismo sostenible.
+- Describir procesos relacionados con turismo sostenible.
+- Aplicar turismo sostenible en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

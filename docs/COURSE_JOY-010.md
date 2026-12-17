@@ -1,86 +1,70 @@
-# Joyería de Alta Gama y Alta Joyería
+# COURSE_JOY-010
 
-**ID:** JOY-010
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Joyería de Alta Gama y Alta Joyería
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-010/index.html
-**Ficha académica:** docs/COURSE_JOY-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Joyería de Alta Gama y Alta Joyería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Joyería de alta gama: piezas de alta joyería, técnicas de alta complejidad, joyería con diamantes de gran tamaño, diseño exclusivo y creación de piezas de colección. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-010 |
+| **slug** | joyeria-de-alta-gama-y-alta-joyeria |
+| **title** | Joyería de Alta Gama y Alta Joyería |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Joyería de alta gama, alta joyería, piezas de lujo, diamantes, piedras preciosas excepcionales y joyería de colección. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de joyería de alta gama y alta joyería.
+- Aplicar los conceptos de joyería de alta gama y alta joyería en casos prácticos.
+- Evaluar los resultados de aprendizaje de joyería de alta gama y alta joyería.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de joyería de alta gama y alta joyería en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en joyería de alta gama y alta joyería.
+- Identificar elementos clave de joyería de alta gama y alta joyería.
+- Describir procesos relacionados con joyería de alta gama y alta joyería.
+- Aplicar joyería de alta gama y alta joyería en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Alta joyería
-- Qué es la alta joyería (`L001.html`)
-- Piezas de alta complejidad (`L002.html`)
-- Trabajo con diamantes de gran quilataje (`L003.html`)
-- Técnicas de alta precisión (`L004.html`)
-- Estándares de calidad en alta joyería (`L005.html`)
-
-### Módulo 2: Diseño exclusivo y piezas de colección
-- Diseño de piezas exclusivas (`L006.html`)
-- Joyería de autor y firma (`L007.html`)
-- Piezas de colección y limitadas (`L008.html`)
-- Joyería para eventos de alto nivel (`L009.html`)
-- Presentación y empaque de alta gama (`L010.html`)
-
-### Módulo 3: Negocio de alta joyería
-- Venta de alta joyería (`L011.html`)
-- Clientes VIP y servicio personalizado (`L012.html`)
-- Subastas y galerías de joyería (`L013.html`)
-- Proyecto final: pieza de alta joyería completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

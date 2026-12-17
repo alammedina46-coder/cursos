@@ -1,86 +1,70 @@
-# Biomasa y Biocombustibles
+# COURSE_ENE-006
 
-**ID:** ENE-006
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Biomasa y Biocombustibles
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-006/index.html
-**Ficha académica:** docs/COURSE_ENE-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Geotermia y Energía del Mar**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tipos de biomasa, procesos de conversión, biocombustibles sólidos, líquidos y gaseosos, digestión anaeróbica, sostenibilidad y regulación. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de biomasa y biocombustibles.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de biomasa y biocombustibles en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-006 |
+| **slug** | geotermia-y-energia-del-mar |
+| **title** | Geotermia y Energía del Mar |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Energía geotérmica, energía mareomotriz, energía undimotriz, recursos geotérmicos, plantas geotérmicas y energía del océano. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en biomasa y biocombustibles.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Tipos de biomasa
-- Biomasa agrícola y forestal (`L001.html`)
-- Residuos urbanos y orgánicos (`L002.html`)
-- Cultivos energéticos (`L003.html`)
-- Algas y biomasa acuática (`L004.html`)
-- Características energéticas (`L005.html`)
-
-### Módulo 2: Procesos de conversión
-- Combustión directa (`L006.html`)
-- Gasificación y pirólisis (`L007.html`)
-- Digestión anaeróbica (`L008.html`)
-- Producción de biogás (`L009.html`)
-- Biodiésel y bioetanol (`L010.html`)
-
-### Módulo 3: Sostenibilidad y regulación
-- Cadena de valor sostenible (`L011.html`)
-- Certificación de biomasa (`L012.html`)
-- Impacto en uso de suelo (`L013.html`)
-- Regulación de biocombustibles (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-006.
+- Comprender los fundamentos de geotermia y energía del mar.
+- Aplicar los conceptos de geotermia y energía del mar en casos prácticos.
+- Evaluar los resultados de aprendizaje de geotermia y energía del mar.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de geotermia y energía del mar.
+- Describir procesos relacionados con geotermia y energía del mar.
+- Aplicar geotermia y energía del mar en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

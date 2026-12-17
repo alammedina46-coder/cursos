@@ -1,86 +1,70 @@
-# Gestión de Negocio Floral
+# COURSE_FLO-009
 
-**ID:** FLO-009
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Negocio Floral
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-009/index.html
-**Ficha académica:** docs/COURSE_FLO-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Negocio Floral**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Administración de negocio floral: planificación financiera, marketing para floristerías, ventas por temporada (Día de las Madres, San Valentín), gestión de personal y estrategia de crecimiento. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-009 |
+| **slug** | gestion-de-negocio-floral |
+| **title** | Gestión de Negocio Floral |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Gestión de negocio floral, operación de florería, mercadotecnia de flores, gestión de inventario y administración de negocio floral. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de negocio floral.
+- Aplicar los conceptos de gestión de negocio floral en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de negocio floral.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de negocio floral en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión de negocio floral.
+- Identificar elementos clave de gestión de negocio floral.
+- Describir procesos relacionados con gestión de negocio floral.
+- Aplicar gestión de negocio floral en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Finanzas y planificación
-- Estado de resultados de una floristería (`L001.html`)
-- Costeo de arreglos y servicios (`L002.html`)
-- Planificación financiera anual (`L003.html`)
-- Flujos de caja y capital de trabajo (`L004.html`)
-- Análisis de rentabilidad por producto (`L005.html`)
-
-### Módulo 2: Marketing y ventas estacionales
-- Ventas por temporada (San Valentín, Día de las Madres) (`L006.html`)
-- Marketing para floristerías (`L007.html`)
-- Redes sociales y e-commerce floral (`L008.html`)
-- Programas corporativos y contratos con empresas (`L009.html`)
-- Servicios de suscripción floral (`L010.html`)
-
-### Módulo 3: Crecimiento y estrategia
-- Gestión de personal y equipos (`L011.html`)
-- Expansión y nuevas ubicaciones (`L012.html`)
-- Franquicias y modelos de negocio floral (`L013.html`)
-- Proyecto final: plan de negocio floral completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

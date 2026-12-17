@@ -1,86 +1,70 @@
-# Robots Móviles y Autónomos
+# COURSE_ROB-006
 
-**ID:** ROB-006
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Robots Móviles y Autónomos
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-006/index.html
-**Ficha académica:** docs/COURSE_ROB-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Robots Móviles y Autónomos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Navegación autónoma, SLAM, evitación de obstáculos, planeamiento de rutas, robots terrestres, aéreos y submarinos. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-006 |
+| **slug** | robots-moviles-y-autonomos |
+| **title** | Robots Móviles y Autónomos |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Navegación autónoma, SLAM, evitación de obstáculos, planeamiento de rutas, robots terrestres, aéreos y submarinos. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de robots móviles y autónomos.
+- Aplicar los conceptos de robots móviles y autónomos en casos prácticos.
+- Evaluar los resultados de aprendizaje de robots móviles y autónomos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de robots móviles y autónomos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en robots móviles y autónomos.
+- Identificar elementos clave de robots móviles y autónomos.
+- Describir procesos relacionados con robots móviles y autónomos.
+- Aplicar robots móviles y autónomos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Navegación y localización
-- Odometría y dead reckoning (`L001.html`)
-- SLAM (Localización y Mapeo) (`L002.html`)
-- Filtros de partículas (`L003.html`)
-- Navegación por puntos de referencia (`L004.html`)
-- Localización global (`L005.html`)
-
-### Módulo 2: Planeamiento de rutas
-- Algoritmos de búsqueda (`L006.html`)
-- A* y algoritmos heurísticos (`L007.html`)
-- Evitación de obstáculos dinámicos (`L008.html`)
-- Planeamiento de trayectorias (`L009.html`)
-- Optimización de rutas (`L010.html`)
-
-### Módulo 3: Robots autónomos especializados
-- Robots terrestres autónomos (`L011.html`)
-- Vehículos aéreos no tripulados (`L012.html`)
-- Robots submarinos (`L013.html`)
-- Robots de servicio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

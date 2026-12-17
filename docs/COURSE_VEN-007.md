@@ -1,86 +1,70 @@
-# Ventas B2B
+# COURSE_VEN-007
 
-**ID:** VEN-007
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Ventas B2B
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-007/index.html
-**Ficha académica:** docs/COURSE_VEN-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Ventas B2B**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Ventas entre empresas: ciclos de venta más largos, múltiples decisores, licitaciones, contratos corporativos y estrategias para ventas a organizaciones. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-007 |
+| **slug** | ventas-b2b |
+| **title** | Ventas B2B |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Ventas business-to-business, cómo vender a empresas, gestionar cuentas corporativas y ciclos de venta largos. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de ventas b2b.
+- Aplicar los conceptos de ventas b2b en casos prácticos.
+- Evaluar los resultados de aprendizaje de ventas b2b.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de ventas b2b en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en ventas b2b.
+- Identificar elementos clave de ventas b2b.
+- Describir procesos relacionados con ventas b2b.
+- Aplicar ventas b2b en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Ventas B2B vs B2C
-- Diferencias clave entre B2B y B2C (`L001.html`)
-- Ciclos de venta más largos en B2B (`L002.html`)
-- Múltiples decisores y stakeholders (`L003.html`)
-- Valor empresarial vs valor personal (`L004.html`)
-- Relaciones a largo plazo en B2B (`L005.html`)
-
-### Módulo 2: Proceso de venta corporativa
-- Identificar el comprador organizacional (`L006.html`)
-- Navegar la estructura de la empresa (`L007.html`)
-- Licitaciones y procesos de compra (`L008.html`)
-- Propuestas corporativas (`L009.html`)
-- Negociación con comités de compra (`L010.html`)
-
-### Módulo 3: Cuentas estratégicas
-- Account-based marketing (ABM) (`L011.html`)
-- Gestionar cuentas clave (key accounts) (`L012.html`)
-- Expandir dentro de la organización (`L013.html`)
-- Retener clientes corporativos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

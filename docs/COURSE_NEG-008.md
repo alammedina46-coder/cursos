@@ -1,86 +1,70 @@
-# Innovación en Modelos de Negocio
+# COURSE_NEG-008
 
-**ID:** NEG-008
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Innovación en Modelos de Negocio
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-008/index.html
-**Ficha académica:** docs/COURSE_NEG-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Innovación en Modelos de Negocio**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo innovar en tu modelo de negocio, adaptarte a cambios del mercado, crear nuevas fuentes de ingresos y mantener tu empresa competitiva. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-008 |
+| **slug** | innovacion-en-modelos-de-negocio |
+| **title** | Innovación en Modelos de Negocio |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Innovación de modelos de negocio, cómo crear nuevos modelos y disruptar mercados. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de innovación en modelos de negocio.
+- Aplicar los conceptos de innovación en modelos de negocio en casos prácticos.
+- Evaluar los resultados de aprendizaje de innovación en modelos de negocio.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de innovación en modelos de negocio en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en innovación en modelos de negocio.
+- Identificar elementos clave de innovación en modelos de negocio.
+- Describir procesos relacionados con innovación en modelos de negocio.
+- Aplicar innovación en modelos de negocio en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Innovar el modelo de negocio
-- Qué es la innovación de modelos de negocio (`L001.html`)
-- Cuándo innovar tu modelo de negocio (`L002.html`)
-- Patrones de innovación de modelos (`L003.html`)
-- Canvas de innovación de modelos (`L004.html`)
-- Casos de innovación exitosa (`L005.html`)
-
-### Módulo 2: Nuevas fuentes de ingresos
-- Diversificar ingresos del negocio (`L006.html`)
-- Modelos de suscripción (`L007.html`)
-- Modelos de plataforma y marketplace (`L008.html`)
-- Modelos freemium y de bajo costo (`L009.html`)
-- Crear paquetes y bundles (`L010.html`)
-
-### Módulo 3: Adaptarse al mercado
-- Detectar cambios en el mercado (`L011.html`)
-- Pivotar tu negocio cuando sea necesario (`L012.html`)
-- Innovación continua (`L013.html`)
-- Mantener la ventaja competitiva (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

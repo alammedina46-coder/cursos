@@ -1,86 +1,70 @@
-# Sostenibilidad Hotelera
+# COURSE_HOT-008
 
-**ID:** HOT-008
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Sostenibilidad Hotelera
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-008/index.html
-**Ficha académica:** docs/COURSE_HOT-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sostenibilidad Hotelera**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Prácticas sostenibles en hotelería: eficiencia energética, gestión del agua, reducción de residuos, abastecimiento local, certificaciones verdes y responsabilidad social corporativa en la industria hotelera. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-008 |
+| **slug** | sostenibilidad-hotelera |
+| **title** | Sostenibilidad Hotelera |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Prácticas sostenibles en hotelería: eficiencia energética, gestión del agua, reducción de residuos, abastecimiento local, certificaciones verdes y responsabilidad social corporativa en la industria hotelera. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sostenibilidad hotelera.
+- Aplicar los conceptos de sostenibilidad hotelera en casos prácticos.
+- Evaluar los resultados de aprendizaje de sostenibilidad hotelera.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sostenibilidad hotelera en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en sostenibilidad hotelera.
+- Identificar elementos clave de sostenibilidad hotelera.
+- Describir procesos relacionados con sostenibilidad hotelera.
+- Aplicar sostenibilidad hotelera en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Eficiencia energética y agua
-- Gestión de energía en hoteles (`L001.html`)
-- Consumo y ahorro de agua (`L002.html`)
-- Energías renovables en hotelería (`L003.html`)
-- Iluminación y climatización eficiente (`L004.html`)
-- Monitoreo y reporte de consumo (`L005.html`)
-
-### Módulo 2: Gestión de residuos y abastecimiento
-- Reducción y gestión de residuos (`L006.html`)
-- Plástico cero y economía circular (`L007.html`)
-- Abastecimiento local y sostenible (`L008.html`)
-- Menús sostenibles y KM 0 (`L009.html`)
-- Gestión de alimentos sobrantes (`L010.html`)
-
-### Módulo 3: Certificaciones y RSC hotelera
-- Certificaciones verdes (LEED, Green Key) (`L011.html`)
-- Responsabilidad social corporativa (`L012.html`)
-- Impacto comunitario y local (`L013.html`)
-- Reporte de sostenibilidad hotelera (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

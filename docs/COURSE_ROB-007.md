@@ -1,86 +1,70 @@
-# Brazo Robótico y Manipulación
+# COURSE_ROB-007
 
-**ID:** ROB-007
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Brazo Robótico y Manipulación
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-007/index.html
-**Ficha académica:** docs/COURSE_ROB-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Brazo Robótico y Manipulación**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de brazos robóticos, cinemática de manipuladores, control de precisión, agarrado de objetos, ensamblaje y aplicaciones industriales. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-007 |
+| **slug** | brazo-robotico-y-manipulacion |
+| **title** | Brazo Robótico y Manipulación |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Diseño de brazos robóticos, cinemática de manipuladores, control de precisión, agarrado de objetos, ensamblaje y aplicaciones industriales. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de brazo robótico y manipulación.
+- Aplicar los conceptos de brazo robótico y manipulación en casos prácticos.
+- Evaluar los resultados de aprendizaje de brazo robótico y manipulación.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de brazo robótico y manipulación en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en brazo robótico y manipulación.
+- Identificar elementos clave de brazo robótico y manipulación.
+- Describir procesos relacionados con brazo robótico y manipulación.
+- Aplicar brazo robótico y manipulación en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño de brazos robóticos
-- Grados de libertad (`L001.html`)
-- Estructura de manipuladores (`L002.html`)
-- Juntas y acoplamientos (`L003.html`)
-- Reductores y transmisiones (`L004.html`)
-- Efectores finales (`L005.html`)
-
-### Módulo 2: Cinemática de manipuladores
-- Cinemática directa del brazo (`L006.html`)
-- Cinemática inversa del brazo (`L007.html`)
-- Jacobián y singularidades (`L008.html`)
-- Espacio de trabajo (`L009.html`)
-- Destreza y manipulación (`L010.html`)
-
-### Módulo 3: Control de precisión
-- Control de posición (`L011.html`)
-- Control de fuerza (`L012.html`)
-- Agarrado y sujeción (`L013.html`)
-- Tareas de ensamblaje (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

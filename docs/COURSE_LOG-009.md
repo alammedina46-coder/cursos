@@ -1,86 +1,70 @@
-# Logística de Alimentos y Farmacia
+# COURSE_LOG-009
 
-**ID:** LOG-009
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Logística de Alimentos y Farmacia
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-009/index.html
-**Ficha académica:** docs/COURSE_LOG-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Proyectos Logísticos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cadena de frío, logística alimentaria, logística farmacéutica, normativa sanitaria, trazabilidad, almacenamiento controlado y distribución sensible. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de logística de alimentos y farmacia.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de logística de alimentos y farmacia en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-009 |
+| **slug** | gestion-de-proyectos-logisticos |
+| **title** | Gestión de Proyectos Logísticos |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Gestión de proyectos logísticos, planificación de proyectos de supply chain, implementación de WMS, apertura de centros de distribución y gestión del cambio. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en logística de alimentos y farmacia.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Cadena de frío
-- Fundamentos de cadena de frío (`L001.html`)
-- Almacenamiento refrigerado y congelado (`L002.html`)
-- Transporte refrigerado (`L003.html`)
-- Monitoreo de temperatura (`L004.html`)
-- Pérdidas en cadena de frío (`L005.html`)
-
-### Módulo 2: Logística alimentaria
-- Logística de productos frescos (`L006.html`)
-- Logística de productos congelados (`L007.html`)
-- Seguridad alimentaria en logística (`L008.html`)
-- Trazabilidad de alimentos (`L009.html`)
-- Normativa sanitaria alimentaria (`L010.html`)
-
-### Módulo 3: Logística farmacéutica
-- Logística de medicamentos (`L011.html`)
-- Cadena de frío farmacéutica (`L012.html`)
-- Normativa de buenas prácticas de distribución (`L013.html`)
-- Logística clínica y de ensayos (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-009.
+- Comprender los fundamentos de gestión de proyectos logísticos.
+- Aplicar los conceptos de gestión de proyectos logísticos en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de proyectos logísticos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de gestión de proyectos logísticos.
+- Describir procesos relacionados con gestión de proyectos logísticos.
+- Aplicar gestión de proyectos logísticos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

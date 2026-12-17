@@ -1,86 +1,70 @@
-# Fundamentos de Peluquería y Estética
+# COURSE_PEL-001
 
-**ID:** PEL-001
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Peluquería y Estética
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-001/index.html
-**Ficha académica:** docs/COURSE_PEL-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Peluquería y Estética**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción a la peluquería y estética: anatomía del cabello y piel, higiene y desinfección, herramientas básicas, corte de cabello sencillo, peinado básico y fundamentos de cuidado personal. Curso de nivel L0 para personas sin experiencia en peluquería.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-001 |
+| **slug** | fundamentos-de-peluqueria-y-estetica |
+| **title** | Fundamentos de Peluquería y Estética |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Fundamentos de peluquería y estética: técnicas básicas de corte, coloración capilar, peinados, tratamientos capilares, maquillaje, y estética facial. Curso de nivel L0. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundamentos de peluquería y estética.
+- Aplicar los conceptos de fundamentos de peluquería y estética en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de peluquería y estética.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundamentos de peluquería y estética en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en fundamentos de peluquería y estética.
+- Identificar elementos clave de fundamentos de peluquería y estética.
+- Describir procesos relacionados con fundamentos de peluquería y estética.
+- Aplicar fundamentos de peluquería y estética en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Introducción a peluquería y estética
-- Historia de la peluquería y la estética (`L001.html`)
-- Anatomía del cabello y el cuero cabelludo (`L002.html`)
-- Anatomía de la piel y tipos de piel (`L003.html`)
-- Higiene y desinfección en el salón (`L004.html`)
-- Herramientas y equipamiento básico (`L005.html`)
-
-### Módulo 2: Corte y peinado básico
-- Corte de cabello recto y en capas (`L006.html`)
-- Peinado básico (secado, plancha, rizador) (`L007.html`)
-- Trenzas y recogidos simples (`L008.html`)
-- Corte de barba y bigote (`L009.html`)
-- Proyecto final: look completo básico (`L010.html`)
-
-### Módulo 3: Cuidado personal
-- Lavado y acondicionamiento del cabello (`L011.html`)
-- Cuidado de la piel facial (`L012.html`)
-- Cuidado de manos y uñas básico (`L013.html`)
-- Hábitos de belleza y bienestar (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

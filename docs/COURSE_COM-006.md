@@ -1,86 +1,70 @@
-# Comunicación Digital
+# COURSE_COM-006
 
-**ID:** COM-006
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Comunicación Digital
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-006/index.html
-**Ficha académica:** docs/COURSE_COM-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Comunicación Digital**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo comunicarte efectivamente por canales digitales: email, mensajería, videollamadas, redes sociales y herramientas de colaboración remota. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-006 |
+| **slug** | comunicacion-digital |
+| **title** | Comunicación Digital |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Cómo comunicar por email, redes sociales, videollamadas y herramientas de colaboración remota. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de comunicación digital.
+- Aplicar los conceptos de comunicación digital en casos prácticos.
+- Evaluar los resultados de aprendizaje de comunicación digital.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de comunicación digital en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en comunicación digital.
+- Identificar elementos clave de comunicación digital.
+- Describir procesos relacionados con comunicación digital.
+- Aplicar comunicación digital en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Comunicación por escrito digital
-- Escribir emails profesionales (`L001.html`)
-- Mensajería instantánea en el trabajo (`L002.html`)
-- Comunicar en redes sociales profesionales (`L003.html`)
-- Tono y estilo en comunicación digital (`L004.html`)
-- Evitar malentendidos por escrito (`L005.html`)
-
-### Módulo 2: Videollamadas y reuniones virtuales
-- Conducir videollamadas efectivas (`L006.html`)
-- Presencia en cámara (`L007.html`)
-- Gestionar reuniones virtuales (`L008.html`)
-- Herramientas de colaboración remota (`L009.html`)
-- Seguimiento después de reuniones virtuales (`L010.html`)
-
-### Módulo 3: Colaboración remota
-- Trabajar en equipos distribuidos (`L011.html`)
-- Documentar decisiones y acuerdos (`L012.html`)
-- Mantener la cohesión del equipo remoto (`L013.html`)
-- Comunicación asíncrona efectiva (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Gestión de Objeciones
+# COURSE_VEN-005
 
-**ID:** VEN-005
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Objeciones
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-005/index.html
-**Ficha académica:** docs/COURSE_VEN-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Objeciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo anticipar, prevenir y manejar objeciones de precio, producto, competencia y momento, convirtiendo los 'no' en oportunidades de venta. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-005 |
+| **slug** | gestion-de-objeciones |
+| **title** | Gestión de Objeciones |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Cómo manejar objeciones comunes en ventas, responder a preocupaciones del cliente y mantener la conversación. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de objeciones.
+- Aplicar los conceptos de gestión de objeciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de objeciones.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de objeciones en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en gestión de objeciones.
+- Identificar elementos clave de gestión de objeciones.
+- Describir procesos relacionados con gestión de objeciones.
+- Aplicar gestión de objeciones en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tipos de objeciones
-- Objeciones de precio (`L001.html`)
-- Objeciones del producto o servicio (`L002.html`)
-- Objeciones de la competencia (`L003.html`)
-- Objeciones de momento o prioridad (`L004.html`)
-- Objeciones ocultas vs reales (`L005.html`)
-
-### Módulo 2: Métodos de manejo
-- Escuchar sin interrumpir (`L006.html`)
-- Validar la preocupación del cliente (`L007.html`)
-- Hacer preguntas aclaratorias (`L008.html`)
-- Responder con beneficios concretos (`L009.html`)
-- Confirmar que la objeción quedó resuelta (`L010.html`)
-
-### Módulo 3: Prevención de objeciones
-- Anticipar objeciones comunes (`L011.html`)
-- Abordar objeciones antes de que surjan (`L012.html`)
-- Usar pruebas sociales para prevenir objeciones (`L013.html`)
-- Convertir objeciones en cierres (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

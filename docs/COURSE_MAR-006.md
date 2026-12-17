@@ -1,88 +1,70 @@
-# Contaminación Marina y Gestión de Residuos
+# COURSE_MAR-006
 
-**ID:** MAR-006
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Contaminación Marina y Gestión de Residuos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-006/index.html
-**Ficha académica:** docs/COURSE_MAR-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Contaminación Marina y Gestión de Residuos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tipos de contaminación marina, plásticos, derrames de petróleo, aguas residuales, monitoreo y estrategias de mitigación.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-006 |
+| **slug** | contaminacion-marina-y-gestion-de-residuos |
+| **title** | Contaminación Marina y Gestión de Residuos |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Tipos de contaminación marina, plásticos, derrames de petróleo, aguas residuales, monitoreo y estrategias de mitigación. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de contaminación marina y gestión de residuos.
+- Aplicar los conceptos de contaminación marina y gestión de residuos en casos prácticos.
+- Evaluar los resultados de aprendizaje de contaminación marina y gestión de residuos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de contaminación marina y gestión de residuos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en contaminación marina y gestión de residuos.
+- Identificar elementos clave de contaminación marina y gestión de residuos.
+- Describir procesos relacionados con contaminación marina y gestión de residuos.
+- Aplicar contaminación marina y gestión de residuos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Contaminantes Marinos
-- Plásticos y microplásticos (`L001.html`)
-- Derrames de petróleo (`L002.html`)
-- Metales pesados y químicos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Aguas Residuales y Eutrofización
-- Descargas de aguas residuales (`L005.html`)
-- Eutrofización y zonas muertas (`L006.html`)
-- Bloom de algas nocivas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Monitoreo y Evaluación
-- Indicadores de calidad del agua (`L009.html`)
-- Muestreo y análisis de contaminantes (`L010.html`)
-- Bioindicadores marinos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Mitigación y Recuperación
-- Limpieza de playas y océanos (`L013.html`)
-- Economía circular y residuos cero (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

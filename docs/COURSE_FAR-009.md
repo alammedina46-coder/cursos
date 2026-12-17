@@ -1,86 +1,70 @@
-# Cosmetología y Productos de Cuidado Personal
+# COURSE_FAR-009
 
-**ID:** FAR-009
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Cosmetología y Productos de Cuidado Personal
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-009/index.html
-**Ficha académica:** docs/COURSE_FAR-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Nutracéuticos y Suplementos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Formulación de cosméticos, ingredientes, seguridad cosmética, normativa, evaluación de productos, mercado cosmético y tendencias. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de cosmetología y productos de cuidado personal.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de cosmetología y productos de cuidado personal en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-009 |
+| **slug** | nutraceuticos-y-suplementos |
+| **title** | Nutracéuticos y Suplementos |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Nutracéuticos, suplementos alimenticios, productos naturales, regulación de suplementos y evidencia científica en nutracéuticos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en cosmetología y productos de cuidado personal.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Formulación cosmética
-- Introducción a la cosmetología (`L001.html`)
-- Tipos de productos cosméticos (`L002.html`)
-- Ingredientes cosméticos (`L003.html`)
-- Formulaciones de cuidado de la piel (`L004.html`)
-- Formulaciones de cuidado del cabello (`L005.html`)
-
-### Módulo 2: Seguridad y normativa
-- Seguridad de productos cosméticos (`L006.html`)
-- Evaluación de seguridad (`L007.html`)
-- Normativa cosmética (`L008.html`)
-- Etiquetado de productos (`L009.html`)
-- Pruebas en productos cosméticos (`L010.html`)
-
-### Módulo 3: Mercado y tendencias
-- Mercado cosmético (`L011.html`)
-- Cosmética natural y orgánica (`L012.html`)
-- Innovación en cosmética (`L013.html`)
-- Tendencias del cuidado personal (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-009.
+- Comprender los fundamentos de nutracéuticos y suplementos.
+- Aplicar los conceptos de nutracéuticos y suplementos en casos prácticos.
+- Evaluar los resultados de aprendizaje de nutracéuticos y suplementos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de nutracéuticos y suplementos.
+- Describir procesos relacionados con nutracéuticos y suplementos.
+- Aplicar nutracéuticos y suplementos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

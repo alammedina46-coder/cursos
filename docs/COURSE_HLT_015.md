@@ -1,80 +1,100 @@
-# Medicina basada en evidencia
+# COURSE_HLT_015
 
-**Facultad:** HLT — Ciencias de la Salud
-**Departamento:** HLT-GEN
-**Nivel:** L3 (Avanzado)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hlt-015/
-**Ficha académica:** docs/COURSE_HLT_015.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Medicina basada en evidencia**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Principios de medicina basada en evidencia, búsqueda de evidencia científica, evaluación de estudios clínicos, jerarquía de evidencia, aplicación clínica, limitaciones de la evidencia. Curso de nivel L3 para aplicar evidencia científica a decisiones de salud.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HLT-015 |
+| **slug** | medicina-basada-en-evidencia |
+| **title** | Medicina basada en evidencia |
+| **faculty_id** | HLT |
+| **department_id** | HLT-hlt |
+| **description** | Principios de medicina basada en evidencia, búsqueda de evidencia científica, evaluación de estudios clínicos, jerarquía de evidencia, aplicación clínica, limitaciones de la evidencia. Curso de nivel L3 para aplicar evidencia científica a decisiones de salud. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de medicina basada en evidencia
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de medicina basada en evidencia
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Avanzado interesados en ciencias de la salud.
+- Comprender los fundamentos de medicina basada en evidencia.
+- Aplicar los conceptos de medicina basada en evidencia en casos prácticos.
+- Evaluar los resultados de aprendizaje de medicina basada en evidencia.
 
-## Módulos y lecciones
+---
 
-El curso contiene 4 módulos con un total de 16 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de medicina basada en evidencia.
+- Describir procesos relacionados con medicina basada en evidencia.
+- Aplicar medicina basada en evidencia en situaciones reales.
 
-Proyecto integrador de Medicina basada en evidencia.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Medicina basada en evidencia
-- Referencias adicionales del área
+Módulos: 4   
+Lecciones totales: 16   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

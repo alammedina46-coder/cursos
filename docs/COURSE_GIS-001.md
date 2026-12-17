@@ -1,88 +1,70 @@
-# Introducción a los Sistemas de Información Geográfica
+# COURSE_GIS-001
 
-**ID:** GIS-001
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a los Sistemas de Información Geográfica
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-001/index.html
-**Ficha académica:** docs/COURSE_GIS-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a los Sistemas de Información Geográfica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de SIG: datos espaciales, proyecciones, capas, simbología, análisis básico y creación de mapas digitales. Curso de nivel L0 para personas sin conocimientos previos de geoprocesamiento.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-001 |
+| **slug** | introduccion-a-los-sistemas-de-informacion-geografica |
+| **title** | Introducción a los Sistemas de Información Geográfica |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Fundamentos de SIG: datos espaciales, proyecciones, capas, simbología, análisis básico y creación de mapas digitales. Curso de nivel L0 para personas sin conocimientos previos de geoprocesamiento. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a los sistemas de información geográfica.
+- Aplicar los conceptos de introducción a los sistemas de información geográfica en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a los sistemas de información geográfica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a los sistemas de información geográfica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a los sistemas de información geográfica.
+- Identificar elementos clave de introducción a los sistemas de información geográfica.
+- Describir procesos relacionados con introducción a los sistemas de información geográfica.
+- Aplicar introducción a los sistemas de información geográfica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de SIG
-- ¿Qué es un Sistema de Información Geográfica? (`L001.html`)
-- Componentes de un SIG (`L002.html`)
-- Datos espaciales: vectores y rásteres (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Proyecciones y Coordenadas
-- Sistemas de referencia de coordenadas (`L005.html`)
-- Proyecciones cartográficas (`L006.html`)
-- Datum y elipsoides (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Capas y Simbología
-- Organización de capas (`L009.html`)
-- Simbología y etiquetado (`L010.html`)
-- Clasificación de datos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Mapas Digitales
-- Diseño de mapas efectivos (`L013.html`)
-- Elementos del mapa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

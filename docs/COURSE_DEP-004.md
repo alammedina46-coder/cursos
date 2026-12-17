@@ -1,86 +1,70 @@
-# Entrenamiento Funcional y Movimiento
+# COURSE_DEP-004
 
-**ID:** DEP-004
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Entrenamiento Funcional y Movimiento
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-004/index.html
-**Ficha académica:** docs/COURSE_DEP-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Entrenamiento Funcional y Movimiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Entrenamiento basado en patrones de movimiento natural, movilidad articular, estabilidad del core, ejercicios funcionales para la vida diaria y prevención de lesiones. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-004 |
+| **slug** | entrenamiento-funcional-y-movimiento |
+| **title** | Entrenamiento Funcional y Movimiento |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Entrenamiento funcional, movimientos naturales, ejercicios con peso corporal, entrenamiento en circuito y movilidad articular. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de entrenamiento funcional y movimiento.
+- Aplicar los conceptos de entrenamiento funcional y movimiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de entrenamiento funcional y movimiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de entrenamiento funcional y movimiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en entrenamiento funcional y movimiento.
+- Identificar elementos clave de entrenamiento funcional y movimiento.
+- Describir procesos relacionados con entrenamiento funcional y movimiento.
+- Aplicar entrenamiento funcional y movimiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Patrones de movimiento
-- Sentadilla, flexión, tracción y empuje (`L001.html`)
-- Rotación y movimiento en 3 planos (`L002.html`)
-- Movilidad articular (caderas, hombros, tobillos) (`L003.html`)
-- Estabilidad del core y zona media (`L004.html`)
-- Equilibrio y propriocepción (`L005.html`)
-
-### Módulo 2: Ejercicios funcionales
-- Ejercicios con kettlebell y mancuernas (`L006.html`)
-- Ejercicios con bandas elásticas (`L007.html`)
-- Medicine ball y ejercicios explosivos (`L008.html`)
-- Entrenamiento en suspensión (TRX) (`L009.html`)
-- Movimiento natural y parkour básico (`L010.html`)
-
-### Módulo 3: Prevención de lesiones y rehabilitación
-- Lesiones comunes en el entrenamiento (`L011.html`)
-- Ejercicios de prevención y prehabilitación (`L012.html`)
-- Movilidad para sedentarismo (`L013.html`)
-- Retorno al entrenamiento post-lesión (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

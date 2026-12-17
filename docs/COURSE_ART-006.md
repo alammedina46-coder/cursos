@@ -1,66 +1,100 @@
 # COURSE_ART-006
 
-**ID:** ART-006
-**Facultad:** ART
-**Departamento:** ART-ILUS
-**Descripción del departamento:** Ilustración y Cómics
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/art-006/index.html
-**Ficha académica:** docs/COURSE_ART-006.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Técnicas de ilustración editorial, infantil y de cómics: guion gráfico, diseño de personajes, entornos, narración secuencial, tinta, digital y publicación.
-**Prerrequisitos:**
-- ART-003 (obligatorio)
-**Objetivos:**
-- Dominar técnicas de ilustración
-- Crear narrativas visuales secuenciales
-- Diseñar personajes y entornos
-- Producir cómics y publicaciones
-**Competencias:**
-- Ilustrar personajes y escenas
-- Crear guiones gráficos
-- Dibujar cómics y tiras
-**Audiencia:** Estudiantes de artes visuales, diseño y creatividad
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Fundamentos de Ilustración (3 lecciones)
-- Narración Visual (4 lecciones)
-- Técnicas de Ilustración (4 lecciones)
-- Cómics y Publicación (2 lecciones)
-  - Módulo 1, Lección 1: Dibujo de personajes (L001.html)
-  - Módulo 1, Lección 2: Expresión y lenguaje corporal (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Guion gráfico y storyboard (L004.html)
-  - Módulo 2, Lección 2: Viñetas y secuencias (L005.html)
-  - Módulo 2, Lección 3: Tiempo y ritmo en la viñeta (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Ilustración con tinta y plumilla (L008.html)
-  - Módulo 3, Lección 2: Ilustración digital (L009.html)
-  - Módulo 3, Lección 3: Color aplicado a la ilustración (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Creación de una historieta corta (L012.html)
-  - Módulo 4, Lección 2: Autoedición y portafolio (L013.html)
-**Proyecto final:** Cómics corto de 4-6 páginas con guion, dibujo, entintado y lettering.
-**Bibliografía:**
-- McCloud (1993) Understanding Comics
-- Eisner (1985) Comics and Sequential Art
-- Lodwick (2010) Illustration
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Ilustración y Cómics**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ART-006 |
+| **slug** | ilustracion-y-comics |
+| **title** | Ilustración y Cómics |
+| **faculty_id** | ART |
+| **department_id** | ART-art |
+| **description** | Técnicas de ilustración editorial, infantil y de cómics: guion gráfico, diseño de personajes, entornos, narración secuencial, tinta, digital y publicación. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de ilustración y cómics.
+- Aplicar los conceptos de ilustración y cómics en casos prácticos.
+- Evaluar los resultados de aprendizaje de ilustración y cómics.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de ilustración y cómics.
+- Describir procesos relacionados con ilustración y cómics.
+- Aplicar ilustración y cómics en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

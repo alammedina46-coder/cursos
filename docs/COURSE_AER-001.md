@@ -1,88 +1,70 @@
-# Introducción a la Ingeniería Aeroespacial
+# COURSE_AER-001
 
-**ID:** AER-001
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Ingeniería Aeroespacial
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-001/index.html
-**Ficha académica:** docs/COURSE_AER-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Ingeniería Aeroespacial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la ingeniería aeroespacial: historia del vuelo, atmósfera, principios de aerodinámica, propulsión básica y sistemas de aeronaves y naves espaciales. Curso de nivel L0 para personas sin conocimientos previos.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-001 |
+| **slug** | introduccion-a-la-ingenieria-aeroespacial |
+| **title** | Introducción a la Ingeniería Aeroespacial |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Fundamentos de la ingeniería aeroespacial: historia del vuelo, atmósfera, principios de aerodinámica, propulsión básica y sistemas de aeronaves y naves espaciales. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la ingeniería aeroespacial.
+- Aplicar los conceptos de introducción a la ingeniería aeroespacial en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la ingeniería aeroespacial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la ingeniería aeroespacial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la ingeniería aeroespacial.
+- Identificar elementos clave de introducción a la ingeniería aeroespacial.
+- Describir procesos relacionados con introducción a la ingeniería aeroespacial.
+- Aplicar introducción a la ingeniería aeroespacial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Historia y Fundamentos del Vuelo
-- Historia de la aviación y el espacio (`L001.html`)
-- La atmósfera terrestre (`L002.html`)
-- Principios básicos de aerodinámica (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Propulsión y Sistemas
-- Tipos de motores aeroespaciales (`L005.html`)
-- Sistemas de una aeronave (`L006.html`)
-- Introducción a naves espaciales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Estructuras y Materiales
-- Materiales aeroespaciales (`L009.html`)
-- Estructuras de aeronaves (`L010.html`)
-- Fatiga y falla estructural (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Operaciones y Seguridad
-- Operaciones de vuelo básicas (`L013.html`)
-- Seguridad en la aviación (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

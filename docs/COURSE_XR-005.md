@@ -1,88 +1,70 @@
-# Diseño de Experiencias Inmersivas
+# COURSE_XR-005
 
-**ID:** XR-005
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Diseño de Experiencias Inmersivas
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-005/index.html
-**Ficha académica:** docs/COURSE_XR-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diseño de Experiencias Inmersivas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño UX/UI para experiencias XR: principios de diseño inmersivo, comodidad del usuario, interacción natural, sonido espacial y accesibilidad en entornos virtuales.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-005 |
+| **slug** | diseno-de-experiencias-inmersivas |
+| **title** | Diseño de Experiencias Inmersivas |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Diseño UX/UI para experiencias XR: principios de diseño inmersivo, comodidad del usuario, interacción natural, sonido espacial y accesibilidad en entornos virtuales. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de diseño de experiencias inmersivas.
+- Aplicar los conceptos de diseño de experiencias inmersivas en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño de experiencias inmersivas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de diseño de experiencias inmersivas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en diseño de experiencias inmersivas.
+- Identificar elementos clave de diseño de experiencias inmersivas.
+- Describir procesos relacionados con diseño de experiencias inmersivas.
+- Aplicar diseño de experiencias inmersivas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Principios de Diseño XR
-- Diseño inmersivo vs tradicional (`L001.html`)
-- Comodidad y náuseas por movimiento (`L002.html`)
-- Presencia y sensación de inmersión (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Interacción Natural
-- Gestos y comandos de voz (`L005.html`)
-- Interacción con las manos (`L006.html`)
-- Retroalimentación háptica (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Sonido Espacial
-- Audio 3D en XR (`L009.html`)
-- Localización de sonido (`L010.html`)
-- Diseño sonoro inmersivo (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Accesibilidad XR
-- XR accesible para todos (`L013.html`)
-- Pruebas de usabilidad inmersiva (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

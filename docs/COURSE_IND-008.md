@@ -1,86 +1,70 @@
-# Gestión de Proyectos Industriales
+# COURSE_IND-008
 
-**ID:** IND-008
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Proyectos Industriales
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-008/index.html
-**Ficha académica:** docs/COURSE_IND-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Mantenimiento Industrial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Metodologías de gestión de proyectos, PMI/PMBOK, alcance, tiempos, costos, calidad, riesgos, adquisiciones y cierre de proyectos industriales. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gestión de proyectos industriales.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gestión de proyectos industriales en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-008 |
+| **slug** | mantenimiento-industrial |
+| **title** | Mantenimiento Industrial |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Mantenimiento industrial, mantenimiento preventivo, correctivo y predictivo, gestión de activos y mantenimiento de equipos industriales. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en gestión de proyectos industriales.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos de gestión de proyectos
-- Ciclo de vida del proyecto (`L001.html`)
-- Áreas de conocimiento del PMBOK (`L002.html`)
-- Definición de alcance (`L003.html`)
-- Estructura de desglose del trabajo (WBS) (`L004.html`)
-- Partes interesadas (`L005.html`)
-
-### Módulo 2: Tiempos, costos y calidad
-- Planeación de tiempos (CPM, PERT) (`L006.html`)
-- Presupuesto y control de costos (`L007.html`)
-- Gestión de la calidad en proyectos (`L008.html`)
-- Gestión de riesgos (`L009.html`)
-- Adquisiciones y contrataciones (`L010.html`)
-
-### Módulo 3: Ejecución y cierre
-- Ejecución y monitoreo del proyecto (`L011.html`)
-- Control de cambios (`L012.html`)
-- Cierre del proyecto (`L013.html`)
-- Lecciones aprendidas (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-008.
+- Comprender los fundamentos de mantenimiento industrial.
+- Aplicar los conceptos de mantenimiento industrial en casos prácticos.
+- Evaluar los resultados de aprendizaje de mantenimiento industrial.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de mantenimiento industrial.
+- Describir procesos relacionados con mantenimiento industrial.
+- Aplicar mantenimiento industrial en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

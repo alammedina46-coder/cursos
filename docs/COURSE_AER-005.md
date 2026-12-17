@@ -1,88 +1,70 @@
-# Estructuras Aeroespaciales
+# COURSE_AER-005
 
-**ID:** AER-005
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Estructuras Aeroespaciales
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-005/index.html
-**Ficha académica:** docs/COURSE_AER-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estructuras Aeroespaciales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis estructural de aeronaves y naves espaciales: esfuerzos, deformaciones, materiales compuestos, fatiga y diseño estructural.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-005 |
+| **slug** | estructuras-aeroespaciales |
+| **title** | Estructuras Aeroespaciales |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Análisis estructural de aeronaves y naves espaciales: esfuerzos, deformaciones, materiales compuestos, fatiga y diseño estructural. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estructuras aeroespaciales.
+- Aplicar los conceptos de estructuras aeroespaciales en casos prácticos.
+- Evaluar los resultados de aprendizaje de estructuras aeroespaciales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estructuras aeroespaciales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en estructuras aeroespaciales.
+- Identificar elementos clave de estructuras aeroespaciales.
+- Describir procesos relacionados con estructuras aeroespaciales.
+- Aplicar estructuras aeroespaciales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Análisis de Esfuerzos
-- Esfuerzos y deformaciones (`L001.html`)
-- Vigas y estructuras de ala (`L002.html`)
-- Teoría de la elasticidad (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Materiales Aeroespaciales
-- Aleaciones de aluminio y titanio (`L005.html`)
-- Materiales compuestos (`L006.html`)
-- Cerámicas y materiales avanzados (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Fatiga y Fractura
-- Fatiga estructural (`L009.html`)
-- Mecánica de fractura (`L010.html`)
-- Inspección y mantenimiento (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Diseño Estructural
-- Diseño de estructuras de aeronaves (`L013.html`)
-- Certificación estructural (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Gestión de Equipos
+# COURSE_LDR-002
 
-**ID:** LDR-002
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Equipos
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-002/index.html
-**Ficha académica:** docs/COURSE_LDR-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Equipos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo formar, organizar y gestionar equipos de trabajo, definir roles y responsabilidades, delegar eficazmente y mantener la cohesión del equipo. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-002 |
+| **slug** | gestion-de-equipos |
+| **title** | Gestión de Equipos |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo liderar equipos, delegar tareas y gestionar el desempeño de grupos de trabajo. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de equipos.
+- Aplicar los conceptos de gestión de equipos en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de equipos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de equipos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en gestión de equipos.
+- Identificar elementos clave de gestión de equipos.
+- Describir procesos relacionados con gestión de equipos.
+- Aplicar gestión de equipos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Formar equipos
-- Qué es un equipo de trabajo (`L001.html`)
-- Etapas de formación de equipos (`L002.html`)
-- Seleccionar miembros del equipo (`L003.html`)
-- Definir roles y responsabilidades (`L004.html`)
-- Establecer normas del equipo (`L005.html`)
-
-### Módulo 2: Organizar el equipo
-- Estructura del equipo (`L006.html`)
-- Asignar tareas y cargas de trabajo (`L007.html`)
-- Delegar eficazmente (`L008.html`)
-- Dar autonomía al equipo (`L009.html`)
-- Seguimiento de entregas (`L010.html`)
-
-### Módulo 3: Cohesión del equipo
-- Crear confianza en el equipo (`L011.html`)
-- Fomentar la colaboración (`L012.html`)
-- Celebrar logros del equipo (`L013.html`)
-- Mantener la motivación del equipo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

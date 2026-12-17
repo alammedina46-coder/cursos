@@ -1,86 +1,70 @@
-# Destinos Turísticos y Atractivos
+# COURSE_TUR-008
 
-**ID:** TUR-008
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Destinos Turísticos y Atractivos
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-008/index.html
-**Ficha académica:** docs/COURSE_TUR-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Turismo de Aventura y Naturaleza**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de destinos, planificación turística, atractivos naturales y culturales, infraestructura turística, señalización, accesibilidad y gestión de destinos. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de destinos turísticos y atractivos.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de destinos turísticos y atractivos en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-008 |
+| **slug** | turismo-de-aventura-y-naturaleza |
+| **title** | Turismo de Aventura y Naturaleza |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Turismo de aventura, turismo de naturaleza, actividades al aire libre, senderismo, deportes de aventura y guía de turismo. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en destinos turísticos y atractivos.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Desarrollo de destinos
-- Planificación de destinos turísticos (`L001.html`)
-- Ciclo de vida del destino (`L002.html`)
-- Zonificación turística (`L003.html`)
-- Infraestructura turística (`L004.html`)
-- Accesibilidad turística (`L005.html`)
-
-### Módulo 2: Atractivos naturales y culturales
-- Atractivos naturales (`L006.html`)
-- Atractivos culturales y patrimoniales (`L007.html`)
-- Patrimonio mundial y turismo (`L008.html`)
-- Parques naturales y áreas protegidas (`L009.html`)
-- Turismo de aventura (`L010.html`)
-
-### Módulo 3: Gestión de destinos
-- Organizaciones de gestión de destinos (DMO) (`L011.html`)
-- Señalización turística (`L012.html`)
-- Calidad y normas de servicio (`L013.html`)
-- Futuro de los destinos turísticos (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-008.
+- Comprender los fundamentos de turismo de aventura y naturaleza.
+- Aplicar los conceptos de turismo de aventura y naturaleza en casos prácticos.
+- Evaluar los resultados de aprendizaje de turismo de aventura y naturaleza.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de turismo de aventura y naturaleza.
+- Describir procesos relacionados con turismo de aventura y naturaleza.
+- Aplicar turismo de aventura y naturaleza en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

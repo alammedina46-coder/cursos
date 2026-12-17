@@ -1,86 +1,70 @@
-# Gestión Avanzada de Operaciones Gastronómicas
+# COURSE_GAST-010
 
-**ID:** GAST-010
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión Avanzada de Operaciones Gastronómicas
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-010/index.html
-**Ficha académica:** docs/COURSE_GAST-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión Avanzada de Operaciones Gastronómicas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión corporativa de restaurantes y cadenas de alimentos: expansión, franquicias, control de calidad en múltiples ubicaciones, estrategia de marca gastronómica y liderazgo de equipos de cocina y sala. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-010 |
+| **slug** | gestion-avanzada-de-operaciones-gastronomicas |
+| **title** | Gestión Avanzada de Operaciones Gastronómicas |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Gestión de operaciones gastronómicas a gran escala, cadenas de restaurantes, control de calidad, eficiencia operativa y rentabilidad empresarial. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión avanzada de operaciones gastronómicas.
+- Aplicar los conceptos de gestión avanzada de operaciones gastronómicas en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión avanzada de operaciones gastronómicas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión avanzada de operaciones gastronómicas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión avanzada de operaciones gastronómicas.
+- Identificar elementos clave de gestión avanzada de operaciones gastronómicas.
+- Describir procesos relacionados con gestión avanzada de operaciones gastronómicas.
+- Aplicar gestión avanzada de operaciones gastronómicas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Gestión de operaciones gastronómicas
-- Operaciones de restaurantes y cadenas (`L001.html`)
-- Control de calidad en múltiples sedes (`L002.html`)
-- Estándares operativos (SOP) en gastronomía (`L003.html`)
-- Auditorías de operación (`L004.html`)
-- Mejora continua en operaciones (`L005.html`)
-
-### Módulo 2: Expansión y franquicias
-- Modelo de franquicia gastronómica (`L006.html`)
-- Expansión de marcas de restaurantes (`L007.html`)
-- Selección de ubicaciones y locales (`L008.html`)
-- Contratos y acuerdos de franquicia (`L009.html`)
-- Gestión de redes de restaurantes (`L010.html`)
-
-### Módulo 3: Estrategia y liderazgo gastronómico
-- Marca y posicionamiento gastronómico (`L011.html`)
-- Innovación en concepto de restaurante (`L012.html`)
-- Liderazgo de equipos de cocina y sala (`L013.html`)
-- Estrategia corporativa gastronómica (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

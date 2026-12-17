@@ -1,70 +1,100 @@
 # COURSE_LAW-009
 
-**ID:** LAW-009
-**Facultad:** LAW
-**Departamento:** LAW-LIT
-**Descripción del departamento:** Litigación y Argumentación
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/law-009/index.html
-**Ficha académica:** docs/COURSE_LAW-009.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Teoría de la argumentación jurídica, teoría de la prueba, técnicas de litigación oral, interrogatorio y contrainterrogatorio, alegatos, ética profesional.
-**Prerrequisitos:**
-- LAW-001 (obligatorio)
-- LAW-003 (recomendado)
-- LAW-004 (recomendado)
-**Objetivos:**
-- Entender teoría de la argumentación jurídica
-- Conocer teoría de la prueba
-- Dominar técnicas de litigación oral
-- Entender ética profesional del abogado
-**Competencias:**
-- Realizar interrogatorio y contrainterrogatorio
-- Redactar alegatos de apertura y cierre
-- Simular una audiencia judicial
-**Audiencia:** Estudiantes de derecho y profesionales del área jurídica
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Argumentación Jurídica (3 lecciones)
-- Teoría de la Prueba (3 lecciones)
-- Litigación Oral (3 lecciones)
-- Ética Profesional (3 lecciones)
-- Proyecto de Litigación (2 lecciones)
-  - Módulo 1, Lección 1: Teoría de la argumentación (L001.html)
-  - Módulo 1, Lección 2: Silogismo jurídico y reglas de derivación (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Carga de la prueba y estándar probatorio (L004.html)
-  - Módulo 2, Lección 2: Medios de prueba (L005.html)
-  - Módulo 2, Lección 3: Evaluación módulo 2 (L006.html)
-  - Módulo 3, Lección 1: Alegatos de apertura y cierre (L007.html)
-  - Módulo 3, Lección 2: Interrogatorio y contrainterrogatorio (L008.html)
-  - Módulo 3, Lección 3: Evaluación módulo 3 (L009.html)
-  - Módulo 4, Lección 1: Deontología del abogado (L010.html)
-  - Módulo 4, Lección 2: Confidencialidad y conflicto de intereses (L011.html)
-  - Módulo 4, Lección 3: Evaluación módulo 4 (L012.html)
-  - Módulo 5, Lección 1: Juicio simulado (L013.html)
-  - Módulo 5, Lección 2: Proyecto: Alegatos en juicio simulado (L014.html)
-**Proyecto final:** Alegatos en juicio simulado — presentación oral de apertura y cierre con fundamentación probatoria.
-**Bibliografía:**
-- Lubet (2018) Modern Trial Advocacy
-- Nieto (2016) Argumentación Jurídica
-- Posner (1999) The Problematics of Moral and Legal Theory
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Litigación y Argumentación Jurídica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | LAW-009 |
+| **slug** | litigacion-y-argumentacion-juridica |
+| **title** | Litigación y Argumentación Jurídica |
+| **faculty_id** | LAW |
+| **department_id** | LAW-law |
+| **description** | Teoría de la argumentación jurídica, teoría de la prueba, técnicas de litigación oral, interrogatorio y contrainterrogatorio, alegatos, ética profesional del abogado. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de litigación y argumentación jurídica.
+- Aplicar los conceptos de litigación y argumentación jurídica en casos prácticos.
+- Evaluar los resultados de aprendizaje de litigación y argumentación jurídica.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de litigación y argumentación jurídica.
+- Describir procesos relacionados con litigación y argumentación jurídica.
+- Aplicar litigación y argumentación jurídica en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 5   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

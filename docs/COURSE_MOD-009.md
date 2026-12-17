@@ -1,86 +1,70 @@
-# Producción y Gestión de Colecciones
+# COURSE_MOD-009
 
-**ID:** MOD-009
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Producción y Gestión de Colecciones
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-009/index.html
-**Ficha académica:** docs/COURSE_MOD-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Producción y Gestión de Colecciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión de producción de moda: planificación de colecciones, gestión de proveedores, control de calidad, costeo de producción, logística y lanzamiento comercial de colecciones. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-009 |
+| **slug** | produccion-y-gestion-de-colecciones |
+| **title** | Producción y Gestión de Colecciones |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Producción de colecciones, planificación de temporada, gestión de proveedores, control de calidad y logística de moda. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de producción y gestión de colecciones.
+- Aplicar los conceptos de producción y gestión de colecciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de producción y gestión de colecciones.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de producción y gestión de colecciones en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en producción y gestión de colecciones.
+- Identificar elementos clave de producción y gestión de colecciones.
+- Describir procesos relacionados con producción y gestión de colecciones.
+- Aplicar producción y gestión de colecciones en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Planificación de colecciones
-- Calendario de colecciones (temporadas) (`L001.html`)
-- Desarrollo de colección desde el concepto (`L002.html`)
-- Muestra y prototipado (`L003.html`)
-- Aprobación de muestras y pre-colección (`L004.html`)
-- Plan de producción y tiempos (`L005.html`)
-
-### Módulo 2: Gestión de proveedores y calidad
-- Selección y gestión de proveedores (`L006.html`)
-- Control de calidad en producción (`L007.html`)
-- Costo de producción y márgenes (`L008.html`)
-- Logística y cadena de suministro (`L009.html`)
-- Inventario y gestión de stock (`L010.html`)
-
-### Módulo 3: Lanzamiento comercial
-- Estrategia de lanzamiento de colección (`L011.html`)
-- Venta al por mayor (B2B) y al por menor (B2C) (`L012.html`)
-- Showrooms y ferias de moda (`L013.html`)
-- Proyecto final: colección completa con plan de negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,88 +1,70 @@
-# Bioinformática Estructural
+# COURSE_BIF-003
 
-**ID:** BIF-003
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Bioinformática Estructural
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-003/index.html
-**Ficha académica:** docs/COURSE_BIF-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Bioinformática Estructural**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estructura tridimensional de proteínas y ácidos nucleicos, visualización molecular, docking molecular, predicción de estructura y análisis de interacciones proteína-ligando.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-003 |
+| **slug** | bioinformatica-estructural |
+| **title** | Bioinformática Estructural |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Estructura tridimensional de proteínas y ácidos nucleicos, visualización molecular, docking molecular, predicción de estructura y análisis de interacciones proteína-ligando. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de bioinformática estructural.
+- Aplicar los conceptos de bioinformática estructural en casos prácticos.
+- Evaluar los resultados de aprendizaje de bioinformática estructural.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de bioinformática estructural en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en bioinformática estructural.
+- Identificar elementos clave de bioinformática estructural.
+- Describir procesos relacionados con bioinformática estructural.
+- Aplicar bioinformática estructural en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estructura de Proteínas
-- Niveles de estructura proteica (`L001.html`)
-- Doblamiento de proteínas (`L002.html`)
-- Dominios y motivos estructurales (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Visualización Molecular
-- PyMOL y UCSF Chimera (`L005.html`)
-- Jmol y visualización web (`L006.html`)
-- Renderizado y animación molecular (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Predicción de Estructura
-- Predicción ab initio (`L009.html`)
-- Homología y threading (`L010.html`)
-- AlphaFold y deep learning (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Interacciones Moleculares
-- Docking molecular (`L013.html`)
-- Análisis de interacciones proteína-ligando (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

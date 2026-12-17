@@ -1,86 +1,70 @@
-# Relaciones Laborales y Normativa
+# COURSE_REC-006
 
-**ID:** REC-006
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Relaciones Laborales y Normativa
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-006/index.html
-**Ficha académica:** docs/COURSE_REC-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Clima Organizacional**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Legislación laboral, contratos, sindicatos, negociación colectiva, resolución de conflictos, seguridad social y cumplimiento normativo. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de relaciones laborales y normativa.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de relaciones laborales y normativa en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-006 |
+| **slug** | clima-organizacional |
+| **title** | Clima Organizacional |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Clima organizacional, cultura organizacional, clima laboral, compromiso del empleado, encuestas de clima y mejora del entorno laboral. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en relaciones laborales y normativa.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Legislación laboral
-- Derecho laboral básico (`L001.html`)
-- Contratos de trabajo (`L002.html`)
-- Jornada laboral y descansos (`L003.html`)
-- Salarios y prestaciones legales (`L004.html`)
-- Terminación de contratos (`L005.html`)
-
-### Módulo 2: Sindicatos y negociación
-- Libertad sindical (`L006.html`)
-- Negociación colectiva (`L007.html`)
-- Contratos colectivos (`L008.html`)
-- Conflictos laborales (`L009.html`)
-- Resolución de disputas (`L010.html`)
-
-### Módulo 3: Seguridad social y cumplimiento
-- Sistema de seguridad social (`L011.html`)
-- Auditorías laborales (`L012.html`)
-- Cumplimiento normativo (`L013.html`)
-- Relaciones laborales modernas (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-006.
+- Comprender los fundamentos de clima organizacional.
+- Aplicar los conceptos de clima organizacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de clima organizacional.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de clima organizacional.
+- Describir procesos relacionados con clima organizacional.
+- Aplicar clima organizacional en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

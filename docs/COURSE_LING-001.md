@@ -1,67 +1,100 @@
 # COURSE_LING-001
 
-**ID:** LING-001
-**Facultad:** LING
-**Departamento:** LING-GEN
-**Descripción del departamento:** Lingüística y Literatura
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l0/ling-001/index.html
-**Ficha académica:** docs/COURSE_LING-001.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Conceptos fundamentales de la lingüística: fonética, fonología, morfología, sintaxis, semántica, pragmática, adquisición del lenguaje, escritura y variación lingüística.
-**Prerrequisitos:**
-- Ninguno
-**Objetivos:**
-- Comprender los conceptos fundamentales de la lingüística
-- Identificar los niveles de análisis lingüístico
-- Conocer la relación entre lenguaje y sociedad
-- Entender la adquisición del lenguaje
-**Competencias:**
-- Analizar niveles del lenguaje
-- Identificar fenómenos lingüísticos
-- Describir variación lingüística
-**Audiencia:** Estudiantes de lingüística, letras, idiomas y comunicación
-**Duración:** 4-6 semanas
-**Módulos y lecciones:**
-- ¿Qué es la Lingüística? (4 lecciones)
-- Niveles de Análisis Lingüístico (4 lecciones)
-- Significado y Uso del Lenguaje (4 lecciones)
-- Lenguaje y Sociedad (2 lecciones)
-  - Módulo 1, Lección 1: Definición y alcance de la lingüística (L001.html)
-  - Módulo 1, Lección 2: Lingüística vs gramática tradicional (L002.html)
-  - Módulo 1, Lección 3: El lingüista y su campo de estudio (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Fonética y fonología (L005.html)
-  - Módulo 2, Lección 2: Morfología y formación de palabras (L006.html)
-  - Módulo 2, Lección 3: Sintaxis y estructura de la oración (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Semántica y pragmática (L009.html)
-  - Módulo 3, Lección 2: Análisis del discurso (L010.html)
-  - Módulo 3, Lección 3: variación lingüística (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Adquisición del lenguaje (L013.html)
-  - Módulo 4, Lección 2: Lenguaje, cultura y sociedad (L014.html)
-**Proyecto final:** Memoria introductoria de lingüística con análisis de fenómenos lingüísticos en una muestra de textos.
-**Bibliografía:**
-- Fromkin (2018) An Introduction to Language
-- Yule (2016) The Study of Language
-- Trask (2007) Key Concepts in Language and Linguistics
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Introducción a la Lingüística**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | LING-001 |
+| **slug** | introduccion-a-la-linguistica |
+| **title** | Introducción a la Lingüística |
+| **faculty_id** | LING |
+| **department_id** | LING-ling |
+| **description** | Conceptos fundamentales de la lingüística: fonética, fonología, morfología, sintaxis, semántica, pragmática, adquisición del lenguaje, escritura y variación lingüística. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (none): Ninguno
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de introducción a la lingüística.
+- Aplicar los conceptos de introducción a la lingüística en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la lingüística.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de introducción a la lingüística.
+- Describir procesos relacionados con introducción a la lingüística.
+- Aplicar introducción a la lingüística en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Compensación y Beneficios
+# COURSE_REC-005
 
-**ID:** REC-005
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Compensación y Beneficios
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-005/index.html
-**Ficha académica:** docs/COURSE_REC-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Compensaciones y Beneficios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estructuras salariales, análisis de puestos, evaluación de puestos, beneficios, incentivos, nómina, equidad salarial y administración de compensación. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de compensación y beneficios.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de compensación y beneficios en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-005 |
+| **slug** | compensaciones-y-beneficios |
+| **title** | Compensaciones y Beneficios |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Compensaciones y beneficios, estructura salarial, bonos, beneficios para empleados, paquetes de compensación y equidad salarial. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en compensación y beneficios.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Estructuras salariales
-- Análisis y descripción de puestos (`L001.html`)
-- Evaluación de puestos de trabajo (`L002.html`)
-- Encuestas salariales (`L003.html`)
-- Estructuras salariales y bandas (`L004.html`)
-- Equidad salarial interna (`L005.html`)
-
-### Módulo 2: Beneficios e incentivos
-- Tipos de beneficios (`L006.html`)
-- Seguros y prestaciones (`L007.html`)
-- Programas de incentivos (`L008.html`)
-- Bonos y comisiones (`L009.html`)
-- Flexible benefits (`L010.html`)
-
-### Módulo 3: Nómina y administración
-- Administración de nómina (`L011.html`)
-- Cumplimiento legal en compensación (`L012.html`)
-- Equidad y transparencia salarial (`L013.html`)
-- Tecnología de compensación (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-005.
+- Comprender los fundamentos de compensaciones y beneficios.
+- Aplicar los conceptos de compensaciones y beneficios en casos prácticos.
+- Evaluar los resultados de aprendizaje de compensaciones y beneficios.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de compensaciones y beneficios.
+- Describir procesos relacionados con compensaciones y beneficios.
+- Aplicar compensaciones y beneficios en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

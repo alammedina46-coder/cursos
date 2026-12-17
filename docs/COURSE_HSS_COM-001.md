@@ -1,80 +1,100 @@
-# Comunicación social
+# COURSE_HSS_COM-001
 
-**Facultad:** HSS — Ciencias Sociales
-**Departamento:** HSS-GEN
-**Nivel:** L1 (Básico)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hss-com-001/
-**Ficha académica:** docs/COURSE_HSS_COM-001.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Comunicación social**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Procesos de comunicación, medios de comunicación, opinión pública, comunicación de masas, redes sociales y sociedad, efectos de los medios, ética en comunicación. Curso de nivel L1 sobre comunicación social.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HSS-COM-001 |
+| **slug** | comunicacion-social |
+| **title** | Comunicación social |
+| **faculty_id** | HSS |
+| **department_id** | HSS-COM |
+| **description** | Procesos de comunicación, medios de comunicación, opinión pública, comunicación de masas, redes sociales y sociedad, efectos de los medios, ética en comunicación. Curso de nivel L1 sobre comunicación social. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de comunicación social
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de comunicación social
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Básico interesados en ciencias sociales.
+- Comprender los fundamentos de comunicación social.
+- Aplicar los conceptos de comunicación social en casos prácticos.
+- Evaluar los resultados de aprendizaje de comunicación social.
 
-## Módulos y lecciones
+---
 
-El curso contiene 7 módulos con un total de 28 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de comunicación social.
+- Describir procesos relacionados con comunicación social.
+- Aplicar comunicación social en situaciones reales.
 
-Proyecto integrador de Comunicación social.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Comunicación social
-- Referencias adicionales del área
+Módulos: 7   
+Lecciones totales: 28   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

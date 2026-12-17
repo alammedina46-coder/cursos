@@ -1,86 +1,70 @@
-# Deportes de Aventura y Aire Libre
+# COURSE_DEP-008
 
-**ID:** DEP-008
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Deportes de Aventura y Aire Libre
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-008/index.html
-**Ficha académica:** docs/COURSE_DEP-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Deportes de Aventura y Aire Libre**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Senderismo, escalada, ciclismo de montaña, kayak, surf, orientación y otros deportes de aventura: técnicas básicas, equipo necesario, seguridad en la naturaleza y planificación de excursiones. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-008 |
+| **slug** | deportes-de-aventura-y-aire-libre |
+| **title** | Deportes de Aventura y Aire Libre |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Deportes de aventura, senderismo, escalada, ciclismo de montaña, kayak, y actividades al aire libre con enfoque en seguridad y naturaleza. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de deportes de aventura y aire libre.
+- Aplicar los conceptos de deportes de aventura y aire libre en casos prácticos.
+- Evaluar los resultados de aprendizaje de deportes de aventura y aire libre.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de deportes de aventura y aire libre en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en deportes de aventura y aire libre.
+- Identificar elementos clave de deportes de aventura y aire libre.
+- Describir procesos relacionados con deportes de aventura y aire libre.
+- Aplicar deportes de aventura y aire libre en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Deportes de montaña y senderismo
-- Senderismo y trekking básico (`L001.html`)
-- Escalada en roca y boulder (`L002.html`)
-- Ciclismo de montaña (MTB) (`L003.html`)
-- Equipo y material para deportes de montaña (`L004.html`)
-- Orientación y navegación en la naturaleza (`L005.html`)
-
-### Módulo 2: Deportes acuáticos de aventura
-- Kayak y canotaje (`L006.html`)
-- Surf y bodyboard (`L007.html`)
-- Buceo y snorkel básico (`L008.html`)
-- Seguridad en deportes acuáticos (`L009.html`)
-- Equipo para deportes acuáticos (`L010.html`)
-
-### Módulo 3: Seguridad y supervivencia al aire libre
-- Primeros auxilios en la naturaleza (`L011.html`)
-- Planificación de excursiones y expediciones (`L012.html`)
-- Supervivencia básica al aire libre (`L013.html`)
-- Liderazgo en grupos de aventura (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,68 +1,100 @@
 # COURSE_ELD-006
 
-**ID:** ELD-006
-**Facultad:** ELD
-**Departamento:** ELD-ENERG
-**Descripción del departamento:** Derecho de la Energía Sostenible
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/eld-006/index.html
-**Ficha académica:** docs/COURSE_ELD-006.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Regulación jurídica de energías renovables, eficiencia energética, transición energética y acceso a la energía.
-**Prerrequisitos:**
-- ELD-001 (obligatorio)
-- ELD-004 (recomendado)
-**Objetivos:**
-- Regular energías renovables
-- Aplicar eficiencia energética
-- Entender transición energética
-- Garantizar acceso a la energía
-**Competencias:**
-- Regular energías renovables
-- Aplicar eficiencia energética
-- Diseñar políticas de transición energética
-**Audiencia:** Estudiantes de derecho, ciencias ambientales y políticas públicas
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Marco Regulatorio Energético (4 lecciones)
-- Energías Renovables (4 lecciones)
-- Transición Energética (4 lecciones)
-- Sostenibilidad Energética (2 lecciones)
-  - Módulo 1, Lección 1: Derecho energético y sostenibilidad (L001.html)
-  - Módulo 1, Lección 2: Mercado eléctrico y regulación (L002.html)
-  - Módulo 1, Lección 3: Acceso universal a la energía (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Regulación de solar, eólica e hidroeléctrica (L005.html)
-  - Módulo 2, Lección 2: Biomasa, geotermia y mareomotriz (L006.html)
-  - Módulo 2, Lección 3: Incentivos y subsidios (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Descarbonización del sector energético (L009.html)
-  - Módulo 3, Lección 2: Almacenamiento y redes inteligentes (L010.html)
-  - Módulo 3, Lección 3: Movilidad eléctrica y regulación (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Eficiencia energética en edificios (L013.html)
-  - Módulo 4, Lección 2: Estándares y certificaciones energéticas (L014.html)
-**Proyecto final:** Marco regulatorio para energías renovables con incentivos, subsidios y plan de transición energética.
-**Bibliografía:**
-- International Energy Agency (2020) World Energy Outlook
-- REN21 (2021) Renewables Global Status Report
-- Sovacool (2014) Energy and Society
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Derecho de la Energía Sostenible**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ELD-006 |
+| **slug** | derecho-de-la-energia-sostenible |
+| **title** | Derecho de la Energía Sostenible |
+| **faculty_id** | ELD |
+| **department_id** | ELD-eld |
+| **description** | Regulación jurídica de energías renovables, eficiencia energética, transición energética y acceso a la energía. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de derecho de la energía sostenible.
+- Aplicar los conceptos de derecho de la energía sostenible en casos prácticos.
+- Evaluar los resultados de aprendizaje de derecho de la energía sostenible.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de derecho de la energía sostenible.
+- Describir procesos relacionados con derecho de la energía sostenible.
+- Aplicar derecho de la energía sostenible en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

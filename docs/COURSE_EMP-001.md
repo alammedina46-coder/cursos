@@ -1,86 +1,70 @@
-# Introducción al Emprendimiento
+# COURSE_EMP-001
 
-**ID:** EMP-001
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción al Emprendimiento
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-001/index.html
-**Ficha académica:** docs/COURSE_EMP-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción al Emprendimiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos del emprendimiento: qué es un emprendedor, tipos de negocios, validación de ideas, modelo de negocio básico y primeros pasos para lanzar tu propio proyecto. Curso de nivel L0 para personas sin experiencia emprendedora.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-001 |
+| **slug** | introduccion-al-emprendimiento |
+| **title** | Introducción al Emprendimiento |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Curso introductorio de emprendimiento para personas que quieren crear su propio negocio. Cubre generación de ideas, validación de mercado y modelo de negocio básico. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción al emprendimiento.
+- Aplicar los conceptos de introducción al emprendimiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción al emprendimiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción al emprendimiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción al emprendimiento.
+- Identificar elementos clave de introducción al emprendimiento.
+- Describir procesos relacionados con introducción al emprendimiento.
+- Aplicar introducción al emprendimiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Qué es emprender
-- Definición de emprendimiento (`L001.html`)
-- Emprendedor vs dueño de negocio (`L002.html`)
-- Tipos de emprendimiento (`L003.html`)
-- Mitos del emprendimiento (`L004.html`)
-- El ecosistema emprendedor (`L005.html`)
-
-### Módulo 2: Validar tu idea
-- Generar ideas de negocio (`L006.html`)
-- Identificar problemas que resolver (`L007.html`)
-- Validar tu idea con clientes potenciales (`L008.html`)
-- MVP: producto mínimo viable (`L009.html`)
-- Iterar basado en feedback (`L010.html`)
-
-### Módulo 3: Primeros pasos
-- Modelo de negocio simplificado (`L011.html`)
-- Definir tu propuesta de valor (`L012.html`)
-- Tu público objetivo inicial (`L013.html`)
-- Lanzar tu primer proyecto (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,88 +1,70 @@
-# Análisis Espacial y Geoprocesamiento
+# COURSE_GIS-003
 
-**ID:** GIS-003
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Análisis Espacial y Geoprocesamiento
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-003/index.html
-**Ficha académica:** docs/COURSE_GIS-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Análisis Espacial y Geoprocesamiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones de análisis espacial: buffer, superposición, red, proximidad, análisis de costes, modelado espacial y geoprocesamiento con herramientas SIG.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-003 |
+| **slug** | analisis-espacial-y-geoprocesamiento |
+| **title** | Análisis Espacial y Geoprocesamiento |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Operaciones de análisis espacial: buffer, superposición, red, proximidad, análisis de costes, modelado espacial y geoprocesamiento con herramientas SIG. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de análisis espacial y geoprocesamiento.
+- Aplicar los conceptos de análisis espacial y geoprocesamiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de análisis espacial y geoprocesamiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de análisis espacial y geoprocesamiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en análisis espacial y geoprocesamiento.
+- Identificar elementos clave de análisis espacial y geoprocesamiento.
+- Describir procesos relacionados con análisis espacial y geoprocesamiento.
+- Aplicar análisis espacial y geoprocesamiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Análisis de Proximidad
-- Buffer y zonas de influencia (`L001.html`)
-- Análisis de proximidad (`L002.html`)
-- Zonas de servicio (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Superposición y Reclasificación
-- Unión, intersección y diferencia (`L005.html`)
-- Reclasificación de rásteres (`L006.html`)
-- Álgebra de mapas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Análisis de Red
-- Redes de transporte (`L009.html`)
-- Rutas óptimas y accesibilidad (`L010.html`)
-- Análisis de localización (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Modelado Espacial
-- Modelos de aptitud (`L013.html`)
-- Análisis de escenarios (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

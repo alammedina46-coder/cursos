@@ -1,86 +1,70 @@
-# Finanzas Públicas
+# COURSE_FIN-009
 
-**ID:** FIN-009
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Finanzas Públicas
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-009/index.html
-**Ficha académica:** docs/COURSE_FIN-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Finanzas Conductuales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Presupuesto público, recaudación tributaria, gasto público, deuda pública, política fiscal y finanzas de gobiernos. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de finanzas públicas.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de finanzas públicas en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-009 |
+| **slug** | finanzas-conductuales |
+| **title** | Finanzas Conductuales |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Finanzas conductuales, sesgos cognitivos en decisiones financieras, heurísticas, prospect theory, burbujas y crisis financieras. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en finanzas públicas.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Presupuesto y gasto público
-- Ciclo presupuestario (`L001.html`)
-- Gasto público por función (`L002.html`)
-- Inversión pública (`L003.html`)
-- Transferencias y subsidios (`L004.html`)
-- Control del gasto (`L005.html`)
-
-### Módulo 2: Tributación y deuda
-- Sistema tributario (`L006.html`)
-- Tipos de impuestos (`L007.html`)
-- Deuda pública (`L008.html`)
-- Bonos soberanos (`L009.html`)
-- Sostenibilidad fiscal (`L010.html`)
-
-### Módulo 3: Política fiscal
-- Política fiscal expansiva y contractiva (`L011.html`)
-- Déficit y superávit fiscal (`L012.html`)
-- Finanzas intergubernamentales (`L013.html`)
-- Transparencia presupuestaria (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-009.
+- Comprender los fundamentos de finanzas conductuales.
+- Aplicar los conceptos de finanzas conductuales en casos prácticos.
+- Evaluar los resultados de aprendizaje de finanzas conductuales.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de finanzas conductuales.
+- Describir procesos relacionados con finanzas conductuales.
+- Aplicar finanzas conductuales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

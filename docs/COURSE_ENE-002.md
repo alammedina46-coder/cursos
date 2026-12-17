@@ -1,86 +1,70 @@
-# Energía Solar Fotovoltaica
+# COURSE_ENE-002
 
-**ID:** ENE-002
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Energía Solar Fotovoltaica
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-002/index.html
-**Ficha académica:** docs/COURSE_ENE-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Energía Solar Fotovoltaica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tecnología fotovoltaica, células solares, módulos, inversores, diseño de sistemas, instalación, mantenimiento y economía solar. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-002 |
+| **slug** | energia-solar-fotovoltaica |
+| **title** | Energía Solar Fotovoltaica |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Energía solar fotovoltaica, paneles solares, inversores, sistemas solares conectados a red y off-grid, diseño e instalación. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de energía solar fotovoltaica.
+- Aplicar los conceptos de energía solar fotovoltaica en casos prácticos.
+- Evaluar los resultados de aprendizaje de energía solar fotovoltaica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de energía solar fotovoltaica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en energía solar fotovoltaica.
+- Identificar elementos clave de energía solar fotovoltaica.
+- Describir procesos relacionados con energía solar fotovoltaica.
+- Aplicar energía solar fotovoltaica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tecnología fotovoltaica
-- Células solares (`L001.html`)
-- Tipos de módulos FV (`L002.html`)
-- Eficiencia y degradación (`L003.html`)
-- Inversores (`L004.html`)
-- Sistemas conectados a red (`L005.html`)
-
-### Módulo 2: Diseño de sistemas solares
-- Dimensionamiento de instalaciones (`L006.html`)
-- Orientación e inclinación (`L007.html`)
-- Sombras y pérdidas (`L008.html`)
-- Almacenamiento en baterías (`L009.html`)
-- Sistemas híbridos (`L010.html`)
-
-### Módulo 3: Instalación y mantenimiento
-- Normativa y seguridad eléctrica (`L011.html`)
-- Instalación de paneles (`L012.html`)
-- Mantenimiento preventivo (`L013.html`)
-- Monitoreo y diagnóstico (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

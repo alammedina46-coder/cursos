@@ -1,148 +1,100 @@
-# Agentes autónomos
+# COURSE_IAI_AGT-002
 
-**ID del curso:** IAI-AGT-002
-**Facultad:** IAI — Inteligencia Artificial
-**Departamento:** IAI-AGT — Agentes autónomos
-**Nivel académico:** L3-L4
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/iai-agt-002/index.html
-**Ficha académica:** docs/COURSE_IAI_AGT-002.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Agentes autónomos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Agentes con autonomía total, toma de decisiones, aprendizaje en línea, interacción con el entorno, seguridad de agentes autónomos, monitoreo y control.
+| Campo | Valor |
+|-------|-------|
+| **id** | IAI-AGT-002 |
+| **slug** | agentes-autonomos |
+| **title** | Agentes autónomos |
+| **faculty_id** | IAI |
+| **department_id** | IAI-AGT |
+| **description** | Agentes con autonomía total, toma de decisiones, aprendizaje en línea, interacción con el entorno, seguridad de agentes autónomos, monitoreo y control. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - IAI-AGT-001 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Diseñar agentes autónomos
-    - Implementar aprendizaje en línea
-    - Asegurar operaciones autónomas
-    - Monitorear comportamiento
+- Comprender los fundamentos de agentes autónomos.
+- Aplicar los conceptos de agentes autónomos en casos prácticos.
+- Evaluar los resultados de aprendizaje de agentes autónomos.
 
 ---
 
 ## 4. Competencias
 
-    - Crear sistemas autónomos seguros
-    - Implementar bucles de retroalimentación
-    - Gestionar riesgos de autonomía
+- Identificar elementos clave de agentes autónomos.
+- Describir procesos relacionados con agentes autónomos.
+- Aplicar agentes autónomos en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en agentes autónomos
-- Personas interesadas en agentes autónomos
-- Estudiantes de nivel L3-L4 de la Facultad de Inteligencia Artificial
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 18   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Autonomía en agentes**
-        - **Lección 01-01** [Autonomía] (L001.html) — ID: IAI-AGT-002-M01-L01
-        - **Lección 01-02** [Toma de decisiones] (L002.html) — ID: IAI-AGT-002-M01-L02
-        - **Lección 01-03** [Decisión autónoma] (L003.html) — ID: IAI-AGT-002-M01-L03
-    - **Módulo 2: Toma de decisiones autónoma**
-        - **Lección 02-01** [Utilidad esperada] (L001.html) — ID: IAI-AGT-002-M02-L01
-        - **Lección 02-02** [Teoría de decisiones] (L002.html) — ID: IAI-AGT-002-M02-L02
-        - **Lección 02-03** [Markov decision process] (L003.html) — ID: IAI-AGT-002-M02-L03
-    - **Módulo 3: Aprendizaje en línea**
-        - **Lección 03-01** [Aprendizaje continuo] (L001.html) — ID: IAI-AGT-002-M03-L01
-        - **Lección 03-02** [Online learning] (L002.html) — ID: IAI-AGT-002-M03-L02
-        - **Lección 03-03** [Adaptación] (L003.html) — ID: IAI-AGT-002-M03-L03
-    - **Módulo 4: Interacción con el entorno**
-        - **Lección 04-01** [Entorno del agente] (L001.html) — ID: IAI-AGT-002-M04-L01
-        - **Lección 04-02** [Interacción] (L002.html) — ID: IAI-AGT-002-M04-L02
-        - **Lección 04-03** [Simulación] (L003.html) — ID: IAI-AGT-002-M04-L03
-    - **Módulo 5: Seguridad de agentes autónomos**
-        - **Lección 05-01** [Seguridad] (L001.html) — ID: IAI-AGT-002-M05-L01
-        - **Lección 05-02** [Contención] (L002.html) — ID: IAI-AGT-002-M05-L02
-        - **Lección 05-03** [Interruptor de apagado] (L003.html) — ID: IAI-AGT-002-M05-L03
-    - **Módulo 6: Monitoreo y control**
-        - **Lección 06-01** [Monitoreo] (L001.html) — ID: IAI-AGT-002-M06-L01
-        - **Lección 06-02** [Control del comportamiento] (L002.html) — ID: IAI-AGT-002-M06-L02
-        - **Lección 06-03** [Proyecto: Robot autónomo de navegación] (L003.html) — ID: IAI-AGT-002-M06-L03
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Robot autónomo de navegación — agente que navega y toma decisiones en un entorno simulado
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Russell (2020) Artificial Intelligence: A Modern Approach Cap. 2
-    - Wooldridge (2009) An Introduction to MultiAgent Systems Cap. 6-8
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

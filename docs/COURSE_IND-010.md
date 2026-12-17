@@ -1,86 +1,70 @@
-# Mejora Continua y Excelencia Operacional
+# COURSE_IND-010
 
-**ID:** IND-010
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Mejora Continua y Excelencia Operacional
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-010/index.html
-**Ficha académica:** docs/COURSE_IND-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Innovación y Desarrollo de Productos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Lean Six Sigma, kaizen, 5S, valor añadido, mapeo de flujo de valor, excelencia operacional, liderazgo de mejora y transformación organizacional. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de mejora continua y excelencia operacional.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de mejora continua y excelencia operacional en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-010 |
+| **slug** | innovacion-y-desarrollo-de-productos |
+| **title** | Innovación y Desarrollo de Productos |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Innovación y desarrollo de productos, desarrollo de nuevos productos, innovación de procesos, prototipado y lanzamiento de productos. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en mejora continua y excelencia operacional.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Lean y Six Sigma
-- Filosofía Lean (`L001.html`)
-- Seis Sigma y DMAIC (`L002.html`)
-- Desperdicios en procesos (`L003.html`)
-- Valor añadido vs no valor añadido (`L004.html`)
-- Flujo continuo (`L005.html`)
-
-### Módulo 2: Herramientas de mejora
-- 5S y organización del lugar de trabajo (`L006.html`)
-- Mapeo de flujo de valor (VSM) (`L007.html`)
-- Kaizen y eventos de mejora (`L008.html`)
-- Poka-yoke (prevención de errores) (`L009.html`)
-- SMED (cambio rápido de herramienta) (`L010.html`)
-
-### Módulo 3: Excelencia operacional
-- Liderazgo de la mejora continua (`L011.html`)
-- Cultura de excelencia operacional (`L012.html`)
-- undefined (`L013.html`)
-- Futuro de la excelencia operacional (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-010.
+- Comprender los fundamentos de innovación y desarrollo de productos.
+- Aplicar los conceptos de innovación y desarrollo de productos en casos prácticos.
+- Evaluar los resultados de aprendizaje de innovación y desarrollo de productos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de innovación y desarrollo de productos.
+- Describir procesos relacionados con innovación y desarrollo de productos.
+- Aplicar innovación y desarrollo de productos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

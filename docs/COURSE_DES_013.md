@@ -1,111 +1,100 @@
-# COURSE_DES_013.md
+# COURSE_DES_013
+
+**Ficha académica y contenido del curso: Diseño de sistemas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-013
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-SIS
-**descripcionDept:** Sistemas de Diseño
-**nivel:** L3
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 6-8 semanas
-**url:** cursos-l1-l4/diseno-de-sistemas/
-**fichaAcademica:** docs/COURSE_DES_013.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-013 |
+| **slug** | diseno-de-sistemas |
+| **title** | Diseño de sistemas |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Sistemas de diseño, gobernanza de diseño, documentación de sistemas de diseño, adopción en organizaciones, evolución de sistemas de diseño, diseño a escala. Curso de nivel L3 para construir sistemas de diseño organizacionales. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Sistemas de diseño, gobernanza de diseño, documentación de sistemas de diseño, adopción en organizaciones, evolución de sistemas de diseño, diseño a escala.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-009 (obligatorio), DES-012 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Crear sistemas de diseño
-- Gobernar sistemas de diseño
-- Documentar sistemas
-- Adoptar sistemas en organizaciones
-- Diseñar a escala
+---
 
-## Competencias
-- Construir sistemas de diseño organizacionales
-- Documentar y mantener sistemas de diseño
-- Escalar diseño en equipos grandes
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en diseño de sistemas.
+- Comprender los fundamentos de diseño de sistemas.
+- Aplicar los conceptos de diseño de sistemas en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño de sistemas.
 
-## Duración
-6-8 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Sistemas de diseño
-- [Sistemas de diseño] (lección 11)
-- [Componentes de sistemas] (lección 12)
-- [Tokens de diseño] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de diseño de sistemas.
+- Describir procesos relacionados con diseño de sistemas.
+- Aplicar diseño de sistemas en situaciones reales.
 
-### Módulo 2: Gobernanza de diseño
-- [Gobernanza de diseño] (lección 21)
-- [Roles y responsabilidades] (lección 22)
-- [Procesos de aprobación] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Documentación de sistemas de diseño
-- [Documentación de componentes] (lección 31)
-- [Guías de uso] (lección 32)
-- [Mantenimiento de documentación] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Adopción en organizaciones
-- [Adopción de sistemas de diseño] (lección 41)
-- [Capacitación de equipos] (lección 42)
-- [Métricas de adopción] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Evolución de sistemas de diseño
-- [Evolución de sistemas] (lección 51)
-- [Versionado de sistemas] (lección 52)
-- [Deprecación de componentes] (lección 53)
-- [Evaluación módulo 5] (lección 54)
+---
 
-### Módulo 6: Diseño a escala
-- [Diseño a escala] (lección 61)
-- [Equipos grandes] (lección 62)
-- [Múltiples productos] (lección 63)
-- [Proyecto: Sistema de diseño organizacional] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Sistema de diseño organizacional — documento completo con componentes, patrones y gobernanza.
+Proyectos: 1   
 
-## Bibliografía
-- Alla (2019) Atomic Design
-- Kaindl (2020) Design Systems
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

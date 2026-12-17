@@ -1,86 +1,70 @@
-# Biotecnología Farmacéutica
+# COURSE_FAR-005
 
-**ID:** FAR-005
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Biotecnología Farmacéutica
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-005/index.html
-**Ficha académica:** docs/COURSE_FAR-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Biotecnología Farmacéutica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fármacos biotecnológicos, anticuerpos monoclonales, vacunas, terapia génica, producción de biológicos, biofármacos y biosimilares. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-005 |
+| **slug** | biotecnologia-farmaceutica |
+| **title** | Biotecnología Farmacéutica |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Biotecnología farmacéutica, medicamentos biológicos, terapia génica, ingeniería genética y producción de biológicos. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de biotecnología farmacéutica.
+- Aplicar los conceptos de biotecnología farmacéutica en casos prácticos.
+- Evaluar los resultados de aprendizaje de biotecnología farmacéutica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de biotecnología farmacéutica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en biotecnología farmacéutica.
+- Identificar elementos clave de biotecnología farmacéutica.
+- Describir procesos relacionados con biotecnología farmacéutica.
+- Aplicar biotecnología farmacéutica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fármacos biotecnológicos
-- Biológicos vs productos químicos (`L001.html`)
-- Proteínas terapéuticas (`L002.html`)
-- Anticuerpos monoclonales (`L003.html`)
-- Vacunas (`L004.html`)
-- Terapia génica y celular (`L005.html`)
-
-### Módulo 2: Producción de biológicos
-- Cultivo de células y microorganismos (`L006.html`)
-- Fermentación y bioreactores (`L007.html`)
-- Purificación de proteínas (`L008.html`)
-- Control de calidad de biológicos (`L009.html`)
-- Estabilidad de productos biotecnológicos (`L010.html`)
-
-### Módulo 3: Biosimilares y futuro
-- Biosimilares y bioequivalencia (`L011.html`)
-- Regulación de biológicos (`L012.html`)
-- Nuevas modalidades terapéuticas (`L013.html`)
-- Futuro de la biotecnología farmacéutica (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

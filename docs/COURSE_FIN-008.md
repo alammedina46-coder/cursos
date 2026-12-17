@@ -1,86 +1,70 @@
-# Banca y Seguros
+# COURSE_FIN-008
 
-**ID:** FIN-008
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Banca y Seguros
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-008/index.html
-**Ficha académica:** docs/COURSE_FIN-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Finanzas Internacionales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistema bancario, tipos de cuentas, productos bancarios, seguros de vida y no vida, actuarial, reclamaciones y regulación del sector. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de banca y seguros.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de banca y seguros en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-008 |
+| **slug** | finanzas-internacionales |
+| **title** | Finanzas Internacionales |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Finanzas internacionales, tipo de cambio, balanza de pagos, mercados de divisas, inversión extranjera, instituciones financieras internacionales. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en banca y seguros.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Sistema bancario
-- Tipos de bancos (`L001.html`)
-- Cuentas de ahorro y corriente (`L002.html`)
-- Depósitos a plazo (`L003.html`)
-- Tarjetas de débito y crédito (`L004.html`)
-- Banca en línea (`L005.html`)
-
-### Módulo 2: Productos bancarios
-- Préstamos hipotecarios (`L006.html`)
-- Préstamos automotrices (`L007.html`)
-- Líneas de crédito (`L008.html`)
-- Factoraje y descuento (`L009.html`)
-- Leasing (`L010.html`)
-
-### Módulo 3: Seguros
-- Seguros de vida (`L011.html`)
-- Seguros de automóviles (`L012.html`)
-- Seguros de hogar (`L013.html`)
-- Regulación de seguros (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-008.
+- Comprender los fundamentos de finanzas internacionales.
+- Aplicar los conceptos de finanzas internacionales en casos prácticos.
+- Evaluar los resultados de aprendizaje de finanzas internacionales.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de finanzas internacionales.
+- Describir procesos relacionados con finanzas internacionales.
+- Aplicar finanzas internacionales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

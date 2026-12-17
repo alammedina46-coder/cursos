@@ -1,86 +1,70 @@
-# Gestión de Restaurante y Servicio
+# COURSE_GAST-004
 
-**ID:** GAST-004
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Restaurante y Servicio
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-004/index.html
-**Ficha académica:** docs/COURSE_GAST-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Restaurante y Servicio**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones de restaurante: atención en sala, servicio de mesa, manejo de comandas, relación cocina-sala, gestión de reservas, control de inventarios y atención al comensal. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-004 |
+| **slug** | gestion-de-restaurante-y-servicio |
+| **title** | Gestión de Restaurante y Servicio |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Operaciones de restaurante, gestión de salón, atención al cliente, control de pedidos, costos de platos y operación de servicio de mesa. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de restaurante y servicio.
+- Aplicar los conceptos de gestión de restaurante y servicio en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de restaurante y servicio.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de restaurante y servicio en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en gestión de restaurante y servicio.
+- Identificar elementos clave de gestión de restaurante y servicio.
+- Describir procesos relacionados con gestión de restaurante y servicio.
+- Aplicar gestión de restaurante y servicio en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Servicio en sala
-- Tipos de servicio (americano, francés, ruso) (`L001.html`)
-- Atención al comensal y protocolo (`L002.html`)
-- Manejo de comandas y pedidos (`L003.html`)
-- Vino y servicio de bebidas (`L004.html`)
-- Montaje de mesa y etiqueta (`L005.html`)
-
-### Módulo 2: Relación cocina-sala y operaciones
-- Comunicación cocina-sala (`L006.html`)
-- Gestión de tiempos y platos (`L007.html`)
-- Reservas y gestión de mesas (`L008.html`)
-- Turnos y personal de sala (`L009.html`)
-- Cierre de caja y conciliación (`L010.html`)
-
-### Módulo 3: Calidad y atención al cliente
-- Quejas y reclamaciones en restaurante (`L011.html`)
-- Fidelización de comensales (`L012.html`)
-- Estándares de calidad en servicio (`L013.html`)
-- Experiencia del comensal (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

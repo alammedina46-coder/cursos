@@ -1,86 +1,70 @@
-# Energía Eólica
+# COURSE_ENE-003
 
-**ID:** ENE-003
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Energía Eólica
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-003/index.html
-**Ficha académica:** docs/COURSE_ENE-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Energía Eólica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Aerogeneradores, parques eólicos, recurso eólico, diseño de turbinas, integración a red, impacto ambiental y economía eólica. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-003 |
+| **slug** | energia-eolica |
+| **title** | Energía Eólica |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Energía eólica, turbinas eólicas, parques eólicos, evaluación de recursos eólicos, impacto ambiental e integración a la red. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de energía eólica.
+- Aplicar los conceptos de energía eólica en casos prácticos.
+- Evaluar los resultados de aprendizaje de energía eólica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de energía eólica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en energía eólica.
+- Identificar elementos clave de energía eólica.
+- Describir procesos relacionados con energía eólica.
+- Aplicar energía eólica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Recurso eólico
-- Viento y energía cinética (`L001.html`)
-- Medición del recurso eólico (`L002.html`)
-- Atlas eólico (`L003.html`)
-- Factores de capacidad (`L004.html`)
-- Micro ubicación (`L005.html`)
-
-### Módulo 2: Aerogeneradores y parques eólicos
-- Tipos de turbinas eólicas (`L006.html`)
-- Componentes del aerogenerador (`L007.html`)
-- Parques eólicos terrestres (`L008.html`)
-- Parques eólicos marinos (`L009.html`)
-- Red interna del parque (`L010.html`)
-
-### Módulo 3: Integración e impacto
-- Integración al sistema eléctrico (`L011.html`)
-- Impacto ambiental y social (`L012.html`)
-- Economía eólica (`L013.html`)
-- Operación y mantenimiento (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

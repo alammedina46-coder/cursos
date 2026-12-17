@@ -1,86 +1,70 @@
-# Introducción a la Ingeniería Industrial
+# COURSE_IND-001
 
-**ID:** IND-001
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Ingeniería Industrial
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-001/index.html
-**Ficha académica:** docs/COURSE_IND-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Ingeniería Industrial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de ingeniería industrial: optimización de procesos, calidad, productividad, ergonomía, seguridad industrial y gestión de operaciones. Curso de nivel L0 para personas sin conocimientos previos de ingeniería industrial.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-001 |
+| **slug** | introduccion-a-la-ingenieria-industrial |
+| **title** | Introducción a la Ingeniería Industrial |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Fundamentos de la ingeniería industrial: optimización de procesos, control de calidad, productividad, ergonomía y gestión de operaciones. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la ingeniería industrial.
+- Aplicar los conceptos de introducción a la ingeniería industrial en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la ingeniería industrial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la ingeniería industrial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la ingeniería industrial.
+- Identificar elementos clave de introducción a la ingeniería industrial.
+- Describir procesos relacionados con introducción a la ingeniería industrial.
+- Aplicar introducción a la ingeniería industrial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de ingeniería industrial
-- ¿Qué es la ingeniería industrial? (`L001.html`)
-- Historia de la ingeniería industrial (`L002.html`)
-- Áreas de la ingeniería industrial (`L003.html`)
-- Productividad y eficiencia (`L004.html`)
-- Impacto de la ingeniería industrial (`L005.html`)
-
-### Módulo 2: Optimización de procesos
-- Análisis de procesos (`L006.html`)
-- Diagramas de flujo (`L007.html`)
-- Estudio de tiempos y movimientos (`L008.html`)
-- Métodos de trabajo (`L009.html`)
-- Estandarización de procesos (`L010.html`)
-
-### Módulo 3: Calidad y seguridad
-- Gestión de la calidad (`L011.html`)
-- Seguridad industrial (`L012.html`)
-- Ergonomía (`L013.html`)
-- Gestión de operaciones (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

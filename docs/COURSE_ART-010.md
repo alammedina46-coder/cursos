@@ -1,66 +1,100 @@
 # COURSE_ART-010
 
-**ID:** ART-010
-**Facultad:** ART
-**Departamento:** ART-TESIS
-**Descripción del departamento:** Tesis de Artes
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 12-16 semanas
-**URL:** cursos-l1-l4/art-010/index.html
-**Ficha académica:** docs/COURSE_ART-010.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Trabajo de investigación y creación artística de nivel superior: marco teórico, metodología, producción de obra, memoria escrita, defensa y evaluación final.
-**Prerrequisitos:**
-- ART-009 (obligatorio)
-**Objetivos:**
-- Realizar investigación artística de nivel superior
-- Producir obra de tesis coherente
-- Redactar memoria de tesis
-- Defender el trabajo ante un jurado
-**Competencias:**
-- Formular pregunta de investigación
-- Producir obra de nivel tesis
-- Defender trabajo artístico
-**Audiencia:** Estudiantes de artes visuales, diseño y creatividad
-**Duración:** 12-16 semanas
-**Módulos y lecciones:**
-- Marco Teórico e Investigación (3 lecciones)
-- Metodología y Producción (4 lecciones)
-- Memoria Escrita (4 lecciones)
-- Defensa y Evaluación (2 lecciones)
-  - Módulo 1, Lección 1: Pregunta de investigación artística (L001.html)
-  - Módulo 1, Lección 2: Revisión de literatura y referentes (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Metodología de creación artística (L004.html)
-  - Módulo 2, Lección 2: Producción de obra de tesis (L005.html)
-  - Módulo 2, Lección 3: Registro y documentación (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Redacción de la memoria de tesis (L008.html)
-  - Módulo 3, Lección 2: Análisis crítico de la obra (L009.html)
-  - Módulo 3, Lección 3: Conclusiones y aportes (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Preparación de la defensa (L012.html)
-  - Módulo 4, Lección 2: Proyecto: Defensa de tesis de artes (L013.html)
-**Proyecto final:** Tesis de artes: obra de investigación y creación con memoria escrita y defensa pública.
-**Bibliografía:**
-- Sullivan (2005) Art Practice as Research
-- Barrett (2000) Criticizing Art
-- Efland (2002) Art and Cognition
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Tesis de Artes**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ART-010 |
+| **slug** | tesis-de-artes |
+| **title** | Tesis de Artes |
+| **faculty_id** | ART |
+| **department_id** | ART-art |
+| **description** | Trabajo de investigación y creación artística de nivel superior: marco teórico, metodología, producción de obra, memoria escrita, defensa y evaluación final. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de tesis de artes.
+- Aplicar los conceptos de tesis de artes en casos prácticos.
+- Evaluar los resultados de aprendizaje de tesis de artes.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de tesis de artes.
+- Describir procesos relacionados con tesis de artes.
+- Aplicar tesis de artes en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

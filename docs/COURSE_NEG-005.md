@@ -1,86 +1,70 @@
-# Gestión Financiera Empresarial
+# COURSE_NEG-005
 
-**ID:** NEG-005
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión Financiera Empresarial
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-005/index.html
-**Ficha académica:** docs/COURSE_NEG-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión Financiera Empresarial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo manejar las finanzas de tu negocio: flujo de caja, estados financieros, presupuesto, control de gastos y rentabilidad para emprendedores. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-005 |
+| **slug** | gestion-financiera-empresarial |
+| **title** | Gestión Financiera Empresarial |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Gestión financiera para emprendedores, presupuestos, flujo de caja y salud financiera del negocio. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión financiera empresarial.
+- Aplicar los conceptos de gestión financiera empresarial en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión financiera empresarial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión financiera empresarial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en gestión financiera empresarial.
+- Identificar elementos clave de gestión financiera empresarial.
+- Describir procesos relacionados con gestión financiera empresarial.
+- Aplicar gestión financiera empresarial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Flujo de caja
-- Qué es el flujo de caja (`L001.html`)
-- Ingresos y egresos del negocio (`L002.html`)
-- Proyectar el flujo de caja (`L003.html`)
-- Mantener liquidez en tu empresa (`L004.html`)
-- Evitar problemas de caja (`L005.html`)
-
-### Módulo 2: Estados financieros
-- Estado de resultados (P&L) (`L006.html`)
-- Balance general (`L007.html`)
-- Estado de flujos de efectivo (`L008.html`)
-- Leer e interpretar estados financieros (`L009.html`)
-- Tomar decisiones financieras (`L010.html`)
-
-### Módulo 3: Presupuesto y rentabilidad
-- Presupuesto anual del negocio (`L011.html`)
-- Control de gastos operativos (`L012.html`)
-- Calcular la rentabilidad (`L013.html`)
-- Punto de equilibrio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

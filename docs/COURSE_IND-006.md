@@ -1,86 +1,70 @@
-# Mantenimiento Industrial
+# COURSE_IND-006
 
-**ID:** IND-006
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Mantenimiento Industrial
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-006/index.html
-**Ficha académica:** docs/COURSE_IND-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Logística Industrial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tipos de mantenimiento, mantenimiento preventivo, predictivo, correctivo, gestión de activos, confiabilidad, mantenibilidad y planificación de paradas. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de mantenimiento industrial.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de mantenimiento industrial en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-006 |
+| **slug** | logistica-industrial |
+| **title** | Logística Industrial |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Logística industrial, almacenamiento de materiales, manejo de materiales, logística interna de planta y gestión de inventarios industriales. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en mantenimiento industrial.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Tipos de mantenimiento
-- Mantenimiento correctivo (`L001.html`)
-- Mantenimiento preventivo (`L002.html`)
-- Mantenimiento predictivo (`L003.html`)
-- Mantenimiento centrado en la confiabilidad (RCM) (`L004.html`)
-- Mantenimiento total productivo (TPM) (`L005.html`)
-
-### Módulo 2: Gestión de activos
-- Gestión de activos físicos (`L006.html`)
-- Confiabilidad y mantenibilidad (`L007.html`)
-- MTBF y MTTR (`L008.html`)
-- Vida útil de activos (`L009.html`)
-- Reemplazo de activos (`L010.html`)
-
-### Módulo 3: Planificación de paradas
-- Planificación de paradas de planta (`L011.html`)
-- Gestión de repuestos (`L012.html`)
-- Presupuesto de mantenimiento (`L013.html`)
-- Indicadores de mantenimiento (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-006.
+- Comprender los fundamentos de logística industrial.
+- Aplicar los conceptos de logística industrial en casos prácticos.
+- Evaluar los resultados de aprendizaje de logística industrial.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de logística industrial.
+- Describir procesos relacionados con logística industrial.
+- Aplicar logística industrial en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Gestión de Clientes
+# COURSE_FRE-005
 
-**ID:** FRE-005
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Clientes
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-005/index.html
-**Ficha académica:** docs/COURSE_FRE-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Clientes**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo encontrar, atraer y retener clientes freelance, comunicación efectiva, gestión de expectativas y construcción de relaciones a largo plazo. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-005 |
+| **slug** | gestion-de-clientes |
+| **title** | Gestión de Clientes |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Cómo gestionar relaciones con clientes, comunicar efectivamente y manejar múltiples proyectos simultáneos como freelancer. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de clientes.
+- Aplicar los conceptos de gestión de clientes en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de clientes.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de clientes en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en gestión de clientes.
+- Identificar elementos clave de gestión de clientes.
+- Describir procesos relacionados con gestión de clientes.
+- Aplicar gestión de clientes en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Atraer clientes
-- Dónde encontrar clientes potenciales (`L001.html`)
-- Networking para freelancers (`L002.html`)
-- Referencias y boca a boca (`L003.html`)
-- Contenido para atraer clientes (`L004.html`)
-- Calificar a los clientes potenciales (`L005.html`)
-
-### Módulo 2: Comunicación con clientes
-- Reuniones efectivas con clientes (`L006.html`)
-- Comunicación escrita profesional (`L007.html`)
-- Gestionar expectativas desde el inicio (`L008.html`)
-- Manejo de clientes difíciles (`L009.html`)
-- Mantener al cliente informado (`L010.html`)
-
-### Módulo 3: Retención y lealtad
-- Entregar trabajo de calidad consistente (`L011.html`)
-- Sobresalir en cada proyecto (`L012.html`)
-- Obtener trabajo recurrente (`L013.html`)
-- Convertir clientes en embajadores (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

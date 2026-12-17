@@ -1,86 +1,70 @@
-# Jardinería Básica y Plantas
+# COURSE_FLO-003
 
-**ID:** FLO-003
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Jardinería Básica y Plantas
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-003/index.html
-**Ficha académica:** docs/COURSE_FLO-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Jardinería Básica y Plantas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cuidado de plantas: riego, poda, abonado, sustratos, plagas y enfermedades, jardines domésticos, plantas de interior y exterior, y técnicas básicas de jardinería. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-003 |
+| **slug** | jardineria-basica-y-plantas |
+| **title** | Jardinería Básica y Plantas |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Jardinería básica, cuidado de plantas, siembra, riego, poda, y mantenimiento de jardines y espacios verdes. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de jardinería básica y plantas.
+- Aplicar los conceptos de jardinería básica y plantas en casos prácticos.
+- Evaluar los resultados de aprendizaje de jardinería básica y plantas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de jardinería básica y plantas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en jardinería básica y plantas.
+- Identificar elementos clave de jardinería básica y plantas.
+- Describir procesos relacionados con jardinería básica y plantas.
+- Aplicar jardinería básica y plantas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Cuidado de plantas
-- Riego y drenaje (`L001.html`)
-- Sustrato y macetas (`L002.html`)
-- Abonado y fertilización (`L003.html`)
-- Poda y mantenimiento (`L004.html`)
-- Plagas y enfermedades comunes (`L005.html`)
-
-### Módulo 2: Plantas de interior y exterior
-- Plantas de interior: cuidados y ubicación (`L006.html`)
-- Plantas de exterior: jardín y terraza (`L007.html`)
-- Plantas aromáticas y medicinales (`L008.html`)
-- Suculentas y cactus (`L009.html`)
-- Huerto urbano y plantas comestibles (`L010.html`)
-
-### Módulo 3: Jardinería práctica
-- Creación de jardín doméstico (`L011.html`)
-- Jardín vertical y en macetas (`L012.html`)
-- Decoración con plantas (`L013.html`)
-- Proyecto final: jardín o colección de plantas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Hidrógeno y Pila de Combustible
+# COURSE_ENE-005
 
-**ID:** ENE-005
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Hidrógeno y Pila de Combustible
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-005/index.html
-**Ficha académica:** docs/COURSE_ENE-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Biomasa y Biocombustibles**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Producción de hidrógeno, almacenamiento, distribución, pilas de combustible, aplicaciones en transporte e industria, economía del hidrógeno. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de hidrógeno y pila de combustible.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de hidrógeno y pila de combustible en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-005 |
+| **slug** | biomasa-y-biocombustibles |
+| **title** | Biomasa y Biocombustibles |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Energía de biomasa, biocombustibles, residuos energéticos, digestión anaeróbica, biogás y sostenibilidad de la biomasa. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en hidrógeno y pila de combustible.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Producción de hidrógeno
-- Tipos de hidrógeno (gris, azul, verde) (`L001.html`)
-- Electrolisis del agua (`L002.html`)
-- Reformado de metano (`L003.html`)
-- Producción renovable (`L004.html`)
-- Escalabilidad y costos (`L005.html`)
-
-### Módulo 2: Almacenamiento y distribución
-- Almacenamiento de hidrógeno (`L006.html`)
-- Transporte y distribución (`L007.html`)
-- Infraestructura de repostaje (`L008.html`)
-- Seguridad en manejo (`L009.html`)
-- Normativa del hidrógeno (`L010.html`)
-
-### Módulo 3: Pilas de combustible y aplicaciones
-- Pila de combustible de membrana (`L011.html`)
-- Vehículos de hidrógeno (`L012.html`)
-- Aplicaciones industriales (`L013.html`)
-- Futuro de la economía del hidrógeno (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-005.
+- Comprender los fundamentos de biomasa y biocombustibles.
+- Aplicar los conceptos de biomasa y biocombustibles en casos prácticos.
+- Evaluar los resultados de aprendizaje de biomasa y biocombustibles.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de biomasa y biocombustibles.
+- Describir procesos relacionados con biomasa y biocombustibles.
+- Aplicar biomasa y biocombustibles en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

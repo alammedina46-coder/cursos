@@ -1,66 +1,100 @@
 # COURSE_GOV-003
 
-**ID:** GOV-003
-**Facultad:** GOV
-**Departamento:** GOV-ADM
-**Descripción del departamento:** Administración Pública
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gov-003/index.html
-**Ficha académica:** docs/COURSE_GOV-003.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Teoría y práctica de la administración pública: gestión pública, recursos humanos públicos, presupuestos, licitaciones, transparencia, rendición de cuentas y reforma del Estado.
-**Prerrequisitos:**
-- GOV-001 (obligatorio)
-**Objetivos:**
-- Conocer la administración pública y sus funciones
-- Entender la gestión de recursos públicos
-- Conocer transparencia y rendición de cuentas
-- Aplicar conceptos de reforma del Estado
-**Competencias:**
-- Gestionar recursos públicos
-- Aplicar principios de transparencia
-- Diagnosticar instituciones públicas
-**Audiencia:** Estudiantes de gobierno, administración pública y políticas públicas
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Introducción a la Administración Pública (3 lecciones)
-- Gestión de Recursos Públicos (4 lecciones)
-- Transparencia y Rendición de Cuentas (4 lecciones)
-- Proyecto de Gestión Pública (2 lecciones)
-  - Módulo 1, Lección 1: Administración pública vs privada (L001.html)
-  - Módulo 1, Lección 2: Funciones del Estado (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Presupuesto público (L004.html)
-  - Módulo 2, Lección 2: Contratación estatal y licitaciones (L005.html)
-  - Módulo 2, Lección 3: Gestión de recursos humanos públicos (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Acceso a la información pública (L008.html)
-  - Módulo 3, Lección 2: Rendición de cuentas y control (L009.html)
-  - Módulo 3, Lección 3: Anticorrupción e integridad (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Diagnóstico de una institución pública (L012.html)
-  - Módulo 4, Lección 2: Proyecto: Plan de mejora institucional (L013.html)
-**Proyecto final:** Diagnóstico de una institución pública con plan de mejora institucional.
-**Bibliografía:**
-- Ostrom (1990) Governing the Commons
-- Pollitt (2008) The Essential Public Manager
-- Frederickson (2015) Public Administration
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Administración Pública**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | GOV-003 |
+| **slug** | administracion-publica |
+| **title** | Administración Pública |
+| **faculty_id** | GOV |
+| **department_id** | GOV-gov |
+| **description** | Teoría y práctica de la administración pública: gestión pública, recursos humanos públicos, presupuestos, licitaciones, transparencia, rendición de cuentas y reforma del Estado. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de administración pública.
+- Aplicar los conceptos de administración pública en casos prácticos.
+- Evaluar los resultados de aprendizaje de administración pública.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de administración pública.
+- Describir procesos relacionados con administración pública.
+- Aplicar administración pública en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 5   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

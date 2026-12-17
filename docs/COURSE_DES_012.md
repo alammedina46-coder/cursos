@@ -1,105 +1,100 @@
-# COURSE_DES_012.md
+# COURSE_DES_012
+
+**Ficha académica y contenido del curso: Diseño de productos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-012
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-PRO
-**descripcionDept:** Diseño de Productos
-**nivel:** L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 6-8 semanas
-**url:** cursos-l1-l4/diseno-de-productos/
-**fichaAcademica:** docs/COURSE_DES_012.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-012 |
+| **slug** | diseno-de-productos |
+| **title** | Diseño de productos |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Diseño de productos digitales, ciclo de vida del producto, diseño centrado en el usuario, validación de conceptos, prototipado de bajo y alta fidelidad, lanzamiento de producto. Curso de nivel L2 para diseñar productos digitales. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Diseño de productos digitales, ciclo de vida del producto, diseño centrado en el usuario, validación de conceptos, prototipado de bajo y alta fidelidad, lanzamiento de producto.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-011 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Diseñar productos digitales
-- Aplicar diseño centrado en el usuario
-- Validar conceptos
-- Crear prototipos
-- Planificar lanzamiento
+---
 
-## Competencias
-- Diseñar productos digitales completos
-- Validar ideas con usuarios
-- Crear prototipos de diferentes fidelidades
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en diseño de productos.
+- Comprender los fundamentos de diseño de productos.
+- Aplicar los conceptos de diseño de productos en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño de productos.
 
-## Duración
-6-8 semanas
+---
 
-## Módulos y Lecciones (20 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Diseño de productos digitales
-- [Productos digitales] (lección 11)
-- [Ciclo de vida del producto] (lección 12)
-- [Equipos de producto] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de diseño de productos.
+- Describir procesos relacionados con diseño de productos.
+- Aplicar diseño de productos en situaciones reales.
 
-### Módulo 2: Diseño centrado en el usuario
-- [Diseño centrado en el usuario] (lección 21)
-- [Necesidades de usuarios] (lección 22)
-- [Validación con usuarios] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Validación de conceptos
-- [Validación de conceptos] (lección 31)
-- [Pruebas de concepto] (lección 32)
-- [Iteración basada en feedback] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Prototipado de baja y alta fidelidad
-- [Prototipos de baja fidelidad] (lección 41)
-- [Prototipos de alta fidelidad] (lección 42)
-- [Herramientas de prototipado] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 5   
+Lecciones totales: 20   
 
-### Módulo 5: Lanzamiento de producto
-- [Planificación de lanzamiento] (lección 51)
-- [Lanzamiento soft y hard] (lección 52)
-- [Post-lanzamiento] (lección 53)
-- [Proyecto: Diseño de un producto digital] (lección 54)
+---
 
-## Proyecto Final
-Diseño de un producto digital — desde investigación hasta prototipo de alta fidelidad y plan de lanzamiento.
+## 6. Proyecto Final
 
-## Bibliografía
-- Cagan (2018) Inspired
-- Olson (2015) The Lean Product Playbook
+Proyectos: 1   
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+---
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+## 7. Checklist de Publicación (13 ítems)
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

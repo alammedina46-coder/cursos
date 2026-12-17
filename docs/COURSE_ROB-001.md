@@ -1,86 +1,70 @@
-# Introducción a la Robótica
+# COURSE_ROB-001
 
-**ID:** ROB-001
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Robótica
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-001/index.html
-**Ficha académica:** docs/COURSE_ROB-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Robótica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la robótica: historia, componentes, sensores, actuadores, cinemática básica y programación de robots móviles. Curso de nivel L0 para personas sin conocimientos previos de robótica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-001 |
+| **slug** | introduccion-a-la-robotica |
+| **title** | Introducción a la Robótica |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Fundamentos de la robótica: historia, componentes, sensores, actuadores, cinemática básica y programación de robots móviles. Curso de nivel L0 para personas sin conocimientos previos de robótica. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la robótica.
+- Aplicar los conceptos de introducción a la robótica en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la robótica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la robótica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la robótica.
+- Identificar elementos clave de introducción a la robótica.
+- Describir procesos relacionados con introducción a la robótica.
+- Aplicar introducción a la robótica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Historia y conceptos de la robótica
-- Origen y evolución de la robótica (`L001.html`)
-- ¿Qué es un robot? (`L002.html`)
-- Clasificación de robots (`L003.html`)
-- Aplicaciones de la robótica (`L004.html`)
-- Impacto social y ético (`L005.html`)
-
-### Módulo 2: Componentes de un robot
-- Sensores y percepción (`L006.html`)
-- Actuadores y movimiento (`L007.html`)
-- Controladores y microcontroladores (`L008.html`)
-- Fuentes de energía (`L009.html`)
-- Estructura y chasis (`L010.html`)
-
-### Módulo 3: Cinemática y movimiento
-- Cinemática directa (`L011.html`)
-- Cinemática inversa (`L012.html`)
-- Trayectorias y caminos (`L013.html`)
-- Control de movimiento (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

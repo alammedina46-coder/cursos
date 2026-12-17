@@ -1,88 +1,70 @@
-# Proyecto de SIG Aplicado
+# COURSE_GIS-010
 
-**ID:** GIS-010
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto de SIG Aplicado
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-010/index.html
-**Ficha académica:** docs/COURSE_GIS-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto de SIG Aplicado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de SIG: definición del problema, recolección de datos, análisis espacial, producción de cartografía y presentación de resultados.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-010 |
+| **slug** | proyecto-de-sig-aplicado |
+| **title** | Proyecto de SIG Aplicado |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Desarrollo de un proyecto integral de SIG: definición del problema, recolección de datos, análisis espacial, producción de cartografía y presentación de resultados. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto de sig aplicado.
+- Aplicar los conceptos de proyecto de sig aplicado en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de sig aplicado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto de sig aplicado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto de sig aplicado.
+- Identificar elementos clave de proyecto de sig aplicado.
+- Describir procesos relacionados con proyecto de sig aplicado.
+- Aplicar proyecto de sig aplicado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto
-- Planteamiento del problema geoespacial (`L001.html`)
-- Objetivos y alcances del proyecto (`L002.html`)
-- Plan de trabajo y cronograma (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Recolección y Preparación de Datos
-- Fuentes de datos geoespaciales (`L005.html`)
-- Creación y edición de capas (`L006.html`)
-- Limpieza y normalización (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Análisis y Cartografía
-- Análisis espacial del proyecto (`L009.html`)
-- Producción de mapas temáticos (`L010.html`)
-- Resultados y hallazgos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación Final
-- Informe técnico del proyecto (`L013.html`)
-- Defensa del proyecto SIG (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

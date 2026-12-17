@@ -1,86 +1,70 @@
-# Liderazgo Ejecutivo
+# COURSE_LDR-010
 
-**ID:** LDR-010
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Liderazgo Ejecutivo
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-010/index.html
-**Ficha académica:** docs/COURSE_LDR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Liderazgo Ejecutivo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Liderazgo de alto nivel: liderar organizaciones enteras, toma de decisiones estratégicas, gestión de stakeholders, visión a largo plazo y legado de liderazgo. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-010 |
+| **slug** | liderazgo-ejecutivo |
+| **title** | Liderazgo Ejecutivo |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Liderazgo de nivel ejecutivo, toma de decisiones estratégicas y legado como líder. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de liderazgo ejecutivo.
+- Aplicar los conceptos de liderazgo ejecutivo en casos prácticos.
+- Evaluar los resultados de aprendizaje de liderazgo ejecutivo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de liderazgo ejecutivo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en liderazgo ejecutivo.
+- Identificar elementos clave de liderazgo ejecutivo.
+- Describir procesos relacionados con liderazgo ejecutivo.
+- Aplicar liderazgo ejecutivo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Liderazgo de alto nivel
-- Qué es el liderazgo ejecutivo (`L001.html`)
-- Responsabilidades del líder ejecutivo (`L002.html`)
-- Toma de decisiones estratégicas (`L003.html`)
-- Gestionar stakeholders y junta directiva (`L004.html`)
-- Visión a largo plazo de la organización (`L005.html`)
-
-### Módulo 2: Liderar organizaciones
-- Liderar equipos de líderes (`L006.html`)
-- Estructura organizacional y liderazgo (`L007.html`)
-- Gestionar el cambio a gran escala (`L008.html`)
-- Cultura organizacional a nivel ejecutivo (`L009.html`)
-- Liderazgo en crisis organizacionales (`L010.html`)
-
-### Módulo 3: Legado de liderazgo
-- Construir tu legado como líder (`L011.html`)
-- Desarrollar sucesión de liderazgo (`L012.html`)
-- Mentorizar a futuros ejecutivos (`L013.html`)
-- Tu impacto como líder ejecutivo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

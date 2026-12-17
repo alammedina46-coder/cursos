@@ -1,88 +1,70 @@
-# Antropología de los Medios y Tecnología
+# COURSE_ANT-009
 
-**ID:** ANT-009
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Antropología de los Medios y Tecnología
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-009/index.html
-**Ficha académica:** docs/COURSE_ANT-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Antropología de los Medios y Tecnología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estudio de los medios de comunicación y tecnología desde la antropología: cultura digital, redes sociales, consumo de medios y tecnologías emergentes.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-009 |
+| **slug** | antropologia-de-los-medios-y-tecnologia |
+| **title** | Antropología de los Medios y Tecnología |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Estudio de los medios de comunicación y tecnología desde la antropología: cultura digital, redes sociales, consumo de medios y tecnologías emergentes. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de antropología de los medios y tecnología.
+- Aplicar los conceptos de antropología de los medios y tecnología en casos prácticos.
+- Evaluar los resultados de aprendizaje de antropología de los medios y tecnología.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de antropología de los medios y tecnología en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en antropología de los medios y tecnología.
+- Identificar elementos clave de antropología de los medios y tecnología.
+- Describir procesos relacionados con antropología de los medios y tecnología.
+- Aplicar antropología de los medios y tecnología en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Medios y Cultura
-- Antropología de los medios (`L001.html`)
-- Consumo de medios (`L002.html`)
-- Producción cultural mediática (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Cultura Digital
-- Redes sociales y cultura (`L005.html`)
-- Comunidades en línea (`L006.html`)
-- Identidad digital (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Tecnología y Sociedad
-- Tecnologías emergentes (`L009.html`)
-- Tecnología y poder (`L010.html`)
-- Innovación cultural (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Futuro Digital
-- Sociedades digitales (`L013.html`)
-- Antropología del futuro (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

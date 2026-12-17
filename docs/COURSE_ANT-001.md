@@ -1,88 +1,70 @@
-# Introducción a la Antropología
+# COURSE_ANT-001
 
-**ID:** ANT-001
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Antropología
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-001/index.html
-**Ficha académica:** docs/COURSE_ANT-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Antropología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la antropología: concepto de cultura, evolución humana, diversidad cultural, métodos de investigación etnográfica y antropología aplicada. Curso de nivel L0 para personas sin conocimientos previos.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-001 |
+| **slug** | introduccion-a-la-antropologia |
+| **title** | Introducción a la Antropología |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Fundamentos de la antropología: concepto de cultura, evolución humana, diversidad cultural, métodos de investigación etnográfica y antropología aplicada. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la antropología.
+- Aplicar los conceptos de introducción a la antropología en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la antropología.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la antropología en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la antropología.
+- Identificar elementos clave de introducción a la antropología.
+- Describir procesos relacionados con introducción a la antropología.
+- Aplicar introducción a la antropología en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: ¿Qué es la Antropología?
-- Definición y alcance de la antropología (`L001.html`)
-- Las cuatro ramas de la antropología (`L002.html`)
-- Historia del pensamiento antropológico (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: El Concepto de Cultura
-- Definiciones de cultura (`L005.html`)
-- Características de la cultura (`L006.html`)
-- Diversidad cultural y relativismo cultural (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Evolución Humana
-- Orígenes del ser humano (`L009.html`)
-- Hominización y desarrollo (`L010.html`)
-- Dispersión humana por el planeta (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Métodos Etnográficos
-- Observación participante (`L013.html`)
-- Entrevistas y trabajo de campo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

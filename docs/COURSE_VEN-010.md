@@ -1,86 +1,70 @@
-# Liderazgo de Equipos de Ventas
+# COURSE_VEN-010
 
-**ID:** VEN-010
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Liderazgo de Equipos de Ventas
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-010/index.html
-**Ficha académica:** docs/COURSE_VEN-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Liderazgo de Equipos de Ventas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo liderar, motivar y gestionar equipos de ventas, establecer metas, entrenar vendedores y construir una cultura de alto rendimiento comercial. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-010 |
+| **slug** | liderazgo-de-equipos-de-ventas |
+| **title** | Liderazgo de Equipos de Ventas |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Cómo liderar equipos de ventas, motivar a vendedores y gestionar el desempeño comercial. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de liderazgo de equipos de ventas.
+- Aplicar los conceptos de liderazgo de equipos de ventas en casos prácticos.
+- Evaluar los resultados de aprendizaje de liderazgo de equipos de ventas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de liderazgo de equipos de ventas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en liderazgo de equipos de ventas.
+- Identificar elementos clave de liderazgo de equipos de ventas.
+- Describir procesos relacionados con liderazgo de equipos de ventas.
+- Aplicar liderazgo de equipos de ventas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Liderar equipos de ventas
-- Perfil del líder de ventas (`L001.html`)
-- Motivar a tu equipo comercial (`L002.html`)
-- Establecer metas y cuotas de ventas (`L003.html`)
-- Compensación e incentivos (`L004.html`)
-- Construir cultura de ventas (`L005.html`)
-
-### Módulo 2: Entrenamiento y desarrollo
-- Capacitar a vendedores nuevos (`L006.html`)
-- Coaching individual de ventas (`L007.html`)
-- Reuniones de equipo efectivas (`L008.html`)
-- Retroalimentación constructiva (`L009.html`)
-- Desarrollar futuros líderes de ventas (`L010.html`)
-
-### Módulo 3: Alto rendimiento
-- Gestionar el desempeño del equipo (`L011.html`)
-- Manejar vendedores de bajo desempeño (`L012.html`)
-- Celebrar éxitos y aprender de fracasos (`L013.html`)
-- Escalar tu equipo de ventas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

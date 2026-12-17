@@ -1,88 +1,70 @@
-# Proyecto Integrador Blockchain
+# COURSE_BLC-010
 
-**ID:** BLC-010
-**Facultad:** BLC
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto Integrador Blockchain
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/blc-010/index.html
-**Ficha académica:** docs/COURSE_BLC-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto Integrador Blockchain**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de blockchain: definición del problema, arquitectura, desarrollo de contratos inteligentes, despliegue, pruebas de seguridad y presentación de resultados.
+| Campo | Valor |
+|-------|-------|
+| **id** | BLC-010 |
+| **slug** | proyecto-integrador-blockchain |
+| **title** | Proyecto Integrador Blockchain |
+| **faculty_id** | BLC |
+| **department_id** | BLC-blc |
+| **description** | Desarrollo de un proyecto integral de blockchain: definición del problema, arquitectura, desarrollo de contratos inteligentes, despliegue, pruebas de seguridad y presentación de resultados. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto integrador blockchain.
+- Aplicar los conceptos de proyecto integrador blockchain en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto integrador blockchain.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto integrador blockchain en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto integrador blockchain.
+- Identificar elementos clave de proyecto integrador blockchain.
+- Describir procesos relacionados con proyecto integrador blockchain.
+- Aplicar proyecto integrador blockchain en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto
-- Planteamiento del problema blockchain (`L001.html`)
-- Objetivos y alcances del proyecto (`L002.html`)
-- Plan de trabajo y cronograma (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Arquitectura y Desarrollo
-- Diseño de arquitectura blockchain (`L005.html`)
-- Desarrollo de contratos inteligentes (`L006.html`)
-- Integración con frontend (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Pruebas y Despliegue
-- Pruebas de seguridad y funcionalidad (`L009.html`)
-- Despliegue en red blockchain (`L010.html`)
-- Auditoría del proyecto (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación Final
-- Informe técnico del proyecto (`L013.html`)
-- Defensa del proyecto blockchain (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BLC-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

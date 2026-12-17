@@ -1,88 +1,70 @@
-# Arte y Narrativa Inmersiva
+# COURSE_XR-008
 
-**ID:** XR-008
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Arte y Narrativa Inmersiva
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-008/index.html
-**Ficha académica:** docs/COURSE_XR-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Arte y Narrativa Inmersiva**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Creación de experiencias artísticas y narrativas en realidad virtual: storytelling inmersivo, arte digital en 3D, instalaciones interactivas y exposiciones virtuales.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-008 |
+| **slug** | arte-y-narrativa-inmersiva |
+| **title** | Arte y Narrativa Inmersiva |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Creación de experiencias artísticas y narrativas en realidad virtual: storytelling inmersivo, arte digital en 3D, instalaciones interactivas y exposiciones virtuales. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de arte y narrativa inmersiva.
+- Aplicar los conceptos de arte y narrativa inmersiva en casos prácticos.
+- Evaluar los resultados de aprendizaje de arte y narrativa inmersiva.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de arte y narrativa inmersiva en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en arte y narrativa inmersiva.
+- Identificar elementos clave de arte y narrativa inmersiva.
+- Describir procesos relacionados con arte y narrativa inmersiva.
+- Aplicar arte y narrativa inmersiva en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Narrativa Inmersiva
-- Storytelling en realidad virtual (`L001.html`)
-- Estructura narrativa XR (`L002.html`)
-- Personajes y entornos narrativos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Arte Digital en 3D
-- Escultura digital en VR (`L005.html`)
-- Pintura inmersiva (`L006.html`)
-- Instalaciones interactivas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Exposiciones Virtuales
-- Galerías de arte virtuales (`L009.html`)
-- Curaduría inmersiva (`L010.html`)
-- Experiencias multiusuario (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto Artístico XR
-- Obra de arte inmersiva (`L013.html`)
-- Exposición virtual final (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

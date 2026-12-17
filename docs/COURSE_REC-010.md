@@ -1,86 +1,70 @@
-# People Analytics y Estrategia de Talento
+# COURSE_REC-010
 
-**ID:** REC-010
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** People Analytics y Estrategia de Talento
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-010/index.html
-**Ficha académica:** docs/COURSE_REC-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Tecnología en Recursos Humanos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis de datos de personas, métricas de RRHH, people analytics, planeación estratégica de talento, HR technology, futuro del trabajo y estrategia de recursos humanos. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de people analytics y estrategia de talento.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de people analytics y estrategia de talento en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-010 |
+| **slug** | tecnologia-en-recursos-humanos |
+| **title** | Tecnología en Recursos Humanos |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Tecnología en recursos humanos, HRIS, sistemas de gestión del talento, analítica de personas y transformación digital de RRHH. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en people analytics y estrategia de talento.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: People Analytics
-- Introducción a People Analytics (`L001.html`)
-- Métricas y KPIs de RRHH (`L002.html`)
-- Recolección y análisis de datos de personas (`L003.html`)
-- Visualización de datos de RRHH (`L004.html`)
-- Toma de decisiones basada en datos (`L005.html`)
-
-### Módulo 2: Estrategia de talento
-- Planeación estratégica de recursos humanos (`L006.html`)
-- Alignement de RRHH con estrategia de negocio (`L007.html`)
-- Planeación de la fuerza laboral (`L008.html`)
-- HR technology y herramientas (`L009.html`)
-- Futuro del trabajo y RRHH (`L010.html`)
-
-### Módulo 3: Transformación y estrategia
-- Transformación digital de RRHH (`L011.html`)
-- Experiencia del empleado digital (`L012.html`)
-- Estrategia de talento a largo plazo (`L013.html`)
-- Liderazgo estratégico de personas (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-010.
+- Comprender los fundamentos de tecnología en recursos humanos.
+- Aplicar los conceptos de tecnología en recursos humanos en casos prácticos.
+- Evaluar los resultados de aprendizaje de tecnología en recursos humanos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de tecnología en recursos humanos.
+- Describir procesos relacionados con tecnología en recursos humanos.
+- Aplicar tecnología en recursos humanos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

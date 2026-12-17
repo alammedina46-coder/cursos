@@ -1,80 +1,100 @@
-# Recursos humanos
+# COURSE_BUS_OPS-002
 
-**Facultad:** BUS — Negocios
-**Departamento:** BUS-GEN
-**Nivel:** L1-L2 (L1-L2)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/bus-ops-002/
-**Ficha académica:** docs/COURSE_BUS_OPS-002.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Recursos humanos**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Gestión de recursos humanos, reclutamiento y selección, capacitación y desarrollo, evaluación de desempeño, compensación y beneficios, relaciones laborales, cultura organizacional.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | BUS-OPS-002 |
+| **slug** | recursos-humanos |
+| **title** | Recursos humanos |
+| **faculty_id** | BUS |
+| **department_id** | BUS-OPS |
+| **description** | Gestión de recursos humanos, reclutamiento y selección, capacitación y desarrollo, evaluación de desempeño, compensación y beneficios, relaciones laborales, cultura organizacional. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de recursos humanos
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de recursos humanos
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel L1-L2 interesados en negocios.
+- Comprender los fundamentos de recursos humanos.
+- Aplicar los conceptos de recursos humanos en casos prácticos.
+- Evaluar los resultados de aprendizaje de recursos humanos.
 
-## Módulos y lecciones
+---
 
-El curso contiene 4 módulos con un total de 11 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de recursos humanos.
+- Describir procesos relacionados con recursos humanos.
+- Aplicar recursos humanos en situaciones reales.
 
-Proyecto integrador de Recursos humanos.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Recursos humanos
-- Referencias adicionales del área
+Módulos: 4   
+Lecciones totales: 11   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Limpieza y Mantenimiento de Habitaciones
+# COURSE_HOT-003
 
-**ID:** HOT-003
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Limpieza y Mantenimiento de Habitaciones
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-003/index.html
-**Ficha académica:** docs/COURSE_HOT-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Limpieza y Mantenimiento de Habitaciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones de limpieza de habitaciones, pisos públicos, lavandería, control de inventarios de amenities, manejo de equipos de limpieza y estándares de calidad en limpieza hotelera. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-003 |
+| **slug** | limpieza-y-mantenimiento-de-habitaciones |
+| **title** | Limpieza y Mantenimiento de Habitaciones |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Operaciones de limpieza de habitaciones, pisos públicos, lavandería, control de inventarios de amenities, manejo de equipos de limpieza y estándares de calidad en limpieza hotelera. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de limpieza y mantenimiento de habitaciones.
+- Aplicar los conceptos de limpieza y mantenimiento de habitaciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de limpieza y mantenimiento de habitaciones.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de limpieza y mantenimiento de habitaciones en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en limpieza y mantenimiento de habitaciones.
+- Identificar elementos clave de limpieza y mantenimiento de habitaciones.
+- Describir procesos relacionados con limpieza y mantenimiento de habitaciones.
+- Aplicar limpieza y mantenimiento de habitaciones en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Limpieza de habitaciones
-- Estándares de limpieza hotelera (`L001.html`)
-- Procedimiento de limpieza de habitación (`L002.html`)
-- Cambio de ropa de cama y toallas (`L003.html`)
-- Limpieza de baños (`L004.html`)
-- Amenities y abastecimiento (`L005.html`)
-
-### Módulo 2: Áreas públicas y lavandería
-- Limpieza de pisos públicos (`L006.html`)
-- Operaciones de lavandería (`L007.html`)
-- Gestión de uniformes y lencería (`L008.html`)
-- Control de inventarios de limpieza (`L009.html`)
-- Mantenimiento de equipos de limpieza (`L010.html`)
-
-### Módulo 3: Calidad y seguridad en limpieza
-- Inspección de calidad de limpieza (`L011.html`)
-- Seguridad del personal de limpieza (`L012.html`)
-- Productos y químicos de limpieza (`L013.html`)
-- Sostenibilidad en limpieza hotelera (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

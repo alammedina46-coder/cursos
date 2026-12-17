@@ -1,88 +1,70 @@
-# Introducción a la Jurimetría y Legal Tech
+# COURSE_JUR-001
 
-**ID:** JUR-001
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Jurimetría y Legal Tech
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-001/index.html
-**Ficha académica:** docs/COURSE_JUR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Jurimetría y Legal Tech**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la jurimetría: análisis legal basado en datos, tecnología jurídica, herramientas de automatización legal y gestión de despachos digitales. Curso de nivel L0 para abogados y profesionales del derecho sin conocimientos técnicos previos.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-001 |
+| **slug** | introduccion-a-la-jurimetria-y-legal-tech |
+| **title** | Introducción a la Jurimetría y Legal Tech |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Fundamentos de la jurimetría: análisis legal basado en datos, tecnología jurídica, herramientas de automatización legal y gestión de despachos digitales. Curso de nivel L0 para abogados y profesionales del derecho sin conocimientos técnicos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la jurimetría y legal tech.
+- Aplicar los conceptos de introducción a la jurimetría y legal tech en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la jurimetría y legal tech.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la jurimetría y legal tech en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la jurimetría y legal tech.
+- Identificar elementos clave de introducción a la jurimetría y legal tech.
+- Describir procesos relacionados con introducción a la jurimetría y legal tech.
+- Aplicar introducción a la jurimetría y legal tech en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de Jurimetría
-- ¿Qué es la jurimetría? (`L001.html`)
-- Historia del análisis legal (`L002.html`)
-- Análisis legal basado en datos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Legal Tech Básico
-- Introducción a Legal Tech (`L005.html`)
-- Categorías de Legal Tech (`L006.html`)
-- Herramientas de automatización legal (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Gestión de Despachos Digitales
-- Gestión documental digital (`L009.html`)
-- Firma electrónica y digital (`L010.html`)
-- Flujos de trabajo en despachos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Ética y Tecnología Legal
-- Ética en el uso de tecnología legal (`L013.html`)
-- Confidencialidad y protección de datos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

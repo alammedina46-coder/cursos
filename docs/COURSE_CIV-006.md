@@ -1,66 +1,100 @@
 # COURSE_CIV-006
 
-**ID:** CIV-006
-**Facultad:** CIV
-**Departamento:** CIV-HIDR
-**Descripción del departamento:** Hidráulica e Hidrología
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/civ-006/index.html
-**Ficha académica:** docs/COURSE_CIV-006.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Estudio del agua en movimiento: flujo en tuberías y canales abiertos, cuencas hidrológicas, drenaje y obras hidráulicas.
-**Prerrequisitos:**
-- CIV-001 (obligatorio)
-- CIV-005 (recomendado)
-**Objetivos:**
-- Aplicar hidráulica de tuberías
-- Entender hidrología de cuencas
-- Diseñar obras hidráulicas
-- Gestionar sistemas de agua
-**Competencias:**
-- Analizar flujo en tuberías y canales
-- Diseñar sistemas de drenaje pluvial
-- Diseñar obras hidráulicas básicas
-**Audiencia:** Estudiantes de ingeniería civil, construcción e infraestructura
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Hidráulica de Tuberías (4 lecciones)
-- Hidrología (4 lecciones)
-- Obras Hidráulicas (4 lecciones)
-- Gestión del Agua (2 lecciones)
-  - Módulo 1, Lección 1: Propiedades de los fluidos (L001.html)
-  - Módulo 1, Lección 2: Flujo en presión y pérdidas de carga (L002.html)
-  - Módulo 1, Lección 3: Redes de distribución de agua (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Ciclo hidrológico y precipitación (L005.html)
-  - Módulo 2, Lección 2: Escorrentía e infiltración (L006.html)
-  - Módulo 2, Lección 3: Hidrografías y cuencas (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Canales abiertos y ríos (L009.html)
-  - Módulo 3, Lección 2: Presas y embalses (L010.html)
-  - Módulo 3, Lección 3: Sistemas de drenaje pluvial (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Abastecimiento y saneamiento (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Sistema hidráulico básico (L014.html)
-**Proyecto final:** Sistema hidráulico básico con tuberías, drenaje y obras de control de agua.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Hidráulica e Hidrología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | CIV-006 |
+| **slug** | hidraulica-e-hidrologia |
+| **title** | Hidráulica e Hidrología |
+| **faculty_id** | CIV |
+| **department_id** | CIV-civ |
+| **description** | Estudio del agua en movimiento: flujo en tuberías y canales abiertos, cuencas hidrológicas, drenaje y obras hidráulicas. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de hidráulica e hidrología.
+- Aplicar los conceptos de hidráulica e hidrología en casos prácticos.
+- Evaluar los resultados de aprendizaje de hidráulica e hidrología.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de hidráulica e hidrología.
+- Describir procesos relacionados con hidráulica e hidrología.
+- Aplicar hidráulica e hidrología en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

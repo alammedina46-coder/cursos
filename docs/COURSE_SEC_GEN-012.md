@@ -1,144 +1,100 @@
-# Red Team
+# COURSE_SEC_GEN-012
 
-**ID del curso:** SEC-GEN-012
-**Facultad:** SEC — Ciberseguridad
-**Departamento:** SEC-GEN — Red Team
-**Nivel académico:** L3
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/sec-gen-012/index.html
-**Ficha académica:** docs/COURSE_SEC_GEN-012.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Red Team**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Red Team, simulación de adversarios, tacticas, técnicas y procedimientos (TTPs), frameworks MITRE ATT&CK, operaciones de equipo rojo, ejercicios de equipo púrpura, reporte de hallazgos.
+| Campo | Valor |
+|-------|-------|
+| **id** | SEC-GEN-012 |
+| **slug** | red-team |
+| **title** | Red Team |
+| **faculty_id** | SEC |
+| **department_id** | SEC-GEN |
+| **description** | Red Team, simulación de adversarios, tacticas, técnicas y procedimientos (TTPs), frameworks MITRE ATT&CK, operaciones de equipo rojo, ejercicios de equipo púrpura, reporte de hallazgos. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - SEC-GEN-008 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Realizar operaciones de Red Team
-    - Usar frameworks MITRE ATT&CK
-    - Simular adversarios
-    - Hacer ejercicios de equipo púrpura
+- Comprender los fundamentos de red team.
+- Aplicar los conceptos de red team en casos prácticos.
+- Evaluar los resultados de aprendizaje de red team.
 
 ---
 
 ## 4. Competencias
 
-    - Simular ataques realistas
-    - Evaluar defensas de seguridad
-    - Mejorar postura de seguridad mediante ejercicios ofensivos autorizados
+- Identificar elementos clave de red team.
+- Describir procesos relacionados con red team.
+- Aplicar red team en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en red team
-- Personas interesadas en red team
-- Estudiantes de nivel L3 de la Facultad de Ciberseguridad
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 14   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Red Team y simulación de adversarios**
-        - **Lección 01-01** [Conceptos de Red Team] (L001.html) — ID: SEC-GEN-012-M01-L01
-        - **Lección 01-02** [Evaluación módulo 1] (L002.html) — ID: SEC-GEN-012-M01-L02
-    - **Módulo 2: TTPs y MITRE ATT&CK**
-        - **Lección 02-01** [Tácticas y técnicas] (L003.html) — ID: SEC-GEN-012-M02-L01
-        - **Lección 02-02** [Framework MITRE ATT&CK] (L004.html) — ID: SEC-GEN-012-M02-L02
-        - **Lección 02-03** [Evaluación módulo 2] (L005.html) — ID: SEC-GEN-012-M02-L03
-    - **Módulo 3: Operaciones de equipo rojo**
-        - **Lección 03-01** [Planificación] (L006.html) — ID: SEC-GEN-012-M03-L01
-        - **Lección 03-02** [Ejecución] (L007.html) — ID: SEC-GEN-012-M03-L02
-        - **Lección 03-03** [Evaluación módulo 3] (L008.html) — ID: SEC-GEN-012-M03-L03
-    - **Módulo 4: Ejercicios de equipo púrpura**
-        - **Lección 04-01** [Colaboración Red/Blue] (L009.html) — ID: SEC-GEN-012-M04-L01
-        - **Lección 04-02** [Evaluación módulo 4] (L010.html) — ID: SEC-GEN-012-M04-L02
-    - **Módulo 5: Reporte de hallazgos ofensivos**
-        - **Lección 05-01** [Documentación de hallazgos] (L011.html) — ID: SEC-GEN-012-M05-L01
-        - **Lección 05-02** [Evaluación módulo 5] (L012.html) — ID: SEC-GEN-012-M05-L02
-    - **Módulo 6: Ética y legalidad en Red Team**
-        - **Lección 06-01** [Marco legal] (L013.html) — ID: SEC-GEN-012-M06-L01
-        - **Lección 06-02** [Proyecto: Ejercicio de Red Team autorizado] (L014.html) — ID: SEC-GEN-012-M06-L02
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Ejercicio de Red Team autorizado — simulación de ataque con reporte de hallazgos y recomendaciones.
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Weaver (2020) Red Team Development and Operations
-    - Mitre (2023) MITRE ATT&CK Framework
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

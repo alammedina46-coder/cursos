@@ -1,66 +1,100 @@
 # COURSE_LING-010
 
-**ID:** LING-010
-**Facultad:** LING
-**Departamento:** LING-TESIS
-**Descripción del departamento:** Tesis de Lingüística
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 12-16 semanas
-**URL:** cursos-l1-l4/ling-010/index.html
-**Ficha académica:** docs/COURSE_LING-010.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Trabajo de investigación de nivel superior en lingüística: problema de investigación, marco teórico, metodología, recopilación de datos, análisis, memoria escrita y defensa ante jurado.
-**Prerrequisitos:**
-- LING-009 (obligatorio)
-**Objetivos:**
-- Realizar investigación lingüística de nivel superior
-- Producir tesis de lingüística
-- Redactar memoria de tesis
-- Defender el trabajo ante un jurado
-**Competencias:**
-- Formular problema de investigación lingüística
-- Producir obra de nivel tesis
-- Defender trabajo de investigación lingüística
-**Audiencia:** Estudiantes de lingüística, letras, idiomas y comunicación
-**Duración:** 12-16 semanas
-**Módulos y lecciones:**
-- Planteamiento del Problema (3 lecciones)
-- Marco Teórico y Metodología (4 lecciones)
-- Análisis y Documentación (4 lecciones)
-- Defensa y Evaluación (2 lecciones)
-  - Módulo 1, Lección 1: Problema de investigación lingüística (L001.html)
-  - Módulo 1, Lección 2: Objetivos y preguntas de investigación (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Revisión bibliográfica (L004.html)
-  - Módulo 2, Lección 2: Metodología de investigación lingüística (L005.html)
-  - Módulo 2, Lección 3: Recopilación y análisis de datos (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Análisis de datos lingüísticos (L008.html)
-  - Módulo 3, Lección 2: Memoria escrita de tesis (L009.html)
-  - Módulo 3, Lección 3: Resultados y conclusiones (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Preparación de la defensa (L012.html)
-  - Módulo 4, Lección 2: Proyecto: Defensa de tesis de lingüística (L013.html)
-**Proyecto final:** Tesis de lingüística con investigación, análisis de datos, memoria escrita y defensa pública.
-**Bibliografía:**
-- Spector (2006) Architectural Research Methods
-- Dörnyei (2007) Research Methods in Applied Linguistics
-- Larsen-Freeman (2014) Research Methods in Applied Linguistics
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Tesis de Lingüística**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | LING-010 |
+| **slug** | tesis-de-linguistica |
+| **title** | Tesis de Lingüística |
+| **faculty_id** | LING |
+| **department_id** | LING-ling |
+| **description** | Trabajo de investigación de nivel superior en lingüística: problema de investigación, marco teórico, metodología, recopilación de datos, análisis, memoria escrita y defensa ante jurado. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de tesis de lingüística.
+- Aplicar los conceptos de tesis de lingüística en casos prácticos.
+- Evaluar los resultados de aprendizaje de tesis de lingüística.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de tesis de lingüística.
+- Describir procesos relacionados con tesis de lingüística.
+- Aplicar tesis de lingüística en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

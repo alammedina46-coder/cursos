@@ -1,86 +1,70 @@
-# Liderazgo Comunicativo
+# COURSE_COM-009
 
-**ID:** COM-009
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Liderazgo Comunicativo
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-009/index.html
-**Ficha académica:** docs/COURSE_COM-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Liderazgo Comunicativo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo comunicarte como líder: inspirar a tu equipo, comunicar visión y valores, dar feedback efectivo y liderar conversaciones difíciles. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-009 |
+| **slug** | liderazgo-comunicativo |
+| **title** | Liderazgo Comunicativo |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Comunicación de liderazgo, cómo inspirar equipos, dar feedback efectivo y liderar conversaciones difíciles. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de liderazgo comunicativo.
+- Aplicar los conceptos de liderazgo comunicativo en casos prácticos.
+- Evaluar los resultados de aprendizaje de liderazgo comunicativo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de liderazgo comunicativo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en liderazgo comunicativo.
+- Identificar elementos clave de liderazgo comunicativo.
+- Describir procesos relacionados con liderazgo comunicativo.
+- Aplicar liderazgo comunicativo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Comunicar como líder
-- El rol del líder como comunicador (`L001.html`)
-- Comunicar la visión y misión del equipo (`L002.html`)
-- Comunicar valores y expectativas (`L003.html`)
-- Inspirar y motivar con palabras (`L004.html`)
-- Ser un ejemplo de comunicación (`L005.html`)
-
-### Módulo 2: Dar feedback y conversaciones difíciles
-- Dar feedback efectivo (`L006.html`)
-- Recibir feedback como líder (`L007.html`)
-- Liderar conversaciones difíciles (`L008.html`)
-- Resolver conflictos en el equipo (`L009.html`)
-- Comunicar cambios organizacionales (`L010.html`)
-
-### Módulo 3: Liderazgo en comunicación
-- Comunicar en tiempos de incertidumbre (`L011.html`)
-- Construir confianza a través de la comunicación (`L012.html`)
-- Crear una cultura de comunicación abierta (`L013.html`)
-- Tu legado como líder comunicador (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

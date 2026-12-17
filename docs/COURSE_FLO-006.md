@@ -1,86 +1,70 @@
-# Paisajismo y Diseño de Jardines
+# COURSE_FLO-006
 
-**ID:** FLO-006
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Paisajismo y Diseño de Jardines
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-006/index.html
-**Ficha académica:** docs/COURSE_FLO-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Paisajismo y Diseño de Jardines**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de jardines: planificación de espacios verdes, selección de plantas por clima y suelo, diseño de paisajes, jardines sostenibles y creación de ambientes exteriores. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-006 |
+| **slug** | paisajismo-y-diseno-de-jardines |
+| **title** | Paisajismo y Diseño de Jardines |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Paisajismo, diseño de jardines, planificación de espacios verdes, selección de plantas y creación de entornos naturales. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de paisajismo y diseño de jardines.
+- Aplicar los conceptos de paisajismo y diseño de jardines en casos prácticos.
+- Evaluar los resultados de aprendizaje de paisajismo y diseño de jardines.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de paisajismo y diseño de jardines en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en paisajismo y diseño de jardines.
+- Identificar elementos clave de paisajismo y diseño de jardines.
+- Describir procesos relacionados con paisajismo y diseño de jardines.
+- Aplicar paisajismo y diseño de jardines en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño de jardines
-- Planificación de espacios verdes (`L001.html`)
-- Selección de plantas por clima y suelo (`L002.html`)
-- Diseño de paisajes y jardines (`L003.html`)
-- Jardines sostenibles y ecológicos (`L004.html`)
-- Jardines urbanos y en terrazas (`L005.html`)
-
-### Módulo 2: Elementos de paisajismo
-- Caminos, senderos y áreas de descanso (`L006.html`)
-- Elementos de agua en el jardín (`L007.html`)
-- Iluminación de jardines (`L008.html`)
-- Mobiliario y decoración exterior (`L009.html`)
-- Sistemas de riego automatizados (`L010.html`)
-
-### Módulo 3: Mantenimiento de jardines
-- Plan de mantenimiento de jardines (`L011.html`)
-- Podas estacionales y cuidados (`L012.html`)
-- Gestión de plagas en jardines (`L013.html`)
-- Proyecto final: diseño de jardín completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

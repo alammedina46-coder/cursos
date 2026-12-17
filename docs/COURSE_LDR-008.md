@@ -1,86 +1,70 @@
-# Liderazgo de Cambio
+# COURSE_LDR-008
 
-**ID:** LDR-008
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Liderazgo de Cambio
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-008/index.html
-**Ficha académica:** docs/COURSE_LDR-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Liderazgo de Cambio**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo liderar procesos de cambio en tu organización, manejar la resistencia al cambio, comunicar transiciones y guiar a tu equipo a través de transformaciones. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-008 |
+| **slug** | liderazgo-de-cambio |
+| **title** | Liderazgo de Cambio |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo liderar cambios en tu organización, gestionar la resistencia y comunicar cambios efectivamente. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de liderazgo de cambio.
+- Aplicar los conceptos de liderazgo de cambio en casos prácticos.
+- Evaluar los resultados de aprendizaje de liderazgo de cambio.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de liderazgo de cambio en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en liderazgo de cambio.
+- Identificar elementos clave de liderazgo de cambio.
+- Describir procesos relacionados con liderazgo de cambio.
+- Aplicar liderazgo de cambio en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Liderar el cambio
-- Qué es el liderazgo de cambio (`L001.html`)
-- Tipos de cambio organizacional (`L002.html`)
-- El rol del líder en el cambio (`L003.html`)
-- Curva de transición al cambio (`L004.html`)
-- Preparar al equipo para el cambio (`L005.html`)
-
-### Módulo 2: Gestionar la resistencia
-- Por qué las personas resisten el cambio (`L006.html`)
-- Identificar fuentes de resistencia (`L007.html`)
-- Comunicar el cambio eficazmente (`L008.html`)
-- Involucrar al equipo en el cambio (`L009.html`)
-- Superar la resistencia (`L010.html`)
-
-### Módulo 3: Implementar el cambio
-- Planificar la implementación del cambio (`L011.html`)
-- Ejecutar el cambio paso a paso (`L012.html`)
-- Consolidar el cambio en la organización (`L013.html`)
-- Aprender de procesos de cambio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

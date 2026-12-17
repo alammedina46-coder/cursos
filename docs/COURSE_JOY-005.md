@@ -1,86 +1,70 @@
-# Fundición y Modelado en Cera
+# COURSE_JOY-005
 
-**ID:** JOY-005
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Fundición y Modelado en Cera
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-005/index.html
-**Ficha académica:** docs/COURSE_JOY-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundición y Modelado en Cera**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de fundición: modelado en cera, fundición a la cera perdida, moldeado, vaciado de metales, desbaste y acabado de piezas fundidas. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-005 |
+| **slug** | fundicion-y-modelado-en-cera |
+| **title** | Fundición y Modelado en Cera |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Fundición de metales, modelado en cera, creación de moldes, y reproducción de piezas de joyería en serie. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundición y modelado en cera.
+- Aplicar los conceptos de fundición y modelado en cera en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundición y modelado en cera.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundición y modelado en cera en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en fundición y modelado en cera.
+- Identificar elementos clave de fundición y modelado en cera.
+- Describir procesos relacionados con fundición y modelado en cera.
+- Aplicar fundición y modelado en cera en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Modelado en cera
-- Tipos de cera para joyería (`L001.html`)
-- Tallado y modelado en cera (`L002.html`)
-- Creación de modelos de joyería en cera (`L003.html`)
-- Texturas y detalles en cera (`L004.html`)
-- Replicado de modelos en cera (`L005.html`)
-
-### Módulo 2: Fundición a la cera perdida
-- Sistema de fundición a la cera perdida (`L006.html`)
-- Inversión y moldeado (`L007.html`)
-- Vaciado de metales fundidos (`L008.html`)
-- Desmoldeo y desbaste (`L009.html`)
-- Acabado de piezas fundidas (`L010.html`)
-
-### Módulo 3: Avanzado en fundición
-- Múltiples vaciados y árboles de cera (`L011.html`)
-- Fundición de diferentes metales (`L012.html`)
-- Control de calidad en fundición (`L013.html`)
-- Proyecto final: pieza fundida y terminada (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

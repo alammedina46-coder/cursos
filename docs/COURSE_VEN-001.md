@@ -1,86 +1,70 @@
-# Fundamentos de Ventas
+# COURSE_VEN-001
 
-**ID:** VEN-001
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Ventas
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-001/index.html
-**Ficha académica:** docs/COURSE_VEN-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Ventas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción al mundo de las ventas: ciclo de venta, tipos de clientes, técnicas básicas de persuasión, ética en ventas y cómo cerrar tu primera venta. Curso de nivel L0 para personas sin experiencia en ventas.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-001 |
+| **slug** | fundamentos-de-ventas |
+| **title** | Fundamentos de Ventas |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Curso introductorio de ventas para emprendedores y profesionales. Cubre el proceso de ventas, prospección, presentación de productos y cierre de acuerdos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundamentos de ventas.
+- Aplicar los conceptos de fundamentos de ventas en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de ventas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundamentos de ventas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en fundamentos de ventas.
+- Identificar elementos clave de fundamentos de ventas.
+- Describir procesos relacionados con fundamentos de ventas.
+- Aplicar fundamentos de ventas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Introducción a las ventas
-- Qué es vender y para qué sirve (`L001.html`)
-- Mitos y realidades del vendedor (`L002.html`)
-- El ciclo de ventas paso a paso (`L003.html`)
-- Tipos de ventas (directa, indirecta, B2B, B2C) (`L004.html`)
-- Ética y valores en la venta (`L005.html`)
-
-### Módulo 2: Conocer al cliente
-- Tipos de clientes y personalidades (`L006.html`)
-- Escucha activa en ventas (`L007.html`)
-- Hacer las preguntas correctas (`L008.html`)
-- Identificar necesidades y problemas (`L009.html`)
-- Crear empatía con el cliente (`L010.html`)
-
-### Módulo 3: Técnicas básicas de persuasión
-- Beneficios vs características (`L011.html`)
-- Presentar tu producto o servicio (`L012.html`)
-- Manejo básico de objeciones (`L013.html`)
-- Técnicas de cierre simples (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

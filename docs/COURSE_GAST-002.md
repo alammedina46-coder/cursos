@@ -1,86 +1,70 @@
-# Cocina Internacional
+# COURSE_GAST-002
 
-**ID:** GAST-002
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Cocina Internacional
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-002/index.html
-**Ficha académica:** docs/COURSE_GAST-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cocina Internacional**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cocinas del mundo: italiana, francesa, japonesa, mexicana, mediterránea y otras. Ingredientes característicos, técnicas específicas y platos emblemáticos de cada tradición culinaria. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-002 |
+| **slug** | cocina-internacional |
+| **title** | Cocina Internacional |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Cocina de diferentes culturas y países, técnicas internacionales, ingredientes exóticos y adaptación de recetas tradicionales a la cocina moderna. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cocina internacional.
+- Aplicar los conceptos de cocina internacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de cocina internacional.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cocina internacional en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en cocina internacional.
+- Identificar elementos clave de cocina internacional.
+- Describir procesos relacionados con cocina internacional.
+- Aplicar cocina internacional en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Cocina europea
-- Cocina italiana: pastas y risottos (`L001.html`)
-- Cocina francesa: salsas y técnicas (`L002.html`)
-- Cocina española: tapas y paellas (`L003.html`)
-- Cocina mediterránea (`L004.html`)
-- Cocina nórdica y escandinava (`L005.html`)
-
-### Módulo 2: Cocina asiática
-- Cocina japonesa: sushi y técnicas (`L006.html`)
-- Cocina china: wok y dim sum (`L007.html`)
-- Cocina tailandesa y vietnamita (`L008.html`)
-- Cocina india: especias y currys (`L009.html`)
-- Cocina coreana y otras 아시아 (`L010.html`)
-
-### Módulo 3: Cocina americana
-- Cocina mexicana: tacos y salsas (`L011.html`)
-- Cocina peruana: ceviche y lomo saltado (`L012.html`)
-- Cocina argentina: asados y empanadas (`L013.html`)
-- Cocina brasileña y otras latinoamericanas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

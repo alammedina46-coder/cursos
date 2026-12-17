@@ -1,86 +1,70 @@
-# Química Farmacéutica
+# COURSE_FAR-003
 
-**ID:** FAR-003
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Química Farmacéutica
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-003/index.html
-**Ficha académica:** docs/COURSE_FAR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Farmacología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Química de fármacos, síntesis orgánica, estructura-actividad, estabilidad de medicamentos, control analítico y desarrollo químico farmacéutico. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de química farmacéutica.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de química farmacéutica en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-003 |
+| **slug** | farmacologia |
+| **title** | Farmacología |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Farmacología, acciones de los fármacos, farmacocinética, farmacodinamia, interacciones medicamentosas y efectos adversos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en química farmacéutica.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Química de fármacos
-- Estructura química de medicamentos (`L001.html`)
-- Grupos funcionales y actividad (`L002.html`)
-- Química orgánica aplicada (`L003.html`)
-- Química medicinal (`L004.html`)
-- Relación estructura-actividad (SAR) (`L005.html`)
-
-### Módulo 2: Síntesis y estabilidad
-- Síntesis de fármacos (`L006.html`)
-- Estabilidad de medicamentos (`L007.html`)
-- Degradación de fármacos (`L008.html`)
-- Formulaciones químicas (`L009.html`)
-- Control de impurezas (`L010.html`)
-
-### Módulo 3: Control analítico
-- Técnicas analíticas farmacéuticas (`L011.html`)
-- Cromatografía (`L012.html`)
-- Espectroscopía (`L013.html`)
-- Control de calidad analítico (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-003.
+- Comprender los fundamentos de farmacología.
+- Aplicar los conceptos de farmacología en casos prácticos.
+- Evaluar los resultados de aprendizaje de farmacología.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de farmacología.
+- Describir procesos relacionados con farmacología.
+- Aplicar farmacología en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Repostería y Pastelería
+# COURSE_GAST-003
 
-**ID:** GAST-003
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Repostería y Pastelería
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-003/index.html
-**Ficha académica:** docs/COURSE_GAST-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Repostería y Pastelería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de repostería: masas, cremas, decoración de pasteles, panadería básica, chocolatería y postres clásicos. Manejo de temperaturas, tiempos y presentación de dulces. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-003 |
+| **slug** | reposteria-y-pasteleria |
+| **title** | Repostería y Pastelería |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Técnicas de repostería y pastelería, masas, cremas, decoración de tartas, panadería artesanal y postres clásicos y contemporáneos. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de repostería y pastelería.
+- Aplicar los conceptos de repostería y pastelería en casos prácticos.
+- Evaluar los resultados de aprendizaje de repostería y pastelería.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de repostería y pastelería en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en repostería y pastelería.
+- Identificar elementos clave de repostería y pastelería.
+- Describir procesos relacionados con repostería y pastelería.
+- Aplicar repostería y pastelería en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Masas y panadería básica
-- Tipos de masas y fermentación (`L001.html`)
-- Pan artesanal básico (`L002.html`)
-- Masas hojaldradas y quebradas (`L003.html`)
-- Galletas y bizcochos (`L004.html`)
-- Pan dulce y bollería (`L005.html`)
-
-### Módulo 2: Cremas, rellenos y decoración
-- Cremas pasteleras y buttercream (`L006.html`)
-- Ganaches y glaseados (`L007.html`)
-- Decoración de pasteles y tortas (`L008.html`)
-- Técnicas de manga pastelera (`L009.html`)
-- Fondant y modelado (`L010.html`)
-
-### Módulo 3: Postres y chocolatería
-- Postres clásicos (flan, mousse, tiramisú) (`L011.html`)
-- Helados y sorbetes (`L012.html`)
-- Chocolatería básica: temperado y bombones (`L013.html`)
-- Presentación y emplatado de postres (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

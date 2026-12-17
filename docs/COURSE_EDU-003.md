@@ -1,68 +1,100 @@
 # COURSE_EDU-003
 
-**ID:** EDU-003
-**Facultad:** EDU
-**Departamento:** EDU-DES
-**Descripción del departamento:** Desarrollo Humano y Aprendizaje
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/edu-003/index.html
-**Ficha académica:** docs/COURSE_EDU-003.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Desarrollo cognitivo y psicosocial, etapas del desarrollo humano, aplicación de principios de desarrollo a la enseñanza, necesidades educativas especiales.
-**Prerrequisitos:**
-- EDU-001 (obligatorio)
-**Objetivos:**
-- Entender el desarrollo cognitivo y psicosocial
-- Conocer etapas del desarrollo humano
-- Aplicar principios de desarrollo a la enseñanza
-- Identificar necesidades educativas especiales
-**Competencias:**
-- Analizar etapas del desarrollo
-- Adaptar la enseñanza a la edad del estudiante
-- Detectar barreras de aprendizaje
-**Audiencia:** Docentes, estudiantes de educación y profesionales de la enseñanza
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Desarrollo Cognitivo (3 lecciones)
-- Desarrollo Psicosocial (3 lecciones)
-- Aplicación a la Enseñanza (3 lecciones)
-- Necesidades Educativas (3 lecciones)
-- Proyecto de Desarrollo (2 lecciones)
-  - Módulo 1, Lección 1: Etapas de Piaget (L001.html)
-  - Módulo 1, Lección 2: Desarrollo del lenguaje y pensamiento (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Etapas de Erikson (L004.html)
-  - Módulo 2, Lección 2: Vygotsky y el contexto social (L005.html)
-  - Módulo 2, Lección 3: Evaluación módulo 2 (L006.html)
-  - Módulo 3, Lección 1: Enseñanza según etapa evolutiva (L007.html)
-  - Módulo 3, Lección 2: Zona de desarrollo próximo (L008.html)
-  - Módulo 3, Lección 3: Evaluación módulo 3 (L009.html)
-  - Módulo 4, Lección 1: Diversidad en el aula (L010.html)
-  - Módulo 4, Lección 2: Barreras de aprendizaje (L011.html)
-  - Módulo 4, Lección 3: Evaluación módulo 4 (L012.html)
-  - Módulo 5, Lección 1: Perfil de desarrollo del estudiante (L013.html)
-  - Módulo 5, Lección 2: Proyecto final: análisis evolutivo (L014.html)
-**Proyecto final:** Perfil de desarrollo del estudiante — análisis de necesidades educativas según etapa evolutiva.
-**Bibliografía:**
-- Piaget (1952) The Origins of Intelligence
-- Vygotsky (1978) Mind in Society
-- Erikson (1968) Identity: Youth and Crisis
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Psicología del Desarrollo y Aprendizaje**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | EDU-003 |
+| **slug** | psicologia-del-desarrollo-y-aprendizaje |
+| **title** | Psicología del Desarrollo y Aprendizaje |
+| **faculty_id** | EDU |
+| **department_id** | EDU-edu |
+| **description** | Desarrollo cognitivo y psicosocial, etapas del desarrollo humano, aplicación de principios de desarrollo a la enseñanza, necesidades educativas especiales. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de psicología del desarrollo y aprendizaje.
+- Aplicar los conceptos de psicología del desarrollo y aprendizaje en casos prácticos.
+- Evaluar los resultados de aprendizaje de psicología del desarrollo y aprendizaje.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de psicología del desarrollo y aprendizaje.
+- Describir procesos relacionados con psicología del desarrollo y aprendizaje.
+- Aplicar psicología del desarrollo y aprendizaje en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 5   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

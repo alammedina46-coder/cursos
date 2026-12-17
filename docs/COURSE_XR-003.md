@@ -1,88 +1,70 @@
-# Realidad Aumentada con AR Foundation
+# COURSE_XR-003
 
-**ID:** XR-003
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Realidad Aumentada con AR Foundation
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-003/index.html
-**Ficha académica:** docs/COURSE_XR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Realidad Aumentada con AR Foundation**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de aplicaciones de realidad aumentada con AR Foundation de Unity: detección de planos, seguimiento de imágenes, realidad aumentada móvil y experiencias AR interactivas.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-003 |
+| **slug** | realidad-aumentada-con-ar-foundation |
+| **title** | Realidad Aumentada con AR Foundation |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Desarrollo de aplicaciones de realidad aumentada con AR Foundation de Unity: detección de planos, seguimiento de imágenes, realidad aumentada móvil y experiencias AR interactivas. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de realidad aumentada con ar foundation.
+- Aplicar los conceptos de realidad aumentada con ar foundation en casos prácticos.
+- Evaluar los resultados de aprendizaje de realidad aumentada con ar foundation.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de realidad aumentada con ar foundation en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en realidad aumentada con ar foundation.
+- Identificar elementos clave de realidad aumentada con ar foundation.
+- Describir procesos relacionados con realidad aumentada con ar foundation.
+- Aplicar realidad aumentada con ar foundation en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: AR Foundation
-- Configuración de AR Foundation (`L001.html`)
-- Detección de planos (`L002.html`)
-- Seguimiento de imágenes (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Contenido Aumentado
-- Colocación de objetos en el mundo real (`L005.html`)
-- Anclados espaciales (`L006.html`)
-- Interacción con contenido AR (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: AR Móvil
-- Desarrollo para iOS y Android (`L009.html`)
-- ARKit y ARCore (`L010.html`)
-- Pruebas en dispositivo (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto AR
-- Aplicación AR completa (`L013.html`)
-- Publicación en tiendas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

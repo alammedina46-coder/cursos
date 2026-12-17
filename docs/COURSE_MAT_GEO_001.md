@@ -1,145 +1,100 @@
-# Ficha Académica — MAT-GEO-001: Geometría Plana y Espacial
+# COURSE_MAT_GEO_001
 
-## 1. Información General
+**Ficha académica y contenido del curso: Geometría plana y espacial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
 
 | Campo | Valor |
 |-------|-------|
-| **ID del curso** | MAT-GEO-001 |
-| **Nombre** | Geometría Plana y Espacial |
-| **Facultad** | Matemáticas (MAT) |
-| **Departamento** | Geometría (MAT-GEO) |
-| **Nivel** | L0-L1 (Fundamentos / Básico) |
-| **Código interno** | MAT-GEO-001 |
-| **Versión** | 1.0.0 |
-| **Estado** | Borrador (draft) |
-| **Revisor** | — |
-| **Última revisión** | — |
-| **Duración estimada** | 5-7 semanas |
-| **Prerrequisitos** | MAT-ALG-001 (recomendado) |
-| **Prerrequisitos recomendados** | MAT-ARI-001 |
-| **Audiencia** | Estudiantes de nivel medio, primeros años de universidad |
-| **Créditos académicos** | 5 |
-| **Horas totales** | 75 horas |
+| **id** | MAT-GEO-001 |
+| **slug** | geometria-plana-y-espacial |
+| **title** | Geometría plana y espacial |
+| **faculty_id** | MAT |
+| **department_id** | MAT-GEO |
+| **description** | Puntos, rectas, ángulos, triángulos, cuadriláteros, círculos, perímetro, área, volumen de sólidos simples. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## 2. Descripción del Curso
+---
 
-Puntos, rectas, ángulos, triángulos, cuadriláteros, círculos, perímetro, área, volumen de sólidos simples. Curso de geometría que cubre figuras planas y espaciales, con énfasis en el razonamiento geométrico y el teorema de Pitágoras.
+## 2. Prerrequisitos
+
+- Ninguno (none): Ninguno
+
+---
 
 ## 3. Objetivos de Aprendizaje
 
-1. Identificar y clasificar figuras geométricas planas y espaciales.
-2. Calcular perímetros y áreas de figuras planas.
-3. Calcular áreas y volúmenes de sólidos simples.
-4. Aplicar el teorema de Pitágoras en triángulos rectángulos.
-5. Demostrar propiedades geométricas básicas.
-6. Resolver problemas de medida y proporción.
+- Comprender los fundamentos de geometría plana y espacial.
+- Aplicar los conceptos de geometría plana y espacial en casos prácticos.
+- Evaluar los resultados de aprendizaje de geometría plana y espacial.
+
+---
 
 ## 4. Competencias
 
-- Razonamiento espacial
-- Cálculo de áreas y volúmenes
-- Demostración geométrica
-- Resolución de problemas de medida
+- Identificar elementos clave de geometría plana y espacial.
+- Describir procesos relacionados con geometría plana y espacial.
+- Aplicar geometría plana y espacial en situaciones reales.
+
+---
 
 ## 5. Módulos y Lecciones
 
-### Módulo 1: Elementos Geométricos (MAT-GEO-001-M01)
-- L001: Puntos, rectas y planos
-- L002: Ángulos y tipos de ángulos
-- L003: Paralelismo y perpendicularidad
-- L004: Polígonos y clasificación
-- L005: Triángulos y sus propiedades
-- L006: Evaluación módulo 1
+Módulos: 5   
+Lecciones totales: 20   
 
-### Módulo 2: Medidas en el Plano (MAT-GEO-001-M02)
-- L007: Perímetro de polígonos
-- L008: Área de triángulos
-- L009: Área de cuadriláteros
-- L010: Área de círculos
-- L011: Longitud de arco
-- L012: Evaluación módulo 2
-
-### Módulo 3: Geometría Espacial (MAT-GEO-001-M03)
-- L013: Cuerpos geométricos
-- L014: Área superficial de sólidos
-- L015: Volumen de prismas y cilindros
-- L016: Volumen de pirámides y conos
-- L017: Volumen de esferas
-- L018: Teorema de Pitágoras en el espacio
-- L019: Evaluación módulo 3
-
-### Módulo 4: Demostración Geométrica (MAT-GEO-001-M04)
-- L020: Axiomas y postulados de Euclides
-- L021: Demostración de teoremas de triángulos
-- L022: Demostración de teoremas de círculos
-- L023: Proyecto final: demostración geométrica
-- L024: Evaluación final
+---
 
 ## 6. Proyecto Final
 
-**Título:** "Demostración geométrica de un teorema clásico"
+Proyectos: 1   
 
-**Descripción:** El estudiante debe elegir un teorema de geometría plana o espacial, construir su demostración paso a paso, y presentarla con diagramas y justificación lógica.
+---
 
-**Entregables:** Documento de demostración, diagramas geométricos, video de presentación.
+## 7. Checklist de Publicación (13 ítems)
 
-**Rúbrica:** Corrección matemática (40%), claridad de diagramas (25%), rigor lógico (20%), presentación (15%).
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## 7. Evaluación (5 tipos)
+---
 
-| Tipo | Descripción | Puntuación |
-|------|-------------|------------|
-| Diagnóstico | Cuestionario de conceptos básicos de geometría | 0% |
-| Formativa | Ejercicios de cálculo de áreas y volúmenes | 25% |
-| Práctica | Construcción de figuras geométricas | 20% |
-| Integrativa | Proyecto final de demostración geométrica | 30% |
-| Final | Examen completo de geometría | 25% |
+## 8. 5 Tipos de Evaluación
 
-**Nota mínima para aprobar:** 60/100
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
-## 8. Bibliografía
+---
 
-1. **Geometría Plana y del Espacio** — Juan Pérez — 2018 — Libro — https://ejemplo.com/geometria
-2. **Euclides: Los Elementos** — Euclides — 300 a.C. — Libro — https://ejemplo.com/euclides
-3. **Geometría para principiantes** — María López — 2020 — Libro — https://ejemplo.com/geometria-basica
+## 9. Control de Versiones
 
-## 9. Checklist de Publicación (13 ítems)
-
-| # | Ítem | Estado |
-|---|------|--------|
-| 1 | Tiene objetivos de aprendizaje medibles | ✅ Cumplido |
-| 2 | Tiene prerrequisitos correctamente definidos | ✅ Cumplido |
-| 3 | La secuencia pedagógica es coherente | ✅ Cumplido |
-| 4 | No presupone conocimientos no enseñados | ✅ Cumplido |
-| 5 | Las explicaciones son completas y correctas | ⏳ Pendiente |
-| 6 | Los ejemplos están verificados | ⏳ Pendiente |
-| 7 | Los ejercicios tienen soluciones o criterios de corrección | ⏳ Pendiente |
-| 8 | Las evaluaciones miden los objetivos del curso | ⏳ Pendiente |
-| 9 | Tiene un proyecto o aplicación integradora cuando corresponde | ✅ Cumplido |
-| 10 | Tiene fuentes bibliográficas verificables | ✅ Cumplido |
-| 11 | Tiene revisión de actualidad cuando corresponde | ⏳ Pendiente |
-| 12 | Tiene revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| 13 | Tiene versión y responsable de revisión | ⏳ Pendiente |
-
-**Progreso:** 4/13 ítems cumplidos (31%)
-
-## 10. Estados de Progreso del Estudiante
-
-| Estado | Descripción |
-|--------|-------------|
-| not_started | Lección no iniciada |
-| in_progress | Lección en progreso |
-| practiced | Lección practicada |
-| mastered | Lección dominada |
-
-## 11. Control de Versiones
-
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 2026-12-06 | Versión inicial de la ficha académica | Open Knowledge |
-
-## 12. Relaciones con Otros Cursos
-
-- **Prerrequisito para:** MAT-GEO-002 (Trigonometría)
-- **Prerrequisito recomendado de:** MAT-ALG-001 (Álgebra elemental)
-- **Complementario a:** PHY-001 (Física desde cero)
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

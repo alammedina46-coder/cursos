@@ -1,66 +1,100 @@
 # COURSE_CIV-003
 
-**ID:** CIV-003
-**Facultad:** CIV
-**Departamento:** CIV-HORM
-**Descripción del departamento:** Estructuras de Hormigón
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/civ-003/index.html
-**Ficha académica:** docs/COURSE_CIV-003.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Diseño y análisis de estructuras de hormigón armado: losas, vigas, columnas, cimentaciones y código de diseño.
-**Prerrequisitos:**
-- CIV-001 (obligatorio)
-- CIV-002 (recomendado)
-**Objetivos:**
-- Diseñar estructuras de hormigón armado
-- Diseñar vigas, losas y columnas
-- Diseñar cimentaciones
-- Aplicar código de diseño estructural
-**Competencias:**
-- Diseñar vigas y losas de hormigón
-- Diseñar columnas y cimentaciones
-- Aplicar normas de diseño estructural
-**Audiencia:** Estudiantes de ingeniería civil, construcción e infraestructura
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Hormigón Armado (4 lecciones)
-- Diseño de Elementos (4 lecciones)
-- Cimentaciones (4 lecciones)
-- Código de Diseño y Proyecto (2 lecciones)
-  - Módulo 1, Lección 1: Propiedades del hormigón y el acero (L001.html)
-  - Módulo 1, Lección 2: Comportamiento del hormigón armado (L002.html)
-  - Módulo 1, Lección 3: Refuerzo y protección al acero (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Diseño de vigas de hormigón (L005.html)
-  - Módulo 2, Lección 2: Diseño de losas unidireccionales (L006.html)
-  - Módulo 2, Lección 3: Diseño de columnas (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Cimentaciones superficiales (L009.html)
-  - Módulo 3, Lección 2: Cimentaciones profundas (pilotes) (L010.html)
-  - Módulo 3, Lección 3: Muros de contención (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Normativa de diseño estructural (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Estructura de hormigón completa (L014.html)
-**Proyecto final:** Diseño estructural completo de una edificación de hormigón armado con memoria y planos.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Estructuras de Hormigón**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | CIV-003 |
+| **slug** | estructuras-de-hormigon |
+| **title** | Estructuras de Hormigón |
+| **faculty_id** | CIV |
+| **department_id** | CIV-civ |
+| **description** | Diseño y análisis de estructuras de hormigón armado: losas, vigas, columnas, cimentaciones y código de diseño. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de estructuras de hormigón.
+- Aplicar los conceptos de estructuras de hormigón en casos prácticos.
+- Evaluar los resultados de aprendizaje de estructuras de hormigón.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de estructuras de hormigón.
+- Describir procesos relacionados con estructuras de hormigón.
+- Aplicar estructuras de hormigón en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

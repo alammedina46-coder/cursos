@@ -1,80 +1,100 @@
-# Gestión de operaciones
+# COURSE_BUS_OPS-001
 
-**Facultad:** BUS — Negocios
-**Departamento:** BUS-GEN
-**Nivel:** L2 (Intermedio)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/bus-ops-001/
-**Ficha académica:** docs/COURSE_BUS_OPS-001.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Gestión de operaciones**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Gestión de operaciones, diseño de procesos, capacidad de producción, gestión de inventarios, control de calidad, cadena de suministro, logística.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | BUS-OPS-001 |
+| **slug** | gestion-de-operaciones |
+| **title** | Gestión de operaciones |
+| **faculty_id** | BUS |
+| **department_id** | BUS-OPS |
+| **description** | Gestión de operaciones, diseño de procesos, capacidad de producción, gestión de inventarios, control de calidad, cadena de suministro, logística. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de gestión de operaciones
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de gestión de operaciones
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Intermedio interesados en negocios.
+- Comprender los fundamentos de gestión de operaciones.
+- Aplicar los conceptos de gestión de operaciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de operaciones.
 
-## Módulos y lecciones
+---
 
-El curso contiene 4 módulos con un total de 11 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de gestión de operaciones.
+- Describir procesos relacionados con gestión de operaciones.
+- Aplicar gestión de operaciones en situaciones reales.
 
-Proyecto integrador de Gestión de operaciones.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Gestión de operaciones
-- Referencias adicionales del área
+Módulos: 4   
+Lecciones totales: 11   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

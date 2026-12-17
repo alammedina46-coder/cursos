@@ -1,88 +1,70 @@
-# Cambio Climático y Océanos
+# COURSE_MAR-007
 
-**ID:** MAR-007
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Cambio Climático y Océanos
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-007/index.html
-**Ficha académica:** docs/COURSE_MAR-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cambio Climático y Océanos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Impacto del cambio climático en los océanos: acidificación, aumento del nivel del mar, calentamiento y efectos en ecosistemas marinos.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-007 |
+| **slug** | cambio-climatico-y-oceanos |
+| **title** | Cambio Climático y Océanos |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Impacto del cambio climático en los océanos: acidificación, aumento del nivel del mar, calentamiento y efectos en ecosistemas marinos. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cambio climático y océanos.
+- Aplicar los conceptos de cambio climático y océanos en casos prácticos.
+- Evaluar los resultados de aprendizaje de cambio climático y océanos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cambio climático y océanos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en cambio climático y océanos.
+- Identificar elementos clave de cambio climático y océanos.
+- Describir procesos relacionados con cambio climático y océanos.
+- Aplicar cambio climático y océanos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Calentamiento Oceánico
-- Aumento de temperatura del océano (`L001.html`)
-- Olas de calor marinas (`L002.html`)
-- Efectos en la biodiversidad (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Acidificación Oceánica
-- CO2 y acidificación del agua de mar (`L005.html`)
-- Impacto en organismos calcificadores (`L006.html`)
-- Arrecifes de coral y acidificación (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Nivel del Mar
-- Aumento del nivel del mar (`L009.html`)
-- Inundaciones costeras (`L010.html`)
-- Adaptación al nivel del mar (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Mitigación y Adaptación
-- Soluciones basadas en la naturaleza (`L013.html`)
-- Políticas climáticas oceánicas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Negociación Avanzada
+# COURSE_VEN-008
 
-**ID:** VEN-008
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Negociación Avanzada
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-008/index.html
-**Ficha académica:** docs/COURSE_VEN-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Negociación Avanzada**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estrategias sofisticadas de negociación, tácticas de influencia, manejo de situaciones complejas y negociación de alto nivel para acuerdos empresariales. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-008 |
+| **slug** | negociacion-avanzada |
+| **title** | Negociación Avanzada |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Negociación avanzada, tácticas para ventas complejas y acuerdos de alto valor. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de negociación avanzada.
+- Aplicar los conceptos de negociación avanzada en casos prácticos.
+- Evaluar los resultados de aprendizaje de negociación avanzada.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de negociación avanzada en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en negociación avanzada.
+- Identificar elementos clave de negociación avanzada.
+- Describir procesos relacionados con negociación avanzada.
+- Aplicar negociación avanzada en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tácticas avanzadas
-- Anclaje y framing en negociación (`L001.html`)
-- Tácticas de presión y contrapoder (`L002.html`)
-- Negociación multipartes (`L003.html`)
-- Negociación intercultural (`L004.html`)
-- Manipulación ética vs manipulación dañina (`L005.html`)
-
-### Módulo 2: Situaciones complejas
-- Negociar en situaciones de crisis (`L006.html`)
-- Conflictos de intereses (`L007.html`)
-- Negociar con partes poderosas (`L008.html`)
-- undefined (`L009.html`)
-- undefined (`L010.html`)
-
-### Módulo 3: Maestría en negociación
-- Preparación avanzada (matriz de negociación) (`L011.html`)
-- Simulaciones y juegos de rol (`L012.html`)
-- Analizar negociaciones pasadas (`L013.html`)
-- Convertirte en negociador experto (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

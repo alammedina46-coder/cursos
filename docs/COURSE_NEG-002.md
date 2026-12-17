@@ -1,86 +1,70 @@
-# Planeación Estratégica
+# COURSE_NEG-002
 
-**ID:** NEG-002
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Planeación Estratégica
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-002/index.html
-**Ficha académica:** docs/COURSE_NEG-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Planeación Estratégica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo definir la visión, misión y objetivos de tu negocio, hacer análisis FODA, establecer metas a mediano y largo plazo y crear un plan estratégico. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-002 |
+| **slug** | planeacion-estrategica |
+| **title** | Planeación Estratégica |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Cómo crear planes estratégicos, definir metas a largo plazo y trazar el camino para tu negocio. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de planeación estratégica.
+- Aplicar los conceptos de planeación estratégica en casos prácticos.
+- Evaluar los resultados de aprendizaje de planeación estratégica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de planeación estratégica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en planeación estratégica.
+- Identificar elementos clave de planeación estratégica.
+- Describir procesos relacionados con planeación estratégica.
+- Aplicar planeación estratégica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Visión y misión
-- Definir la visión de tu negocio (`L001.html`)
-- Escribir la misión de tu empresa (`L002.html`)
-- Valores corporativos (`L003.html`)
-- Alinear visión con operaciones (`L004.html`)
-- Comunicar tu visión al equipo (`L005.html`)
-
-### Módulo 2: Análisis estratégico
-- Análisis FODA (DAFO) (`L006.html`)
-- Análisis del entorno (PESTEL) (`L007.html`)
-- Análisis de la competencia (`L008.html`)
-- Identificar oportunidades y amenazas (`L009.html`)
-- Fortalezas y debilidades internas (`L010.html`)
-
-### Módulo 3: Plan estratégico
-- Establecer objetivos SMART (`L011.html`)
-- Metas a corto, mediano y largo plazo (`L012.html`)
-- Estrategias para alcanzar metas (`L013.html`)
-- Revisar y ajustar tu plan estratégico (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

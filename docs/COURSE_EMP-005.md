@@ -1,86 +1,70 @@
-# Plan de Negocio
+# COURSE_EMP-005
 
-**ID:** EMP-005
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Plan de Negocio
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-005/index.html
-**Ficha académica:** docs/COURSE_EMP-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Plan de Negocio**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo elaborar un plan de negocio completo para presentar a inversionistas, solicitar financiamiento o guiar el crecimiento de tu empresa. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-005 |
+| **slug** | plan-de-negocio |
+| **title** | Plan de Negocio |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Cómo escribir un plan de negocio, definir estrategias y presentar tu emprendimiento a inversionistas. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de plan de negocio.
+- Aplicar los conceptos de plan de negocio en casos prácticos.
+- Evaluar los resultados de aprendizaje de plan de negocio.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de plan de negocio en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en plan de negocio.
+- Identificar elementos clave de plan de negocio.
+- Describir procesos relacionados con plan de negocio.
+- Aplicar plan de negocio en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estructura del plan
-- Qué es un plan de negocio (`L001.html`)
-- Resumen ejecutivo (`L002.html`)
-- Descripción de la empresa (`L003.html`)
-- Análisis de mercado del plan (`L004.html`)
-- Plan de marketing y ventas (`L005.html`)
-
-### Módulo 2: Operaciones y finanzas
-- Plan de operaciones (`L006.html`)
-- Plan de recursos humanos (`L007.html`)
-- Proyecciones financieras (`L008.html`)
-- Estado de resultados proyectado (`L009.html`)
-- Flujo de caja proyectado (`L010.html`)
-
-### Módulo 3: Presentar tu plan
-- Cómo presentar a inversionistas (`L011.html`)
-- Pitch deck vs plan de negocio (`L012.html`)
-- Responder preguntas difíciles (`L013.html`)
-- Usar tu plan como hoja de ruta (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

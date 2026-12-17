@@ -1,86 +1,70 @@
-# Fundamentos de Actividad Física y Deportes
+# COURSE_DEP-001
 
-**ID:** DEP-001
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Actividad Física y Deportes
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-001/index.html
-**Ficha académica:** docs/COURSE_DEP-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Deportes y Educación Física**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción a la actividad física: beneficios del ejercicio, anatomía básica, calentamiento, tipos de entrenamiento, seguridad en el deporte y fundamentos de vida activa. Curso de nivel L0 para personas sin experiencia en deportes.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de fundamentos de actividad física y deportes.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de fundamentos de actividad física y deportes en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-001 |
+| **slug** | fundamentos-de-deportes-y-educacion-fisica |
+| **title** | Fundamentos de Deportes y Educación Física |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Fundamentos de deportes y educación física: actividad física, salud y bienestar, entrenamiento de fuerza, resistencia cardiovascular, flexibilidad, y deportes colectivos. Curso de nivel L0. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en fundamentos de actividad física y deportes.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Introducción a la actividad física
-- Beneficios del ejercicio para la salud (`L001.html`)
-- Tipos de actividad física y deportes (`L002.html`)
-- Anatomía básica del movimiento (`L003.html`)
-- Calentamiento y enfriamiento (`L004.html`)
-- Seguridad y prevención de lesiones (`L005.html`)
-
-### Módulo 2: Tipos de entrenamiento
-- Entrenamiento de fuerza (`L006.html`)
-- Entrenamiento cardiovascular (`L007.html`)
-- Entrenamiento de flexibilidad (`L008.html`)
-- Entrenamiento funcional (`L009.html`)
-- Entrenamiento de alta intensidad (HIIT) (`L010.html`)
-
-### Módulo 3: Vida activa y hábitos saludables
-- Crear hábitos de ejercicio (`L011.html`)
-- Nutrición básica para deportistas (`L012.html`)
-- Descanso y recuperación (`L013.html`)
-- Motivación y constancia en el deporte (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-001.
+- Comprender los fundamentos de fundamentos de deportes y educación física.
+- Aplicar los conceptos de fundamentos de deportes y educación física en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de deportes y educación física.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de fundamentos de deportes y educación física.
+- Describir procesos relacionados con fundamentos de deportes y educación física.
+- Aplicar fundamentos de deportes y educación física en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

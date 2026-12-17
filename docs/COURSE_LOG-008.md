@@ -1,86 +1,70 @@
-# Logística de Proyectos y Eventos
+# COURSE_LOG-008
 
-**ID:** LOG-008
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Logística de Proyectos y Eventos
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-008/index.html
-**Ficha académica:** docs/COURSE_LOG-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Tecnología en Logística**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Logística para proyectos grandes, eventos, montajes, equipos pesados, logística humanitaria, planificación de recursos y gestión de crisis. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de logística de proyectos y eventos.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de logística de proyectos y eventos en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-008 |
+| **slug** | tecnologia-en-logistica |
+| **title** | Tecnología en Logística |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Tecnología en logística, WMS, TMS, RFID, IoT, automatización de almacenes, robots en logística y transformación digital de la supply chain. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en logística de proyectos y eventos.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Logística de proyectos
-- Planificación logística de proyectos (`L001.html`)
-- Logística de montajes y eventos (`L002.html`)
-- Transporte de equipos pesados (`L003.html`)
-- Logística de carga sobredimensionada (`L004.html`)
-- Almacenamiento temporal de proyectos (`L005.html`)
-
-### Módulo 2: Logística humanitaria y crisis
-- Logística humanitaria (`L006.html`)
-- Logística de desastres y emergencias (`L007.html`)
-- Cadena de frío humanitaria (`L008.html`)
-- Coordinación con ONG y gobiernos (`L009.html`)
-- Logística en zonas de conflicto (`L010.html`)
-
-### Módulo 3: Gestión de recursos y crisis
-- Planificación de recursos logísticos (`L011.html`)
-- Gestión de crisis logísticas (`L012.html`)
-- Continuidad del suministro (`L013.html`)
-- Casos de éxito en logística de proyectos (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-008.
+- Comprender los fundamentos de tecnología en logística.
+- Aplicar los conceptos de tecnología en logística en casos prácticos.
+- Evaluar los resultados de aprendizaje de tecnología en logística.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de tecnología en logística.
+- Describir procesos relacionados con tecnología en logística.
+- Aplicar tecnología en logística en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

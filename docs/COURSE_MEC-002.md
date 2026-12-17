@@ -1,86 +1,70 @@
-# Sistemas del Motor
+# COURSE_MEC-002
 
-**ID:** MEC-002
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Sistemas del Motor
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-002/index.html
-**Ficha académica:** docs/COURSE_MEC-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sistemas del Motor**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas del motor: encendido, alimentación, distribución, válvulas, levas, árbol de cigüeñal, pistones y funcionamiento completo del motor de combustión interna. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-002 |
+| **slug** | sistemas-del-motor |
+| **title** | Sistemas del Motor |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Sistemas del motor de combustión interna, componentes del motor, ciclo de funcionamiento, y mantenimiento básico de motores automotrices. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sistemas del motor.
+- Aplicar los conceptos de sistemas del motor en casos prácticos.
+- Evaluar los resultados de aprendizaje de sistemas del motor.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sistemas del motor en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en sistemas del motor.
+- Identificar elementos clave de sistemas del motor.
+- Describir procesos relacionados con sistemas del motor.
+- Aplicar sistemas del motor en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sistema de encendido
-- Principios del encendido (`L001.html`)
-- Bujías y cables de encendido (`L002.html`)
-- Bobinas y módulos de encendido (`L003.html`)
-- Sincronización de encendido (`L004.html`)
-- Diagnóstico de fallas de encendido (`L005.html`)
-
-### Módulo 2: Sistema de alimentación
-- Bomba de combustible y filtros (`L006.html`)
-- Inyectores y carburadores (`L007.html`)
-- Sistema de inyección electrónica (`L008.html`)
-- Filtros de aire y admisión (`L009.html`)
-- Diagnóstico de problemas de alimentación (`L010.html`)
-
-### Módulo 3: Distribución y componentes internos
-- Sistema de distribución (correa, cadena) (`L011.html`)
-- Válvulas, levas y árbol de cigüeñal (`L012.html`)
-- Pistones, bielas y segments (`L013.html`)
-- Sincronización del motor (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

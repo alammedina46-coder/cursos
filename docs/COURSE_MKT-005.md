@@ -1,86 +1,70 @@
-# Publicidad Digital
+# COURSE_MKT-005
 
-**ID:** MKT-005
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Publicidad Digital
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-005/index.html
-**Ficha académica:** docs/COURSE_MKT-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Publicidad Digital**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo crear y gestionar campañas publicitarias en Google Ads, Meta Ads y otras plataformas, con presupuesto eficiente y medición de ROI. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-005 |
+| **slug** | publicidad-digital |
+| **title** | Publicidad Digital |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Publicidad en Google Ads, Meta Ads y otras plataformas, cómo crear campañas efectivas y medir ROI. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de publicidad digital.
+- Aplicar los conceptos de publicidad digital en casos prácticos.
+- Evaluar los resultados de aprendizaje de publicidad digital.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de publicidad digital en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en publicidad digital.
+- Identificar elementos clave de publicidad digital.
+- Describir procesos relacionados con publicidad digital.
+- Aplicar publicidad digital en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de publicidad digital
-- Qué es la publicidad digital (PPC) (`L001.html`)
-- Google Ads vs Meta Ads (`L002.html`)
-- Definir objetivos de campaña (`L003.html`)
-- Presupuesto y pujas (`L004.html`)
-- Segmentación de audiencia (`L005.html`)
-
-### Módulo 2: Crear campañas
-- Crear anuncios de búsqueda (search ads) (`L006.html`)
-- Anuncios en redes sociales (`L007.html`)
-- Anuncios de display y remarketing (`L008.html`)
-- Escribir copy de anuncios efectivo (`L009.html`)
-- Diseño creativo para anuncios (`L010.html`)
-
-### Módulo 3: Medir y optimizar
-- Métricas de publicidad (CTR, CPC, CPA) (`L011.html`)
-- Retorno de inversión publicitaria (ROAS) (`L012.html`)
-- Pruebas A/B de anuncios (`L013.html`)
-- Optimizar campañas en curso (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,68 +1,100 @@
 # COURSE_LING-007
 
-**ID:** LING-007
-**Facultad:** LING
-**Departamento:** LING-DISC
-**Descripción del departamento:** Análisis del Discurso
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ling-007/index.html
-**Ficha académica:** docs/COURSE_LING-007.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Análisis de textos y conversaciones: estructura del discurso, cohesión, coherencia, géneros discursivos, análisis crítico del discurso y estudio de interacción.
-**Prerrequisitos:**
-- LING-003 (obligatorio)
-- LING-004 (recomendado)
-**Objetivos:**
-- Identificar cohesión y coherencia del discurso
-- Analizar géneros discursivos
-- Aplicar análisis crítico del discurso
-- Estudiar interacción lingüística
-**Competencias:**
-- Analizar estructura del discurso
-- Identificar géneros discursivos
-- Realizar análisis crítico del discurso
-**Audiencia:** Estudiantes de lingüística, letras, idiomas y comunicación
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Estructura del Discurso (4 lecciones)
-- Géneros Discursivos (4 lecciones)
-- Análisis Crítico (4 lecciones)
-- Proyecto de Análisis (2 lecciones)
-  - Módulo 1, Lección 1: Cohesión y coherencia (L001.html)
-  - Módulo 1, Lección 2: Marcadores discursivos (L002.html)
-  - Módulo 1, Lección 3: Estructura narrativa (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Discurso académico (L005.html)
-  - Módulo 2, Lección 2: Discurso periodístico y publicitario (L006.html)
-  - Módulo 2, Lección 3: Discurso literario (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Análisis crítico del discurso (L009.html)
-  - Módulo 3, Lección 2: Ideología y poder en el lenguaje (L010.html)
-  - Módulo 3, Lección 3: Análisis de interacción (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Análisis de un corpus de textos (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Análisis del discurso (L014.html)
-**Proyecto final:** Análisis del discurso de un corpus de textos con identificación de géneros y análisis crítico.
-**Bibliografía:**
-- Fairclough (2010) Critical Discourse Analysis
-- Gee (2014) An Introduction to Discourse Analysis
-- Van Dijk (2009) Discourse and Knowledge
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Análisis del Discurso**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | LING-007 |
+| **slug** | analisis-del-discurso |
+| **title** | Análisis del Discurso |
+| **faculty_id** | LING |
+| **department_id** | LING-ling |
+| **description** | Análisis de textos y conversaciones: estructura del discurso, cohesión, coherencia, géneros discursivos, análisis crítico del discurso y estudio de interacción. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de análisis del discurso.
+- Aplicar los conceptos de análisis del discurso en casos prácticos.
+- Evaluar los resultados de aprendizaje de análisis del discurso.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de análisis del discurso.
+- Describir procesos relacionados con análisis del discurso.
+- Aplicar análisis del discurso en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

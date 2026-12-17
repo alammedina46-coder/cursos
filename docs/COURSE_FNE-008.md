@@ -1,86 +1,70 @@
-# Valuación de Empresas
+# COURSE_FNE-008
 
-**ID:** FNE-008
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Valuación de Empresas
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-008/index.html
-**Ficha académica:** docs/COURSE_FNE-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Valuación de Empresas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo valorar tu empresa para venderla, buscar inversionistas o conocer su valor actual: métodos de valuación, multiples de ingresos y factores que afectan el valor. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-008 |
+| **slug** | valuacion-de-empresas |
+| **title** | Valuación de Empresas |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Cómo valorar tu empresa, métodos de valuación y preparar tu negocio para inversión o venta. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de valuación de empresas.
+- Aplicar los conceptos de valuación de empresas en casos prácticos.
+- Evaluar los resultados de aprendizaje de valuación de empresas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de valuación de empresas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en valuación de empresas.
+- Identificar elementos clave de valuación de empresas.
+- Describir procesos relacionados con valuación de empresas.
+- Aplicar valuación de empresas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de valuación
-- Qué es la valuación de empresas (`L001.html`)
-- Por qué valuar tu empresa (`L002.html`)
-- Métodos de valuación (`L003.html`)
-- Valor en libros vs valor de mercado (`L004.html`)
-- Factores que afectan el valor (`L005.html`)
-
-### Módulo 2: Métodos de valuación
-- Múltiplos de ingresos (P/E, EV/EBITDA) (`L006.html`)
-- Flujo de caja descontado (DCF) (`L007.html`)
-- Valuación por activos (`L008.html`)
-- Método de capitalización de utilidades (`L009.html`)
-- Comparables de mercado (`L010.html`)
-
-### Módulo 3: Aplicar la valuación
-- Preparar tu empresa para valuación (`L011.html`)
-- Negociar el valor de venta (`L012.html`)
-- Valuación para buscar inversionistas (`L013.html`)
-- Incrementar el valor de tu empresa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Diseño Floral Avanzado
+# COURSE_FLO-004
 
-**ID:** FLO-004
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Diseño Floral Avanzado
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-004/index.html
-**Ficha académica:** docs/COURSE_FLO-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diseño Floral Avanzado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas avanzadas de diseño floral: estructuras florales, instalaciones grandes, arte floral contemporáneo, diseños temáticos y composiciones complejas. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-004 |
+| **slug** | diseno-floral-avanzado |
+| **title** | Diseño Floral Avanzado |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Diseño floral avanzado, técnicas de composición, equilibrio de colores, formas y estilos de arreglos florales contemporáneos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de diseño floral avanzado.
+- Aplicar los conceptos de diseño floral avanzado en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño floral avanzado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de diseño floral avanzado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en diseño floral avanzado.
+- Identificar elementos clave de diseño floral avanzado.
+- Describir procesos relacionados con diseño floral avanzado.
+- Aplicar diseño floral avanzado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño floral avanzado
-- Estructuras florales y armaduras (`L001.html`)
-- Instalaciones florales grandes (`L002.html`)
-- Arte floral contemporáneo (`L003.html`)
-- Diseños temáticos y conceptuales (`L004.html`)
-- Composiciones florales complejas (`L005.html`)
-
-### Módulo 2: Técnicas especiales
-- Técnica de collage floral (`L006.html`)
-- Arreglos con materiales secos y preservados (`L007.html`)
-- Floristería con frutas y vegetales (`L008.html`)
-- Esculturas florales (`L009.html`)
-- Innovación en diseño floral (`L010.html`)
-
-### Módulo 3: Proyectos florales
-- Instalación floral para espacios públicos (`L011.html`)
-- Decorado de escaparates con flores (`L012.html`)
-- Arte floral para hoteles y restaurantes (`L013.html`)
-- Proyecto final: instalación floral avanzada (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

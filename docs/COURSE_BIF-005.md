@@ -1,88 +1,70 @@
-# Transcriptómica y RNA-seq
+# COURSE_BIF-005
 
-**ID:** BIF-005
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Transcriptómica y RNA-seq
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-005/index.html
-**Ficha académica:** docs/COURSE_BIF-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Transcriptómica y RNA-seq**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis de transcriptomas mediante RNA-seq: diseño experimental, alineamiento de lecturas, cuantificación de expresión, análisis diferencial y enriquecimiento funcional.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-005 |
+| **slug** | transcriptomica-y-rna-seq |
+| **title** | Transcriptómica y RNA-seq |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Análisis de transcriptomas mediante RNA-seq: diseño experimental, alineamiento de lecturas, cuantificación de expresión, análisis diferencial y enriquecimiento funcional. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de transcriptómica y rna-seq.
+- Aplicar los conceptos de transcriptómica y rna-seq en casos prácticos.
+- Evaluar los resultados de aprendizaje de transcriptómica y rna-seq.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de transcriptómica y rna-seq en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en transcriptómica y rna-seq.
+- Identificar elementos clave de transcriptómica y rna-seq.
+- Describir procesos relacionados con transcriptómica y rna-seq.
+- Aplicar transcriptómica y rna-seq en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño Experimental RNA-seq
-- Diseño de experimentos RNA-seq (`L001.html`)
-- Extracción y preparación de ARN (`L002.html`)
-- Bibliotecas de RNA-seq (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Alineamiento y Cuantificación
-- Alineamiento de lecturas al genoma (`L005.html`)
-- Cuantificación de expresión génica (`L006.html`)
-- Análisis de isoformas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Expresión Diferencial
-- Análisis de expresión diferencial (`L009.html`)
-- DESeq2 y edgeR (`L010.html`)
-- Visualización de resultados (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Enriquecimiento Funcional
-- Análisis de enriquecimiento GO y KEGG (`L013.html`)
-- Análisis de rutas y vías metabólicas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Entrenamiento de Alto Rendimiento
+# COURSE_DEP-007
 
-**ID:** DEP-007
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Entrenamiento de Alto Rendimiento
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-007/index.html
-**Ficha académica:** docs/COURSE_DEP-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Entrenamiento de Alto Rendimiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Entrenamiento para atletas y deportistas competitivos: periodización avanzada, entrenamiento específico por deporte, preparación para competición, recuperación de élite y optimización del rendimiento. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-007 |
+| **slug** | entrenamiento-de-alto-rendimiento |
+| **title** | Entrenamiento de Alto Rendimiento |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Entrenamiento de alto rendimiento, preparación de atletas de élite, pruebas físicas, optimización del rendimiento deportivo y periodo de competición. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de entrenamiento de alto rendimiento.
+- Aplicar los conceptos de entrenamiento de alto rendimiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de entrenamiento de alto rendimiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de entrenamiento de alto rendimiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en entrenamiento de alto rendimiento.
+- Identificar elementos clave de entrenamiento de alto rendimiento.
+- Describir procesos relacionados con entrenamiento de alto rendimiento.
+- Aplicar entrenamiento de alto rendimiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Periodización avanzada
-- Macrociclos, mesociclos y microciclos (`L001.html`)
-- Periodización lineal y ondulante (`L002.html`)
-- Tapering y pico de rendimiento (`L003.html`)
-- Entrenamiento en temporada alta y baja (`L004.html`)
-- Periodización por deporte específico (`L005.html`)
-
-### Módulo 2: Rendimiento y recuperación de élite
-- Nutrición para alto rendimiento (`L006.html`)
-- Suplementación deportiva (`L007.html`)
-- Recuperación activa y pasiva (`L008.html`)
-- Sueño y rendimiento deportivo (`L009.html`)
-- Prevención de lesiones en atletas de élite (`L010.html`)
-
-### Módulo 3: Preparación para competición
-- Psicología del alto rendimiento (`L011.html`)
-- Estrategia de competencia (`L012.html`)
-- Análisis de desempeño y video (`L013.html`)
-- Entrenamiento en altura y ambientes extremos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

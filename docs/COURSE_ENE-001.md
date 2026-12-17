@@ -1,86 +1,70 @@
-# Introducción a las Energías Renovables
+# COURSE_ENE-001
 
-**ID:** ENE-001
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a las Energías Renovables
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-001/index.html
-**Ficha académica:** docs/COURSE_ENE-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a las Energías Renovables**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de energía, fuentes renovables vs no renovables, energía solar, eólica, hidroeléctrica, biomasa, geotérmica y transición energética. Curso de nivel L0 para personas sin conocimientos previos de energía.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-001 |
+| **slug** | introduccion-a-las-energias-renovables |
+| **title** | Introducción a las Energías Renovables |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Fundamentos de las energías renovables: energía solar, eólica, hidroeléctrica, biomasa, geotérmica y transición energética. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a las energías renovables.
+- Aplicar los conceptos de introducción a las energías renovables en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a las energías renovables.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a las energías renovables en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a las energías renovables.
+- Identificar elementos clave de introducción a las energías renovables.
+- Describir procesos relacionados con introducción a las energías renovables.
+- Aplicar introducción a las energías renovables en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de energía
-- ¿Qué es la energía? (`L001.html`)
-- Formas y unidades de energía (`L002.html`)
-- Leyes de la termodinámica (`L003.html`)
-- Energías renovables vs fósiles (`L004.html`)
-- Impacto ambiental de la energía (`L005.html`)
-
-### Módulo 2: Energía solar
-- Radiación solar (`L006.html`)
-- Fotovoltaica (`L007.html`)
-- Térmica solar (`L008.html`)
-- Instalaciones solares (`L009.html`)
-- Autoconsumo solar (`L010.html`)
-
-### Módulo 3: Otras fuentes renovables
-- Energía eólica (`L011.html`)
-- Hidroeléctrica (`L012.html`)
-- Biomasa y biogás (`L013.html`)
-- Geotérmica (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Flores Secas y Preservadas
+# COURSE_FLO-007
 
-**ID:** FLO-007
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Flores Secas y Preservadas
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-007/index.html
-**Ficha académica:** docs/COURSE_FLO-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Flores Secas y Preservadas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Trabajo con flores secas y preservadas: técnicas de secado, conservación, arreglos con flores secas, coronas, guirnaldas y decoración duradera con flores preservadas. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-007 |
+| **slug** | flores-secas-y-preservadas |
+| **title** | Flores Secas y Preservadas |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Flores secas y preservadas, técnicas de secado, arreglos con flores eternas, y conservación de materiales florales. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de flores secas y preservadas.
+- Aplicar los conceptos de flores secas y preservadas en casos prácticos.
+- Evaluar los resultados de aprendizaje de flores secas y preservadas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de flores secas y preservadas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en flores secas y preservadas.
+- Identificar elementos clave de flores secas y preservadas.
+- Describir procesos relacionados con flores secas y preservadas.
+- Aplicar flores secas y preservadas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Flores secas y preservadas
-- Técnicas de secado de flores (`L001.html`)
-- Flores preservadas y liofilizadas (`L002.html`)
-- Cuidado y conservación de flores secas (`L003.html`)
-- Materiales naturales secos (hojas, ramas, bayas) (`L004.html`)
-- Arreglos con flores secas (`L005.html`)
-
-### Módulo 2: Decoración duradera
-- Coronas y guirnaldas florales (`L006.html`)
-- Arreglos para decoración del hogar (`L007.html`)
-- Regalos y detalles con flores secas (`L008.html`)
-- Decoración de bodas con flores secas (`L009.html`)
-- Combinación de flores frescas y secas (`L010.html`)
-
-### Módulo 3: Negocio de flores secas
-- Venta de arreglos con flores secas (`L011.html`)
-- Talleres de flores secas (`L012.html`)
-- Mercado de decoración duradera (`L013.html`)
-- Proyecto final: colección de decoración con flores secas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

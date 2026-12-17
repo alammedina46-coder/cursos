@@ -1,86 +1,70 @@
-# Negociación Comunicativa
+# COURSE_COM-004
 
-**ID:** COM-004
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Negociación Comunicativa
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-004/index.html
-**Ficha académica:** docs/COURSE_COM-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Negociación Comunicativa**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo usar la comunicación para negociar acuerdos, manejar conflictos, encontrar puntos en común y crear soluciones que beneficien a todas las partes. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-004 |
+| **slug** | negociacion-comunicativa |
+| **title** | Negociación Comunicativa |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Negociación comunicativa, cómo comunicar para negociar y llegar a acuerdos mutuamente beneficiosos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de negociación comunicativa.
+- Aplicar los conceptos de negociación comunicativa en casos prácticos.
+- Evaluar los resultados de aprendizaje de negociación comunicativa.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de negociación comunicativa en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en negociación comunicativa.
+- Identificar elementos clave de negociación comunicativa.
+- Describir procesos relacionados con negociación comunicativa.
+- Aplicar negociación comunicativa en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Comunicación en negociación
-- Qué es la negociación comunicativa (`L001.html`)
-- Escuchar las necesidades de la otra parte (`L002.html`)
-- Expresar tus intereses claramente (`L003.html`)
-- Separar a las personas del problema (`L004.html`)
-- Enfocarse en intereses, no posiciones (`L005.html`)
-
-### Módulo 2: Técnicas comunicativas
-- Hacer preguntas abiertas en negociación (`L006.html`)
-- Reformular y resumir acuerdos (`L007.html`)
-- Manejar el silencio estratégicamente (`L008.html`)
-- Usar el lenguaje corporal en negociación (`L009.html`)
-- Controlar las emociones durante la negociación (`L010.html`)
-
-### Módulo 3: Llegar a acuerdos
-- Generar opciones mutuamente beneficiosas (`L011.html`)
-- Hacer concesiones estratégicas (`L012.html`)
-- Cerrar el acuerdo por escrito (`L013.html`)
-- Seguimiento después del acuerdo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

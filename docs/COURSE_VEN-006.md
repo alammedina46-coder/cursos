@@ -1,86 +1,70 @@
-# Ventas Consultivas
+# COURSE_VEN-006
 
-**ID:** VEN-006
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Ventas Consultivas
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-006/index.html
-**Ficha académica:** docs/COURSE_VEN-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Ventas Consultivas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Enfoque de ventas basado en consultoría: diagnosticar problemas del cliente, proponer soluciones personalizadas y construir relaciones de asesor de confianza. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-006 |
+| **slug** | ventas-consultivas |
+| **title** | Ventas Consultivas |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Venta consultiva, entender necesidades profundas del cliente y ofrecer soluciones personalizadas. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de ventas consultivas.
+- Aplicar los conceptos de ventas consultivas en casos prácticos.
+- Evaluar los resultados de aprendizaje de ventas consultivas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de ventas consultivas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en ventas consultivas.
+- Identificar elementos clave de ventas consultivas.
+- Describir procesos relacionados con ventas consultivas.
+- Aplicar ventas consultivas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Enfoque consultivo
-- Diferencia entre venta tradicional y consultiva (`L001.html`)
-- El vendedor como consultor de confianza (`L002.html`)
-- Diagnosticar problemas del cliente (`L003.html`)
-- Hacer preguntas poderosas (`L004.html`)
-- Escuchar antes de proponer (`L005.html`)
-
-### Módulo 2: Soluciones personalizadas
-- Proponer soluciones a medida (`L006.html`)
-- Presentar opciones, no solo una (`L007.html`)
-- Calcular el ROI para el cliente (`L008.html`)
-- Presentar la inversión, no el gasto (`L009.html`)
-- Ajustar la solución al presupuesto (`L010.html`)
-
-### Módulo 3: Relación a largo plazo
-- Ser un asesor, no solo un vendedor (`L011.html`)
-- Seguimiento post-venta (`L012.html`)
-- Identificar oportunidades de expansión (`L013.html`)
-- Convertir clientes en socios estratégicos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

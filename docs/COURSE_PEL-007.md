@@ -1,86 +1,70 @@
-# Depilación y Manicura
+# COURSE_PEL-007
 
-**ID:** PEL-007
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Depilación y Manicura
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-007/index.html
-**Ficha académica:** docs/COURSE_PEL-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Depilación y Manicura**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de depilación: cera, hilo, láser básico, manicura y pedicura, esmaltado tradicional y semipermanente, cuidado de uñas y servicios de estética de manos y pies. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-007 |
+| **slug** | depilacion-y-manicura |
+| **title** | Depilación y Manicura |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Técnicas de depilación, manicura, pedicura, cuidado de uñas, esmaltado y servicios de estética de manos y pies. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de depilación y manicura.
+- Aplicar los conceptos de depilación y manicura en casos prácticos.
+- Evaluar los resultados de aprendizaje de depilación y manicura.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de depilación y manicura en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en depilación y manicura.
+- Identificar elementos clave de depilación y manicura.
+- Describir procesos relacionados con depilación y manicura.
+- Aplicar depilación y manicura en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Depilación
-- Depilación con cera caliente y fría (`L001.html`)
-- Depilación con hilo (`L002.html`)
-- Depilación facial y corporal (`L003.html`)
-- Depilación láser y Luz pulsada (intro) (`L004.html`)
-- Cuidado post-depilación (`L005.html`)
-
-### Módulo 2: Manicura y pedicura
-- Manicura clásica y francesa (`L006.html`)
-- Pedicura clásica y spa (`L007.html`)
-- Esmaltado tradicional y semipermanente (`L008.html`)
-- Uñas de gel y acrílico (`L009.html`)
-- Decoración de uñas y nail art básico (`L010.html`)
-
-### Módulo 3: Cuidado de manos y pies
-- Tratamientos de manos y pies (`L011.html`)
-- Higiene y desinfección de herramientas (`L012.html`)
-- Servicios combinados de estética (`L013.html`)
-- Proyecto final: servicio de estética completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

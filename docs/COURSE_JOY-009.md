@@ -1,86 +1,70 @@
-# Gestión de Taller y Negocio de Joyería
+# COURSE_JOY-009
 
-**ID:** JOY-009
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Taller y Negocio de Joyería
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-009/index.html
-**Ficha académica:** docs/COURSE_JOY-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Taller y Negocio de Joyería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Administración de taller de joyería: operaciones, gestión de inventarios de metales y piedras, ventas, atención al cliente, marketing para joyerías y experiencia de compra. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-009 |
+| **slug** | gestion-de-taller-y-negocio-de-joyeria |
+| **title** | Gestión de Taller y Negocio de Joyería |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Gestión de taller de joyería, operación de negocio, atención al cliente, gestión de inventarios de metales y piedras. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de taller y negocio de joyería.
+- Aplicar los conceptos de gestión de taller y negocio de joyería en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de taller y negocio de joyería.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de taller y negocio de joyería en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión de taller y negocio de joyería.
+- Identificar elementos clave de gestión de taller y negocio de joyería.
+- Describir procesos relacionados con gestión de taller y negocio de joyería.
+- Aplicar gestión de taller y negocio de joyería en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de taller
-- Organización del taller de joyería (`L001.html`)
-- Gestión de inventarios de metales y piedras (`L002.html`)
-- Control de calidad en producción (`L003.html`)
-- Seguridad y almacenamiento de materiales valiosos (`L004.html`)
-- Operaciones diarias del taller (`L005.html`)
-
-### Módulo 2: Ventas y atención al cliente
-- Venta de joyas y atención al cliente (`L006.html`)
-- Diseño personalizado para clientes (`L007.html`)
-- Marketing para joyerías (`L008.html`)
-- Redes sociales y e-commerce de joyería (`L009.html`)
-- Experiencia de compra en joyería (`L010.html`)
-
-### Módulo 3: Finanzas y estrategia
-- Estado de resultados de un taller de joyería (`L011.html`)
-- Precios y márgenes en joyería (`L012.html`)
-- Gestión de personal y aprendices (`L013.html`)
-- Proyecto final: plan de negocio de joyería (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

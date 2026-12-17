@@ -1,88 +1,70 @@
-# Mecánica Orbital y Astrodinámica
+# COURSE_AER-007
 
-**ID:** AER-007
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Mecánica Orbital y Astrodinámica
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-007/index.html
-**Ficha académica:** docs/COURSE_AER-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Mecánica Orbital y Astrodinámica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Mecánica orbital: leyes de Kepler, transferencias orbitales, maniobras de encuentro, lanzamiento y reentrada atmosférica.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-007 |
+| **slug** | mecanica-orbital-y-astrodinamica |
+| **title** | Mecánica Orbital y Astrodinámica |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Mecánica orbital: leyes de Kepler, transferencias orbitales, maniobras de encuentro, lanzamiento y reentrada atmosférica. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de mecánica orbital y astrodinámica.
+- Aplicar los conceptos de mecánica orbital y astrodinámica en casos prácticos.
+- Evaluar los resultados de aprendizaje de mecánica orbital y astrodinámica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de mecánica orbital y astrodinámica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en mecánica orbital y astrodinámica.
+- Identificar elementos clave de mecánica orbital y astrodinámica.
+- Describir procesos relacionados con mecánica orbital y astrodinámica.
+- Aplicar mecánica orbital y astrodinámica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Leyes de Kepler
-- Leyes de Kepler del movimiento planetario (`L001.html`)
-- Elementos orbitales (`L002.html`)
-- Ecuación de la órbita (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Maniobras Orbitales
-- Transferencias de Hohmann (`L005.html`)
-- Maniobras de encuentro y acoplamiento (`L006.html`)
-- Assistencias gravitacionales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Lanzamiento y Reentrada
-- Lanzamiento de satélites (`L009.html`)
-- Reentrada atmosférica (`L010.html`)
-- Trayectorias de escape (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Astrodinámica Aplicada
-- Diseño de misiones interplanetarias (`L013.html`)
-- Software de astrodinámica (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

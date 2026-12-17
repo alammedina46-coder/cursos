@@ -1,86 +1,70 @@
-# Cadena de Suministro
+# COURSE_NEG-006
 
-**ID:** NEG-006
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Cadena de Suministro
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-006/index.html
-**Ficha académica:** docs/COURSE_NEG-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cadena de Suministro**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo gestionar la cadena de suministro de tu negocio: proveedores, logística, distribución, inventario y optimización para reducir costos y tiempos. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-006 |
+| **slug** | cadena-de-suministro |
+| **title** | Cadena de Suministro |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Cómo gestionar proveedores, cadena de suministro y logística para operaciones empresariales. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cadena de suministro.
+- Aplicar los conceptos de cadena de suministro en casos prácticos.
+- Evaluar los resultados de aprendizaje de cadena de suministro.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cadena de suministro en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en cadena de suministro.
+- Identificar elementos clave de cadena de suministro.
+- Describir procesos relacionados con cadena de suministro.
+- Aplicar cadena de suministro en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Proveedores y compras
-- Qué es la cadena de suministro (`L001.html`)
-- Seleccionar y evaluar proveedores (`L002.html`)
-- Negociar contratos de suministro (`L003.html`)
-- Gestionar relaciones con proveedores (`L004.html`)
-- Diversificar proveedores (`L005.html`)
-
-### Módulo 2: Logística y distribución
-- Almacenamiento y bodegaje (`L006.html`)
-- Transporte y entrega de productos (`L007.html`)
-- Gestión de inventarios (`L008.html`)
-- Optimizar rutas y tiempos de entrega (`L009.html`)
-- Logística inversa y devoluciones (`L010.html`)
-
-### Módulo 3: Optimizar la cadena
-- Reducir costos de la cadena de suministro (`L011.html`)
-- Tecnología para la gestión de supply chain (`L012.html`)
-- Sostenibilidad en la cadena de suministro (`L013.html`)
-- Resiliencia ante interrupciones (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

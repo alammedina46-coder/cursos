@@ -1,66 +1,100 @@
 # COURSE_DIG-009
 
-**ID:** DIG-009
-**Facultad:** DIG
-**Departamento:** DIG-PROY
-**Descripción del departamento:** Proyecto Multimedia Integrador
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 8-10 semanas
-**URL:** cursos-l1-l4/dig-009/index.html
-**Ficha académica:** docs/COURSE_DIG-009.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Desarrollo de un proyecto multimedia completo: video, audio, animación, gráficos y distribución en plataformas digitales.
-**Prerrequisitos:**
-- DIG-002 (obligatorio)
-- DIG-004 (recomendado)
-- DIG-006 (recomendado)
-**Objetivos:**
-- Desarrollar proyecto multimedia completo
-- Integrar video, audio, animación y gráficos
-- Distribuir en plataformas digitales
-- Presentar proyecto multimedia
-**Competencias:**
-- Desarrollar proyectos multimedia integrados
-- Integrar múltiples formatos de contenido
-- Distribuir contenido en plataformas digitales
-**Audiencia:** Estudiantes de arte digital, multimedia y diseño
-**Duración:** 8-10 semanas
-**Módulos y lecciones:**
-- Planificación Multimedia (3 lecciones)
-- Producción de Contenido (4 lecciones)
-- Postproducción y Distribución (4 lecciones)
-- Presentación del Proyecto (2 lecciones)
-  - Módulo 1, Lección 1: Concepto y guion multimedia (L001.html)
-  - Módulo 1, Lección 2: Storyboard y preproducción (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Grabación de video y audio (L004.html)
-  - Módulo 2, Lección 2: Creación de gráficos y animaciones (L005.html)
-  - Módulo 2, Lección 3: Diseño sonoro y música (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Edición y ensamblaje final (L008.html)
-  - Módulo 3, Lección 2: Exportación para plataformas digitales (L009.html)
-  - Módulo 3, Lección 3: Distribución y promoción (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Pieza multimedia final (L012.html)
-  - Módulo 4, Lección 2: Proyecto: Presentación multimedia (L013.html)
-**Proyecto final:** Proyecto multimedia integrador con video, audio, animación, gráficos y distribución digital.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Proyecto Multimedia Integrador**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DIG-009 |
+| **slug** | proyecto-multimedia-integrador |
+| **title** | Proyecto Multimedia Integrador |
+| **faculty_id** | DIG |
+| **department_id** | DIG-dig |
+| **description** | Desarrollo de un proyecto multimedia completo: video, audio, animación, gráficos y distribución en plataformas digitales. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de proyecto multimedia integrador.
+- Aplicar los conceptos de proyecto multimedia integrador en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto multimedia integrador.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de proyecto multimedia integrador.
+- Describir procesos relacionados con proyecto multimedia integrador.
+- Aplicar proyecto multimedia integrador en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

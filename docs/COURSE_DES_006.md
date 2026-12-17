@@ -1,104 +1,100 @@
-# COURSE_DES_006.md
+# COURSE_DES_006
+
+**Ficha académica y contenido del curso: Diseño de identidad visual**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-006
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-IDV
-**descripcionDept:** Identidad Visual
-**nivel:** L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 4-6 semanas
-**url:** cursos-l1-l4/diseno-de-identidad-visual/
-**fichaAcademica:** docs/COURSE_DES_006.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-006 |
+| **slug** | diseno-de-identidad-visual |
+| **title** | Diseño de identidad visual |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Identidad de marca, manual de marca, logo, sistemas visuales, aplicaciones de marca, desarrollo de marca, gestión de activos visuales. Curso de nivel L2 para desarrollar identidades de marca completas. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Identidad de marca, manual de marca, logo, sistemas visuales, aplicaciones de marca, desarrollo de marca, gestión de activos visuales.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-004 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Desarrollar identidades de marca
-- Crear manuales de marca
-- Diseñar sistemas visuales
-- Gestionar aplicaciones de marca
+---
 
-## Competencias
-- Crear marcas completas
-- Desarrollar sistemas visuales coherentes
-- Documentar uso de marca
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en diseño de identidad visual.
+- Comprender los fundamentos de diseño de identidad visual.
+- Aplicar los conceptos de diseño de identidad visual en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño de identidad visual.
 
-## Duración
-4-6 semanas
+---
 
-## Módulos y Lecciones (20 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Identidad de marca
-- [Concepto de marca] (lección 11)
-- [Valores y personalidad de marca] (lección 12)
-- [Posicionamiento de marca] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de diseño de identidad visual.
+- Describir procesos relacionados con diseño de identidad visual.
+- Aplicar diseño de identidad visual en situaciones reales.
 
-### Módulo 2: Manual de marca
-- [Contenido del manual] (lección 21)
-- [Uso del logo] (lección 22)
-- [Paleta y tipografía] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Logo
-- [Diseño de logos] (lección 31)
-- [Tipos de logos] (lección 32)
-- [Versiones del logo] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Sistemas visuales
-- [Sistemas visuales coherentes] (lección 41)
-- [Aplicación en diferentes medios] (lección 42)
-- [Coherencia visual] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 5   
+Lecciones totales: 20   
 
-### Módulo 5: Aplicaciones de marca
-- [Papelería corporativa] (lección 51)
-- [Señalización y aplicaciones] (lección 52)
-- [Merchandising] (lección 53)
-- [Proyecto: Manual de marca completo] (lección 54)
+---
 
-## Proyecto Final
-Manual de marca completo — identidad visual con manual de uso y aplicaciones.
+## 6. Proyecto Final
 
-## Bibliografía
-- Wheeler (2017) Designing Brand Identity
-- Airey (2015) Logo Design Love
+Proyectos: 1   
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+---
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+## 7. Checklist de Publicación (13 ítems)
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

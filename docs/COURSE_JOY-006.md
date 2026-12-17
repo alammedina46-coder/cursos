@@ -1,86 +1,70 @@
-# Grabado y Decoración de Metales
+# COURSE_JOY-006
 
-**ID:** JOY-006
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Grabado y Decoración de Metales
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-006/index.html
-**Ficha académica:** docs/COURSE_JOY-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Grabado y Decoración de Metales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de decoración de metales: grabado a mano y mecánico, repujado, cincelado, patinado, oxidación, texturizado y técnicas de decoración superficial. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-006 |
+| **slug** | grabado-y-decoracion-de-metales |
+| **title** | Grabado y Decoración de Metales |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Técnicas de grabado, decoración de metales, texturizado, grabado a mano, y ornamentación de superficies metálicas. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de grabado y decoración de metales.
+- Aplicar los conceptos de grabado y decoración de metales en casos prácticos.
+- Evaluar los resultados de aprendizaje de grabado y decoración de metales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de grabado y decoración de metales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en grabado y decoración de metales.
+- Identificar elementos clave de grabado y decoración de metales.
+- Describir procesos relacionados con grabado y decoración de metales.
+- Aplicar grabado y decoración de metales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Grabado y cincelado
-- Grabado a mano con buril (`L001.html`)
-- Grabado mecánico y pantógrafo (`L002.html`)
-- Repujado y cincelado en relieve (`L003.html`)
-- Grabado químico y ácidos (`L004.html`)
-- Técnicas de grabado fino y detallado (`L005.html`)
-
-### Módulo 2: Decoración superficial
-- Patinado y oxidación de metales (`L006.html`)
-- Texturizado (martillado, granado, arena) (`L007.html`)
-- Acabados mate, cepillado y espejo (`L008.html`)
-- Combinación de acabados en una pieza (`L009.html`)
-- Decoración con inlays y otros metales (`L010.html`)
-
-### Módulo 3: Proyectos decorativos
-- Pieza con grabado personalizado (`L011.html`)
-- Pieza con repujado y textura (`L012.html`)
-- Pieza con patinado y acabado especial (`L013.html`)
-- Proyecto final: pieza decorativa completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

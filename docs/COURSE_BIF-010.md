@@ -1,88 +1,70 @@
-# Ética y Regulación en Bioinformática
+# COURSE_BIF-010
 
-**ID:** BIF-010
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Ética y Regulación en Bioinformática
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-010/index.html
-**Ficha académica:** docs/COURSE_BIF-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Ética y Regulación en Bioinformática**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Aspectos éticos, legales y regulatorios en bioinformática: privacidad de datos genómicos, consentimiento informado, compartición de datos, propiedad intelectual y marcos regulatorios internacionales.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-010 |
+| **slug** | etica-y-regulacion-en-bioinformatica |
+| **title** | Ética y Regulación en Bioinformática |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Aspectos éticos, legales y regulatorios en bioinformática: privacidad de datos genómicos, consentimiento informado, compartición de datos, propiedad intelectual y marcos regulatorios internacionales. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de ética y regulación en bioinformática.
+- Aplicar los conceptos de ética y regulación en bioinformática en casos prácticos.
+- Evaluar los resultados de aprendizaje de ética y regulación en bioinformática.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de ética y regulación en bioinformática en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en ética y regulación en bioinformática.
+- Identificar elementos clave de ética y regulación en bioinformática.
+- Describir procesos relacionados con ética y regulación en bioinformática.
+- Aplicar ética y regulación en bioinformática en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Ética en Datos Genómicos
-- Privacidad y confidencialidad de datos genómicos (`L001.html`)
-- Consentimiento informado (`L002.html`)
-- Anonimización y reidentificación (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Regulación y Cumplimiento
-- GDPR y protección de datos (`L005.html`)
-- HIPAA y datos de salud (`L006.html`)
-- Marcos regulatorios internacionales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Compartición de Datos
-- Repositorios de datos abiertos (`L009.html`)
-- Acuerdos de intercambio de datos (`L010.html`)
-- Propiedad intelectual en bioinformática (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Casos y Aplicaciones
-- Casos de estudio éticos (`L013.html`)
-- Marco ético para la práctica profesional (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

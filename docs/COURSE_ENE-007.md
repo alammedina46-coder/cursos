@@ -1,86 +1,70 @@
-# Eficiencia Energética
+# COURSE_ENE-007
 
-**ID:** ENE-007
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Eficiencia Energética
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-007/index.html
-**Ficha académica:** docs/COURSE_ENE-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Almacenamiento de Energía**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Auditorías energéticas, ahorro en edificios, iluminación eficiente, climatización, motores eléctricos, normativa y certificaciones. Nivel L1.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de eficiencia energética.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de eficiencia energética en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-007 |
+| **slug** | almacenamiento-de-energia |
+| **title** | Almacenamiento de Energía |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Almacenamiento de energía, baterías de iones de litio, almacenamiento térmico, hidrógeno, sistemas de almacenamiento a gran escala. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1 interesados en eficiencia energética.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Auditorías energéticas
-- ¿Qué es una auditoría energética? (`L001.html`)
-- Metodología de auditoría (`L002.html`)
-- Instrumentación y medición (`L003.html`)
-- Análisis de consumo (`L004.html`)
-- Informe y recomendaciones (`L005.html`)
-
-### Módulo 2: Eficiencia en edificios
-- Aislamiento térmico (`L006.html`)
-- Ventanas y envolvente (`L007.html`)
-- Iluminación LED y eficiente (`L008.html`)
-- Climatización eficiente (`L009.html`)
-- Domotica y control (`L010.html`)
-
-### Módulo 3: Motores y equipos
-- Motores eléctricos eficientes (`L011.html`)
-- Variadores de frecuencia (`L012.html`)
-- Certificaciones energéticas (`L013.html`)
-- Normativa de eficiencia (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-007.
+- Comprender los fundamentos de almacenamiento de energía.
+- Aplicar los conceptos de almacenamiento de energía en casos prácticos.
+- Evaluar los resultados de aprendizaje de almacenamiento de energía.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de almacenamiento de energía.
+- Describir procesos relacionados con almacenamiento de energía.
+- Aplicar almacenamiento de energía en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

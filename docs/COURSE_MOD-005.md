@@ -1,86 +1,70 @@
-# Estilismo y Asesoría de Imagen
+# COURSE_MOD-005
 
-**ID:** MOD-005
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Estilismo y Asesoría de Imagen
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-005/index.html
-**Ficha académica:** docs/COURSE_MOD-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estilismo y Asesoría de Imagen**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Asesoría de imagen personal y profesional: análisis de color, morfología corporal, estilo personal, armario cápsula, compras inteligentes y estilismo para eventos y medios. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-005 |
+| **slug** | estilismo-y-asesoria-de-imagen |
+| **title** | Estilismo y Asesoría de Imagen |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Estilismo personal, asesoría de imagen, análisis de color, morfología corporal, y creación de estilo personal para clientes. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estilismo y asesoría de imagen.
+- Aplicar los conceptos de estilismo y asesoría de imagen en casos prácticos.
+- Evaluar los resultados de aprendizaje de estilismo y asesoría de imagen.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estilismo y asesoría de imagen en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en estilismo y asesoría de imagen.
+- Identificar elementos clave de estilismo y asesoría de imagen.
+- Describir procesos relacionados con estilismo y asesoría de imagen.
+- Aplicar estilismo y asesoría de imagen en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Análisis de imagen
-- Análisis de colorimetría personal (`L001.html`)
-- Análisis de morfología corporal (`L002.html`)
-- Estilos de vestir y personalidad (`L003.html`)
-- Visagismo y corte de cabello (`L004.html`)
-- Maquillaje y cuidado de la piel (`L005.html`)
-
-### Módulo 2: Armario y compras
-- Construcción de armario cápsula (`L006.html`)
-- Compras inteligentes y presupuesto (`L007.html`)
-- Organización del armario (`L008.html`)
-- Accesorios y complementos (`L009.html`)
-- Vestir para diferentes ocasiones (`L010.html`)
-
-### Módulo 3: Estilismo profesional
-- Estilismo para sesiones de fotos (`L011.html`)
-- Estilismo para eventos y alfombra roja (`L012.html`)
-- Asesoría de imagen corporativa (`L013.html`)
-- Proyecto final: asesoría de imagen completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

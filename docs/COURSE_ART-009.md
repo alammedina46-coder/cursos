@@ -1,68 +1,100 @@
 # COURSE_ART-009
 
-**ID:** ART-009
-**Facultad:** ART
-**Departamento:** ART-PROY
-**Descripción del departamento:** Proyecto de Artes Visuales
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 8-10 semanas
-**URL:** cursos-l1-l4/art-009/index.html
-**Ficha académica:** docs/COURSE_ART-009.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Desarrollo de un proyecto artístico integral desde la concepción hasta la exposición: investigación, producción, documentación, comunicación y presentación pública.
-**Prerrequisitos:**
-- ART-003 (obligatorio)
-- ART-005 (recomendado)
-- ART-007 (recomendado)
-**Objetivos:**
-- Desarrollar un proyecto artístico integral
-- Investigar y producir obra de arte
-- Documentar el proceso creativo
-- Montar y exponer obra públicamente
-**Competencias:**
-- Desarrollar concepto artístico
-- Producir serie de obras relacionadas
-- Montar exposición individual
-**Audiencia:** Estudiantes de artes visuales, diseño y creatividad
-**Duración:** 8-10 semanas
-**Módulos y lecciones:**
-- Concepción del Proyecto (3 lecciones)
-- Producción Artística (4 lecciones)
-- Documentación y Comunicación (4 lecciones)
-- Exposición Pública (2 lecciones)
-  - Módulo 1, Lección 1: Investigación artística (L001.html)
-  - Módulo 1, Lección 2: Definición de concepto y medio (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Producción de obra principal (L004.html)
-  - Módulo 2, Lección 2: Serie de obras relacionadas (L005.html)
-  - Módulo 2, Lección 3: Documentación del proceso (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Memoria artística y dossier (L008.html)
-  - Módulo 3, Lección 2: Comunicación y difusión (L009.html)
-  - Módulo 3, Lección 3: Red de contactos y galerías (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Montaje de exposición individual (L012.html)
-  - Módulo 4, Lección 2: Proyecto: Inauguración y presentación (L013.html)
-**Proyecto final:** Exposición individual de 5-8 obras con memoria artística y dossier completo.
-**Bibliografía:**
-- Elkins (2005) Why Art Cannot Be Taught
-- Bishop (2012) Artificial Hells
-- Kester (2011) The One and the Many
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Proyecto de Artes Visuales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ART-009 |
+| **slug** | proyecto-de-artes-visuales |
+| **title** | Proyecto de Artes Visuales |
+| **faculty_id** | ART |
+| **department_id** | ART-art |
+| **description** | Desarrollo de un proyecto artístico integral desde la concepción hasta la exposición: investigación, producción, documentación, comunicación y presentación pública. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de proyecto de artes visuales.
+- Aplicar los conceptos de proyecto de artes visuales en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de artes visuales.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de proyecto de artes visuales.
+- Describir procesos relacionados con proyecto de artes visuales.
+- Aplicar proyecto de artes visuales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

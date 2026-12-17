@@ -1,86 +1,70 @@
-# Textiles y Materiales
+# COURSE_MOD-004
 
-**ID:** MOD-004
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Textiles y Materiales
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-004/index.html
-**Ficha académica:** docs/COURSE_MOD-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Textiles y Materiales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Conocimiento de fibras naturales y sintéticas, tejidos, estampados, tinturería, sostenibilidad de materiales, selección de telas para diferentes prendas y cuidado de tejidos. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-004 |
+| **slug** | textiles-y-materiales |
+| **title** | Textiles y Materiales |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Conocimiento de telas, fibras naturales y sintéticas, propiedades de materiales, selección de textiles y cuidado de prendas. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de textiles y materiales.
+- Aplicar los conceptos de textiles y materiales en casos prácticos.
+- Evaluar los resultados de aprendizaje de textiles y materiales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de textiles y materiales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en textiles y materiales.
+- Identificar elementos clave de textiles y materiales.
+- Describir procesos relacionados con textiles y materiales.
+- Aplicar textiles y materiales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fibras y materiales
-- Fibras naturales (algodón, lana, seda, lino) (`L001.html`)
-- Fibras sintéticas (poliéster, nailon, acrílico) (`L002.html`)
-- Fibras artificiales (rayón, viscosa, lyocell) (`L003.html`)
-- Tejidos de punto y de urdimbre (`L004.html`)
-- No tejidos y materiales técnicos (`L005.html`)
-
-### Módulo 2: Estampados y tinturería
-- Técnicas de estampado (`L006.html`)
-- Tintorería y teñido de telas (`L007.html`)
-- Dibujo de estampados y repetidos (`L008.html`)
-- Digital print y estampado textil (`L009.html`)
-- Cuidado y mantenimiento de telas (`L010.html`)
-
-### Módulo 3: Selección y sostenibilidad
-- Selección de telas por tipo de prenda (`L011.html`)
-- Materiales sostenibles y ecológicos (`L012.html`)
-- Certificaciones textiles (`L013.html`)
-- Economía circular en textiles (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

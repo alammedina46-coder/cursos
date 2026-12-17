@@ -1,86 +1,70 @@
-# Optimización y Análisis de Supply Chain
+# COURSE_LOG-010
 
-**ID:** LOG-010
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Optimización y Análisis de Supply Chain
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-010/index.html
-**Ficha académica:** docs/COURSE_LOG-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estrategia de Supply Chain**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modelado de cadenas de suministro, simulación, optimización de redes, planificación de la demanda, S&OP, análisis de escenarios y mejora continua. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de optimización y análisis de supply chain.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de optimización y análisis de supply chain en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-010 |
+| **slug** | estrategia-de-supply-chain |
+| **title** | Estrategia de Supply Chain |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Estrategia de supply chain, diseño de cadenas de suministro, resiliencia, estrategia de sourcing, proveedores estratégicos y competitividad logística. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en optimización y análisis de supply chain.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Modelado y simulación
-- Modelado de cadenas de suministro (`L001.html`)
-- Simulación de redes logísticas (`L002.html`)
-- Análisis de cuellos de botella (`L003.html`)
-- Optimización de ubicación de instalaciones (`L004.html`)
-- Diseño de redes de distribución (`L005.html`)
-
-### Módulo 2: Planificación y S&OP
-- Planificación de la demanda (`L006.html`)
-- Planificación de ventas y operaciones (S&OP) (`L007.html`)
-- Planificación integrada de negocio (`L008.html`)
-- Planificación de la producción (`L009.html`)
-- Planificación de abastecimiento (`L010.html`)
-
-### Módulo 3: Análisis y mejora continua
-- Análisis de escenarios (`L011.html`)
-- Indicadores clave de desempeño (KPI) (`L012.html`)
-- Mejora continua (Lean, Six Sigma) (`L013.html`)
-- Futuro de la optimización de supply chain (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-010.
+- Comprender los fundamentos de estrategia de supply chain.
+- Aplicar los conceptos de estrategia de supply chain en casos prácticos.
+- Evaluar los resultados de aprendizaje de estrategia de supply chain.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de estrategia de supply chain.
+- Describir procesos relacionados con estrategia de supply chain.
+- Aplicar estrategia de supply chain en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

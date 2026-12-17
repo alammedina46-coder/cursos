@@ -1,86 +1,70 @@
-# Prospección y Búsqueda de Clientes
+# COURSE_VEN-002
 
-**ID:** VEN-002
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Prospección y Búsqueda de Clientes
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-002/index.html
-**Ficha académica:** docs/COURSE_VEN-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Prospección y Búsqueda de Clientes**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo encontrar clientes potenciales, generar leads, calificar prospectos y construir una base de datos de clientes para ventas constantes. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-002 |
+| **slug** | prospeccion-y-busqueda-de-clientes |
+| **title** | Prospección y Búsqueda de Clientes |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Cómo generar leads, prospectar efectivamente y cualificar oportunidades de venta. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de prospección y búsqueda de clientes.
+- Aplicar los conceptos de prospección y búsqueda de clientes en casos prácticos.
+- Evaluar los resultados de aprendizaje de prospección y búsqueda de clientes.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de prospección y búsqueda de clientes en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en prospección y búsqueda de clientes.
+- Identificar elementos clave de prospección y búsqueda de clientes.
+- Describir procesos relacionados con prospección y búsqueda de clientes.
+- Aplicar prospección y búsqueda de clientes en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Generación de leads
-- Qué es un lead y un prospecto (`L001.html`)
-- Fuentes de prospectos (frío, tibio, caliente) (`L002.html`)
-- Prospección en frío (cold calling) (`L003.html`)
-- Prospección en redes sociales (`L004.html`)
-- Eventos y networking para ventas (`L005.html`)
-
-### Módulo 2: Calificación de prospectos
-- Métodos de calificación (BANT, CHAMP) (`L006.html`)
-- Presupuesto del prospecto (`L007.html`)
-- Autoridad para tomar decisiones (`L008.html`)
-- Necesidad y urgencia (`L009.html`)
-- Priorizar prospectos calificados (`L010.html`)
-
-### Módulo 3: Base de datos de clientes
-- CRM para gestionar prospectos (`L011.html`)
-- Organizar tu embudo de ventas (`L012.html`)
-- Seguimiento de leads (`L013.html`)
-- Mantener la base de datos limpia (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

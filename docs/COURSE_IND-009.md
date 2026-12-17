@@ -1,86 +1,70 @@
-# Ingeniería de Sistemas y Simulación
+# COURSE_IND-009
 
-**ID:** IND-009
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Ingeniería de Sistemas y Simulación
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-009/index.html
-**Ficha académica:** docs/COURSE_IND-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Ingeniería de Sistemas de Producción**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Pensamiento sistémico, modelado de sistemas, simulación de eventos discretos, software de simulación, validación de modelos y aplicación en manufactura y servicios. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de ingeniería de sistemas y simulación.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de ingeniería de sistemas y simulación en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-009 |
+| **slug** | ingenieria-de-sistemas-de-produccion |
+| **title** | Ingeniería de Sistemas de Producción |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Ingeniería de sistemas de producción, diseño de líneas de ensamblaje, flujo de producción, balanceo de líneas y sistemas de fabricación. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en ingeniería de sistemas y simulación.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Pensamiento sistémico
-- Introducción al pensamiento sistémico (`L001.html`)
-- Componentes de un sistema (`L002.html`)
-- Bucles de retroalimentación (`L003.html`)
-- Arquetipos sistémicos (`L004.html`)
-- Dinámica de sistemas (`L005.html`)
-
-### Módulo 2: Simulación de eventos discretos
-- Modelado de sistemas discreto (`L006.html`)
-- Generación de números aleatorios (`L007.html`)
-- Distribuciones de probabilidad (`L008.html`)
-- Software de simulación (`L009.html`)
-- Ejecución de simulaciones (`L010.html`)
-
-### Módulo 3: Validación y aplicación
-- Validación y verificación de modelos (`L011.html`)
-- Análisis de resultados de simulación (`L012.html`)
-- Aplicación en manufactura (`L013.html`)
-- Aplicación en servicios (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-009.
+- Comprender los fundamentos de ingeniería de sistemas de producción.
+- Aplicar los conceptos de ingeniería de sistemas de producción en casos prácticos.
+- Evaluar los resultados de aprendizaje de ingeniería de sistemas de producción.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de ingeniería de sistemas de producción.
+- Describir procesos relacionados con ingeniería de sistemas de producción.
+- Aplicar ingeniería de sistemas de producción en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

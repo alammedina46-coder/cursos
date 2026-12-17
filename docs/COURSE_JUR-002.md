@@ -1,88 +1,70 @@
-# Automatización de Documentos Legales
+# COURSE_JUR-002
 
-**ID:** JUR-002
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Automatización de Documentos Legales
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-002/index.html
-**Ficha académica:** docs/COURSE_JUR-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Automatización de Documentos Legales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Creación y gestión de documentos legales automatizados: plantillas inteligentes, cláusulas parametrizables, generación automática de contratos y flujos de trabajo de documentación.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-002 |
+| **slug** | automatizacion-de-documentos-legales |
+| **title** | Automatización de Documentos Legales |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Creación y gestión de documentos legales automatizados: plantillas inteligentes, cláusulas parametrizables, generación automática de contratos y flujos de trabajo de documentación. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de automatización de documentos legales.
+- Aplicar los conceptos de automatización de documentos legales en casos prácticos.
+- Evaluar los resultados de aprendizaje de automatización de documentos legales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de automatización de documentos legales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en automatización de documentos legales.
+- Identificar elementos clave de automatización de documentos legales.
+- Describir procesos relacionados con automatización de documentos legales.
+- Aplicar automatización de documentos legales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Documentos Inteligentes
-- Plantillas de documentos legales (`L001.html`)
-- Cláusulas parametrizables (`L002.html`)
-- Lógica condicional en documentos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Generación Automática
-- Generación de contratos (`L005.html`)
-- Generación de escritos procesales (`L006.html`)
-- Integración con bases de datos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Flujos de Documentación
-- Workflows de aprobación (`L009.html`)
-- Control de versiones de documentos (`L010.html`)
-- Firma y envío automatizado (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto de Automatización
-- Diseño de plantilla compleja (`L013.html`)
-- Implementación de flujo completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

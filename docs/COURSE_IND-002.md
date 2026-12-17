@@ -1,86 +1,70 @@
-# Gestión de la Calidad
+# COURSE_IND-002
 
-**ID:** IND-002
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de la Calidad
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-002/index.html
-**Ficha académica:** docs/COURSE_IND-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Optimización de Procesos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas de gestión de calidad, ISO 9001, control estadístico de procesos, seis sigma, herramientas de calidad, auditorías y mejora continua. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gestión de la calidad.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gestión de la calidad en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-002 |
+| **slug** | optimizacion-de-procesos |
+| **title** | Optimización de Procesos |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Optimización de procesos, análisis de procesos, mejora continua, eliminación de desperdicios y eficiencia operativa. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en gestión de la calidad.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Sistemas de gestión de calidad
-- Historia de la gestión de calidad (`L001.html`)
-- ISO 9001 (`L002.html`)
-- Ciclo PDCA (`L003.html`)
-- Documentación del SGI (`L004.html`)
-- Certificación de calidad (`L005.html`)
-
-### Módulo 2: Control estadístico de procesos
-- Gráficos de control (`L006.html`)
-- Capacidad de proceso (Cp, Cpk) (`L007.html`)
-- Muestreo de aceptación (`L008.html`)
-- Análisis de variabilidad (`L009.html`)
-- Control de calidad en servicios (`L010.html`)
-
-### Módulo 3: Seis sigma y herramientas
-- Metodología DMAIC (`L011.html`)
-- Herramientas de la calidad (7 herramientas) (`L012.html`)
-- Auditorías de calidad (`L013.html`)
-- Mejora continua (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-002.
+- Comprender los fundamentos de optimización de procesos.
+- Aplicar los conceptos de optimización de procesos en casos prácticos.
+- Evaluar los resultados de aprendizaje de optimización de procesos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de optimización de procesos.
+- Describir procesos relacionados con optimización de procesos.
+- Aplicar optimización de procesos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

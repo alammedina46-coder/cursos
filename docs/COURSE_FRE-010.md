@@ -1,86 +1,70 @@
-# Marca Personal Freelance
+# COURSE_FRE-010
 
-**ID:** FRE-010
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Marca Personal Freelance
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-010/index.html
-**Ficha académica:** docs/COURSE_FRE-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Marca Personal Freelance**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Construir una marca personal sólida que atraiga clientes de alto valor, posicionarte como experto en tu nicho y crear autoridad en tu industria. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-010 |
+| **slug** | marca-personal-freelance |
+| **title** | Marca Personal Freelance |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Cómo desarrollar tu marca personal, posicionarte como experto en tu nicho y atraer clientes de alto valor. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de marca personal freelance.
+- Aplicar los conceptos de marca personal freelance en casos prácticos.
+- Evaluar los resultados de aprendizaje de marca personal freelance.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de marca personal freelance en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en marca personal freelance.
+- Identificar elementos clave de marca personal freelance.
+- Describir procesos relacionados con marca personal freelance.
+- Aplicar marca personal freelance en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de marca personal
-- Qué es la marca personal (`L001.html`)
-- Definir tu identidad profesional (`L002.html`)
-- Tu historia y propósito (`L003.html`)
-- Valores y principios de tu marca (`L004.html`)
-- Coherencia en todos los canales (`L005.html`)
-
-### Módulo 2: Posicionamiento de experto
-- Elegir tu nicho de autoridad (`L006.html`)
-- Contenido de liderazgo de pensamiento (`L007.html`)
-- Publicar en redes profesionales (`L008.html`)
-- Hablar en eventos y podcasts (`L009.html`)
-- Escribir artículos y guest posts (`L010.html`)
-
-### Módulo 3: Autoridad y prestigio
-- Premios y reconocimientos (`L011.html`)
-- Casos de éxito documentados (`L012.html`)
-- Testimonios de clientes destacados (`L013.html`)
-- Tu marca como activo a largo plazo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

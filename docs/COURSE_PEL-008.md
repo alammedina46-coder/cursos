@@ -1,86 +1,70 @@
-# Estética Facial y Cuidado de la Piel
+# COURSE_PEL-008
 
-**ID:** PEL-008
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Estética Facial y Cuidado de la Piel
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-008/index.html
-**Ficha académica:** docs/COURSE_PEL-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estética Facial y Cuidado de la Piel**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tratamientos faciales: limpieza profunda, exfoliación, mascarillas, masajes faciales, tratamientos para acné y envejecimiento, y uso de equipos estéticos básicos. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-008 |
+| **slug** | estetica-facial-y-cuidado-de-la-piel |
+| **title** | Estética Facial y Cuidado de la Piel |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Estética facial, limpieza de piel, tratamientos faciales, mascarillas, cuidado de la piel y servicios de spa facial. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estética facial y cuidado de la piel.
+- Aplicar los conceptos de estética facial y cuidado de la piel en casos prácticos.
+- Evaluar los resultados de aprendizaje de estética facial y cuidado de la piel.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estética facial y cuidado de la piel en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en estética facial y cuidado de la piel.
+- Identificar elementos clave de estética facial y cuidado de la piel.
+- Describir procesos relacionados con estética facial y cuidado de la piel.
+- Aplicar estética facial y cuidado de la piel en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tratamientos faciales
-- Limpieza facial profunda (`L001.html`)
-- Exfoliación y renovación celular (`L002.html`)
-- Mascarillas y tratamientos específicos (`L003.html`)
-- Masaje facial y drenaje linfático (`L004.html`)
-- Tratamientos para acné y manchas (`L005.html`)
-
-### Módulo 2: Cuidado antienvejecimiento
-- Tratamientos antienvejecimiento (`L006.html`)
-- Productos y activos para el cuidado de la piel (`L007.html`)
-- Rutina de cuidado facial personalizada (`L008.html`)
-- Protección solar y cuidado preventivo (`L009.html`)
-- Tratamientos para piel sensible (`L010.html`)
-
-### Módulo 3: Equipos estéticos
-- Uso de equipos estéticos básicos (`L011.html`)
-- Vapor ozono y alta frecuencia (`L012.html`)
-- Protocolo de tratamiento facial completo (`L013.html`)
-- Proyecto final: tratamiento facial completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

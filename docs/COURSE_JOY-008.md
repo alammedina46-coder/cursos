@@ -1,86 +1,70 @@
-# Perlas y Materiales Orgánicos
+# COURSE_JOY-008
 
-**ID:** JOY-008
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Perlas y Materiales Orgánicos
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-008/index.html
-**Ficha académica:** docs/COURSE_JOY-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Perlas y Materiales Orgánicos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Trabajo con perlas, corales, ámbar, marfil vegetal, hueso, cuerno y otros materiales orgánicos: técnicas de perforación, ensartado, montaje y cuidado de materiales orgánicos en joyería. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-008 |
+| **slug** | perlas-y-materiales-organicos |
+| **title** | Perlas y Materiales Orgánicos |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Trabajo con perlas, materiales orgánicos, corales, ámbar, y técnicas específicas para materiales orgánicos en joyería. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de perlas y materiales orgánicos.
+- Aplicar los conceptos de perlas y materiales orgánicos en casos prácticos.
+- Evaluar los resultados de aprendizaje de perlas y materiales orgánicos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de perlas y materiales orgánicos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en perlas y materiales orgánicos.
+- Identificar elementos clave de perlas y materiales orgánicos.
+- Describir procesos relacionados con perlas y materiales orgánicos.
+- Aplicar perlas y materiales orgánicos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Perlas y su trabajo
-- Tipos de perlas (cultivadas, naturales, sintéticas) (`L001.html`)
-- Evaluación de calidad de perlas (`L002.html`)
-- Perforación y ensartado de perlas (`L003.html`)
-- Montaje de perlas en joyería (`L004.html`)
-- Cuidado y conservación de perlas (`L005.html`)
-
-### Módulo 2: Materiales orgánicos
-- Coral, ámbar y marfil vegetal (`L006.html`)
-- Hueso, cuerno y concha (`L007.html`)
-- Madera y materiales vegetales (`L008.html`)
-- Técnicas de trabajo con materiales orgánicos (`L009.html`)
-- Sostenibilidad y comercio de materiales orgánicos (`L010.html`)
-
-### Módulo 3: Piezas con materiales orgánicos
-- Collares y pulseras de perlas (`L011.html`)
-- Aretes y colgantes orgánicos (`L012.html`)
-- Combinación de orgánicos con metales preciosos (`L013.html`)
-- Proyecto final: pieza con materiales orgánicos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Técnicas de Montaje y Engaste
+# COURSE_JOY-002
 
-**ID:** JOY-002
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Técnicas de Montaje y Engaste
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-002/index.html
-**Ficha académica:** docs/COURSE_JOY-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Técnicas de Montaje y Engaste**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de engaste de piedras: engaste de garras, canal, pavé, tensión, montaje de anillos, aretes y colgantes, y acabados profesionales. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-002 |
+| **slug** | tecnicas-de-montaje-y-engaste |
+| **title** | Técnicas de Montaje y Engaste |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Técnicas de montaje de joyas, engaste de piedras, garras, bisel, canal y pavé, y ensamblaje de piezas de joyería. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de técnicas de montaje y engaste.
+- Aplicar los conceptos de técnicas de montaje y engaste en casos prácticos.
+- Evaluar los resultados de aprendizaje de técnicas de montaje y engaste.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de técnicas de montaje y engaste en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en técnicas de montaje y engaste.
+- Identificar elementos clave de técnicas de montaje y engaste.
+- Describir procesos relacionados con técnicas de montaje y engaste.
+- Aplicar técnicas de montaje y engaste en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Engaste de piedras
-- Engaste de garras (prong setting) (`L001.html`)
-- Engaste de canal (channel setting) (`L002.html`)
-- Engaste pavé (`L003.html`)
-- Engaste de tensión (`L004.html`)
-- Engaste de borde (bezel setting) (`L005.html`)
-
-### Módulo 2: Montaje de piezas
-- Montaje de anillos (`L006.html`)
-- Montaje de aretes y pendientes (`L007.html`)
-- Montaje de colgantes y dijes (`L008.html`)
-- Montaje de pulseras y brazaletes (`L009.html`)
-- Montaje de broches y pasadores (`L010.html`)
-
-### Módulo 3: Acabados profesionales
-- Pulido y acabado espejo (`L011.html`)
-- Texturizado y martillado (`L012.html`)
-- Rodiado y baños metálicos (`L013.html`)
-- Proyecto final: pieza con engaste completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

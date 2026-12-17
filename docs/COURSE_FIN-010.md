@@ -1,86 +1,70 @@
-# Valoración y Fusiones y Adquisiciones
+# COURSE_FIN-010
 
-**ID:** FIN-010
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Valoración y Fusiones y Adquisiciones
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-010/index.html
-**Ficha académica:** docs/COURSE_FIN-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Auditoría Financiera y Control**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Métodos de valoración de empresas, fusiones y adquisiciones, due diligence, sinergias, financiación de operaciones y reestructuración corporativa. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de valoración y fusiones y adquisiciones.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de valoración y fusiones y adquisiciones en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-010 |
+| **slug** | auditoria-financiera-y-control |
+| **title** | Auditoría Financiera y Control |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Auditoría financiera, revisión de estados financieros, controles internos, normas de auditoría, compliance financiero y detección de fraudes. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en valoración y fusiones y adquisiciones.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Métodos de valoración
-- Flujo de caja descontado (DCF) (`L001.html`)
-- Múltiplos de mercado (`L002.html`)
-- Transacciones comparables (`L003.html`)
-- Valoración de startups (`L004.html`)
-- Valoración de intangibles (`L005.html`)
-
-### Módulo 2: Fusiones y adquisiciones
-- Estrategia de M&A (`L006.html`)
-- Due diligence (`L007.html`)
-- Sinergias y valoración del comprador (`L008.html`)
-- Estructuración de la operación (`L009.html`)
-- Financiación de adquisiciones (`L010.html`)
-
-### Módulo 3: Reestructuración y cierre
-- Reestructuración corporativa (`L011.html`)
-- Integración post-fusión (`L012.html`)
-- Desinversiones y scindes (`L013.html`)
-- Casos de éxito y fracaso (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-010.
+- Comprender los fundamentos de auditoría financiera y control.
+- Aplicar los conceptos de auditoría financiera y control en casos prácticos.
+- Evaluar los resultados de aprendizaje de auditoría financiera y control.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de auditoría financiera y control.
+- Describir procesos relacionados con auditoría financiera y control.
+- Aplicar auditoría financiera y control en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

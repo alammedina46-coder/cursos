@@ -1,88 +1,70 @@
-# Lenguaje y Cultura
+# COURSE_ANT-006
 
-**ID:** ANT-006
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Lenguaje y Cultura
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-006/index.html
-**Ficha académica:** docs/COURSE_ANT-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Lenguaje y Cultura**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Antropología lingüística: relación entre lenguaje y pensamiento, diversidad lingüística, sociolingüística, lenguaje y poder, revitalización de lenguas.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-006 |
+| **slug** | lenguaje-y-cultura |
+| **title** | Lenguaje y Cultura |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Antropología lingüística: relación entre lenguaje y pensamiento, diversidad lingüística, sociolingüística, lenguaje y poder, revitalización de lenguas. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de lenguaje y cultura.
+- Aplicar los conceptos de lenguaje y cultura en casos prácticos.
+- Evaluar los resultados de aprendizaje de lenguaje y cultura.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de lenguaje y cultura en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en lenguaje y cultura.
+- Identificar elementos clave de lenguaje y cultura.
+- Describir procesos relacionados con lenguaje y cultura.
+- Aplicar lenguaje y cultura en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Antropología Lingüística
-- Lenguaje y pensamiento (`L001.html`)
-- Diversidad lingüística mundial (`L002.html`)
-- Sociolingüística básica (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Lenguaje y Poder
-- Discurso y poder (`L005.html`)
-- Lengua y desigualdad (`L006.html`)
-- Políticas lingüísticas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Revitalización de Lenguas
-- Lenguas en peligro (`L009.html`)
-- Programas de revitalización (`L010.html`)
-- Educación bilingüe (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Comunicación No Verbal
-- Kinesia y proxémica (`L013.html`)
-- Comunicación gestual (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

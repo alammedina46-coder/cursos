@@ -1,86 +1,70 @@
-# Entrenamiento Cardiovascular y Resistencia
+# COURSE_DEP-003
 
-**ID:** DEP-003
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Entrenamiento Cardiovascular y Resistencia
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-003/index.html
-**Ficha académica:** docs/COURSE_DEP-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Entrenamiento Cardiovascular y Resistencia**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Entrenamiento aeróbico y anaeróbico, carrera, ciclismo, natación, zonas de frecuencia cardíaca, resistencia cardiovascular y entrenamiento de alta intensidad. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-003 |
+| **slug** | entrenamiento-cardiovascular-y-resistencia |
+| **title** | Entrenamiento Cardiovascular y Resistencia |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Entrenamiento cardiovascular, resistencia aeróbica, carrera, ciclismo, natación, y monitoreo de frecuencia cardíaca para salud cardiovascular. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de entrenamiento cardiovascular y resistencia.
+- Aplicar los conceptos de entrenamiento cardiovascular y resistencia en casos prácticos.
+- Evaluar los resultados de aprendizaje de entrenamiento cardiovascular y resistencia.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de entrenamiento cardiovascular y resistencia en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en entrenamiento cardiovascular y resistencia.
+- Identificar elementos clave de entrenamiento cardiovascular y resistencia.
+- Describir procesos relacionados con entrenamiento cardiovascular y resistencia.
+- Aplicar entrenamiento cardiovascular y resistencia en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Entrenamiento aeróbico
-- Zonas de frecuencia cardíaca (`L001.html`)
-- Carrera y footing (`L002.html`)
-- Ciclismo y spinning (`L003.html`)
-- Natación y acuaciclismo (`L004.html`)
-- Elíptica y remar (`L005.html`)
-
-### Módulo 2: Entrenamiento de alta intensidad
-- HIIT y entrenamiento por intervalos (`L006.html`)
-- Tabata y protocolo de alta intensidad (`L007.html`)
-- Entrenamiento en circuito (`L008.html`)
-- Entrenamiento funcional cardio (`L009.html`)
-- Resistencia anaeróbica (`L010.html`)
-
-### Módulo 3: Monitoreo y progreso cardiovascular
-- Uso de relojes y monitores de frecuencia (`L011.html`)
-- Pruebas de resistencia (VO2 máx, Cooper) (`L012.html`)
-- Progresión en entrenamiento cardio (`L013.html`)
-- Prevención de sobreentrenamiento (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

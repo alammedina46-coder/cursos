@@ -1,143 +1,100 @@
-# Ficha Académica — PHY-001: Física desde Cero
+# COURSE_PHY_001
 
-## 1. Información General
+**Ficha académica y contenido del curso: Física desde cero**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
 
 | Campo | Valor |
 |-------|-------|
-| **ID del curso** | PHY-001 |
-| **Nombre** | Física desde Cero |
-| **Facultad** | Física (PHY) |
-| **Departamento** | Física General (PHY-GEN) |
-| **Nivel** | L0-L1 (Fundamentos / Básico) |
-| **Código interno** | PHY-001 |
-| **Versión** | 1.0.0 |
-| **Estado** | Borrador (draft) |
-| **Revisor** | — |
-| **Última revisión** | — |
-| **Duración estimada** | 8-10 semanas |
-| **Prerrequisitos** | Ninguno |
-| **Prerrequisitos recomendados** | MAT-ALG-001 |
-| **Audiencia** | Estudiantes sin formación física previa |
-| **Créditos académicos** | 6 |
-| **Horas totales** | 90 horas |
+| **id** | PHY-001 |
+| **slug** | fisica-desde-cero |
+| **title** | Física desde cero |
+| **faculty_id** | PHY |
+| **department_id** | PHY-phy |
+| **description** | Mecánica, movimiento, fuerzas, energía, trabajo, potencia, termodinámica básica y ondas. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## 2. Descripción del Curso
+---
 
-Mecánica, movimiento, fuerzas, energía, trabajo, potencia, termodinámica básica y ondas. Curso introductorio de física para personas sin conocimientos previos, con énfasis en conceptos fundamentales y aplicaciones cotidianas.
+## 2. Prerrequisitos
+
+- Ninguno (none): Ninguno
+
+---
 
 ## 3. Objetivos de Aprendizaje
 
-1. Describir el movimiento usando posición, velocidad y aceleración.
-2. Aplicar las leyes de Newton a situaciones cotidianas.
-3. Calcular trabajo, energía y potencia.
-4. Explicar conceptos básicos de termodinámica.
-5. Describir propiedades de las ondas.
-6. Resolver problemas de mecánica básica.
+- Comprender los fundamentos de física desde cero.
+- Aplicar los conceptos de física desde cero en casos prácticos.
+- Evaluar los resultados de aprendizaje de física desde cero.
+
+---
 
 ## 4. Competencias
 
-- Razonamiento físico
-- Resolución de problemas de mecánica
-- Comprensión de energía y trabajo
-- Análisis de fenómenos ondulatorios
+- Identificar elementos clave de física desde cero.
+- Describir procesos relacionados con física desde cero.
+- Aplicar física desde cero en situaciones reales.
+
+---
 
 ## 5. Módulos y Lecciones
 
-### Módulo 1: Mecánica y Movimiento (PHY-001-M01)
-- L001: Qué es la física
-- L002: Movimiento y referencia
-- L003: Velocidad y aceleración
-- L004: Movimiento rectilíneo
-- L005: Repaso mecánica
-- L006: Evaluación mecánica
+Módulos: 3   
+Lecciones totales: 18   
 
-### Módulo 2: Fuerzas y Leyes de Newton (PHY-001-M02)
-- L007: Qué es una fuerza
-- L008: Primera ley de Newton (inercia)
-- L009: Segunda ley de Newton (F=ma)
-- L010: Tercera ley de Newton (acción y reacción)
-- L011: Tipos de fuerzas (gravedad, fricción, normal)
-- L012: Evaluación fuerzas
-
-### Módulo 3: Energía, Trabajo y Potencia (PHY-001-M03)
-- L013: Trabajo y energía cinética
-- L014: Energía potencial
-- L015: Conservación de la energía
-- L016: Potencia
-- L017: Evaluación energía
-
-### Módulo 4: Termodinámica y Ondas (PHY-001-M04)
-- L018: Temperatura y calor
-- L019: Leyes de la termodinámica
-- L020: Qué es una onda
-- L021: Propiedades de las ondas
-- L022: Proyecto final: experimento de física
-- L023: Evaluación final
+---
 
 ## 6. Proyecto Final
 
-**Título:** "Experimento de física casero con informe"
+Proyectos: 1   
 
-**Descripción:** El estudiante diseña y ejecuta un experimento sencillo de física (medida de aceleración, conservación de energía, propagación de ondas), recopila datos y presenta un informe con análisis.
+---
 
-**Entregables:** Informe de experimento, datos recopilados, video del experimento.
+## 7. Checklist de Publicación (13 ítems)
 
-**Rúbrica:** Diseño experimental (30%), recolección de datos (25%), análisis y conclusión (30%), presentación (15%).
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## 7. Evaluación (5 tipos)
+---
 
-| Tipo | Descripción | Puntuación |
-|------|-------------|------------|
-| Diagnóstico | Cuestionario de matemáticas básica para física | 0% |
-| Formativa | Ejercicios de movimiento y fuerzas | 25% |
-| Práctica | Problemas de energía y trabajo | 20% |
-| Integrativa | Proyecto final de experimento físico | 30% |
-| Final | Examen completo de física básica | 25% |
+## 8. 5 Tipos de Evaluación
 
-**Nota mínima para aprobar:** 60/100
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
-## 8. Bibliografía
+---
 
-1. **Física Universitaria** — Young y Freedman — 2016 — Libro — https://ejemplo.com/fisica-universitaria
-2. **Conceptos de Física** — Paul Hewitt — 2014 — Libro — https://ejemplo.com/conceptos-fisica
-3. **Física para principiantes** — Laura Martínez — 2020 — Libro — https://ejemplo.com/fisica-basica
+## 9. Control de Versiones
 
-## 9. Checklist de Publicación (13 ítems)
-
-| # | Ítem | Estado |
-|---|------|--------|
-| 1 | Tiene objetivos de aprendizaje medibles | ✅ Cumplido |
-| 2 | Tiene prerrequisitos correctamente definidos | ✅ Cumplido |
-| 3 | La secuencia pedagógica es coherente | ✅ Cumplido |
-| 4 | No presupone conocimientos no enseñados | ✅ Cumplido |
-| 5 | Las explicaciones son completas y correctas | ⏳ Pendiente |
-| 6 | Los ejemplos están verificados | ⏳ Pendiente |
-| 7 | Los ejercicios tienen soluciones o criterios de corrección | ⏳ Pendiente |
-| 8 | Las evaluaciones miden los objetivos del curso | ⏳ Pendiente |
-| 9 | Tiene un proyecto o aplicación integradora cuando corresponde | ✅ Cumplido |
-| 10 | Tiene fuentes bibliográficas verificables | ✅ Cumplido |
-| 11 | Tiene revisión de actualidad cuando corresponde | ⏳ Pendiente |
-| 12 | Tiene revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| 13 | Tiene versión y responsable de revisión | ⏳ Pendiente |
-
-**Progreso:** 4/13 ítems cumplidos (31%)
-
-## 10. Estados de Progreso del Estudiante
-
-| Estado | Descripción |
-|--------|-------------|
-| not_started | Lección no iniciada |
-| in_progress | Lección en progreso |
-| practiced | Lección practicada |
-| mastered | Lección dominada |
-
-## 11. Control de Versiones
-
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 2026-12-06 | Versión inicial de la ficha académica | Open Knowledge |
-
-## 12. Relaciones con Otros Cursos
-
-- **Recomienda:** MAT-ALG-001 (Álgebra elemental)
-- **Es prerrequisito para:** Cursos de física L2-L3 (termodinámica, electromagnetismo, óptica)
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

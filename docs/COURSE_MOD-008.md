@@ -1,86 +1,70 @@
-# Accesorios y Complementos de Moda
+# COURSE_MOD-008
 
-**ID:** MOD-008
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Accesorios y Complementos de Moda
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-008/index.html
-**Ficha académica:** docs/COURSE_MOD-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Accesorios y Complementos de Moda**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño y confección de accesorios: bolsos, zapatos, sombreros, joyería de moda, fulares, correos y otros complementos. Técnicas específicas y materiales para accesorios. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-008 |
+| **slug** | accesorios-y-complementos-de-moda |
+| **title** | Accesorios y Complementos de Moda |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Diseño de accesorios, complementos de moda, joyería de autor, bolsos, calzado y artículos de cuero. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de accesorios y complementos de moda.
+- Aplicar los conceptos de accesorios y complementos de moda en casos prácticos.
+- Evaluar los resultados de aprendizaje de accesorios y complementos de moda.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de accesorios y complementos de moda en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en accesorios y complementos de moda.
+- Identificar elementos clave de accesorios y complementos de moda.
+- Describir procesos relacionados con accesorios y complementos de moda.
+- Aplicar accesorios y complementos de moda en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño de bolsos y carteras
-- Tipos de bolsos y estructuras (`L001.html`)
-- Materiales para marroquinería (`L002.html`)
-- Confección de bolsos básicos (`L003.html`)
-- Diseño de carteras y billeteras (`L004.html`)
-- Proyecto: bolso completo (`L005.html`)
-
-### Módulo 2: Zapatos y calzado
-- Anatomía del zapato (`L006.html`)
-- Materiales para calzado (`L007.html`)
-- Diseño de zapatos y sandalias (`L008.html`)
-- Confección básica de calzado (`L009.html`)
-- Proyecto: par de zapatos (`L010.html`)
-
-### Módulo 3: Otros accesorios
-- Sombreros y gorras (`L011.html`)
-- Joyería de moda y bisutería (`L012.html`)
-- Fulares, correos y cinturones (`L013.html`)
-- Colección de accesorios coordinada (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

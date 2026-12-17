@@ -1,86 +1,70 @@
-# Peinados y Recogidos para Eventos
+# COURSE_PEL-004
 
-**ID:** PEL-004
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Peinados y Recogidos para Eventos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-004/index.html
-**Ficha académica:** docs/COURSE_PEL-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Peinados y Recogidos para Eventos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Peinados para ocasiones especiales: bodas, fiestas, eventos formales, recogidos elaborados, trenzas decorativas, accesorios para el cabello y peinado de novia. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-004 |
+| **slug** | peinados-y-recogidos-para-eventos |
+| **title** | Peinados y Recogidos para Eventos |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Peinados para eventos, recogidos, trenzas, alisados, rizos, y estilismo de cabello para bodas y ocasiones especiales. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de peinados y recogidos para eventos.
+- Aplicar los conceptos de peinados y recogidos para eventos en casos prácticos.
+- Evaluar los resultados de aprendizaje de peinados y recogidos para eventos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de peinados y recogidos para eventos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en peinados y recogidos para eventos.
+- Identificar elementos clave de peinados y recogidos para eventos.
+- Describir procesos relacionados con peinados y recogidos para eventos.
+- Aplicar peinados y recogidos para eventos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Peinados para eventos
-- Recogidos elegantes y formales (`L001.html`)
-- Trenzas decorativas y trenzas de raíz (`L002.html`)
-- Moños y chignons (`L003.html`)
-- Peinados sueltos con ondas y rizos (`L004.html`)
-- Peinados con accesorios (tiaras, horquillas, flores) (`L005.html`)
-
-### Módulo 2: Peinado de novia y novio
-- Peinados de novia: estilos clásicos y modernos (`L006.html`)
-- Peinados de madrina y damas de honor (`L007.html`)
-- Peinado de novio y groomsmen (`L008.html`)
-- Prueba de peinado y coordinación con el vestido (`L009.html`)
-- Peinado para el día del evento (`L010.html`)
-
-### Módulo 3: Estilismo para eventos
-- Coordinación peinado-maquillaje-vestido (`L011.html`)
-- Durabilidad y fijación de peinados (`L012.html`)
-- Gestión de clientes para eventos (`L013.html`)
-- Proyecto final: peinado de evento completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

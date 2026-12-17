@@ -1,86 +1,70 @@
-# Planeamiento y Control de la Producción
+# COURSE_IND-005
 
-**ID:** IND-005
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Planeamiento y Control de la Producción
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-005/index.html
-**Ficha académica:** docs/COURSE_IND-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Operaciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Planificación de la producción, programación, control de inventarios en producción, MRP, Lean manufacturing, teoría de restricciones y gestión de operaciones. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de planeamiento y control de la producción.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de planeamiento y control de la producción en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-005 |
+| **slug** | gestion-de-operaciones |
+| **title** | Gestión de Operaciones |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Gestión de operaciones, administración de la producción, planificación de la producción, control de la producción y gestión de la demanda. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en planeamiento y control de la producción.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Planificación de producción
-- Planificación agregada (`L001.html`)
-- Planificación maestra de producción (MPS) (`L002.html`)
-- Programación de producción (`L003.html`)
-- Secuenciación de trabajos (`L004.html`)
-- Control de la producción (`L005.html`)
-
-### Módulo 2: MRP y Lean
-- Planeación de requerimientos de materiales (MRP) (`L006.html`)
-- MRP II y ERP (`L007.html`)
-- Lean manufacturing (`L008.html`)
-- Sistema Toyota de producción (`L009.html`)
-- Desperdicios (Muda) (`L010.html`)
-
-### Módulo 3: Teoría de restricciones
-- Teoría de restricciones (TOC) (`L011.html`)
-- Identificación del cuello de botella (`L012.html`)
-- Drum-Buffer-Rope (`L013.html`)
-- Gestión de operaciones (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-005.
+- Comprender los fundamentos de gestión de operaciones.
+- Aplicar los conceptos de gestión de operaciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de operaciones.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de gestión de operaciones.
+- Describir procesos relacionados con gestión de operaciones.
+- Aplicar gestión de operaciones en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

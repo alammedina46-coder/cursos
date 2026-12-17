@@ -1,86 +1,70 @@
-# Introducción a las Finanzas
+# COURSE_FIN-001
 
-**ID:** FIN-001
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a las Finanzas
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-001/index.html
-**Ficha académica:** docs/COURSE_FIN-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a las Finanzas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de finanzas personales y corporativas: valor del tiempo del dinero, estados financieros, presupuestos, ahorro, inversión básica y planificación financiera. Curso de nivel L0 para personas sin conocimientos previos de finanzas.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-001 |
+| **slug** | introduccion-a-las-finanzas |
+| **title** | Introducción a las Finanzas |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Fundamentos de las finanzas personales y corporativas: dinero, ahorro, inversión básica, mercados financieros y planificación financiera. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a las finanzas.
+- Aplicar los conceptos de introducción a las finanzas en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a las finanzas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a las finanzas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a las finanzas.
+- Identificar elementos clave de introducción a las finanzas.
+- Describir procesos relacionados con introducción a las finanzas.
+- Aplicar introducción a las finanzas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos financieros
-- ¿Qué son las finanzas? (`L001.html`)
-- Valor del tiempo del dinero (`L002.html`)
-- Interés simple y compuesto (`L003.html`)
-- Valor presente y futuro (`L004.html`)
-- Tasas de descuento (`L005.html`)
-
-### Módulo 2: Estado de resultados y balance
-- Estado de resultados (`L006.html`)
-- Balance general (`L007.html`)
-- Flujo de efectivo (`L008.html`)
-- Análisis de estados financieros (`L009.html`)
-- Ratios financieros básicos (`L010.html`)
-
-### Módulo 3: Presupuestos y ahorro
-- Presupuesto personal (`L011.html`)
-- Presupuesto familiar (`L012.html`)
-- Ahorro y fondos de emergencia (`L013.html`)
-- Planificación financiera (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

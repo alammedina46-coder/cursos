@@ -1,86 +1,70 @@
-# Barra y Coctelería
+# COURSE_GAST-008
 
-**ID:** GAST-008
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Barra y Coctelería
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-008/index.html
-**Ficha académica:** docs/COURSE_GAST-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Barra y Coctelería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones de bar: coctelería clásica y contemporánea, manejo de licores, técnicas de mezclado, decoración de cócteles, servicio de bar y gestión de inventarios de bebidas alcohólicas. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-008 |
+| **slug** | barra-y-cocteleria |
+| **title** | Barra y Coctelería |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Técnicas de coctelería clásica y moderna, destilados, licores, combinación de sabores y operación de barra de bar. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de barra y coctelería.
+- Aplicar los conceptos de barra y coctelería en casos prácticos.
+- Evaluar los resultados de aprendizaje de barra y coctelería.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de barra y coctelería en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en barra y coctelería.
+- Identificar elementos clave de barra y coctelería.
+- Describir procesos relacionados con barra y coctelería.
+- Aplicar barra y coctelería en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de coctelería
-- Historia de la coctelería (`L001.html`)
-- Tipos de licores y destilados (`L002.html`)
-- Herramientas y equipamiento de bar (`L003.html`)
-- Técnicas de mezclado (shaker, mezclado directo) (`L004.html`)
-- Copa y cristalería para cócteles (`L005.html`)
-
-### Módulo 2: Cócteles clásicos y contemporáneos
-- Cócteles clásicos (martini, mojito, daiquiri) (`L006.html`)
-- Cócteles contemporáneos y de autor (`L007.html`)
-- Cócteles sin alcohol (mocktails) (`L008.html`)
-- Decorado y presentación de cócteles (`L009.html`)
-- Maridaje de cócteles con alimentos (`L010.html`)
-
-### Módulo 3: Gestión de bar
-- Inventarios y control de bebidas (`L011.html`)
-- Servicio en barra y atención al cliente (`L012.html`)
-- Responsabilidad en servicio de alcohol (`L013.html`)
-- Rentabilidad del bar y costos de bebidas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

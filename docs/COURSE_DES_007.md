@@ -1,111 +1,100 @@
-# COURSE_DES_007.md
+# COURSE_DES_007
+
+**Ficha académica y contenido del curso: Diseño web**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-007
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-WEB
-**descripcionDept:** Diseño Web
-**nivel:** L1-L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 4-6 semanas
-**url:** cursos-l1-l4/diseno-web/
-**fichaAcademica:** docs/COURSE_DES_007.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-007 |
+| **slug** | diseno-web |
+| **title** | Diseño web |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Diseño de interfaces web, usabilidad web, navegación, wireframes, mockups, diseño responsivo, herramientas de diseño web. Curso de nivel L1-L2 para diseñar sitios web funcionales y estéticos. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Diseño de interfaces web, usabilidad web, navegación, wireframes, mockups, diseño responsivo, herramientas de diseño web.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-SWE-FRO-002 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Diseñar interfaces web
-- Crear wireframes y mockups
-- Aplicar usabilidad web
-- Diseñar responsivamente
-- Usar herramientas de diseño web
+---
 
-## Competencias
-- Diseñar sitios web funcionales y estéticos
-- Crear prototipos de interfaz
-- Asegurar usabilidad web
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en diseño web.
+- Comprender los fundamentos de diseño web.
+- Aplicar los conceptos de diseño web en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño web.
 
-## Duración
-4-6 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Interfaces web
-- [Diseño de interfaces web] (lección 11)
-- [Elementos de interfaz web] (lección 12)
-- [Patrones de interfaz web] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de diseño web.
+- Describir procesos relacionados con diseño web.
+- Aplicar diseño web en situaciones reales.
 
-### Módulo 2: Usabilidad web
-- [Principios de usabilidad] (lección 21)
-- [Accesibilidad básica] (lección 22)
-- [Pruebas de usabilidad] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Navegación
-- [Sistemas de navegación] (lección 31)
-- [Menús y navegación] (lección 32)
-- [Breadcrumbs y búsqueda] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Wireframes y mockups
-- [Wireframes de baja fidelidad] (lección 41)
-- [Mockups de alta fidelidad] (lección 42)
-- [Herramientas de wireframing] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Diseño responsivo
-- [Diseño responsivo] (lección 51)
-- [Breakpoints] (lección 52)
-- [Adaptación de contenido] (lección 53)
-- [Proyecto: Diseño de un sitio web completo] (lección 54)
+---
 
-### Módulo 6: Herramientas de diseño web
-- [Figma para web] (lección 61)
-- [Adobe XD y alternativas] (lección 62)
-- [Prototipado interactivo] (lección 63)
-- [Evaluación módulo 6] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Diseño de un sitio web completo — wireframes, mockups y prototipo navegable de un sitio web.
+Proyectos: 1   
 
-## Bibliografía
-- Krug (2014) Don't Make Me Think
-- Nielsen (2000) Designing Web Usability
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

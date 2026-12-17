@@ -1,86 +1,70 @@
-# Revenue Management Hotelero
+# COURSE_TUR-007
 
-**ID:** TUR-007
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Revenue Management Hotelero
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-007/index.html
-**Ficha académica:** docs/COURSE_TUR-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Atención al Cliente en Turismo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión de ingresos, precios dinámicos, sobreventa, segmentación de mercado, canales de distribución, optimización de ocupación y yield management. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de revenue management hotelero.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de revenue management hotelero en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-007 |
+| **slug** | atencion-al-cliente-en-turismo |
+| **title** | Atención al Cliente en Turismo |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Atención al cliente en turismo, experiencia del viajero, manejo de quejas, lealtad del cliente y excelencia en el servicio turístico. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en revenue management hotelero.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos de revenue management
-- ¿Qué es revenue management? (`L001.html`)
-- Disponibilidad y tarificación (`L002.html`)
-- Segmentación de mercado hotelero (`L003.html`)
-- Canales de distribución (`L004.html`)
-- OTA y canales directos (`L005.html`)
-
-### Módulo 2: Precios y ocupación
-- Precios dinámicos (`L006.html`)
-- undefined (`L007.html`)
-- Ocupación y ADR (`L008.html`)
-- RevPAR y RevPOR (`L009.html`)
-- Yield management (`L010.html`)
-
-### Módulo 3: Estrategias y optimización
-- Estrategias de precios por segmento (`L011.html`)
-- Promociones y paquetes (`L012.html`)
-- Análisis de competencia (`L013.html`)
-- Futuro del revenue management (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-007.
+- Comprender los fundamentos de atención al cliente en turismo.
+- Aplicar los conceptos de atención al cliente en turismo en casos prácticos.
+- Evaluar los resultados de aprendizaje de atención al cliente en turismo.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de atención al cliente en turismo.
+- Describir procesos relacionados con atención al cliente en turismo.
+- Aplicar atención al cliente en turismo en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Patronaje y Confección
+# COURSE_MOD-002
 
-**ID:** MOD-002
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Patronaje y Confección
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-002/index.html
-**Ficha académica:** docs/COURSE_MOD-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Patronaje y Confección**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de patronaje: tracé de patrones básicos, modificaciones, corte de telas, ensamblaje de prendas, ajustes y terminaciones profesionales. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-002 |
+| **slug** | patronaje-y-confeccion |
+| **title** | Patronaje y Confección |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Técnicas de patronaje, corte de tela, confección de prendas, uso de máquina de coser, acabados y terminaciones de ropa. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de patronaje y confección.
+- Aplicar los conceptos de patronaje y confección en casos prácticos.
+- Evaluar los resultados de aprendizaje de patronaje y confección.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de patronaje y confección en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en patronaje y confección.
+- Identificar elementos clave de patronaje y confección.
+- Describir procesos relacionados con patronaje y confección.
+- Aplicar patronaje y confección en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Patronaje básico
-- Trazado de patrones base (básico, falda, pantalón) (`L001.html`)
-- Modificaciones de patrones (`L002.html`)
-- Ajustes y correcciones de patrón (`L003.html`)
-- Ampliación y reducción de tallas (`L004.html`)
-- Patrones para diferentes tipos de cuerpo (`L005.html`)
-
-### Módulo 2: Corte y ensamblaje
-- Corte de telas y optimización de material (`L006.html`)
-- Ensamblaje de piezas (`L007.html`)
-- Costuras y uniones (`L008.html`)
-- Pruebas de ajuste (toile y muselina) (`L009.html`)
-- Terminaciones profesionales (`L010.html`)
-
-### Módulo 3: Confección de prendas
-- Confección de camisas y blusas (`L011.html`)
-- Confección de pantalones y faldas (`L012.html`)
-- Confección de vestidos (`L013.html`)
-- Proyecto final: prenda completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Diagnóstico Automotriz Avanzado
+# COURSE_MEC-006
 
-**ID:** MEC-006
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Diagnóstico Automotriz Avanzado
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-006/index.html
-**Ficha académica:** docs/COURSE_MEC-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diagnóstico Automotriz Avanzado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diagnóstico avanzado: uso de escáneres profesionales, análisis de señales, pruebas de sistemas, diagnóstico de fallas intermitentes y resolución de problemas complejos. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-006 |
+| **slug** | diagnostico-automotriz-avanzado |
+| **title** | Diagnóstico Automotriz Avanzado |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Diagnóstico automotriz avanzado, uso de escáner, lectura de códigos de falla, diagnóstico electrónico y solución de problemas complejos. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de diagnóstico automotriz avanzado.
+- Aplicar los conceptos de diagnóstico automotriz avanzado en casos prácticos.
+- Evaluar los resultados de aprendizaje de diagnóstico automotriz avanzado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de diagnóstico automotriz avanzado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en diagnóstico automotriz avanzado.
+- Identificar elementos clave de diagnóstico automotriz avanzado.
+- Describir procesos relacionados con diagnóstico automotriz avanzado.
+- Aplicar diagnóstico automotriz avanzado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Herramientas de diagnóstico
-- Escáneres profesionales y sus funciones (`L001.html`)
-- Multímetro y osciloscopio automotriz (`L002.html`)
-- Pruebas de presión y vacío (`L003.html`)
-- Pruebas de compresión y vacío del motor (`L004.html`)
-- Análisis de señales eléctricas (`L005.html`)
-
-### Módulo 2: Diagnóstico de sistemas
-- Diagnóstico de motor y encendido (`L006.html`)
-- Diagnóstico de combustible y emisiones (`L007.html`)
-- Diagnóstico de transmisión (`L008.html`)
-- Diagnóstico de frenos y ABS (`L009.html`)
-- Diagnóstico de aire acondicionado (`L010.html`)
-
-### Módulo 3: Fallas complejas y solución
-- Fallas intermitentes y difíciles de diagnosticar (`L011.html`)
-- Análisis de datos en tiempo real (`L012.html`)
-- Técnicas de solución de problemas (`L013.html`)
-- Proyecto final: diagnóstico automotriz avanzado completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

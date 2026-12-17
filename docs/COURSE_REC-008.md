@@ -1,86 +1,70 @@
-# Gestión del Cambio y Desarrollo Organizacional
+# COURSE_REC-008
 
-**ID:** REC-008
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión del Cambio y Desarrollo Organizacional
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-008/index.html
-**Ficha académica:** docs/COURSE_REC-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diversidad e Inclusión**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modelos de cambio, desarrollo organizacional, intervención organizacional, aprendizaje organizacional, resiliencia y transformación de organizaciones. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gestión del cambio y desarrollo organizacional.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gestión del cambio y desarrollo organizacional en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-008 |
+| **slug** | diversidad-e-inclusion |
+| **title** | Diversidad e Inclusión |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Diversidad e inclusión, equidad en el empleo, inclusión laboral, políticas de diversidad y cultura inclusiva. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en gestión del cambio y desarrollo organizacional.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Gestión del cambio
-- Modelos de cambio organizacional (`L001.html`)
-- Liderazgo del cambio (`L002.html`)
-- Resistencia al cambio (`L003.html`)
-- Comunicación del cambio (`L004.html`)
-- Implementación de cambios (`L005.html`)
-
-### Módulo 2: Desarrollo organizacional
-- Intervenciones de desarrollo organizacional (`L006.html`)
-- Aprendizaje organizacional (`L007.html`)
-- Resiliencia organizacional (`L008.html`)
-- Diseño organizacional (`L009.html`)
-- Estructuras organizacionales (`L010.html`)
-
-### Módulo 3: Transformación de organizaciones
-- Transformación digital y cultural (`L011.html`)
-- Agilidad organizacional (`L012.html`)
-- Futuro del trabajo (`L013.html`)
-- Casos de éxito en desarrollo organizacional (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-008.
+- Comprender los fundamentos de diversidad e inclusión.
+- Aplicar los conceptos de diversidad e inclusión en casos prácticos.
+- Evaluar los resultados de aprendizaje de diversidad e inclusión.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de diversidad e inclusión.
+- Describir procesos relacionados con diversidad e inclusión.
+- Aplicar diversidad e inclusión en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

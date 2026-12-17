@@ -1,86 +1,70 @@
-# Inversiones para Emprendedores
+# COURSE_FNE-006
 
-**ID:** FNE-006
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Inversiones para Emprendedores
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-006/index.html
-**Ficha académica:** docs/COURSE_FNE-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Inversiones para Emprendedores**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo invertir las ganancias de tu negocio, tipos de inversiones, diversificación, riesgo vs retorno y hacer crecer tu patrimonio como emprendedor. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-006 |
+| **slug** | inversiones-para-emprendedores |
+| **title** | Inversiones para Emprendedores |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Cómo invertir excedentes de tu negocio, diversificar inversiones y hacer crecer tu capital. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de inversiones para emprendedores.
+- Aplicar los conceptos de inversiones para emprendedores en casos prácticos.
+- Evaluar los resultados de aprendizaje de inversiones para emprendedores.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de inversiones para emprendedores en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en inversiones para emprendedores.
+- Identificar elementos clave de inversiones para emprendedores.
+- Describir procesos relacionados con inversiones para emprendedores.
+- Aplicar inversiones para emprendedores en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de inversión
-- Por qué invertir como emprendedor (`L001.html`)
-- Riesgo vs retorno de inversión (`L002.html`)
-- Diversificación de inversiones (`L003.html`)
-- Horizonte de inversión (`L004.html`)
-- Interés compuesto (`L005.html`)
-
-### Módulo 2: Tipos de inversiones
-- Invertir en el propio negocio (`L006.html`)
-- Acciones y bonos (`L007.html`)
-- Fondos de inversión (`L008.html`)
-- Bienes raíces (`L009.html`)
-- Criptomonedas y activos digitales (`L010.html`)
-
-### Módulo 3: Gestionar inversiones
-- Crear un plan de inversión (`L011.html`)
-- Monitorear tus inversiones (`L012.html`)
-- Rebalanceo de portafolio (`L013.html`)
-- Proteger tu patrimonio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

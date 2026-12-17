@@ -1,86 +1,70 @@
-# Finanzas Personales
+# COURSE_FIN-005
 
-**ID:** FIN-005
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Finanzas Personales
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-005/index.html
-**Ficha académica:** docs/COURSE_FIN-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: FinTech y Pagos Digitales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Presupuestos personales, manejo de deudas, tarjetas de crédito, hipotecas, seguros, jubilación y bienestar financiero individual. Nivel L1.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de finanzas personales.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de finanzas personales en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-005 |
+| **slug** | fintech-y-pagos-digitales |
+| **title** | FinTech y Pagos Digitales |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | FinTech, pagos digitales, billeteras electrónicas, blockchain para servicios financieros, criptoactivos, robos-advisors y neobancos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1 interesados en finanzas personales.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Presupuesto personal
-- Ingresos y egresos (`L001.html`)
-- Presupuesto mensual (`L002.html`)
-- Regla del 50/30/20 (`L003.html`)
-- Control de gastos (`L004.html`)
-- Aplicaciones de presupuesto (`L005.html`)
-
-### Módulo 2: Deudas y crédito
-- Tarjetas de crédito (`L006.html`)
-- Préstamos personales (`L007.html`)
-- Hipotecas (`L008.html`)
-- Historial crediticio (`L009.html`)
-- Salida de deudas (`L010.html`)
-
-### Módulo 3: Seguros y jubilación
-- Tipos de seguros (`L011.html`)
-- Plan de jubilación (`L012.html`)
-- Bienestar financiero (`L013.html`)
-- Planificación a largo plazo (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-005.
+- Comprender los fundamentos de fintech y pagos digitales.
+- Aplicar los conceptos de fintech y pagos digitales en casos prácticos.
+- Evaluar los resultados de aprendizaje de fintech y pagos digitales.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de fintech y pagos digitales.
+- Describir procesos relacionados con fintech y pagos digitales.
+- Aplicar fintech y pagos digitales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

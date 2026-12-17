@@ -1,86 +1,70 @@
-# Farmacovigilancia y Seguridad del Medicamento
+# COURSE_FAR-008
 
-**ID:** FAR-008
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Farmacovigilancia y Seguridad del Medicamento
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-008/index.html
-**Ficha académica:** docs/COURSE_FAR-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cosmetología y Productos de Cuidado Personal**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Detección, evaluación, comprensión y prevención de efectos adversos, notificación de eventos, señalización, gestión de riesgos y seguridad post-comercialización. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de farmacovigilancia y seguridad del medicamento.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de farmacovigilancia y seguridad del medicamento en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-008 |
+| **slug** | cosmetologia-y-productos-de-cuidado-personal |
+| **title** | Cosmetología y Productos de Cuidado Personal |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Cosmetología, formulación de productos cosméticos, cuidado personal, dermocosmética y regulación de productos cosméticos. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en farmacovigilancia y seguridad del medicamento.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos de farmacovigilancia
-- ¿Qué es la farmacovigilancia? (`L001.html`)
-- Reacciones adversas a medicamentos (`L002.html`)
-- Clasificación de efectos adversos (`L003.html`)
-- Notificación de eventos adversos (`L004.html`)
-- Sistemas de farmacovigilancia (`L005.html`)
-
-### Módulo 2: Gestión de señales y riesgos
-- Detección de señales (`L006.html`)
-- Evaluación de causalidad (`L007.html`)
-- Plan de gestión de riesgos (`L008.html`)
-- Seguridad post-comercialización (`L009.html`)
-- Retiro de medicamentos (`L010.html`)
-
-### Módulo 3: Regulación y comunicación
-- Regulación de farmacovigilancia (`L011.html`)
-- Comunicación de riesgos (`L012.html`)
-- Farmacovigilancia en productos biológicos (`L013.html`)
-- Futuro de la farmacovigilancia (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-008.
+- Comprender los fundamentos de cosmetología y productos de cuidado personal.
+- Aplicar los conceptos de cosmetología y productos de cuidado personal en casos prácticos.
+- Evaluar los resultados de aprendizaje de cosmetología y productos de cuidado personal.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de cosmetología y productos de cuidado personal.
+- Describir procesos relacionados con cosmetología y productos de cuidado personal.
+- Aplicar cosmetología y productos de cuidado personal en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

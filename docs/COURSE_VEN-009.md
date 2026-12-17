@@ -1,86 +1,70 @@
-# Estrategia Comercial
+# COURSE_VEN-009
 
-**ID:** VEN-009
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Estrategia Comercial
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-009/index.html
-**Ficha académica:** docs/COURSE_VEN-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estrategia Comercial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseñar y ejecutar estrategias comerciales, definir mercados objetivos, precios estratégicos, canales de distribución y medir el desempeño del equipo de ventas. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-009 |
+| **slug** | estrategia-comercial |
+| **title** | Estrategia Comercial |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Cómo crear estrategias comerciales, definir metas de ventas y planificar el crecimiento del negocio. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estrategia comercial.
+- Aplicar los conceptos de estrategia comercial en casos prácticos.
+- Evaluar los resultados de aprendizaje de estrategia comercial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estrategia comercial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en estrategia comercial.
+- Identificar elementos clave de estrategia comercial.
+- Describir procesos relacionados con estrategia comercial.
+- Aplicar estrategia comercial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estrategia de mercado
-- Definir tu mercado objetivo (`L001.html`)
-- Segmentación de clientes (`L002.html`)
-- Análisis de la competencia (`L003.html`)
-- Posicionamiento comercial (`L004.html`)
-- Propuesta de valor comercial (`L005.html`)
-
-### Módulo 2: Precios y canales
-- Estrategias de precios (`L006.html`)
-- Canales de distribución y venta (`L007.html`)
-- Alianzas estratégicas (`L008.html`)
-- Venta directa vs indirecta (`L009.html`)
-- Optimización del canal de ventas (`L010.html`)
-
-### Módulo 3: Métricas comerciales
-- KPIs de ventas fundamentales (`L011.html`)
-- Embudo de ventas y tasas de conversión (`L012.html`)
-- Valor de vida del cliente (LTV) (`L013.html`)
-- Costo de adquisición de cliente (CAC) (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

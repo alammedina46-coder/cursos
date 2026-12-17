@@ -1,86 +1,70 @@
-# Revenue Management Hotelero
+# COURSE_HOT-004
 
-**ID:** HOT-004
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Revenue Management Hotelero
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-004/index.html
-**Ficha académica:** docs/COURSE_HOT-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Revenue Management Hotelero**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estrategias de fijación de precios, gestión de ocupación, overbooking controlado, segmentación de mercado, canales de distribución y optimización de ingresos por habitación disponible. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-004 |
+| **slug** | revenue-management-hotelero |
+| **title** | Revenue Management Hotelero |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Estrategias de fijación de precios, gestión de ocupación, overbooking controlado, segmentación de mercado, canales de distribución y optimización de ingresos por habitación disponible. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de revenue management hotelero.
+- Aplicar los conceptos de revenue management hotelero en casos prácticos.
+- Evaluar los resultados de aprendizaje de revenue management hotelero.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de revenue management hotelero en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en revenue management hotelero.
+- Identificar elementos clave de revenue management hotelero.
+- Describir procesos relacionados con revenue management hotelero.
+- Aplicar revenue management hotelero en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de revenue management
-- Qué es el revenue management (`L001.html`)
-- RevPAR, ADR y ocupación (`L002.html`)
-- Segmentación de mercado hotelero (`L003.html`)
-- Estrategias de precios dinámicos (`L004.html`)
-- Gestión de inventario de habitaciones (`L005.html`)
-
-### Módulo 2: Canales de distribución
-- OTA y canales online (`L006.html`)
-- Reservas directas vs. terceros (`L007.html`)
-- Gestión de comisiones (`L008.html`)
-- Metabuscadores y publicidad (`L009.html`)
-- Distribución global (GDS) (`L010.html`)
-
-### Módulo 3: Optimización de ingresos
-- Overbooking estratégico (`L011.html`)
-- Up-selling y cross-selling (`L012.html`)
-- Paquetes y promociones (`L013.html`)
-- Análisis de desempeño de ingresos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Estrategia de Marca
+# COURSE_MKT-009
 
-**ID:** MKT-009
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Estrategia de Marca
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-009/index.html
-**Ficha académica:** docs/COURSE_MKT-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estrategia de Marca**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo construir una marca sólida, definir su propósito, valores, personalidad y posicionamiento para destacar en un mercado competitivo. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-009 |
+| **slug** | estrategia-de-marca |
+| **title** | Estrategia de Marca |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Estrategia de marca completa, posicionamiento, identidad visual y gestión de marca a largo plazo. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estrategia de marca.
+- Aplicar los conceptos de estrategia de marca en casos prácticos.
+- Evaluar los resultados de aprendizaje de estrategia de marca.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estrategia de marca en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en estrategia de marca.
+- Identificar elementos clave de estrategia de marca.
+- Describir procesos relacionados con estrategia de marca.
+- Aplicar estrategia de marca en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de marca
-- Qué es una marca y qué no es (`L001.html`)
-- Propósito y razón de ser de tu marca (`L002.html`)
-- Valores de marca (`L003.html`)
-- Personalidad y tono de voz (`L004.html`)
-- Identidad visual (logo, colores, tipografía) (`L005.html`)
-
-### Módulo 2: Posicionamiento de marca
-- Definir tu posición en el mercado (`L006.html`)
-- Propuesta de valor única (`L007.html`)
-- Diferenciación competitiva (`L008.html`)
-- Arquitectura de marca (`L009.html`)
-- Comunicar tu posicionamiento (`L010.html`)
-
-### Módulo 3: Gestionar la marca
-- Guía de estilo de marca (`L011.html`)
-- Coherencia en todos los puntos de contacto (`L012.html`)
-- Gestionar la reputación de marca (`L013.html`)
-- Evolucionar tu marca con el tiempo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

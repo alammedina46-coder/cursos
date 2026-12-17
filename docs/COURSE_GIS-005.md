@@ -1,88 +1,70 @@
-# Bases de Datos Espaciales
+# COURSE_GIS-005
 
-**ID:** GIS-005
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Bases de Datos Espaciales
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-005/index.html
-**Ficha académica:** docs/COURSE_GIS-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Bases de Datos Espaciales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño y gestión de bases de datos espaciales: PostGIS, spatial SQL, tipos de datos geométricos, consultas espaciales, índices y optimización de consultas geoespaciales.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-005 |
+| **slug** | bases-de-datos-espaciales |
+| **title** | Bases de Datos Espaciales |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Diseño y gestión de bases de datos espaciales: PostGIS, spatial SQL, tipos de datos geométricos, consultas espaciales, índices y optimización de consultas geoespaciales. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de bases de datos espaciales.
+- Aplicar los conceptos de bases de datos espaciales en casos prácticos.
+- Evaluar los resultados de aprendizaje de bases de datos espaciales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de bases de datos espaciales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en bases de datos espaciales.
+- Identificar elementos clave de bases de datos espaciales.
+- Describir procesos relacionados con bases de datos espaciales.
+- Aplicar bases de datos espaciales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de Bases de Datos Espaciales
-- ¿Qué es una base de datos espacial? (`L001.html`)
-- PostGIS y extensiones espaciales (`L002.html`)
-- Tipos de datos geométricos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Consultas Espaciales
-- Funciones espaciales en SQL (`L005.html`)
-- JOINs espaciales (`L006.html`)
-- Índices espaciales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Administración y Optimización
-- Diseño de esquemas espaciales (`L009.html`)
-- Importación y exportación de datos (`L010.html`)
-- Optimización de consultas (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Aplicaciones Prácticas
-- Base de datos de bienes raíces (`L013.html`)
-- Integración con SIG de escritorio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

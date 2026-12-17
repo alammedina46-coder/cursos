@@ -1,80 +1,100 @@
-# Ciencias del entrenamiento
+# COURSE_HLT_007
 
-**Facultad:** HLT — Ciencias de la Salud
-**Departamento:** HLT-GEN
-**Nivel:** L2 (Intermedio)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hlt-007/
-**Ficha académica:** docs/COURSE_HLT_007.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Ciencias del entrenamiento**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Principios del entrenamiento, periodización, tipos de entrenamiento (fuerza, resistencia, flexibilidad), evaluación de condición física, diseño de programas de entrenamiento. Curso de nivel L2 para diseñar programas de entrenamiento.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HLT-007 |
+| **slug** | ciencias-del-entrenamiento |
+| **title** | Ciencias del entrenamiento |
+| **faculty_id** | HLT |
+| **department_id** | HLT-hlt |
+| **description** | Principios del entrenamiento, periodización, tipos de entrenamiento (fuerza, resistencia, flexibilidad), evaluación de condición física, diseño de programas de entrenamiento. Curso de nivel L2 para diseñar programas de entrenamiento. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de ciencias del entrenamiento
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de ciencias del entrenamiento
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Intermedio interesados en ciencias de la salud.
+- Comprender los fundamentos de ciencias del entrenamiento.
+- Aplicar los conceptos de ciencias del entrenamiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de ciencias del entrenamiento.
 
-## Módulos y lecciones
+---
 
-El curso contiene 4 módulos con un total de 16 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de ciencias del entrenamiento.
+- Describir procesos relacionados con ciencias del entrenamiento.
+- Aplicar ciencias del entrenamiento en situaciones reales.
 
-Proyecto integrador de Ciencias del entrenamiento.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Ciencias del entrenamiento
-- Referencias adicionales del área
+Módulos: 4   
+Lecciones totales: 16   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

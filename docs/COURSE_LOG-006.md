@@ -1,86 +1,70 @@
-# Logística Inversa y Sostenibilidad
+# COURSE_LOG-006
 
-**ID:** LOG-006
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Logística Inversa y Sostenibilidad
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-006/index.html
-**Ficha académica:** docs/COURSE_LOG-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Logística Internacional**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Retornos de productos, reciclaje, economía circular, embalajes sostenibles, logística verde, gestión de residuos y sostenibilidad en la cadena de suministro. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de logística inversa y sostenibilidad.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de logística inversa y sostenibilidad en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-006 |
+| **slug** | logistica-internacional |
+| **title** | Logística Internacional |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Logística internacional, comercio internacional, aduanas, incoterms, transporte marítimo y aéreo, documentación de exportación e importación. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en logística inversa y sostenibilidad.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Logística inversa
-- ¿Qué es la logística inversa? (`L001.html`)
-- Gestión de retornos (`L002.html`)
-- Reacondicionamiento y remanufactura (`L003.html`)
-- Reciclaje de productos (`L004.html`)
-- Gestión de residuos (`L005.html`)
-
-### Módulo 2: Economía circular y embalajes
-- Economía circular en logística (`L006.html`)
-- Embalajes sostenibles (`L007.html`)
-- Reducción de residuos de embalaje (`L008.html`)
-- Logística verde (`L009.html`)
-- Huella de carbono en logística (`L010.html`)
-
-### Módulo 3: Sostenibilidad en supply chain
-- Cadena de suministro sostenible (`L011.html`)
-- Compras sostenibles (`L012.html`)
-- Certificaciones ambientales (`L013.html`)
-- Reportes de sostenibilidad (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-006.
+- Comprender los fundamentos de logística internacional.
+- Aplicar los conceptos de logística internacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de logística internacional.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de logística internacional.
+- Describir procesos relacionados con logística internacional.
+- Aplicar logística internacional en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

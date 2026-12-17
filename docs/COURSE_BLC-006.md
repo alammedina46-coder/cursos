@@ -1,88 +1,70 @@
-# Finanzas Descentralizadas (DeFi)
+# COURSE_BLC-006
 
-**ID:** BLC-006
-**Facultad:** BLC
-**Departamento:** N/A
-**Descripción del Departamento:** Finanzas Descentralizadas (DeFi)
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/blc-006/index.html
-**Ficha académica:** docs/COURSE_BLC-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Finanzas Descentralizadas (DeFi)**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Ecosistema DeFi: protocolos de préstamo, exchanges descentralizados (DEX), market makers automáticos, farming, staking, stablecoins y gestión de riesgos en DeFi.
+| Campo | Valor |
+|-------|-------|
+| **id** | BLC-006 |
+| **slug** | finanzas-descentralizadas-defi |
+| **title** | Finanzas Descentralizadas (DeFi) |
+| **faculty_id** | BLC |
+| **department_id** | BLC-blc |
+| **description** | Ecosistema DeFi: protocolos de préstamo, exchanges descentralizados (DEX), market makers automáticos, farming, staking, stablecoins y gestión de riesgos en DeFi. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de finanzas descentralizadas (defi).
+- Aplicar los conceptos de finanzas descentralizadas (defi) en casos prácticos.
+- Evaluar los resultados de aprendizaje de finanzas descentralizadas (defi).
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de finanzas descentralizadas (defi) en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en finanzas descentralizadas (defi).
+- Identificar elementos clave de finanzas descentralizadas (defi).
+- Describir procesos relacionados con finanzas descentralizadas (defi).
+- Aplicar finanzas descentralizadas (defi) en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Introducción a DeFi
-- ¿Qué es DeFi? (`L001.html`)
-- Historia y evolución de DeFi (`L002.html`)
-- Componentes del ecosistema DeFi (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: DEXs y Market Makers
-- Exchanges descentralizados (`L005.html`)
-- Market Makers Automáticos (AMM) (`L006.html`)
-- Liquidity pools (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Préstamos y Farming
-- Protocolos de préstamo (`L009.html`)
-- Yield farming (`L010.html`)
-- Staking y recompensas (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Stablecoins y Riesgos
-- Stablecoins algorítmicas y colateralizadas (`L013.html`)
-- Riesgos y seguridad en DeFi (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BLC-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Sistemas de Frenos y Suspensión
+# COURSE_MEC-003
 
-**ID:** MEC-003
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Sistemas de Frenos y Suspensión
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-003/index.html
-**Ficha académica:** docs/COURSE_MEC-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sistemas de Frenos y Suspensión**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas de frenado: frenos de disco y tambor, ABS, componentes de suspensión, amortiguadores, dirección y alineación. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-003 |
+| **slug** | sistemas-de-frenos-y-suspension |
+| **title** | Sistemas de Frenos y Suspensión |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Sistemas de frenos y suspensión, pastillas, discos, amortiguadores, dirección, y mantenimiento de seguridad vehicular. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sistemas de frenos y suspensión.
+- Aplicar los conceptos de sistemas de frenos y suspensión en casos prácticos.
+- Evaluar los resultados de aprendizaje de sistemas de frenos y suspensión.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sistemas de frenos y suspensión en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en sistemas de frenos y suspensión.
+- Identificar elementos clave de sistemas de frenos y suspensión.
+- Describir procesos relacionados con sistemas de frenos y suspensión.
+- Aplicar sistemas de frenos y suspensión en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sistema de frenos
-- Frenos de disco y tambor (`L001.html`)
-- Pastillas, zapatas y discos de freno (`L002.html`)
-- Líquido de frenos y purgado (`L003.html`)
-- Sistema ABS y control de tracción (`L004.html`)
-- Mantenimiento y reparación de frenos (`L005.html`)
-
-### Módulo 2: Suspensión y dirección
-- Componentes de suspensión (amortiguadores, resortes) (`L006.html`)
-- Dirección y cremallera (`L007.html`)
-- Alineación y balanceo de ruedas (`L008.html`)
-- Suspensión independiente y dependiente (`L009.html`)
-- Diagnóstico de problemas de suspensión (`L010.html`)
-
-### Módulo 3: Ruedas y neumáticos
-- Tipos de neumáticos y especificaciones (`L011.html`)
-- Rotación y cambio de neumáticos (`L012.html`)
-- Presión y desgaste de neumáticos (`L013.html`)
-- Proyecto final: servicio completo de frenos y suspensión (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Campañas Integradas
+# COURSE_MKT-010
 
-**ID:** MKT-010
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Campañas Integradas
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-010/index.html
-**Ficha académica:** docs/COURSE_MKT-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Campañas Integradas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo planificar y ejecutar campañas de marketing que integren múltiples canales (digital, redes, email, publicidad) para lograr objetivos de negocio medibles. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-010 |
+| **slug** | campanas-integradas |
+| **title** | Campañas Integradas |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Cómo crear campañas de marketing integradas que usen múltiples canales de forma coordinada. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de campañas integradas.
+- Aplicar los conceptos de campañas integradas en casos prácticos.
+- Evaluar los resultados de aprendizaje de campañas integradas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de campañas integradas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en campañas integradas.
+- Identificar elementos clave de campañas integradas.
+- Describir procesos relacionados con campañas integradas.
+- Aplicar campañas integradas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Planificar campañas integradas
-- Qué es una campaña integrada (`L001.html`)
-- Definir objetivos de campaña (`L002.html`)
-- Estrategia multicanal (`L003.html`)
-- Mensaje unificado en todos los canales (`L004.html`)
-- Presupuesto y recursos de campaña (`L005.html`)
-
-### Módulo 2: Ejecutar campañas
-- Calendario de campaña (`L006.html`)
-- Contenido para cada canal (`L007.html`)
-- Lanzamiento y activación (`L008.html`)
-- Gestión durante la campaña (`L009.html`)
-- Ajustes en tiempo real (`L010.html`)
-
-### Módulo 3: Medir y optimizar
-- Métricas de campaña integrada (`L011.html`)
-- Atribución de resultados por canal (`L012.html`)
-- Informe final de campaña (`L013.html`)
-- Aprender y aplicar a la siguiente campaña (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

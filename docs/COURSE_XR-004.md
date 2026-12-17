@@ -1,88 +1,70 @@
-# WebXR y Experiencias Inmersivas en la Web
+# COURSE_XR-004
 
-**ID:** XR-004
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** WebXR y Experiencias Inmersivas en la Web
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-004/index.html
-**Ficha académica:** docs/COURSE_XR-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: WebXR y Experiencias Inmersivas en la Web**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de experiencias XR directamente en el navegador con WebXR, Three.js y A-Frame: realidad virtual y aumentada web sin instalación de aplicaciones.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-004 |
+| **slug** | webxr-y-experiencias-inmersivas-en-la-web |
+| **title** | WebXR y Experiencias Inmersivas en la Web |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Desarrollo de experiencias XR directamente en el navegador con WebXR, Three.js y A-Frame: realidad virtual y aumentada web sin instalación de aplicaciones. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de webxr y experiencias inmersivas en la web.
+- Aplicar los conceptos de webxr y experiencias inmersivas en la web en casos prácticos.
+- Evaluar los resultados de aprendizaje de webxr y experiencias inmersivas en la web.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de webxr y experiencias inmersivas en la web en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en webxr y experiencias inmersivas en la web.
+- Identificar elementos clave de webxr y experiencias inmersivas en la web.
+- Describir procesos relacionados con webxr y experiencias inmersivas en la web.
+- Aplicar webxr y experiencias inmersivas en la web en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de WebXR
-- ¿Qué es WebXR? (`L001.html`)
-- API WebXR Device (`L002.html`)
-- Sesiones XR inmersivas (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Three.js para XR
-- Escenas 3D con Three.js (`L005.html`)
-- Geometrías y materiales (`L006.html`)
-- Iluminación y sombras (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: A-Frame
-- Desarrollo declarativo con A-Frame (`L009.html`)
-- Componentes y entidades (`L010.html`)
-- Interactividad web XR (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Despliegue Web XR
-- Alojamiento de experiencias web XR (`L013.html`)
-- Optimización para navegador (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

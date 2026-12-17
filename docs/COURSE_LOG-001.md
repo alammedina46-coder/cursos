@@ -1,86 +1,70 @@
-# Introducción a la Logística
+# COURSE_LOG-001
 
-**ID:** LOG-001
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Logística
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-001/index.html
-**Ficha académica:** docs/COURSE_LOG-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Logística**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de logística, cadena de suministro, almacenamiento, transporte, inventarios, distribución y gestión de la cadena de valor. Curso de nivel L0 para personas sin conocimientos previos de logística.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-001 |
+| **slug** | introduccion-a-la-logistica |
+| **title** | Introducción a la Logística |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Fundamentos de la logística y cadena de suministro: almacenamiento, distribución, transporte, inventarios y gestión de la supply chain. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la logística.
+- Aplicar los conceptos de introducción a la logística en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la logística.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la logística en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la logística.
+- Identificar elementos clave de introducción a la logística.
+- Describir procesos relacionados con introducción a la logística.
+- Aplicar introducción a la logística en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de logística
-- ¿Qué es la logística? (`L001.html`)
-- Cadena de suministro (supply chain) (`L002.html`)
-- Logística vs supply chain (`L003.html`)
-- Objetivos de la logística (`L004.html`)
-- Impacto de la logística en el negocio (`L005.html`)
-
-### Módulo 2: Almacenamiento
-- Tipos de almacenes (`L006.html`)
-- Diseño y distribución del almacén (`L007.html`)
-- Equipos de manejo de materiales (`L008.html`)
-- Recepción y almacenaje (`L009.html`)
-- Preparación de pedidos (picking) (`L010.html`)
-
-### Módulo 3: Transporte y distribución
-- Modos de transporte (`L011.html`)
-- Transporte por carretera (`L012.html`)
-- Distribución urbana (última milla) (`L013.html`)
-- Gestión de flotas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

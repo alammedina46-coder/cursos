@@ -1,80 +1,100 @@
-# Psicología social aplicada a organizaciones
+# COURSE_HSS_SOC-003
 
-**Facultad:** HSS — Ciencias Sociales
-**Departamento:** HSS-GEN
-**Nivel:** L2 (Intermedio)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hss-soc-003/
-**Ficha académica:** docs/COURSE_HSS_SOC-003.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Psicología social aplicada a organizaciones**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Aplicación de la psicología social a organizaciones, cultura organizacional, liderazgo social, cambio organizacional, comunicación organizacional, equipos de trabajo. Curso de nivel L2 sobre psicología social en organizaciones.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HSS-SOC-003 |
+| **slug** | psicologia-social-aplicada-a-organizaciones |
+| **title** | Psicología social aplicada a organizaciones |
+| **faculty_id** | HSS |
+| **department_id** | HSS-SOC |
+| **description** | Aplicación de la psicología social a organizaciones, cultura organizacional, liderazgo social, cambio organizacional, comunicación organizacional, equipos de trabajo. Curso de nivel L2 sobre psicología social en organizaciones. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de psicología social aplicada a organizaciones
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de psicología social aplicada a organizaciones
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Intermedio interesados en ciencias sociales.
+- Comprender los fundamentos de psicología social aplicada a organizaciones.
+- Aplicar los conceptos de psicología social aplicada a organizaciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de psicología social aplicada a organizaciones.
 
-## Módulos y lecciones
+---
 
-El curso contiene 6 módulos con un total de 24 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de psicología social aplicada a organizaciones.
+- Describir procesos relacionados con psicología social aplicada a organizaciones.
+- Aplicar psicología social aplicada a organizaciones en situaciones reales.
 
-Proyecto integrador de Psicología social aplicada a organizaciones.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Psicología social aplicada a organizaciones
-- Referencias adicionales del área
+Módulos: 6   
+Lecciones totales: 24   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

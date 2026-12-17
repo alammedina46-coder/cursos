@@ -1,86 +1,70 @@
-# Introducción al Turismo
+# COURSE_TUR-001
 
-**ID:** TUR-001
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción al Turismo
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-001/index.html
-**Ficha académica:** docs/COURSE_TUR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción al Turismo y Hospitalidad**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos del turismo, tipos de turismo, destinos, agencias de viajes, operadores turísticos, hospitalidad y fundamentos de la industria turística. Curso de nivel L0 para personas sin conocimientos previos de turismo.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de introducción al turismo.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de introducción al turismo en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-001 |
+| **slug** | introduccion-al-turismo-y-hospitalidad |
+| **title** | Introducción al Turismo y Hospitalidad |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Fundamentos del turismo y hospitalidad: destinos, servicios turísticos, atención al cliente, operaciones hoteleras y turismo sostenible. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en introducción al turismo.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos del turismo
-- ¿Qué es el turismo? (`L001.html`)
-- Historia del turismo (`L002.html`)
-- Tipos de turismo (`L003.html`)
-- Motivaciones del viajero (`L004.html`)
-- Impacto del turismo (`L005.html`)
-
-### Módulo 2: Destinos y productos turísticos
-- Destinos turísticos (`L006.html`)
-- Atractivos turísticos (`L007.html`)
-- Productos turísticos (`L008.html`)
-- Embalaje y diseño de productos (`L009.html`)
-- Ciclo de vida del destino (`L010.html`)
-
-### Módulo 3: Agencias y operadores
-- Agencias de viajes (`L011.html`)
-- Operadores turísticos (`L012.html`)
-- Canales de distribución (`L013.html`)
-- Venta de servicios turísticos (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-001.
+- Comprender los fundamentos de introducción al turismo y hospitalidad.
+- Aplicar los conceptos de introducción al turismo y hospitalidad en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción al turismo y hospitalidad.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de introducción al turismo y hospitalidad.
+- Describir procesos relacionados con introducción al turismo y hospitalidad.
+- Aplicar introducción al turismo y hospitalidad en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

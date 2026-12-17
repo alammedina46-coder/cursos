@@ -1,67 +1,100 @@
 # COURSE_MSC-004
 
-**ID:** MSC-004
-**Facultad:** MSC
-**Departamento:** MSC-POLI
-**Descripción del departamento:** Polímeros y Compuestos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/msc-004/index.html
-**Ficha académica:** docs/COURSE_MSC-004.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Estructura, propiedades, procesamiento y aplicaciones de polímeros, plásticos, elastomeros y materiales compuestos.
-**Prerrequisitos:**
-- MSC-001 (obligatorio)
-- MSC-002 (recomendado)
-- MSC-003 (recomendado)
-**Objetivos:**
-- Entender estructura de polímeros
-- Identificar tipos de polímeros
-- Diseñar materiales compuestos
-- Producir proyectos poliméricos
-**Competencias:**
-- Describir estructura de polímeros
-- Clasificar polímeros y compuestos
-- Seleccionar materiales poliméricos para aplicaciones
-**Audiencia:** Estudiantes de ciencia de materiales, ingeniería de materiales y nanotecnología
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Estructura de Polímeros (4 lecciones)
-- Tipos de Polímeros (4 lecciones)
-- Materiales Compuestos (4 lecciones)
-- Proyecto Polimérico (2 lecciones)
-  - Módulo 1, Lección 1: Macromoléculas y polimerización (L001.html)
-  - Módulo 1, Lección 2: Estructura de cadena y ramificación (L002.html)
-  - Módulo 1, Lección 3: Cristalinidad y transición de vidrio (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Termoplásticos y termoestables (L005.html)
-  - Módulo 2, Lección 2: Elastomeros y fibras (L006.html)
-  - Módulo 2, Lección 3: Polímeros de ingeniería (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Matriz y refuerzo en compuestos (L009.html)
-  - Módulo 3, Lección 2: Compuestos de fibra de vidrio y carbono (L010.html)
-  - Módulo 3, Lección 3: Aplicaciones aeroespaciales y automotrices (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Selección de polímero para aplicación (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Pieza de polímero o compuesto (L014.html)
-**Proyecto final:** Pieza de polímero o compuesto con selección de material, procesamiento y análisis de propiedades.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Polímeros y Compuestos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | MSC-004 |
+| **slug** | polimeros-y-compuestos |
+| **title** | Polímeros y Compuestos |
+| **faculty_id** | MSC |
+| **department_id** | MSC-msc |
+| **description** | Estructura, propiedades, procesamiento y aplicaciones de polímeros, plásticos, elastomeros y materiales compuestos. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de polímeros y compuestos.
+- Aplicar los conceptos de polímeros y compuestos en casos prácticos.
+- Evaluar los resultados de aprendizaje de polímeros y compuestos.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de polímeros y compuestos.
+- Describir procesos relacionados con polímeros y compuestos.
+- Aplicar polímeros y compuestos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

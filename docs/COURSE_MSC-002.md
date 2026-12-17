@@ -1,65 +1,100 @@
 # COURSE_MSC-002
 
-**ID:** MSC-002
-**Facultad:** MSC
-**Departamento:** MSC-METALES
-**Descripción del departamento:** Metales y Aleaciones
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/msc-002/index.html
-**Ficha académica:** docs/COURSE_MSC-002.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Estudio de metales y aleaciones: estructura, tratamientos térmicos, diagramas de fase, corrosión y aplicaciones industriales.
-**Prerrequisitos:**
-- MSC-001 (recomendado)
-**Objetivos:**
-- Dominar estructura de metales
-- Aplicar diagramas de fase y tratamientos térmicos
-- Conocer aleaciones y corrosión
-- Diseñar proyectos con metales
-**Competencias:**
-- Analizar estructura cristalina de metales
-- Aplicar tratamientos térmicos
-- Seleccionar aleaciones para aplicaciones
-**Audiencia:** Estudiantes de ciencia de materiales, ingeniería de materiales y nanotecnología
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Estructura de Metales (4 lecciones)
-- Diagramas de Fase y Tratamientos Térmicos (4 lecciones)
-- Aleaciones y Corrosión (4 lecciones)
-- Proyecto con Metales (2 lecciones)
-  - Módulo 1, Lección 1: Estructura cristalina de metales (L001.html)
-  - Módulo 1, Lección 2: Sistemas de deslizamiento y deformación (L002.html)
-  - Módulo 1, Lección 3: Endurecimiento por deformación (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Diagramas de equilibrio binarios (L005.html)
-  - Módulo 2, Lección 2: Diagrama hierro-carbono (L006.html)
-  - Módulo 2, Lección 3: Tratamientos térmicos (recocido, temple, revenido) (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Acero, aluminio, cobre y titanio (L009.html)
-  - Módulo 3, Lección 2: Tipos de corrosión y protección (L010.html)
-  - Módulo 3, Lección 3: Aplicaciones industriales de metales (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Selección de aleación para aplicación (L013.html)
-  - Módulo 4, Lección 2: Proyecto: Componente metálico diseñado (L014.html)
-**Proyecto final:** Componente metálico diseñado con selección de aleación, tratamiento térmico y análisis de propiedades.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Metales y Aleaciones**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | MSC-002 |
+| **slug** | metales-y-aleaciones |
+| **title** | Metales y Aleaciones |
+| **faculty_id** | MSC |
+| **department_id** | MSC-msc |
+| **description** | Estudio de metales y aleaciones: estructura, tratamientos térmicos, diagramas de fase, corrosión y aplicaciones industriales. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de metales y aleaciones.
+- Aplicar los conceptos de metales y aleaciones en casos prácticos.
+- Evaluar los resultados de aprendizaje de metales y aleaciones.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de metales y aleaciones.
+- Describir procesos relacionados con metales y aleaciones.
+- Aplicar metales y aleaciones en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

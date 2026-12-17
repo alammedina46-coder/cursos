@@ -1,88 +1,70 @@
-# Antropología Cultural
+# COURSE_ANT-002
 
-**ID:** ANT-002
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Antropología Cultural
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-002/index.html
-**Ficha académica:** docs/COURSE_ANT-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Antropología Cultural**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estudio de las culturas humanas: sistemas de parentesco, organización social, religión, rituales, arte, simbolismo y prácticas culturales en diferentes sociedades.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-002 |
+| **slug** | antropologia-cultural |
+| **title** | Antropología Cultural |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Estudio de las culturas humanas: sistemas de parentesco, organización social, religión, rituales, arte, simbolismo y prácticas culturales en diferentes sociedades. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de antropología cultural.
+- Aplicar los conceptos de antropología cultural en casos prácticos.
+- Evaluar los resultados de aprendizaje de antropología cultural.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de antropología cultural en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en antropología cultural.
+- Identificar elementos clave de antropología cultural.
+- Describir procesos relacionados con antropología cultural.
+- Aplicar antropología cultural en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Parentesco y Familia
-- Sistemas de parentesco (`L001.html`)
-- Matrimonio y alianzas (`L002.html`)
-- Organización doméstica (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Organización Social
-- Bandas, tribus y jefaturas (`L005.html`)
-- Estratificación social (`L006.html`)
-- Poder y autoridad (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Religión y Simbolismo
-- Rituales y ceremonias (`L009.html`)
-- Mitología y cosmovisión (`L010.html`)
-- Simbolismo cultural (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Arte y Expresión
-- Expresiones artísticas culturales (`L013.html`)
-- Música, danza y oralidad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Técnicas de Negociación
+# COURSE_VEN-003
 
-**ID:** VEN-003
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Técnicas de Negociación
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-003/index.html
-**Ficha académica:** docs/COURSE_VEN-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Técnicas de Negociación**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estrategias de negociación, crear acuerdos win-win, manejar concesiones, técnicas de influencia y cerrar acuerdos beneficiosos para ambas partes. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-003 |
+| **slug** | tecnicas-de-negociacion |
+| **title** | Técnicas de Negociación |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Técnicas de negociación para ventas, cómo negociar precios, términos y cerrar acuerdos. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de técnicas de negociación.
+- Aplicar los conceptos de técnicas de negociación en casos prácticos.
+- Evaluar los resultados de aprendizaje de técnicas de negociación.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de técnicas de negociación en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en técnicas de negociación.
+- Identificar elementos clave de técnicas de negociación.
+- Describir procesos relacionados con técnicas de negociación.
+- Aplicar técnicas de negociación en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de negociación
-- Qué es negociar y cuándo negociar (`L001.html`)
-- Tipos de negociación (distributiva, integrativa) (`L002.html`)
-- Preparación antes de negociar (`L003.html`)
-- BATNA: tu mejor alternativa (`L004.html`)
-- Zona de posible acuerdo (ZOPA) (`L005.html`)
-
-### Módulo 2: Estrategias de negociación
-- Negociación win-win (`L006.html`)
-- Crear valor en la negociación (`L007.html`)
-- Técnicas de influencia y persuasión (`L008.html`)
-- Manejo de emociones en la negociación (`L009.html`)
-- Lenguaje corporal en negociación (`L010.html`)
-
-### Módulo 3: Cerrar acuerdos
-- Hacer concesiones estratégicas (`L011.html`)
-- Manejar el precio en la negociación (`L012.html`)
-- Cerrar el acuerdo por escrito (`L013.html`)
-- Seguimiento post-negociación (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

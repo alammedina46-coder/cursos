@@ -1,86 +1,70 @@
-# Mantenimiento de Vehículos Híbridos y Eléctricos
+# COURSE_MEC-007
 
-**ID:** MEC-007
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Mantenimiento de Vehículos Híbridos y Eléctricos
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-007/index.html
-**Ficha académica:** docs/COURSE_MEC-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Mantenimiento de Vehículos Híbridos y Eléctricos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Vehículos híbridos y eléctricos: sistemas de alta tensión, baterías de litio, motores eléctricos, sistemas de frenado regenerativo, carga y seguridad en vehículos electrificados. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-007 |
+| **slug** | mantenimiento-de-vehiculos-hibridos-y-electricos |
+| **title** | Mantenimiento de Vehículos Híbridos y Eléctricos |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Mantenimiento de vehículos híbridos y eléctricos, sistemas de alta tensión, baterías de litio, y tecnología de propulsión alternativa. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de mantenimiento de vehículos híbridos y eléctricos.
+- Aplicar los conceptos de mantenimiento de vehículos híbridos y eléctricos en casos prácticos.
+- Evaluar los resultados de aprendizaje de mantenimiento de vehículos híbridos y eléctricos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de mantenimiento de vehículos híbridos y eléctricos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en mantenimiento de vehículos híbridos y eléctricos.
+- Identificar elementos clave de mantenimiento de vehículos híbridos y eléctricos.
+- Describir procesos relacionados con mantenimiento de vehículos híbridos y eléctricos.
+- Aplicar mantenimiento de vehículos híbridos y eléctricos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Vehículos híbridos y eléctricos
-- Tipos de vehículos electrificados (HEV, PHEV, BEV) (`L001.html`)
-- Sistemas de alta tensión y seguridad (`L002.html`)
-- Baterías de ion de litio y gestión (`L003.html`)
-- Motores eléctricos y controladores (`L004.html`)
-- Sistemas de carga y estaciones de carga (`L005.html`)
-
-### Módulo 2: Mantenimiento y seguridad
-- Mantenimiento de vehículos híbridos (`L006.html`)
-- Mantenimiento de vehículos eléctricos (`L007.html`)
-- Frenado regenerativo (`L008.html`)
-- Procedimientos de seguridad en alta tensión (`L009.html`)
-- Diagnóstico de sistemas electrificados (`L010.html`)
-
-### Módulo 3: Futuro de la movilidad
-- Tendencias en movilidad eléctrica (`L011.html`)
-- Infraestructura de carga (`L012.html`)
-- Reciclaje de baterías y sostenibilidad (`L013.html`)
-- Proyecto final: servicio de vehículo híbrido/eléctrico (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

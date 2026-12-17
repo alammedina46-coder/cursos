@@ -1,88 +1,70 @@
-# Introducción a la Bioinformática
+# COURSE_BIF-001
 
-**ID:** BIF-001
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Bioinformática
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-001/index.html
-**Ficha académica:** docs/COURSE_BIF-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Bioinformática**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de bioinformática: bases de datos biológicas, secuencias de ADN/ARN/proteínas, alineamiento de secuencias básico y herramientas computacionales para biología molecular. Curso de nivel L0 para personas sin conocimientos previos de bioinformática.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-001 |
+| **slug** | introduccion-a-la-bioinformatica |
+| **title** | Introducción a la Bioinformática |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Fundamentos de bioinformática: bases de datos biológicas, secuencias de ADN/ARN/proteínas, alineamiento de secuencias básico y herramientas computacionales para biología molecular. Curso de nivel L0 para personas sin conocimientos previos de bioinformática. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a la bioinformática.
+- Aplicar los conceptos de introducción a la bioinformática en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la bioinformática.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a la bioinformática en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a la bioinformática.
+- Identificar elementos clave de introducción a la bioinformática.
+- Describir procesos relacionados con introducción a la bioinformática.
+- Aplicar introducción a la bioinformática en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de Bioinformática
-- ¿Qué es la Bioinformática? (`L001.html`)
-- Historia y evolución del campo (`L002.html`)
-- Moléculas biológicas: ADN, ARN, proteínas (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Bases de Datos Biológicas
-- GenBank y bases de datos de secuencias (`L005.html`)
-- UniProt y bases de datos de proteínas (`L006.html`)
-- PDB y estructuras tridimensionales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Formato de Archivos Biológicos
-- FASTA y FASTQ (`L009.html`)
-- GenBank y archivos de anotación (`L010.html`)
-- PDB y archivos de estructura (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Alineamiento de Secuencias Básico
-- Alineamiento par a par (`L013.html`)
-- Puntuación y matrices de sustitución (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,88 +1,70 @@
-# Genómica Comparativa
+# COURSE_BIF-004
 
-**ID:** BIF-004
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Genómica Comparativa
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-004/index.html
-**Ficha académica:** docs/COURSE_BIF-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Genómica Comparativa**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Comparación de genomas entre especies, análisis de ortólogos y parálogos, árboles filogenéticos, genómica funcional y genómica evolutiva.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-004 |
+| **slug** | genomica-comparativa |
+| **title** | Genómica Comparativa |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Comparación de genomas entre especies, análisis de ortólogos y parálogos, árboles filogenéticos, genómica funcional y genómica evolutiva. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de genómica comparativa.
+- Aplicar los conceptos de genómica comparativa en casos prácticos.
+- Evaluar los resultados de aprendizaje de genómica comparativa.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de genómica comparativa en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en genómica comparativa.
+- Identificar elementos clave de genómica comparativa.
+- Describir procesos relacionados con genómica comparativa.
+- Aplicar genómica comparativa en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Comparación de Genomas
-- Alineamiento de genomas completos (`L001.html`)
-- Ortólogos y parálogos (`L002.html`)
-- Genes conservados y únicos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Filogenética
-- Árboles filogenéticos (`L005.html`)
-- Métodos de distancia y parsímonia (`L006.html`)
-- Probabilidad máxima y bayesiano (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Genómica Funcional
-- Análisis de expresión génica (`L009.html`)
-- Regulación génica (`L010.html`)
-- Redes génicas (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Genómica Evolutiva
-- Evolución molecular (`L013.html`)
-- Selección natural y deriva genética (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Gestión de Taller Automotriz
+# COURSE_MEC-009
 
-**ID:** MEC-009
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Taller Automotriz
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-009/index.html
-**Ficha académica:** docs/COURSE_MEC-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Taller Automotriz**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Administración de taller mecánico: operaciones, gestión de citas, presupuestos, relaciones con proveedores de repuestos, atención al cliente, marketing para talleres y experiencia del cliente. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-009 |
+| **slug** | gestion-de-taller-automotriz |
+| **title** | Gestión de Taller Automotriz |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Gestión de taller automotriz, operación de negocio mecánico, gestión de repuestos, atención al cliente y administración de taller. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de taller automotriz.
+- Aplicar los conceptos de gestión de taller automotriz en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de taller automotriz.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de taller automotriz en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión de taller automotriz.
+- Identificar elementos clave de gestión de taller automotriz.
+- Describir procesos relacionados con gestión de taller automotriz.
+- Aplicar gestión de taller automotriz en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de taller
-- Organización del taller mecánico (`L001.html`)
-- Gestión de citas y agenda de servicios (`L002.html`)
-- Presupuestos y cotizaciones de reparación (`L003.html`)
-- Órdenes de trabajo y seguimiento (`L004.html`)
-- Operaciones diarias del taller (`L005.html`)
-
-### Módulo 2: Proveedores y repuestos
-- Gestión de inventarios de repuestos (`L006.html`)
-- Relación con proveedores de autopartes (`L007.html`)
-- Control de calidad de repuestos (`L008.html`)
-- Logística de entrega de piezas (`L009.html`)
-- Gestión de garantías y devoluciones (`L010.html`)
-
-### Módulo 3: Marketing y experiencia del cliente
-- Marketing para talleres automotrices (`L011.html`)
-- Atención al cliente y servicio post-venta (`L012.html`)
-- Programas de fidelidad y mantenimiento (`L013.html`)
-- Proyecto final: plan de negocio de taller automotriz (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

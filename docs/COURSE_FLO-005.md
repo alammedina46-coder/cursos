@@ -1,86 +1,70 @@
-# Floristería para Negocios
+# COURSE_FLO-005
 
-**ID:** FLO-005
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Floristería para Negocios
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-005/index.html
-**Ficha académica:** docs/COURSE_FLO-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Floristería para Negocios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión de floristería: operaciones de tienda, arreglos por encargo, suscripciones florales, entrega a domicilio, relaciones con proveedores y servicio al cliente en floristería. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-005 |
+| **slug** | floristeria-para-negocios |
+| **title** | Floristería para Negocios |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Floristería para negocios, operación de florería, gestión de proveedores de flores, atención al cliente y ventas florales. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de floristería para negocios.
+- Aplicar los conceptos de floristería para negocios en casos prácticos.
+- Evaluar los resultados de aprendizaje de floristería para negocios.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de floristería para negocios en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en floristería para negocios.
+- Identificar elementos clave de floristería para negocios.
+- Describir procesos relacionados con floristería para negocios.
+- Aplicar floristería para negocios en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de floristería
-- Gestión de tienda de flores (`L001.html`)
-- Arreglos por encargo y pedidos personalizados (`L002.html`)
-- Suscripciones florales y entregas recurrentes (`L003.html`)
-- Entrega a domicilio y logística (`L004.html`)
-- Gestión de inventarios de flores y materiales (`L005.html`)
-
-### Módulo 2: Proveedores y compras
-- Relación con proveedores de flores (`L006.html`)
-- Compra en mercados de flores (`L007.html`)
-- Control de calidad de flores recibidas (`L008.html`)
-- Negociación de precios y plazos (`L009.html`)
-- Abastecimiento sostenible y local (`L010.html`)
-
-### Módulo 3: Servicio al cliente y ventas
-- Asesoría floral al cliente (`L011.html`)
-- Venta de arreglos y plantas (`L012.html`)
-- Programas de fidelidad para clientes (`L013.html`)
-- Proyecto final: plan de negocio de floristería (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

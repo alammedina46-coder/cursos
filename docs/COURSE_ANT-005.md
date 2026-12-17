@@ -1,88 +1,70 @@
-# Antropología Aplicada y Desarrollo
+# COURSE_ANT-005
 
-**ID:** ANT-005
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Antropología Aplicada y Desarrollo
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-005/index.html
-**Ficha académica:** docs/COURSE_ANT-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Antropología Aplicada y Desarrollo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Aplicación de la antropología en problemas contemporáneos: desarrollo sostenible, salud, educación, migración, conflictos y políticas públicas.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-005 |
+| **slug** | antropologia-aplicada-y-desarrollo |
+| **title** | Antropología Aplicada y Desarrollo |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Aplicación de la antropología en problemas contemporáneos: desarrollo sostenible, salud, educación, migración, conflictos y políticas públicas. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de antropología aplicada y desarrollo.
+- Aplicar los conceptos de antropología aplicada y desarrollo en casos prácticos.
+- Evaluar los resultados de aprendizaje de antropología aplicada y desarrollo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de antropología aplicada y desarrollo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en antropología aplicada y desarrollo.
+- Identificar elementos clave de antropología aplicada y desarrollo.
+- Describir procesos relacionados con antropología aplicada y desarrollo.
+- Aplicar antropología aplicada y desarrollo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Antropología del Desarrollo
-- Desarrollo y cultura (`L001.html`)
-- Proyectos de desarrollo sostenible (`L002.html`)
-- Impacto cultural del desarrollo (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Salud y Medicina
-- Antropología de la salud (`L005.html`)
-- Sistemas médicos tradicionales (`L006.html`)
-- Salud pública y cultura (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Migración y Conflicto
-- Migraciones humanas (`L009.html`)
-- Conflictos sociales y culturales (`L010.html`)
-- Resolución de conflictos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Políticas Públicas
-- Antropología y política (`L013.html`)
-- Diseño de políticas culturales (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,64 +1,100 @@
 # COURSE_MSC-010
 
-**ID:** MSC-010
-**Facultad:** MSC
-**Departamento:** MSC-TESIS
-**Descripción del departamento:** Tesis de Ciencia de Materiales
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 12-16 semanas
-**URL:** cursos-l1-l4/msc-010/index.html
-**Ficha académica:** docs/COURSE_MSC-010.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Trabajo de investigación de nivel superior en ciencia de materiales y nanotecnología: diseño, síntesis, caracterización, análisis y defensa ante jurado.
-**Prerrequisitos:**
-- MSC-009 (obligatorio)
-**Objetivos:**
-- Realizar investigación en ciencia de materiales de nivel superior
-- Producir tesis de ciencia de materiales
-- Redactar memoria de tesis
-- Defender el trabajo ante un jurado
-**Competencias:**
-- Formular problema de investigación en ciencia de materiales
-- Producir obra de nivel tesis
-- Defender trabajo de investigación
-**Audiencia:** Estudiantes de ciencia de materiales, ingeniería de materiales y nanotecnología
-**Duración:** 12-16 semanas
-**Módulos y lecciones:**
-- Propuesta de Investigación (3 lecciones)
-- Marco Teórico y Metodología (4 lecciones)
-- Resultados y Documentación (4 lecciones)
-- Defensa de Tesis (2 lecciones)
-  - Módulo 1, Lección 1: Problema de investigación en materiales (L001.html)
-  - Módulo 1, Lección 2: Objetivos y preguntas de investigación (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Revisión bibliográfica técnica (L004.html)
-  - Módulo 2, Lección 2: Síntesis y procesamiento de materiales (L005.html)
-  - Módulo 2, Lección 3: Caracterización y análisis de datos (L006.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L007.html)
-  - Módulo 3, Lección 1: Análisis de resultados de materiales (L008.html)
-  - Módulo 3, Lección 2: Memoria escrita de tesis (L009.html)
-  - Módulo 3, Lección 3: Conclusiones y recomendaciones (L010.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L011.html)
-  - Módulo 4, Lección 1: Preparación de la defensa (L012.html)
-  - Módulo 4, Lección 2: Defensa de tesis de ciencia de materiales (L013.html)
-**Proyecto final:** Tesis de ciencia de materiales y nanotecnología con investigación, análisis, memoria y defensa pública.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Tesis de Ciencia de Materiales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | MSC-010 |
+| **slug** | tesis-de-ciencia-de-materiales |
+| **title** | Tesis de Ciencia de Materiales |
+| **faculty_id** | MSC |
+| **department_id** | MSC-msc |
+| **description** | Trabajo de investigación de nivel superior en ciencia de materiales y nanotecnología: diseño, síntesis, caracterización, análisis y defensa ante jurado. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de tesis de ciencia de materiales.
+- Aplicar los conceptos de tesis de ciencia de materiales en casos prácticos.
+- Evaluar los resultados de aprendizaje de tesis de ciencia de materiales.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de tesis de ciencia de materiales.
+- Describir procesos relacionados con tesis de ciencia de materiales.
+- Aplicar tesis de ciencia de materiales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 13   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

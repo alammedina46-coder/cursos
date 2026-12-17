@@ -1,86 +1,70 @@
-# Energía Geotérmica
+# COURSE_ENE-009
 
-**ID:** ENE-009
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Energía Geotérmica
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-009/index.html
-**Ficha académica:** docs/COURSE_ENE-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Eficiencia Energética**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Recurso geotérmico, centrales geotérmicas, bombas de calor, calefacción urbana, perforación, impacto ambiental y economía geotérmica. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de energía geotérmica.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de energía geotérmica en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-009 |
+| **slug** | eficiencia-energetica |
+| **title** | Eficiencia Energética |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Eficiencia energética, auditorías energéticas, ahorro energético, edificios verdes, sistemas de gestión de energía y normativa. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en energía geotérmica.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Recurso geotérmico
-- Calor de la Tierra (`L001.html`)
-- Tipos de yacimientos geotérmicos (`L002.html`)
-- Exploración geotérmica (`L003.html`)
-- Perforación de pozos (`L004.html`)
-- Caracterización del recurso (`L005.html`)
-
-### Módulo 2: Centrales geotérmicas
-- Centrales de vapor seco (`L006.html`)
-- Centrales de vapor flash (`L007.html`)
-- Centrales de ciclo binario (`L008.html`)
-- Turbinas geotérmicas (`L009.html`)
-- Inyección de fluidos (`L010.html`)
-
-### Módulo 3: Bombeo de calor y aplicaciones
-- Bombas de calor geotérmicas (`L011.html`)
-- Calefacción urbana geotérmica (`L012.html`)
-- Impacto ambiental (`L013.html`)
-- Economía de proyectos geotérmicos (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-009.
+- Comprender los fundamentos de eficiencia energética.
+- Aplicar los conceptos de eficiencia energética en casos prácticos.
+- Evaluar los resultados de aprendizaje de eficiencia energética.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de eficiencia energética.
+- Describir procesos relacionados con eficiencia energética.
+- Aplicar eficiencia energética en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

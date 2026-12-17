@@ -1,86 +1,70 @@
-# Fisiología del Ejercicio y Rendimiento
+# COURSE_DEP-010
 
-**ID:** DEP-010
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Fisiología del Ejercicio y Rendimiento
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-010/index.html
-**Ficha académica:** docs/COURSE_DEP-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fisiología del Ejercicio y Rendimiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fisiología aplicada al ejercicio: sistemas energéticos, adaptación al entrenamiento, respuesta cardiovascular y respiratoria, fatiga y recuperación, y optimización del rendimiento deportivo. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-010 |
+| **slug** | fisiologia-del-ejercicio-y-rendimiento |
+| **title** | Fisiología del Ejercicio y Rendimiento |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Fisiología del ejercicio, respuesta del cuerpo al entrenamiento, adaptación fisiológica, biomecánica del movimiento y rendimiento deportivo. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fisiología del ejercicio y rendimiento.
+- Aplicar los conceptos de fisiología del ejercicio y rendimiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de fisiología del ejercicio y rendimiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fisiología del ejercicio y rendimiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en fisiología del ejercicio y rendimiento.
+- Identificar elementos clave de fisiología del ejercicio y rendimiento.
+- Describir procesos relacionados con fisiología del ejercicio y rendimiento.
+- Aplicar fisiología del ejercicio y rendimiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sistemas energéticos y fisiología
-- Sistemas energéticos (fosfágeno, glucolítico, oxidativo) (`L001.html`)
-- Respuesta cardiovascular al ejercicio (`L002.html`)
-- Respuesta respiratoria al ejercicio (`L003.html`)
-- Adaptaciones al entrenamiento de fuerza (`L004.html`)
-- Adaptaciones al entrenamiento aeróbico (`L005.html`)
-
-### Módulo 2: Fatiga y recuperación
-- Fisiología de la fatiga muscular (`L006.html`)
-- Procesos de recuperación post-ejercicio (`L007.html`)
-- Sobreentrenamiento y síndrome de fatiga (`L008.html`)
-- Estrategias de recuperación acelerada (`L009.html`)
-- Monitoreo de carga y fatiga (`L010.html`)
-
-### Módulo 3: Optimización del rendimiento
-- Pruebas de campo y laboratorio (`L011.html`)
-- Análisis de movimiento y biomecánica (`L012.html`)
-- Suplementación basada en evidencia (`L013.html`)
-- Tendencias y futuro de la fisiología del ejercicio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

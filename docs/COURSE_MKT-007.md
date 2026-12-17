@@ -1,86 +1,70 @@
-# SEO y SEM
+# COURSE_MKT-007
 
-**ID:** MKT-007
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** SEO y SEM
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-007/index.html
-**Ficha académica:** docs/COURSE_MKT-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: SEO y SEM**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo posicionar tu sitio web en Google (SEO orgánico) y crear campañas de búsqueda pagada (SEM) para atraer clientes de forma constante. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-007 |
+| **slug** | seo-y-sem |
+| **title** | SEO y SEM |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | SEO para posicionamiento orgánico y SEM para publicidad de búsqueda, cómo aparecer en Google. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de seo y sem.
+- Aplicar los conceptos de seo y sem en casos prácticos.
+- Evaluar los resultados de aprendizaje de seo y sem.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de seo y sem en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en seo y sem.
+- Identificar elementos clave de seo y sem.
+- Describir procesos relacionados con seo y sem.
+- Aplicar seo y sem en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: SEO orgánico
-- Qué es el SEO y por qué importa (`L001.html`)
-- Investigación de palabras clave (`L002.html`)
-- SEO on-page (títulos, descripciones, contenido) (`L003.html`)
-- SEO técnico básico (`L004.html`)
-- SEO local para negocios físicos (`L005.html`)
-
-### Módulo 2: SEM (búsqueda pagada)
-- Qué es el SEM (`L006.html`)
-- Campañas de búsqueda en Google (`L007.html`)
-- Grupos de anuncios y palabras clave (`L008.html`)
-- Puntuación de calidad (Quality Score) (`L009.html`)
-- Optimizar campañas de búsqueda (`L010.html`)
-
-### Módulo 3: Integrar SEO y SEM
-- Cuándo usar SEO vs SEM (`L011.html`)
-- Estrategia híbrida de búsqueda (`L012.html`)
-- Medir resultados de búsqueda (`L013.html`)
-- Roadmap de posicionamiento en buscadores (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

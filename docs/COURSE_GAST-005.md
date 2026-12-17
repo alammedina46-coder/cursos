@@ -1,86 +1,70 @@
-# Costos y Control de Inventarios
+# COURSE_GAST-005
 
-**ID:** GAST-005
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Costos y Control de Inventarios
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-005/index.html
-**Ficha académica:** docs/COURSE_GAST-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Costos y Control de Inventarios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Costo de alimentos y bebidas, margen de ganancia, control de inventarios, desperdicios, proveedores, costeo de recetas y rentabilidad en operaciones de alimentos y bebidas. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-005 |
+| **slug** | costos-y-control-de-inventarios |
+| **title** | Costos y Control de Inventarios |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Cálculo de costos de alimentos, control de inventarios, prevención de mermas, precios de menú y rentabilidad de operaciones gastronómicas. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de costos y control de inventarios.
+- Aplicar los conceptos de costos y control de inventarios en casos prácticos.
+- Evaluar los resultados de aprendizaje de costos y control de inventarios.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de costos y control de inventarios en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en costos y control de inventarios.
+- Identificar elementos clave de costos y control de inventarios.
+- Describir procesos relacionados con costos y control de inventarios.
+- Aplicar costos y control de inventarios en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Costeo de recetas
-- Costo de ingredientes y porciones (`L001.html`)
-- Costeo de platos del menú (`L002.html`)
-- Precio de venta y margen de ganancia (`L003.html`)
-- Food cost y beverage cost (`L004.html`)
-- Análisis de rentabilidad por plato (`L005.html`)
-
-### Módulo 2: Control de inventarios y desperdicios
-- Sistema de inventarios FIFO (`L006.html`)
-- Conteos físicos y book inventory (`L007.html`)
-- Control de desperdicios y mermas (`L008.html`)
-- Gestión de proveedores y compras (`L009.html`)
-- Recepción y almacenamiento de insumos (`L010.html`)
-
-### Módulo 3: Rentabilidad y análisis financiero
-- Estado de resultados de F&B (`L011.html`)
-- Análisis de punto de equilibrio (`L012.html`)
-- Ingeniería de menú (menu engineering) (`L013.html`)
-- Estrategias de reducción de costos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

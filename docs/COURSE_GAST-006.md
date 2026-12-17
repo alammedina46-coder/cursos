@@ -1,86 +1,70 @@
-# Menú y Diseño de Carta
+# COURSE_GAST-006
 
-**ID:** GAST-006
-**Facultad:** GAST
-**Departamento:** N/A
-**Descripción del Departamento:** Menú y Diseño de Carta
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gast-006/index.html
-**Ficha académica:** docs/COURSE_GAST-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Menú y Diseño de Carta**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de menús: estructura, precios, psicología del menú, redacción de descripciones, alérgenos, nutrición básica, menús estacionales y adaptación a diferentes tipos de restaurante. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | GAST-006 |
+| **slug** | menu-y-diseno-de-carta |
+| **title** | Menú y Diseño de Carta |
+| **faculty_id** | GAST |
+| **department_id** | GAST-gast |
+| **description** | Diseño de menús, creación de cartas, equilibrio de oferta gastronómica, precios estratégicos y presentación de platos. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de menú y diseño de carta.
+- Aplicar los conceptos de menú y diseño de carta en casos prácticos.
+- Evaluar los resultados de aprendizaje de menú y diseño de carta.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de menú y diseño de carta en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en menú y diseño de carta.
+- Identificar elementos clave de menú y diseño de carta.
+- Describir procesos relacionados con menú y diseño de carta.
+- Aplicar menú y diseño de carta en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño y estructura del menú
-- Tipos de menús (a la carta, degustación, ejecutivo) (`L001.html`)
-- Estructura y orden del menú (`L002.html`)
-- Psicología del menú y disposición de platos (`L003.html`)
-- Redacción de descripciones de platos (`L004.html`)
-- Diseño visual y maquetación del menú (`L005.html`)
-
-### Módulo 2: Precios y alérgenos
-- Estrategia de precios en el menú (`L006.html`)
-- Identificación de alérgenos (`L007.html`)
-- Información nutricional básica (`L008.html`)
-- Menús especiales (vegetariano, vegano, sin gluten) (`L009.html`)
-- Cumplimiento normativo de etiquetado (`L010.html`)
-
-### Módulo 3: Menús estacionales y adaptación
-- Menús por temporada (`L011.html`)
-- Adaptación a diferentes conceptos de restaurante (`L012.html`)
-- Menús para eventos y banquetes (`L013.html`)
-- Evaluación y actualización del menú (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GAST-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

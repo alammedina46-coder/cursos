@@ -1,86 +1,70 @@
-# Fundamentos de Liderazgo
+# COURSE_LDR-001
 
-**ID:** LDR-001
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Liderazgo
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-001/index.html
-**Ficha académica:** docs/COURSE_LDR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Liderazgo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción al liderazgo: qué es un líder, estilos de liderazgo, diferencias entre líder y jefe, autoconocimiento y primeros pasos para liderar equipos. Curso de nivel L0 para personas sin experiencia en liderazgo.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-001 |
+| **slug** | fundamentos-de-liderazgo |
+| **title** | Fundamentos de Liderazgo |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Curso introductorio de liderazgo para emprendedores y profesionales. Cubre estilos de liderazgo, comunicación de visión, gestión de equipos y motivación. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundamentos de liderazgo.
+- Aplicar los conceptos de fundamentos de liderazgo en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de liderazgo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundamentos de liderazgo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en fundamentos de liderazgo.
+- Identificar elementos clave de fundamentos de liderazgo.
+- Describir procesos relacionados con fundamentos de liderazgo.
+- Aplicar fundamentos de liderazgo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Qué es el liderazgo
-- Definición de liderazgo (`L001.html`)
-- Líder vs jefe o jefe de área (`L002.html`)
-- Importancia del liderazgo en equipos (`L003.html`)
-- Mitos sobre el liderazgo (`L004.html`)
-- El ecosistema del liderazgo (`L005.html`)
-
-### Módulo 2: Estilos de liderazgo
-- Liderazgo autocrático (`L006.html`)
-- Liderazgo democrático (`L007.html`)
-- Liderazgo laissez-faire (`L008.html`)
-- Liderazgo transformacional (`L009.html`)
-- Cuándo usar cada estilo (`L010.html`)
-
-### Módulo 3: Autoconocimiento del líder
-- Conocer tus fortalezas y debilidades (`L011.html`)
-- Inteligencia emocional del líder (`L012.html`)
-- Valores y principios de liderazgo (`L013.html`)
-- Tu primer rol de liderazgo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

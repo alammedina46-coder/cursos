@@ -1,86 +1,70 @@
-# Analítica Web
+# COURSE_MKT-008
 
-**ID:** MKT-008
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Analítica Web
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-008/index.html
-**Ficha académica:** docs/COURSE_MKT-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Analítica Web**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo medir el desempeño de tu presencia digital, usar Google Analytics, interpretar datos y tomar decisiones basadas en datos para mejorar tus resultados. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-008 |
+| **slug** | analitica-web |
+| **title** | Analítica Web |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Google Analytics, métricas de marketing digital y cómo tomar decisiones basadas en datos. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de analítica web.
+- Aplicar los conceptos de analítica web en casos prácticos.
+- Evaluar los resultados de aprendizaje de analítica web.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de analítica web en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en analítica web.
+- Identificar elementos clave de analítica web.
+- Describir procesos relacionados con analítica web.
+- Aplicar analítica web en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de analítica
-- Qué es la analítica web (`L001.html`)
-- Configurar Google Analytics (`L002.html`)
-- Métricas clave (usuarios, sesiones, tasa de rebote) (`L003.html`)
-- Definir KPIs para tu negocio (`L004.html`)
-- Crear un dashboard de métricas (`L005.html`)
-
-### Módulo 2: Analizar el comportamiento
-- Origen del tráfico de tu sitio (`L006.html`)
-- Comportamiento de los usuarios en tu web (`L007.html`)
-- Embudo de conversión en tu sitio (`L008.html`)
-- Páginas de salida y puntos de fricción (`L009.html`)
-- Segmentar a tu audiencia (`L010.html`)
-
-### Módulo 3: Decisiones basadas en datos
-- Identificar oportunidades de mejora (`L011.html`)
-- Probar cambios en tu sitio web (`L012.html`)
-- Reportar resultados a clientes o socios (`L013.html`)
-- Cultura de datos en tu negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

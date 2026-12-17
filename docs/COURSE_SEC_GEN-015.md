@@ -1,146 +1,100 @@
-# DevSecOps
+# COURSE_SEC_GEN-015
 
-**ID del curso:** SEC-GEN-015
-**Facultad:** SEC — Ciberseguridad
-**Departamento:** SEC-GEN — DevSecOps
-**Nivel académico:** L3
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/sec-gen-015/index.html
-**Ficha académica:** docs/COURSE_SEC_GEN-015.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: DevSecOps**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-DevSecOps, seguridad en CI/CD, escaneo de dependencias, análisis estático de código (SAST), análisis dinámico (DAST), seguridad de contenedores en pipelines, políticas de seguridad como código.
+| Campo | Valor |
+|-------|-------|
+| **id** | SEC-GEN-015 |
+| **slug** | devsecops |
+| **title** | DevSecOps |
+| **faculty_id** | SEC |
+| **department_id** | SEC-GEN |
+| **description** | DevSecOps, seguridad en CI/CD, escaneo de dependencias, análisis estático de código (SAST), análisis dinámico (DAST), seguridad de contenedores en pipelines, políticas de seguridad como código. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - SWE-DEV-004 (obligatorio)
-    - SEC-GEN-009 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Integrar seguridad en pipelines de CI/CD
-    - Hacer escaneo de dependencias
-    - Aplicar SAST/DAST
-    - Asegurar contenedores en pipelines
+- Comprender los fundamentos de devsecops.
+- Aplicar los conceptos de devsecops en casos prácticos.
+- Evaluar los resultados de aprendizaje de devsecops.
 
 ---
 
 ## 4. Competencias
 
-    - Implementar seguridad continua en desarrollo
-    - Escanear vulnerabilidades en código y dependencias
-    - Asegurar entrega de software
+- Identificar elementos clave de devsecops.
+- Describir procesos relacionados con devsecops.
+- Aplicar devsecops en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en devsecops
-- Personas interesadas en devsecops
-- Estudiantes de nivel L3 de la Facultad de Ciberseguridad
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 15   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: DevSecOps fundamentales**
-        - **Lección 01-01** [Cultura DevSecOps] (L001.html) — ID: SEC-GEN-015-M01-L01
-        - **Lección 01-02** [Evaluación módulo 1] (L002.html) — ID: SEC-GEN-015-M01-L02
-    - **Módulo 2: Seguridad en CI/CD**
-        - **Lección 02-01** [Pipelines seguros] (L003.html) — ID: SEC-GEN-015-M02-L01
-        - **Lección 02-02** [Evaluación módulo 2] (L004.html) — ID: SEC-GEN-015-M02-L02
-    - **Módulo 3: Escaneo de dependencias**
-        - **Lección 03-01** [Vulnerabilidades en dependencias] (L005.html) — ID: SEC-GEN-015-M03-L01
-        - **Lección 03-02** [Herramientas de escaneo] (L006.html) — ID: SEC-GEN-015-M03-L02
-        - **Lección 03-03** [Evaluación módulo 3] (L007.html) — ID: SEC-GEN-015-M03-L03
-    - **Módulo 4: SAST y DAST**
-        - **Lección 04-01** [Análisis estático] (L008.html) — ID: SEC-GEN-015-M04-L01
-        - **Lección 04-02** [Análisis dinámico] (L009.html) — ID: SEC-GEN-015-M04-L02
-        - **Lección 04-03** [Evaluación módulo 4] (L010.html) — ID: SEC-GEN-015-M04-L03
-    - **Módulo 5: Seguridad de contenedores en pipelines**
-        - **Lección 05-01** [Imágenes seguras] (L011.html) — ID: SEC-GEN-015-M05-L01
-        - **Lección 05-02** [Escaneo de contenedores] (L012.html) — ID: SEC-GEN-015-M05-L02
-        - **Lección 05-03** [Evaluación módulo 5] (L013.html) — ID: SEC-GEN-015-M05-L03
-    - **Módulo 6: Seguridad como código**
-        - **Lección 06-01** [Políticas como código] (L014.html) — ID: SEC-GEN-015-M06-L01
-        - **Lección 06-02** [Proyecto: Pipeline DevSecOps completo] (L015.html) — ID: SEC-GEN-015-M06-L02
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Pipeline DevSecOps completo — integración de seguridad en CI/CD con escaneo y análisis.
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Hirsch (2021) DevSecOps: A Comprehensive Guide
-    - Stewart (2020) Practical DevSecOps
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

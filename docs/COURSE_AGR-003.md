@@ -1,67 +1,100 @@
 # COURSE_AGR-003
 
-**ID:** AGR-003
-**Facultad:** AGR
-**Departamento:** AGR-SUELO
-**Descripción del departamento:** Ciencia del Suelo
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/agr-003/index.html
-**Ficha académica:** docs/COURSE_AGR-003.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Estudio del suelo como recurso natural: formación, propiedades físicas, químicas y biológicas, clasificación, fertilidad y conservación del suelo agrícola.
-**Prerrequisitos:**
-- AGR-001 (obligatorio)
-**Objetivos:**
-- Entender formación y propiedades del suelo
-- Clasificar suelos agrícolas
-- Evaluar fertilidad del suelo
-- Aplicar conservación del suelo
-**Competencias:**
-- Analizar propiedades del suelo
-- Clasificar suelos
-- Diseñar planes de conservación del suelo
-**Audiencia:** Estudiantes de agricultura, agronomía, ciencias alimentarias y agroindustria
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Formación del Suelo (4 lecciones)
-- Propiedades del Suelo (4 lecciones)
-- Clasificación y Fertilidad (4 lecciones)
-- Conservación del Suelo (2 lecciones)
-  - Módulo 1, Lección 1: Procesos de formación del suelo (L001.html)
-  - Módulo 1, Lección 2: Factores de formación del suelo (L002.html)
-  - Módulo 1, Lección 3: Horizontes del suelo (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Propiedades físicas del suelo (L005.html)
-  - Módulo 2, Lección 2: Propiedades químicas del suelo (L006.html)
-  - Módulo 2, Lección 3: Propiedades biológicas del suelo (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Clasificación de suelos (L009.html)
-  - Módulo 3, Lección 2: Fertilidad del suelo (L010.html)
-  - Módulo 3, Lección 3: Análisis de suelo (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Erosión y su control (L013.html)
-  - Módulo 4, Lección 2: Manejo sostenible del suelo (L014.html)
-**Proyecto final:** Estudio de suelos de un área agrícola con análisis de laboratorio y plan de conservación.
-**Bibliografía:**
-- Brady (2017) The Nature and Properties of Soils
-- Díaz (2014) Ciencia del Suelo
-- FAO (2015) Estado de los recursos del suelo en el mundo
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Ciencia del Suelo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | AGR-003 |
+| **slug** | ciencia-del-suelo |
+| **title** | Ciencia del Suelo |
+| **faculty_id** | AGR |
+| **department_id** | AGR-agr |
+| **description** | Estudio del suelo como recurso natural: formación, propiedades físicas, químicas y biológicas, clasificación, fertilidad y conservación del suelo agrícola. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de ciencia del suelo.
+- Aplicar los conceptos de ciencia del suelo en casos prácticos.
+- Evaluar los resultados de aprendizaje de ciencia del suelo.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de ciencia del suelo.
+- Describir procesos relacionados con ciencia del suelo.
+- Aplicar ciencia del suelo en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

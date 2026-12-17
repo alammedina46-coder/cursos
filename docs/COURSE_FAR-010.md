@@ -1,86 +1,70 @@
-# Farmacia Clínica y Terapéutica
+# COURSE_FAR-010
 
-**ID:** FAR-010
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Farmacia Clínica y Terapéutica
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-010/index.html
-**Ficha académica:** docs/COURSE_FAR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Investigación y Desarrollo Farmacéutico**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Terapia farmacológica en patologías, farmacia clínica, manejo de enfermedades crónicas, atención al paciente crítico, farmacoeconomía y práctica clínica avanzada. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de farmacia clínica y terapéutica.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de farmacia clínica y terapéutica en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-010 |
+| **slug** | investigacion-y-desarrollo-farmaceutico |
+| **title** | Investigación y Desarrollo Farmacéutico |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Investigación y desarrollo farmacéutico, descubrimiento de fármacos, ensayos preclínicos, farmacología experimental y desarrollo de nuevas terapias. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en farmacia clínica y terapéutica.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Terapia farmacológica
-- Tratamiento de enfermedades cardiovasculares (`L001.html`)
-- Tratamiento de diabetes (`L002.html`)
-- Tratamiento de enfermedades respiratorias (`L003.html`)
-- Tratamiento de enfermedades infecciosas (`L004.html`)
-- Tratamiento de trastornos del SNC (`L005.html`)
-
-### Módulo 2: Farmacia clínica
-- Práctica de farmacia clínica (`L006.html`)
-- Manejo del paciente crítico (`L007.html`)
-- Terapia en cuidados intensivos (`L008.html`)
-- Oncología y cuidados paliativos (`L009.html`)
-- Farmacia en hospitales (`L010.html`)
-
-### Módulo 3: Farmacoeconomía y práctica avanzada
-- Farmacoeconomía (`L011.html`)
-- Análisis costo-efectividad (`L012.html`)
-- Prescripción racional (`L013.html`)
-- Futuro de la farmacia clínica (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-010.
+- Comprender los fundamentos de investigación y desarrollo farmacéutico.
+- Aplicar los conceptos de investigación y desarrollo farmacéutico en casos prácticos.
+- Evaluar los resultados de aprendizaje de investigación y desarrollo farmacéutico.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de investigación y desarrollo farmacéutico.
+- Describir procesos relacionados con investigación y desarrollo farmacéutico.
+- Aplicar investigación y desarrollo farmacéutico en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

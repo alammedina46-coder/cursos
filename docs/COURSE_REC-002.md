@@ -1,86 +1,70 @@
-# Reclutamiento y Selección de Personal
+# COURSE_REC-002
 
-**ID:** REC-002
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Reclutamiento y Selección de Personal
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-002/index.html
-**Ficha académica:** docs/COURSE_REC-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Reclutamiento y Selección**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de reclutamiento, descripción de puestos, entrevistas competenciales, pruebas psicométricas, evaluación de candidatos, employer branding y retención de talento. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de reclutamiento y selección de personal.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de reclutamiento y selección de personal en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-002 |
+| **slug** | reclutamiento-y-seleccion |
+| **title** | Reclutamiento y Selección |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Reclutamiento y selección de personal, atracción de talento, procesos de selección, entrevistas y evaluación de candidatos. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en reclutamiento y selección de personal.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Reclutamiento
-- Descripción y especificación de puestos (`L001.html`)
-- Fuentes de reclutamiento (`L002.html`)
-- Reclutamiento digital y redes sociales (`L003.html`)
-- Employer branding (`L004.html`)
-- Métricas de reclutamiento (`L005.html`)
-
-### Módulo 2: Selección
-- Revisión de currículums y screening (`L006.html`)
-- Entrevista competencial (`L007.html`)
-- Pruebas psicométricas (`L008.html`)
-- Evaluación de candidatos (`L009.html`)
-- Toma de decisión y oferta (`L010.html`)
-
-### Módulo 3: Retención y onboarding
-- Programas de onboarding (`L011.html`)
-- Retención de talento (`L012.html`)
-- Tasa de rotación (`L013.html`)
-- Entrevista de salida (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-002.
+- Comprender los fundamentos de reclutamiento y selección.
+- Aplicar los conceptos de reclutamiento y selección en casos prácticos.
+- Evaluar los resultados de aprendizaje de reclutamiento y selección.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de reclutamiento y selección.
+- Describir procesos relacionados con reclutamiento y selección.
+- Aplicar reclutamiento y selección en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

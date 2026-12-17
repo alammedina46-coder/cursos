@@ -1,86 +1,70 @@
-# Terapia Floral y Bienestar con Plantas
+# COURSE_FLO-010
 
-**ID:** FLO-010
-**Facultad:** FLO
-**Departamento:** N/A
-**Descripción del Departamento:** Terapia Floral y Bienestar con Plantas
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/flo-010/index.html
-**Ficha académica:** docs/COURSE_FLO-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Terapia Floral y Bienestar con Plantas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Uso terapéutico de flores y plantas: hortiterapia, aromaterapia con flores, talleres de bienestar floral, jardines terapéuticos y aplicaciones del contacto con la naturaleza para la salud mental. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FLO-010 |
+| **slug** | terapia-floral-y-bienestar-con-plantas |
+| **title** | Terapia Floral y Bienestar con Plantas |
+| **faculty_id** | FLO |
+| **department_id** | FLO-flo |
+| **description** | Terapia floral, bienestar con plantas, jardinería terapéutica, flores para la salud emocional y bienestar integral con plantas. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de terapia floral y bienestar con plantas.
+- Aplicar los conceptos de terapia floral y bienestar con plantas en casos prácticos.
+- Evaluar los resultados de aprendizaje de terapia floral y bienestar con plantas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de terapia floral y bienestar con plantas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en terapia floral y bienestar con plantas.
+- Identificar elementos clave de terapia floral y bienestar con plantas.
+- Describir procesos relacionados con terapia floral y bienestar con plantas.
+- Aplicar terapia floral y bienestar con plantas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Terapia floral y hortiterapia
-- Qué es la hortiterapia (`L001.html`)
-- Beneficios terapéuticos de plantas y flores (`L002.html`)
-- Talleres de bienestar floral (`L003.html`)
-- Jardines terapéuticos y sensoriales (`L004.html`)
-- Aplicaciones en salud mental y bienestar (`L005.html`)
-
-### Módulo 2: Aromaterapia y flores
-- Aromaterapia con flores y esencias (`L006.html`)
-- Aceites esenciales florales (`L007.html`)
-- Rituales de cuidado personal con flores (`L008.html`)
-- Spas y centros de bienestar floral (`L009.html`)
-- Productos de bienestar con flores (`L010.html`)
-
-### Módulo 3: Programas de bienestar
-- Diseño de programas de terapia floral (`L011.html`)
-- Facilitación de talleres grupales (`L012.html`)
-- Evaluación de impacto en bienestar (`L013.html`)
-- Proyecto final: programa de bienestar floral completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FLO-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

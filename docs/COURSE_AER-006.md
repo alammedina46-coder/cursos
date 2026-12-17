@@ -1,88 +1,70 @@
-# Sistemas de Naves Espaciales
+# COURSE_AER-006
 
-**ID:** AER-006
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Sistemas de Naves Espaciales
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-006/index.html
-**Ficha académica:** docs/COURSE_AER-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sistemas de Naves Espaciales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de naves espaciales: sistemas de potencia, control térmico, comunicaciones, navegación y control de actitud.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-006 |
+| **slug** | sistemas-de-naves-espaciales |
+| **title** | Sistemas de Naves Espaciales |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Diseño de naves espaciales: sistemas de potencia, control térmico, comunicaciones, navegación y control de actitud. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sistemas de naves espaciales.
+- Aplicar los conceptos de sistemas de naves espaciales en casos prácticos.
+- Evaluar los resultados de aprendizaje de sistemas de naves espaciales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sistemas de naves espaciales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en sistemas de naves espaciales.
+- Identificar elementos clave de sistemas de naves espaciales.
+- Describir procesos relacionados con sistemas de naves espaciales.
+- Aplicar sistemas de naves espaciales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sistemas de Potencia Espacial
-- Paneles solares y baterías (`L001.html`)
-- Generadores de radioisótopos (`L002.html`)
-- Distribución de potencia (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Control Térmico
-- Transferencia de calor en el espacio (`L005.html`)
-- Sistemas de control térmico pasivo (`L006.html`)
-- Sistemas de control térmico activo (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Comunicaciones y Navegación
-- Sistemas de comunicación satelital (`L009.html`)
-- Navegación por satélite (`L010.html`)
-- Control de actitud (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Diseño de Naves Espaciales
-- Arquitectura de naves espaciales (`L013.html`)
-- Misiones espaciales (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Precios y Rentabilidad
+# COURSE_FNE-003
 
-**ID:** FNE-003
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Precios y Rentabilidad
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-003/index.html
-**Ficha académica:** docs/COURSE_FNE-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Precios y Rentabilidad**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo fijar precios de productos o servicios, calcular costos, medir la rentabilidad y asegurar que tu negocio sea financieramente viable. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-003 |
+| **slug** | precios-y-rentabilidad |
+| **title** | Precios y Rentabilidad |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Cómo definir precios estratégicos, calcular márgenes y asegurar la rentabilidad de tus productos y servicios. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de precios y rentabilidad.
+- Aplicar los conceptos de precios y rentabilidad en casos prácticos.
+- Evaluar los resultados de aprendizaje de precios y rentabilidad.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de precios y rentabilidad en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en precios y rentabilidad.
+- Identificar elementos clave de precios y rentabilidad.
+- Describir procesos relacionados con precios y rentabilidad.
+- Aplicar precios y rentabilidad en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fijación de precios
-- Estrategias de precios (`L001.html`)
-- Precio basado en costos (`L002.html`)
-- Precio basado en valor percibido (`L003.html`)
-- Precio competitivo (`L004.html`)
-- Ajustar precios con el tiempo (`L005.html`)
-
-### Módulo 2: Cálculo de costos
-- Costos directos e indirectos (`L006.html`)
-- Costos fijos y variables (`L007.html`)
-- Costo unitario de producto/servicio (`L008.html`)
-- Punto de equilibrio (`L009.html`)
-- Margen de contribución (`L010.html`)
-
-### Módulo 3: Rentabilidad
-- Margen de utilidad bruta (`L011.html`)
-- Margen de utilidad neta (`L012.html`)
-- Rentabilidad sobre inversión (ROI) (`L013.html`)
-- Mejorar la rentabilidad del negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

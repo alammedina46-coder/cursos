@@ -1,66 +1,100 @@
 # COURSE_PSY-006
 
-**ID:** PSY-006
-**Facultad:** PSY
-**Departamento:** PSY-FAM
-**Descripción del departamento:** Psicoterapia de Pareja y Familia
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/psy-006/index.html
-**Ficha académica:** docs/COURSE_PSY-006.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Intervención terapéutica en sistemas de pareja y familia: evaluación, comunicación, conflictos y técnicas sistémicas.
-**Prerrequisitos:**
-- PSY-001 (obligatorio)
-- PSY-003 (recomendado)
-**Objetivos:**
-- Entender sistemas de pareja y familia
-- Realizar evaluación sistémica
-- Aplicar intervención de pareja
-- Ejecutar terapia familiar
-**Competencias:**
-- Describir teoría de sistemas familiares
-- Realizar genograma y evaluación familiar
-- Aplicar técnicas de terapia de pareja y familiar
-**Audiencia:** Estudiantes de psicología, salud mental y ciencias del comportamiento
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Sistemas de Pareja y Familia (4 lecciones)
-- Evaluación Sistémica (4 lecciones)
-- Intervención de Pareja (4 lecciones)
-- Terapia Familiar (2 lecciones)
-  - Módulo 1, Lección 1: Teoría de sistemas familiares (L001.html)
-  - Módulo 1, Lección 2: Ciclo vital familiar (L002.html)
-  - Módulo 1, Lección 3: Funciones y roles familiares (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Genograma y ecomapa (L005.html)
-  - Módulo 2, Lección 2: Entrevista familiar (L006.html)
-  - Módulo 2, Lección 3: Diagnóstico sistémico (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Comunicación de pareja (L009.html)
-  - Módulo 3, Lección 2: Resolución de conflictos de pareja (L010.html)
-  - Módulo 3, Lección 3: Intimidad y sexualidad de pareja (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Técnicas de terapia familiar (L013.html)
-  - Módulo 4, Lección 2: Terapia de pareja en la práctica (L014.html)
-**Proyecto final:** Intervención sistémica para una pareja o familia con evaluación, plan de intervención y seguimiento.
-**Bibliografía:**
-- Sin bibliografía definida
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Psicoterapia de Pareja y Familia**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | PSY-006 |
+| **slug** | psicoterapia-de-pareja-y-familia |
+| **title** | Psicoterapia de Pareja y Familia |
+| **faculty_id** | PSY |
+| **department_id** | PSY-psy |
+| **description** | Intervención terapéutica en sistemas de pareja y familia: evaluación, comunicación, conflictos y técnicas sistémicas. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de psicoterapia de pareja y familia.
+- Aplicar los conceptos de psicoterapia de pareja y familia en casos prácticos.
+- Evaluar los resultados de aprendizaje de psicoterapia de pareja y familia.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de psicoterapia de pareja y familia.
+- Describir procesos relacionados con psicoterapia de pareja y familia.
+- Aplicar psicoterapia de pareja y familia en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

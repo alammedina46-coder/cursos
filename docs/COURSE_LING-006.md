@@ -1,66 +1,100 @@
 # COURSE_LING-006
 
-**ID:** LING-006
-**Facultad:** LING
-**Departamento:** LING-APL
-**Descripción del departamento:** Lingüística Aplicada
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ling-006/index.html
-**Ficha académica:** docs/COURSE_LING-006.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Aplicación de la lingüística a problemas del mundo real: enseñanza de lenguas, traducción, patología del habla, planificación lingüística y política del lenguaje.
-**Prerrequisitos:**
-- LING-001 (obligatorio)
-- LING-003 (recomendado)
-**Objetivos:**
-- Aplicar lingüística a la enseñanza de lenguas
-- Entender procesos de traducción
-- Conocer trastornos del lenguaje
-- Aplicar planificación lingüística
-**Competencias:**
-- Diseñar material didáctico de lenguas
-- Aplicar técnicas de traducción
-- Identificar trastornos del lenguaje
-**Audiencia:** Estudiantes de lingüística, letras, idiomas y comunicación
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Enseñanza de Lenguas (3 lecciones)
-- Traducción e Interpretación (3 lecciones)
-- Patología y Planificación (4 lecciones)
-- Proyecto Aplicado (2 lecciones)
-  - Módulo 1, Lección 1: Métodos de enseñanza de lenguas (L001.html)
-  - Módulo 1, Lección 2: Adquisición de segundas lenguas (L002.html)
-  - Módulo 1, Lección 3: Evaluación módulo 1 (L003.html)
-  - Módulo 2, Lección 1: Procesos de traducción (L004.html)
-  - Módulo 2, Lección 2: Traducción asistida por computadora (L005.html)
-  - Módulo 2, Lección 3: Evaluación módulo 2 (L006.html)
-  - Módulo 3, Lección 1: Trastornos del lenguaje y el habla (L007.html)
-  - Módulo 3, Lección 2: Planificación lingüística (L008.html)
-  - Módulo 3, Lección 3: Política del lenguaje (L009.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L010.html)
-  - Módulo 4, Lección 1: Diseño de material didáctico (L011.html)
-  - Módulo 4, Lección 2: Proyecto: Aplicación lingüística (L012.html)
-**Proyecto final:** Diseño de material didáctico para la enseñanza de una lengua con fundamentos lingüísticos aplicados.
-**Bibliografía:**
-- Ellis (2008) The Study of Second Language Acquisition
-- Munday (2016) Introducing Translation Studies
-- Crystal (2003) A Dictionary of Linguistics and Phonetics
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Lingüística Aplicada**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | LING-006 |
+| **slug** | linguistica-aplicada |
+| **title** | Lingüística Aplicada |
+| **faculty_id** | LING |
+| **department_id** | LING-ling |
+| **description** | Aplicación de la lingüística a problemas del mundo real: enseñanza de lenguas, traducción, patología del habla, planificación lingüística y política del lenguaje. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de lingüística aplicada.
+- Aplicar los conceptos de lingüística aplicada en casos prácticos.
+- Evaluar los resultados de aprendizaje de lingüística aplicada.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de lingüística aplicada.
+- Describir procesos relacionados con lingüística aplicada.
+- Aplicar lingüística aplicada en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 12   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

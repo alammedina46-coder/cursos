@@ -1,88 +1,70 @@
-# Legal Analytics y Business Intelligence Legal
+# COURSE_JUR-006
 
-**ID:** JUR-006
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Legal Analytics y Business Intelligence Legal
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-006/index.html
-**Ficha académica:** docs/COURSE_JUR-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Legal Analytics y Business Intelligence Legal**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis de datos para despachos y departamentos legales: métricas de desempeño, benchmarking, análisis de rentabilidad, dashboards legales y toma de decisiones estratégica.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-006 |
+| **slug** | legal-analytics-y-business-intelligence-legal |
+| **title** | Legal Analytics y Business Intelligence Legal |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Análisis de datos para despachos y departamentos legales: métricas de desempeño, benchmarking, análisis de rentabilidad, dashboards legales y toma de decisiones estratégica. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de legal analytics y business intelligence legal.
+- Aplicar los conceptos de legal analytics y business intelligence legal en casos prácticos.
+- Evaluar los resultados de aprendizaje de legal analytics y business intelligence legal.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de legal analytics y business intelligence legal en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en legal analytics y business intelligence legal.
+- Identificar elementos clave de legal analytics y business intelligence legal.
+- Describir procesos relacionados con legal analytics y business intelligence legal.
+- Aplicar legal analytics y business intelligence legal en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Métricas Legales
-- KPIs para despachos (`L001.html`)
-- Métricas de productividad legal (`L002.html`)
-- Análisis de rentabilidad (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Business Intelligence Legal
-- Dashboards legales (`L005.html`)
-- Visualización de datos jurídicos (`L006.html`)
-- Reportes gerenciales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Benchmarking y Estrategia
-- Benchmarking legal (`L009.html`)
-- Análisis de competencia (`L010.html`)
-- Toma de decisiones estratégica (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto de Análisis
-- Diseño de dashboard legal (`L013.html`)
-- Informe de inteligencia legal (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

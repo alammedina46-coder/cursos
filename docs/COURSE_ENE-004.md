@@ -1,86 +1,70 @@
-# Almacenamiento de Energía
+# COURSE_ENE-004
 
-**ID:** ENE-004
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Almacenamiento de Energía
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-004/index.html
-**Ficha académica:** docs/COURSE_ENE-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Energía Hidroeléctrica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Baterías, almacenamiento por bombeo, aire comprimido, hidrógeno, almacenamiento térmico y gestión de la energía almacenada. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de almacenamiento de energía.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de almacenamiento de energía en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-004 |
+| **slug** | energia-hidroelectrica |
+| **title** | Energía Hidroeléctrica |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Energía hidroeléctrica, centrales hidráulicas, presas, turbinas hidráulicas, impacto ambiental y gestión de recursos hídricos. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en almacenamiento de energía.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Baterías y almacenamiento electroquímico
-- Baterías de iones de litio (`L001.html`)
-- Otras tecnologías de baterías (`L002.html`)
-- Sistemas de gestión de baterías (BMS) (`L003.html`)
-- Vida útil y degradación (`L004.html`)
-- Reciclaje de baterías (`L005.html`)
-
-### Módulo 2: Almacenamiento mecánico y térmico
-- Almacenamiento por bombeo (`L006.html`)
-- Aire comprimido (`L007.html`)
-- Volante de inercia (`L008.html`)
-- Almacenamiento térmico (`L009.html`)
-- Hielo y frío almacenado (`L010.html`)
-
-### Módulo 3: Hidrógeno y gestión
-- Hidrógeno como vector energético (`L011.html`)
-- Electrolisis y pilas de combustible (`L012.html`)
-- Gestión de sistemas de almacenamiento (`L013.html`)
-- Economía del almacenamiento (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-004.
+- Comprender los fundamentos de energía hidroeléctrica.
+- Aplicar los conceptos de energía hidroeléctrica en casos prácticos.
+- Evaluar los resultados de aprendizaje de energía hidroeléctrica.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de energía hidroeléctrica.
+- Describir procesos relacionados con energía hidroeléctrica.
+- Aplicar energía hidroeléctrica en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

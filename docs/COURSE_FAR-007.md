@@ -1,86 +1,70 @@
-# Atención Farmacéutica y Dispensación
+# COURSE_FAR-007
 
-**ID:** FAR-007
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Atención Farmacéutica y Dispensación
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-007/index.html
-**Ficha académica:** docs/COURSE_FAR-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Farmacia Comunitaria**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Atención farmacéutica, dispensación de medicamentos, interacciones, adherencia terapéutica, consejería al paciente, farmacia comunitaria y atención al cliente. Nivel L1.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de atención farmacéutica y dispensación.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de atención farmacéutica y dispensación en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-007 |
+| **slug** | farmacia-comunitaria |
+| **title** | Farmacia Comunitaria |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Farmacia comunitaria, atención farmacéutica, dispensación de medicamentos, consejo al paciente y gestión de farmacias. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1 interesados en atención farmacéutica y dispensación.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Atención farmacéutica
-- Modelo de atención farmacéutica (`L001.html`)
-- Historia farmacoterapéutica (`L002.html`)
-- Identificación de problemas de medicación (`L003.html`)
-- Plan de atención farmacéutica (`L004.html`)
-- Seguimiento al paciente (`L005.html`)
-
-### Módulo 2: Dispensación y consejería
-- Proceso de dispensación (`L006.html`)
-- Interacciones medicamentosas (`L007.html`)
-- Adherencia terapéutica (`L008.html`)
-- Consejería al paciente (`L009.html`)
-- Uso adecuado de medicamentos (`L010.html`)
-
-### Módulo 3: Farmacia comunitaria
-- Operación de farmacia comunitaria (`L011.html`)
-- Gestión de inventario de medicamentos (`L012.html`)
-- Servicios farmacéuticos (`L013.html`)
-- Ética farmacéutica (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-007.
+- Comprender los fundamentos de farmacia comunitaria.
+- Aplicar los conceptos de farmacia comunitaria en casos prácticos.
+- Evaluar los resultados de aprendizaje de farmacia comunitaria.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de farmacia comunitaria.
+- Describir procesos relacionados con farmacia comunitaria.
+- Aplicar farmacia comunitaria en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

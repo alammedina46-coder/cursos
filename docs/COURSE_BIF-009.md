@@ -1,88 +1,70 @@
-# Proyecto Integrador de Bioinformática
+# COURSE_BIF-009
 
-**ID:** BIF-009
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto Integrador de Bioinformática
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-009/index.html
-**Ficha académica:** docs/COURSE_BIF-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto Integrador de Bioinformática**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de bioinformática: definición del problema biológico, recolección de datos, análisis computacional, interpretación de resultados y presentación científica.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-009 |
+| **slug** | proyecto-integrador-de-bioinformatica |
+| **title** | Proyecto Integrador de Bioinformática |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Desarrollo de un proyecto integral de bioinformática: definición del problema biológico, recolección de datos, análisis computacional, interpretación de resultados y presentación científica. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto integrador de bioinformática.
+- Aplicar los conceptos de proyecto integrador de bioinformática en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto integrador de bioinformática.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto integrador de bioinformática en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto integrador de bioinformática.
+- Identificar elementos clave de proyecto integrador de bioinformática.
+- Describir procesos relacionados con proyecto integrador de bioinformática.
+- Aplicar proyecto integrador de bioinformática en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto
-- Planteamiento del problema biológico (`L001.html`)
-- Objetivos y alcances del proyecto (`L002.html`)
-- Plan de trabajo y cronograma (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Recolección y Preparación de Datos
-- Fuentes de datos biológicos (`L005.html`)
-- Descarga y organización de secuencias (`L006.html`)
-- Control de calidad y limpieza (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Análisis Computacional
-- Aplicación de herramientas bioinformáticas (`L009.html`)
-- Análisis de resultados (`L010.html`)
-- Validación e interpretación (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación Científica
-- Informe científico del proyecto (`L013.html`)
-- Defensa del proyecto de bioinformática (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Entrenamiento de Fuerza y Acondicionamiento
+# COURSE_DEP-002
 
-**ID:** DEP-002
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Entrenamiento de Fuerza y Acondicionamiento
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-002/index.html
-**Ficha académica:** docs/COURSE_DEP-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Entrenamiento de Fuerza y Acondicionamiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Entrenamiento con pesas, ejercicios con el peso corporal, progresión de carga, técnica de levantamiento, programación de fuerza y acondicionamiento físico general. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-002 |
+| **slug** | entrenamiento-de-fuerza-y-acondicionamiento |
+| **title** | Entrenamiento de Fuerza y Acondicionamiento |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Entrenamiento de fuerza, hipertrofia, técnicas de levantamiento de pesas, programación de series y repeticiones, y periodización del entrenamiento de fuerza. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de entrenamiento de fuerza y acondicionamiento.
+- Aplicar los conceptos de entrenamiento de fuerza y acondicionamiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de entrenamiento de fuerza y acondicionamiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de entrenamiento de fuerza y acondicionamiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en entrenamiento de fuerza y acondicionamiento.
+- Identificar elementos clave de entrenamiento de fuerza y acondicionamiento.
+- Describir procesos relacionados con entrenamiento de fuerza y acondicionamiento.
+- Aplicar entrenamiento de fuerza y acondicionamiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Entrenamiento de fuerza
-- Principios del entrenamiento de fuerza (`L001.html`)
-- Ejercicios compuestos vs. aislados (`L002.html`)
-- Técnica de sentadilla, peso muerto y press (`L003.html`)
-- Progresión de carga y series (`L004.html`)
-- Descanso entre series y recuperación (`L005.html`)
-
-### Módulo 2: Ejercicios con peso corporal
-- Flexiones, dominadas y fondos (`L006.html`)
-- Sentadillas y zancadas (`L007.html`)
-- Core y abdominales (`L008.html`)
-- Ejercicios de equilibrio y estabilidad (`L009.html`)
-- Calistenia básica (`L010.html`)
-
-### Módulo 3: Programación de fuerza
-- Diseño de rutinas de fuerza (`L011.html`)
-- Periodización básica (`L012.html`)
-- Registro y seguimiento de progreso (`L013.html`)
-- Acondicionamiento físico general (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

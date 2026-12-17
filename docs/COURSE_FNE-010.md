@@ -1,86 +1,70 @@
-# Salida Financiera y M&A
+# COURSE_FNE-010
 
-**ID:** FNE-010
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Salida Financiera y M&A
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-010/index.html
-**Ficha académica:** docs/COURSE_FNE-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Salida Financiera y M&A**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Opciones de salida financiera para emprendedores: venta de la empresa, fusiones y adquisiciones, IPO y cómo maximizar el valor de salida. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-010 |
+| **slug** | salida-financiera-y-m-a |
+| **title** | Salida Financiera y M&A |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Estrategias de salida para emprendedores, venta de empresa, fusiones y adquisiciones. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de salida financiera y m&a.
+- Aplicar los conceptos de salida financiera y m&a en casos prácticos.
+- Evaluar los resultados de aprendizaje de salida financiera y m&a.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de salida financiera y m&a en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en salida financiera y m&a.
+- Identificar elementos clave de salida financiera y m&a.
+- Describir procesos relacionados con salida financiera y m&a.
+- Aplicar salida financiera y m&a en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Opciones de salida
-- Qué es una salida financiera (exit) (`L001.html`)
-- Venta de la empresa (`L002.html`)
-- Fusiones y adquisiciones (M&A) (`L003.html`)
-- Oferta pública inicial (IPO) (`L004.html`)
-- Compra de participación por socios (`L005.html`)
-
-### Módulo 2: Preparar la salida
-- Valuación para venta de empresa (`L006.html`)
-- Documentación y due diligence (`L007.html`)
-- Negociar términos de salida (`L008.html`)
-- Aspectos fiscales de la salida (`L009.html`)
-- Transición ordenada al comprador (`L010.html`)
-
-### Módulo 3: Después de la salida
-- Gestionar las ganancias de la salida (`L011.html`)
-- Invertir el capital de salida (`L012.html`)
-- Emprender de nuevo (serial founder) (`L013.html`)
-- Mentorizar a nuevos emprendedores (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

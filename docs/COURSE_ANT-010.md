@@ -1,88 +1,70 @@
-# Proyecto de Investigación Antropológica
+# COURSE_ANT-010
 
-**ID:** ANT-010
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto de Investigación Antropológica
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-010/index.html
-**Ficha académica:** docs/COURSE_ANT-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto de Investigación Antropológica**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto de investigación antropológica integral: diseño, trabajo de campo, análisis etnográfico y presentación de resultados.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-010 |
+| **slug** | proyecto-de-investigacion-antropologica |
+| **title** | Proyecto de Investigación Antropológica |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Desarrollo de un proyecto de investigación antropológica integral: diseño, trabajo de campo, análisis etnográfico y presentación de resultados. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto de investigación antropológica.
+- Aplicar los conceptos de proyecto de investigación antropológica en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de investigación antropológica.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto de investigación antropológica en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto de investigación antropológica.
+- Identificar elementos clave de proyecto de investigación antropológica.
+- Describir procesos relacionados con proyecto de investigación antropológica.
+- Aplicar proyecto de investigación antropológica en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Diseño de Investigación
-- Planteamiento del problema (`L001.html`)
-- Objetivos y preguntas de investigación (`L002.html`)
-- Metodología etnográfica (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Trabajo de Campo
-- Entrada al campo (`L005.html`)
-- Recolección de datos (`L006.html`)
-- Diarios de campo (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Análisis Etnográfico
-- Análisis de datos etnográficos (`L009.html`)
-- Codificación cualitativa (`L010.html`)
-- Interpretación cultural (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación de Resultados
-- Informe etnográfico (`L013.html`)
-- Defensa del proyecto (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

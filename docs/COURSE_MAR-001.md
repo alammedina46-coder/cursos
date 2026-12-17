@@ -1,88 +1,70 @@
-# Introducción a las Ciencias Marinas
+# COURSE_MAR-001
 
-**ID:** MAR-001
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a las Ciencias Marinas
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-001/index.html
-**Ficha académica:** docs/COURSE_MAR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a las Ciencias Marinas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de la oceanografía y biología marina: ecosistemas oceánicos, corrientes, mareas, biodiversidad marina y conservación de los océanos. Curso de nivel L0 para personas sin conocimientos previos.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-001 |
+| **slug** | introduccion-a-las-ciencias-marinas |
+| **title** | Introducción a las Ciencias Marinas |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Fundamentos de la oceanografía y biología marina: ecosistemas oceánicos, corrientes, mareas, biodiversidad marina y conservación de los océanos. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a las ciencias marinas.
+- Aplicar los conceptos de introducción a las ciencias marinas en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a las ciencias marinas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a las ciencias marinas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a las ciencias marinas.
+- Identificar elementos clave de introducción a las ciencias marinas.
+- Describir procesos relacionados con introducción a las ciencias marinas.
+- Aplicar introducción a las ciencias marinas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Oceanografía Fundamentals
-- ¿Qué son las Ciencias Marinas? (`L001.html`)
-- Océanos del mundo y su distribución (`L002.html`)
-- Propiedades físicas del agua de mar (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Corrientes y Mareas
-- Corrientes oceánicas superficiales (`L005.html`)
-- Corrientes profundas y termohalina (`L006.html`)
-- Mareas y su origen (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Ecosistemas Costeros
-- Playas y dunas (`L009.html`)
-- Manglares y estuarios (`L010.html`)
-- Arrecifes de coral (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Biodiversidad Marina
-- Grupos principales de organismos marinos (`L013.html`)
-- Adaptaciones al medio marino (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

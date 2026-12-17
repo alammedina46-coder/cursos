@@ -1,86 +1,70 @@
-# Investigación de Operaciones
+# COURSE_IND-003
 
-**ID:** IND-003
-**Facultad:** IND
-**Departamento:** N/A
-**Descripción del Departamento:** Investigación de Operaciones
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ind-003/index.html
-**Ficha académica:** docs/COURSE_IND-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Control de Calidad**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modelado matemático, programación lineal, optimización, redes, simulacion, teoría de colas y toma de decisiones bajo incertidumbre. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de investigación de operaciones.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de investigación de operaciones en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IND-003 |
+| **slug** | control-de-calidad |
+| **title** | Control de Calidad |
+| **faculty_id** | IND |
+| **department_id** | IND-ind |
+| **description** | Control de calidad, sistemas de gestión de calidad, inspección, aseguramiento de la calidad, herramientas de calidad y estadística de procesos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en investigación de operaciones.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Modelado matemático
-- Formulación de modelos (`L001.html`)
-- Variables de decisión y restricciones (`L002.html`)
-- Función objetivo (`L003.html`)
-- Programación lineal (`L004.html`)
-- Método simplex (`L005.html`)
-
-### Módulo 2: Optimización y redes
-- Problema de transporte (`L006.html`)
-- Problema de asignación (`L007.html`)
-- Ruta más corta (`L008.html`)
-- Árbol de expansión mínima (`L009.html`)
-- Flujo máximo (`L010.html`)
-
-### Módulo 3: Simulación y colas
-- Teoría de colas (`L011.html`)
-- Simulación de sistemas (`L012.html`)
-- Toma de decisiones bajo incertidumbre (`L013.html`)
-- Aplicaciones industriales (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso IND-003.
+- Comprender los fundamentos de control de calidad.
+- Aplicar los conceptos de control de calidad en casos prácticos.
+- Evaluar los resultados de aprendizaje de control de calidad.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de control de calidad.
+- Describir procesos relacionados con control de calidad.
+- Aplicar control de calidad en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

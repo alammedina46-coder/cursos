@@ -1,86 +1,70 @@
-# Perfil y Portafolio Freelance
+# COURSE_FRE-002
 
-**ID:** FRE-002
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Perfil y Portafolio Freelance
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-002/index.html
-**Ficha académica:** docs/COURSE_FRE-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Perfil y Portafolio Freelance**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo crear un perfil atractivo, construir un portafolio que venda, presentar casos de éxito y optimizar tu presencia en plataformas de trabajo independiente. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-002 |
+| **slug** | perfil-y-portafolio-freelance |
+| **title** | Perfil y Portafolio Freelance |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Cómo crear un portafolio que atraiga clientes, optimizar perfiles en plataformas de trabajo independiente y presentar tu trabajo de forma efectiva. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de perfil y portafolio freelance.
+- Aplicar los conceptos de perfil y portafolio freelance en casos prácticos.
+- Evaluar los resultados de aprendizaje de perfil y portafolio freelance.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de perfil y portafolio freelance en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en perfil y portafolio freelance.
+- Identificar elementos clave de perfil y portafolio freelance.
+- Describir procesos relacionados con perfil y portafolio freelance.
+- Aplicar perfil y portafolio freelance en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Perfil que convierte
-- Foto y titular de perfil efectivos (`L001.html`)
-- Resumen profesional que vende (`L002.html`)
-- Habilidades y certificaciones clave (`L003.html`)
-- Palabras clave para ser encontrado (`L004.html`)
-- Llamado a la acción en tu perfil (`L005.html`)
-
-### Módulo 2: Construcción de portafolio
-- Qué incluir en tu portafolio (`L006.html`)
-- Presentar proyectos sin experiencia previa (`L007.html`)
-- Casos de éxito y testimonios (`L008.html`)
-- Herramientas para crear portafolio (`L009.html`)
-- Mantener tu portafolio actualizado (`L010.html`)
-
-### Módulo 3: Optimización de presencia
-- SEO para perfiles freelance (`L011.html`)
-- LinkedIn como canal de captación (`L012.html`)
-- Sitio web personal vs plataformas (`L013.html`)
-- Medir y mejorar tu visibilidad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

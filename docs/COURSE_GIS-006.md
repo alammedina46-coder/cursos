@@ -1,88 +1,70 @@
-# Modelado del Terreno y Análisis de Elevación
+# COURSE_GIS-006
 
-**ID:** GIS-006
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Modelado del Terreno y Análisis de Elevación
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-006/index.html
-**Ficha académica:** docs/COURSE_GIS-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Modelado del Terreno y Análisis de Elevación**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modelos digitales de elevación (DEM, DSM, DTM), análisis de pendiente, exposición, curvatura, líneas de nivel, cuencas hidrográficas y modelado hidrológico.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-006 |
+| **slug** | modelado-del-terreno-y-analisis-de-elevacion |
+| **title** | Modelado del Terreno y Análisis de Elevación |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Modelos digitales de elevación (DEM, DSM, DTM), análisis de pendiente, exposición, curvatura, líneas de nivel, cuencas hidrográficas y modelado hidrológico. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de modelado del terreno y análisis de elevación.
+- Aplicar los conceptos de modelado del terreno y análisis de elevación en casos prácticos.
+- Evaluar los resultados de aprendizaje de modelado del terreno y análisis de elevación.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de modelado del terreno y análisis de elevación en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en modelado del terreno y análisis de elevación.
+- Identificar elementos clave de modelado del terreno y análisis de elevación.
+- Describir procesos relacionados con modelado del terreno y análisis de elevación.
+- Aplicar modelado del terreno y análisis de elevación en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Modelos de Elevación
-- DEM, DSM y DTM (`L001.html`)
-- Fuentes de datos de elevación (`L002.html`)
-- Interpolación de superficies (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Análisis de Superficie
-- Pendiente y exposición (`L005.html`)
-- Curvatura y forma del terreno (`L006.html`)
-- Líneas de nivel y sombreado (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Modelado Hidrológico
-- Cuencas y redes de drenaje (`L009.html`)
-- Acumulación de flujo (`L010.html`)
-- Modelado de inundaciones (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Aplicaciones de Terreno
-- Visibilidad y líneas de vista (`L013.html`)
-- Análisis de aptitud de terreno (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

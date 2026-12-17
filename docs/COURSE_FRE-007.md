@@ -1,86 +1,70 @@
-# Facturación y Cobros
+# COURSE_FRE-007
 
-**ID:** FRE-007
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Facturación y Cobros
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-007/index.html
-**Ficha académica:** docs/COURSE_FRE-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Facturación y Cobros**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo facturar profesionalmente, métodos de pago, cobrar a tiempo, manejar impagos y gestión financiera básica para freelancers. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-007 |
+| **slug** | facturacion-y-cobros |
+| **title** | Facturación y Cobros |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Cómo emitir facturas, cobrar a tiempo, gestionar pagos internacionales y mantener tus finanzas en orden. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de facturación y cobros.
+- Aplicar los conceptos de facturación y cobros en casos prácticos.
+- Evaluar los resultados de aprendizaje de facturación y cobros.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de facturación y cobros en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en facturación y cobros.
+- Identificar elementos clave de facturación y cobros.
+- Describir procesos relacionados con facturación y cobros.
+- Aplicar facturación y cobros en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Facturación profesional
-- Elementos de una factura (`L001.html`)
-- Número de factura y serie (`L002.html`)
-- Conceptos y descripciones (`L003.html`)
-- Impuestos en la factura (`L004.html`)
-- Plantillas de factura (`L005.html`)
-
-### Módulo 2: Métodos de pago
-- Transferencias bancarias (`L006.html`)
-- PayPal, Stripe y pasarelas de pago (`L007.html`)
-- Plataformas de pago para freelancers (`L008.html`)
-- Pagos internacionales (`L009.html`)
-- Comisiones por método de pago (`L010.html`)
-
-### Módulo 3: Cobros y morosidad
-- Términos de pago (Net 15, Net 30) (`L011.html`)
-- Adelantos y depósitos (`L012.html`)
-- Seguimiento de cobros pendientes (`L013.html`)
-- Qué hacer ante un impago (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

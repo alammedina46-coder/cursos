@@ -1,86 +1,70 @@
-# Marketing y Promoción Turística
+# COURSE_TUR-010
 
-**ID:** TUR-010
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Marketing y Promoción Turística
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-010/index.html
-**Ficha académica:** docs/COURSE_TUR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Planeación y Desarrollo Turístico**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Marketing de destinos, branding turístico, publicidad, redes sociales, marketing de contenidos, experiencia de marca y estrategias de promoción turística. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de marketing y promoción turística.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de marketing y promoción turística en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-010 |
+| **slug** | planeacion-y-desarrollo-turistico |
+| **title** | Planeación y Desarrollo Turístico |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Planeación y desarrollo turístico, desarrollo de destinos, planeación turística, turismo regional y políticas de desarrollo turístico. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en marketing y promoción turística.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Marketing de destinos
-- Branding de destinos turísticos (`L001.html`)
-- Posicionamiento de destinos (`L002.html`)
-- Imagen de destino (`L003.html`)
-- Segmentación de mercados turísticos (`L004.html`)
-- Publicidad turística (`L005.html`)
-
-### Módulo 2: Marketing digital turístico
-- Redes sociales para turismo (`L006.html`)
-- Marketing de contenidos turísticos (`L007.html`)
-- SEO y SEM turístico (`L008.html`)
-- Influencers y viajes (`L009.html`)
-- Contenido generado por usuarios (`L010.html`)
-
-### Módulo 3: Estrategias y experiencia
-- Experiencia de marca turística (`L011.html`)
-- Relaciones públicas en turismo (`L012.html`)
-- Ferias y eventos turísticos (`L013.html`)
-- Futuro del marketing turístico (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-010.
+- Comprender los fundamentos de planeación y desarrollo turístico.
+- Aplicar los conceptos de planeación y desarrollo turístico en casos prácticos.
+- Evaluar los resultados de aprendizaje de planeación y desarrollo turístico.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de planeación y desarrollo turístico.
+- Describir procesos relacionados con planeación y desarrollo turístico.
+- Aplicar planeación y desarrollo turístico en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

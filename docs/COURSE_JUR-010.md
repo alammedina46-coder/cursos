@@ -1,88 +1,70 @@
-# Proyecto de Jurimetría Aplicada
+# COURSE_JUR-010
 
-**ID:** JUR-010
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto de Jurimetría Aplicada
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-010/index.html
-**Ficha académica:** docs/COURSE_JUR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto de Jurimetría Aplicada**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de jurimetría: definición del problema legal, recolección de datos, análisis predictivo, implementación de solución tecnológica y presentación de resultados.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-010 |
+| **slug** | proyecto-de-jurimetria-aplicada |
+| **title** | Proyecto de Jurimetría Aplicada |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Desarrollo de un proyecto integral de jurimetría: definición del problema legal, recolección de datos, análisis predictivo, implementación de solución tecnológica y presentación de resultados. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto de jurimetría aplicada.
+- Aplicar los conceptos de proyecto de jurimetría aplicada en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de jurimetría aplicada.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto de jurimetría aplicada en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto de jurimetría aplicada.
+- Identificar elementos clave de proyecto de jurimetría aplicada.
+- Describir procesos relacionados con proyecto de jurimetría aplicada.
+- Aplicar proyecto de jurimetría aplicada en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto
-- Planteamiento del problema legal (`L001.html`)
-- Objetivos y alcances (`L002.html`)
-- Plan de trabajo (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Datos y Análisis
-- Recolección de datos legales (`L005.html`)
-- Análisis predictivo (`L006.html`)
-- Resultados y hallazgos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Implementación Tecnológica
-- Desarrollo de solución Legal Tech (`L009.html`)
-- Integración de herramientas (`L010.html`)
-- Pruebas y validación (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Presentación Final
-- Informe técnico legal (`L013.html`)
-- Defensa del proyecto (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

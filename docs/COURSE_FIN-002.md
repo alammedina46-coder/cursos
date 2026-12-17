@@ -1,86 +1,70 @@
-# Finanzas Corporativas
+# COURSE_FIN-002
 
-**ID:** FIN-002
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** Finanzas Corporativas
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-002/index.html
-**Ficha académica:** docs/COURSE_FIN-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Finanzas Corporativas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Gestión financiera empresarial, presupuesto de capital, estructura de capital, costo del capital, dividendos y valoración de empresas. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-002 |
+| **slug** | finanzas-corporativas |
+| **title** | Finanzas Corporativas |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Gestión financiera corporativa, valoración de empresas, presupuesto de capital, costo de capital, estructura de capital y política de dividendos. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de finanzas corporativas.
+- Aplicar los conceptos de finanzas corporativas en casos prácticos.
+- Evaluar los resultados de aprendizaje de finanzas corporativas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de finanzas corporativas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en finanzas corporativas.
+- Identificar elementos clave de finanzas corporativas.
+- Describir procesos relacionados con finanzas corporativas.
+- Aplicar finanzas corporativas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Gestión financiera empresarial
-- Objetivos financieros corporativos (`L001.html`)
-- Gestión de capital de trabajo (`L002.html`)
-- Tesorería corporativa (`L003.html`)
-- Relaciones con inversionistas (`L004.html`)
-- Gobierno corporativo financiero (`L005.html`)
-
-### Módulo 2: Presupuesto de capital
-- VAN y TIR (`L006.html`)
-- Payback y método de contabilidad (`L007.html`)
-- Análisis de proyectos de inversión (`L008.html`)
-- Riesgo en proyectos de capital (`L009.html`)
-- Decisiones de inversión (`L010.html`)
-
-### Módulo 3: Estructura de capital
-- Costo del capital (`L011.html`)
-- Endeudamiento y apalancamiento (`L012.html`)
-- Política de dividendos (`L013.html`)
-- Valoración de empresas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

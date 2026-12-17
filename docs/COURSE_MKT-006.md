@@ -1,86 +1,70 @@
-# Email Marketing
+# COURSE_MKT-006
 
-**ID:** MKT-006
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Email Marketing
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-006/index.html
-**Ficha académica:** docs/COURSE_MKT-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Email Marketing**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo construir una lista de correos, crear campañas de email que vendan, automatizar secuencias y medir el desempeño del email marketing. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-006 |
+| **slug** | email-marketing |
+| **title** | Email Marketing |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Cómo crear campañas de email, construir listas de suscriptores y hacer email marketing que convierta. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de email marketing.
+- Aplicar los conceptos de email marketing en casos prácticos.
+- Evaluar los resultados de aprendizaje de email marketing.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de email marketing en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en email marketing.
+- Identificar elementos clave de email marketing.
+- Describir procesos relacionados con email marketing.
+- Aplicar email marketing en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Construir tu lista
-- Por qué el email marketing sigue vigente (`L001.html`)
-- Crear imanes de clientes (lead magnets) (`L002.html`)
-- Formularios de captura de emails (`L003.html`)
-- Cumplir con normativas de privacidad (`L004.html`)
-- Mantener la lista limpia y activa (`L005.html`)
-
-### Módulo 2: Crear campañas de email
-- Tipos de emails (newsletter, promocional, transaccional) (`L006.html`)
-- Escribir asuntos que se abran (`L007.html`)
-- Diseño de emails que conviertan (`L008.html`)
-- Personalización y segmentación (`L009.html`)
-- Llamados a la acción en emails (`L010.html`)
-
-### Módulo 3: Automatización y medición
-- Secuencias de bienvenida automatizadas (`L011.html`)
-- Email de carrito abandonado (`L012.html`)
-- Métricas de email (abertura, clic, conversión) (`L013.html`)
-- Mejorar tus campañas de email (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

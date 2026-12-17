@@ -1,86 +1,70 @@
-# Gestión de Alimentos y Bebidas
+# COURSE_HOT-002
 
-**ID:** HOT-002
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Alimentos y Bebidas
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-002/index.html
-**Ficha académica:** docs/COURSE_HOT-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Alimentos y Bebidas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones de restaurantes hoteleros, bares, room service, banquetes, control de inventarios, costos de alimentos y bebidas, y normas de higiene y seguridad alimentaria. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-002 |
+| **slug** | gestion-de-alimentos-y-bebidas |
+| **title** | Gestión de Alimentos y Bebidas |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Operaciones de restaurantes hoteleros, bares, room service, banquetes, control de inventarios, costos de alimentos y bebidas, y normas de higiene y seguridad alimentaria. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de alimentos y bebidas.
+- Aplicar los conceptos de gestión de alimentos y bebidas en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de alimentos y bebidas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de alimentos y bebidas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en gestión de alimentos y bebidas.
+- Identificar elementos clave de gestión de alimentos y bebidas.
+- Describir procesos relacionados con gestión de alimentos y bebidas.
+- Aplicar gestión de alimentos y bebidas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de F&B
-- Tipos de restaurantes hoteleros (`L001.html`)
-- Room service y servicio en cámara (`L002.html`)
-- Bar y coctelería hotelera (`L003.html`)
-- Banquetes y eventos (`L004.html`)
-- Menú y carta de vinos (`L005.html`)
-
-### Módulo 2: Control de costos e inventarios
-- Costo de alimentos y bebidas (`L006.html`)
-- Control de inventarios F&B (`L007.html`)
-- Gestión de proveedores (`L008.html`)
-- Margen de ganancia en F&B (`L009.html`)
-- Reducción de desperdicios (`L010.html`)
-
-### Módulo 3: Higiene y seguridad alimentaria
-- Normas de manipulación de alimentos (`L011.html`)
-- HACCP en hotelería (`L012.html`)
-- Limpieza y desinfección de cocina (`L013.html`)
-- Seguridad en el servicio de alimentos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Cultura Organizacional
+# COURSE_LDR-009
 
-**ID:** LDR-009
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Cultura Organizacional
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-009/index.html
-**Ficha académica:** docs/COURSE_LDR-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cultura Organizacional**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo definir, construir y mantener la cultura de tu empresa o equipo, valores, normas no escritas y crear un entorno donde las personas quieran trabajar. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-009 |
+| **slug** | cultura-organizacional |
+| **title** | Cultura Organizacional |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo crear una cultura organizacional, definir valores y mantener la identidad de tu empresa. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cultura organizacional.
+- Aplicar los conceptos de cultura organizacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de cultura organizacional.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cultura organizacional en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en cultura organizacional.
+- Identificar elementos clave de cultura organizacional.
+- Describir procesos relacionados con cultura organizacional.
+- Aplicar cultura organizacional en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de cultura organizacional
-- Qué es la cultura organizacional (`L001.html`)
-- Elementos de la cultura (valores, normas, símbolos) (`L002.html`)
-- Tipos de cultura organizacional (`L003.html`)
-- Impacto de la cultura en el desempeño (`L004.html`)
-- Diagnosticar la cultura actual (`L005.html`)
-
-### Módulo 2: Construir cultura
-- Definir valores de la organización (`L006.html`)
-- Liderar con el ejemplo (modelar la cultura) (`L007.html`)
-- Rituales y tradiciones del equipo (`L008.html`)
-- Contratar por ajuste cultural (`L009.html`)
-- Reconocer comportamientos alineados (`L010.html`)
-
-### Módulo 3: Mantener y evolucionar
-- Mantener la cultura al crecer (`L011.html`)
-- Evolucionar la cultura con el tiempo (`L012.html`)
-- Subculturas dentro de la organización (`L013.html`)
-- Tu legado cultural como líder (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

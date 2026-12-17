@@ -1,86 +1,70 @@
-# Robótica Avanzada e Inteligencia Artificial
+# COURSE_ROB-010
 
-**ID:** ROB-010
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Robótica Avanzada e Inteligencia Artificial
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-010/index.html
-**Ficha académica:** docs/COURSE_ROB-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Robótica Avanzada e Inteligencia Artificial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Aprendizaje por refuerzo en robótica, visión artificial avanzada, toma de decisiones autónoma, multi-robot, investigación de vanguardia. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-010 |
+| **slug** | robotica-avanzada-e-inteligencia-artificial |
+| **title** | Robótica Avanzada e Inteligencia Artificial |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Aprendizaje por refuerzo en robótica, visión artificial avanzada, toma de decisiones autónoma, multi-robot, investigación de vanguardia. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de robótica avanzada e inteligencia artificial.
+- Aplicar los conceptos de robótica avanzada e inteligencia artificial en casos prácticos.
+- Evaluar los resultados de aprendizaje de robótica avanzada e inteligencia artificial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de robótica avanzada e inteligencia artificial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en robótica avanzada e inteligencia artificial.
+- Identificar elementos clave de robótica avanzada e inteligencia artificial.
+- Describir procesos relacionados con robótica avanzada e inteligencia artificial.
+- Aplicar robótica avanzada e inteligencia artificial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Aprendizaje por refuerzo
-- Fundamentos de RL (`L001.html`)
-- RL para control de robots (`L002.html`)
-- Aprendizaje profundo y robótica (`L003.html`)
-- Sim-to-real (`L004.html`)
-- Aprendizaje por imitación (`L005.html`)
-
-### Módulo 2: Visión artificial avanzada
-- Redes neuronales convolucionales (`L006.html`)
-- Detección y segmentación en tiempo real (`L007.html`)
-- Reconocimiento de gestos (`L008.html`)
-- Percepción 3D (`L009.html`)
-- Visión para manipulación (`L010.html`)
-
-### Módulo 3: Sistemas multi-robot
-- Coordinación de múltiples robots (`L011.html`)
-- Enjambres robóticas (`L012.html`)
-- Toma de decisiones distribuida (`L013.html`)
-- Investigación de vanguardia (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

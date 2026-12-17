@@ -1,86 +1,70 @@
-# Almacenamiento y Centros de Distribución
+# COURSE_LOG-004
 
-**ID:** LOG-004
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Almacenamiento y Centros de Distribución
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-004/index.html
-**Ficha académica:** docs/COURSE_LOG-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Planificación de la Demanda**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de almacenes, sistemas de almacenamiento, automatización de almacenes, WMS, picking, packing, expedición y centros de distribución. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de almacenamiento y centros de distribución.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de almacenamiento y centros de distribución en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-004 |
+| **slug** | planificacion-de-la-demanda |
+| **title** | Planificación de la Demanda |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Planificación de la demanda, pronóstico estadístico, S&OP (ventas y operaciones), planificación de la producción y master production schedule. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en almacenamiento y centros de distribución.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Diseño de almacenes
-- Layout y distribución (`L001.html`)
-- Zonificación del almacén (`L002.html`)
-- Sistemas de estantería (`L003.html`)
-- Flujos de materiales (`L004.html`)
-- Seguridad en el almacén (`L005.html`)
-
-### Módulo 2: Automatización y WMS
-- Sistemas de gestión de almacenes (WMS) (`L006.html`)
-- Almacenamiento automatizado (AS/RS) (`L007.html`)
-- Transporte interno automatizado (`L008.html`)
-- Picking y packing automatizados (`L009.html`)
-- Expedición y carga (`L010.html`)
-
-### Módulo 3: Centros de distribución
-- Tipos de centros de distribución (`L011.html`)
-- Cross-docking (`L012.html`)
-- Logística urbana y micro-fulfillment (`L013.html`)
-- Indicadores de desempeño de almacén (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-004.
+- Comprender los fundamentos de planificación de la demanda.
+- Aplicar los conceptos de planificación de la demanda en casos prácticos.
+- Evaluar los resultados de aprendizaje de planificación de la demanda.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de planificación de la demanda.
+- Describir procesos relacionados con planificación de la demanda.
+- Aplicar planificación de la demanda en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

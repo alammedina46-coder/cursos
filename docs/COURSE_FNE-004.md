@@ -1,86 +1,70 @@
-# Impuestos para Emprendedores
+# COURSE_FNE-004
 
-**ID:** FNE-004
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Impuestos para Emprendedores
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-004/index.html
-**Ficha académica:** docs/COURSE_FNE-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Impuestos para Emprendedores**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Obligaciones fiscales básicas para emprendedores: impuestos sobre ingresos, IVA, retenciones, declaración de impuestos y cumplimiento tributario. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-004 |
+| **slug** | impuestos-para-emprendedores |
+| **title** | Impuestos para Emprendedores |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Obligaciones fiscales para emprendedores, cómo gestionar impuestos y cumplir con la normativa tributaria. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de impuestos para emprendedores.
+- Aplicar los conceptos de impuestos para emprendedores en casos prácticos.
+- Evaluar los resultados de aprendizaje de impuestos para emprendedores.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de impuestos para emprendedores en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en impuestos para emprendedores.
+- Identificar elementos clave de impuestos para emprendedores.
+- Describir procesos relacionados con impuestos para emprendedores.
+- Aplicar impuestos para emprendedores en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Obligaciones fiscales
-- Qué impuestos paga un emprendedor (`L001.html`)
-- Impuesto sobre la renta (ISR) (`L002.html`)
-- Impuesto al valor agregado (IVA) (`L003.html`)
-- Retenciones y percepciones (`L004.html`)
-- Registro ante la autoridad fiscal (`L005.html`)
-
-### Módulo 2: Declaración de impuestos
-- Cómo declarar impuestos (`L006.html`)
-- Plazos y fechas importantes (`L007.html`)
-- Documentos para declarar (`L008.html`)
-- Declaraciones mensuales y anuales (`L009.html`)
-- Pagos provisionales (`L010.html`)
-
-### Módulo 3: Cumplimiento tributario
-- Llevar contabilidad básica (`L011.html`)
-- Facturación y comprobantes (`L012.html`)
-- Auditorías y revisiones fiscales (`L013.html`)
-- Trabajar con un contador (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Transición Energética y Política
+# COURSE_ENE-010
 
-**ID:** ENE-010
-**Facultad:** ENE
-**Departamento:** N/A
-**Descripción del Departamento:** Transición Energética y Política
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ene-010/index.html
-**Ficha académica:** docs/COURSE_ENE-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Política Energética y Transición Energética**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Descarbonización, acuerdos internacionales, mercados de carbono, política energética, planificación de la transición, financiación verde y futuro energético. Nivel L3-L4.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de transición energética y política.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de transición energética y política en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | ENE-010 |
+| **slug** | politica-energetica-y-transicion-energetica |
+| **title** | Política Energética y Transición Energética |
+| **faculty_id** | ENE |
+| **department_id** | ENE-ene |
+| **description** | Política energética, regulación del sector eléctrico, transición energética, acuerdos internacionales, descarbonización y economía de la energía. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3-L4 interesados en transición energética y política.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Descarbonización y acuerdos
-- Acuerdo de París y metas climáticas (`L001.html`)
-- Descarbonización de la economía (`L002.html`)
-- Neutralidad de carbono (`L003.html`)
-- Mercados de carbono (`L004.html`)
-- Precio del carbono (`L005.html`)
-
-### Módulo 2: Política y planificación
-- Política energética nacional (`L006.html`)
-- Planes nacionales de energía (`L007.html`)
-- Incentivos y subsidios (`L008.html`)
-- Regulación del sector eléctrico (`L009.html`)
-- Justicia energética (`L010.html`)
-
-### Módulo 3: Financiación y futuro
-- Financiación verde y climática (`L011.html`)
-- Bonos verdes y sostenibles (`L012.html`)
-- Escenarios futuros de energía (`L013.html`)
-- Liderazgo en la transición (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ENE-010.
+- Comprender los fundamentos de política energética y transición energética.
+- Aplicar los conceptos de política energética y transición energética en casos prácticos.
+- Evaluar los resultados de aprendizaje de política energética y transición energética.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de política energética y transición energética.
+- Describir procesos relacionados con política energética y transición energética.
+- Aplicar política energética y transición energética en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

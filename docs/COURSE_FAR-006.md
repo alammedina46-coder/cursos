@@ -1,86 +1,70 @@
-# Galénica y Formulación
+# COURSE_FAR-006
 
-**ID:** FAR-006
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Galénica y Formulación
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-006/index.html
-**Ficha académica:** docs/COURSE_FAR-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Control de Calidad Farmacéutico**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de formas farmacéuticas, excipientes, liberación controlada, biodisponibilidad, bioequivalencia, estabilidad y desarrollo de formulaciones. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de galénica y formulación.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de galénica y formulación en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-006 |
+| **slug** | control-de-calidad-farmaceutico |
+| **title** | Control de Calidad Farmacéutico |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Control de calidad farmacéutico, normas de calidad farmacéutica, especificaciones, análisis de medicamentos y garantía de calidad. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en galénica y formulación.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Diseño de formulaciones
-- Principios de galénica (`L001.html`)
-- Excipientes y su función (`L002.html`)
-- Compatibilidad de fármacos y excipientes (`L003.html`)
-- Técnicas de formulación (`L004.html`)
-- Prototipos de formulaciones (`L005.html`)
-
-### Módulo 2: Liberación y biodisponibilidad
-- Liberación inmediata y modificada (`L006.html`)
-- Biodisponibilidad y bioequivalencia (`L007.html`)
-- Estudios de biodisponibilidad (`L008.html`)
-- Vías de administración (`L009.html`)
-- Sistemas de liberación controlada (`L010.html`)
-
-### Módulo 3: Estabilidad y desarrollo
-- Estabilidad de formulaciones (`L011.html`)
-- Ensayos de estabilidad (`L012.html`)
-- Escalado de producción (`L013.html`)
-- Transferencia de tecnología (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-006.
+- Comprender los fundamentos de control de calidad farmacéutico.
+- Aplicar los conceptos de control de calidad farmacéutico en casos prácticos.
+- Evaluar los resultados de aprendizaje de control de calidad farmacéutico.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de control de calidad farmacéutico.
+- Describir procesos relacionados con control de calidad farmacéutico.
+- Aplicar control de calidad farmacéutico en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

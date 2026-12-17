@@ -1,86 +1,70 @@
-# Negocios Internacionales
+# COURSE_NEG-007
 
-**ID:** NEG-007
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Negocios Internacionales
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-007/index.html
-**Ficha académica:** docs/COURSE_NEG-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Negocios Internacionales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo expandir tu negocio a otros mercados: exportación, importación, regulaciones internacionales, pagos transfronterizos y estrategias de entrada a nuevos países. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-007 |
+| **slug** | negocios-internacionales |
+| **title** | Negocios Internacionales |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Cómo llevar tu negocio a otros países, comercio internacional y expansión global. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de negocios internacionales.
+- Aplicar los conceptos de negocios internacionales en casos prácticos.
+- Evaluar los resultados de aprendizaje de negocios internacionales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de negocios internacionales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en negocios internacionales.
+- Identificar elementos clave de negocios internacionales.
+- Describir procesos relacionados con negocios internacionales.
+- Aplicar negocios internacionales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de negocios internacionales
-- Qué son los negocios internacionales (`L001.html`)
-- Ventajas de expandir internacionalmente (`L002.html`)
-- Modos de entrada a nuevos mercados (`L003.html`)
-- Barreras comerciales y aranceles (`L004.html`)
-- Acuerdos comerciales internacionales (`L005.html`)
-
-### Módulo 2: Exportación e importación
-- Proceso de exportación (`L006.html`)
-- Documentación de exportación (`L007.html`)
-- Proceso de importación (`L008.html`)
-- Aduanas y regulaciones (`L009.html`)
-- Seguro de mercancías internacionales (`L010.html`)
-
-### Módulo 3: Pagos y estrategia global
-- Métodos de pago internacionales (`L011.html`)
-- Gestión de divisas y tipos de cambio (`L012.html`)
-- Estrategia de precios internacionales (`L013.html`)
-- Adaptar tu producto a otros mercados (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

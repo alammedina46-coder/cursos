@@ -1,86 +1,70 @@
-# Marketing y Branding de Moda
+# COURSE_MOD-006
 
-**ID:** MOD-006
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Marketing y Branding de Moda
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-006/index.html
-**Ficha académica:** docs/COURSE_MOD-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Marketing y Branding de Moda**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Marketing para marcas de moda: posicionamiento, identidad de marca, comunicación de moda, redes sociales, marketing de influencers, lanzamiento de colecciones y estrategia de marca. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-006 |
+| **slug** | marketing-y-branding-de-moda |
+| **title** | Marketing y Branding de Moda |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Marketing de moda, branding de marca, posicionamiento, comunicación de moda, redes sociales y lanzamiento de colecciones. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de marketing y branding de moda.
+- Aplicar los conceptos de marketing y branding de moda en casos prácticos.
+- Evaluar los resultados de aprendizaje de marketing y branding de moda.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de marketing y branding de moda en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en marketing y branding de moda.
+- Identificar elementos clave de marketing y branding de moda.
+- Describir procesos relacionados con marketing y branding de moda.
+- Aplicar marketing y branding de moda en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Identidad y posicionamiento de marca
-- Creación de marca de moda (`L001.html`)
-- Posicionamiento y propuesta de valor (`L002.html`)
-- Identidad visual de marca (`L003.html`)
-- Storytelling de moda (`L004.html`)
-- Estrategia de marca a largo plazo (`L005.html`)
-
-### Módulo 2: Comunicación y redes sociales
-- Marketing de moda en redes sociales (`L006.html`)
-- Influencers y embajadores de marca (`L007.html`)
-- Campañas de publicidad de moda (`L008.html`)
-- Relaciones públicas y prensa de moda (`L009.html`)
-- Eventos de moda y desfiles (`L010.html`)
-
-### Módulo 3: Lanzamiento y estrategia
-- Lanzamiento de colecciones (`L011.html`)
-- E-commerce de moda (`L012.html`)
-- Análisis de mercado de moda (`L013.html`)
-- Proyecto final: plan de marketing de moda (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

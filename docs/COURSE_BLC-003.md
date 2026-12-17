@@ -1,88 +1,70 @@
-# Arquitectura de Blockchain
+# COURSE_BLC-003
 
-**ID:** BLC-003
-**Facultad:** BLC
-**Departamento:** N/A
-**Descripción del Departamento:** Arquitectura de Blockchain
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/blc-003/index.html
-**Ficha académica:** docs/COURSE_BLC-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Arquitectura de Blockchain**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Arquitectura de redes blockchain: capas, consenso, nodos, sincronización, bifurcaciones (forks), sharding y escalabilidad en cadenas de bloques.
+| Campo | Valor |
+|-------|-------|
+| **id** | BLC-003 |
+| **slug** | arquitectura-de-blockchain |
+| **title** | Arquitectura de Blockchain |
+| **faculty_id** | BLC |
+| **department_id** | BLC-blc |
+| **description** | Arquitectura de redes blockchain: capas, consenso, nodos, sincronización, bifurcaciones (forks), sharding y escalabilidad en cadenas de bloques. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de arquitectura de blockchain.
+- Aplicar los conceptos de arquitectura de blockchain en casos prácticos.
+- Evaluar los resultados de aprendizaje de arquitectura de blockchain.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de arquitectura de blockchain en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en arquitectura de blockchain.
+- Identificar elementos clave de arquitectura de blockchain.
+- Describir procesos relacionados con arquitectura de blockchain.
+- Aplicar arquitectura de blockchain en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Capas de Blockchain
-- Arquitectura por capas (`L001.html`)
-- Capa de red y P2P (`L002.html`)
-- Capa de consenso (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Mecanismos de Consenso
-- Proof of Work vs Proof of Stake (`L005.html`)
-- Delegated Proof of Stake (`L006.html`)
-- Otros mecanismos de consenso (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Forks y Escalabilidad
-- Soft forks y hard forks (`L009.html`)
-- Escalabilidad de Layer 1 y Layer 2 (`L010.html`)
-- Sharding (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Redes en Producción
-- Mainnets y testnets (`L013.html`)
-- Despliegue de nodos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BLC-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

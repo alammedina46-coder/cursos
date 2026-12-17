@@ -1,86 +1,70 @@
-# Desarrollo de Fármacos
+# COURSE_FAR-004
 
-**ID:** FAR-004
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Desarrollo de Fármacos
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-004/index.html
-**Ficha académica:** docs/COURSE_FAR-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Desarrollo de Medicamentos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Descubrimiento de fármacos, ensayos clínicos, fases de desarrollo, regulación sanitaria, patentes, farmacovigilancia y lanzamiento de productos. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de desarrollo de fármacos.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de desarrollo de fármacos en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-004 |
+| **slug** | desarrollo-de-medicamentos |
+| **title** | Desarrollo de Medicamentos |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Desarrollo de medicamentos, ensayos clínicos, regulación sanitaria, aprobación de fármacos, farmacovigilancia y registro sanitario. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en desarrollo de fármacos.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Descubrimiento de fármacos
-- Identificación de dianas terapéuticas (`L001.html`)
-- Cribado de compuestos (`L002.html`)
-- Química medicinal en descubrimiento (`L003.html`)
-- Modelos preclínicos (`L004.html`)
-- Toxicología preclínica (`L005.html`)
-
-### Módulo 2: Ensayos clínicos
-- Fases de ensayos clínicos (`L006.html`)
-- Diseño de ensayos clínicos (`L007.html`)
-- Reclutamiento y consentimiento informado (`L008.html`)
-- Buenas prácticas clínicas (GCP) (`L009.html`)
-- Análisis de resultados clínicos (`L010.html`)
-
-### Módulo 3: Regulación y lanzamiento
-- Regulación sanitaria (FDA, EMA) (`L011.html`)
-- Patentes y propiedad intelectual (`L012.html`)
-- Farmacovigilancia (`L013.html`)
-- Lanzamiento y comercialización (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-004.
+- Comprender los fundamentos de desarrollo de medicamentos.
+- Aplicar los conceptos de desarrollo de medicamentos en casos prácticos.
+- Evaluar los resultados de aprendizaje de desarrollo de medicamentos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de desarrollo de medicamentos.
+- Describir procesos relacionados con desarrollo de medicamentos.
+- Aplicar desarrollo de medicamentos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

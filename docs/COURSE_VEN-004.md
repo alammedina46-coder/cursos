@@ -1,86 +1,70 @@
-# Cierre de Ventas
+# COURSE_VEN-004
 
-**ID:** VEN-004
-**Facultad:** VEN
-**Departamento:** N/A
-**Descripción del Departamento:** Cierre de Ventas
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ven-004/index.html
-**Ficha académica:** docs/COURSE_VEN-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cierre de Ventas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas avanzadas para cerrar ventas, reconocer señales de compra, superar la resistencia del cliente y convertir oportunidades en clientes pagos. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | VEN-004 |
+| **slug** | cierre-de-ventas |
+| **title** | Cierre de Ventas |
+| **faculty_id** | VEN |
+| **department_id** | VEN-ven |
+| **description** | Técnicas de cierre de ventas, cómo manejar la etapa final del proceso comercial y obtener compromisos. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cierre de ventas.
+- Aplicar los conceptos de cierre de ventas en casos prácticos.
+- Evaluar los resultados de aprendizaje de cierre de ventas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cierre de ventas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en cierre de ventas.
+- Identificar elementos clave de cierre de ventas.
+- Describir procesos relacionados con cierre de ventas.
+- Aplicar cierre de ventas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Señales de compra
-- Identificar cuándo el cliente está listo (`L001.html`)
-- Señales verbales y no verbales (`L002.html`)
-- No cerrar demasiado pronto ni demasiado tarde (`L003.html`)
-- Leer el lenguaje del cliente (`L004.html`)
-- Practicar la detección de señales (`L005.html`)
-
-### Módulo 2: Técnicas de cierre
-- Cierre directo o assertivo (`L006.html`)
-- Cierre por alternativa (`L007.html`)
-- Cierre por escasez y urgencia (`L008.html`)
-- Cierre resumitivo (`L009.html`)
-- Cierre por prueba (puppy dog) (`L010.html`)
-
-### Módulo 3: Superar resistencia final
-- Últimas objeciones antes del cierre (`L011.html`)
-- Miedo a tomar una decisión (`L012.html`)
-- Ofrecer garantías para cerrar (`L013.html`)
-- Seguir después de un no (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso VEN-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

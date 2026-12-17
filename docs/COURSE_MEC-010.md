@@ -1,86 +1,70 @@
-# Restauración y Personalización de Vehículos
+# COURSE_MEC-010
 
-**ID:** MEC-010
-**Facultad:** MEC
-**Departamento:** N/A
-**Descripción del Departamento:** Restauración y Personalización de Vehículos
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mec-010/index.html
-**Ficha académica:** docs/COURSE_MEC-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Restauración y Personalización de Vehículos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Restauración de vehículos clásicos, personalización (custom), pintura y carrocería, modificación de rendimiento y preparación de vehículos para competencia o exhibición. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MEC-010 |
+| **slug** | restauracion-y-personalizacion-de-vehiculos |
+| **title** | Restauración y Personalización de Vehículos |
+| **faculty_id** | MEC |
+| **department_id** | MEC-mec |
+| **description** | Restauración de vehículos clásicos, personalización de autos, modificación de carrocería, y trabajo con vehículos de colección. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de restauración y personalización de vehículos.
+- Aplicar los conceptos de restauración y personalización de vehículos en casos prácticos.
+- Evaluar los resultados de aprendizaje de restauración y personalización de vehículos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de restauración y personalización de vehículos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en restauración y personalización de vehículos.
+- Identificar elementos clave de restauración y personalización de vehículos.
+- Describir procesos relacionados con restauración y personalización de vehículos.
+- Aplicar restauración y personalización de vehículos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Restauración de vehículos
-- Evaluación de vehículos para restauración (`L001.html`)
-- Desmontaje y documentación del vehículo (`L002.html`)
-- Restauración de chasis y carrocería (`L003.html`)
-- Restauración de motor y transmisión (`L004.html`)
-- Ensamblaje y pruebas finales (`L005.html`)
-
-### Módulo 2: Personalización y customización
-- Pintura y acabados personalizados (`L006.html`)
-- Modificación de suspensión y dirección (`L007.html`)
-- Modificación de motor y escape (`L008.html`)
-- Interiores y tapicería personalizada (`L009.html`)
-- Ruedas, neumáticos y frenos de alto rendimiento (`L010.html`)
-
-### Módulo 3: Vehículos de competición y exhibición
-- Preparación para competición (`L011.html`)
-- Vehículos para exhibición y concursos (`L012.html`)
-- Documentación y certificación de vehículos restaurados (`L013.html`)
-- Proyecto final: restauración o personalización completa (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MEC-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

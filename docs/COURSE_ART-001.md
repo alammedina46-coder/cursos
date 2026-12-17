@@ -1,67 +1,100 @@
 # COURSE_ART-001
 
-**ID:** ART-001
-**Facultad:** ART
-**Departamento:** ART-FUND
-**Descripción del departamento:** Fundamentos del Arte
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l0/art-001/index.html
-**Ficha académica:** docs/COURSE_ART-001.md
-**Fecha de creación:** 2026-12-11
-**Descripción:** Conceptos básicos de arte, diseño, color, composición, forma, línea, textura, espacio y principios del diseño visual aplicados a disciplinas artísticas.
-**Prerrequisitos:**
-- Ninguno
-**Objetivos:**
-- Comprender los elementos básicos del arte y el diseño
-- Aplicar principios de composición visual
-- Utilizar medios y técnicas básicas de dibujo y pintura
-- Desarrollar sensibilidad estética
-**Competencias:**
-- Analizar obras de arte desde sus elementos formales
-- Crear composiciones visuales equilibradas
-- Aplicar teoría del color en proyectos
-**Audiencia:** Estudiantes de artes visuales, diseño y creatividad
-**Duración:** 4-6 semanas
-**Módulos y lecciones:**
-- Elementos del Arte (4 lecciones)
-- Principios del Diseño (4 lecciones)
-- Composición Visual (4 lecciones)
-- Medios y Técnicas Básicas (2 lecciones)
-  - Módulo 1, Lección 1: Línea, forma y figura (L001.html)
-  - Módulo 1, Lección 2: Color y teoría del color (L002.html)
-  - Módulo 1, Lección 3: Textura y valor (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Equilibrio y proporción (L005.html)
-  - Módulo 2, Lección 2: Ritmo, movimiento y énfasis (L006.html)
-  - Módulo 2, Lección 3: Unidad y variedad (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Regla de tercios y puntos focales (L009.html)
-  - Módulo 3, Lección 2: Espacio positivo y negativo (L010.html)
-  - Módulo 3, Lección 3: Jerarquía visual (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Lápiz, carbón y tinta (L013.html)
-  - Módulo 4, Lección 2: Acuarela y témpera (L014.html)
-**Proyecto final:** Cuaderno de bocetos y proyecto de composición visual con aplicación de elementos y principios del diseño.
-**Bibliografía:**
-- Itten (1970) El Arte del Color
-- Arnheim (1954) Arte y Percepción Visual
-- Gombrich (1950) Historia del Arte
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-11 - Versión inicial
+**Ficha académica y contenido del curso: Fundamentos del Arte y el Diseño**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ART-001 |
+| **slug** | fundamentos-del-arte-y-el-diseno |
+| **title** | Fundamentos del Arte y el Diseño |
+| **faculty_id** | ART |
+| **department_id** | ART-art |
+| **description** | Conceptos básicos de arte, diseño, color, composición, forma, línea, textura, espacio y principios del diseño visual aplicados a disciplinas artísticas. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (none): Ninguno
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de fundamentos del arte y el diseño.
+- Aplicar los conceptos de fundamentos del arte y el diseño en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos del arte y el diseño.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de fundamentos del arte y el diseño.
+- Describir procesos relacionados con fundamentos del arte y el diseño.
+- Aplicar fundamentos del arte y el diseño en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

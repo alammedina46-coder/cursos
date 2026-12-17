@@ -1,86 +1,70 @@
-# Presupuestos y Flujo de Caja
+# COURSE_FNE-002
 
-**ID:** FNE-002
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Presupuestos y Flujo de Caja
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-002/index.html
-**Ficha académica:** docs/COURSE_FNE-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Presupuestos y Flujo de Caja**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo crear y gestionar presupuestos, proyectar flujos de caja, controlar gastos y mantener la liquidez de tu emprendimiento. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-002 |
+| **slug** | presupuestos-y-flujo-de-caja |
+| **title** | Presupuestos y Flujo de Caja |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Cómo crear presupuestos empresariales, gestionar flujo de caja y mantener tus finanzas saludables. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de presupuestos y flujo de caja.
+- Aplicar los conceptos de presupuestos y flujo de caja en casos prácticos.
+- Evaluar los resultados de aprendizaje de presupuestos y flujo de caja.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de presupuestos y flujo de caja en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en presupuestos y flujo de caja.
+- Identificar elementos clave de presupuestos y flujo de caja.
+- Describir procesos relacionados con presupuestos y flujo de caja.
+- Aplicar presupuestos y flujo de caja en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Presupuestos
-- Qué es un presupuesto empresarial (`L001.html`)
-- Crear tu primer presupuesto (`L002.html`)
-- Gastos fijos vs variables (`L003.html`)
-- Presupuesto de ventas e ingresos (`L004.html`)
-- Revisar y ajustar el presupuesto (`L005.html`)
-
-### Módulo 2: Flujo de caja
-- Qué es el flujo de caja (`L006.html`)
-- Proyectar entradas y salidas de dinero (`L007.html`)
-- Mantener liquidez en el negocio (`L008.html`)
-- Ciclo de conversión de efectivo (`L009.html`)
-- Evitar problemas de caja (`L010.html`)
-
-### Módulo 3: Control financiero
-- Control de gastos operativos (`L011.html`)
-- Ahorrar en el negocio (`L012.html`)
-- Invertir excedentes de caja (`L013.html`)
-- Reportes financieros simples (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

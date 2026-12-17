@@ -1,86 +1,70 @@
-# Capacitación y Desarrollo del Talento
+# COURSE_REC-003
 
-**ID:** REC-003
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Capacitación y Desarrollo del Talento
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-003/index.html
-**Ficha académica:** docs/COURSE_REC-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Capacitación y Desarrollo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de programas de capacitación, metodologías de entrenamiento, evaluación de aprendizaje, desarrollo de liderazgo, planes de sucesión y desarrollo profesional. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de capacitación y desarrollo del talento.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de capacitación y desarrollo del talento en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-003 |
+| **slug** | capacitacion-y-desarrollo |
+| **title** | Capacitación y Desarrollo |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Capacitación y desarrollo de empleados, planes de capacitación, desarrollo de competencias, evaluación de formación y desarrollo profesional. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en capacitación y desarrollo del talento.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Diseño de capacitación
-- Análisis de necesidades de capacitación (`L001.html`)
-- Objetivos de aprendizaje (`L002.html`)
-- Diseño instruccional (`L003.html`)
-- Materiales y recursos didácticos (`L004.html`)
-- Metodologías de capacitación (`L005.html`)
-
-### Módulo 2: Entrenamiento y desarrollo
-- Entrenamiento en el puesto de trabajo (`L006.html`)
-- E-learning y capacitación virtual (`L007.html`)
-- Coaching y mentoring (`L008.html`)
-- Desarrollo de liderazgo (`L009.html`)
-- Planes de sucesión (`L010.html`)
-
-### Módulo 3: Evaluación del aprendizaje
-- Evaluación de capacitación (modelo Kirkpatrick) (`L011.html`)
-- Medición de retorno de inversión (ROI) (`L012.html`)
-- Desarrollo profesional (`L013.html`)
-- Tendencias en desarrollo del talento (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-003.
+- Comprender los fundamentos de capacitación y desarrollo.
+- Aplicar los conceptos de capacitación y desarrollo en casos prácticos.
+- Evaluar los resultados de aprendizaje de capacitación y desarrollo.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de capacitación y desarrollo.
+- Describir procesos relacionados con capacitación y desarrollo.
+- Aplicar capacitación y desarrollo en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

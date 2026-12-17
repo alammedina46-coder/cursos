@@ -11,7 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = __dirname;
+const ROOT = process.cwd();
 const errors = [];
 let warnings = 0;
 
@@ -163,7 +163,7 @@ var todosCursoIds = [];
 });
 
 // Verificar que todas las fichas docs/COURSE_*.md tengan un curso correspondiente en el portal.
-var fichasDocs = fs.readdirSync(path.join(ROOT, "../../docs")).filter(function (f) {
+var fichasDocs = fs.readdirSync(path.join(ROOT, "docs")).filter(function (f) {
   return f.startsWith("COURSE_") && f.endsWith(".md");
 });
 

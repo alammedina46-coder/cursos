@@ -1,86 +1,70 @@
-# Liderazgo Situacional
+# COURSE_LDR-003
 
-**ID:** LDR-003
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Liderazgo Situacional
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-003/index.html
-**Ficha académica:** docs/COURSE_LDR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Liderazgo Situacional**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo adaptar tu estilo de liderazgo según la situación, el nivel de madurez del equipo y el tipo de tarea, basado en el modelo de liderazgo situacional. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-003 |
+| **slug** | liderazgo-situacional |
+| **title** | Liderazgo Situacional |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Liderazgo situacional, cómo adaptar tu estilo de liderazgo según la situación y el miembro del equipo. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de liderazgo situacional.
+- Aplicar los conceptos de liderazgo situacional en casos prácticos.
+- Evaluar los resultados de aprendizaje de liderazgo situacional.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de liderazgo situacional en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en liderazgo situacional.
+- Identificar elementos clave de liderazgo situacional.
+- Describir procesos relacionados con liderazgo situacional.
+- Aplicar liderazgo situacional en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Modelo de liderazgo situacional
-- Qué es el liderazgo situacional (`L001.html`)
-- Cuatro estilos de liderazgo situacional (`L002.html`)
-- Niveles de madurez del colaborador (`L003.html`)
-- Diagnosticar la situación (`L004.html`)
-- Adaptar tu estilo al colaborador (`L005.html`)
-
-### Módulo 2: Aplicar el liderazgo situacional
-- Dirigir (estilo S1) (`L006.html`)
-- Convencer (estilo S2) (`L007.html`)
-- Participar (estilo S3) (`L008.html`)
-- Delegar (estilo S4) (`L009.html`)
-- Cambiar de estilo según el contexto (`L010.html`)
-
-### Módulo 3: Liderazgo flexible
-- Reconocer cuándo cambiar de estilo (`L011.html`)
-- Liderar equipos diversos (`L012.html`)
-- Liderazgo en diferentes culturas (`L013.html`)
-- Desarrollar flexibilidad de liderazgo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

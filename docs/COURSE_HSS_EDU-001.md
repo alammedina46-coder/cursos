@@ -1,80 +1,100 @@
-# Educación y pedagogía
+# COURSE_HSS_EDU-001
 
-**Facultad:** HSS — Ciencias Sociales
-**Departamento:** HSS-GEN
-**Nivel:** L1 (Básico)
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/hss-edu-001/
-**Ficha académica:** docs/COURSE_HSS_EDU-001.md
-**Fecha creación:** 2026-12-10
+**Ficha académica y contenido del curso: Educación y pedagogía**
 
-## Descripción
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
-Fundamentos de la educación, teorías del aprendizaje educativo, diseño instruccional, evaluación educativa, gestión del aula, inclusión educativa. Curso de nivel L1 sobre educación y pedagogía.
+---
 
-## Prerrequisitos
+## 1. Ficha académica
 
-Ninguno
+| Campo | Valor |
+|-------|-------|
+| **id** | HSS-EDU-001 |
+| **slug** | educacion-y-pedagogia |
+| **title** | Educación y pedagogía |
+| **faculty_id** | HSS |
+| **department_id** | HSS-EDU |
+| **description** | Fundamentos de la educación, teorías del aprendizaje educativo, diseño instruccional, evaluación educativa, gestión del aula, inclusión educativa. Curso de nivel L1 sobre educación y pedagogía. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
-## Objetivos de aprendizaje
+---
 
-- Comprender los fundamentos de educación y pedagogía
-- Aplicar los conceptos clave en situaciones prácticas
-- Desarrollar competencias específicas del área
+## 2. Prerrequisitos
 
-## Competencias
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-- Conocimiento teórico de educación y pedagogía
-- Aplicación práctica de técnicas y herramientas
-- Análisis y resolución de problemas relacionados
+---
 
-## Audiencia
+## 3. Objetivos de Aprendizaje
 
-Estudiantes de nivel Básico interesados en ciencias sociales.
+- Comprender los fundamentos de educación y pedagogía.
+- Aplicar los conceptos de educación y pedagogía en casos prácticos.
+- Evaluar los resultados de aprendizaje de educación y pedagogía.
 
-## Módulos y lecciones
+---
 
-El curso contiene 6 módulos con un total de 24 lecciones.
+## 4. Competencias
 
-## Proyecto final
+- Identificar elementos clave de educación y pedagogía.
+- Describir procesos relacionados con educación y pedagogía.
+- Aplicar educación y pedagogía en situaciones reales.
 
-Proyecto integrador de Educación y pedagogía.
+---
 
-## Bibliografía
+## 5. Módulos y Lecciones
 
-- Bibliografía básica de Educación y pedagogía
-- Referencias adicionales del área
+Módulos: 6   
+Lecciones totales: 24   
 
-## Checklist de publicación (13 ítems)
+---
 
-| Ítem | Estado |
-|------|--------|
-| Objetivos de aprendizaje medibles | ⏳ Pendiente |
-| Prerrequisitos correctamente definidos | ⏳ Pendiente |
-| Secuencia pedagógica coherente | ⏳ Pendiente |
-| No presupone conocimientos no enseñados | ⏳ Pendiente |
-| Explicaciones completas y correctas | ⏳ Pendiente |
-| Ejemplos verificados | ⏳ Pendiente |
-| Ejercicios con soluciones o criterios | ⏳ Pendiente |
-| Evaluaciones miden los objetivos | ⏳ Pendiente |
-| Proyecto o aplicación integradora | ⏳ Pendiente |
-| Fuentes bibliográficas verificables | ⏳ Pendiente |
-| Revisión de actualidad | ⏳ Pendiente |
-| Revisión de accesibilidad y legibilidad | ⏳ Pendiente |
-| Versión y responsable de revisión | ⏳ Pendiente |
+## 6. Proyecto Final
 
-## 5 tipos de evaluación
+Proyectos: 1   
 
-1. Diagnóstica
-2. Formativa
-3. Sumativa
-4. Autoevaluación
-5. Coevaluación
+---
 
-## Control de versiones
+## 7. Checklist de Publicación (13 ítems)
 
-| Versión | Fecha | Cambios | Revisor |
-|---------|-------|---------|---------|
-| 1.0.0 | 2026-12-10 | Versión inicial | — |
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

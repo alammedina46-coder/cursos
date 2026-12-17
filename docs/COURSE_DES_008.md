@@ -1,112 +1,100 @@
-# COURSE_DES_008.md
+# COURSE_DES_008
+
+**Ficha académica y contenido del curso: UI/UX**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-008
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-UX
-**descripcionDept:** UX/UI
-**nivel:** L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 6-8 semanas
-**url:** cursos-l1-l4/ui-ux/
-**fichaAcademica:** docs/COURSE_DES_008.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-008 |
+| **slug** | ui-ux |
+| **title** | UI/UX |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Experiencia de usuario, interfaz de usuario, investigación de usuarios, personas, journey maps, pruebas de usabilidad, diseño de interacción, arquitectura de información. Curso de nivel L2 para diseñar experiencias de usuario. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Experiencia de usuario, interfaz de usuario, investigación de usuarios, personas, journey maps, pruebas de usabilidad, diseño de interacción, arquitectura de información.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-007 (obligatorio), LRN-STU-001 (recomendado)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Entender UX y UI
-- Investigar usuarios
-- Crear personas y journey maps
-- Hacer pruebas de usabilidad
-- Diseñar interacciones
-- Estructurar información
+---
 
-## Competencias
-- Diseñar experiencias de usuario
-- Investigar necesidades de usuarios
-- Crear prototipos centrados en el usuario
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en ui/ux.
+- Comprender los fundamentos de ui/ux.
+- Aplicar los conceptos de ui/ux en casos prácticos.
+- Evaluar los resultados de aprendizaje de ui/ux.
 
-## Duración
-6-8 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: UX y UI
-- [Diferencia entre UX y UI] (lección 11)
-- [Principios de UX] (lección 12)
-- [Principios de UI] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de ui/ux.
+- Describir procesos relacionados con ui/ux.
+- Aplicar ui/ux en situaciones reales.
 
-### Módulo 2: Investigación de usuarios
-- [Métodos de investigación] (lección 21)
-- [Entrevistas de usuarios] (lección 22)
-- [Encuestas de usuarios] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Personas y journey maps
-- [Creación de personas] (lección 31)
-- [Journey maps] (lección 32)
-- [Empathy maps] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Pruebas de usabilidad
-- [Planificación de pruebas] (lección 41)
-- [Ejecución de pruebas] (lección 42)
-- [Análisis de resultados] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Diseño de interacción
-- [Principios de interacción] (lección 51)
-- [Microinteracciones] (lección 52)
-- [Feedback al usuario] (lección 53)
-- [Evaluación módulo 5] (lección 54)
+---
 
-### Módulo 6: Arquitectura de información
-- [Organización de información] (lección 61)
-- [Etiquetado y navegación] (lección 62)
-- [Búsqueda y filtrado] (lección 63)
-- [Proyecto: Proyecto UX completo] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Proyecto UX completo — investigación, diseño y pruebas de usabilidad de una aplicación o sitio web.
+Proyectos: 1   
 
-## Bibliografía
-- Norman (2013) The Design of Everyday Things
-- Garrett (2011) The Elements of User Experience
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

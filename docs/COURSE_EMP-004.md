@@ -1,86 +1,70 @@
-# Modelo de Negocio
+# COURSE_EMP-004
 
-**ID:** EMP-004
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Modelo de Negocio
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-004/index.html
-**Ficha académica:** docs/COURSE_EMP-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Modelo de Negocio**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo diseñar un modelo de negocio sostenible usando el Business Model Canvas, definir fuentes de ingresos, estructura de costos y socios estratégicos. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-004 |
+| **slug** | modelo-de-negocio |
+| **title** | Modelo de Negocio |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Cómo definir tu modelo de negocio, crear flujos de ingresos y estructurar tu propuesta de valor. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de modelo de negocio.
+- Aplicar los conceptos de modelo de negocio en casos prácticos.
+- Evaluar los resultados de aprendizaje de modelo de negocio.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de modelo de negocio en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en modelo de negocio.
+- Identificar elementos clave de modelo de negocio.
+- Describir procesos relacionados con modelo de negocio.
+- Aplicar modelo de negocio en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Business Model Canvas
-- Qué es el Business Model Canvas (`L001.html`)
-- Segmentos de clientes (`L002.html`)
-- Propuestas de valor (`L003.html`)
-- Canales de distribución (`L004.html`)
-- Relaciones con clientes (`L005.html`)
-
-### Módulo 2: Ingresos y costos
-- Fuentes de ingresos (`L006.html`)
-- Estrategias de precios (`L007.html`)
-- Estructura de costos (`L008.html`)
-- Recursos clave (`L009.html`)
-- Actividades clave (`L010.html`)
-
-### Módulo 3: Socios y validación
-- Socios clave (`L011.html`)
-- Validar tu modelo de negocio (`L012.html`)
-- Pivotar tu modelo cuando sea necesario (`L013.html`)
-- Documentar tu modelo de negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

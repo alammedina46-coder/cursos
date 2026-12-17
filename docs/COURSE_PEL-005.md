@@ -1,86 +1,70 @@
-# Tratamientos Capilares y Cuero Cabelludo
+# COURSE_PEL-005
 
-**ID:** PEL-005
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Tratamientos Capilares y Cuero Cabelludo
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-005/index.html
-**Ficha académica:** docs/COURSE_PEL-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Tratamientos Capilares y Cuero Cabelludo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tratamientos para el cabello: hidratación, nutrición, reconstrucción, tratamientos para caspa y caída, alisados, rizados permanentes y cuidado del cuero cabelludo. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-005 |
+| **slug** | tratamientos-capilares-y-cuero-cabelludo |
+| **title** | Tratamientos Capilares y Cuero Cabelludo |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Tratamientos capilares, cuidado del cuero cabelludo, keratina, botox capilar, y tratamientos para diferentes problemas del cabello. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de tratamientos capilares y cuero cabelludo.
+- Aplicar los conceptos de tratamientos capilares y cuero cabelludo en casos prácticos.
+- Evaluar los resultados de aprendizaje de tratamientos capilares y cuero cabelludo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de tratamientos capilares y cuero cabelludo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en tratamientos capilares y cuero cabelludo.
+- Identificar elementos clave de tratamientos capilares y cuero cabelludo.
+- Describir procesos relacionados con tratamientos capilares y cuero cabelludo.
+- Aplicar tratamientos capilares y cuero cabelludo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tratamientos capilares
-- Diagnóstico de cabello y cuero cabelludo (`L001.html`)
-- Tratamientos de hidratación y nutrición (`L002.html`)
-- Reconstrucción capilar (`L003.html`)
-- Tratamientos para caspa y seborrea (`L004.html`)
-- Tratamientos para caída del cabello (`L005.html`)
-
-### Módulo 2: Alisados y rizados
-- Alisado permanente y japonés (`L006.html`)
-- Rizado permanente y ondas (`L007.html`)
-- Alisado orgánico y tratamientos de queratina (`L008.html`)
-- Botox capilar y nanoplastia (`L009.html`)
-- Cuidado post-tratamiento químico (`L010.html`)
-
-### Módulo 3: Salud del cuero cabelludo
-- Masajes capilares y estimulación (`L011.html`)
-- Productos y aplicaciones profesionales (`L012.html`)
-- Prevención de problemas capilares (`L013.html`)
-- Proyecto final: tratamiento capilar completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

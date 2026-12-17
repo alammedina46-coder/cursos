@@ -1,88 +1,70 @@
-# Geología Marina y Costera
+# COURSE_MAR-004
 
-**ID:** MAR-004
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Geología Marina y Costera
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-004/index.html
-**Ficha académica:** docs/COURSE_MAR-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Geología Marina y Costera**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Formación del fondo marino, placas tectónicas, sedimentación marina, costas, playas y procesos erosivos.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-004 |
+| **slug** | geologia-marina-y-costera |
+| **title** | Geología Marina y Costera |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Formación del fondo marino, placas tectónicas, sedimentación marina, costas, playas y procesos erosivos. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de geología marina y costera.
+- Aplicar los conceptos de geología marina y costera en casos prácticos.
+- Evaluar los resultados de aprendizaje de geología marina y costera.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de geología marina y costera en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en geología marina y costera.
+- Identificar elementos clave de geología marina y costera.
+- Describir procesos relacionados con geología marina y costera.
+- Aplicar geología marina y costera en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fondo Marino
-- Topografía del fondo marino (`L001.html`)
-- Dorsales oceánicas y fosas (`L002.html`)
-- Montes submarinos y mesetas (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Placas Tectónicas
-- Expansión del fondo marino (`L005.html`)
-- Subducción y márgenes activos (`L006.html`)
-- Volcanismo submarino (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Sedimentación Marina
-- Sedimentos terrígenos y biogénicos (`L009.html`)
-- Procesos de sedimentación (`L010.html`)
-- Cronología de sedimentos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Procesouts Costeros
-- Formación de playas y acantilados (`L013.html`)
-- Erosión costera y gestión (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

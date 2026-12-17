@@ -1,88 +1,70 @@
-# Sistemas de Control de Vuelo
+# COURSE_AER-008
 
-**ID:** AER-008
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Sistemas de Control de Vuelo
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-008/index.html
-**Ficha académica:** docs/COURSE_AER-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Sistemas de Control de Vuelo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas de control de vuelo: actuadores, sensores, leyes de control, sistemas fly-by-wire y estabilidad de vuelo asistida.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-008 |
+| **slug** | sistemas-de-control-de-vuelo |
+| **title** | Sistemas de Control de Vuelo |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Sistemas de control de vuelo: actuadores, sensores, leyes de control, sistemas fly-by-wire y estabilidad de vuelo asistida. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de sistemas de control de vuelo.
+- Aplicar los conceptos de sistemas de control de vuelo en casos prácticos.
+- Evaluar los resultados de aprendizaje de sistemas de control de vuelo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de sistemas de control de vuelo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en sistemas de control de vuelo.
+- Identificar elementos clave de sistemas de control de vuelo.
+- Describir procesos relacionados con sistemas de control de vuelo.
+- Aplicar sistemas de control de vuelo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Actuadores y Sensores
-- Actuadores hidráulicos y eléctricos (`L001.html`)
-- Sensores de vuelo (`L002.html`)
-- Sistemas de medida (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Leyes de Control
-- Control proporcional, integral y derivativo (`L005.html`)
-- Control de estabilidad (`L006.html`)
-- Control adaptativo (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Fly-by-Wire
-- Sistemas fly-by-wire (`L009.html`)
-- Protección del envelope de vuelo (`L010.html`)
-- Redundancia y tolerancia a fallos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Sistemas Aviónicos
-- Cockpit moderno y avionica (`L013.html`)
-- Integración de sistemas de vuelo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Personal Branding
+# COURSE_MKT-002
 
-**ID:** MKT-002
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Personal Branding
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-002/index.html
-**Ficha académica:** docs/COURSE_MKT-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Personal Branding**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo construir tu marca personal, posicionarte como experto en tu industria, crear contenido de autoridad y atraer oportunidades profesionales. Nivel L1.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-002 |
+| **slug** | personal-branding |
+| **title** | Personal Branding |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Cómo crear tu marca personal, posicionarte como experto y atraer oportunidades profesionales. Nivel L1. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de personal branding.
+- Aplicar los conceptos de personal branding en casos prácticos.
+- Evaluar los resultados de aprendizaje de personal branding.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de personal branding en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en personal branding.
+- Identificar elementos clave de personal branding.
+- Describir procesos relacionados con personal branding.
+- Aplicar personal branding en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de marca personal
-- Qué es el personal branding (`L001.html`)
-- Definir tu identidad profesional (`L002.html`)
-- Tu propuesta de valor personal (`L003.html`)
-- Historia y propósito de tu marca (`L004.html`)
-- Coherencia visual y verbal (`L005.html`)
-
-### Módulo 2: Contenido de autoridad
-- Elegir tus temas de autoridad (`L006.html`)
-- Crear contenido que enseñe y valore (`L007.html`)
-- Publicar en LinkedIn y redes profesionales (`L008.html`)
-- Escribir artículos y posts de opinión (`L009.html`)
-- Hablar en eventos y podcasts (`L010.html`)
-
-### Módulo 3: Crear autoridad
-- Testimonios y casos de éxito (`L011.html`)
-- Certificaciones y credenciales (`L012.html`)
-- Colaboraciones con otros expertos (`L013.html`)
-- Mantener y hacer crecer tu marca (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

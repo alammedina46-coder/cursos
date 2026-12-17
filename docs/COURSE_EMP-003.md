@@ -1,86 +1,70 @@
-# Validación de Mercado
+# COURSE_EMP-003
 
-**ID:** EMP-003
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Validación de Mercado
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-003/index.html
-**Ficha académica:** docs/COURSE_EMP-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Validación de Mercado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo validar que existe demanda real para tu producto o servicio, estudiar a la competencia, definir tu mercado objetivo y reducir el riesgo de fracaso. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-003 |
+| **slug** | validacion-de-mercado |
+| **title** | Validación de Mercado |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Cómo validar una idea de mercado, entrevistar clientes y probar conceptos antes de invertir. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de validación de mercado.
+- Aplicar los conceptos de validación de mercado en casos prácticos.
+- Evaluar los resultados de aprendizaje de validación de mercado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de validación de mercado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en validación de mercado.
+- Identificar elementos clave de validación de mercado.
+- Describir procesos relacionados con validación de mercado.
+- Aplicar validación de mercado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Investigación de mercado
-- Qué es validación de mercado (`L001.html`)
-- Investigación primaria y secundaria (`L002.html`)
-- Definir tu mercado objetivo (`L003.html`)
-- Tamaño del mercado (TAM, SAM, SOM) (`L004.html`)
-- Tendencias del sector (`L005.html`)
-
-### Módulo 2: Análisis de competencia
-- Identificar a tus competidores (`L006.html`)
-- Análisis FODA competitivo (`L007.html`)
-- Diferenciación competitiva (`L008.html`)
-- Aprender de los errores de otros (`L009.html`)
-- Posicionarte frente a la competencia (`L010.html`)
-
-### Módulo 3: Validar con clientes reales
-- Prueba de concepto (PoC) (`L011.html`)
-- Venta anticipada o preventa (`L012.html`)
-- Piloto con clientes beta (`L013.html`)
-- Decidir si avanzar o pivotar (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

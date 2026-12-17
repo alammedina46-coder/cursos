@@ -1,86 +1,70 @@
-# Introducción a los Recursos Humanos
+# COURSE_REC-001
 
-**ID:** REC-001
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a los Recursos Humanos
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-001/index.html
-**Ficha académica:** docs/COURSE_REC-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a los Recursos Humanos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de gestión del talento humano: reclutamiento, selección, capacitación, evaluación de desempeño, compensación, relaciones laborales y cultura organizacional. Curso de nivel L0 para personas sin conocimientos previos de RRHH.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-001 |
+| **slug** | introduccion-a-los-recursos-humanos |
+| **title** | Introducción a los Recursos Humanos |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Fundamentos de recursos humanos: reclutamiento, selección, capacitación, evaluación de desempeño, relaciones laborales y gestión del talento. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción a los recursos humanos.
+- Aplicar los conceptos de introducción a los recursos humanos en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a los recursos humanos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción a los recursos humanos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción a los recursos humanos.
+- Identificar elementos clave de introducción a los recursos humanos.
+- Describir procesos relacionados con introducción a los recursos humanos.
+- Aplicar introducción a los recursos humanos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de RRHH
-- ¿Qué son los Recursos Humanos? (`L001.html`)
-- Evolución de la gestión del talento (`L002.html`)
-- Funciones del departamento de RRHH (`L003.html`)
-- RRHH como socio estratégico (`L004.html`)
-- Cultura organizacional (`L005.html`)
-
-### Módulo 2: Reclutamiento y selección
-- Planeación de recursos humanos (`L006.html`)
-- Reclutamiento interno y externo (`L007.html`)
-- Proceso de selección (`L008.html`)
-- Entrevistas y pruebas (`L009.html`)
-- Onboarding e integración (`L010.html`)
-
-### Módulo 3: Capacitación y desarrollo
-- Identificación de necesidades de capacitación (`L011.html`)
-- Diseño de programas de capacitación (`L012.html`)
-- Desarrollo del talento (`L013.html`)
-- Gestión del desempeño (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

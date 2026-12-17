@@ -1,86 +1,70 @@
-# Storytelling para Negocios
+# COURSE_COM-005
 
-**ID:** COM-005
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Storytelling para Negocios
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-005/index.html
-**Ficha académica:** docs/COURSE_COM-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Storytelling para Negocios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo contar historias que conecten con clientes, inversionistas y equipos, usar el storytelling para vender, presentar ideas y construir tu marca personal. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-005 |
+| **slug** | storytelling-para-negocios |
+| **title** | Storytelling para Negocios |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Storytelling para negocios, cómo usar historias para vender, presentar ideas y construir marca personal. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de storytelling para negocios.
+- Aplicar los conceptos de storytelling para negocios en casos prácticos.
+- Evaluar los resultados de aprendizaje de storytelling para negocios.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de storytelling para negocios en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en storytelling para negocios.
+- Identificar elementos clave de storytelling para negocios.
+- Describir procesos relacionados con storytelling para negocios.
+- Aplicar storytelling para negocios en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de storytelling
-- Qué es el storytelling para negocios (`L001.html`)
-- Por qué las historias venden (`L002.html`)
-- Estructura de una historia (inicio, conflicto, resolución) (`L003.html`)
-- Elementos de una buena historia (`L004.html`)
-- Tipos de historias para negocios (`L005.html`)
-
-### Módulo 2: Historias para vender
-- Tu historia de fundador (`L006.html`)
-- Historias de clientes (casos de éxito) (`L007.html`)
-- Historias para presentar productos (`L008.html`)
-- Usar historias en ventas (`L009.html`)
-- Historias para inversionistas (`L010.html`)
-
-### Módulo 3: Contar historias efectivamente
-- Cómo contar una historia oralmente (`L011.html`)
-- Historias en contenido escrito (`L012.html`)
-- Historias en videos y presentaciones (`L013.html`)
-- Medir el impacto de tus historias (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

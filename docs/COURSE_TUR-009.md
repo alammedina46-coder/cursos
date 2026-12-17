@@ -1,86 +1,70 @@
-# Agencias de Viajes y Operadores Turísticos
+# COURSE_TUR-009
 
-**ID:** TUR-009
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Agencias de Viajes y Operadores Turísticos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-009/index.html
-**Ficha académica:** docs/COURSE_TUR-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Marketing Turístico**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operación de agencias de viajes, emisiíon de boletos, paquetes turísticos, seguros de viaje, sistemas de reservación (GDS), normativa y operación diaria. Nivel L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de agencias de viajes y operadores turísticos.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de agencias de viajes y operadores turísticos en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-009 |
+| **slug** | marketing-turistico |
+| **title** | Marketing Turístico |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Marketing turístico, promoción de destinos, branding turístico, marketing digital para turismo y ventas de servicios turísticos. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2 interesados en agencias de viajes y operadores turísticos.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Operación de agencias
-- Tipos de agencias de viajes (`L001.html`)
-- Funciones de una agencia (`L002.html`)
-- Atención al cliente en agencia (`L003.html`)
-- Venta de servicios turísticos (`L004.html`)
-- Postventa y fidelización (`L005.html`)
-
-### Módulo 2: Reservaciones y boletos
-- Sistemas GDS (Amadeus, Sabre, Travelport) (`L006.html`)
-- Emisión de boletos de avión (`L007.html`)
-- Reservaciones de hotel (`L008.html`)
-- Seguros de viaje (`L009.html`)
-- Visados y documentación (`L010.html`)
-
-### Módulo 3: Paquetes y operadores
-- Diseño de paquetes turísticos (`L011.html`)
-- Operadores turísticos receptivos (`L012.html`)
-- Operadores emisivos (`L013.html`)
-- Normativa de agencias de viajes (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-009.
+- Comprender los fundamentos de marketing turístico.
+- Aplicar los conceptos de marketing turístico en casos prácticos.
+- Evaluar los resultados de aprendizaje de marketing turístico.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de marketing turístico.
+- Describir procesos relacionados con marketing turístico.
+- Aplicar marketing turístico en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

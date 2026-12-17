@@ -1,86 +1,70 @@
-# Gestión de Calidad y Servicio al Cliente
+# COURSE_HOT-006
 
-**ID:** HOT-006
-**Facultad:** HOT
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Calidad y Servicio al Cliente
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/hot-006/index.html
-**Ficha académica:** docs/COURSE_HOT-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Calidad y Servicio al Cliente**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estándares de calidad hotelera, medición de satisfacción del huésped, quejas y reclamaciones, programas de fidelidad, servicio de lujo y excelencia en la atención al cliente. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | HOT-006 |
+| **slug** | gestion-de-calidad-y-servicio-al-cliente |
+| **title** | Gestión de Calidad y Servicio al Cliente |
+| **faculty_id** | HOT |
+| **department_id** | HOT-hot |
+| **description** | Estándares de calidad hotelera, medición de satisfacción del huésped, quejas y reclamaciones, programas de fidelidad, servicio de lujo y excelencia en la atención al cliente. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de calidad y servicio al cliente.
+- Aplicar los conceptos de gestión de calidad y servicio al cliente en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de calidad y servicio al cliente.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de calidad y servicio al cliente en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en gestión de calidad y servicio al cliente.
+- Identificar elementos clave de gestión de calidad y servicio al cliente.
+- Describir procesos relacionados con gestión de calidad y servicio al cliente.
+- Aplicar gestión de calidad y servicio al cliente en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estándares de calidad hotelera
-- Certificaciones de calidad (ISO, AAA, etc.) (`L001.html`)
-- Estándares de servicio de lujo (`L002.html`)
-- Auditorías de calidad interna (`L003.html`)
-- Mistery shopper y evaluación externa (`L004.html`)
-- Indicadores de calidad (KPIs) (`L005.html`)
-
-### Módulo 2: Satisfacción del huésped
-- Medición de satisfacción (encuestas, NPS) (`L006.html`)
-- Reseñas online y reputación (`L007.html`)
-- Respuesta a quejas y reclamaciones (`L008.html`)
-- Recuperación del servicio (`L009.html`)
-- Análisis de feedback del huésped (`L010.html`)
-
-### Módulo 3: Programas de fidelidad y servicio premium
-- Programas de lealtad hotelera (`L011.html`)
-- Servicio de conserjería (`L012.html`)
-- Atención a VIP y huéspedes especiales (`L013.html`)
-- Experiencia del huésped omnicanal (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso HOT-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

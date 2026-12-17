@@ -1,86 +1,70 @@
-# Moda Sostenible y Ética
+# COURSE_MOD-007
 
-**ID:** MOD-007
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Moda Sostenible y Ética
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-007/index.html
-**Ficha académica:** docs/COURSE_MOD-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Moda Sostenible y Ética**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Moda sostenible: materiales ecológicos, producción ética, comercio justo, economía circular en moda, reciclaje de textiles y diseño para la sostenibilidad. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-007 |
+| **slug** | moda-sostenible-y-etica |
+| **title** | Moda Sostenible y Ética |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Moda sostenible, materiales ecológicos, producción ética, comercio justo, reciclaje textil y economía circular en moda. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de moda sostenible y ética.
+- Aplicar los conceptos de moda sostenible y ética en casos prácticos.
+- Evaluar los resultados de aprendizaje de moda sostenible y ética.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de moda sostenible y ética en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en moda sostenible y ética.
+- Identificar elementos clave de moda sostenible y ética.
+- Describir procesos relacionados con moda sostenible y ética.
+- Aplicar moda sostenible y ética en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Sostenibilidad en moda
-- Impacto ambiental de la moda (`L001.html`)
-- Materiales sostenibles y ecológicos (`L002.html`)
-- Producción ética y comercio justo (`L003.html`)
-- Cadena de suministro transparente (`L004.html`)
-- Certificaciones de sostenibilidad (`L005.html`)
-
-### Módulo 2: Economía circular en moda
-- Reciclaje y upcycling de textiles (`L006.html`)
-- Diseño para la durabilidad (`L007.html`)
-- Moda de segunda mano y alquiler (`L008.html`)
-- Cero residuos en la confección (`L009.html`)
-- Modelos de negocio circulares (`L010.html`)
-
-### Módulo 3: Diseño sostenible
-- Diseño ecológico de prendas (`L011.html`)
-- Tintes naturales y procesos limpios (`L012.html`)
-- Moda lenta (slow fashion) (`L013.html`)
-- Proyecto final: colección sostenible (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

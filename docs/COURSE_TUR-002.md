@@ -1,86 +1,70 @@
-# Gestión Hotelera
+# COURSE_TUR-002
 
-**ID:** TUR-002
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión Hotelera
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-002/index.html
-**Ficha académica:** docs/COURSE_TUR-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión Hotelera**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Operaciones hoteleras, recepción, limpieza, alimentos y bebidas, reservaciones, revenue management, servicio al cliente y administración hotelera. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-002 |
+| **slug** | gestion-hotelera |
+| **title** | Gestión Hotelera |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Gestión hotelera, operaciones de recepción, limpieza, servicios al huésped, revenue management y administración de hoteles. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión hotelera.
+- Aplicar los conceptos de gestión hotelera en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión hotelera.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión hotelera en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en gestión hotelera.
+- Identificar elementos clave de gestión hotelera.
+- Describir procesos relacionados con gestión hotelera.
+- Aplicar gestión hotelera en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de recepción
-- Departamento de recepción (`L001.html`)
-- Check-in y check-out (`L002.html`)
-- Reservaciones y overbooking (`L003.html`)
-- Check-in online y móvil (`L004.html`)
-- Quejas y reclamaciones de huéspedes (`L005.html`)
-
-### Módulo 2: Limpieza y mantenimiento
-- Departamento de limpieza (`L006.html`)
-- Protocolo de limpieza de habitaciones (`L007.html`)
-- Gestión de inventario de lencería (`L008.html`)
-- Mantenimiento de instalaciones (`L009.html`)
-- Control de plagas y sanidad (`L010.html`)
-
-### Módulo 3: Alimentos y bebidas
-- Restaurantes de hotel (`L011.html`)
-- Servicio de habitaciones (`L012.html`)
-- Bar y coctelería (`L013.html`)
-- Eventos y banquetes (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

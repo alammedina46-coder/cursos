@@ -1,86 +1,70 @@
-# Finanzas Personales para Emprendedores
+# COURSE_FNE-001
 
-**ID:** FNE-001
-**Facultad:** FNE
-**Departamento:** N/A
-**Descripción del Departamento:** Finanzas Personales para Emprendedores
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fne-001/index.html
-**Ficha académica:** docs/COURSE_FNE-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Finanzas Personales para Emprendedores**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de finanzas personales aplicadas al emprendimiento: presupuesto, ahorro, manejo de deudas, separación de finanzas personales y del negocio, y salud financiera del emprendedor. Curso de nivel L0 para personas sin experiencia financiera.
+| Campo | Valor |
+|-------|-------|
+| **id** | FNE-001 |
+| **slug** | finanzas-personales-para-emprendedores |
+| **title** | Finanzas Personales para Emprendedores |
+| **faculty_id** | FNE |
+| **department_id** | FNE-fne |
+| **description** | Curso introductorio de finanzas para emprendedores. Cubre presupuestos personales y empresariales, ahorro, flujo de caja y conceptos básicos de inversión. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de finanzas personales para emprendedores.
+- Aplicar los conceptos de finanzas personales para emprendedores en casos prácticos.
+- Evaluar los resultados de aprendizaje de finanzas personales para emprendedores.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de finanzas personales para emprendedores en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en finanzas personales para emprendedores.
+- Identificar elementos clave de finanzas personales para emprendedores.
+- Describir procesos relacionados con finanzas personales para emprendedores.
+- Aplicar finanzas personales para emprendedores en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos financieros personales
-- Qué son las finanzas personales (`L001.html`)
-- Ingresos, gastos y ahorro (`L002.html`)
-- Presupuesto personal básico (`L003.html`)
-- Fondo de emergencia (`L004.html`)
-- Salud financiera del emprendedor (`L005.html`)
-
-### Módulo 2: Manejo de deudas y crédito
-- Tipos de deuda (buena vs mala) (`L006.html`)
-- Manejar tarjetas de crédito (`L007.html`)
-- Pagar deudas estratégicamente (`L008.html`)
-- Historial crediticio y score (`L009.html`)
-- Evitar el sobreendeudamiento (`L010.html`)
-
-### Módulo 3: Separar finanzas personales y del negocio
-- Por qué separar las finanzas (`L011.html`)
-- Cuenta bancaria para el negocio (`L012.html`)
-- Pagarte un salario como emprendedor (`L013.html`)
-- Registrar gastos del negocio (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FNE-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

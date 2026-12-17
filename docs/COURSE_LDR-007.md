@@ -1,86 +1,70 @@
-# Coaching y Mentoring
+# COURSE_LDR-007
 
-**ID:** LDR-007
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Coaching y Mentoring
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-007/index.html
-**Ficha académica:** docs/COURSE_LDR-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Coaching y Mentoring**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo usar técnicas de coaching y mentoring para desarrollar a tu equipo, hacer preguntas poderosas, dar retroalimentación de desarrollo y crecer juntos. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-007 |
+| **slug** | coaching-y-mentoring |
+| **title** | Coaching y Mentoring |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo hacer coaching y mentoring a tu equipo, desarrollar sus habilidades y potenciar su crecimiento. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de coaching y mentoring.
+- Aplicar los conceptos de coaching y mentoring en casos prácticos.
+- Evaluar los resultados de aprendizaje de coaching y mentoring.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de coaching y mentoring en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en coaching y mentoring.
+- Identificar elementos clave de coaching y mentoring.
+- Describir procesos relacionados con coaching y mentoring.
+- Aplicar coaching y mentoring en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Coaching para líderes
-- Qué es el coaching de liderazgo (`L001.html`)
-- Diferencia entre coaching y mentoring (`L002.html`)
-- Habilidades de coaching para líderes (`L003.html`)
-- Hacer preguntas poderosas (`L004.html`)
-- Escuchar activamente en coaching (`L005.html`)
-
-### Módulo 2: Sesiones de coaching
-- Estructura de una sesión de coaching (`L006.html`)
-- Establecer objetivos de desarrollo (`L007.html`)
-- Acompañar el progreso del colaborador (`L008.html`)
-- Retroalimentación de desarrollo (`L009.html`)
-- Cerrar sesiones de coaching (`L010.html`)
-
-### Módulo 3: Mentoring
-- Qué es el mentoring (`L011.html`)
-- Ser un mentor para tu equipo (`L012.html`)
-- Compartir experiencia y conocimiento (`L013.html`)
-- Desarrollar futuros líderes (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

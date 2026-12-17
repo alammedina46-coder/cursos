@@ -1,86 +1,70 @@
-# Recursos Humanos para Pymes
+# COURSE_NEG-004
 
-**ID:** NEG-004
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Recursos Humanos para Pymes
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-004/index.html
-**Ficha académica:** docs/COURSE_NEG-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Recursos Humanos para Pymes**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo contratar, capacitar y retener empleados en una pequeña o mediana empresa, contratos laborales, nómina básica y cultura organizacional. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-004 |
+| **slug** | recursos-humanos-para-pymes |
+| **title** | Recursos Humanos para Pymes |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Cómo contratar, capacitar y gestionar empleados en pymes y negocios emprendedores. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de recursos humanos para pymes.
+- Aplicar los conceptos de recursos humanos para pymes en casos prácticos.
+- Evaluar los resultados de aprendizaje de recursos humanos para pymes.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de recursos humanos para pymes en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en recursos humanos para pymes.
+- Identificar elementos clave de recursos humanos para pymes.
+- Describir procesos relacionados con recursos humanos para pymes.
+- Aplicar recursos humanos para pymes en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Contratar tu equipo
-- Cuándo contratar tu primer empleado (`L001.html`)
-- Definir perfiles y puestos de trabajo (`L002.html`)
-- Proceso de selección y entrevistas (`L003.html`)
-- Contratos laborales básicos (`L004.html`)
-- Onboarding de nuevos empleados (`L005.html`)
-
-### Módulo 2: Capacitar y retener
-- Capacitar a tu equipo (`L006.html`)
-- Evaluar desempeño de empleados (`L007.html`)
-- Motivar y reconocer el buen trabajo (`L008.html`)
-- Retener talento en tu empresa (`L009.html`)
-- Gestionar renuncias y despidos (`L010.html`)
-
-### Módulo 3: Nómina y cultura
-- Nómina básica para pymes (`L011.html`)
-- Prestaciones y beneficios (`L012.html`)
-- Construir cultura organizacional (`L013.html`)
-- Cumplir con la normativa laboral (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

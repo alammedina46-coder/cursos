@@ -1,86 +1,70 @@
-# Redes Sociales para Negocios
+# COURSE_MKT-003
 
-**ID:** MKT-003
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Redes Sociales para Negocios
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-003/index.html
-**Ficha académica:** docs/COURSE_MKT-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Redes Sociales para Negocios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo usar redes sociales para promover tu negocio o servicios freelance, crear contenido que conecte y convertir seguidores en clientes. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-003 |
+| **slug** | redes-sociales-para-negocios |
+| **title** | Redes Sociales para Negocios |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Estrategias de redes sociales para negocios, cómo crear contenido y construir comunidad en línea. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de redes sociales para negocios.
+- Aplicar los conceptos de redes sociales para negocios en casos prácticos.
+- Evaluar los resultados de aprendizaje de redes sociales para negocios.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de redes sociales para negocios en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en redes sociales para negocios.
+- Identificar elementos clave de redes sociales para negocios.
+- Describir procesos relacionados con redes sociales para negocios.
+- Aplicar redes sociales para negocios en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estrategia en redes sociales
-- Elegir las redes sociales correctas (`L001.html`)
-- Definir tu voz y tono en redes (`L002.html`)
-- Calendario de contenido (`L003.html`)
-- Frecuencia y horarios de publicación (`L004.html`)
-- Medir resultados en redes (`L005.html`)
-
-### Módulo 2: Contenido que conecta
-- Tipos de contenido para redes (`L006.html`)
-- Crear imágenes y videos sencillos (`L007.html`)
-- Escribir textos que vendan (`L008.html`)
-- Usar historias y reels efectivamente (`L009.html`)
-- Interactuar con tu comunidad (`L010.html`)
-
-### Módulo 3: Convertir seguidores en clientes
-- Llamados a la acción en redes (`L011.html`)
-- Dirigir tráfico a tu sitio web (`L012.html`)
-- Vender directamente por redes sociales (`L013.html`)
-- Publicidad en redes sociales básica (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

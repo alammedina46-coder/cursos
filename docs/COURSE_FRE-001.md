@@ -1,86 +1,70 @@
-# Introducción al Freelance
+# COURSE_FRE-001
 
-**ID:** FRE-001
-**Facultad:** FRE
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción al Freelance
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fre-001/index.html
-**Ficha académica:** docs/COURSE_FRE-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción al Freelance**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos del trabajo independiente: qué es ser freelancer, ventajas y desafíos, plataformas, perfil profesional y primeros pasos para emprender como trabajador independiente. Curso de nivel L0 para personas sin experiencia previa.
+| Campo | Valor |
+|-------|-------|
+| **id** | FRE-001 |
+| **slug** | introduccion-al-freelance |
+| **title** | Introducción al Freelance |
+| **faculty_id** | FRE |
+| **department_id** | FRE-fre |
+| **description** | Curso introductorio para personas que quieren iniciar como freelancers. Cubre fundamentos del trabajo independiente, cómo definir servicios, establecer tarifas y conseguir los primeros clientes. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de introducción al freelance.
+- Aplicar los conceptos de introducción al freelance en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción al freelance.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de introducción al freelance en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en introducción al freelance.
+- Identificar elementos clave de introducción al freelance.
+- Describir procesos relacionados con introducción al freelance.
+- Aplicar introducción al freelance en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Qué es el trabajo freelance
-- Origen y evolución del freelance (`L001.html`)
-- Ventajas y desafíos de trabajar por cuenta propia (`L002.html`)
-- Diferencia entre empleado y freelancer (`L003.html`)
-- Tipos de servicios freelance más demandados (`L004.html`)
-- El ecosistema del trabajo independiente (`L005.html`)
-
-### Módulo 2: Tu perfil profesional freelance
-- Definir tu nicho y especialización (`L006.html`)
-- Crear tu propuesta de valor (`L007.html`)
-- Construir tu marca personal básica (`L008.html`)
-- Identificar tu público objetivo (`L009.html`)
-- Diferenciación frente a la competencia (`L010.html`)
-
-### Módulo 3: Plataformas de trabajo independiente
-- Plataformas globales de freelance (`L011.html`)
-- Plataformas especializadas por industria (`L012.html`)
-- Cómo crear un perfil que atraiga clientes (`L013.html`)
-- Gestión de reputación y reseñas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FRE-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

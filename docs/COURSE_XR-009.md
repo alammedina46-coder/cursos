@@ -1,88 +1,70 @@
-# Optimización y Rendimiento XR
+# COURSE_XR-009
 
-**ID:** XR-009
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Optimización y Rendimiento XR
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-009/index.html
-**Ficha académica:** docs/COURSE_XR-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Optimización y Rendimiento XR**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Optimización de experiencias XR para distintos dispositivos: reducción de latencia, tasa de frames, optimización de modelos 3D, compresión de texturas y rendimiento en visores autónomos.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-009 |
+| **slug** | optimizacion-y-rendimiento-xr |
+| **title** | Optimización y Rendimiento XR |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Optimización de experiencias XR para distintos dispositivos: reducción de latencia, tasa de frames, optimización de modelos 3D, compresión de texturas y rendimiento en visores autónomos. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de optimización y rendimiento xr.
+- Aplicar los conceptos de optimización y rendimiento xr en casos prácticos.
+- Evaluar los resultados de aprendizaje de optimización y rendimiento xr.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de optimización y rendimiento xr en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en optimización y rendimiento xr.
+- Identificar elementos clave de optimización y rendimiento xr.
+- Describir procesos relacionados con optimización y rendimiento xr.
+- Aplicar optimización y rendimiento xr en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Rendimiento en XR
-- Latencia y tasa de frames (`L001.html`)
-- Métricas de rendimiento XR (`L002.html`)
-- Optimización de CPU y GPU (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Optimización de Activos 3D
-- Reducción de polígonos (`L005.html`)
-- Compresión de texturas (`L006.html`)
-- LOD y culling (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Visores Autónomos
-- Optimización para Quest y Pico (`L009.html`)
-- Gestión de memoria en XR (`L010.html`)
-- Pruebas de rendimiento (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Despliegue Optimizado
-- Build y distribución optimizada (`L013.html`)
-- Monitoreo en producción (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

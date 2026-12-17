@@ -1,110 +1,100 @@
-# COURSE_DES_018.md
+# COURSE_DES_018
+
+**Ficha académica y contenido del curso: Animación**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-018
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-ANI
-**descripcionDept:** Animación
-**nivel:** L1-L2
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 4-6 semanas
-**url:** cursos-l1-l4/animacion/
-**fichaAcademica:** docs/COURSE_DES_018.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-018 |
+| **slug** | animacion |
+| **title** | Animación |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Principios de animación, animación 2D, animación frame-by-frame, animación por computadora, personajes simples, motion graphics. Curso de nivel L1-L2 para producir animaciones simples. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Principios de animación, animación 2D, animación frame-by-frame, animación por computadora, personajes simples, motion graphics.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-DES-017 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Aplicar principios de animación
-- Crear animación 2D
-- Hacer motion graphics
-- Animar personajes simples
+---
 
-## Competencias
-- Producir animaciones simples
-- Crear motion graphics
-- Animar personajes básicos
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en animación.
+- Comprender los fundamentos de animación.
+- Aplicar los conceptos de animación en casos prácticos.
+- Evaluar los resultados de aprendizaje de animación.
 
-## Duración
-4-6 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Principios de animación
-- [12 principios de animación] (lección 11)
-- [Squash and stretch] (lección 12)
-- [Timing y spacing] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de animación.
+- Describir procesos relacionados con animación.
+- Aplicar animación en situaciones reales.
 
-### Módulo 2: Animación 2D
-- [Introducción a animación 2D] (lección 21)
-- [Técnicas de animación 2D] (lección 22)
-- [Software de animación 2D] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Frame-by-frame
-- [Animación frame-by-frame] (lección 31)
-- [Dibujo de fotogramas] (lección 32)
-- [Línea de tiempo] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Animación por computadora
-- [Animación por computadora] (lección 41)
-- [After Effects y similares] (lección 42)
-- [Keyframes y curvas] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Personajes simples
-- [Diseño de personajes] (lección 51)
-- [Rigging básico] (lección 52)
-- [Animación de personajes] (lección 53)
-- [Evaluación módulo 5] (lección 54)
+---
 
-### Módulo 6: Motion graphics
-- [Motion graphics] (lección 61)
-- [Gráficos animados] (lección 62)
-- [Tipografía en movimiento] (lección 63)
-- [Proyecto: Animación corta de 30 segundos] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Animación corta de 30 segundos — pieza animada con personajes y motion graphics.
+Proyectos: 1   
 
-## Bibliografía
-- Williams (2012) The Animator's Survival Kit
-- Lasseter (1987) Principles of Traditional Animation Applied to 3D Computer Animation
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

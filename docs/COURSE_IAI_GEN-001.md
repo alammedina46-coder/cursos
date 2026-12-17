@@ -1,148 +1,100 @@
-# Modelos fundacionales y LLM
+# COURSE_IAI_GEN-001
 
-**ID del curso:** IAI-GEN-001
-**Facultad:** IAI — Inteligencia Artificial
-**Departamento:** IAI-GEN — Modelos fundacionales y LLM
-**Nivel académico:** L3-L4
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/iai-gen-001/index.html
-**Ficha académica:** docs/COURSE_IAI_GEN-001.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Modelos fundacionales y LLM**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Modelos de lenguaje a gran escala, arquitectura de GPT, entrenamiento de modelos fundacionales, escalado, capacidades emergentes, limitaciones, alineación básica.
+| Campo | Valor |
+|-------|-------|
+| **id** | IAI-GEN-001 |
+| **slug** | modelos-fundacionales-y-llm |
+| **title** | Modelos fundacionales y LLM |
+| **faculty_id** | IAI |
+| **department_id** | IAI-GEN |
+| **description** | Modelos de lenguaje a gran escala, arquitectura de GPT, entrenamiento de modelos fundacionales, escalado, capacidades emergentes, limitaciones, alineación básica. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - IAI-DL-001 (obligatorio)
-    - IAI-NLP-001 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Entender modelos fundacionales
-    - Trabajar con LLMs
-    - Entender entrenamiento a gran escala
-    - Identificar limitaciones
+- Comprender los fundamentos de modelos fundacionales y llm.
+- Aplicar los conceptos de modelos fundacionales y llm en casos prácticos.
+- Evaluar los resultados de aprendizaje de modelos fundacionales y llm.
 
 ---
 
 ## 4. Competencias
 
-    - Usar LLMs en aplicaciones
-    - Entender costos de entrenamiento
-    - Evaluar capacidades de modelos grandes
+- Identificar elementos clave de modelos fundacionales y llm.
+- Describir procesos relacionados con modelos fundacionales y llm.
+- Aplicar modelos fundacionales y llm en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en modelos fundacionales y llm
-- Personas interesadas en modelos fundacionales y llm
-- Estudiantes de nivel L3-L4 de la Facultad de Inteligencia Artificial
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 17   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Modelos de lenguaje a gran escala**
-        - **Lección 01-01** [LLMs] (L001.html) — ID: IAI-GEN-001-M01-L01
-        - **Lección 01-02** [Escalado de modelos] (L002.html) — ID: IAI-GEN-001-M01-L02
-        - **Lección 01-03** [Leyes de escalado] (L003.html) — ID: IAI-GEN-001-M01-L03
-    - **Módulo 2: Arquitectura GPT**
-        - **Lección 02-01** [Decoder-only] (L001.html) — ID: IAI-GEN-001-M02-L01
-        - **Lección 02-02** [Generación autorregresiva] (L002.html) — ID: IAI-GEN-001-M02-L02
-        - **Lección 02-03** [Capas de atención] (L003.html) — ID: IAI-GEN-001-M02-L03
-    - **Módulo 3: Entrenamiento de modelos fundacionales**
-        - **Lección 03-01** [Pre-training] (L001.html) — ID: IAI-GEN-001-M03-L01
-        - **Lección 03-02** [Datasets de entrenamiento] (L002.html) — ID: IAI-GEN-001-M03-L02
-        - **Lección 03-03** [Compute y recursos] (L003.html) — ID: IAI-GEN-001-M03-L03
-    - **Módulo 4: Escalado**
-        - **Lección 04-01** [Leyes de escala] (L001.html) — ID: IAI-GEN-001-M04-L01
-        - **Lección 04-02** [Capacidades emergentes] (L002.html) — ID: IAI-GEN-001-M04-L02
-        - **Lección 04-03** [Fenómenos emergentes] (L003.html) — ID: IAI-GEN-001-M04-L03
-    - **Módulo 5: Limitaciones y alineación básica**
-        - **Lección 05-01** [Limitaciones de LLMs] (L001.html) — ID: IAI-GEN-001-M05-L01
-        - **Lección 05-02** [Alineación básica] (L002.html) — ID: IAI-GEN-001-M05-L02
-        - **Lección 05-03** [RLHF] (L003.html) — ID: IAI-GEN-001-M05-L03
-    - **Módulo 6: Aplicaciones**
-        - **Lección 06-01** [Proyecto: Aplicación con LLM] (L001.html) — ID: IAI-GEN-001-M06-L01
-        - **Lección 06-02** [Integración de LLM en aplicación] (L002.html) — ID: IAI-GEN-001-M06-L02
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Aplicación con LLM — integración de un modelo de lenguaje en una aplicación práctica
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Brown (2020) Language Models are Few-Shot Learners
-    - Bommasani (2021) On the Opportunities and Risks of Foundation Models
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

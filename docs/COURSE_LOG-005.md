@@ -1,86 +1,70 @@
-# Logística Internacional
+# COURSE_LOG-005
 
-**ID:** LOG-005
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Logística Internacional
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-005/index.html
-**Ficha académica:** docs/COURSE_LOG-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Inventarios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Transporte internacional, incoterms, aduanas, documentación de exportación/importación, fletes, seguros de carga y logística global. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de logística internacional.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de logística internacional en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-005 |
+| **slug** | gestion-de-inventarios |
+| **title** | Gestión de Inventarios |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Gestión de inventarios, modelos de inventario, EOQ, stock de seguridad, puntos de reabastecimiento, inventario justo a tiempo y gestión de categorías. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en logística internacional.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Transporte internacional
-- Transporte marítimo internacional (`L001.html`)
-- Transporte aéreo internacional (`L002.html`)
-- Contenedores y unidad de carga (`L003.html`)
-- Multimodalismo internacional (`L004.html`)
-- Puertos y terminales (`L005.html`)
-
-### Módulo 2: Incoterms y aduanas
-- Incoterms 2020 (`L006.html`)
-- Clasificación arancelaria (`L007.html`)
-- Procedimientos aduaneros (`L008.html`)
-- Documentación de exportación (`L009.html`)
-- Documentación de importación (`L010.html`)
-
-### Módulo 3: Fletes y seguros
-- Agentes de carga y transitarios (`L011.html`)
-- Contratos de flete (`L012.html`)
-- Seguros de carga internacional (`L013.html`)
-- Logística global y supply chain internacional (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-005.
+- Comprender los fundamentos de gestión de inventarios.
+- Aplicar los conceptos de gestión de inventarios en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de inventarios.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de gestión de inventarios.
+- Describir procesos relacionados con gestión de inventarios.
+- Aplicar gestión de inventarios en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

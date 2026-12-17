@@ -1,154 +1,100 @@
-# Criptografía
+# COURSE_SEC_GEN-004
 
-**ID del curso:** SEC-GEN-004
-**Facultad:** SEC — Ciberseguridad
-**Departamento:** SEC-GEN — Criptografía
-**Nivel académico:** L2
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/sec-gen-004/index.html
-**Ficha académica:** docs/COURSE_SEC_GEN-004.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Criptografía**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Criptografía simétrica y asimétrica, funciones hash, firmas digitales, PKI, certificados, protocolos criptográficos (TLS/SSL), ataques criptográficos, mejores prácticas.
+| Campo | Valor |
+|-------|-------|
+| **id** | SEC-GEN-004 |
+| **slug** | criptografia |
+| **title** | Criptografía |
+| **faculty_id** | SEC |
+| **department_id** | SEC-GEN |
+| **description** | Criptografía simétrica y asimétrica, funciones hash, firmas digitales, PKI, certificados, protocolos criptográficos (TLS/SSL), ataques criptográficos, mejores prácticas. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - MAT-ALG-002
-    - MAT-NUM-001 (recomendado)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Entender criptografía simétrica y asimétrica
-    - Usar funciones hash y firmas digitales
-    - Entender PKI
-    - Configurar TLS/SSL
+- Comprender los fundamentos de criptografía.
+- Aplicar los conceptos de criptografía en casos prácticos.
+- Evaluar los resultados de aprendizaje de criptografía.
 
 ---
 
 ## 4. Competencias
 
-    - Implementar cifrado básico
-    - Gestionar certificados
-    - Asegurar comunicaciones con criptografía
+- Identificar elementos clave de criptografía.
+- Describir procesos relacionados con criptografía.
+- Aplicar criptografía en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en criptografía
-- Personas interesadas en criptografía
-- Estudiantes de nivel L2 de la Facultad de Ciberseguridad
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 7   
+Lecciones totales: 22   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Criptografía simétrica**
-        - **Lección 01-01** [Conceptos básicos] (L001.html) — ID: SEC-GEN-004-M01-L01
-        - **Lección 01-02** [AES] (L002.html) — ID: SEC-GEN-004-M01-L02
-        - **Lección 01-03** [DES y 3DES] (L003.html) — ID: SEC-GEN-004-M01-L03
-        - **Lección 01-04** [Evaluación módulo 1] (L004.html) — ID: SEC-GEN-004-M01-L04
-    - **Módulo 2: Criptografía asimétrica**
-        - **Lección 02-01** [RSA] (L005.html) — ID: SEC-GEN-004-M02-L01
-        - **Lección 02-02** [Diffie-Hellman] (L006.html) — ID: SEC-GEN-004-M02-L02
-        - **Lección 02-03** [Criptografía de curva elíptica] (L007.html) — ID: SEC-GEN-004-M02-L03
-        - **Lección 02-04** [Evaluación módulo 2] (L008.html) — ID: SEC-GEN-004-M02-L04
-    - **Módulo 3: Funciones hash**
-        - **Lección 03-01** [MD5 y SHA] (L009.html) — ID: SEC-GEN-004-M03-L01
-        - **Lección 03-02** [HMAC] (L010.html) — ID: SEC-GEN-004-M03-L02
-        - **Lección 03-03** [Evaluación módulo 3] (L011.html) — ID: SEC-GEN-004-M03-L03
-    - **Módulo 4: Firmas digitales**
-        - **Lección 04-01** [Cómo funcionan] (L012.html) — ID: SEC-GEN-004-M04-L01
-        - **Lección 04-02** [Implementación] (L013.html) — ID: SEC-GEN-004-M04-L02
-        - **Lección 04-03** [Evaluación módulo 4] (L014.html) — ID: SEC-GEN-004-M04-L03
-    - **Módulo 5: PKI y certificados**
-        - **Lección 05-01** [Infraestructura de claves públicas] (L015.html) — ID: SEC-GEN-004-M05-L01
-        - **Lección 05-02** [Certificados digitales] (L016.html) — ID: SEC-GEN-004-M05-L02
-        - **Lección 05-03** [Evaluación módulo 5] (L017.html) — ID: SEC-GEN-004-M05-L03
-    - **Módulo 6: Protocolos TLS/SSL**
-        - **Lección 06-01** [Handshake TLS] (L018.html) — ID: SEC-GEN-004-M06-L01
-        - **Lección 06-02** [Configuración de TLS] (L019.html) — ID: SEC-GEN-004-M06-L02
-        - **Lección 06-03** [Evaluación módulo 6] (L020.html) — ID: SEC-GEN-004-M06-L03
-    - **Módulo 7: Ataques criptográficos**
-        - **Lección 07-01** [Ataques comunes] (L021.html) — ID: SEC-GEN-004-M07-L01
-        - **Lección 07-02** [Proyecto: Sistema de cifrado de archivos] (L022.html) — ID: SEC-GEN-004-M07-L02
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Sistema de cifrado de archivos — implementación de cifrado simétrico y asimétrico para protección de archivos.
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Stallings (2017) Cryptography and Network Security
-    - Paar (2010) Understanding Cryptography
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

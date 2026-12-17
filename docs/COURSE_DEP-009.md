@@ -1,86 +1,70 @@
-# Gestión de Gimnasios y Centros Deportivos
+# COURSE_DEP-009
 
-**ID:** DEP-009
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Gimnasios y Centros Deportivos
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-009/index.html
-**Ficha académica:** docs/COURSE_DEP-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Gimnasios y Centros Deportivos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Administración de gimnasios y centros deportivos: operaciones diarias, gestión de personal, membresías, marketing deportivo, mantenimiento de equipos y experiencia del socio. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-009 |
+| **slug** | gestion-de-gimnasios-y-centros-deportivos |
+| **title** | Gestión de Gimnasios y Centros Deportivos |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Gestión de gimnasios, operación de centros deportivos, administración de instalaciones, membresías, y gestión de personal deportivo. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de gimnasios y centros deportivos.
+- Aplicar los conceptos de gestión de gimnasios y centros deportivos en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de gimnasios y centros deportivos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de gimnasios y centros deportivos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión de gimnasios y centros deportivos.
+- Identificar elementos clave de gestión de gimnasios y centros deportivos.
+- Describir procesos relacionados con gestión de gimnasios y centros deportivos.
+- Aplicar gestión de gimnasios y centros deportivos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de gimnasio
-- Operaciones diarias de un gimnasio (`L001.html`)
-- Gestión de membresías y ventas (`L002.html`)
-- Atención al socio y experiencia del cliente (`L003.html`)
-- Mantenimiento de equipos y maquinaria (`L004.html`)
-- Limpieza e higiene en centros deportivos (`L005.html`)
-
-### Módulo 2: Gestión de personal y marketing
-- Contratación y capacitación de instructores (`L006.html`)
-- Marketing y captación de socios (`L007.html`)
-- Redes sociales y presencia digital (`L008.html`)
-- Eventos y promociones en gimnasios (`L009.html`)
-- Retención y fidelización de socios (`L010.html`)
-
-### Módulo 3: Finanzas y estrategia de centros deportivos
-- Estado de resultados de un gimnasio (`L011.html`)
-- Análisis de rentabilidad por servicio (`L012.html`)
-- Estrategia de expansión y nuevas ubicaciones (`L013.html`)
-- Liderazgo en gestión deportiva (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

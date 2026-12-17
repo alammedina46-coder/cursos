@@ -1,86 +1,70 @@
-# FinTech y Tecnología Financiera
+# COURSE_FIN-006
 
-**ID:** FIN-006
-**Facultad:** FIN
-**Departamento:** N/A
-**Descripción del Departamento:** FinTech y Tecnología Financiera
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/fin-006/index.html
-**Ficha académica:** docs/COURSE_FIN-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Riesgos Financieros**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Banca digital, pagos móviles, blockchain en finanzas, robo-advisors, crowdfunding, neobancos y regulación de FinTech. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de fintech y tecnología financiera.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de fintech y tecnología financiera en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FIN-006 |
+| **slug** | gestion-de-riesgos-financieros |
+| **title** | Gestión de Riesgos Financieros |
+| **faculty_id** | FIN |
+| **department_id** | FIN-fin |
+| **description** | Gestión de riesgos financieros, riesgo de mercado, riesgo de crédito, riesgo operativo, VaR, pruebas de estrés y mitigación de riesgos. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en fintech y tecnología financiera.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Banca digital y pagos
-- Neobancos y banca digital (`L001.html`)
-- Pagos móviles y wallets (`L002.html`)
-- Transferencias instantáneas (`L003.html`)
-- Códigos QR y pagos sin contacto (`L004.html`)
-- Open banking (`L005.html`)
-
-### Módulo 2: Blockchain y cripto en finanzas
-- Blockchain aplicado a finanzas (`L006.html`)
-- Criptomonedas y tokens (`L007.html`)
-- Finanzas descentralizadas (DeFi) (`L008.html`)
-- Contratos inteligentes financieros (`L009.html`)
-- Regulación de criptoactivos (`L010.html`)
-
-### Módulo 3: Inversión automatizada
-- Robo-advisors (`L011.html`)
-- Crowdfunding y crowdlending (`L012.html`)
-- Trading algorítmico (`L013.html`)
-- Futuro del FinTech (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FIN-006.
+- Comprender los fundamentos de gestión de riesgos financieros.
+- Aplicar los conceptos de gestión de riesgos financieros en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de riesgos financieros.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de gestión de riesgos financieros.
+- Describir procesos relacionados con gestión de riesgos financieros.
+- Aplicar gestión de riesgos financieros en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

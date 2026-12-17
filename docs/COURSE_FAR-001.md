@@ -1,86 +1,70 @@
-# Introducción a la Farmacia
+# COURSE_FAR-001
 
-**ID:** FAR-001
-**Facultad:** FAR
-**Departamento:** N/A
-**Descripción del Departamento:** Introducción a la Farmacia
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/far-001/index.html
-**Ficha académica:** docs/COURSE_FAR-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Introducción a la Farmacia y Biotecnología**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fundamentos de farmacia: historia, desarrollo de fármacos, formas farmacéuticas, administración de medicamentos, laboratorio farmacéutico y práctica farmacéutica. Curso de nivel L0 para personas sin conocimientos previos de farmacia.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de introducción a la farmacia.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de introducción a la farmacia en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | FAR-001 |
+| **slug** | introduccion-a-la-farmacia-y-biotecnologia |
+| **title** | Introducción a la Farmacia y Biotecnología |
+| **faculty_id** | FAR |
+| **department_id** | FAR-far |
+| **description** | Fundamentos de la farmacia y biotecnología: desarrollo de medicamentos, biotecnología, control de calidad farmacéutica y aplicaciones terapéuticas. Curso de nivel L0 para personas sin conocimientos previos. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L0-L1 interesados en introducción a la farmacia.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos de farmacia
-- Historia de la farmacia (`L001.html`)
-- ¿Qué es la farmacia? (`L002.html`)
-- Áreas de la práctica farmacéutica (`L003.html`)
-- Ciclo de vida del medicamento (`L004.html`)
-- Impacto de los fármacos en la salud (`L005.html`)
-
-### Módulo 2: Formas farmacéuticas
-- Formas sólidas (comprimidos, cápsulas) (`L006.html`)
-- Formas líquidas (soluciones, suspensiones) (`L007.html`)
-- Formas semisólidas (ungüentos, cremas) (`L008.html`)
-- Formas parenterales (inyectables) (`L009.html`)
-- Formas de liberación modificada (`L010.html`)
-
-### Módulo 3: Laboratorio y práctica
-- Técnicas de laboratorio farmacéutico (`L011.html`)
-- Control de calidad de medicamentos (`L012.html`)
-- Dispensación de medicamentos (`L013.html`)
-- Atención farmacéutica (`L014.html`)
+- Ninguno (none): Ninguno
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso FAR-001.
+- Comprender los fundamentos de introducción a la farmacia y biotecnología.
+- Aplicar los conceptos de introducción a la farmacia y biotecnología en casos prácticos.
+- Evaluar los resultados de aprendizaje de introducción a la farmacia y biotecnología.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de introducción a la farmacia y biotecnología.
+- Describir procesos relacionados con introducción a la farmacia y biotecnología.
+- Aplicar introducción a la farmacia y biotecnología en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Deportes Colectivos y Técnicas
+# COURSE_DEP-005
 
-**ID:** DEP-005
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Deportes Colectivos y Técnicas
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-005/index.html
-**Ficha académica:** docs/COURSE_DEP-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Deportes Colectivos y Técnicas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Fútbol, baloncesto, voleibol, balonmano y otros deportes de equipo: reglas, tácticas individuales y colectivas, posiciones, jugadas y entrenamiento específico por deporte. Nivel L2-L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-005 |
+| **slug** | deportes-colectivos-y-tecnicas |
+| **title** | Deportes Colectivos y Técnicas |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Deportes colectivos, técnicas de baloncesto, fútbol, voleibol, estrategia de equipo, juego en grupo y táctica deportiva. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de deportes colectivos y técnicas.
+- Aplicar los conceptos de deportes colectivos y técnicas en casos prácticos.
+- Evaluar los resultados de aprendizaje de deportes colectivos y técnicas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de deportes colectivos y técnicas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2-L3 interesados en deportes colectivos y técnicas.
+- Identificar elementos clave de deportes colectivos y técnicas.
+- Describir procesos relacionados con deportes colectivos y técnicas.
+- Aplicar deportes colectivos y técnicas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fútbol y baloncesto
-- Reglas y fundamentos del fútbol (`L001.html`)
-- Tácticas individuales y colectivas en fútbol (`L002.html`)
-- Reglas y fundamentos del baloncesto (`L003.html`)
-- Tácticas ofensivas y defensivas en baloncesto (`L004.html`)
-- Entrenamiento específico para deportes con balón (`L005.html`)
-
-### Módulo 2: Voleibol y balonmano
-- Reglas y fundamentos del voleibol (`L006.html`)
-- Sistemas de juego en voleibol (`L007.html`)
-- Reglas y fundamentos del balonmano (`L008.html`)
-- Tácticas de ataque y defensa en balonmano (`L009.html`)
-- Entrenamiento específico para deportes de red y contacto (`L010.html`)
-
-### Módulo 3: Arbitraje y organización de torneos
-- Arbitraje básico en deportes colectivos (`L011.html`)
-- Organización de torneos y ligas (`L012.html`)
-- Gestión de equipos y capitaneos (`L013.html`)
-- Psicología del deporte colectivo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Fundamentos de Negocios
+# COURSE_NEG-001
 
-**ID:** NEG-001
-**Facultad:** NEG
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Negocios
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/neg-001/index.html
-**Ficha académica:** docs/COURSE_NEG-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Negocios**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción al mundo de los negocios: tipos de empresas, funciones empresariales, cómo crear un negocio desde cero y conceptos básicos de gestión emprendedora. Curso de nivel L0 para personas sin experiencia en negocios.
+| Campo | Valor |
+|-------|-------|
+| **id** | NEG-001 |
+| **slug** | fundamentos-de-negocios |
+| **title** | Fundamentos de Negocios |
+| **faculty_id** | NEG |
+| **department_id** | NEG-neg |
+| **description** | Curso introductorio de administración de negocios. Cubre planeación estratégica, gestión de operaciones, recursos humanos y finanzas empresariales básicas. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundamentos de negocios.
+- Aplicar los conceptos de fundamentos de negocios en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de negocios.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundamentos de negocios en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en fundamentos de negocios.
+- Identificar elementos clave de fundamentos de negocios.
+- Describir procesos relacionados con fundamentos de negocios.
+- Aplicar fundamentos de negocios en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Introducción a los negocios
-- Qué es un negocio y para qué sirve (`L001.html`)
-- Tipos de empresas y formas jurídicas (`L002.html`)
-- Funciones clave de un negocio (`L003.html`)
-- Emprender vs trabajar por cuenta ajena (`L004.html`)
-- El ecosistema empresarial (`L005.html`)
-
-### Módulo 2: Crear tu negocio
-- Validar tu idea de negocio (`L006.html`)
-- Estudiar tu mercado objetivo (`L007.html`)
-- Definir tu producto o servicio (`L008.html`)
-- Registrar tu empresa (`L009.html`)
-- Lanzar tu primer negocio (`L010.html`)
-
-### Módulo 3: Gestión básica
-- Planificación empresarial (`L011.html`)
-- Administrar recursos básicos (`L012.html`)
-- Atender a tus primeros clientes (`L013.html`)
-- Mantener tu negocio operativo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso NEG-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

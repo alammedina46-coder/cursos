@@ -1,86 +1,70 @@
-# Cultura Organizacional y Clima Laboral
+# COURSE_REC-007
 
-**ID:** REC-007
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Cultura Organizacional y Clima Laboral
-**Nivel:** L2-L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-007/index.html
-**Ficha académica:** docs/COURSE_REC-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Relaciones Laborales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Definición y medición de cultura, clima laboral, compromiso de empleados, employer experience, diversidad e inclusión, valores organizacionales y transformación cultural. Nivel L2-L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de cultura organizacional y clima laboral.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de cultura organizacional y clima laboral en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-007 |
+| **slug** | relaciones-laborales |
+| **title** | Relaciones Laborales |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Relaciones laborales, negociación colectiva, sindicatos, conflictos laborales, convenios colectivos y gestión de relaciones laborales. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L2-L3 interesados en cultura organizacional y clima laboral.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Cultura organizacional
-- ¿Qué es la cultura organizacional? (`L001.html`)
-- Tipos de cultura organizacional (`L002.html`)
-- Valores y misión de la empresa (`L003.html`)
-- Transmisión de la cultura (`L004.html`)
-- Cambio cultural (`L005.html`)
-
-### Módulo 2: Clima laboral y compromiso
-- Clima laboral vs cultura (`L006.html`)
-- Medición del clima laboral (`L007.html`)
-- Compromiso de empleados (engagement) (`L008.html`)
-- Employer experience (`L009.html`)
-- Bienestar en el trabajo (`L010.html`)
-
-### Módulo 3: Diversidad e inclusión
-- Diversidad, equidad e inclusión (DEI) (`L011.html`)
-- Políticas de inclusión (`L012.html`)
-- Gestión de la diversidad (`L013.html`)
-- Futuro de la cultura organizacional (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-007.
+- Comprender los fundamentos de relaciones laborales.
+- Aplicar los conceptos de relaciones laborales en casos prácticos.
+- Evaluar los resultados de aprendizaje de relaciones laborales.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de relaciones laborales.
+- Describir procesos relacionados con relaciones laborales.
+- Aplicar relaciones laborales en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

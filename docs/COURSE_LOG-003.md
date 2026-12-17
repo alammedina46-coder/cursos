@@ -1,86 +1,70 @@
-# Transporte y Distribución
+# COURSE_LOG-003
 
-**ID:** LOG-003
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Transporte y Distribución
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-003/index.html
-**Ficha académica:** docs/COURSE_LOG-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Transporte y Distribución**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modos de transporte, planificación de rutas, gestión de flotas, carga y descarga, normativa de transporte, documentación y logística de distribución. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-003 |
+| **slug** | transporte-y-distribucion |
+| **title** | Transporte y Distribución |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Transporte y distribución, modos de transporte, planificación de rutas, gestión de flotas, última milla y logística urbana. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de transporte y distribución.
+- Aplicar los conceptos de transporte y distribución en casos prácticos.
+- Evaluar los resultados de aprendizaje de transporte y distribución.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de transporte y distribución en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en transporte y distribución.
+- Identificar elementos clave de transporte y distribución.
+- Describir procesos relacionados con transporte y distribución.
+- Aplicar transporte y distribución en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Modos de transporte
-- Transporte por carretera (`L001.html`)
-- Transporte ferroviario (`L002.html`)
-- Transporte marítimo (`L003.html`)
-- Transporte aéreo (`L004.html`)
-- Transporte intermodal (`L005.html`)
-
-### Módulo 2: Planificación y rutas
-- Planificación de rutas (`L006.html`)
-- Optimización de rutas (VRP) (`L007.html`)
-- Carga y consolidación (`L008.html`)
-- Rutas de distribución urbana (`L009.html`)
-- Logística reversa (`L010.html`)
-
-### Módulo 3: Gestión de flotas y normativa
-- Gestión de flotas (`L011.html`)
-- Mantenimiento de vehículos (`L012.html`)
-- Normativa de transporte (`L013.html`)
-- Documentación de transporte (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

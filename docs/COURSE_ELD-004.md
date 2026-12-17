@@ -1,68 +1,100 @@
 # COURSE_ELD-004
 
-**ID:** ELD-004
-**Facultad:** ELD
-**Departamento:** ELD-RESID
-**Descripción del departamento:** Regulación de Residuos y Economía Circular
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/eld-004/index.html
-**Ficha académica:** docs/COURSE_ELD-004.md
-**Fecha de creación:** 2026-12-12
-**Descripción:** Marco legal de gestión de residuos, economía circular, responsabilidad extendida del productor y ciclo de vida de productos.
-**Prerrequisitos:**
-- ELD-001 (obligatorio)
-- ELD-003 (recomendado)
-**Objetivos:**
-- Regular la gestión de residuos sólidos
-- Aplicar principios de economía circular
-- Entender responsabilidad extendida del productor
-- Analizar ciclo de vida de productos
-**Competencias:**
-- Regular gestión de residuos
-- Aplicar economía circular
-- Diseñar responsabilidades del productor
-**Audiencia:** Estudiantes de derecho, ciencias ambientales y políticas públicas
-**Duración:** 6-8 semanas
-**Módulos y lecciones:**
-- Gestión de Residuos Sólidos (4 lecciones)
-- Economía Circular (4 lecciones)
-- Responsabilidad y Regulación (4 lecciones)
-- Ciclo de Vida y Sostenibilidad (2 lecciones)
-  - Módulo 1, Lección 1: Clasificación de residuos (L001.html)
-  - Módulo 1, Lección 2: Generación y manejo de residuos (L002.html)
-  - Módulo 1, Lección 3: Disposición final y rellenos sanitarios (L003.html)
-  - Módulo 1, Lección 4: Evaluación módulo 1 (L004.html)
-  - Módulo 2, Lección 1: Principios de economía circular (L005.html)
-  - Módulo 2, Lección 2: Diseño de productos sostenibles (L006.html)
-  - Módulo 2, Lección 3: Reutilización y reciclaje (L007.html)
-  - Módulo 2, Lección 4: Evaluación módulo 2 (L008.html)
-  - Módulo 3, Lección 1: Responsabilidad extendida del productor (L009.html)
-  - Módulo 3, Lección 2: Reglamentos de envases y embalajes (L010.html)
-  - Módulo 3, Lección 3: Residuos peligrosos (L011.html)
-  - Módulo 3, Lección 4: Evaluación módulo 3 (L012.html)
-  - Módulo 4, Lección 1: Análisis de ciclo de vida de productos (L013.html)
-  - Módulo 4, Lección 2: Certificaciones ambientales (L014.html)
-**Proyecto final:** Plan de gestión de residuos con principios de economía circular y responsabilidad extendida del productor.
-**Bibliografía:**
-- Ellen MacArthur Foundation (2019) Economía Circular
-- Directive 2008/98/CE (2008) Residuos
-- Geissdoerfer (2017) Circular Economy
-**Checklist de publicación (13 ítems):**
-- [ ] 1. ID único y formato correcto
-- [ ] 2. Facultad y departamento definidos
-- [ ] 3. Nivel académico especificado
-- [ ] 4. Descripción completa del curso
-- [ ] 5. Prerrequisitos documentados
-- [ ] 6. Objetivos de aprendizaje claros
-- [ ] 7. Competencias definidas
-- [ ] 8. Audiencia objetivo identificada
-- [ ] 9. Duración estimada
-- [ ] 10. Módulos y lecciones con IDs
-- [ ] 11. Proyecto final definido
-- [ ] 12. Bibliografía incluida
-- [ ] 13. Lecciones con 13 bloques (pendiente de desarrollo completo)
-**5 tipos de evaluación:** Diagnóstica, formativa, sumativa, auténtica, de desempeño
-**Control de versiones:** v1.0.0 - 2026-12-12 - Versión inicial
+**Ficha académica y contenido del curso: Regulación de Residuos y Economía Circular**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
+
+---
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | ELD-004 |
+| **slug** | regulacion-de-residuos-y-economia-circular |
+| **title** | Regulación de Residuos y Economía Circular |
+| **faculty_id** | ELD |
+| **department_id** | ELD-eld |
+| **description** | Marco legal de gestión de residuos, economía circular, responsabilidad extendida del productor y ciclo de vida de productos. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
+---
+
+## 2. Prerrequisitos
+
+- Ninguno (recommended): Conocimientos previos del nivel anterior
+
+---
+
+## 3. Objetivos de Aprendizaje
+
+- Comprender los fundamentos de regulación de residuos y economía circular.
+- Aplicar los conceptos de regulación de residuos y economía circular en casos prácticos.
+- Evaluar los resultados de aprendizaje de regulación de residuos y economía circular.
+
+---
+
+## 4. Competencias
+
+- Identificar elementos clave de regulación de residuos y economía circular.
+- Describir procesos relacionados con regulación de residuos y economía circular.
+- Aplicar regulación de residuos y economía circular en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
+
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
+
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

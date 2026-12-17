@@ -1,88 +1,70 @@
-# Proteómica y Espectrometría de Masas
+# COURSE_BIF-006
 
-**ID:** BIF-006
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Proteómica y Espectrometría de Masas
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-006/index.html
-**Ficha académica:** docs/COURSE_BIF-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proteómica y Espectrometría de Masas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Análisis de proteínas mediante espectrometría de masas: identificación de proteínas, cuantificación proteómica, modificaciones postraduccionales y análisis de interacciones proteicas.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-006 |
+| **slug** | proteomica-y-espectrometria-de-masas |
+| **title** | Proteómica y Espectrometría de Masas |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Análisis de proteínas mediante espectrometría de masas: identificación de proteínas, cuantificación proteómica, modificaciones postraduccionales y análisis de interacciones proteicas. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proteómica y espectrometría de masas.
+- Aplicar los conceptos de proteómica y espectrometría de masas en casos prácticos.
+- Evaluar los resultados de aprendizaje de proteómica y espectrometría de masas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proteómica y espectrometría de masas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en proteómica y espectrometría de masas.
+- Identificar elementos clave de proteómica y espectrometría de masas.
+- Describir procesos relacionados con proteómica y espectrometría de masas.
+- Aplicar proteómica y espectrometría de masas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de Proteómica
-- ¿Qué es la proteómica? (`L001.html`)
-- Espectrometría de masas (`L002.html`)
-- Identificación de proteínas (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Análisis de Espectros
-- Búsqueda de péptidos (`L005.html`)
-- Validación de identificaciones (`L006.html`)
-- Filtro de falsos positivos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Cuantificación Proteómica
-- Etiquetado y cuantificación (`L009.html`)
-- Proteómica sin etiquetado (`L010.html`)
-- Análisis diferencial de proteínas (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Modificaciones e Interacciones
-- Modificaciones postraduccionales (`L013.html`)
-- Interacciones proteína-proteína (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

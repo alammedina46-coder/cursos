@@ -1,86 +1,70 @@
-# Diseño de Joyería
+# COURSE_JOY-003
 
-**ID:** JOY-003
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Diseño de Joyería
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-003/index.html
-**Ficha académica:** docs/COURSE_JOY-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diseño de Joyería**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Diseño de piezas de joyería: dibujo de joyas, representación en 2D y 3D, creación de colecciones, diseño personalizado y fundamentos de estética joyera. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-003 |
+| **slug** | diseno-de-joyeria |
+| **title** | Diseño de Joyería |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Diseño de joyería, bocetos, renderizado 3D, creación de diseños originales, y desarrollo de colecciones de joyas. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de diseño de joyería.
+- Aplicar los conceptos de diseño de joyería en casos prácticos.
+- Evaluar los resultados de aprendizaje de diseño de joyería.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de diseño de joyería en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en diseño de joyería.
+- Identificar elementos clave de diseño de joyería.
+- Describir procesos relacionados con diseño de joyería.
+- Aplicar diseño de joyería en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Dibujo y representación
-- Dibujo de joyas a mano alzada (`L001.html`)
-- Representación de metales y piedras en dibujo (`L002.html`)
-- Vistas ortogonales y perspectiva (`L003.html`)
-- Dibujo técnico de joyería (`L004.html`)
-- Moodboard y concepto de colección (`L005.html`)
-
-### Módulo 2: Diseño digital
-- Software de diseño de joyería (Rhino, Matrix, etc.) (`L006.html`)
-- Modelado 3D de joyas (`L007.html`)
-- Renderizado de piezas de joyería (`L008.html`)
-- Impresión 3D para joyería (`L009.html`)
-- Diseño personalizado para clientes (`L010.html`)
-
-### Módulo 3: Colecciones y estilo
-- Desarrollo de colección de joyería (`L011.html`)
-- Estilos de joyería (clásico, moderno, vanguardista) (`L012.html`)
-- Joyería de autor y firma personal (`L013.html`)
-- Proyecto final: colección de joyería diseñada (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

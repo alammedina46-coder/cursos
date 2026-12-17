@@ -1,86 +1,70 @@
-# Estética Avanzada y Terapias de Belleza
+# COURSE_PEL-010
 
-**ID:** PEL-010
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Estética Avanzada y Terapias de Belleza
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-010/index.html
-**Ficha académica:** docs/COURSE_PEL-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Estética Avanzada y Terapias de Belleza**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Terapias avanzadas: masajes relajantes, tratamientos corporales, envolturas, exfoliación corporal, aromaterapia y servicios de bienestar integral en centros de estética. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-010 |
+| **slug** | estetica-avanzada-y-terapias-de-belleza |
+| **title** | Estética Avanzada y Terapias de Belleza |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Estética avanzada, terapias de belleza, tratamientos corporales, envolturas, masajes y servicios de spa integral. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de estética avanzada y terapias de belleza.
+- Aplicar los conceptos de estética avanzada y terapias de belleza en casos prácticos.
+- Evaluar los resultados de aprendizaje de estética avanzada y terapias de belleza.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de estética avanzada y terapias de belleza en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en estética avanzada y terapias de belleza.
+- Identificar elementos clave de estética avanzada y terapias de belleza.
+- Describir procesos relacionados con estética avanzada y terapias de belleza.
+- Aplicar estética avanzada y terapias de belleza en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Terapias corporales
-- Masajes relajantes y terapéuticos (`L001.html`)
-- Masaje drenante y anticelulítico (`L002.html`)
-- Envolturas corporales (`L003.html`)
-- Exfoliación corporal (`L004.html`)
-- Tratamientos para celulitis y flacidez (`L005.html`)
-
-### Módulo 2: Bienestar y aromaterapia
-- Aromaterapia y aceites esenciales (`L006.html`)
-- Terapias de relajación y bienestar (`L007.html`)
-- Hidroterapia y tratamientos de agua (`L008.html`)
-- Spa y experiencias de bienestar (`L009.html`)
-- Diseño de menú de servicios de spa (`L010.html`)
-
-### Módulo 3: Gestión de servicios avanzados
-- Protocolos de tratamiento corporal (`L011.html`)
-- Combinación de servicios faciales y corporales (`L012.html`)
-- Experiencia de cliente en spa (`L013.html`)
-- Proyecto final: programa de bienestar completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

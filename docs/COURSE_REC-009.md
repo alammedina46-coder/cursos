@@ -1,86 +1,70 @@
-# Diversidad, Equidad e Inclusión (DEI)
+# COURSE_REC-009
 
-**ID:** REC-009
-**Facultad:** REC
-**Departamento:** N/A
-**Descripción del Departamento:** Diversidad, Equidad e Inclusión (DEI)
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rec-009/index.html
-**Ficha académica:** docs/COURSE_REC-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Planificación de Recursos Humanos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Programas DEI, sesgos inconscientes, inclusión de grupos subrepresentados, accesibilidad, equidad de género, multiculturalidad y políticas de inclusión. Nivel L3.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de diversidad, equidad e inclusión (dei).
-
----
-
-## Competencias
-
-- Aplicar conocimientos de diversidad, equidad e inclusión (dei) en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | REC-009 |
+| **slug** | planificacion-de-recursos-humanos |
+| **title** | Planificación de Recursos Humanos |
+| **faculty_id** | REC |
+| **department_id** | REC-rec |
+| **description** | Planificación de recursos humanos, planificación de personal, planificación de sucesión y diseño organizacional. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L3 interesados en diversidad, equidad e inclusión (dei).
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Fundamentos DEI
-- Conceptos de diversidad, equidad e inclusión (`L001.html`)
-- Sesgos inconscientes (`L002.html`)
-- Microagresiones y discriminación (`L003.html`)
-- Privilegio y poder (`L004.html`)
-- Interseccionalidad (`L005.html`)
-
-### Módulo 2: Grupos subrepresentados
-- Equidad de género (`L006.html`)
-- Inclusión de personas con discapacidad (`L007.html`)
-- Inclusión LGBTIQ+ (`L008.html`)
-- Diversidad étnica y racial (`L009.html`)
-- Diversidad generacional (`L010.html`)
-
-### Módulo 3: Políticas y programas DEI
-- Diseño de programas DEI (`L011.html`)
-- Medición de DEI (`L012.html`)
-- Accesibilidad en el lugar de trabajo (`L013.html`)
-- Futuro de DEI en las organizaciones (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso REC-009.
+- Comprender los fundamentos de planificación de recursos humanos.
+- Aplicar los conceptos de planificación de recursos humanos en casos prácticos.
+- Evaluar los resultados de aprendizaje de planificación de recursos humanos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de planificación de recursos humanos.
+- Describir procesos relacionados con planificación de recursos humanos.
+- Aplicar planificación de recursos humanos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

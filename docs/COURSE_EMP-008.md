@@ -1,86 +1,70 @@
-# Crecimiento y Escalamiento
+# COURSE_EMP-008
 
-**ID:** EMP-008
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Crecimiento y Escalamiento
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-008/index.html
-**Ficha académica:** docs/COURSE_EMP-008.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Crecimiento y Escalamiento**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estrategias para hacer crecer tu negocio: adquisición de clientes, retención, expansión a nuevos mercados, automatización y crecimiento sostenible. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-008 |
+| **slug** | crecimiento-y-escalamiento |
+| **title** | Crecimiento y Escalamiento |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Estrategias de crecimiento, cómo escalar operaciones y mantener la calidad al crecer. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de crecimiento y escalamiento.
+- Aplicar los conceptos de crecimiento y escalamiento en casos prácticos.
+- Evaluar los resultados de aprendizaje de crecimiento y escalamiento.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de crecimiento y escalamiento en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en crecimiento y escalamiento.
+- Identificar elementos clave de crecimiento y escalamiento.
+- Describir procesos relacionados con crecimiento y escalamiento.
+- Aplicar crecimiento y escalamiento en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Crecimiento orgánico
-- Qué es el crecimiento sostenible (`L001.html`)
-- Adquisición de clientes (CAC) (`L002.html`)
-- Retención y lealtad del cliente (`L003.html`)
-- Referidos y boca a boca (`L004.html`)
-- Ciclo de crecimiento (growth loop) (`L005.html`)
-
-### Módulo 2: Escalar el negocio
-- Cuándo escalar tu empresa (`L006.html`)
-- Automatizar procesos clave (`L007.html`)
-- Contratar tu primer equipo (`L008.html`)
-- Expandir a nuevos mercados (`L009.html`)
-- Lanzar nuevos productos o servicios (`L010.html`)
-
-### Módulo 3: Gestionar el crecimiento
-- Métricas de crecimiento (north star metric) (`L011.html`)
-- Controlar el flujo de caja al crecer (`L012.html`)
-- Mantener la cultura al crecer (`L013.html`)
-- Evitar errores comunes de escalamiento (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-008.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

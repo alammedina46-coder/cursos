@@ -1,88 +1,70 @@
-# Arqueología y Patrimonio Cultural
+# COURSE_ANT-004
 
-**ID:** ANT-004
-**Facultad:** ANT
-**Departamento:** N/A
-**Descripción del Departamento:** Arqueología y Patrimonio Cultural
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ant-004/index.html
-**Ficha académica:** docs/COURSE_ANT-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Arqueología y Patrimonio Cultural**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Métodos arqueológicos: excavación, datación, análisis de materiales, gestión del patrimonio y conservación de sitios arqueológicos.
+| Campo | Valor |
+|-------|-------|
+| **id** | ANT-004 |
+| **slug** | arqueologia-y-patrimonio-cultural |
+| **title** | Arqueología y Patrimonio Cultural |
+| **faculty_id** | ANT |
+| **department_id** | ANT-ant |
+| **description** | Métodos arqueológicos: excavación, datación, análisis de materiales, gestión del patrimonio y conservación de sitios arqueológicos. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de arqueología y patrimonio cultural.
+- Aplicar los conceptos de arqueología y patrimonio cultural en casos prácticos.
+- Evaluar los resultados de aprendizaje de arqueología y patrimonio cultural.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de arqueología y patrimonio cultural en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en arqueología y patrimonio cultural.
+- Identificar elementos clave de arqueología y patrimonio cultural.
+- Describir procesos relacionados con arqueología y patrimonio cultural.
+- Aplicar arqueología y patrimonio cultural en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Métodos Arqueológicos
-- Prospección y excavación (`L001.html`)
-- Estratigrafía arqueológica (`L002.html`)
-- Registro y documentación (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Datación y Análisis
-- Métodos de datación relativa (`L005.html`)
-- Métodos de datación absoluta (`L006.html`)
-- Análisis de materiales (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Patrimonio Cultural
-- Gestión del patrimonio (`L009.html`)
-- Conservación de sitios (`L010.html`)
-- Legislación patrimonial (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Arqueología Pública
-- Divulgación arqueológica (`L013.html`)
-- Arqueología y comunidad (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ANT-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

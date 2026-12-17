@@ -1,88 +1,70 @@
-# Web Mapping y Cartografía en la Nube
+# COURSE_GIS-009
 
-**ID:** GIS-009
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Web Mapping y Cartografía en la Nube
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-009/index.html
-**Ficha académica:** docs/COURSE_GIS-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Web Mapping y Cartografía en la Nube**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Publicación de mapas en la web: servicios OGC, WMS/WMTS, WFS, tiles vectoriales, Mapbox, Leaflet, aplicaciones web SIG y cartografía en la nube.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-009 |
+| **slug** | web-mapping-y-cartografia-en-la-nube |
+| **title** | Web Mapping y Cartografía en la Nube |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Publicación de mapas en la web: servicios OGC, WMS/WMTS, WFS, tiles vectoriales, Mapbox, Leaflet, aplicaciones web SIG y cartografía en la nube. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de web mapping y cartografía en la nube.
+- Aplicar los conceptos de web mapping y cartografía en la nube en casos prácticos.
+- Evaluar los resultados de aprendizaje de web mapping y cartografía en la nube.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de web mapping y cartografía en la nube en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en web mapping y cartografía en la nube.
+- Identificar elementos clave de web mapping y cartografía en la nube.
+- Describir procesos relacionados con web mapping y cartografía en la nube.
+- Aplicar web mapping y cartografía en la nube en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Servicios Web GIS
-- Estándares OGC: WMS, WMTS, WFS (`L001.html`)
-- Servicios de mapas en la nube (`L002.html`)
-- Tiles vectoriales y ráster (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Desarrollo de Aplicaciones Web
-- Leaflet y OpenLayers (`L005.html`)
-- Mapbox GL JS (`L006.html`)
-- Interactividad y popups (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Cartografía en la Nube
-- Plataformas de mapeo en la nube (`L009.html`)
-- Publicación y alojamiento (`L010.html`)
-- APIs de mapas web (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Proyecto Web Mapping
-- Desarrollo de aplicación web SIG (`L013.html`)
-- Despliegue y documentación (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

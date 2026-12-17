@@ -1,86 +1,70 @@
-# Gestión de Inventarios
+# COURSE_LOG-002
 
-**ID:** LOG-002
-**Facultad:** LOG
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Inventarios
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/log-002/index.html
-**Ficha académica:** docs/COURSE_LOG-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Almacenes**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Modelos de inventario, lote económico, punto de reorden, inventario justo a tiempo (JIT), ABC analysis, control de existencias y optimización de stock. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de gestión de inventarios.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de gestión de inventarios en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | LOG-002 |
+| **slug** | gestion-de-almacenes |
+| **title** | Gestión de Almacenes |
+| **faculty_id** | LOG |
+| **department_id** | LOG-log |
+| **description** | Gestión de almacenes, operaciones de almacenamiento, picking, packing, control de inventarios y optimización de espacios. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en gestión de inventarios.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Modelos de inventario
-- Tipos de inventario (`L001.html`)
-- Costo de mantener inventario (`L002.html`)
-- Costo de falta de existencias (`L003.html`)
-- Nivel de servicio (`L004.html`)
-- Demanda y pronóstico (`L005.html`)
-
-### Módulo 2: Modelos de control
-- Lote económico de pedido (EOQ) (`L006.html`)
-- Punto de reorden (`L007.html`)
-- Sistema de revisión periódica (`L008.html`)
-- Inventario justo a tiempo (JIT) (`L009.html`)
-- Kanban y pull system (`L010.html`)
-
-### Módulo 3: Clasificación y optimización
-- Análisis ABC (`L011.html`)
-- Análisis XYZ (`L012.html`)
-- Optimización de stock de seguridad (`L013.html`)
-- Indicadores de desempeño de inventario (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LOG-002.
+- Comprender los fundamentos de gestión de almacenes.
+- Aplicar los conceptos de gestión de almacenes en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de almacenes.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de gestión de almacenes.
+- Describir procesos relacionados con gestión de almacenes.
+- Aplicar gestión de almacenes en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,88 +1,70 @@
-# Teledetección y Procesamiento de Imágenes Satelitales
+# COURSE_GIS-004
 
-**ID:** GIS-004
-**Facultad:** GIS
-**Departamento:** N/A
-**Descripción del Departamento:** Teledetección y Procesamiento de Imágenes Satelitales
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/gis-004/index.html
-**Ficha académica:** docs/COURSE_GIS-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Teledetección y Procesamiento de Imágenes Satelitales**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Adquisición, procesamiento y análisis de imágenes de satélite y aérea: bandas espectrales, índices de vegetación, clasificación supervisada y no supervisada, detección de cambios.
+| Campo | Valor |
+|-------|-------|
+| **id** | GIS-004 |
+| **slug** | teledeteccion-y-procesamiento-de-imagenes-satelitales |
+| **title** | Teledetección y Procesamiento de Imágenes Satelitales |
+| **faculty_id** | GIS |
+| **department_id** | GIS-gis |
+| **description** | Adquisición, procesamiento y análisis de imágenes de satélite y aérea: bandas espectrales, índices de vegetación, clasificación supervisada y no supervisada, detección de cambios. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de teledetección y procesamiento de imágenes satelitales.
+- Aplicar los conceptos de teledetección y procesamiento de imágenes satelitales en casos prácticos.
+- Evaluar los resultados de aprendizaje de teledetección y procesamiento de imágenes satelitales.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de teledetección y procesamiento de imágenes satelitales en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en teledetección y procesamiento de imágenes satelitales.
+- Identificar elementos clave de teledetección y procesamiento de imágenes satelitales.
+- Describir procesos relacionados con teledetección y procesamiento de imágenes satelitales.
+- Aplicar teledetección y procesamiento de imágenes satelitales en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Fundamentos de Teledetección
-- Sensores remotos y plataformas (`L001.html`)
-- Espectro electromagnético (`L002.html`)
-- undefined (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Preprocesamiento de Imágenes
-- Corrección radiométrica y atmosférica (`L005.html`)
-- Georreferenciación y ortorectificación (`L006.html`)
-- Mejoras de imagen (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Índices Espectrales
-- NDVI e índices de vegetación (`L009.html`)
-- Índices de agua y suelo (`L010.html`)
-- Aplicaciones de índices (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Clasificación y Cambio
-- Clasificación supervisada y no supervisada (`L013.html`)
-- Detección de cambios multitemporal (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso GIS-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Control y Automatización Industrial
+# COURSE_ROB-005
 
-**ID:** ROB-005
-**Facultad:** ROB
-**Departamento:** N/A
-**Descripción del Departamento:** Control y Automatización Industrial
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/rob-005/index.html
-**Ficha académica:** docs/COURSE_ROB-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Control y Automatización Industrial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Sistemas de control, PLC, automatización de procesos, lógica escalera, SCADA y integración de sistemas robóticos en la industria. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | ROB-005 |
+| **slug** | control-y-automatizacion-industrial |
+| **title** | Control y Automatización Industrial |
+| **faculty_id** | ROB |
+| **department_id** | ROB-rob |
+| **description** | Sistemas de control, PLC, automatización de procesos, lógica escalera, SCADA e integración de sistemas robóticos en la industria. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de control y automatización industrial.
+- Aplicar los conceptos de control y automatización industrial en casos prácticos.
+- Evaluar los resultados de aprendizaje de control y automatización industrial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de control y automatización industrial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en control y automatización industrial.
+- Identificar elementos clave de control y automatización industrial.
+- Describir procesos relacionados con control y automatización industrial.
+- Aplicar control y automatización industrial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Controladores lógicos programables
-- Introducción a los PLC (`L001.html`)
-- Lenguaje de diagrama de escalera (`L002.html`)
-- Entradas y salidas digitales (`L003.html`)
-- Entradas y salidas analógicas (`L004.html`)
-- Programación de PLC (`L005.html`)
-
-### Módulo 2: Automatización de procesos
-- Sensores industriales (`L006.html`)
-- Actuadores industriales (`L007.html`)
-- Circuitos de control (`L008.html`)
-- Seguridad en automatización (`L009.html`)
-- Mantenimiento preventivo (`L010.html`)
-
-### Módulo 3: SCADA e integración
-- Sistemas SCADA (`L011.html`)
-- HMI (Interfaz humano-máquina) (`L012.html`)
-- Comunicación industrial (`L013.html`)
-- Integración robot-PLC (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso ROB-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

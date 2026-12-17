@@ -1,86 +1,70 @@
-# Entrenamiento Personal y Coaching Deportivo
+# COURSE_DEP-006
 
-**ID:** DEP-006
-**Facultad:** DEP
-**Departamento:** N/A
-**Descripción del Departamento:** Entrenamiento Personal y Coaching Deportivo
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/dep-006/index.html
-**Ficha académica:** docs/COURSE_DEP-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Entrenamiento Personal y Coaching Deportivo**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Entrenamiento personal individualizado: evaluación de condición física, diseño de programas personalizados, coaching motivacional, seguimiento de progreso y atención al cliente en entrenamiento personal. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | DEP-006 |
+| **slug** | entrenamiento-personal-y-coaching-deportivo |
+| **title** | Entrenamiento Personal y Coaching Deportivo |
+| **faculty_id** | DEP |
+| **department_id** | DEP-dep |
+| **description** | Entrenamiento personal, evaluación de condición física, diseño de programas individualizados, coaching deportivo y seguimiento de clientes. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de entrenamiento personal y coaching deportivo.
+- Aplicar los conceptos de entrenamiento personal y coaching deportivo en casos prácticos.
+- Evaluar los resultados de aprendizaje de entrenamiento personal y coaching deportivo.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de entrenamiento personal y coaching deportivo en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en entrenamiento personal y coaching deportivo.
+- Identificar elementos clave de entrenamiento personal y coaching deportivo.
+- Describir procesos relacionados con entrenamiento personal y coaching deportivo.
+- Aplicar entrenamiento personal y coaching deportivo en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Evaluación y diagnóstico
-- Evaluación de condición física inicial (`L001.html`)
-- Pruebas de fuerza, resistencia y flexibilidad (`L002.html`)
-- Análisis de composición corporal (`L003.html`)
-- Entrevista y establecimiento de metas (`L004.html`)
-- Diseño de programas personalizados (`L005.html`)
-
-### Módulo 2: Coaching y motivación
-- Coaching deportivo y motivación (`L006.html`)
-- Comunicación efectiva con clientes (`L007.html`)
-- Superación de barreras y excusas (`L008.html`)
-- Seguimiento y ajuste de programas (`L009.html`)
-- Retención de clientes en entrenamiento personal (`L010.html`)
-
-### Módulo 3: Negocio de entrenamiento personal
-- Modelo de negocio de entrenador personal (`L011.html`)
-- Precios y paquetes de servicios (`L012.html`)
-- Marketing para entrenadores personales (`L013.html`)
-- Gestión de agenda y clientes (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso DEP-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

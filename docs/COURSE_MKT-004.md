@@ -1,86 +1,70 @@
-# Marketing de Contenidos
+# COURSE_MKT-004
 
-**ID:** MKT-004
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Marketing de Contenidos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-004/index.html
-**Ficha académica:** docs/COURSE_MKT-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Marketing de Contenidos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo crear una estrategia de contenidos, producir artículos, videos y otros formatos que atraigan clientes y posicionen tu marca. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-004 |
+| **slug** | marketing-de-contenidos |
+| **title** | Marketing de Contenidos |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Estrategias de marketing de contenidos, crear blogs, videos y contenido que genere leads y ventas. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de marketing de contenidos.
+- Aplicar los conceptos de marketing de contenidos en casos prácticos.
+- Evaluar los resultados de aprendizaje de marketing de contenidos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de marketing de contenidos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en marketing de contenidos.
+- Identificar elementos clave de marketing de contenidos.
+- Describir procesos relacionados con marketing de contenidos.
+- Aplicar marketing de contenidos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estrategia de contenidos
-- Qué es el marketing de contenidos (`L001.html`)
-- Definir tu audiencia de contenidos (`L002.html`)
-- Temas y pilares de contenido (`L003.html`)
-- Formatos de contenido (texto, video, audio) (`L004.html`)
-- Calendario editorial (`L005.html`)
-
-### Módulo 2: Crear contenido
-- Escribir artículos de blog (`L006.html`)
-- Crear videos para YouTube y redes (`L007.html`)
-- Podcasts y contenido de audio (`L008.html`)
-- Infografías y contenido visual (`L009.html`)
-- Reutilizar contenido en múltiples formatos (`L010.html`)
-
-### Módulo 3: Distribuir y medir
-- Distribuir contenido en canales (`L011.html`)
-- SEO para contenidos (`L012.html`)
-- Métricas de contenido (tráfico, engagement) (`L013.html`)
-- Mejorar basado en datos (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

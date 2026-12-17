@@ -1,86 +1,70 @@
-# Gestión de Salón de Belleza
+# COURSE_PEL-009
 
-**ID:** PEL-009
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Salón de Belleza
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-009/index.html
-**Ficha académica:** docs/COURSE_PEL-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Salón de Belleza**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Administración de salones de belleza: operaciones diarias, gestión de citas, atención al cliente, venta de productos, marketing para salones y experiencia del cliente. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-009 |
+| **slug** | gestion-de-salon-de-belleza |
+| **title** | Gestión de Salón de Belleza |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Gestión de salón de belleza, operación de negocio, atención al cliente, gestión de citas, y administración de personal de estética. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de salón de belleza.
+- Aplicar los conceptos de gestión de salón de belleza en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de salón de belleza.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de salón de belleza en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en gestión de salón de belleza.
+- Identificar elementos clave de gestión de salón de belleza.
+- Describir procesos relacionados con gestión de salón de belleza.
+- Aplicar gestión de salón de belleza en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Operaciones de salón
-- Gestión de citas y agenda (`L001.html`)
-- Recepción y atención al cliente (`L002.html`)
-- Operaciones diarias del salón (`L003.html`)
-- Inventarios y productos para la venta (`L004.html`)
-- Higiene y normas de seguridad en el salón (`L005.html`)
-
-### Módulo 2: Marketing y experiencia del cliente
-- Marketing para salones de belleza (`L006.html`)
-- Redes sociales y presencia digital (`L007.html`)
-- Programas de fidelidad y retención (`L008.html`)
-- Venta de productos y upselling (`L009.html`)
-- Experiencia del cliente en el salón (`L010.html`)
-
-### Módulo 3: Finanzas y estrategia
-- Estado de resultados de un salón (`L011.html`)
-- Precios y paquetes de servicios (`L012.html`)
-- Gestión de personal y equipos (`L013.html`)
-- Proyecto final: plan de negocio de salón (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

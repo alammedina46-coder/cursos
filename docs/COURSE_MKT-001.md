@@ -1,86 +1,70 @@
-# Fundamentos de Marketing Digital
+# COURSE_MKT-001
 
-**ID:** MKT-001
-**Facultad:** MKT
-**Departamento:** N/A
-**Descripción del Departamento:** Fundamentos de Marketing Digital
-**Nivel:** L0-L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mkt-001/index.html
-**Ficha académica:** docs/COURSE_MKT-001.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Fundamentos de Marketing Digital**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Introducción al marketing digital: canales, embudo de conversión, métricas básicas, cómo crear presencia digital y atraer clientes por internet. Curso de nivel L0 para personas sin experiencia en marketing.
+| Campo | Valor |
+|-------|-------|
+| **id** | MKT-001 |
+| **slug** | fundamentos-de-marketing-digital |
+| **title** | Fundamentos de Marketing Digital |
+| **faculty_id** | MKT |
+| **department_id** | MKT-mkt |
+| **description** | Curso introductorio de marketing digital. Cubre estrategia de marketing, personal branding, redes sociales y marketing de contenidos para negocios y profesionales independientes. |
+| **academic_level** | L0-L1 |
+| **depth_levels** | ["L0","L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (none): Ninguno
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de fundamentos de marketing digital.
+- Aplicar los conceptos de fundamentos de marketing digital en casos prácticos.
+- Evaluar los resultados de aprendizaje de fundamentos de marketing digital.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de fundamentos de marketing digital en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L0-L1 interesados en fundamentos de marketing digital.
+- Identificar elementos clave de fundamentos de marketing digital.
+- Describir procesos relacionados con fundamentos de marketing digital.
+- Aplicar fundamentos de marketing digital en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Introducción al marketing digital
-- Qué es el marketing digital (`L001.html`)
-- Marketing tradicional vs digital (`L002.html`)
-- El embudo de conversión digital (`L003.html`)
-- Canales de marketing digital (`L004.html`)
-- Métricas básicas de marketing (`L005.html`)
-
-### Módulo 2: Presencia digital
-- Crear tu sitio web o página de aterrizaje (`L006.html`)
-- Perfiles en redes sociales (`L007.html`)
-- Google My Business y directorios (`L008.html`)
-- Coherencia de marca en todos los canales (`L009.html`)
-- Tu primera presencia en línea (`L010.html`)
-
-### Módulo 3: Atraer clientes digitales
-- Tráfico orgánico vs pago (`L011.html`)
-- Contenido para atraer visitantes (`L012.html`)
-- Captar leads con formularios (`L013.html`)
-- Convertir visitantes en clientes (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MKT-001.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

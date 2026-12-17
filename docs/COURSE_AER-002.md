@@ -1,88 +1,70 @@
-# Aerodinámica I
+# COURSE_AER-002
 
-**ID:** AER-002
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Aerodinámica I
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-002/index.html
-**Ficha académica:** docs/COURSE_AER-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Aerodinámica I**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estudio del flujo de aire sobre cuerpos: ecuaciones de Euler y Navier-Stokes, capa límite, sustentación y arrastre, perfiles alares y alas.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-002 |
+| **slug** | aerodinamica-i |
+| **title** | Aerodinámica I |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Estudio del flujo de aire sobre cuerpos: ecuaciones de Euler y Navier-Stokes, capa límite, sustentación y arrastre, perfiles alares y alas. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de aerodinámica i.
+- Aplicar los conceptos de aerodinámica i en casos prácticos.
+- Evaluar los resultados de aprendizaje de aerodinámica i.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de aerodinámica i en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en aerodinámica i.
+- Identificar elementos clave de aerodinámica i.
+- Describir procesos relacionados con aerodinámica i.
+- Aplicar aerodinámica i en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Flujo Ideal y Ecuaciones de Governing
-- Ecuaciones de continuidad y momento (`L001.html`)
-- Ecuación de Euler (`L002.html`)
-- Flujo potencial (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Capa Límite y Arrastre
-- Capa límite laminar y turbulenta (`L005.html`)
-- Arrastrado de fricción y forma (`L006.html`)
-- Separación de la capa límite (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Sustentación y Perfiles Alares
-- Generación de sustentación (`L009.html`)
-- Perfiles alares NACA (`L010.html`)
-- Alas de alta relación de elongación (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Aplicaciones Aerodinámicas
-- Aerodinámica de aviones (`L013.html`)
-- Túnel de viento y pruebas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

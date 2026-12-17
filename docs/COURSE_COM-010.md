@@ -1,86 +1,70 @@
-# Diplomacia y Protocolo Empresarial
+# COURSE_COM-010
 
-**ID:** COM-010
-**Facultad:** COM
-**Departamento:** N/A
-**Descripción del Departamento:** Diplomacia y Protocolo Empresarial
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/com-010/index.html
-**Ficha académica:** docs/COURSE_COM-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Diplomacia y Protocolo Empresarial**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo manejar situaciones diplomáticas en los negocios, etiqueta profesional, protocolo en reuniones y eventos, y negociar en contextos sensibles. Nivel L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | COM-010 |
+| **slug** | diplomacia-y-protocolo-empresarial |
+| **title** | Diplomacia y Protocolo Empresarial |
+| **faculty_id** | COM |
+| **department_id** | COM-com |
+| **description** | Etiqueta empresarial, protocolo en reuniones y eventos, y diplomacia en contextos sensibles. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de diplomacia y protocolo empresarial.
+- Aplicar los conceptos de diplomacia y protocolo empresarial en casos prácticos.
+- Evaluar los resultados de aprendizaje de diplomacia y protocolo empresarial.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de diplomacia y protocolo empresarial en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en diplomacia y protocolo empresarial.
+- Identificar elementos clave de diplomacia y protocolo empresarial.
+- Describir procesos relacionados con diplomacia y protocolo empresarial.
+- Aplicar diplomacia y protocolo empresarial en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Etiqueta empresarial
-- Qué es el protocolo empresarial (`L001.html`)
-- Etiqueta en reuniones de negocios (`L002.html`)
-- Vestimenta y apariencia profesional (`L003.html`)
-- Saludos y presentaciones formales (`L004.html`)
-- Tarjetas de presentación y networking (`L005.html`)
-
-### Módulo 2: Diplomacia en negocios
-- Qué es la diplomacia empresarial (`L006.html`)
-- Manejar situaciones sensibles (`L007.html`)
-- Negociar en contextos políticos o culturales (`L008.html`)
-- Construir alianzas estratégicas (`L009.html`)
-- Resolver disputas diplomáticamente (`L010.html`)
-
-### Módulo 3: Eventos y ceremonias
-- Organizar eventos empresariales (`L011.html`)
-- Protocolo en cenas y eventos formales (`L012.html`)
-- Recibir visitas internacionales (`L013.html`)
-- Tu imagen como diplomático empresarial (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso COM-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

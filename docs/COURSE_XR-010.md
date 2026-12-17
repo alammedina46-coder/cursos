@@ -1,88 +1,70 @@
-# Proyecto de Realidad Extendida
+# COURSE_XR-010
 
-**ID:** XR-010
-**Facultad:** XR
-**Departamento:** N/A
-**Descripción del Departamento:** Proyecto de Realidad Extendida
-**Nivel:** L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/xr-010/index.html
-**Ficha académica:** docs/COURSE_XR-010.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Proyecto de Realidad Extendida**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollo de un proyecto integral de realidad extendida: definición del concepto, diseño, desarrollo, pruebas con usuarios y lanzamiento de una experiencia inmersiva completa.
+| Campo | Valor |
+|-------|-------|
+| **id** | XR-010 |
+| **slug** | proyecto-de-realidad-extendida |
+| **title** | Proyecto de Realidad Extendida |
+| **faculty_id** | XR |
+| **department_id** | XR-xr |
+| **description** | Desarrollo de un proyecto integral de realidad extendida: definición del concepto, diseño, desarrollo, pruebas con usuarios y lanzamiento de una experiencia inmersiva completa. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de proyecto de realidad extendida.
+- Aplicar los conceptos de proyecto de realidad extendida en casos prácticos.
+- Evaluar los resultados de aprendizaje de proyecto de realidad extendida.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de proyecto de realidad extendida en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L4 interesados en proyecto de realidad extendida.
+- Identificar elementos clave de proyecto de realidad extendida.
+- Describir procesos relacionados con proyecto de realidad extendida.
+- Aplicar proyecto de realidad extendida en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Definición del Proyecto XR
-- Planteamiento del proyecto inmersivo (`L001.html`)
-- Objetivos y alcances XR (`L002.html`)
-- Plan de trabajo y cronograma (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Diseño y Prototipado
-- Diseño de experiencia inmersiva (`L005.html`)
-- Prototipado de interacción (`L006.html`)
-- Iteración de diseño (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Desarrollo e Implementación
-- Desarrollo de la experiencia XR (`L009.html`)
-- Integración de activos (`L010.html`)
-- Pruebas con usuarios (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Lanzamiento y Documentación
-- Lanzamiento de la experiencia XR (`L013.html`)
-- Documentación y presentación final (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso XR-010.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

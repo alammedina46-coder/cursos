@@ -1,88 +1,70 @@
-# Secuenciación y Análisis de ADN
+# COURSE_BIF-002
 
-**ID:** BIF-002
-**Facultad:** BIF
-**Departamento:** N/A
-**Descripción del Departamento:** Secuenciación y Análisis de ADN
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/bif-002/index.html
-**Ficha académica:** docs/COURSE_BIF-002.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Secuenciación y Análisis de ADN**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Tecnologías de secuenciación de ADN (Sanger, NGS, tercera generación), control de calidad, ensamblado de genomas, anotación genómica y variantes genéticas.
+| Campo | Valor |
+|-------|-------|
+| **id** | BIF-002 |
+| **slug** | secuenciacion-y-analisis-de-adn |
+| **title** | Secuenciación y Análisis de ADN |
+| **faculty_id** | BIF |
+| **department_id** | BIF-bif |
+| **description** | Tecnologías de secuenciación de ADN (Sanger, NGS, tercera generación), control de calidad, ensamblado de genomas, anotación genómica y variantes genéticas. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de secuenciación y análisis de adn.
+- Aplicar los conceptos de secuenciación y análisis de adn en casos prácticos.
+- Evaluar los resultados de aprendizaje de secuenciación y análisis de adn.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de secuenciación y análisis de adn en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1 interesados en secuenciación y análisis de adn.
+- Identificar elementos clave de secuenciación y análisis de adn.
+- Describir procesos relacionados con secuenciación y análisis de adn.
+- Aplicar secuenciación y análisis de adn en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Tecnologías de Secuenciación
-- Secuenciación de Sanger (`L001.html`)
-- Secuenciación de nueva generación (NGS) (`L002.html`)
-- Secuenciación de tercera generación (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Control de Calidad
-- FastQC y métricas de calidad (`L005.html`)
-- Trimming y filtrado de lecturas (`L006.html`)
-- Evaluación de calidad de lecturas (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Ensamblado de Genomas
-- Ensamblado de novo (`L009.html`)
-- Ensamblado guiado por referencia (`L010.html`)
-- Evaluación de ensamblados (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Anotación y Variantes
-- Anotación de genes y funciones (`L013.html`)
-- Detección de variantes genéticas (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso BIF-002.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

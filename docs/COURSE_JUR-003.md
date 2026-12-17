@@ -1,88 +1,70 @@
-# Análisis Predictivo Jurídico
+# COURSE_JUR-003
 
-**ID:** JUR-003
-**Facultad:** JUR
-**Departamento:** N/A
-**Descripción del Departamento:** Análisis Predictivo Jurídico
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/jur-003/index.html
-**Ficha académica:** docs/COURSE_JUR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Análisis Predictivo Jurídico**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Uso de datos históricos de sentencias para predecir resultados de procesos: modelos predictivos, análisis de jurisprudencia, scoring de casos y toma de decisiones basada en evidencia.
+| Campo | Valor |
+|-------|-------|
+| **id** | JUR-003 |
+| **slug** | analisis-predictivo-juridico |
+| **title** | Análisis Predictivo Jurídico |
+| **faculty_id** | JUR |
+| **department_id** | JUR-jur |
+| **description** | Uso de datos históricos de sentencias para predecir resultados de procesos: modelos predictivos, análisis de jurisprudencia, scoring de casos y toma de decisiones basada en evidencia. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de análisis predictivo jurídico.
+- Aplicar los conceptos de análisis predictivo jurídico en casos prácticos.
+- Evaluar los resultados de aprendizaje de análisis predictivo jurídico.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de análisis predictivo jurídico en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en análisis predictivo jurídico.
+- Identificar elementos clave de análisis predictivo jurídico.
+- Describir procesos relacionados con análisis predictivo jurídico.
+- Aplicar análisis predictivo jurídico en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Datos Jurídicos
-- Recolección de datos de sentencias (`L001.html`)
-- Limpieza de datos jurídicos (`L002.html`)
-- Estructuración de bases de datos legales (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Modelos Predictivos
-- Regresión logística en derecho (`L005.html`)
-- Árboles de decisión jurídicos (`L006.html`)
-- Validación de modelos predictivos (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Scoring de Casos
-- Scoring de probabilidad de éxito (`L009.html`)
-- Análisis de factores de riesgo (`L010.html`)
-- Toma de decisiones basada en datos (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Aplicación Práctica
-- Análisis de un caso real (`L013.html`)
-- Informe predictivo jurídico (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JUR-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

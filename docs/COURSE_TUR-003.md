@@ -1,86 +1,70 @@
-# Servicio al Cliente en Turismo
+# COURSE_TUR-003
 
-**ID:** TUR-003
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Servicio al Cliente en Turismo
-**Nivel:** L1
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-003/index.html
-**Ficha académica:** docs/COURSE_TUR-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Operaciones de Restaurante y Alimentos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Atención al cliente, comunicación efectiva, manejo de quejas, experiencia del cliente, lealtad, estándares de servicio y cultura de hospitalidad. Nivel L1.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de servicio al cliente en turismo.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de servicio al cliente en turismo en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-003 |
+| **slug** | operaciones-de-restaurante-y-alimentos |
+| **title** | Operaciones de Restaurante y Alimentos |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Operaciones de restaurantes, gestión de cocina, servicio de alimentos y bebidas, bar, costos de alimentos y operaciones de restaurantes. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1 interesados en servicio al cliente en turismo.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Atención al cliente
-- Importancia del servicio al cliente (`L001.html`)
-- Comunicación efectiva (`L002.html`)
-- Empatía y escucha activa (`L003.html`)
-- Estándares de servicio (`L004.html`)
-- Momentos de la verdad (`L005.html`)
-
-### Módulo 2: Experiencia del cliente
-- Journey map del cliente (`L006.html`)
-- Experiencia omnicanal (`L007.html`)
-- Personalización del servicio (`L008.html`)
-- Sorpresa y deleite al cliente (`L009.html`)
-- Medición de satisfacción (`L010.html`)
-
-### Módulo 3: Quejas y lealtad
-- Manejo de quejas y reclamos (`L011.html`)
-- Recuperación del servicio (`L012.html`)
-- Programas de lealtad (`L013.html`)
-- Cultura de hospitalidad (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-003.
+- Comprender los fundamentos de operaciones de restaurante y alimentos.
+- Aplicar los conceptos de operaciones de restaurante y alimentos en casos prácticos.
+- Evaluar los resultados de aprendizaje de operaciones de restaurante y alimentos.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de operaciones de restaurante y alimentos.
+- Describir procesos relacionados con operaciones de restaurante y alimentos.
+- Aplicar operaciones de restaurante y alimentos en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

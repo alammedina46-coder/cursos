@@ -1,86 +1,70 @@
-# Cultura Emprendedora
+# COURSE_EMP-009
 
-**ID:** EMP-009
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Cultura Emprendedora
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-009/index.html
-**Ficha académica:** docs/COURSE_EMP-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Cultura Emprendedora**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Desarrollar la mentalidad emprendedora, resiliencia, manejo del fracaso, liderazgo personal y hábitos de emprendedores exitosos. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-009 |
+| **slug** | cultura-emprendedora |
+| **title** | Cultura Emprendedora |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Cómo crear una cultura emprendedora, fomentar la innovación y mantener el espíritu de startup. Nivel L4. |
+| **academic_level** | L4 |
+| **depth_levels** | ["L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de cultura emprendedora.
+- Aplicar los conceptos de cultura emprendedora en casos prácticos.
+- Evaluar los resultados de aprendizaje de cultura emprendedora.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de cultura emprendedora en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en cultura emprendedora.
+- Identificar elementos clave de cultura emprendedora.
+- Describir procesos relacionados con cultura emprendedora.
+- Aplicar cultura emprendedora en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Mentalidad emprendedora
-- Qué significa tener mentalidad emprendedora (`L001.html`)
-- Tolerancia al riesgo y la incertidumbre (`L002.html`)
-- Resiliencia ante el fracaso (`L003.html`)
-- Aprendizaje continuo (`L004.html`)
-- Hábitos de emprendedores exitosos (`L005.html`)
-
-### Módulo 2: Liderazgo personal
-- Autoconocimiento del emprendedor (`L006.html`)
-- Gestión del tiempo y energía (`L007.html`)
-- Toma de decisiones bajo presión (`L008.html`)
-- Comunicar tu visión (`L009.html`)
-- Construir tu red de apoyo (`L010.html`)
-
-### Módulo 3: Sostenibilidad emprendedora
-- Evitar el agotamiento del fundador (`L011.html`)
-- Equilibrio vida-trabajo del emprendedor (`L012.html`)
-- Aprender de emprendedores referentes (`L013.html`)
-- Tu legado como emprendedor (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

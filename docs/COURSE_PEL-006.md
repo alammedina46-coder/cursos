@@ -1,86 +1,70 @@
-# Maquillaje Básico y Avanzado
+# COURSE_PEL-006
 
-**ID:** PEL-006
-**Facultad:** PEL
-**Departamento:** N/A
-**Descripción del Departamento:** Maquillaje Básico y Avanzado
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/pel-006/index.html
-**Ficha académica:** docs/COURSE_PEL-006.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Maquillaje Básico y Avanzado**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Técnicas de maquillaje: base, corrector, contorneado, iluminado, maquillaje de ojos, labios, cejas, maquillaje para diferentes ocasiones y uso de productos profesionales. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | PEL-006 |
+| **slug** | maquillaje-basico-y-avanzado |
+| **title** | Maquillaje Básico y Avanzado |
+| **faculty_id** | PEL |
+| **department_id** | PEL-pel |
+| **description** | Maquillaje básico y avanzado, técnicas de aplicación, conturo, iluminación, maquillaje para eventos y caracterización. Nivel L3. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de maquillaje básico y avanzado.
+- Aplicar los conceptos de maquillaje básico y avanzado en casos prácticos.
+- Evaluar los resultados de aprendizaje de maquillaje básico y avanzado.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de maquillaje básico y avanzado en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en maquillaje básico y avanzado.
+- Identificar elementos clave de maquillaje básico y avanzado.
+- Describir procesos relacionados con maquillaje básico y avanzado.
+- Aplicar maquillaje básico y avanzado en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Maquillaje básico
-- Preparación de la piel para el maquillaje (`L001.html`)
-- Base y corrector: aplicación y tonos (`L002.html`)
-- Polvos, bronceador y colorete (`L003.html`)
-- Contorneado e iluminado (`L004.html`)
-- Ceja: depilación, diseño y relleno (`L005.html`)
-
-### Módulo 2: Maquillaje de ojos y labios
-- Sombras de ojos y técnicas de aplicación (`L006.html`)
-- Delineador y máscara de pestañas (`L007.html`)
-- Pestañas postizas (`L008.html`)
-- Labios: contorno, color y acabados (`L009.html`)
-- Maquillaje para diferentes formas de rostro (`L010.html`)
-
-### Módulo 3: Maquillaje para ocasiones
-- Maquillaje de día y de noche (`L011.html`)
-- Maquillaje para eventos y bodas (`L012.html`)
-- Maquillaje para fotos y video (`L013.html`)
-- Proyecto final: look de maquillaje completo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso PEL-006.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

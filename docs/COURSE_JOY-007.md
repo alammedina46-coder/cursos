@@ -1,86 +1,70 @@
-# Reparación y Restauración de Joyas
+# COURSE_JOY-007
 
-**ID:** JOY-007
-**Facultad:** JOY
-**Departamento:** N/A
-**Descripción del Departamento:** Reparación y Restauración de Joyas
-**Nivel:** L3-L4
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/joy-007/index.html
-**Ficha académica:** docs/COURSE_JOY-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Reparación y Restauración de Joyas**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Reparación de joyas: cambio de cierres, reparación de cadenas, cambio de piedras, resizado de anillos, limpieza profesional, restauración de piezas antiguas y conservación. Nivel L3-L4.
+| Campo | Valor |
+|-------|-------|
+| **id** | JOY-007 |
+| **slug** | reparacion-y-restauracion-de-joyas |
+| **title** | Reparación y Restauración de Joyas |
+| **faculty_id** | JOY |
+| **department_id** | JOY-joy |
+| **description** | Reparación de joyas, restauración de piezas antiguas, soldadura de joyería, y mantenimiento de piezas de valor. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de reparación y restauración de joyas.
+- Aplicar los conceptos de reparación y restauración de joyas en casos prácticos.
+- Evaluar los resultados de aprendizaje de reparación y restauración de joyas.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de reparación y restauración de joyas en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3-L4 interesados en reparación y restauración de joyas.
+- Identificar elementos clave de reparación y restauración de joyas.
+- Describir procesos relacionados con reparación y restauración de joyas.
+- Aplicar reparación y restauración de joyas en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Reparaciones comunes
-- Cambio de cierres y broches (`L001.html`)
-- Reparación de cadenas y eslabones (`L002.html`)
-- Cambio y sustitución de piedras (`L003.html`)
-- Resizado de anillos (`L004.html`)
-- Reparación de enganches y piezas rotas (`L005.html`)
-
-### Módulo 2: Limpieza y restauración
-- Limpieza profesional de joyas (`L006.html`)
-- Restauración de piezas antiguas (`L007.html`)
-- Conservación de joyas históricas (`L008.html`)
-- Reciclaje de metales y piedras (`L009.html`)
-- Evaluación de daños y presupuesto de reparación (`L010.html`)
-
-### Módulo 3: Servicio al cliente en reparación
-- Atención al cliente para reparaciones (`L011.html`)
-- Garantías y seguros de joyería (`L012.html`)
-- Gestión de talleres de reparación (`L013.html`)
-- Proyecto final: restauración completa de joya (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso JOY-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

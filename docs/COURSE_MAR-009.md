@@ -1,88 +1,70 @@
-# Gestión de Zonas Costeras
+# COURSE_MAR-009
 
-**ID:** MAR-009
-**Facultad:** MAR
-**Departamento:** N/A
-**Descripción del Departamento:** Gestión de Zonas Costeras
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mar-009/index.html
-**Ficha académica:** docs/COURSE_MAR-009.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Gestión de Zonas Costeras**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Planificación y gestión integrada de zonas costeras, conflictos de uso, turismo sostenible y adaptación al cambio climático costero.
+| Campo | Valor |
+|-------|-------|
+| **id** | MAR-009 |
+| **slug** | gestion-de-zonas-costeras |
+| **title** | Gestión de Zonas Costeras |
+| **faculty_id** | MAR |
+| **department_id** | MAR-mar |
+| **description** | Planificación y gestión integrada de zonas costeras, conflictos de uso, turismo sostenible y adaptación al cambio climático costero. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de gestión de zonas costeras.
+- Aplicar los conceptos de gestión de zonas costeras en casos prácticos.
+- Evaluar los resultados de aprendizaje de gestión de zonas costeras.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de gestión de zonas costeras en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en gestión de zonas costeras.
+- Identificar elementos clave de gestión de zonas costeras.
+- Describir procesos relacionados con gestión de zonas costeras.
+- Aplicar gestión de zonas costeras en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Zonas Costeras
-- Características de zonas costeras (`L001.html`)
-- Usos y conflictos en la costa (`L002.html`)
-- Marco legal costero (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Gestión Integrada
-- Gestión integrada de zonas costeras (GIZC) (`L005.html`)
-- Planificación espacial marina (`L006.html`)
-- Participación ciudadana (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Turismo y Recreación
-- Turismo costero sostenible (`L009.html`)
-- Actividades recreativas marinas (`L010.html`)
-- Impacto del turismo en la costa (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Adaptación Costera
-- Adaptación al cambio climático costero (`L013.html`)
-- Infraestructura costera resiliente (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MAR-009.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

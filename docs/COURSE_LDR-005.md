@@ -1,86 +1,70 @@
-# Resolución de Conflictos
+# COURSE_LDR-005
 
-**ID:** LDR-005
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Resolución de Conflictos
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-005/index.html
-**Ficha académica:** docs/COURSE_LDR-005.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Resolución de Conflictos**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo identificar, prevenir y resolver conflictos en equipos de trabajo, técnicas de mediación, negociación interna y restaurar relaciones laborales. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-005 |
+| **slug** | resolucion-de-conflictos |
+| **title** | Resolución de Conflictos |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo identificar, mediar y resolver conflictos dentro de tu equipo de trabajo. Nivel L2-L3. |
+| **academic_level** | L2-L3 |
+| **depth_levels** | ["L2","L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de resolución de conflictos.
+- Aplicar los conceptos de resolución de conflictos en casos prácticos.
+- Evaluar los resultados de aprendizaje de resolución de conflictos.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de resolución de conflictos en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en resolución de conflictos.
+- Identificar elementos clave de resolución de conflictos.
+- Describir procesos relacionados con resolución de conflictos.
+- Aplicar resolución de conflictos en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Entender los conflictos
-- Qué es un conflicto laboral (`L001.html`)
-- Tipos de conflictos en equipos (`L002.html`)
-- Causas comunes de conflictos (`L003.html`)
-- Señales tempranas de conflicto (`L004.html`)
-- Conflicto constructivo vs destructivo (`L005.html`)
-
-### Módulo 2: Prevenir conflictos
-- Comunicación clara para prevenir conflictos (`L006.html`)
-- Expectativas y roles definidos (`L007.html`)
-- Procesos y reglas del equipo (`L008.html`)
-- Cultura de respeto y diálogo (`L009.html`)
-- Abordar tensiones antes de que escalen (`L010.html`)
-
-### Módulo 3: Resolver conflictos
-- Técnicas de mediación (`L011.html`)
-- Conversaciones difíciles (`L012.html`)
-- Buscar soluciones ganar-ganar (`L013.html`)
-- Restaurar relaciones después del conflicto (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-005.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

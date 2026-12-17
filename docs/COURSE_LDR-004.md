@@ -1,86 +1,70 @@
-# Motivación y Compromiso
+# COURSE_LDR-004
 
-**ID:** LDR-004
-**Facultad:** LDR
-**Departamento:** N/A
-**Descripción del Departamento:** Motivación y Compromiso
-**Nivel:** L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/ldr-004/index.html
-**Ficha académica:** docs/COURSE_LDR-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Motivación y Compromiso**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo motivar a tu equipo, comprender qué impulsa a las personas, crear un entorno de trabajo atractivo y mantener el compromiso a largo plazo. Nivel L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | LDR-004 |
+| **slug** | motivacion-y-compromiso |
+| **title** | Motivación y Compromiso |
+| **faculty_id** | LDR |
+| **department_id** | LDR-ldr |
+| **description** | Cómo motivar equipos, reconocer logros y mantener el engagement de tus empleados. Nivel L2. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de motivación y compromiso.
+- Aplicar los conceptos de motivación y compromiso en casos prácticos.
+- Evaluar los resultados de aprendizaje de motivación y compromiso.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de motivación y compromiso en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L2 interesados en motivación y compromiso.
+- Identificar elementos clave de motivación y compromiso.
+- Describir procesos relacionados con motivación y compromiso.
+- Aplicar motivación y compromiso en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Teorías de motivación
-- Qué es la motivación en el trabajo (`L001.html`)
-- Teorías clásicas de motivación (`L002.html`)
-- Motivación intrínseca vs extrínseca (`L003.html`)
-- Jerarquía de necesidades de Maslow (`L004.html`)
-- Teoría de los dos factores de Herzberg (`L005.html`)
-
-### Módulo 2: Motivar al equipo
-- Identificar qué motiva a cada persona (`L006.html`)
-- Reconocimiento y apreciación (`L007.html`)
-- Incentivos y recompensas (`L008.html`)
-- Sentido de propósito en el trabajo (`L009.html`)
-- Autonomía y empoderamiento (`L010.html`)
-
-### Módulo 3: Compromiso a largo plazo
-- Compromiso del empleado vs satisfacción (`L011.html`)
-- Factores que generan compromiso (`L012.html`)
-- Prevenir el desmotivación (`L013.html`)
-- Mantener el compromiso en tiempos difíciles (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso LDR-004.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

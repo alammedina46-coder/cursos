@@ -1,88 +1,70 @@
-# Mecánica del Vuelo y Dinámica de Aeronaves
+# COURSE_AER-003
 
-**ID:** AER-003
-**Facultad:** AER
-**Departamento:** N/A
-**Descripción del Departamento:** Mecánica del Vuelo y Dinámica de Aeronaves
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/aer-003/index.html
-**Ficha académica:** docs/COURSE_AER-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Mecánica del Vuelo y Dinámica de Aeronaves**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Estabilidad y control de aeronaves, ecuaciones de movimiento, manejo de vuelo, características de estabilidad estática y dinámica.
+| Campo | Valor |
+|-------|-------|
+| **id** | AER-003 |
+| **slug** | mecanica-del-vuelo-y-dinamica-de-aeronaves |
+| **title** | Mecánica del Vuelo y Dinámica de Aeronaves |
+| **faculty_id** | AER |
+| **department_id** | AER-aer |
+| **description** | Estabilidad y control de aeronaves, ecuaciones de movimiento, manejo de vuelo, características de estabilidad estática y dinámica. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de mecánica del vuelo y dinámica de aeronaves.
+- Aplicar los conceptos de mecánica del vuelo y dinámica de aeronaves en casos prácticos.
+- Evaluar los resultados de aprendizaje de mecánica del vuelo y dinámica de aeronaves.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de mecánica del vuelo y dinámica de aeronaves en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en mecánica del vuelo y dinámica de aeronaves.
+- Identificar elementos clave de mecánica del vuelo y dinámica de aeronaves.
+- Describir procesos relacionados con mecánica del vuelo y dinámica de aeronaves.
+- Aplicar mecánica del vuelo y dinámica de aeronaves en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Ecuaciones de Movimiento
-- Ecuaciones de movimiento de una aeronave (`L001.html`)
-- Sistemas de coordenadas (`L002.html`)
-- Fuerzas y momentos aerodinámicos (`L003.html`)
-- Evaluación módulo 1 (`L004.html`)
-
-### Módulo 2: Estabilidad Estática
-- Estabilidad longitudinal (`L005.html`)
-- Estabilidad direccional y lateral (`L006.html`)
-- Derivados de estabilidad (`L007.html`)
-- Evaluación módulo 2 (`L008.html`)
-
-### Módulo 3: Estabilidad Dinámica
-- Modos dinámicos de vuelo (`L009.html`)
-- Phugoid y modo corto periodo (`L010.html`)
-- Espiral y Dutch roll (`L011.html`)
-- Evaluación módulo 3 (`L012.html`)
-
-### Módulo 4: Control de Vuelo
-- Superficies de control (`L013.html`)
-- Manejo y cualidades de vuelo (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso AER-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -100,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -110,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

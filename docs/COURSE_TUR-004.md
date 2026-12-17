@@ -1,86 +1,70 @@
-# Turismo Sostenible
+# COURSE_TUR-004
 
-**ID:** TUR-004
-**Facultad:** TUR
-**Departamento:** N/A
-**Descripción del Departamento:** Turismo Sostenible
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/tur-004/index.html
-**Ficha académica:** docs/COURSE_TUR-004.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Agencias de Viajes y Operadores**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Turismo responsable, ecoturismo, turismo comunitario, conservación, impacto ambiental y social, certificaciones de sostenibilidad y gestión de destinos sostenibles. Nivel L1-L2.
-
----
-
-## Prerrequisitos
-
-- Ninguno
-
----
-
-## Objetivos de Aprendizaje
-
-- Comprender los fundamentos de turismo sostenible.
-
----
-
-## Competencias
-
-- Aplicar conocimientos de turismo sostenible en la práctica.
+| Campo | Valor |
+|-------|-------|
+| **id** | TUR-004 |
+| **slug** | agencias-de-viajes-y-operadores |
+| **title** | Agencias de Viajes y Operadores |
+| **faculty_id** | TUR |
+| **department_id** | TUR-tur |
+| **description** | Agencias de viajes, operadores turísticos, paquetes turísticos, reservas, emisión de boletos y atención al viajero. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Audiencia
+## 2. Prerrequisitos
 
-Estudiantes de L1-L2 interesados en turismo sostenible.
-
----
-
-## Módulos y Lecciones (14 lecciones)
-
-### Módulo 1: Turismo responsable
-- Turismo sostenible vs convencional (`L001.html`)
-- Principios del turismo responsable (`L002.html`)
-- Ecoturismo (`L003.html`)
-- Turismo comunitario (`L004.html`)
-- Turismo de naturaleza (`L005.html`)
-
-### Módulo 2: Impacto y conservación
-- Impacto ambiental del turismo (`L006.html`)
-- Impacto social y cultural (`L007.html`)
-- Conservación de áreas protegidas (`L008.html`)
-- Gestión de visitantes en áreas naturales (`L009.html`)
-- Carrying capacity (`L010.html`)
-
-### Módulo 3: Certificaciones y gestión
-- Certificaciones de sostenibilidad (`L011.html`)
-- Gestión de destinos sostenibles (`L012.html`)
-- Involucramiento de comunidades (`L013.html`)
-- Futuro del turismo sostenible (`L014.html`)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Proyecto Final
+## 3. Objetivos de Aprendizaje
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso TUR-004.
+- Comprender los fundamentos de agencias de viajes y operadores.
+- Aplicar los conceptos de agencias de viajes y operadores en casos prácticos.
+- Evaluar los resultados de aprendizaje de agencias de viajes y operadores.
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 4. Competencias
+
+- Identificar elementos clave de agencias de viajes y operadores.
+- Describir procesos relacionados con agencias de viajes y operadores.
+- Aplicar agencias de viajes y operadores en situaciones reales.
+
+---
+
+## 5. Módulos y Lecciones
+
+Módulos: 4   
+Lecciones totales: 14   
+
+---
+
+## 6. Proyecto Final
+
+Proyectos: 1   
+
+---
+
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

@@ -1,149 +1,100 @@
-# Data Warehousing
+# COURSE_DAT_DE-003
 
-**ID del curso:** DAT-DE-003
-**Facultad:** DAT — Ciencia e Ingeniería de Datos
-**Departamento:** DAT-DE — Data Warehousing
-**Nivel académico:** L2
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l1-l4/dat-de-003/index.html
-**Ficha académica:** docs/COURSE_DAT_DE-003.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Data Warehousing**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Data warehouses, modelado dimensional (estrella, copo de nieve), tablas de hechos y dimensiones, almacenamiento columnar, optimización de consultas analíticas.
+| Campo | Valor |
+|-------|-------|
+| **id** | DAT-DE-003 |
+| **slug** | data-warehousing |
+| **title** | Data Warehousing |
+| **faculty_id** | DAT |
+| **department_id** | DAT-DE |
+| **description** | Data warehouses, modelado dimensional (estrella, copo de nieve), tablas de hechos y dimensiones, almacenamiento columnar, optimización de consultas analíticas. |
+| **academic_level** | L2 |
+| **depth_levels** | ["L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - DAT-DE-001 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Diseñar data warehouses
-    - Aplicar modelado dimensional
-    - Optimizar consultas analíticas
-    - Entender almacenamiento columnar
+- Comprender los fundamentos de data warehousing.
+- Aplicar los conceptos de data warehousing en casos prácticos.
+- Evaluar los resultados de aprendizaje de data warehousing.
 
 ---
 
 ## 4. Competencias
 
-    - Diseñar esquemas de data warehouse
-    - Optimizar consultas OLAP
-    - Gestionar grandes volúmenes de datos analíticos
+- Identificar elementos clave de data warehousing.
+- Describir procesos relacionados con data warehousing.
+- Aplicar data warehousing en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes interesados en data warehousing
-- Profesionales del área de datos
-- Estudiantes de nivel L2 de la Facultad de Ciencia e Ingeniería de Datos
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 19   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Data warehouses**
-        - **Lección 01-01** [¿Qué es un data warehouse?] (L001.html) — ID: DAT-DE-003-M01-L01
-        - **Lección 01-02** [Arquitectura de data warehouse] (L002.html) — ID: DAT-DE-003-M01-L02
-        - **Lección 01-03** [Evaluación módulo 1] (L003.html) — ID: DAT-DE-003-M01-L03
-    - **Módulo 2: Modelado dimensional**
-        - **Lección 02-01** [Conceptos de modelado dimensional] (L004.html) — ID: DAT-DE-003-M02-L01
-        - **Lección 02-02** [Hechos y dimensiones] (L005.html) — ID: DAT-DE-003-M02-L02
-        - **Lección 02-03** [Evaluación módulo 2] (L006.html) — ID: DAT-DE-003-M02-L03
-    - **Módulo 3: Tablas de hechos y dimensiones**
-        - **Lección 03-01** [Diseño de tablas de hechos] (L007.html) — ID: DAT-DE-003-M03-L01
-        - **Lección 03-02** [Diseño de tablas de dimensión] (L008.html) — ID: DAT-DE-003-M03-L02
-        - **Lección 03-03** [Evaluación módulo 3] (L009.html) — ID: DAT-DE-003-M03-L03
-    - **Módulo 4: Esquema estrella y copo de nieve**
-        - **Lección 04-01** [Esquema estrella] (L010.html) — ID: DAT-DE-003-M04-L01
-        - **Lección 04-02** [Esquema copo de nieve] (L011.html) — ID: DAT-DE-003-M04-L02
-        - **Lección 04-03** [Cuándo usar cada uno] (L012.html) — ID: DAT-DE-003-M04-L03
-        - **Lección 04-04** [Evaluación módulo 4] (L013.html) — ID: DAT-DE-003-M04-L04
-    - **Módulo 5: Almacenamiento columnar**
-        - **Lección 05-01** [Concepto de almacenamiento columnar] (L014.html) — ID: DAT-DE-003-M05-L01
-        - **Lección 05-02** [Ventajas del almacenamiento columnar] (L015.html) — ID: DAT-DE-003-M05-L02
-        - **Lección 05-03** [Evaluación módulo 5] (L016.html) — ID: DAT-DE-003-M05-L03
-    - **Módulo 6: Optimización de consultas OLAP**
-        - **Lección 06-01** [Consultas OLAP] (L017.html) — ID: DAT-DE-003-M06-L01
-        - **Lección 06-02** [Optimización de rendimiento] (L018.html) — ID: DAT-DE-003-M06-L02
-        - **Lección 06-03** [Proyecto: Data warehouse de ventas minoristas] (L019.html) — ID: DAT-DE-003-M06-L03
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Data warehouse de ventas minoristas — diseño completo con modelado dimensional
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Kimball (2002) The Data Warehouse Toolkit
-    - Inmon (2005) Building the Data Warehouse
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

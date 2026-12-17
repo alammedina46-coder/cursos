@@ -1,86 +1,70 @@
-# Historia de la Moda y Tendencias
+# COURSE_MOD-003
 
-**ID:** MOD-003
-**Facultad:** MOD
-**Departamento:** N/A
-**Descripción del Departamento:** Historia de la Moda y Tendencias
-**Nivel:** L1-L2
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/mod-003/index.html
-**Ficha académica:** docs/COURSE_MOD-003.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Historia de la Moda y Tendencias**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Evolución de la moda a través de los siglos, diseñadores icónicos, movimientos de moda, análisis de tendencias actuales y predicción de tendencias futuras. Nivel L1-L2.
+| Campo | Valor |
+|-------|-------|
+| **id** | MOD-003 |
+| **slug** | historia-de-la-moda-y-tendencias |
+| **title** | Historia de la Moda y Tendencias |
+| **faculty_id** | MOD |
+| **department_id** | MOD-mod |
+| **description** | Historia de la moda, evolución de tendencias, diseñadores icónicos, movimientos de moda y contexto cultural del vestuario. Nivel L1-L2. |
+| **academic_level** | L1-L2 |
+| **depth_levels** | ["L1","L2"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de historia de la moda y tendencias.
+- Aplicar los conceptos de historia de la moda y tendencias en casos prácticos.
+- Evaluar los resultados de aprendizaje de historia de la moda y tendencias.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de historia de la moda y tendencias en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L1-L2 interesados en historia de la moda y tendencias.
+- Identificar elementos clave de historia de la moda y tendencias.
+- Describir procesos relacionados con historia de la moda y tendencias.
+- Aplicar historia de la moda y tendencias en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Historia de la moda
-- Moda antigua y clásica (`L001.html`)
-- Moda del Renacimiento al siglo XIX (`L002.html`)
-- Moda del siglo XX: décadas icónicas (`L003.html`)
-- Diseñadores de moda famosos (`L004.html`)
-- Casas de moda y haute couture (`L005.html`)
-
-### Módulo 2: Tendencias y análisis
-- Ciclo de tendencias de moda (`L006.html`)
-- Análisis de tendencias actuales (`L007.html`)
-- Street style y moda urbana (`L008.html`)
-- Moda sostenible y slow fashion (`L009.html`)
-- Predicción de tendencias futuras (`L010.html`)
-
-### Módulo 3: Contexto cultural y social
-- Moda y cultura popular (`L011.html`)
-- Moda y género (`L012.html`)
-- Moda y sociedad (`L013.html`)
-- El futuro de la moda (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso MOD-003.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente

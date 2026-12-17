@@ -1,112 +1,100 @@
-# COURSE_DES_017.md
+# COURSE_DES_017
+
+**Ficha académica y contenido del curso: Edición de video**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
-**id:** DES-017
-**facultad:** DES — Diseño y Creatividad
-**departamento:** DES-VID
-**descripcionDept:** Edición de Video
-**nivel:** L1
-**version:** 1.0.0
-**estado:** draft
-**duracion:** 3-4 semanas
-**url:** cursos-l1-l4/edicion-de-video/
-**fichaAcademica:** docs/COURSE_DES_017.md
-**fechaCreacion:** 2026-12-09
+
+## 1. Ficha académica
+
+| Campo | Valor |
+|-------|-------|
+| **id** | DES-017 |
+| **slug** | edicion-de-video |
+| **title** | Edición de video |
+| **faculty_id** | DES |
+| **department_id** | DES-des |
+| **description** | Edición de video, corte y ensamble, transición, efectos básicos, corrección de color, mezcla de audio, exportación para diferentes plataformas. Curso de nivel L1 para editar videos. |
+| **academic_level** | L1 |
+| **depth_levels** | ["L1"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
+
 ---
 
-## Descripción
-Edición de video, corte y ensamble, transición, efectos básicos, corrección de color, mezcla de audio, exportación para diferentes plataformas.
+## 2. Prerrequisitos
 
-## Prerrequisitos
-Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
-## Objetivos
-- Editar videos
-- Aplicar cortes y transiciones
-- Usar efectos básicos
-- Corregir color
-- Mezclar audio
-- Exportar para plataformas
+---
 
-## Competencias
-- Producir videos editados
-- Crear narrativas visuales con video
-- Optimizar videos para distribución
+## 3. Objetivos de Aprendizaje
 
-## Audiencia
-Estudiantes de diseño y creatividad interesados en edición de video.
+- Comprender los fundamentos de edición de video.
+- Aplicar los conceptos de edición de video en casos prácticos.
+- Evaluar los resultados de aprendizaje de edición de video.
 
-## Duración
-3-4 semanas
+---
 
-## Módulos y Lecciones (24 lecciones totales)
+## 4. Competencias
 
-### Módulo 1: Edición de video
-- [Introducción a edición de video] (lección 11)
-- [Software de edición] (lección 12)
-- [Flujo de trabajo de edición] (lección 13)
-- [Evaluación módulo 1] (lección 14)
+- Identificar elementos clave de edición de video.
+- Describir procesos relacionados con edición de video.
+- Aplicar edición de video en situaciones reales.
 
-### Módulo 2: Corte y ensamble
-- [Corte básico] (lección 21)
-- [Ensamble de escenas] (lección 22)
-- [Ritmo y pacing] (lección 23)
-- [Evaluación módulo 2] (lección 24)
+---
 
-### Módulo 3: Transiciones y efectos básicos
-- [Transiciones] (lección 31)
-- [Efectos básicos] (lección 32)
-- [Títulos y texto] (lección 33)
-- [Evaluación módulo 3] (lección 34)
+## 5. Módulos y Lecciones
 
-### Módulo 4: Corrección de color
-- [Corrección de color] (lección 41)
-- [Balance de blancos] (lección 42)
-- [Grados de color] (lección 43)
-- [Evaluación módulo 4] (lección 44)
+Módulos: 6   
+Lecciones totales: 24   
 
-### Módulo 5: Mezcla de audio
-- [Edición de audio] (lección 51)
-- [Mezcla de audio] (lección 52)
-- [Música y efectos de sonido] (lección 53)
-- [Evaluación módulo 5] (lección 54)
+---
 
-### Módulo 6: Exportación para plataformas
-- [Formatos de exportación] (lección 61)
-- [Exportación para redes sociales] (lección 62)
-- [Optimización para web] (lección 63)
-- [Proyecto: Video promocional corto] (lección 64)
+## 6. Proyecto Final
 
-## Proyecto Final
-Video promocional corto — video editado de 1-2 minutos con efectos y audio.
+Proyectos: 1   
 
-## Bibliografía
-- Murch (2001) In the Blink of an Eye
-- Dancyger (2018) The Technique of Film and Video Editing
+---
 
-## Checklist de Publicación (13 ítems)
-- [ ] Ítem 1: Ficha académica completa
-- [ ] Ítem 2: Prerrequisitos definidos
-- [ ] Ítem 3: Objetivos de aprendizaje
-- [ ] Ítem 4: Competencias desarrolladas
-- [ ] Ítem 5: Módulos y lecciones estructurados
-- [ ] Ítem 6: Lecciones con 13 bloques (COURSE_STANDARD §5)
-- [ ] Ítem 7: Tipos de evaluación definidos (5 tipos)
-- [ ] Ítem 8: Proyecto final especificado
-- [ ] Ítem 9: Bibliografía incluida
-- [ ] Ítem 10: Audiencia identificada
-- [ ] Ítem 11: Duración estimada
-- [ ] Ítem 12: Control de versiones
-- [ ] Ítem 13: ⏳ Pendiente de desarrollo completo de lecciones HTML
+## 7. Checklist de Publicación (13 ítems)
 
-## Tipos de Evaluación
-- Evaluación diagnóstica
-- Evaluación formativa
-- Evaluación sumativa
-- Evaluación autoevaluación
-- Evaluación por pares
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
-## Control de Versiones
-**Versión:** 1.0.0
-**Fecha:** 2026-12-09
-**Cambios:** Versión inicial generada automáticamente.
+---
+
+## 8. 5 Tipos de Evaluación
+
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
+
+---
+
+## 9. Control de Versiones
+
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

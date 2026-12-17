@@ -1,150 +1,100 @@
-# Arquitectura de software
+# COURSE_SWE_FUL-003
 
-**ID del curso:** SWE-FUL-003
-**Facultad:** SWE — Ingeniería de Software
-**Departamento:** SWE-FUL — Desarrollo Full-Stack
-**Nivel académico:** L3
-**Versión:** 1.0.0
-**Estado:** Borrador (draft)
-**Duración estimada:** 6-8 semanas
-**URL del curso:** cursos-l0/swe-ful-003/index.html
-**Ficha académica:** docs/COURSE_SWE_FUL-003.md
-**Fecha de creación:** 7 de diciembre de 2026
-**Última actualización:** 7 de diciembre de 2026
+**Ficha académica y contenido del curso: Arquitectura de software**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## 1. Descripción del curso
+## 1. Ficha académica
 
-Patrones de arquitectura (capas, hexagonal, limpia, basada en eventos), principios de diseño, trade-offs de arquitectura, documentación de arquitectura, evaluación de arquitecturas.
+| Campo | Valor |
+|-------|-------|
+| **id** | SWE-FUL-003 |
+| **slug** | arquitectura-de-software |
+| **title** | Arquitectura de software |
+| **faculty_id** | SWE |
+| **department_id** | SWE-FUL |
+| **description** | Patrones de arquitectura (capas, hexagonal, limpia, basada en eventos), principios de diseño, trade-offs de arquitectura, documentación de arquitectura, evaluación de arquitecturas. |
+| **academic_level** | L3 |
+| **depth_levels** | ["L3"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
 ## 2. Prerrequisitos
 
-    - SWE-FUL-001 (obligatorio)
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## 3. Objetivos de aprendizaje
+## 3. Objetivos de Aprendizaje
 
-    - Aplicar patrones de arquitectura
-    - Documentar arquitecturas
-    - Evaluar trade-offs
-    - Diseñar sistemas a escala
+- Comprender los fundamentos de arquitectura de software.
+- Aplicar los conceptos de arquitectura de software en casos prácticos.
+- Evaluar los resultados de aprendizaje de arquitectura de software.
 
 ---
 
 ## 4. Competencias
 
-    - Diseñar arquitecturas de software complejas
-    - Documentar decisiones de arquitectura
-    - Evaluar diseños
+- Identificar elementos clave de arquitectura de software.
+- Describir procesos relacionados con arquitectura de software.
+- Aplicar arquitectura de software en situaciones reales.
 
 ---
 
-## 5. Audiencia objetivo
+## 5. Módulos y Lecciones
 
-- Estudiantes sin conocimientos previos en arquitectura de software
-- Personas interesadas en arquitectura de software
-- Estudiantes de nivel L3 de la Facultad de Ingeniería de Software
-
----
-
-## 6. Duración estimada
-
-6-8 semanas
+Módulos: 6   
+Lecciones totales: 20   
 
 ---
 
-## 7. Módulos y lecciones
+## 6. Proyecto Final
 
-    - **Módulo 1: Patrones de arquitectura**
-        - **Lección 01-01** [Arquitectura en capas] (L001.html) — ID: SWE-FUL-003-M01-L01
-        - **Lección 01-02** [Arquitectura hexagonal] (L002.html) — ID: SWE-FUL-003-M01-L02
-        - **Lección 01-03** [Arquitectura limpia] (L003.html) — ID: SWE-FUL-003-M01-L03
-        - **Lección 01-04** [Evaluación módulo 1] (L004.html) — ID: SWE-FUL-003-M01-L04
-    - **Módulo 2: Arquitectura basada en eventos**
-        - **Lección 02-01** [Event-driven architecture] (L005.html) — ID: SWE-FUL-003-M02-L01
-        - **Lección 02-02** [Event sourcing] (L006.html) — ID: SWE-FUL-003-M02-L02
-        - **Lección 02-03** [CQRS] (L007.html) — ID: SWE-FUL-003-M02-L03
-        - **Lección 02-04** [Evaluación módulo 2] (L008.html) — ID: SWE-FUL-003-M02-L04
-    - **Módulo 3: Principios de diseño**
-        - **Lección 03-01** [Separación de preocupaciones] (L009.html) — ID: SWE-FUL-003-M03-L01
-        - **Lección 03-02** [Acoplamiento y cohesión] (L010.html) — ID: SWE-FUL-003-M03-L02
-        - **Lección 03-03** [Principios SOLID] (L011.html) — ID: SWE-FUL-003-M03-L03
-        - **Lección 03-04** [Evaluación módulo 3] (L012.html) — ID: SWE-FUL-003-M03-L04
-    - **Módulo 4: Trade-offs de arquitectura**
-        - **Lección 04-01** [Decisiones de diseño] (L013.html) — ID: SWE-FUL-003-M04-L01
-        - **Lección 04-02** [CAP theorem] (L014.html) — ID: SWE-FUL-003-M04-L02
-        - **Lección 04-03** [Evaluación módulo 4] (L015.html) — ID: SWE-FUL-003-M04-L03
-    - **Módulo 5: Documentación de arquitectura**
-        - **Lección 05-01** [ADR (Architecture Decision Records)] (L016.html) — ID: SWE-FUL-003-M05-L01
-        - **Lección 05-02** [Diagramas C4] (L017.html) — ID: SWE-FUL-003-M05-L02
-        - **Lección 05-03** [Evaluación módulo 5] (L018.html) — ID: SWE-FUL-003-M05-L03
-    - **Módulo 6: Evaluación de arquitecturas**
-        - **Lección 06-01** [ATAM] (L019.html) — ID: SWE-FUL-003-M06-L01
-        - **Lección 06-02** [Proyecto: Documento de arquitectura de sistema empresarial] (L020.html) — ID: SWE-FUL-003-M06-L02
+Proyectos: 1   
 
 ---
 
-## 8. Proyecto final
+## 7. Checklist de Publicación (13 ítems)
 
-**Título:** Documento de arquitectura de sistema empresarial — diseño y documentación completa
-**Descripción:** Proyecto integrador que aplica los conceptos aprendidos a lo largo del curso.
-
----
-
-## 9. Bibliografía
-
-    - Richards (2020) Fundamentals of Software Architecture
-    - Bass (2012) Software Architecture in Practice
-
----
-
-## 10. Tipos de evaluación (5 tipos)
-
-    - **Diagnóstico**: Evaluación inicial para conocer el nivel del estudiante.
-    - **Formativa**: Evaluación durante el aprendizaje para retroalimentar.
-    - **Práctica**: Ejercicios prácticos para consolidar conocimientos.
-    - **Integrativa**: Evaluación que integra varios módulos del curso.
-    - **Final**: Evaluación final de certificación del curso.
+- [ ] Ficha académica completa (17 campos)
+- [ ] Prerrequisitos definidos
+- [ ] Objetivos de aprendizaje claros
+- [ ] Competencias identificadas
+- [ ] Módulos con lecciones estructuradas
+- [ ] Lecciones con 13 bloques COURSE_STANDARD
+- [ ] 5 tipos de evaluación definidos
+- [ ] Proyecto final especificado
+- [ ] Bibliografía incluida
+- [ ] Estados de progreso del estudiante
+- [ ] Control de versiones
+- [ ] Revisor asignado
+- [ ] Última revisión documentada
 
 ---
 
-## 11. Estados de progreso del estudiante
+## 8. 5 Tipos de Evaluación
 
-- **not_started**: No iniciado
-- **in_progress**: En progreso
-- **practiced**: Practicado
-- **mastered**: Dominado
-
----
-
-## 12. Checklist de publicación (13 ítems)
-
-    - [ ] Tiene objetivos de aprendizaje medibles.
-    - [ ] Tiene prerrequisitos correctamente definidos.
-    - [ ] La secuencia pedagógica es coherente.
-    - [ ] No presupone conocimientos no enseñados.
-    - [ ] Las explicaciones son completas y correctas.
-    - [ ] Los ejemplos están verificados.
-    - [ ] Los ejercicios tienen soluciones o criterios de corrección.
-    - [ ] Las evaluaciones miden los objetivos del curso.
-    - [ ] Tiene un proyecto o aplicación integradora cuando corresponde.
-    - [ ] Tiene fuentes bibliográficas verificables.
-    - [ ] Tiene revisión de actualidad cuando corresponde.
-    - [ ] Tiene revisión de accesibilidad y legibilidad.
-    - [ ] Tiene versión y responsable de revisión.
+1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
+2. **Formativa:** Evaluación continua durante cada módulo.
+3. **Sumativa:** Evaluación final de cada módulo.
+4. **Autoevaluación:** Reflexión del estudiante sobre su aprendizaje.
+5. **Proyecto:** Evaluación del proyecto final integrador.
 
 ---
 
-## 13. Control de versiones
+## 9. Control de Versiones
 
-| Versión | Fecha | Cambios | Autor |
-|---------|-------|---------|-------|
-| 1.0.0 | 7 de diciembre de 2026 | Versión inicial | Open Knowledge |
-
----
-
-*Generado automáticamente por Open Knowledge — Sistema de generación de cursos académicos*
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
+**Última revisión:** Pendiente

@@ -1,86 +1,70 @@
-# Lanzamiento de Producto
+# COURSE_EMP-007
 
-**ID:** EMP-007
-**Facultad:** EMP
-**Departamento:** N/A
-**Descripción del Departamento:** Lanzamiento de Producto
-**Nivel:** L3
-**Versión:** 1.0.0
-**Estado:** draft
-**Duración:** 6-8 semanas
-**URL:** cursos-l1-l4/emp-007/index.html
-**Ficha académica:** docs/COURSE_EMP-007.md
-**Fecha de creación:** 2026-12-15
+**Ficha académica y contenido del curso: Lanzamiento de Producto**
+
+Versión: 1.0.0   
+Estado: Borrador para revisión   
+Última actualización: 17 de diciembre de 2026   
 
 ---
 
-## Descripción
+## 1. Ficha académica
 
-Cómo lanzar un producto al mercado: estrategia de go-to-market, precios de lanzamiento, canales de adquisición y medir los primeros resultados. Nivel L3.
+| Campo | Valor |
+|-------|-------|
+| **id** | EMP-007 |
+| **slug** | lanzamiento-de-producto |
+| **title** | Lanzamiento de Producto |
+| **faculty_id** | EMP |
+| **department_id** | EMP-emp |
+| **description** | Cómo lanzar un producto al mercado, estrategias de go-to-market y lanzamiento exitoso. Nivel L3-L4. |
+| **academic_level** | L3-L4 |
+| **depth_levels** | ["L3","L4"] |
+| **audience** | ["beginners"] |
+| **estimated_duration** | 6-8 semanas |
+| **version** | 1.0.0 |
+| **status** | draft |
+| **last_reviewed** | null |
+| **reviewer** | null |
 
 ---
 
-## Prerrequisitos
+## 2. Prerrequisitos
 
-- Ninguno
+- Ninguno (recommended): Conocimientos previos del nivel anterior
 
 ---
 
-## Objetivos de Aprendizaje
+## 3. Objetivos de Aprendizaje
 
 - Comprender los fundamentos de lanzamiento de producto.
+- Aplicar los conceptos de lanzamiento de producto en casos prácticos.
+- Evaluar los resultados de aprendizaje de lanzamiento de producto.
 
 ---
 
-## Competencias
+## 4. Competencias
 
-- Aplicar conocimientos de lanzamiento de producto en la práctica.
-
----
-
-## Audiencia
-
-Estudiantes de L3 interesados en lanzamiento de producto.
+- Identificar elementos clave de lanzamiento de producto.
+- Describir procesos relacionados con lanzamiento de producto.
+- Aplicar lanzamiento de producto en situaciones reales.
 
 ---
 
-## Módulos y Lecciones (14 lecciones)
+## 5. Módulos y Lecciones
 
-### Módulo 1: Estrategia de lanzamiento
-- Qué es un go-to-market strategy (`L001.html`)
-- Definir tu segmento inicial (`L002.html`)
-- Posicionamiento de lanzamiento (`L003.html`)
-- Precios de lanzamiento (`L004.html`)
-- Canales de adquisición de usuarios (`L005.html`)
-
-### Módulo 2: Ejecutar el lanzamiento
-- Beta pública vs lanzamiento suave (`L006.html`)
-- Lanzamiento en Product Hunt y comunidades (`L007.html`)
-- Relaciones de prensa para startups (`L008.html`)
-- Marketing de lanzamiento (`L009.html`)
-- Primeros 100 clientes (`L010.html`)
-
-### Módulo 3: Medir resultados
-- Métricas de lanzamiento (activación, retención) (`L011.html`)
-- Iterar basado en datos reales (`L012.html`)
-- Corregir lo que no funciona (`L013.html`)
-- Planificar el siguiente hito (`L014.html`)
+Módulos: 4   
+Lecciones totales: 14   
 
 ---
 
-## Proyecto Final
+## 6. Proyecto Final
 
-Proyecto integrador del curso.
-
----
-
-## Bibliografía
-
-- Bibliografía del curso EMP-007.
+Proyectos: 1   
 
 ---
 
-## Checklist de Publicación (13 ítems)
+## 7. Checklist de Publicación (13 ítems)
 
 - [ ] Ficha académica completa (17 campos)
 - [ ] Prerrequisitos definidos
@@ -98,7 +82,7 @@ Proyecto integrador del curso.
 
 ---
 
-## 5 Tipos de Evaluación
+## 8. 5 Tipos de Evaluación
 
 1. **Diagnóstica:** Evaluación inicial de conocimientos previos.
 2. **Formativa:** Evaluación continua durante cada módulo.
@@ -108,9 +92,9 @@ Proyecto integrador del curso.
 
 ---
 
-## Control de Versiones
+## 9. Control de Versiones
 
-**Versión:** 1.0.0
-**Estado:** draft
-**Revisor:** Pendiente
+**Versión:** 1.0.0   
+**Estado:** draft   
+**Revisor:** Pendiente   
 **Última revisión:** Pendiente
