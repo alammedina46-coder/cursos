@@ -239,6 +239,12 @@
       document.getElementById("markDoneBtn").onclick = function () {
         self2.toggleComplete();
       };
+      document.getElementById("evaluateBtn").onclick = function () {
+        if (!self2.state.current || !self2.state.current.config) return;
+        var lessons = window.OK.CourseData.flatLessons(self2.state.current.config);
+        var lesson = lessons[self2.state.lessonIndex];
+        window.OK.EvaluationUI.open(self2.state.current, lesson.leccion, "formative");
+      };
 
       // Toggle de tema.
       var themeBtn = document.getElementById("themeToggleBtn");
@@ -425,6 +431,7 @@
       }, "sidebarLessons");
 
       window.OK.LessonSidebar.updateDots(course, "sidebarLessons");
+      window.OK.ProgressUI.renderMasteryCard(course);
     },
 
     loadLesson: function () {
@@ -444,24 +451,97 @@
       window.OK.LessonSidebar.setActive(this.state.lessonIndex, "sidebarLessons");
     },
 
+    // Navegar a una lección específica desde el sidebar de dominios.
+    setLessonIndex: function (index) {
+      this.state.lessonIndex = index;
+      this.loadLesson();
+    },
+
     toggleComplete: function () {
       var course = this.state.current;
       var self = this;
-      window.OK.LessonPlayer.toggleComplete(course, this.state.lessonIndex,
-        function () {
-          window.OK.ProgressUI.update(course, self.state.lessonIndex);
-          // Si todas las lecciones están completadas, mostrar toast de certificado.
-          var stats = window.OK.CourseData.courseStats(course);
-          if (stats.total > 0 && stats.done === stats.total) {
-            self.showCertificateToast(course.titulo);
-          }
-        }
+      var leccionActual = window.OK.CourseData.flatLessons(course.config)[this.state.lessonIndex].leccion;
+      var key = window.OK.Storage.lessonKey(course.id, leccionActual.archivo);
+      var data = window.OK.Storage.get();
+      var prog = data[course.id] || { lecciones: {}, evaluaciones: [], proyectos: [] };
+      var lessonProg = prog.lecciones[key] || { estado: window.OK.MasteryState.NOT_STARTED };
+
+      // Avanzar al siguiente estado de dominio
+      var nuevoEstado;
+      if (lessonProg.estado === window.OK.MasteryState.NOT_STARTED) {
+        nuevoEstado = window.OK.MasteryState.IN_PROGRESS;
+      } else if (lessonProg.estado === window.OK.MasteryState.IN_PROGRESS) {
+        nuevoEstado = window.OK.MasteryState.PRACTICED;
+      } else if (lessonProg.estado === window.OK.MasteryState.PRACTICED) {
+        nuevoEstado = window.OK.MasteryState.MASTERED;
+      } else {
+        // Ya está dominado, volver a no iniciado
+        nuevoEstado = window.OK.MasteryState.NOT_STARTED;
+      }
+
+      prog.lecciones[key] = prog.lecciones[key] || {};
+      prog.lecciones[key].estado = nuevoEstado;
+      prog.lecciones[key].ultimaActualizacion = new Date().toISOString();
+      prog.ultima = key;
+      data[course.id] = prog;
+      window.OK.Storage.save(data);
+
+      window.OK.ProgressUI.update(course, self.state.lessonIndex);
+      window.OK.ProgressUI.renderMasteryCard(course);
+
+      // Si todas las lecciones están dominadas, mostrar toast de certificado.
+      if (window.OK.CourseData.isCourseMastered(course)) {
+        self.showCertificateToast(course.titulo);
+      }
+    },
+
+    // Registrar una evaluación para una lección específica.
+    recordEvaluation: function (type, score, total, maxScore, answeredCorrectly, totalQuestions) {
+      var course = this.state.current;
+      var leccionActual = window.OK.CourseData.flatLessons(course.config)[this.state.lessonIndex].leccion;
+      var nuevoEstado = window.OK.Storage.recordEvaluationAttempt(
+        course.id, leccionActual.archivo, type, score, total, maxScore, answeredCorrectly, totalQuestions
       );
+      window.OK.ProgressUI.update(course, this.state.lessonIndex);
+      window.OK.ProgressUI.renderMasteryCard(course);
+
+      var msg = "Evaluación " + type + " registrada: " + Math.round((score / maxScore) * 100) + "%";
+      if (nuevoEstado === window.OK.MasteryState.MASTERED) {
+        msg += " — ¡Lección dominada!";
+        this.showToast(msg, "success");
+        if (window.OK.CourseData.isCourseMastered(course)) {
+          this.showCertificateToast(course.titulo);
+        }
+      } else {
+        this.showToast(msg, "info");
+      }
+    },
+
+    // Registrar un proyecto integrador completado.
+    recordProject: function (projectId, title, score, maxScore, rubric) {
+      var course = this.state.current;
+      window.OK.Storage.recordProject(course.id, projectId, title, score, maxScore, rubric);
+      window.OK.ProgressUI.renderMasteryCard(course);
+      var msg = "Proyecto \"" + title + "\" registrado: " + Math.round((score / maxScore) * 100) + "%";
+      this.showToast(msg, "success");
+    },
+
+    // Mostrar recomendaciones de repaso para el curso actual.
+    showReviewRecommendations: function () {
+      var course = this.state.current;
+      var recommendations = window.OK.CourseData.getReviewRecommendations(course, 10);
+      if (recommendations.length === 0) {
+        this.showToast("No hay recomendaciones de repaso. ¡Todo al día!", "success");
+        return;
+      }
+      var lista = recommendations.map(function (r) {
+        return "• " + r.leccion.split("::")[1] + " — " + r.razon + " (puntuación: " + Math.round(r.puntuacion * 100) + "%)";
+      }).join("\\n");
+      this.showToast("Recomendaciones de repaso:\\n" + lista, "info");
     }
   };
 
   document.addEventListener("DOMContentLoaded", function () {
     window.OK.App.init();
   });
-
 })();

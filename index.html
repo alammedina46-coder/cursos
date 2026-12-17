@@ -65,6 +65,7 @@
         <div class="progress-bar"><div class="progress-fill" id="sidebarProgressBar"></div></div>
         <div id="sidebarProgressLabel" style="margin-top:6px;"></div>
       </div>
+      <div id="masteryCard" class="mastery-card-container"></div>
     </div>
     <div class="sidebar-scroll" id="sidebarLessons"></div>
   </aside>
@@ -72,6 +73,7 @@
     <div class="course-toolbar">
       <span class="lesson-title" id="toolbarLessonTitle"></span>
       <button id="markDoneBtn" class="btn-done">Marcar como completada</button>
+      <button id="evaluateBtn" class="btn-evaluate">Evaluar lección</button>
     </div>
     <div class="lesson-frame-wrap">
       <iframe id="lessonFrame" title="Lección"></iframe>
@@ -96,6 +98,7 @@
 <script src="assets/js/components/lesson-player.js"></script>
 <script src="assets/js/components/course-filters.js"></script>
 <script src="assets/js/components/course-detail.js"></script>
+<script src="assets/js/components/evaluation-ui.js"></script>
 <script src="assets/js/components/app.js"></script>
 </body>
 </html>

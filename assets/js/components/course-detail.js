@@ -79,8 +79,24 @@
       }
 
       var progresoTexto = stats.total
-        ? stats.done + " de " + stats.total + " lecciones completadas"
+        ? stats.mastered + " dominadas · " + stats.practiced + " practicadas · " + stats.inProgress + " en curso · " + stats.notStarted + " no iniciadas"
         : "Sin lecciones cargadas (contenido en desarrollo)";
+
+      // Info de dominio del curso.
+      var masteryHtml = "";
+      if (stats.total) {
+        var pct = window.OK.CourseData.masteryPercentage(course);
+        var isMastered = window.OK.CourseData.isCourseMastered(course);
+        masteryHtml =
+          '  <div style="margin-bottom:14px; padding:14px; background:var(--bg-code); border:1px solid var(--border); border-radius:var(--radius-sm);">' +
+          '    <div style="font-size:0.8rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Estado de dominio del curso</div>' +
+          '    <div style="font-size:1.2rem; font-weight:700; color:var(--text); margin-bottom:4px;">' + pct + '% dominio</div>' +
+          '    <div style="font-size:0.8rem; color:var(--text-dim);">' +
+          stats.mastered + ' de ' + stats.total + ' lecciones dominadas' +
+          (isMastered ? ' <span style="color:#16a34a; font-weight:600;">✓ Curso dominado</span>' : '') +
+          '    </div>' +
+          '  </div>';
+      }
 
       // Ítems faltantes del checklist.
       var faltantesHtml = evalResult.items
@@ -105,10 +121,22 @@
         var modulosHtml = course.config.modulos.map(function (mod, mi) {
           var lesHtml = mod.lecciones.map(function (les, li) {
             var key = window.OK.Storage.lessonKey(course.id, les.archivo);
-            var prog = window.OK.Storage.get()[course.id] || { completadas: [] };
-            var done = prog.completadas.indexOf(key) !== -1;
-            var dotClass = done ? "done" : "";
-            return '<li style="font-size:0.8rem; margin:3px 0; color:var(--text-dim);"><span class="lesson-dot ' + dotClass + '" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + (done ? 'var(--ok-border)' : 'var(--border)') + ';margin-right:6px;"></span>' + les.titulo + '</li>';
+            var prog = window.OK.Storage.getLessonMastery(course.id, key);
+            var masteryState = prog ? prog.state : "not_started";
+            var dotColorMap = {
+              "not_started": "var(--border)",
+              "in_progress": "var(--mastery-in-progress)",
+              "practiced": "var(--mastery-practiced)",
+              "mastered": "var(--mastery-mastered)"
+            };
+            var dotColor = dotColorMap[masteryState] || "var(--border)";
+            var dotTitle = {
+              "not_started": "No iniciada",
+              "in_progress": "En curso",
+              "practiced": "Practicada",
+              "mastered": "Dominada"
+            }[masteryState] || "No iniciada";
+            return '<li style="font-size:0.8rem; margin:3px 0; color:var(--text-dim);"><span class="lesson-dot" style="display:inline-block;width:6px;height:6px;border-radius:50%;background:' + dotColor + ';margin-right:6px;" title="' + dotTitle + '"></span>' + les.titulo + '</li>';
           }).join("");
           return '<div style="margin-bottom:8px;"><div style="font-size:0.85rem; font-weight:600; color:var(--text); margin-bottom:4px;">' + mod.titulo + ' (' + mod.lecciones.length + ' lecciones)</div><ul style="list-style:none;padding:0;margin:0;margin-left:14px;font-size:0.78rem;color:var(--text-faint);">' + lesHtml + '</ul></div>';
         }).join("");
@@ -157,6 +185,7 @@
         '  <div class="modal-stats" style="font-size:0.85rem; color:var(--text-faint); margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px;">' +
         progresoTexto + ' · Checklist de publicación: ' + evalResult.cumplidos + '/' + evalResult.total + ' (' + evalResult.porcentaje + '%)' +
         '  </div>' +
+        masteryHtml +
         fichaHtml +
         '  <div style="margin-bottom:14px;">' +
         '    <div style="font-size:0.8rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Checklist de publicación (13 ítems)</div>' +

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "progreso_cursos_v1";
+  var STORAGE_KEY = "progreso_cursos_v2";
 
   function getParams() {
     var p = {};
@@ -102,19 +102,38 @@
       var file = state.self || current.leccion.archivo;
       var key = lessonKey(state.curso, file);
       function refreshBtn() {
-        var prog = getProgress()[state.curso] || { completadas: [] };
-        var done = prog.completadas.indexOf(key) !== -1;
-        doneBtn.textContent = done ? "Marcada como completada" : "Marcar como completada";
-        doneBtn.classList.toggle("completed", done);
+        var prog = getProgress()[state.curso] || { lecciones: {} };
+        var lessonProg = prog.lecciones && prog.lecciones[key];
+        var estado = lessonProg ? lessonProg.estado : "not_started";
+        var isDone = estado === "mastered";
+        doneBtn.textContent = isDone ? "Dominada ✓" : "Marcar como completada";
+        doneBtn.classList.toggle("completed", isDone);
+        doneBtn.classList.remove("btn-not-started", "btn-in-progress", "btn-practiced", "btn-mastered");
+        doneBtn.classList.add("btn-" + estado);
+        doneBtn.style.backgroundColor = estado === "not_started" ? "#cbd5e1" :
+                                        estado === "in_progress" ? "#3b82f6" :
+                                        estado === "practiced" ? "#f59e0b" : "#10b981";
       }
       refreshBtn();
       doneBtn.addEventListener("click", function () {
         var data = getProgress();
-        var prog = data[state.curso] || { completadas: [], ultima: key };
-        var i = prog.completadas.indexOf(key);
-        if (i === -1) prog.completadas.push(key);
-        else prog.completadas.splice(i, 1);
-        prog.ultima = key;
+        var prog = data[state.curso] || { lecciones: {}, evaluaciones: [], proyectos: [] };
+        var lessonProg = prog.lecciones[key] || { estado: "not_started" };
+
+        var nuevoEstado;
+        if (lessonProg.estado === "not_started") {
+          nuevoEstado = "in_progress";
+        } else if (lessonProg.estado === "in_progress") {
+          nuevoEstado = "practiced";
+        } else if (lessonProg.estado === "practiced") {
+          nuevoEstado = "mastered";
+        } else {
+          nuevoEstado = "not_started";
+        }
+
+        prog.lecciones[key] = prog.lecciones[key] || {};
+        prog.lecciones[key].estado = nuevoEstado;
+        prog.lecciones[key].ultimaActualizacion = new Date().toISOString();
         data[state.curso] = prog;
         saveProgress(data);
         refreshBtn();

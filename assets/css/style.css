@@ -265,6 +265,29 @@ a:hover { text-decoration: underline; }
   border-color: var(--ok-border);
 }
 
+/* Estados de dominio para botones */
+.btn-not-started { background: #cbd5e1; color: #64748b; border-color: #94a3b8; }
+.btn-in-progress { background: #3b82f6; color: #ffffff; border-color: #2563eb; }
+.btn-practiced { background: #f59e0b; color: #ffffff; border-color: #d97706; }
+.btn-mastered { background: rgba(22, 163, 74, 0.15); color: var(--ok-border); border-color: var(--ok-border); }
+
+/* Tarjeta de dominio */
+.mastery-card-container { margin-top: 16px; padding: 0; border-top: 1px solid var(--border); }
+.mastery-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border); }
+.mastery-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.mastery-title { font-size: 0.85rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+.mastery-badge { font-size: 0.75rem; padding: 4px 8px; border-radius: var(--radius-sm); background: rgba(22, 163, 74, 0.15); color: var(--ok-border); border: 1px solid var(--ok-border); font-weight: 600; }
+.mastery-stats { display: flex; gap: 12px; margin-bottom: 12px; }
+.mastery-stats .stat { flex: 1; text-align: center; }
+.mastery-stats .stat-value { display: block; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.mastery-stats .stat-label { font-size: 0.7rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.3px; }
+.mastery-progress { margin-bottom: 10px; }
+.mastery-progress .progress-value { display: block; font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+.mastery-eval { font-size: 0.7rem; color: var(--text-faint); border-top: 1px solid var(--border); padding-top: 8px; }
+
+/* Puntos de lección con colores de dominio */
+.lesson-item .lesson-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+
 .lesson-frame-wrap { flex: 1; min-height: 0; position: relative; }
 
 #lessonFrame {
@@ -639,6 +662,29 @@ body.lesson-page {
   text-align: center;
 }
 
+/* ============ BOTÓN EVALUAR EN TOOLBAR ============ */
+.btn-evaluate {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font);
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  margin-left: 10px;
+}
+
+.btn-evaluate:hover { opacity: 0.9; filter: brightness(1.1); }
+
+/* ============ MODAL DE EVALUACIÓN ============ */
+.evaluation-modal { max-width: 700px; }
+.evaluation-modal .modal-close { float: right; }
+.evaluation-modal form { margin-top: 10px; }
+#evalResult { display: none; }
+
+/* ============ MEDIA QUERIES MÓVILES ============ */
 @media (max-width: 860px) {
   .sidebar { display: none; }
   .portal-header { padding: 24px 18px; }

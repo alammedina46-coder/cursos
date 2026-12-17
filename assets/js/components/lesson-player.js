@@ -29,13 +29,28 @@
       var lesson = lessons[lessonIndex].leccion;
       var key = window.OK.Storage.lessonKey(course.id, lesson.archivo);
       var data = window.OK.Storage.get();
-      var prog = data[course.id] || { completadas: [], ultima: key };
-      var i = prog.completadas.indexOf(key);
-      if (i === -1) prog.completadas.push(key);
-      else prog.completadas.splice(i, 1);
+      var prog = data[course.id] || { lecciones: {}, evaluaciones: [], proyectos: [] };
+      var lessonProg = prog.lecciones[key] || { estado: window.OK.MasteryState.NOT_STARTED };
+
+      // Avanzar al siguiente estado de dominio
+      var nuevoEstado;
+      if (lessonProg.estado === window.OK.MasteryState.NOT_STARTED) {
+        nuevoEstado = window.OK.MasteryState.IN_PROGRESS;
+      } else if (lessonProg.estado === window.OK.MasteryState.IN_PROGRESS) {
+        nuevoEstado = window.OK.MasteryState.PRACTICED;
+      } else if (lessonProg.estado === window.OK.MasteryState.PRACTICED) {
+        nuevoEstado = window.OK.MasteryState.MASTERED;
+      } else {
+        nuevoEstado = window.OK.MasteryState.NOT_STARTED;
+      }
+
+      prog.lecciones[key] = prog.lecciones[key] || {};
+      prog.lecciones[key].estado = nuevoEstado;
+      prog.lecciones[key].ultimaActualizacion = new Date().toISOString();
       prog.ultima = key;
       data[course.id] = prog;
       window.OK.Storage.save(data);
+
       if (onProgressUpdate) onProgressUpdate();
     }
   };

@@ -3,7 +3,7 @@
 
   window.OK = window.OK || {};
 
-  // Componente CourseData: utilidades de estructura de cursos (config, módulos, lecciones, estadísticas).
+  // Componente CourseData v2: utilidades de estructura de cursos (config, módulos, lecciones, estadísticas de dominio, evaluaciones).
   window.OK.CourseData = {
 
     // Aplana modulos > lecciones en una lista ordenada [{modulo, leccion}].
@@ -46,16 +46,59 @@
       return parts.join("/");
     },
 
-    // Estadisticas de progreso de un curso: total y lecciones completadas.
+    // Estadísticas de progreso de un curso con estados de dominio.
     courseStats: function (course) {
-      if (!course.config) return { total: 0, done: 0 };
+      if (!course.config) return { total: 0, notStarted: 0, inProgress: 0, practiced: 0, mastered: 0, evaluations: 0, projects: 0 };
       var lessons = this.flatLessons(course.config);
-      var prog = window.OK.Storage.get()[course.id] || { completadas: [] };
-      var done = lessons.filter(function (l) {
-        return prog.completadas.indexOf(window.OK.Storage.lessonKey(course.id, l.leccion.archivo)) !== -1;
-      }).length;
-      return { total: lessons.length, done: done };
+      var prog = window.OK.Storage.get()[course.id] || { lecciones: {} };
+      var stats = { total: lessons.length, notStarted: 0, inProgress: 0, practiced: 0, mastered: 0, evaluations: 0, projects: 0 };
+      lessons.forEach(function (l) {
+        var key = window.OK.Storage.lessonKey(course.id, l.leccion.archivo);
+        var est = (prog.lecciones && prog.lecciones[key]) ? prog.lecciones[key].estado : window.OK.MasteryState.NOT_STARTED;
+        if (est === window.OK.MasteryState.NOT_STARTED) stats.notStarted++;
+        else if (est === window.OK.MasteryState.IN_PROGRESS) stats.inProgress++;
+        else if (est === window.OK.MasteryState.PRACTICED) stats.practiced++;
+        else if (est === window.OK.MasteryState.MASTERED) stats.mastered++;
+      });
+      stats.evaluations = (prog.evaluaciones || []).length;
+      stats.projects = (prog.proyectos || []).length;
+      return stats;
+    },
+
+    // Verificar si un curso está completamente dominado (todas las lecciones en estado MASTERED).
+    isCourseMastered: function (course) {
+      var stats = this.courseStats(course);
+      return stats.mastered === stats.total && stats.total > 0;
+    },
+
+    // Obtener recomendaciones de repaso para un curso.
+    getReviewRecommendations: function (course, limit) {
+      return window.OK.Storage.getReviewRecommendations(course.id, limit);
+    },
+
+    // Calcular porcentaje de dominio del curso (0-100).
+    masteryPercentage: function (course) {
+      var stats = this.courseStats(course);
+      if (stats.total === 0) return 0;
+      // ponderar: mastered=100, practiced=75, in_progress=50, not_started=0
+      var weighted =
+        stats.mastered * 100 +
+        stats.practiced * 75 +
+        stats.inProgress * 50 +
+        stats.notStarted * 0;
+      return Math.round(weighted / stats.total);
+    },
+
+    // Obtener el estado de dominio de una lección específica dentro de un curso.
+    getLessonMastery: function (course, lessonFile) {
+      return window.OK.Storage.getLessonMastery(course.id, lessonFile);
+    },
+
+    // Obtener puntuación de una lección.
+    getLessonScore: function (course, lessonFile) {
+      return window.OK.Storage.getLessonScore(course.id, lessonFile);
     }
+
   };
 
 })();
