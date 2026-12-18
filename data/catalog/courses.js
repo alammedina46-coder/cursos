@@ -9,7 +9,7 @@ window.CURSOS = [
     "facultad": "SWE",
     "nivel": "L2",
     "cursoId": "SWE-BAC-001",
-    "status": "draft",
+    "status": "published",
     "version": "1.0.0",
     "reviewer": null,
     "last_reviewed": null,
@@ -17,7 +17,34 @@ window.CURSOS = [
     "modulos": 9,
     "leccionesTotales": 56,
     "proyectos": 7,
-    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/course.json"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/course.json",
+    "slug": "backend",
+    "departamento": "SWE-GEN",
+    "publicoObjetivo": "Estudiantes principiantes",
+    "nivelAcademico": "L2",
+    "nivelesProfundidad": [
+      "L2"
+    ],
+    "prerequisites": [],
+    "objectives": [
+      "Comprender los fundamentos de curso completo de backend"
+    ],
+    "competencies": [
+      "Aplicar conocimientos de curso completo de backend en la práctica"
+    ],
+    "duracionEstimada": "6-8 semanas",
+    "estadoEditorial": "published",
+    "ultimaRevision": null,
+    "revisor": null,
+    "modulosAcademicos": [],
+    "evaluaciones": [],
+    "proyectoFinal": null,
+    "bibliografia": [],
+    "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/index.html",
+    "modulosCount": 9,
+    "leccionesTotalesJson": 56,
+    "proyectosJson": 7,
+    "colorJson": "#14b8a6"
   },
   {
     "id": "frontend",
@@ -29,7 +56,7 @@ window.CURSOS = [
     "facultad": "SWE",
     "nivel": "L2",
     "cursoId": "SWE-FRO-001",
-    "status": "draft",
+    "status": "published",
     "version": "1.0.0",
     "reviewer": null,
     "last_reviewed": null,
@@ -37,7 +64,34 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 54,
     "proyectos": 7,
-    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/course.json"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/course.json",
+    "slug": "frontend",
+    "departamento": "SWE-GEN",
+    "publicoObjetivo": "Estudiantes principiantes",
+    "nivelAcademico": "L2",
+    "nivelesProfundidad": [
+      "L2"
+    ],
+    "prerequisites": [],
+    "objectives": [
+      "Comprender los fundamentos de curso completo de frontend"
+    ],
+    "competencies": [
+      "Aplicar conocimientos de curso completo de frontend en la práctica"
+    ],
+    "duracionEstimada": "6-8 semanas",
+    "estadoEditorial": "published",
+    "ultimaRevision": null,
+    "revisor": null,
+    "modulosAcademicos": [],
+    "evaluaciones": [],
+    "proyectoFinal": null,
+    "bibliografia": [],
+    "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/index.html",
+    "modulosCount": 10,
+    "leccionesTotalesJson": 54,
+    "proyectosJson": 7,
+    "colorJson": "#14b8a6"
   },
   {
     "id": "ciencia-datos",
@@ -49,7 +103,7 @@ window.CURSOS = [
     "facultad": "DAT",
     "nivel": "L1-L2",
     "cursoId": "DAT-DS-001",
-    "status": "draft",
+    "status": "published",
     "version": "1.0.0",
     "reviewer": null,
     "last_reviewed": null,
@@ -57,7 +111,35 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 56,
     "proyectos": 7,
-    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/course.json"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/course.json",
+    "slug": "ciencia-datos",
+    "departamento": "DAT-GEN",
+    "publicoObjetivo": "Estudiantes principiantes",
+    "nivelAcademico": "L1-L2",
+    "nivelesProfundidad": [
+      "L1",
+      "L2"
+    ],
+    "prerequisites": [],
+    "objectives": [
+      "Comprender los fundamentos de curso completo de ciencia de datos"
+    ],
+    "competencies": [
+      "Aplicar conocimientos de curso completo de ciencia de datos en la práctica"
+    ],
+    "duracionEstimada": "6-8 semanas",
+    "estadoEditorial": "published",
+    "ultimaRevision": null,
+    "revisor": null,
+    "modulosAcademicos": [],
+    "evaluaciones": [],
+    "proyectoFinal": null,
+    "bibliografia": [],
+    "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/index.html",
+    "modulosCount": 10,
+    "leccionesTotalesJson": 56,
+    "proyectosJson": 7,
+    "colorJson": "#f59e0b"
   },
   {
     "id": "seguridad-web",
@@ -69,7 +151,7 @@ window.CURSOS = [
     "facultad": "SEC",
     "nivel": "L2",
     "cursoId": "SEC-APP-001",
-    "status": "draft",
+    "status": "published",
     "version": "1.0.0",
     "reviewer": null,
     "last_reviewed": null,
@@ -77,7 +159,34 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 57,
     "proyectos": 7,
-    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-001/course.json"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-001/course.json",
+    "slug": "seguridad-web",
+    "departamento": "SEC-GEN",
+    "publicoObjetivo": "Estudiantes principiantes",
+    "nivelAcademico": "L2",
+    "nivelesProfundidad": [
+      "L2"
+    ],
+    "prerequisites": [],
+    "objectives": [
+      "Comprender los fundamentos de curso completo de seguridad web"
+    ],
+    "competencies": [
+      "Aplicar conocimientos de curso completo de seguridad web en la práctica"
+    ],
+    "duracionEstimada": "6-8 semanas",
+    "estadoEditorial": "published",
+    "ultimaRevision": null,
+    "revisor": null,
+    "modulosAcademicos": [],
+    "evaluaciones": [],
+    "proyectoFinal": null,
+    "bibliografia": [],
+    "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-APP-001/index.html",
+    "modulosCount": 10,
+    "leccionesTotalesJson": 57,
+    "proyectosJson": 7,
+    "colorJson": "#ef4444"
   },
   {
     "id": "ciberseguridad",
@@ -89,7 +198,7 @@ window.CURSOS = [
     "facultad": "SEC",
     "nivel": "L1",
     "cursoId": "SEC-GEN-001",
-    "status": "draft",
+    "status": "published",
     "version": "1.0.0",
     "reviewer": null,
     "last_reviewed": null,
@@ -97,6 +206,33 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 57,
     "proyectos": 7,
-    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/course.json"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/course.json",
+    "slug": "ciberseguridad",
+    "departamento": "SEC-GEN",
+    "publicoObjetivo": "Estudiantes principiantes",
+    "nivelAcademico": "L1",
+    "nivelesProfundidad": [
+      "L1"
+    ],
+    "prerequisites": [],
+    "objectives": [
+      "Comprender los fundamentos de curso completo de ciberseguridad"
+    ],
+    "competencies": [
+      "Aplicar conocimientos de curso completo de ciberseguridad en la práctica"
+    ],
+    "duracionEstimada": "6-8 semanas",
+    "estadoEditorial": "published",
+    "ultimaRevision": null,
+    "revisor": null,
+    "modulosAcademicos": [],
+    "evaluaciones": [],
+    "proyectoFinal": null,
+    "bibliografia": [],
+    "rutaIndex": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/index.html",
+    "modulosCount": 10,
+    "leccionesTotalesJson": 57,
+    "proyectosJson": 7,
+    "colorJson": "#ef4444"
   }
 ];
