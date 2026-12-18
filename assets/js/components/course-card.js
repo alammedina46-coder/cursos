@@ -11,8 +11,10 @@
       var stats = window.OK.CourseData.courseStats(course);
       var pub = window.OK.Publication;
       var evalResult = null;
-      // Solo evaluar checklist si el curso tiene campos académicos (objectives, prerequisites, etc.)
-      if (course.objectives || course.prerequisites || course.modules || course.evaluations || course.bibliography) {
+      // Solo evaluar checklist si el curso tiene campos académicos
+      if (course.objetivos || course.objectives || course.prerrequisitos || course.prerequisites ||
+          course.modulos || course.modules || course.evaluaciones || course.evaluations ||
+          course.bibliografia || course.bibliography) {
         evalResult = pub.evaluate(course);
       }
       var statusColor = pub.color(course.status);

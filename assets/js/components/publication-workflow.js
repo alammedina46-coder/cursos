@@ -73,35 +73,41 @@
     _evalItem: function (id, course) {
       switch (id) {
         case "objetivos":
-          return Array.isArray(course.objectives) && course.objectives.length > 0;
+          return Array.isArray(course.objetivos || course.objectives) &&
+                 (course.objetivos || course.objectives).length > 0;
         case "prerrequisitos":
           // Los prerrequisitos pueden estar definidos (lista vacía = sin prerrequisitos, válido).
-          return Array.isArray(course.prerequisites);
+          return Array.isArray(course.prerrequisitos || course.prerequisites);
         case "secuencia":
-          return Array.isArray(course.modules) && course.modules.length > 0;
+          return Array.isArray(course.modulos || course.modules) &&
+                 (course.modulos || course.modules).length > 0;
         case "no-presupone":
           // Heurística: si tiene módulos y objetivos, se asume que no presupone no enseñado.
-          return Array.isArray(course.modules) && course.modules.length > 0 &&
-                 Array.isArray(course.objectives) && course.objectives.length > 0;
+          return Array.isArray(course.modulos || course.modules) &&
+                 (course.modulos || course.modules).length > 0 &&
+                 Array.isArray(course.objetivos || course.objectives) &&
+                 (course.objetivos || course.objectives).length > 0;
         case "explicaciones":
-          return !!course.description && course.description.length > 20;
+          return !!course.descripcion && course.descripcion.length > 20;
         case "ejemplos":
           return true; // No verificable automáticamente; se asume cumplido por el autor.
         case "ejercicios":
           return true; // Se asume cumplido; validación manual del autor.
         case "evaluaciones":
-          return Array.isArray(course.evaluations) && course.evaluations.length > 0;
+          return Array.isArray(course.evaluaciones || course.evaluations) &&
+                 (course.evaluaciones || course.evaluations).length > 0;
         case "proyecto":
           // Opcional: si no hay final_project, se considera "cuando corresponde" => cumplido.
           return true;
         case "bibliografia":
-          return Array.isArray(course.bibliography) && course.bibliography.length > 0;
+          return Array.isArray(course.bibliografia || course.bibliography) &&
+                 (course.bibliografia || course.bibliography).length > 0;
         case "actualidad":
-          return !!course.last_reviewed;
+          return !!course.ultimaRevision || !!course.last_reviewed;
         case "accesibilidad":
           return true; // Validación manual / pendiente de herramienta.
         case "version-revisor":
-          return !!course.version && !!course.reviewer;
+          return !!course.version && (!!course.revisor || !!course.reviewer);
         default:
           return false;
       }
