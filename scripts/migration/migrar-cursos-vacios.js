@@ -18,7 +18,7 @@ let copiados = 0;
 let errores = 0;
 
 for (const c of cursosAMigrar) {
-  const origen = path.join(__dirname, "..", "..", "cursos-l1-l4", c.id);
+  const origen = path.join(__dirname, "..", "..", "scripts", "generation", "cursos-l1-l4", c.id);
   const destino = path.join(__dirname, "..", "..", "content", "facultades", c.facultad, "cursos", c.cursoId);
 
   if (!fs.existsSync(origen)) {
