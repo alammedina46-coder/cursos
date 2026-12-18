@@ -1,0 +1,105 @@
+{
+  "id": "CSC-DAT-001",
+  "slug": "csc-dat-001",
+  "titulo": "Estructuras de Datos",
+  "facultad": "CSC",
+  "departamento": "CSC-DAT",
+  "descripcion": "Listas, pilas, colas, árboles binarios, tablas hash, grafos, algoritmos de búsqueda y ordenamiento, análisis de complejidad. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": ["L2"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender las estructuras de datos fundamentales",
+    "Implementar listas, pilas, colas, árboles y grafos",
+    "Analizar la complejidad de algoritmos de búsqueda y ordenamiento"
+  ],
+  "competencias": [
+    "Seleccionar la estructura de datos apropiada para un problema dado",
+    "Implementar operaciones básicas sobre estructuras de datos",
+    "Evaluar el desempeño de algoritmos en tiempo y espacio"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DAT-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Listas y pilas",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Listas enlazadas", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Pilas (stack)", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Aplicaciones de pilas", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Colas",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Colas (queue)", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Colas de prioridad", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Colas circulares", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Árboles binarios",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Árboles binarios de búsqueda", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Recorridos de árboles", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Árboles AVL", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Tablas hash",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Funciones hash", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Resolución de colisiones", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Tablas hash en la práctica", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Grafos",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Representación de grafos", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "BFS y DFS", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Algoritmos de camino más corto", "archivo": "L019.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 5", "archivo": "L020.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Diseño de estructura de datos", "archivo": "L021.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación y pruebas", "archivo": "L022.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L023.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DAT-001/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DAT-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 23,
+  "proyectos": 1,
+  "color": "#818cf8"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "LRN-PRO-001",
+  "slug": "lrn-pro-001",
+  "titulo": "Productividad Personal y Gestión del Tiempo",
+  "facultad": "LRN",
+  "departamento": "LRN-PRO",
+  "descripcion": "Métodos de productividad, gestión del tiempo, priorización (matriz de Eisenhower), técnicas de enfoque (Pomodoro), organización personal, herramientas de productividad, hábitos efectivos. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": ["L1"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Aplicar métodos de productividad personal",
+    "Gestionar el tiempo usando técnicas de priorización",
+    "Desarrollar hábitos efectivos de organización personal"
+  ],
+  "competencias": [
+    "Seleccionar y aplicar técnicas de productividad adecuadas",
+    "Gestionar el tiempo con matriz de Eisenhower y Pomodoro",
+    "Mantener hábitos efectivos de organización personal"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-PRO-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de productividad",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Qué es la productividad", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Mitos y realidades", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Ciclo de productividad", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Gestión del tiempo",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Matriz de Eisenhower", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Técnica Pomodoro", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Time blocking", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Enfoque y concentración",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Técnicas de enfoque", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Gestión de distracciones", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Trabajo profundo", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Organización personal",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Sistemas de organización", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Listas de tareas", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Calendarios y planificadores", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Hábitos y rutinas",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Formación de hábitos", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Rutinas matutinas y nocturnas", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L019.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Sistema personal de productividad", "archivo": "L020.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación y seguimiento", "archivo": "L021.html", "orden": 2},
+        {"id": "L003", "titulo": "Presentación y cierre", "archivo": "L022.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-PRO-001/config.js",
+  "rutaIndex": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-PRO-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#059669"
+}

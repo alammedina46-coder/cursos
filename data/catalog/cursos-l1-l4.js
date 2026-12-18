@@ -12363,7 +12363,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC-DAT.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DAT-001/course.json"
   },
   {
     "id": "csc-alg-001",
@@ -12383,7 +12383,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC-ALG.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ALG-001/course.json"
   },
   {
     "id": "iai-nlp-003",
@@ -12403,7 +12403,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI-NLP.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-003/course.json"
   },
   {
     "id": "dat-ml-001",
@@ -12423,7 +12423,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT-ML.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-ML-001/course.json"
   },
   {
     "id": "swe-arc-001",
@@ -12443,7 +12443,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE-ARC.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-ARC-001/course.json"
   },
   {
     "id": "swe-pat-001",
@@ -12463,7 +12463,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE-PAT.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-PAT-001/course.json"
   },
   {
     "id": "lng-red-001",
@@ -12483,7 +12483,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG-RED.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-RED-001/course.json"
   },
   {
     "id": "lng-ora-001",
@@ -12503,7 +12503,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG-ORA.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ORA-001/course.json"
   },
   {
     "id": "lrn-pro-001",
@@ -12523,6 +12523,6 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN-PRO.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-PRO-001/course.json"
   }
 ];

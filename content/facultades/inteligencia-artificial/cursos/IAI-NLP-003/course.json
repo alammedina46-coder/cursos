@@ -1,0 +1,103 @@
+{
+  "id": "IAI-NLP-003",
+  "slug": "iai-nlp-003",
+  "titulo": "Procesamiento de Lenguaje Natural Avanzado",
+  "facultad": "IAI",
+  "departamento": "IAI-NLP",
+  "descripcion": "Transformers avanzados, BERT, GPT, fine-tuning de modelos de lenguaje, generación de texto, resumen automático, traducción automática, análisis de sentimientos avanzado. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": ["L3"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Comprender la arquitectura Transformer y sus variantes",
+    "Aplicar fine-tuning a modelos de lenguaje preentrenados",
+    "Desarrollar aplicaciones de PLN para generación, resumen y traducción"
+  ],
+  "competencias": [
+    "Implementar modelos Transformer para tareas de PLN",
+    "Ajustar modelos BERT y GPT a dominios específicos",
+    "Evaluar la calidad de generación de lenguaje natural"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-003/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Transformers avanzados",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Arquitectura Transformer profunda", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Atención multi-cabeza avanzada", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 1", "archivo": "L003.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "BERT y modelos bidireccionales",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Arquitectura BERT", "archivo": "L004.html", "orden": 1},
+        {"id": "L002", "titulo": "Fine-tuning de BERT", "archivo": "L005.html", "orden": 2},
+        {"id": "L003", "titulo": "Aplicaciones de BERT", "archivo": "L006.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L007.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "GPT y modelos autorregresivos",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Arquitectura GPT", "archivo": "L008.html", "orden": 1},
+        {"id": "L002", "titulo": "Generación de texto", "archivo": "L009.html", "orden": 2},
+        {"id": "L003", "titulo": "Fine-tuning de GPT", "archivo": "L010.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L011.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Generación de texto y resumen",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Resumen automático", "archivo": "L012.html", "orden": 1},
+        {"id": "L002", "titulo": "Generación controlada", "archivo": "L013.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación de generación", "archivo": "L014.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L015.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Traducción y análisis avanzado",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Traducción automática neural", "archivo": "L016.html", "orden": 1},
+        {"id": "L002", "titulo": "Análisis de sentimientos avanzado", "archivo": "L017.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L018.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Diseño de sistema NLP", "archivo": "L019.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación", "archivo": "L020.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L021.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-003/config.js",
+  "rutaIndex": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-003/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 21,
+  "proyectos": 1,
+  "color": "#a855f7"
+}

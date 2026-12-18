@@ -1,0 +1,105 @@
+{
+  "id": "DAT-ML-001",
+  "slug": "dat-ml-001",
+  "titulo": "Machine Learning",
+  "facultad": "DAT",
+  "departamento": "DAT-ML",
+  "descripcion": "Regresión, clasificación, clustering, árboles de decisión, bosques aleatorios, SVM, redes neuronales básicas, evaluación de modelos, validación cruzada, scikit-learn. Nivel L2.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2",
+  "nivelesProfundidad": ["L2"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Aplicar técnicas de regresión y clasificación supervisada",
+    "Entrenar y evaluar modelos de clustering y árboles de decisión",
+    "Implementar pipelines de ML con scikit-learn"
+  ],
+  "competencias": [
+    "Seleccionar el algoritmo de ML apropiado para un problema",
+    "Evaluar y validar modelos de machine learning",
+    "Implementar un pipeline completo de ML con scikit-learn"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-ML-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Regresión y clasificación",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Regresión lineal", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Regresión logística", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Clasificación binaria y multiclase", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Árboles y bosques aleatorios",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Árboles de decisión", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Bosques aleatorios", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Gradient boosting", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "SVM y vecinos más cercanos",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Máquinas de soporte vectorial", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "k-NN", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Naive Bayes", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Redes neuronales básicas",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Perceptrón", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Redes neuronales feedforward", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Backpropagation", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Evaluación y validación",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Métricas de evaluación", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Validación cruzada", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Sobreajuste y bajoajuste", "archivo": "L019.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 5", "archivo": "L020.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Pipeline de ML", "archivo": "L021.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación con scikit-learn", "archivo": "L022.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L023.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-ML-001/config.js",
+  "rutaIndex": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-ML-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 23,
+  "proyectos": 1,
+  "color": "#f59e0b"
+}

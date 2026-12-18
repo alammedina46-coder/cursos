@@ -1,0 +1,105 @@
+{
+  "id": "CSC-ALG-001",
+  "slug": "csc-alg-001",
+  "titulo": "Algoritmos",
+  "facultad": "CSC",
+  "departamento": "CSC-ALG",
+  "descripcion": "Análisis de complejidad (Big O), dividir y vencer, programación greedy, programación dinámica, backtracking, algoritmos de ordenamiento avanzado. Nivel L2-L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L2-L3",
+  "nivelesProfundidad": ["L2", "L3"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Analizar la complejidad computacional de algoritmos",
+    "Aplicar estrategias de diseño de algoritmos (dividir y vencer, greedy, dinámica, backtracking)",
+    "Implementar algoritmos de ordenamiento avanzado"
+  ],
+  "competencias": [
+    "Determinar la complejidad temporal y espacial de un algoritmo",
+    "Seleccionar la estrategia de diseño adecuada para un problema",
+    "Implementar y optimizar algoritmos de ordenamiento y búsqueda"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ALG-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Complejidad computacional",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Notación Big O", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Complejidad temporal y espacial", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Análisis de algoritmos", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Dividir y vencer",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Estrategia divide and conquer", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Merge sort", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Quick sort", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Algoritmos greedy",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Enfoque greedy", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Problema del cambio", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Árboles de expansión mínima", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Programación dinámica",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Principio de optimalidad", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Fibonacci con memoización", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Problema de la mochila", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Backtracking",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Backtracking", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Problema de las N reinas", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Búsqueda en profundidad con poda", "archivo": "L019.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 5", "archivo": "L020.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Selección de algoritmo", "archivo": "L021.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación y optimización", "archivo": "L022.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L023.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ALG-001/config.js",
+  "rutaIndex": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ALG-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 23,
+  "proyectos": 1,
+  "color": "#818cf8"
+}

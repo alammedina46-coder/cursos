@@ -1,0 +1,104 @@
+{
+  "id": "SWE-ARC-001",
+  "slug": "swe-arc-001",
+  "titulo": "Ingeniería de Software Avanzada",
+  "facultad": "SWE",
+  "departamento": "SWE-ARC",
+  "descripcion": "Arquitectura de software, patrones de diseño avanzados, pruebas de software, integración continua, despliegue continuo, DevOps, microservicios, calidad de software. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": ["L3"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Diseñar arquitecturas de software escalables",
+    "Implementar pruebas de software automatizadas",
+    "Desplegar aplicaciones con prácticas CI/CD y DevOps"
+  ],
+  "competencias": [
+    "Seleccionar patrones de arquitectura apropiados",
+    "Implementar estrategias de prueba automatizada",
+    "Configurar pipelines de CI/CD para despliegue continuo"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-ARC-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Arquitectura de software",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Patrones de arquitectura", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Arquitectura hexagonal", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Arquitectura basada en eventos", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Pruebas de software",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "TDD y BDD", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Pruebas de integración", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Pruebas de aceptación", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "CI/CD y DevOps",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Integración continua", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Despliegue continuo", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Prácticas DevOps", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Microservicios",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Diseño de microservicios", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Comunicación entre servicios", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Orquestación de contenedores", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Calidad de software",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Métricas de calidad", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Análisis estático de código", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L019.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Diseño de sistema", "archivo": "L020.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación", "archivo": "L021.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L022.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-ARC-001/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-ARC-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#14b8a6"
+}

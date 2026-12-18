@@ -1,0 +1,104 @@
+{
+  "id": "SWE-PAT-001",
+  "slug": "swe-pat-001",
+  "titulo": "Patrones de Diseño Avanzados",
+  "facultad": "SWE",
+  "departamento": "SWE-PAT",
+  "descripcion": "Patrones GoF avanzados, patrones de concurrencia, patrones empresariales, patrones de datos, patrones de presentación, anti-patrones, refactoring avanzado. Nivel L3.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L3",
+  "nivelesProfundidad": ["L3"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Aplicar patrones de diseño avanzados (GoF, concurrencia, empresariales)",
+    "Identificar y eliminar anti-patrones en código existente",
+    "Realizar refactoring avanzado para mejorar la mantenibilidad"
+  ],
+  "competencias": [
+    "Implementar patrones de diseño apropiados en diferentes contextos",
+    "Detectar anti-patrones y proponer alternativas",
+    "Refactorizar código para mejorar su estructura y calidad"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-PAT-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Patrones GoF avanzados",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Patrones creacionales avanzados", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Patrones estructurales avanzados", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Patrones comportamentales avanzados", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Patrones de concurrencia",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Active Object", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Monitor Object", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Reactor", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Patrones empresariales",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Domain Logic", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Data Source", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Object-Relational", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Patrones de presentación",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "MVC y variantes", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "MVP y MVVM", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Front Controller", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Anti-patrones y refactoring",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Anti-patrones comunes", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Refactoring avanzado", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L019.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Diseño con patrones", "archivo": "L020.html", "orden": 1},
+        {"id": "L002", "titulo": "Implementación y pruebas", "archivo": "L021.html", "orden": 2},
+        {"id": "L003", "titulo": "Documentación y presentación", "archivo": "L022.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/ingenieria-de-software/cursos/SWE-PAT-001/config.js",
+  "rutaIndex": "content/facultades/ingenieria-de-software/cursos/SWE-PAT-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#14b8a6"
+}

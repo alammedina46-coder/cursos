@@ -1,0 +1,104 @@
+{
+  "id": "LNG-RED-001",
+  "slug": "lng-red-001",
+  "titulo": "Redacción Académica y Profesional",
+  "facultad": "LNG",
+  "departamento": "LNG-RED",
+  "descripcion": "Técnicas de redacción académica, estructura de ensayos y artículos, citas y referencias (APA), revisión y edición, escritura técnica, comunicación escrita profesional. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": ["L1"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Aplicar técnicas de redacción académica y profesional",
+    "Estructurar ensayos y artículos de investigación",
+    "Usar correctamente citas y referencias APA"
+  ],
+  "competencias": [
+    "Redactar textos académicos y profesionales claros y coherentes",
+    "Estructurar documentos de investigación según normas académicas",
+    "Aplicar estándares de citación y referencias bibliográficas"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-RED-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de redacción",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Proceso de escritura", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Estructura del párrafo", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Coherencia y cohesión", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Redacción académica",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Ensayo académico", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Artículo de investigación", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Tesis y monografía", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Citas y referencias",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Estilo APA", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Citas textuales y parafraseadas", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Bibliografía", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Escritura técnica",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Documentación técnica", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Informes técnicos", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Manuales de usuario", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Revisión y edición",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Revisión de textos", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Edición de estilo", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L019.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Redacción de artículo académico", "archivo": "L020.html", "orden": 1},
+        {"id": "L002", "titulo": "Revisión final", "archivo": "L021.html", "orden": 2},
+        {"id": "L003", "titulo": "Presentación", "archivo": "L022.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-RED-001/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-RED-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#0f766e"
+}

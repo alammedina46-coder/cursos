@@ -1,0 +1,104 @@
+{
+  "id": "LNG-ORA-001",
+  "slug": "lng-ora-001",
+  "titulo": "Oratoria y Comunicación Pública",
+  "facultad": "LNG",
+  "departamento": "LNG-ORA",
+  "descripcion": "Técnicas de hablar en público, estructura de presentaciones, comunicación verbal y no verbal, manejo del escenario, persuasión, debates, presentaciones profesionales. Nivel L1.",
+  "publicoObjetivo": "Estudiantes principiantes",
+  "nivelAcademico": "L1",
+  "nivelesProfundidad": ["L1"],
+  "prerrequisitos": [],
+  "objetivos": [
+    "Aplicar técnicas de oratoria y comunicación pública",
+    "Estructurar presentaciones efectivas",
+    "Utilizar comunicación verbal y no verbal adecuada"
+  ],
+  "competencias": [
+    "Hablar en público con confianza y claridad",
+    "Estructurar presentaciones para diferentes audiencias",
+    "Gestionar el escenario y la comunicación no verbal"
+  ],
+  "duracionEstimada": "6-8 semanas",
+  "version": "1.0.0",
+  "estadoEditorial": "draft",
+  "ultimaRevision": null,
+  "revisor": null,
+  "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ORA-001/course.json",
+  "modulos": [
+    {
+      "id": "M01",
+      "titulo": "Fundamentos de oratoria",
+      "orden": 1,
+      "lecciones": [
+        {"id": "L001", "titulo": "Qué es la oratoria", "archivo": "L001.html", "orden": 1},
+        {"id": "L002", "titulo": "Elementos de la comunicación", "archivo": "L002.html", "orden": 2},
+        {"id": "L003", "titulo": "Superar el miedo escénico", "archivo": "L003.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 1", "archivo": "L004.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M02",
+      "titulo": "Estructura de presentaciones",
+      "orden": 2,
+      "lecciones": [
+        {"id": "L001", "titulo": "Introducción, desarrollo y conclusión", "archivo": "L005.html", "orden": 1},
+        {"id": "L002", "titulo": "Narrativa en presentaciones", "archivo": "L006.html", "orden": 2},
+        {"id": "L003", "titulo": "Ayudas visuales", "archivo": "L007.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 2", "archivo": "L008.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M03",
+      "titulo": "Comunicación no verbal",
+      "orden": 3,
+      "lecciones": [
+        {"id": "L001", "titulo": "Lenguaje corporal", "archivo": "L009.html", "orden": 1},
+        {"id": "L002", "titulo": "Contacto visual", "archivo": "L010.html", "orden": 2},
+        {"id": "L003", "titulo": "Gestos y movimiento", "archivo": "L011.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 3", "archivo": "L012.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M04",
+      "titulo": "Persuasión y argumentación",
+      "orden": 4,
+      "lecciones": [
+        {"id": "L001", "titulo": "Técnicas de persuasión", "archivo": "L013.html", "orden": 1},
+        {"id": "L002", "titulo": "Estructura de argumentos", "archivo": "L014.html", "orden": 2},
+        {"id": "L003", "titulo": "Manejo de objeciones", "archivo": "L015.html", "orden": 3},
+        {"id": "L004", "titulo": "Evaluación módulo 4", "archivo": "L016.html", "orden": 4}
+      ]
+    },
+    {
+      "id": "M05",
+      "titulo": "Presentaciones profesionales",
+      "orden": 5,
+      "lecciones": [
+        {"id": "L001", "titulo": "Presentaciones de negocios", "archivo": "L017.html", "orden": 1},
+        {"id": "L002", "titulo": "Debates y paneles", "archivo": "L018.html", "orden": 2},
+        {"id": "L003", "titulo": "Evaluación módulo 5", "archivo": "L019.html", "orden": 3}
+      ]
+    },
+    {
+      "id": "M06",
+      "titulo": "Proyecto integrador",
+      "orden": 6,
+      "lecciones": [
+        {"id": "L001", "titulo": "Preparación de presentación", "archivo": "L020.html", "orden": 1},
+        {"id": "L002", "titulo": "Entrega de presentación", "archivo": "L021.html", "orden": 2},
+        {"id": "L003", "titulo": "Retroalimentación y cierre", "archivo": "L022.html", "orden": 3}
+      ]
+    }
+  ],
+  "evaluaciones": [],
+  "proyectoFinal": null,
+  "bibliografia": [],
+  "rutaConfig": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ORA-001/config.js",
+  "rutaIndex": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ORA-001/index.html",
+  "htmlDisponible": true,
+  "modulosCount": 6,
+  "leccionesTotales": 22,
+  "proyectos": 1,
+  "color": "#0f766e"
+}
