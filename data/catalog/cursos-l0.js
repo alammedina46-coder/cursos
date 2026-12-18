@@ -1,9 +1,9 @@
 window.CURSOS_L0 = [
   {
     "id": "mat-ari-001",
-    "titulo": "Aritmética desde cero",
-    "subtitulo": "Fundamentos de matemática elemental",
-    "descripcion": "Curso introductorio de aritmética para personas sin conocimientos previos de matemáticas. Cubre números naturales, las cuatro operaciones básicas, propiedades, números enteros, fracciones, decimales, porcentajes y resolución de problemas cotidianos.",
+    "titulo": "Aritm├®tica desde cero",
+    "subtitulo": "Fundamentos de matem├ítica elemental",
+    "descripcion": "Curso introductorio de aritm├®tica para personas sin conocimientos previos de matem├íticas. Cubre n├║meros naturales, las cuatro operaciones b├ísicas, propiedades, n├║meros enteros, fracciones, decimales, porcentajes y resoluci├│n de problemas cotidianos.",
     "facultad": "MAT",
     "nivel": "L0",
     "cursoId": "MAT-ARI-001",
@@ -17,13 +17,13 @@ window.CURSOS_L0 = [
     "modulos": 11,
     "leccionesTotales": 50,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_ARI_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-ARI-001/course.json"
   },
   {
     "id": "mat-alg-001",
-    "titulo": "Álgebra elemental",
+    "titulo": "├ülgebra elemental",
     "subtitulo": "Ecuaciones, expresiones y desigualdades lineales",
-    "descripcion": "Números enteros, operaciones con enteros, valor absoluto, orden de operaciones, expresiones algebraicas básicas, ecuaciones lineales de una variable.",
+    "descripcion": "N├║meros enteros, operaciones con enteros, valor absoluto, orden de operaciones, expresiones algebraicas b├ísicas, ecuaciones lineales de una variable.",
     "facultad": "MAT",
     "nivel": "L0-L1",
     "cursoId": "MAT-ALG-001",
@@ -37,13 +37,13 @@ window.CURSOS_L0 = [
     "modulos": 10,
     "leccionesTotales": 38,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_ALG_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-ALG-001/course.json"
   },
   {
     "id": "mat-dis-002",
-    "titulo": "Lógica matemática",
+    "titulo": "L├│gica matem├ítica",
     "subtitulo": "Proposiciones, conectivos y demostraciones formales",
-    "descripcion": "Lógica proposicional, conectivos lógicos, tablas de verdad, equivalencias lógicas, cuantificadores, lógica de predicados, demostraciones formales.",
+    "descripcion": "L├│gica proposicional, conectivos l├│gicos, tablas de verdad, equivalencias l├│gicas, cuantificadores, l├│gica de predicados, demostraciones formales.",
     "facultad": "MAT",
     "nivel": "L0-L1",
     "cursoId": "MAT-DIS-002",
@@ -57,13 +57,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_DIS_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-DIS-002/course.json"
   },
   {
     "id": "mat-geo-001",
-    "titulo": "Geometría plana y espacial",
-    "subtitulo": "Figuras, áreas, volúmenes y teorema de Pitágoras",
-    "descripcion": "Puntos, rectas, ángulos, triángulos, cuadriláteros, círculos, perímetro, área, volumen de sólidos simples.",
+    "titulo": "Geometr├¡a plana y espacial",
+    "subtitulo": "Figuras, ├íreas, vol├║menes y teorema de Pit├ígoras",
+    "descripcion": "Puntos, rectas, ├íngulos, tri├íngulos, cuadril├íteros, c├¡rculos, per├¡metro, ├írea, volumen de s├│lidos simples.",
     "facultad": "MAT",
     "nivel": "L0-L1",
     "cursoId": "MAT-GEO-001",
@@ -77,13 +77,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_GEO_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-GEO-001/course.json"
   },
   {
     "id": "mat-geo-002",
-    "titulo": "Trigonometría",
-    "subtitulo": "Razones trigonométricas y resolución de triángulos",
-    "descripcion": "Razones trigonométricas en triángulos rectángulos, círculo unitario, identidades básicas, resolución de triángulos.",
+    "titulo": "Trigonometr├¡a",
+    "subtitulo": "Razones trigonom├®tricas y resoluci├│n de tri├íngulos",
+    "descripcion": "Razones trigonom├®tricas en tri├íngulos rect├íngulos, c├¡rculo unitario, identidades b├ísicas, resoluci├│n de tri├íngulos.",
     "facultad": "MAT",
     "nivel": "L0-L1",
     "cursoId": "MAT-GEO-002",
@@ -97,13 +97,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_GEO_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-GEO-002/course.json"
   },
   {
     "id": "csc-fou-001",
-    "titulo": "Introducción a la computación",
-    "subtitulo": "Cómo funcionan las computadoras y el pensamiento computacional",
-    "descripcion": "Historia de la computación, hardware, software, sistemas operativos, redes, algoritmos y fundamentos de programación.",
+    "titulo": "Introducci├│n a la computaci├│n",
+    "subtitulo": "C├│mo funcionan las computadoras y el pensamiento computacional",
+    "descripcion": "Historia de la computaci├│n, hardware, software, sistemas operativos, redes, algoritmos y fundamentos de programaci├│n.",
     "facultad": "CSC",
     "nivel": "L0-L1",
     "cursoId": "CSC-FOU-001",
@@ -117,13 +117,13 @@ window.CURSOS_L0 = [
     "modulos": 8,
     "leccionesTotales": 29,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_FOU_001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-001/course.json"
   },
   {
     "id": "csc-fou-002",
     "titulo": "Pensamiento computacional",
-    "subtitulo": "Resolución de problemas con algoritmos",
-    "descripcion": "Descomposición, reconocimiento de patrones, abstracción, diseño de algoritmos, pseudocódigo y diagramas de flujo.",
+    "subtitulo": "Resoluci├│n de problemas con algoritmos",
+    "descripcion": "Descomposici├│n, reconocimiento de patrones, abstracci├│n, dise├▒o de algoritmos, pseudoc├│digo y diagramas de flujo.",
     "facultad": "CSC",
     "nivel": "L0-L1",
     "cursoId": "CSC-FOU-002",
@@ -137,13 +137,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_FOU_002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-FOU-002/course.json"
   },
   {
     "id": "iai-fou-001",
-    "titulo": "Introducción a la inteligencia artificial",
-    "subtitulo": "Qué es la IA y cómo impacta el mundo",
-    "descripcion": "Historia de la IA, tipos de IA, aprendizaje automático, redes neuronales, ética de la IA y aplicaciones prácticas.",
+    "titulo": "Introducci├│n a la inteligencia artificial",
+    "subtitulo": "Qu├® es la IA y c├│mo impacta el mundo",
+    "descripcion": "Historia de la IA, tipos de IA, aprendizaje autom├ítico, redes neuronales, ├®tica de la IA y aplicaciones pr├ícticas.",
     "facultad": "IAI",
     "nivel": "L0-L1",
     "cursoId": "IAI-FOU-001",
@@ -157,13 +157,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_FOU_001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-001/course.json"
   },
   {
     "id": "iai-fou-002",
-    "titulo": "Historia y evolución de la IA",
-    "subtitulo": "De los autómatas a la IA generativa",
-    "descripcion": "Orígenes de la IA, hitos históricos, invierno de la IA, aprendizaje profundo, IA generativa y futuro de la inteligencia artificial.",
+    "titulo": "Historia y evoluci├│n de la IA",
+    "subtitulo": "De los aut├│matas a la IA generativa",
+    "descripcion": "Or├¡genes de la IA, hitos hist├│ricos, invierno de la IA, aprendizaje profundo, IA generativa y futuro de la inteligencia artificial.",
     "facultad": "IAI",
     "nivel": "L0-L1",
     "cursoId": "IAI-FOU-002",
@@ -177,13 +177,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_FOU_002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-FOU-002/course.json"
   },
   {
     "id": "lng-eng-001",
-    "titulo": "Inglés inicial A1-A2",
-    "subtitulo": "Inglés para principiantes absolutos",
-    "descripcion": "Gramática básica, vocabulario esencial, pronunciación, comprensión auditiva y expresión oral en nivel A1-A2 del Marco Común Europeo.",
+    "titulo": "Ingl├®s inicial A1-A2",
+    "subtitulo": "Ingl├®s para principiantes absolutos",
+    "descripcion": "Gram├ítica b├ísica, vocabulario esencial, pronunciaci├│n, comprensi├│n auditiva y expresi├│n oral en nivel A1-A2 del Marco Com├║n Europeo.",
     "facultad": "LNG",
     "nivel": "L0-L1",
     "cursoId": "LNG-ENG-001",
@@ -197,13 +197,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG_ENG_001.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-001/course.json"
   },
   {
     "id": "lng-eng-002",
-    "titulo": "Inglés A2",
-    "subtitulo": "Inglés elemental - nivel A2",
-    "descripcion": "Continuación del nivel A1. Vocabulario ampliado, gramática elemental, conversación básica y comprensión de textos simples.",
+    "titulo": "Ingl├®s A2",
+    "subtitulo": "Ingl├®s elemental - nivel A2",
+    "descripcion": "Continuaci├│n del nivel A1. Vocabulario ampliado, gram├ítica elemental, conversaci├│n b├ísica y comprensi├│n de textos simples.",
     "facultad": "LNG",
     "nivel": "L0-L1",
     "cursoId": "LNG-ENG-002",
@@ -217,13 +217,13 @@ window.CURSOS_L0 = [
     "modulos": 2,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG_ENG_002.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ENG-002/course.json"
   },
   {
     "id": "lng-esp-001",
-    "titulo": "Español: escritura y gramática",
-    "subtitulo": "Escritura correcta y gramática del español",
-    "descripcion": "Reglas de ortografía, acentuación, puntuación, estructura de la oración, partes del discurso y redacción de textos académicos.",
+    "titulo": "Espa├▒ol: escritura y gram├ítica",
+    "subtitulo": "Escritura correcta y gram├ítica del espa├▒ol",
+    "descripcion": "Reglas de ortograf├¡a, acentuaci├│n, puntuaci├│n, estructura de la oraci├│n, partes del discurso y redacci├│n de textos acad├®micos.",
     "facultad": "LNG",
     "nivel": "L0-L1",
     "cursoId": "LNG-ESP-001",
@@ -237,13 +237,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 30,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG_ESP_001.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-ESP-001/course.json"
   },
   {
     "id": "lng-com-001",
-    "titulo": "Comunicación oral",
-    "subtitulo": "Hablar en público y expresión oral",
-    "descripcion": "Técnicas de comunicación verbal y no verbal, organización de discursos, manejo del escenario, persuasión y presentación de ideas.",
+    "titulo": "Comunicaci├│n oral",
+    "subtitulo": "Hablar en p├║blico y expresi├│n oral",
+    "descripcion": "T├®cnicas de comunicaci├│n verbal y no verbal, organizaci├│n de discursos, manejo del escenario, persuasi├│n y presentaci├│n de ideas.",
     "facultad": "LNG",
     "nivel": "L0-L1",
     "cursoId": "LNG-COM-001",
@@ -257,13 +257,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 27,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LNG_COM_001.md"
+    "fichaAcademica": "content/facultades/idiomas-y-comunicacion/cursos/LNG-COM-001/course.json"
   },
   {
     "id": "swe-fro-002",
     "titulo": "HTML y CSS",
     "subtitulo": "Desarrollo web frontend desde cero",
-    "descripcion": "HTML semántico, CSS3, diseño responsivo, layout con Flexbox y Grid, accesibilidad web y buenas prácticas de maquetación.",
+    "descripcion": "HTML sem├íntico, CSS3, dise├▒o responsivo, layout con Flexbox y Grid, accesibilidad web y buenas pr├ícticas de maquetaci├│n.",
     "facultad": "SWE",
     "nivel": "L0-L1",
     "cursoId": "SWE-FRO-002",
@@ -277,12 +277,12 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FRO-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-002/course.json"
   },
   {
     "id": "swe-tst-002",
     "titulo": "Git y GitHub",
-    "subtitulo": "Control de versiones y colaboración en código",
+    "subtitulo": "Control de versiones y colaboraci├│n en c├│digo",
     "descripcion": "Fundamentos de Git, repositorios, ramas, fusiones, conflictos, GitHub, pull requests, issues y flujo de trabajo colaborativo.",
     "facultad": "SWE",
     "nivel": "L0-L1",
@@ -297,13 +297,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_TST-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-TST-002/course.json"
   },
   {
     "id": "des-001",
-    "titulo": "Fundamentos del diseño",
-    "subtitulo": "Principios de diseño visual y comunicación gráfica",
-    "descripcion": "Teoría del diseño, equilibrio, contraste, jerarquía visual, alineación, proximidad, repetición y espacio en blanco.",
+    "titulo": "Fundamentos del dise├▒o",
+    "subtitulo": "Principios de dise├▒o visual y comunicaci├│n gr├ífica",
+    "descripcion": "Teor├¡a del dise├▒o, equilibrio, contraste, jerarqu├¡a visual, alineaci├│n, proximidad, repetici├│n y espacio en blanco.",
     "facultad": "DES",
     "nivel": "L0-L1",
     "cursoId": "DES-001",
@@ -317,13 +317,13 @@ window.CURSOS_L0 = [
     "modulos": 2,
     "leccionesTotales": 12,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_001.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-001/course.json"
   },
   {
     "id": "des-002",
-    "titulo": "Teoría del color",
-    "subtitulo": "Psicología y aplicación del color en el diseño",
-    "descripcion": "Rueda de colores, armonías cromáticas, psicología del color, contraste, accesibilidad y aplicación en interfaces y branding.",
+    "titulo": "Teor├¡a del color",
+    "subtitulo": "Psicolog├¡a y aplicaci├│n del color en el dise├▒o",
+    "descripcion": "Rueda de colores, armon├¡as crom├íticas, psicolog├¡a del color, contraste, accesibilidad y aplicaci├│n en interfaces y branding.",
     "facultad": "DES",
     "nivel": "L0-L1",
     "cursoId": "DES-002",
@@ -337,13 +337,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_002.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-002/course.json"
   },
   {
     "id": "des-003",
-    "titulo": "Tipografía",
-    "subtitulo": "Fuentes, jerarquía tipográfica y legibilidad",
-    "descripcion": "Clasificación de fuentes, anatomía tipográfica, jerarquía visual, kerning, leading, tracking y selección tipográfica para diferentes medios.",
+    "titulo": "Tipograf├¡a",
+    "subtitulo": "Fuentes, jerarqu├¡a tipogr├ífica y legibilidad",
+    "descripcion": "Clasificaci├│n de fuentes, anatom├¡a tipogr├ífica, jerarqu├¡a visual, kerning, leading, tracking y selecci├│n tipogr├ífica para diferentes medios.",
     "facultad": "DES",
     "nivel": "L0-L1",
     "cursoId": "DES-003",
@@ -357,13 +357,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_003.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-003/course.json"
   },
   {
     "id": "des-015",
-    "titulo": "Fotografía",
-    "subtitulo": "Fundamentos fotográficos y composición visual",
-    "descripcion": "Cámara, exposición, apertura, obturación, ISO, composición, iluminación natural y artificial, edición básica y flujo de trabajo fotográfico.",
+    "titulo": "Fotograf├¡a",
+    "subtitulo": "Fundamentos fotogr├íficos y composici├│n visual",
+    "descripcion": "C├ímara, exposici├│n, apertura, obturaci├│n, ISO, composici├│n, iluminaci├│n natural y artificial, edici├│n b├ísica y flujo de trabajo fotogr├ífico.",
     "facultad": "DES",
     "nivel": "L0-L1",
     "cursoId": "DES-015",
@@ -377,13 +377,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_015.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-015/course.json"
   },
   {
     "id": "lrn-stu-001",
-    "titulo": "Técnicas de estudio y aprendizaje",
-    "subtitulo": "Cómo aprender de manera efectiva",
-    "descripcion": "Técnicas de estudio, memoria, concentración, toma de notas, lectura académica, preparación para exámenes y gestión del tiempo de estudio.",
+    "titulo": "T├®cnicas de estudio y aprendizaje",
+    "subtitulo": "C├│mo aprender de manera efectiva",
+    "descripcion": "T├®cnicas de estudio, memoria, concentraci├│n, toma de notas, lectura acad├®mica, preparaci├│n para ex├ímenes y gesti├│n del tiempo de estudio.",
     "facultad": "LRN",
     "nivel": "L0",
     "cursoId": "LRN-STU-001",
@@ -397,13 +397,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_STU_001.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-STU-001/course.json"
   },
   {
     "id": "lrn-001",
     "titulo": "Aprender a aprender",
-    "subtitulo": "Metacognición y estrategias de aprendizaje",
-    "descripcion": "Cómo funciona el aprendizaje, metacognición, mentalidad de crecimiento, técnicas de estudio efectivas y autorregulación del aprendizaje.",
+    "subtitulo": "Metacognici├│n y estrategias de aprendizaje",
+    "descripcion": "C├│mo funciona el aprendizaje, metacognici├│n, mentalidad de crecimiento, t├®cnicas de estudio efectivas y autorregulaci├│n del aprendizaje.",
     "facultad": "LRN",
     "nivel": "L0",
     "cursoId": "LRN-001",
@@ -417,13 +417,13 @@ window.CURSOS_L0 = [
     "modulos": 2,
     "leccionesTotales": 12,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_001.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-001/course.json"
   },
   {
     "id": "lrn-002",
     "titulo": "Memoria y aprendizaje",
-    "subtitulo": "Cómo funciona la memoria y cómo potenciarla",
-    "descripcion": "Tipos de memoria, procesos de codificación y recuperación, olvido, repaso espaciado y técnicas mnemotécnicas.",
+    "subtitulo": "C├│mo funciona la memoria y c├│mo potenciarla",
+    "descripcion": "Tipos de memoria, procesos de codificaci├│n y recuperaci├│n, olvido, repaso espaciado y t├®cnicas mnemot├®cnicas.",
     "facultad": "LRN",
     "nivel": "L0-L1",
     "cursoId": "LRN-002",
@@ -437,13 +437,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_002.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-002/course.json"
   },
   {
     "id": "lrn-006",
-    "titulo": "Lectura académica",
-    "subtitulo": "Comprensión y análisis de textos académicos",
-    "descripcion": "Estrategias de lectura, comprensión lectora, análisis de textos, síntesis, esquematización y lectura crítica de material académico.",
+    "titulo": "Lectura acad├®mica",
+    "subtitulo": "Comprensi├│n y an├ílisis de textos acad├®micos",
+    "descripcion": "Estrategias de lectura, comprensi├│n lectora, an├ílisis de textos, s├¡ntesis, esquematizaci├│n y lectura cr├¡tica de material acad├®mico.",
     "facultad": "LRN",
     "nivel": "L0-L1",
     "cursoId": "LRN-006",
@@ -457,13 +457,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_006.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-006/course.json"
   },
   {
     "id": "lrn-009",
-    "titulo": "Gestión del tiempo",
-    "subtitulo": "Organización y productividad personal",
-    "descripcion": "Planificación, priorización, técnicas de productividad, combate a la procrastinación y gestión de agenda y tareas.",
+    "titulo": "Gesti├│n del tiempo",
+    "subtitulo": "Organizaci├│n y productividad personal",
+    "descripcion": "Planificaci├│n, priorizaci├│n, t├®cnicas de productividad, combate a la procrastinaci├│n y gesti├│n de agenda y tareas.",
     "facultad": "LRN",
     "nivel": "L0-L1",
     "cursoId": "LRN-009",
@@ -477,13 +477,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_009.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-009/course.json"
   },
   {
     "id": "lrn-010",
-    "titulo": "Organización personal",
-    "subtitulo": "Sistemas personales de organización y productividad",
-    "descripcion": "Métodos de organización personal, GTD, bullet journal, gestión de proyectos personales y hábitos productivos.",
+    "titulo": "Organizaci├│n personal",
+    "subtitulo": "Sistemas personales de organizaci├│n y productividad",
+    "descripcion": "M├®todos de organizaci├│n personal, GTD, bullet journal, gesti├│n de proyectos personales y h├íbitos productivos.",
     "facultad": "LRN",
     "nivel": "L0-L1",
     "cursoId": "LRN-010",
@@ -497,13 +497,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LRN_010.md"
+    "fichaAcademica": "content/facultades/aprendizaje-y-desarrollo-profesional/cursos/LRN-010/course.json"
   },
   {
     "id": "bus-eco-001",
-    "titulo": "Fundamentos de economía",
-    "subtitulo": "Conceptos básicos de economía y mercados",
-    "descripcion": "Oferta y demanda, equilibrio de mercado, indicadores macroeconómicos, inflación, desempleo, PIB y sistemas económicos.",
+    "titulo": "Fundamentos de econom├¡a",
+    "subtitulo": "Conceptos b├ísicos de econom├¡a y mercados",
+    "descripcion": "Oferta y demanda, equilibrio de mercado, indicadores macroecon├│micos, inflaci├│n, desempleo, PIB y sistemas econ├│micos.",
     "facultad": "BUS",
     "nivel": "L0-L1",
     "cursoId": "BUS-ECO-001",
@@ -517,12 +517,12 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ECO_001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ECO-001/course.json"
   },
   {
     "id": "bus-acc-001",
     "titulo": "Contabilidad desde cero",
-    "subtitulo": "Contabilidad básica para principiantes",
+    "subtitulo": "Contabilidad b├ísica para principiantes",
     "descripcion": "Partida doble, libros contables, estados financieros, balance general, estado de resultados y flujo de efectivo.",
     "facultad": "BUS",
     "nivel": "L0-L1",
@@ -537,13 +537,13 @@ window.CURSOS_L0 = [
     "modulos": 1,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ACC_001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ACC-001/course.json"
   },
   {
     "id": "bus-fin-001",
     "titulo": "Finanzas personales",
-    "subtitulo": "Gestión del dinero y finanzas personales",
-    "descripcion": "Presupuesto personal, ahorro, inversión básica, crédito, deudas, seguros y planificación financiera a largo plazo.",
+    "subtitulo": "Gesti├│n del dinero y finanzas personales",
+    "descripcion": "Presupuesto personal, ahorro, inversi├│n b├ísica, cr├®dito, deudas, seguros y planificaci├│n financiera a largo plazo.",
     "facultad": "BUS",
     "nivel": "L0-L1",
     "cursoId": "BUS-FIN-001",
@@ -557,13 +557,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_FIN_001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-FIN-001/course.json"
   },
   {
     "id": "phy-001",
-    "titulo": "Física desde cero",
-    "subtitulo": "Principios fundamentales de la física",
-    "descripcion": "Mecánica, movimiento, fuerzas, energía, trabajo, potencia, termodinámica básica y ondas.",
+    "titulo": "F├¡sica desde cero",
+    "subtitulo": "Principios fundamentales de la f├¡sica",
+    "descripcion": "Mec├ínica, movimiento, fuerzas, energ├¡a, trabajo, potencia, termodin├ímica b├ísica y ondas.",
     "facultad": "PHY",
     "nivel": "L0-L1",
     "cursoId": "PHY-001",
@@ -577,13 +577,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_001.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-001/course.json"
   },
   {
     "id": "chm-001",
-    "titulo": "Química general",
-    "subtitulo": "Fundamentos de la química",
-    "descripcion": "Estructura atómica, tabla periódica, enlaces químicos, reacciones químicas, estequiometría, soluciones y ácidos y bases.",
+    "titulo": "Qu├¡mica general",
+    "subtitulo": "Fundamentos de la qu├¡mica",
+    "descripcion": "Estructura at├│mica, tabla peri├│dica, enlaces qu├¡micos, reacciones qu├¡micas, estequiometr├¡a, soluciones y ├ícidos y bases.",
     "facultad": "CHM",
     "nivel": "L0-L1",
     "cursoId": "CHM-001",
@@ -597,13 +597,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 35,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_001.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-001/course.json"
   },
   {
     "id": "bio-001",
-    "titulo": "Biología celular",
-    "subtitulo": "La célula y los seres vivos",
-    "descripcion": "Estructura y función de la célula, orgánulos, membrana celular, transporte, respiración celular, fotosíntesis y división celular.",
+    "titulo": "Biolog├¡a celular",
+    "subtitulo": "La c├®lula y los seres vivos",
+    "descripcion": "Estructura y funci├│n de la c├®lula, org├ínulos, membrana celular, transporte, respiraci├│n celular, fotos├¡ntesis y divisi├│n celular.",
     "facultad": "BIO",
     "nivel": "L0-L1",
     "cursoId": "BIO-001",
@@ -617,13 +617,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_001.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-001/course.json"
   },
   {
     "id": "hlt-001",
-    "titulo": "Anatomía humana",
+    "titulo": "Anatom├¡a humana",
     "subtitulo": "Sistemas del cuerpo humano",
-    "descripcion": "Sistemas óseo, muscular, circulatorio, respiratorio, digestivo, nervioso, endocrino, excretor y reproductivo del cuerpo humano.",
+    "descripcion": "Sistemas ├│seo, muscular, circulatorio, respiratorio, digestivo, nervioso, endocrino, excretor y reproductivo del cuerpo humano.",
     "facultad": "HLT",
     "nivel": "L0-L1",
     "cursoId": "HLT-001",
@@ -637,13 +637,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 26,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_001.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-001/course.json"
   },
   {
     "id": "hss-psy-001",
-    "titulo": "Introducción a la psicología",
+    "titulo": "Introducci├│n a la psicolog├¡a",
     "subtitulo": "Ciencia de la mente y el comportamiento",
-    "descripcion": "Historia de la psicología, escuelas psicológicas, desarrollo humano, personalidad, aprendizaje, memoria y psicología social.",
+    "descripcion": "Historia de la psicolog├¡a, escuelas psicol├│gicas, desarrollo humano, personalidad, aprendizaje, memoria y psicolog├¡a social.",
     "facultad": "HSS",
     "nivel": "L0-L1",
     "cursoId": "HSS-PSY-001",
@@ -657,13 +657,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY_001.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-001/course.json"
   },
   {
     "id": "hss-soc-001",
-    "titulo": "Sociología",
+    "titulo": "Sociolog├¡a",
     "subtitulo": "Estudio de las sociedades y el comportamiento social",
-    "descripcion": "Teorías sociológicas, cultura, socialización, grupos sociales, instituciones, estratificación social y cambio social.",
+    "descripcion": "Teor├¡as sociol├│gicas, cultura, socializaci├│n, grupos sociales, instituciones, estratificaci├│n social y cambio social.",
     "facultad": "HSS",
     "nivel": "L0-L1",
     "cursoId": "HSS-SOC-001",
@@ -677,13 +677,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 48,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_SOC_001.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-SOC-001/course.json"
   },
   {
     "id": "hss-pol-001",
-    "titulo": "Ciencia política",
-    "subtitulo": "Sistemas políticos y gobierno",
-    "descripcion": "Teoría política, formas de gobierno, democracia, ideologías políticas, instituciones, participación ciudadana y relaciones internacionales.",
+    "titulo": "Ciencia pol├¡tica",
+    "subtitulo": "Sistemas pol├¡ticos y gobierno",
+    "descripcion": "Teor├¡a pol├¡tica, formas de gobierno, democracia, ideolog├¡as pol├¡ticas, instituciones, participaci├│n ciudadana y relaciones internacionales.",
     "facultad": "HSS",
     "nivel": "L0-L1",
     "cursoId": "HSS-POL-001",
@@ -697,13 +697,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_POL_001.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-POL-001/course.json"
   },
   {
     "id": "hum-001",
-    "titulo": "Introducción a la filosofía",
-    "subtitulo": "Pensamiento filosófico y grandes preguntas",
-    "descripcion": "Historia de la filosofía, epistemología, ética, metafísica, lógica y filosofía de la mente.",
+    "titulo": "Introducci├│n a la filosof├¡a",
+    "subtitulo": "Pensamiento filos├│fico y grandes preguntas",
+    "descripcion": "Historia de la filosof├¡a, epistemolog├¡a, ├®tica, metaf├¡sica, l├│gica y filosof├¡a de la mente.",
     "facultad": "HUM",
     "nivel": "L0-L1",
     "cursoId": "HUM-001",
@@ -717,13 +717,13 @@ window.CURSOS_L0 = [
     "modulos": 2,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_001.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-001/course.json"
   },
   {
     "id": "hum-007",
-    "titulo": "Lógica formal",
-    "subtitulo": "Razonamiento lógico y demostración",
-    "descripcion": "Lógica proposicional, lógica de predicados, cuantificadores, reglas de inferencia, demostraciones formales y falacias lógicas.",
+    "titulo": "L├│gica formal",
+    "subtitulo": "Razonamiento l├│gico y demostraci├│n",
+    "descripcion": "L├│gica proposicional, l├│gica de predicados, cuantificadores, reglas de inferencia, demostraciones formales y falacias l├│gicas.",
     "facultad": "HUM",
     "nivel": "L0-L1",
     "cursoId": "HUM-007",
@@ -737,13 +737,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_007.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-007/course.json"
   },
   {
     "id": "hum-009",
     "titulo": "Historia universal",
     "subtitulo": "Civilizaciones y eventos clave de la humanidad",
-    "descripcion": "Prehistoria, civilizaciones antiguas, Edad Media, Edad Moderna, Revolución Industrial, guerras mundiales y mundo contemporáneo.",
+    "descripcion": "Prehistoria, civilizaciones antiguas, Edad Media, Edad Moderna, Revoluci├│n Industrial, guerras mundiales y mundo contempor├íneo.",
     "facultad": "HUM",
     "nivel": "L0-L1",
     "cursoId": "HUM-009",
@@ -757,13 +757,13 @@ window.CURSOS_L0 = [
     "modulos": 3,
     "leccionesTotales": 30,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_009.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-009/course.json"
   },
   {
     "id": "mat-alg-002",
     "titulo": "Ecuaciones y desigualdades",
     "subtitulo": "Ecuaciones lineales, desigualdades y sistemas",
-    "descripcion": "Ecuaciones lineales de una y dos variables, desigualdades lineales, sistemas de ecuaciones lineales, aplicación a problemas.",
+    "descripcion": "Ecuaciones lineales de una y dos variables, desigualdades lineales, sistemas de ecuaciones lineales, aplicaci├│n a problemas.",
     "facultad": "MAT",
     "nivel": "L0-L1",
     "cursoId": "MAT-ALG-002",
@@ -777,13 +777,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_ALG_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-ALG-002/course.json"
   },
   {
     "id": "mat-cal-001",
-    "titulo": "Cálculo diferencial",
-    "subtitulo": "Límites, continuidad y derivadas",
-    "descripcion": "Límites, continuidad, derivada, reglas de derivación, aplicaciones de la derivada (máximos, mínimos, tasas de cambio).",
+    "titulo": "C├ílculo diferencial",
+    "subtitulo": "L├¡mites, continuidad y derivadas",
+    "descripcion": "L├¡mites, continuidad, derivada, reglas de derivaci├│n, aplicaciones de la derivada (m├íximos, m├¡nimos, tasas de cambio).",
     "facultad": "MAT",
     "nivel": "L1-L2",
     "cursoId": "MAT-CAL-001",
@@ -797,13 +797,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_CAL_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-CAL-001/course.json"
   },
   {
     "id": "mat-cal-002",
-    "titulo": "Cálculo integral",
+    "titulo": "C├ílculo integral",
     "subtitulo": "Integrales, Teorema Fundamental y aplicaciones",
-    "descripcion": "Integrales indefinidas y definidas, Teorema Fundamental del Cálculo, técnicas de integración, aplicaciones (áreas, volúmenes).",
+    "descripcion": "Integrales indefinidas y definidas, Teorema Fundamental del C├ílculo, t├®cnicas de integraci├│n, aplicaciones (├íreas, vol├║menes).",
     "facultad": "MAT",
     "nivel": "L1-L2",
     "cursoId": "MAT-CAL-002",
@@ -817,11 +817,11 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_CAL_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-CAL-002/course.json"
   },
   {
     "id": "mat-lin-003",
-    "titulo": "Álgebra lineal",
+    "titulo": "├ülgebra lineal",
     "subtitulo": "Vectores, matrices y espacios vectoriales",
     "descripcion": "Vectores, matrices, sistemas lineales, determinantes, espacios vectoriales, transformaciones lineales, autovalores.",
     "facultad": "MAT",
@@ -837,13 +837,13 @@ window.CURSOS_L0 = [
     "modulos": 7,
     "leccionesTotales": 26,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_LIN_003.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-LIN-003/course.json"
   },
   {
     "id": "mat-cal-003",
-    "titulo": "Cálculo multivariable",
-    "subtitulo": "Funciones de varias variables y cálculo vectorial",
-    "descripcion": "Funciones de varias variables, derivadas parciales, gradiente, integrales múltiples, integrales de línea y superficie.",
+    "titulo": "C├ílculo multivariable",
+    "subtitulo": "Funciones de varias variables y c├ílculo vectorial",
+    "descripcion": "Funciones de varias variables, derivadas parciales, gradiente, integrales m├║ltiples, integrales de l├¡nea y superficie.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-CAL-003",
@@ -857,7 +857,7 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_CAL_003.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-CAL-003/course.json"
   },
   {
     "id": "mat-pro-001",
@@ -877,13 +877,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_PRO_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-PRO-001/course.json"
   },
   {
     "id": "mat-sta-001",
-    "titulo": "Estadística descriptiva",
-    "subtitulo": "Resumen y visualización de datos",
-    "descripcion": "Medidas de tendencia central, dispersión, formas de distribución, gráficos estadísticos, análisis exploratorio de datos.",
+    "titulo": "Estad├¡stica descriptiva",
+    "subtitulo": "Resumen y visualizaci├│n de datos",
+    "descripcion": "Medidas de tendencia central, dispersi├│n, formas de distribuci├│n, gr├íficos estad├¡sticos, an├ílisis exploratorio de datos.",
     "facultad": "MAT",
     "nivel": "L1-L2",
     "cursoId": "MAT-STA-001",
@@ -897,13 +897,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_STA_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-STA-001/course.json"
   },
   {
     "id": "mat-sta-002",
-    "titulo": "Estadística inferencial",
-    "subtitulo": "Muestreo, pruebas de hipótesis y regresión",
-    "descripcion": "Muestreo, estimación puntual e intervalal, pruebas de hipótesis, intervalos de confianza, ANOVA simple, correlación y regresión lineal simple.",
+    "titulo": "Estad├¡stica inferencial",
+    "subtitulo": "Muestreo, pruebas de hip├│tesis y regresi├│n",
+    "descripcion": "Muestreo, estimaci├│n puntual e intervalal, pruebas de hip├│tesis, intervalos de confianza, ANOVA simple, correlaci├│n y regresi├│n lineal simple.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-STA-002",
@@ -917,13 +917,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_STA_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-STA-002/course.json"
   },
   {
     "id": "mat-dis-001",
-    "titulo": "Matemática discreta",
-    "subtitulo": "Conjuntos, lógica, conteo y grafos básicos",
-    "descripcion": "Conjuntos, relaciones, funciones, lógica proposicional, conteo, principio de inclusión-exclusión, principio del palomar, inducción matemática.",
+    "titulo": "Matem├ítica discreta",
+    "subtitulo": "Conjuntos, l├│gica, conteo y grafos b├ísicos",
+    "descripcion": "Conjuntos, relaciones, funciones, l├│gica proposicional, conteo, principio de inclusi├│n-exclusi├│n, principio del palomar, inducci├│n matem├ítica.",
     "facultad": "MAT",
     "nivel": "L1-L2",
     "cursoId": "MAT-DIS-001",
@@ -937,13 +937,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_DIS_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-DIS-001/course.json"
   },
   {
     "id": "mat-opt-001",
-    "titulo": "Optimización matemática",
-    "subtitulo": "Optimización con y sin restricciones, programación lineal",
-    "descripcion": "Optimización sin restricciones, optimización con restricciones (multiplicadores de Lagrange), programación lineal, método simplex, dualidad.",
+    "titulo": "Optimizaci├│n matem├ítica",
+    "subtitulo": "Optimizaci├│n con y sin restricciones, programaci├│n lineal",
+    "descripcion": "Optimizaci├│n sin restricciones, optimizaci├│n con restricciones (multiplicadores de Lagrange), programaci├│n lineal, m├®todo simplex, dualidad.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-OPT-001",
@@ -957,13 +957,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_OPT_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-OPT-001/course.json"
   },
   {
     "id": "mat-opt-002",
-    "titulo": "Métodos numéricos",
-    "subtitulo": "Algoritmos numéricos para aproximación y resolución",
-    "descripcion": "Aproximación de raíces, interpolación, integración numérica, derivación numérica, resolución de ecuaciones diferenciales numéricas, error y estabilidad.",
+    "titulo": "M├®todos num├®ricos",
+    "subtitulo": "Algoritmos num├®ricos para aproximaci├│n y resoluci├│n",
+    "descripcion": "Aproximaci├│n de ra├¡ces, interpolaci├│n, integraci├│n num├®rica, derivaci├│n num├®rica, resoluci├│n de ecuaciones diferenciales num├®ricas, error y estabilidad.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-OPT-002",
@@ -977,13 +977,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_OPT_002.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-OPT-002/course.json"
   },
   {
     "id": "mat-opt-003",
-    "titulo": "Matemática financiera",
-    "subtitulo": "Interés, anualidades y valor del dinero en el tiempo",
-    "descripcion": "Interés simple y compuesto, valor presente y futuro, anualidades, amortización de préstamos, bonos, tasas efectivas y nominales.",
+    "titulo": "Matem├ítica financiera",
+    "subtitulo": "Inter├®s, anualidades y valor del dinero en el tiempo",
+    "descripcion": "Inter├®s simple y compuesto, valor presente y futuro, anualidades, amortizaci├│n de pr├®stamos, bonos, tasas efectivas y nominales.",
     "facultad": "MAT",
     "nivel": "L1-L2",
     "cursoId": "MAT-OPT-003",
@@ -997,13 +997,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_OPT_003.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-OPT-003/course.json"
   },
   {
     "id": "mat-dis-003",
-    "titulo": "Teoría de números",
-    "subtitulo": "Divisibilidad, primos, congruencias y criptografía",
-    "descripcion": "Divisibilidad, números primos, congruencias, teorema fundamental de la aritmética, criptografía básica (RSA), funciones arithméticas.",
+    "titulo": "Teor├¡a de n├║meros",
+    "subtitulo": "Divisibilidad, primos, congruencias y criptograf├¡a",
+    "descripcion": "Divisibilidad, n├║meros primos, congruencias, teorema fundamental de la aritm├®tica, criptograf├¡a b├ísica (RSA), funciones arithm├®ticas.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-DIS-003",
@@ -1017,13 +1017,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_DIS_003.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-DIS-003/course.json"
   },
   {
     "id": "mat-dis-004",
-    "titulo": "Teoría de grafos",
-    "subtitulo": "Grafos, caminos, conectividad y árboles",
-    "descripcion": "Grafos dirigidos y no dirigidos, caminos, ciclos, conectividad, árboles, recorridos, algoritmos de camino más corto, árboles de expansión mínima.",
+    "titulo": "Teor├¡a de grafos",
+    "subtitulo": "Grafos, caminos, conectividad y ├írboles",
+    "descripcion": "Grafos dirigidos y no dirigidos, caminos, ciclos, conectividad, ├írboles, recorridos, algoritmos de camino m├ís corto, ├írboles de expansi├│n m├¡nima.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-DIS-004",
@@ -1037,13 +1037,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_DIS_004.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-DIS-004/course.json"
   },
   {
     "id": "mat-ana-001",
-    "titulo": "Análisis matemático avanzado",
-    "subtitulo": "Espacios métricos, sucesiones, series y espacios de Banach",
-    "descripcion": "Espacios métricos, sucesiones y series, continuidad uniforme, diferenciación en R^n, integración de Riemann, espacios de Banach e Hilbert (intro).",
+    "titulo": "An├ílisis matem├ítico avanzado",
+    "subtitulo": "Espacios m├®tricos, sucesiones, series y espacios de Banach",
+    "descripcion": "Espacios m├®tricos, sucesiones y series, continuidad uniforme, diferenciaci├│n en R^n, integraci├│n de Riemann, espacios de Banach e Hilbert (intro).",
     "facultad": "MAT",
     "nivel": "L3-L4",
     "cursoId": "MAT-ANA-001",
@@ -1057,7 +1057,7 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_ANA_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-ANA-001/course.json"
   },
   {
     "id": "mat-ecu-001",
@@ -1077,13 +1077,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_ECU_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-ECU-001/course.json"
   },
   {
     "id": "mat-num-001",
-    "titulo": "Teoría de números avanzada",
-    "subtitulo": "Restos chinos, reciprocidad cuadrática y campos numéricos",
-    "descripcion": "Teorema de los restos chinos, reciprocidad cuadrática, fracciones continuas, números algebraicos, campos numéricos (intro).",
+    "titulo": "Teor├¡a de n├║meros avanzada",
+    "subtitulo": "Restos chinos, reciprocidad cuadr├ítica y campos num├®ricos",
+    "descripcion": "Teorema de los restos chinos, reciprocidad cuadr├ítica, fracciones continuas, n├║meros algebraicos, campos num├®ricos (intro).",
     "facultad": "MAT",
     "nivel": "L3-L4",
     "cursoId": "MAT-NUM-001",
@@ -1097,13 +1097,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_NUM_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-NUM-001/course.json"
   },
   {
     "id": "mat-fin-001",
-    "titulo": "Matemática financiera avanzada",
-    "subtitulo": "Valoración de bonos, opciones y gestión de riesgo financiero",
-    "descripcion": "Valor del dinero en el tiempo, tasas de interés compuestas, valoración de bonos, opciones básicas (modelo binomial), duración y convexidad.",
+    "titulo": "Matem├ítica financiera avanzada",
+    "subtitulo": "Valoraci├│n de bonos, opciones y gesti├│n de riesgo financiero",
+    "descripcion": "Valor del dinero en el tiempo, tasas de inter├®s compuestas, valoraci├│n de bonos, opciones b├ísicas (modelo binomial), duraci├│n y convexidad.",
     "facultad": "MAT",
     "nivel": "L2-L3",
     "cursoId": "MAT-FIN-001",
@@ -1117,13 +1117,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAT_FIN_001.md"
+    "fichaAcademica": "content/facultades/matematicas/cursos/MAT-FIN-001/course.json"
   },
   {
     "id": "csc-pro-001",
-    "titulo": "Fundamentos de programación",
+    "titulo": "Fundamentos de programaci├│n",
     "subtitulo": "Pensamiento computacional y algoritmos",
-    "descripcion": "Pensamiento computacional, algoritmos, pseudocódigo, diagramas de flujo, variables, tipos de datos, estructuras de control, funciones, resolución de problemas.",
+    "descripcion": "Pensamiento computacional, algoritmos, pseudoc├│digo, diagramas de flujo, variables, tipos de datos, estructuras de control, funciones, resoluci├│n de problemas.",
     "facultad": "CSC",
     "nivel": "L1",
     "cursoId": "CSC-PRO-001",
@@ -1137,13 +1137,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 35,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-001/course.json"
   },
   {
     "id": "csc-pro-002",
-    "titulo": "Programación en C",
-    "subtitulo": "Lenguaje C, punteros y gestión de memoria",
-    "descripcion": "Lenguaje C: sintaxis, punteros, gestión de memoria, estructuras, archivos, compilación, depuración, estándares C.",
+    "titulo": "Programaci├│n en C",
+    "subtitulo": "Lenguaje C, punteros y gesti├│n de memoria",
+    "descripcion": "Lenguaje C: sintaxis, punteros, gesti├│n de memoria, estructuras, archivos, compilaci├│n, depuraci├│n, est├índares C.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-002",
@@ -1157,13 +1157,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 27,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-002/course.json"
   },
   {
     "id": "csc-pro-003",
-    "titulo": "Programación con Python",
-    "subtitulo": "Python: sintaxis, POO y librerías estándar",
-    "descripcion": "Python: sintaxis, tipos de datos, estructuras de control, funciones, módulos, POO, manejo de excepciones, trabajo con archivos, librerías estándar.",
+    "titulo": "Programaci├│n con Python",
+    "subtitulo": "Python: sintaxis, POO y librer├¡as est├índar",
+    "descripcion": "Python: sintaxis, tipos de datos, estructuras de control, funciones, m├│dulos, POO, manejo de excepciones, trabajo con archivos, librer├¡as est├índar.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-003",
@@ -1177,13 +1177,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 27,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-003.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-003/course.json"
   },
   {
     "id": "csc-pro-004",
-    "titulo": "Programación en C++",
+    "titulo": "Programaci├│n en C++",
     "subtitulo": "C++: POO, plantillas y STL",
-    "descripcion": "C++: sintaxis, POO, plantillas, STL, gestión de memoria, sobrecarga de operadores, herencia múltiple, polimorfismo, excepciones.",
+    "descripcion": "C++: sintaxis, POO, plantillas, STL, gesti├│n de memoria, sobrecarga de operadores, herencia m├║ltiple, polimorfismo, excepciones.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-004",
@@ -1197,13 +1197,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-004.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-004/course.json"
   },
   {
     "id": "csc-pro-005",
-    "titulo": "Programación en Java",
+    "titulo": "Programaci├│n en Java",
     "subtitulo": "Java: POO, JVM y colecciones",
-    "descripcion": "Java: sintaxis, POO, JVM, JDK, colecciones, manejo de excepciones, interfaces, genéricos, concurrencia básica, JDBC.",
+    "descripcion": "Java: sintaxis, POO, JVM, JDK, colecciones, manejo de excepciones, interfaces, gen├®ricos, concurrencia b├ísica, JDBC.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-005",
@@ -1217,13 +1217,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-005.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-005/course.json"
   },
   {
     "id": "csc-pro-006",
-    "titulo": "Programación en JavaScript",
+    "titulo": "Programaci├│n en JavaScript",
     "subtitulo": "JavaScript, DOM y desarrollo web",
-    "descripcion": "JavaScript: sintaxis, tipos de datos, funciones, DOM, eventos, manipulación de JSON, Fetch API, async/await, ES6+, módulos.",
+    "descripcion": "JavaScript: sintaxis, tipos de datos, funciones, DOM, eventos, manipulaci├│n de JSON, Fetch API, async/await, ES6+, m├│dulos.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-006",
@@ -1237,13 +1237,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-006.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-006/course.json"
   },
   {
     "id": "csc-pro-007",
     "titulo": "TypeScript",
-    "subtitulo": "Tipado estático para JavaScript",
-    "descripcion": "TypeScript: tipado estático, interfaces, tipos genéricos, decoradores, compilación, integración con Node.js y React.",
+    "subtitulo": "Tipado est├ítico para JavaScript",
+    "descripcion": "TypeScript: tipado est├ítico, interfaces, tipos gen├®ricos, decoradores, compilaci├│n, integraci├│n con Node.js y React.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-PRO-007",
@@ -1257,13 +1257,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-007.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-007/course.json"
   },
   {
     "id": "csc-pro-008",
-    "titulo": "Programación Orientada a Objetos",
+    "titulo": "Programaci├│n Orientada a Objetos",
     "subtitulo": "POO: clases, herencia, polimorfismo y SOLID",
-    "descripcion": "POO: clases, objetos, encapsulamiento, herencia, polimorfismo, abstracción, principios SOLID, diagramas UML, patrones básicos.",
+    "descripcion": "POO: clases, objetos, encapsulamiento, herencia, polimorfismo, abstracci├│n, principios SOLID, diagramas UML, patrones b├ísicos.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-PRO-008",
@@ -1277,13 +1277,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-008.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-008/course.json"
   },
   {
     "id": "csc-pro-009",
-    "titulo": "Programación funcional",
+    "titulo": "Programaci├│n funcional",
     "subtitulo": "Paradigma funcional: inmutabilidad y funciones puras",
-    "descripcion": "Paradigma funcional: inmutabilidad, funciones puras, funciones de orden superior, map/filter/reduce, recursión, currying, lazy evaluation.",
+    "descripcion": "Paradigma funcional: inmutabilidad, funciones puras, funciones de orden superior, map/filter/reduce, recursi├│n, currying, lazy evaluation.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-PRO-009",
@@ -1297,13 +1297,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-009.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-009/course.json"
   },
   {
     "id": "csc-pro-010",
-    "titulo": "Paradigmas de programación",
-    "subtitulo": "Comparativa de paradigmas de programación",
-    "descripcion": "Comparativa de paradigmas: imperativo, orientado a objetos, funcional, lógico, concurrente, reactivo. Elección de paradigmas según el problema.",
+    "titulo": "Paradigmas de programaci├│n",
+    "subtitulo": "Comparativa de paradigmas de programaci├│n",
+    "descripcion": "Comparativa de paradigmas: imperativo, orientado a objetos, funcional, l├│gico, concurrente, reactivo. Elecci├│n de paradigmas seg├║n el problema.",
     "facultad": "CSC",
     "nivel": "L2-L3",
     "cursoId": "CSC-PRO-010",
@@ -1317,13 +1317,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_PRO-010.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-PRO-010/course.json"
   },
   {
     "id": "csc-dbs-001",
     "titulo": "Bases de datos",
-    "subtitulo": "Modelo relacional, SQL y normalización",
-    "descripcion": "Modelo relacional, álgebra relacional, SQL, normalización, diseño de esquemas, integridad, transacciones, índices, consultas avanzadas.",
+    "subtitulo": "Modelo relacional, SQL y normalizaci├│n",
+    "descripcion": "Modelo relacional, ├ílgebra relacional, SQL, normalizaci├│n, dise├▒o de esquemas, integridad, transacciones, ├¡ndices, consultas avanzadas.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-DBS-001",
@@ -1337,13 +1337,13 @@ window.CURSOS_L0 = [
     "modulos": 7,
     "leccionesTotales": 27,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_DBS-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DBS-001/course.json"
   },
   {
     "id": "csc-dbs-002",
-    "titulo": "SQL para análisis",
-    "subtitulo": "SQL avanzado para análisis de datos",
-    "descripcion": "SQL avanzado para análisis de datos: CTEs, ventanas, agregaciones, análisis de series temporales, optimización de consultas analíticas.",
+    "titulo": "SQL para an├ílisis",
+    "subtitulo": "SQL avanzado para an├ílisis de datos",
+    "descripcion": "SQL avanzado para an├ílisis de datos: CTEs, ventanas, agregaciones, an├ílisis de series temporales, optimizaci├│n de consultas anal├¡ticas.",
     "facultad": "CSC",
     "nivel": "L1",
     "cursoId": "CSC-DBS-002",
@@ -1357,13 +1357,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_DBS-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-DBS-002/course.json"
   },
   {
     "id": "csc-net-001",
-    "titulo": "Redes informáticas",
+    "titulo": "Redes inform├íticas",
     "subtitulo": "Modelo OSI, TCP/IP y protocolos de red",
-    "descripcion": "Modelo OSI y TCP/IP, protocolos de red, direccionamiento IP, subnetting, enrutamiento, DNS, DHCP, HTTP, sockets, seguridad básica en redes.",
+    "descripcion": "Modelo OSI y TCP/IP, protocolos de red, direccionamiento IP, subnetting, enrutamiento, DNS, DHCP, HTTP, sockets, seguridad b├ísica en redes.",
     "facultad": "CSC",
     "nivel": "L1",
     "cursoId": "CSC-NET-001",
@@ -1377,13 +1377,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_NET-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-NET-001/course.json"
   },
   {
     "id": "csc-net-002",
     "titulo": "Sistemas distribuidos",
     "subtitulo": "Arquitectura distribuida, consistencia y tolerancia a fallos",
-    "descripcion": "Arquitectura de sistemas distribuidos, consistencia, replicación, tolerancia a fallos, CAP theorem, microservicios, comunicación entre servicios.",
+    "descripcion": "Arquitectura de sistemas distribuidos, consistencia, replicaci├│n, tolerancia a fallos, CAP theorem, microservicios, comunicaci├│n entre servicios.",
     "facultad": "CSC",
     "nivel": "L2-L3",
     "cursoId": "CSC-NET-002",
@@ -1397,13 +1397,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_NET-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-NET-002/course.json"
   },
   {
     "id": "csc-ops-001",
     "titulo": "Sistemas operativos",
     "subtitulo": "Estructura de SO, procesos y memoria",
-    "descripcion": "Estructura de SO, gestión de procesos, planificación, sincronización, memoria virtual, sistemas de archivos, entrada/salida, llamadas al sistema.",
+    "descripcion": "Estructura de SO, gesti├│n de procesos, planificaci├│n, sincronizaci├│n, memoria virtual, sistemas de archivos, entrada/salida, llamadas al sistema.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-OPS-001",
@@ -1417,13 +1417,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_OPS-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-OPS-001/course.json"
   },
   {
     "id": "csc-ops-002",
     "titulo": "Concurrencia y paralelismo",
-    "subtitulo": "Programación concurrente y paralela",
-    "descripcion": "Programación concurrente, hilos, sincronización, memoria compartida, paso de mensajes, actores, async/await, paralelismo de datos, GPU computing.",
+    "subtitulo": "Programaci├│n concurrente y paralela",
+    "descripcion": "Programaci├│n concurrente, hilos, sincronizaci├│n, memoria compartida, paso de mensajes, actores, async/await, paralelismo de datos, GPU computing.",
     "facultad": "CSC",
     "nivel": "L2-L3",
     "cursoId": "CSC-OPS-002",
@@ -1437,13 +1437,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_OPS-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-OPS-002/course.json"
   },
   {
     "id": "csc-arc-001",
     "titulo": "Arquitectura de computadoras",
-    "subtitulo": "Organización de computadoras, CPU y memoria",
-    "descripcion": "Organización de computadoras, CPU, memoria caché, buses, E/S, ensamblador, conjunto de instrucciones, pipelining, memoria virtual.",
+    "subtitulo": "Organizaci├│n de computadoras, CPU y memoria",
+    "descripcion": "Organizaci├│n de computadoras, CPU, memoria cach├®, buses, E/S, ensamblador, conjunto de instrucciones, pipelining, memoria virtual.",
     "facultad": "CSC",
     "nivel": "L1-L2",
     "cursoId": "CSC-ARC-001",
@@ -1457,13 +1457,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_ARC-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ARC-001/course.json"
   },
   {
     "id": "csc-arc-002",
-    "titulo": "Compiladores e intérpretes",
-    "subtitulo": "Análisis léxico, sintáctico y generación de código",
-    "descripcion": "Análisis léxico y sintáctico, análisis semántico, generación de código intermedio, optimización, generación de código máquina, herramientas (lex, yacc).",
+    "titulo": "Compiladores e int├®rpretes",
+    "subtitulo": "An├ílisis l├®xico, sint├íctico y generaci├│n de c├│digo",
+    "descripcion": "An├ílisis l├®xico y sint├íctico, an├ílisis sem├íntico, generaci├│n de c├│digo intermedio, optimizaci├│n, generaci├│n de c├│digo m├íquina, herramientas (lex, yacc).",
     "facultad": "CSC",
     "nivel": "L2-L3",
     "cursoId": "CSC-ARC-002",
@@ -1477,13 +1477,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_ARC-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-ARC-002/course.json"
   },
   {
     "id": "csc-swe-001",
-    "titulo": "Ingeniería de software",
-    "subtitulo": "Ciclo de vida del software y metodologías ágiles",
-    "descripcion": "Ciclo de vida del software, modelos de proceso (cascada, ágil, DevOps), requisitos, diseño, pruebas, mantenimiento, estimación, gestión de proyectos.",
+    "titulo": "Ingenier├¡a de software",
+    "subtitulo": "Ciclo de vida del software y metodolog├¡as ├ígiles",
+    "descripcion": "Ciclo de vida del software, modelos de proceso (cascada, ├ígil, DevOps), requisitos, dise├▒o, pruebas, mantenimiento, estimaci├│n, gesti├│n de proyectos.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-SWE-001",
@@ -1497,13 +1497,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_SWE-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-SWE-001/course.json"
   },
   {
     "id": "csc-swe-002",
-    "titulo": "Patrones de diseño",
+    "titulo": "Patrones de dise├▒o",
     "subtitulo": "Patrones GoF: creacionales, estructurales, comportamentales",
-    "descripcion": "Patrones de diseño GoF: creacionales, estructurales, comportamentales. Aplicación práctica, anti-patrones, refactoring.",
+    "descripcion": "Patrones de dise├▒o GoF: creacionales, estructurales, comportamentales. Aplicaci├│n pr├íctica, anti-patrones, refactoring.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-SWE-002",
@@ -1517,13 +1517,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_SWE-002.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-SWE-002/course.json"
   },
   {
     "id": "csc-tst-001",
-    "titulo": "Teoría de la computación",
-    "subtitulo": "Autómatas, lenguajes formales y complejidad",
-    "descripcion": "Autómatas, lenguajes formales, gramáticas, máquinas de Turing, decidibilidad, complejidad, clases P y NP, reducciones, completitud.",
+    "titulo": "Teor├¡a de la computaci├│n",
+    "subtitulo": "Aut├│matas, lenguajes formales y complejidad",
+    "descripcion": "Aut├│matas, lenguajes formales, gram├íticas, m├íquinas de Turing, decidibilidad, complejidad, clases P y NP, reducciones, completitud.",
     "facultad": "CSC",
     "nivel": "L2-L3",
     "cursoId": "CSC-TST-001",
@@ -1537,13 +1537,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_TST-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-TST-001/course.json"
   },
   {
     "id": "csc-emb-001",
     "titulo": "Sistemas embebidos",
-    "subtitulo": "Microcontroladores y programación embebida",
-    "descripcion": "Microcontroladores, arquitectura embebida, programación en C para sistemas embebidos, GPIO, interrupciones, temporizadores, comunicación (I2C, SPI, UART), RTOS básico.",
+    "subtitulo": "Microcontroladores y programaci├│n embebida",
+    "descripcion": "Microcontroladores, arquitectura embebida, programaci├│n en C para sistemas embebidos, GPIO, interrupciones, temporizadores, comunicaci├│n (I2C, SPI, UART), RTOS b├ísico.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-EMB-001",
@@ -1557,13 +1557,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_EMB-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-EMB-001/course.json"
   },
   {
     "id": "csc-mob-001",
-    "titulo": "Desarrollo móvil",
-    "subtitulo": "Aplicaciones móviles: arquitectura y despliegue",
-    "descripcion": "Desarrollo de aplicaciones móviles: arquitectura de apps móviles, interfaces de usuario, navegación, almacenamiento local, APIs REST, despliegue en tiendas.",
+    "titulo": "Desarrollo m├│vil",
+    "subtitulo": "Aplicaciones m├│viles: arquitectura y despliegue",
+    "descripcion": "Desarrollo de aplicaciones m├│viles: arquitectura de apps m├│viles, interfaces de usuario, navegaci├│n, almacenamiento local, APIs REST, despliegue en tiendas.",
     "facultad": "CSC",
     "nivel": "L2",
     "cursoId": "CSC-MOB-001",
@@ -1577,13 +1577,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CSC_MOB-001.md"
+    "fichaAcademica": "content/facultades/ciencias-de-la-computacion/cursos/CSC-MOB-001/course.json"
   },
   {
     "id": "iai-gen-003",
-    "titulo": "Ingeniería de prompts",
-    "subtitulo": "Diseño de prompts para LLMs",
-    "descripcion": "Diseño de prompts para LLMs, few-shot prompting, chain-of-thought, prompting estructurado, optimización de prompts, evaluación de respuestas, limitaciones de prompts.",
+    "titulo": "Ingenier├¡a de prompts",
+    "subtitulo": "Dise├▒o de prompts para LLMs",
+    "descripcion": "Dise├▒o de prompts para LLMs, few-shot prompting, chain-of-thought, prompting estructurado, optimizaci├│n de prompts, evaluaci├│n de respuestas, limitaciones de prompts.",
     "facultad": "IAI",
     "nivel": "L1-L2",
     "cursoId": "IAI-GEN-003",
@@ -1597,13 +1597,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_GEN-003.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-GEN-003/course.json"
   },
   {
     "id": "dat-ds-002",
-    "titulo": "Python para análisis de datos",
-    "subtitulo": "Manipulación de datos con Python, NumPy y pandas",
-    "descripcion": "Uso de Python para manipulación de datos, estructuras de datos, funciones, librerías estándar para análisis, introducción a NumPy y pandas.",
+    "titulo": "Python para an├ílisis de datos",
+    "subtitulo": "Manipulaci├│n de datos con Python, NumPy y pandas",
+    "descripcion": "Uso de Python para manipulaci├│n de datos, estructuras de datos, funciones, librer├¡as est├índar para an├ílisis, introducci├│n a NumPy y pandas.",
     "facultad": "DAT",
     "nivel": "L1",
     "cursoId": "DAT-DS-002",
@@ -1617,13 +1617,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 26,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-002.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-002/course.json"
   },
   {
     "id": "dat-ds-003",
     "titulo": "NumPy",
-    "subtitulo": "Arrays numéricos y álgebra lineal con NumPy",
-    "descripcion": "Arrays de NumPy, operaciones vectorizadas, indexación y slicing, broadcasting, funciones matemáticas, álgebra lineal con NumPy.",
+    "subtitulo": "Arrays num├®ricos y ├ílgebra lineal con NumPy",
+    "descripcion": "Arrays de NumPy, operaciones vectorizadas, indexaci├│n y slicing, broadcasting, funciones matem├íticas, ├ílgebra lineal con NumPy.",
     "facultad": "DAT",
     "nivel": "L1",
     "cursoId": "DAT-DS-003",
@@ -1637,13 +1637,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-003.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-003/course.json"
   },
   {
     "id": "dat-ds-004",
     "titulo": "Pandas",
-    "subtitulo": "Análisis de datos con pandas y DataFrames",
-    "descripcion": "Series y DataFrames, indexación, filtrado, agregación, groupby, merge/join, manejo de valores faltantes, series temporales básicas.",
+    "subtitulo": "An├ílisis de datos con pandas y DataFrames",
+    "descripcion": "Series y DataFrames, indexaci├│n, filtrado, agregaci├│n, groupby, merge/join, manejo de valores faltantes, series temporales b├ísicas.",
     "facultad": "DAT",
     "nivel": "L1-L2",
     "cursoId": "DAT-DS-004",
@@ -1657,13 +1657,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-004.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-004/course.json"
   },
   {
     "id": "dat-ds-005",
-    "titulo": "Visualización de datos",
-    "subtitulo": "Gráficos efectivos con matplotlib, seaborn y plotly",
-    "descripcion": "Principios de visualización, matplotlib, seaborn, plotly, gráficos de barras, líneas, dispersión, histogramas, mapas de calor, paneles interactivos.",
+    "titulo": "Visualizaci├│n de datos",
+    "subtitulo": "Gr├íficos efectivos con matplotlib, seaborn y plotly",
+    "descripcion": "Principios de visualizaci├│n, matplotlib, seaborn, plotly, gr├íficos de barras, l├¡neas, dispersi├│n, histogramas, mapas de calor, paneles interactivos.",
     "facultad": "DAT",
     "nivel": "L1-L2",
     "cursoId": "DAT-DS-005",
@@ -1677,13 +1677,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-005.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-005/course.json"
   },
   {
     "id": "dat-ds-008",
-    "titulo": "SQL para análisis",
-    "subtitulo": "Consultas SQL analíticas y funciones de ventana",
-    "descripcion": "Consultas SQL para análisis de datos, JOINs, agregaciones, funciones de ventana, subconsultas, CTEs, optimización de consultas analíticas.",
+    "titulo": "SQL para an├ílisis",
+    "subtitulo": "Consultas SQL anal├¡ticas y funciones de ventana",
+    "descripcion": "Consultas SQL para an├ílisis de datos, JOINs, agregaciones, funciones de ventana, subconsultas, CTEs, optimizaci├│n de consultas anal├¡ticas.",
     "facultad": "DAT",
     "nivel": "L1",
     "cursoId": "DAT-DS-008",
@@ -1697,13 +1697,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-008.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-008/course.json"
   },
   {
     "id": "dat-bi-003",
     "titulo": "Storytelling con datos",
-    "subtitulo": "Comunicación efectiva de datos y narrativa visual",
-    "descripcion": "Comunicación de datos, narrativa con datos, diseño de presentaciones, estructuración de argumentos con datos, visualizaciones persuasivas, comunicación a stakeholders.",
+    "subtitulo": "Comunicaci├│n efectiva de datos y narrativa visual",
+    "descripcion": "Comunicaci├│n de datos, narrativa con datos, dise├▒o de presentaciones, estructuraci├│n de argumentos con datos, visualizaciones persuasivas, comunicaci├│n a stakeholders.",
     "facultad": "DAT",
     "nivel": "L1-L2",
     "cursoId": "DAT-BI-003",
@@ -1717,13 +1717,13 @@ window.CURSOS_L0 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_BI-003.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-BI-003/course.json"
   },
   {
     "id": "swe-bac-002",
     "titulo": "Node.js",
     "subtitulo": "Servidores backend con Node.js y Express",
-    "descripcion": "Entorno de ejecución Node.js, módulos, sistema de archivos, eventos, streams, Express.js, creación de APIs REST básicas, manejo de errores.",
+    "descripcion": "Entorno de ejecuci├│n Node.js, m├│dulos, sistema de archivos, eventos, streams, Express.js, creaci├│n de APIs REST b├ísicas, manejo de errores.",
     "facultad": "SWE",
     "nivel": "L1-L2",
     "cursoId": "SWE-BAC-002",
@@ -1737,13 +1737,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_BAC-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-002/course.json"
   },
   {
     "id": "swe-bac-003",
     "titulo": "FastAPI",
-    "subtitulo": "APIs REST rápidas con Python y FastAPI",
-    "descripcion": "FastAPI, Python, creación de APIs REST rápidas, validación de datos con Pydantic, documentación automática (Swagger), manejo de dependencias, pruebas.",
+    "subtitulo": "APIs REST r├ípidas con Python y FastAPI",
+    "descripcion": "FastAPI, Python, creaci├│n de APIs REST r├ípidas, validaci├│n de datos con Pydantic, documentaci├│n autom├ítica (Swagger), manejo de dependencias, pruebas.",
     "facultad": "SWE",
     "nivel": "L1-L2",
     "cursoId": "SWE-BAC-003",
@@ -1757,13 +1757,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_BAC-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-003/course.json"
   },
   {
     "id": "law-001",
-    "titulo": "Introducción al Derecho",
-    "subtitulo": "Conceptos fundamentales del derecho, fuentes, ramas y aplicación",
-    "descripcion": "Conceptos fundamentales del derecho, fuentes del derecho, ramas del derecho, interpretación jurídica, derecho público y privado, sistema jurídico.",
+    "titulo": "Introducci├│n al Derecho",
+    "subtitulo": "Conceptos fundamentales del derecho, fuentes, ramas y aplicaci├│n",
+    "descripcion": "Conceptos fundamentales del derecho, fuentes del derecho, ramas del derecho, interpretaci├│n jur├¡dica, derecho p├║blico y privado, sistema jur├¡dico.",
     "facultad": "LAW",
     "nivel": "L0-L1",
     "cursoId": "LAW-001",
@@ -1777,13 +1777,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-001.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-001/course.json"
   },
   {
     "id": "edu-001",
     "titulo": "Aprender a Aprender",
-    "subtitulo": "Cómo aprende el ser humano, técnicas de estudio y metacognición",
-    "descripcion": "Cómo aprende el ser humano, técnicas de estudio efectivas, metacognición, organización del aprendizaje autónomo, estrategias de memorización y concentración.",
+    "subtitulo": "C├│mo aprende el ser humano, t├®cnicas de estudio y metacognici├│n",
+    "descripcion": "C├│mo aprende el ser humano, t├®cnicas de estudio efectivas, metacognici├│n, organizaci├│n del aprendizaje aut├│nomo, estrategias de memorizaci├│n y concentraci├│n.",
     "facultad": "EDU",
     "nivel": "L0-L1",
     "cursoId": "EDU-001",
@@ -1797,13 +1797,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-001.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-001/course.json"
   },
   {
     "id": "env-001",
-    "titulo": "Introducción a las Ciencias Ambientales",
-    "subtitulo": "Ecología, medio ambiente, recursos naturales y desarrollo sostenible",
-    "descripcion": "Conceptos fundamentales de ecología, medio ambiente, recursos naturales, contaminación, cambio climático, desarrollo sostenible y relaciones entre sociedad y naturaleza.",
+    "titulo": "Introducci├│n a las Ciencias Ambientales",
+    "subtitulo": "Ecolog├¡a, medio ambiente, recursos naturales y desarrollo sostenible",
+    "descripcion": "Conceptos fundamentales de ecolog├¡a, medio ambiente, recursos naturales, contaminaci├│n, cambio clim├ítico, desarrollo sostenible y relaciones entre sociedad y naturaleza.",
     "facultad": "ENV",
     "nivel": "L0-L1",
     "cursoId": "ENV-001",
@@ -1817,13 +1817,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-001.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-001/course.json"
   },
   {
     "id": "art-001",
-    "titulo": "Fundamentos del Arte y el Diseño",
-    "subtitulo": "Elementos del arte, principios del diseño y composición visual",
-    "descripcion": "Conceptos básicos de arte, diseño, color, composición, forma, línea, textura, espacio y principios del diseño visual aplicados a disciplinas artísticas.",
+    "titulo": "Fundamentos del Arte y el Dise├▒o",
+    "subtitulo": "Elementos del arte, principios del dise├▒o y composici├│n visual",
+    "descripcion": "Conceptos b├ísicos de arte, dise├▒o, color, composici├│n, forma, l├¡nea, textura, espacio y principios del dise├▒o visual aplicados a disciplinas art├¡sticas.",
     "facultad": "ART",
     "nivel": "L0-L1",
     "cursoId": "ART-001",
@@ -1837,13 +1837,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-001.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-001/course.json"
   },
   {
     "id": "gov-001",
-    "titulo": "Introducción al Gobierno y Política Pública",
-    "subtitulo": "Estado, gobierno, democracia, ciudadanía e instituciones públicas",
-    "descripcion": "Conceptos fundamentales de gobierno, política pública, Estado, democracia, ciudadanía, instituciones, participación política y procesos de toma de decisiones públicas.",
+    "titulo": "Introducci├│n al Gobierno y Pol├¡tica P├║blica",
+    "subtitulo": "Estado, gobierno, democracia, ciudadan├¡a e instituciones p├║blicas",
+    "descripcion": "Conceptos fundamentales de gobierno, pol├¡tica p├║blica, Estado, democracia, ciudadan├¡a, instituciones, participaci├│n pol├¡tica y procesos de toma de decisiones p├║blicas.",
     "facultad": "GOV",
     "nivel": "L0-L1",
     "cursoId": "GOV-001",
@@ -1857,13 +1857,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-001.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-001/course.json"
   },
   {
     "id": "arch-001",
-    "titulo": "Introducción a la Arquitectura y Urbanismo",
+    "titulo": "Introducci├│n a la Arquitectura y Urbanismo",
     "subtitulo": "Conceptos fundamentales de arquitectura y urbanismo",
-    "descripcion": "Conceptos fundamentales de arquitectura, urbanismo, diseño espacial, historia de la arquitectura, elementos constructivos, representación gráfica y procesos de proyecto arquitectónico.",
+    "descripcion": "Conceptos fundamentales de arquitectura, urbanismo, dise├▒o espacial, historia de la arquitectura, elementos constructivos, representaci├│n gr├ífica y procesos de proyecto arquitect├│nico.",
     "facultad": "ARCH",
     "nivel": "L0-L1",
     "cursoId": "ARCH-001",
@@ -1877,13 +1877,13 @@ window.CURSOS_L0 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-001.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-001/course.json"
   },
   {
     "id": "ling-001",
-    "titulo": "Introducción a la Lingüística",
-    "subtitulo": "Conceptos fundamentales de la lingüística",
-    "descripcion": "Conceptos fundamentales de la lingüística: fonética, fonología, morfología, sintaxis, semántica, pragmática, adquisición del lenguaje, escritura y variación lingüística.",
+    "titulo": "Introducci├│n a la Ling├╝├¡stica",
+    "subtitulo": "Conceptos fundamentales de la ling├╝├¡stica",
+    "descripcion": "Conceptos fundamentales de la ling├╝├¡stica: fon├®tica, fonolog├¡a, morfolog├¡a, sintaxis, sem├íntica, pragm├ítica, adquisici├│n del lenguaje, escritura y variaci├│n ling├╝├¡stica.",
     "facultad": "LING",
     "nivel": "L0-L1",
     "cursoId": "LING-001",
@@ -1897,13 +1897,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-001.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-001/course.json"
   },
   {
     "id": "agr-001",
-    "titulo": "Introducción a la Agricultura y Ciencias Alimentarias",
-    "subtitulo": "Conceptos fundamentales de la agricultura y producción de alimentos",
-    "descripcion": "Conceptos fundamentales de la agricultura, producción de cultivos, suelo, agua, nutrición vegetal, producción animal, seguridad alimentaria y sistemas agroalimentarios sostenibles.",
+    "titulo": "Introducci├│n a la Agricultura y Ciencias Alimentarias",
+    "subtitulo": "Conceptos fundamentales de la agricultura y producci├│n de alimentos",
+    "descripcion": "Conceptos fundamentales de la agricultura, producci├│n de cultivos, suelo, agua, nutrici├│n vegetal, producci├│n animal, seguridad alimentaria y sistemas agroalimentarios sostenibles.",
     "facultad": "AGR",
     "nivel": "L0-L1",
     "cursoId": "AGR-001",
@@ -1917,13 +1917,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-001.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-001/course.json"
   },
   {
     "id": "med-001",
-    "titulo": "Introducción a la Anatomía y Fisiología Humana",
-    "subtitulo": "Estructura y función del cuerpo humano",
-    "descripcion": "Estudio de la estructura y función del cuerpo humano: sistemas orgánicos, homeostasis, procesos fisiológicos y bases de la salud y enfermedad.",
+    "titulo": "Introducci├│n a la Anatom├¡a y Fisiolog├¡a Humana",
+    "subtitulo": "Estructura y funci├│n del cuerpo humano",
+    "descripcion": "Estudio de la estructura y funci├│n del cuerpo humano: sistemas org├ínicos, homeostasis, procesos fisiol├│gicos y bases de la salud y enfermedad.",
     "facultad": "MED",
     "nivel": "L0-L1",
     "cursoId": "MED-001",
@@ -1937,13 +1937,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-001.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-001/course.json"
   },
   {
     "id": "eld-001",
     "titulo": "Fundamentos de Derecho Ambiental",
-    "subtitulo": "Marco legal ambiental y protección del medio ambiente",
-    "descripcion": "Introducción al marco legal ambiental: principios, fuentes, instituciones y protección jurídica del medio ambiente.",
+    "subtitulo": "Marco legal ambiental y protecci├│n del medio ambiente",
+    "descripcion": "Introducci├│n al marco legal ambiental: principios, fuentes, instituciones y protecci├│n jur├¡dica del medio ambiente.",
     "facultad": "ELD",
     "nivel": "L0-L1",
     "cursoId": "ELD-001",
@@ -1957,13 +1957,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-001.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-001/course.json"
   },
   {
     "id": "psy-001",
-    "titulo": "Introducción a la Psicología Clínica",
-    "subtitulo": "Fundamentos de la psicología clínica y evaluación psicológica",
-    "descripcion": "Fundamentos de la psicología clínica: historia, escuelas, evaluación, diagnóstico, intervención y ética profesional.",
+    "titulo": "Introducci├│n a la Psicolog├¡a Cl├¡nica",
+    "subtitulo": "Fundamentos de la psicolog├¡a cl├¡nica y evaluaci├│n psicol├│gica",
+    "descripcion": "Fundamentos de la psicolog├¡a cl├¡nica: historia, escuelas, evaluaci├│n, diagn├│stico, intervenci├│n y ├®tica profesional.",
     "facultad": "PSY",
     "nivel": "L0-L1",
     "cursoId": "PSY-001",
@@ -1977,13 +1977,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-001.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-001/course.json"
   },
   {
     "id": "dig-001",
-    "titulo": "Introducción al Arte Digital",
-    "subtitulo": "Fundamentos del arte digital y creación visual",
-    "descripcion": "Fundamentos del arte digital: herramientas, técnicas, composición, color, iluminación y creación de contenido visual digital.",
+    "titulo": "Introducci├│n al Arte Digital",
+    "subtitulo": "Fundamentos del arte digital y creaci├│n visual",
+    "descripcion": "Fundamentos del arte digital: herramientas, t├®cnicas, composici├│n, color, iluminaci├│n y creaci├│n de contenido visual digital.",
     "facultad": "DIG",
     "nivel": "L0-L1",
     "cursoId": "DIG-001",
@@ -1997,13 +1997,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-001.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-001/course.json"
   },
   {
     "id": "civ-001",
-    "titulo": "Introducción a la Ingeniería Civil",
-    "subtitulo": "Fundamentos de la ingeniería civil y materiales de construcción",
-    "descripcion": "Fundamentos de la ingeniería civil: historia, áreas de especialización, materiales de construcción, topografía básica y gestión de proyectos.",
+    "titulo": "Introducci├│n a la Ingenier├¡a Civil",
+    "subtitulo": "Fundamentos de la ingenier├¡a civil y materiales de construcci├│n",
+    "descripcion": "Fundamentos de la ingenier├¡a civil: historia, ├íreas de especializaci├│n, materiales de construcci├│n, topograf├¡a b├ísica y gesti├│n de proyectos.",
     "facultad": "CIV",
     "nivel": "L0-L1",
     "cursoId": "CIV-001",
@@ -2017,13 +2017,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-001/course.json"
   },
   {
     "id": "eco-001",
-    "titulo": "Principios de Economía del Comportamiento",
-    "subtitulo": "Heurísticos, sesgos y toma de decisiones",
-    "descripcion": "Introducción a la economía conductual: heurísticos, sesgos cognitivos, toma de decisiones y diferencias con la economía tradicional.",
+    "titulo": "Principios de Econom├¡a del Comportamiento",
+    "subtitulo": "Heur├¡sticos, sesgos y toma de decisiones",
+    "descripcion": "Introducci├│n a la econom├¡a conductual: heur├¡sticos, sesgos cognitivos, toma de decisiones y diferencias con la econom├¡a tradicional.",
     "facultad": "ECO",
     "nivel": "L0-L1",
     "cursoId": "ECO-001",
@@ -2037,13 +2037,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-001.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-001/course.json"
   },
   {
     "id": "edi-001",
-    "titulo": "Desarrollo Infantil 0-6 Años",
+    "titulo": "Desarrollo Infantil 0-6 A├▒os",
     "subtitulo": "Etapas del desarrollo infantil temprano",
-    "descripcion": "Etapas del desarrollo infantil temprano: físico, cognitivo, emocional y social, y cómo apoyar el crecimiento saludable en la primera infancia.",
+    "descripcion": "Etapas del desarrollo infantil temprano: f├¡sico, cognitivo, emocional y social, y c├│mo apoyar el crecimiento saludable en la primera infancia.",
     "facultad": "EDI",
     "nivel": "L0-L1",
     "cursoId": "EDI-001",
@@ -2057,13 +2057,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-001.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-001/course.json"
   },
   {
     "id": "msc-001",
-    "titulo": "Introducción a la Ciencia de Materiales",
-    "subtitulo": "Estructura, propiedades y clasificación de materiales",
-    "descripcion": "Fundamentos de la ciencia de materiales: estructura, propiedades, clasificación, procesamiento y relación estructura-propiedad-procesamiento-performance.",
+    "titulo": "Introducci├│n a la Ciencia de Materiales",
+    "subtitulo": "Estructura, propiedades y clasificaci├│n de materiales",
+    "descripcion": "Fundamentos de la ciencia de materiales: estructura, propiedades, clasificaci├│n, procesamiento y relaci├│n estructura-propiedad-procesamiento-performance.",
     "facultad": "MSC",
     "nivel": "L0-L1",
     "cursoId": "MSC-001",
@@ -2077,13 +2077,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-001.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-001/course.json"
   },
   {
     "id": "gis-001",
-    "titulo": "Introducción a los Sistemas de Información Geográfica",
-    "subtitulo": "Fundamentos de SIG: datos espaciales, proyecciones, capas, simbología y mapas digitales",
-    "descripcion": "Fundamentos de SIG: datos espaciales, proyecciones, capas, simbología, análisis básico y creación de mapas digitales. Curso de nivel L0 para personas sin conocimientos previos de geoprocesamiento.",
+    "titulo": "Introducci├│n a los Sistemas de Informaci├│n Geogr├ífica",
+    "subtitulo": "Fundamentos de SIG: datos espaciales, proyecciones, capas, simbolog├¡a y mapas digitales",
+    "descripcion": "Fundamentos de SIG: datos espaciales, proyecciones, capas, simbolog├¡a, an├ílisis b├ísico y creaci├│n de mapas digitales. Curso de nivel L0 para personas sin conocimientos previos de geoprocesamiento.",
     "facultad": "GIS",
     "nivel": "L0-L1",
     "cursoId": "GIS-001",
@@ -2097,13 +2097,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-001.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-001/course.json"
   },
   {
     "id": "blc-001",
-    "titulo": "Introducción a Blockchain y Criptoactivos",
+    "titulo": "Introducci├│n a Blockchain y Criptoactivos",
     "subtitulo": "Fundamentos de blockchain: bloques, cadenas, consenso, criptomonedas y billeteras",
-    "descripcion": "Fundamentos de blockchain: cómo funciona, bloques, cadenas, consenso, criptomonedas, billeteras y casos de uso. Curso de nivel L0 para personas sin conocimientos previos de tecnología distribuida.",
+    "descripcion": "Fundamentos de blockchain: c├│mo funciona, bloques, cadenas, consenso, criptomonedas, billeteras y casos de uso. Curso de nivel L0 para personas sin conocimientos previos de tecnolog├¡a distribuida.",
     "facultad": "BLC",
     "nivel": "L0-L1",
     "cursoId": "BLC-001",
@@ -2117,13 +2117,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-001.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-001/course.json"
   },
   {
     "id": "bif-001",
-    "titulo": "Introducción a la Bioinformática",
-    "subtitulo": "Fundamentos de bioinformática: secuencias, bases de datos biológicas y alineamiento básico",
-    "descripcion": "Fundamentos de bioinformática: bases de datos biológicas, secuencias de ADN/ARN/proteínas, alineamiento de secuencias básico y herramientas computacionales para biología molecular. Curso de nivel L0 para personas sin conocimientos previos de bioinformática.",
+    "titulo": "Introducci├│n a la Bioinform├ítica",
+    "subtitulo": "Fundamentos de bioinform├ítica: secuencias, bases de datos biol├│gicas y alineamiento b├ísico",
+    "descripcion": "Fundamentos de bioinform├ítica: bases de datos biol├│gicas, secuencias de ADN/ARN/prote├¡nas, alineamiento de secuencias b├ísico y herramientas computacionales para biolog├¡a molecular. Curso de nivel L0 para personas sin conocimientos previos de bioinform├ítica.",
     "facultad": "BIF",
     "nivel": "L0-L1",
     "cursoId": "BIF-001",
@@ -2137,13 +2137,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-001.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-001/course.json"
   },
   {
     "id": "aer-001",
-    "titulo": "Introducción a la Ingeniería Aeroespacial",
-    "subtitulo": "Historia del vuelo, atmósfera, aerodinámica y propulsión básica",
-    "descripcion": "Fundamentos de la ingeniería aeroespacial: historia del vuelo, atmósfera, principios de aerodinámica, propulsión básica y sistemas de aeronaves y naves espaciales. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a la Ingenier├¡a Aeroespacial",
+    "subtitulo": "Historia del vuelo, atm├│sfera, aerodin├ímica y propulsi├│n b├ísica",
+    "descripcion": "Fundamentos de la ingenier├¡a aeroespacial: historia del vuelo, atm├│sfera, principios de aerodin├ímica, propulsi├│n b├ísica y sistemas de aeronaves y naves espaciales. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "AER",
     "nivel": "L0-L1",
     "cursoId": "AER-001",
@@ -2157,13 +2157,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-001/course.json"
   },
   {
     "id": "jur-001",
-    "titulo": "Introducción a la Jurimetría y Legal Tech",
-    "subtitulo": "Fundamentos de jurimetría, análisis legal basado en datos y tecnología jurídica",
-    "descripcion": "Fundamentos de la jurimetría: análisis legal basado en datos, tecnología jurídica, herramientas de automatización legal y gestión de despachos digitales. Curso de nivel L0 para abogados y profesionales del derecho sin conocimientos técnicos previos.",
+    "titulo": "Introducci├│n a la Jurimetr├¡a y Legal Tech",
+    "subtitulo": "Fundamentos de jurimetr├¡a, an├ílisis legal basado en datos y tecnolog├¡a jur├¡dica",
+    "descripcion": "Fundamentos de la jurimetr├¡a: an├ílisis legal basado en datos, tecnolog├¡a jur├¡dica, herramientas de automatizaci├│n legal y gesti├│n de despachos digitales. Curso de nivel L0 para abogados y profesionales del derecho sin conocimientos t├®cnicos previos.",
     "facultad": "JUR",
     "nivel": "L0-L1",
     "cursoId": "JUR-001",
@@ -2177,13 +2177,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-001.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-001/course.json"
   },
   {
     "id": "mar-001",
-    "titulo": "Introducción a las Ciencias Marinas",
-    "subtitulo": "Fundamentos de oceanografía y biología marina",
-    "descripcion": "Fundamentos de la oceanografía y biología marina: ecosistemas oceánicos, corrientes, mareas, biodiversidad marina y conservación de los océanos. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a las Ciencias Marinas",
+    "subtitulo": "Fundamentos de oceanograf├¡a y biolog├¡a marina",
+    "descripcion": "Fundamentos de la oceanograf├¡a y biolog├¡a marina: ecosistemas oce├ínicos, corrientes, mareas, biodiversidad marina y conservaci├│n de los oc├®anos. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "MAR",
     "nivel": "L0-L1",
     "cursoId": "MAR-001",
@@ -2197,13 +2197,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-001.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-001/course.json"
   },
   {
     "id": "xr-001",
-    "titulo": "Introducción a la Realidad Extendida",
+    "titulo": "Introducci├│n a la Realidad Extendida",
     "subtitulo": "Fundamentos de realidad virtual, aumentada y mixta",
-    "descripcion": "Fundamentos de realidad virtual, aumentada y mixta: hardware, software, conceptos básicos y desarrollo de experiencias inmersivas. Curso de nivel L0 para personas sin conocimientos previos de XR.",
+    "descripcion": "Fundamentos de realidad virtual, aumentada y mixta: hardware, software, conceptos b├ísicos y desarrollo de experiencias inmersivas. Curso de nivel L0 para personas sin conocimientos previos de XR.",
     "facultad": "XR",
     "nivel": "L0-L1",
     "cursoId": "XR-001",
@@ -2217,13 +2217,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-001.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-001/course.json"
   },
   {
     "id": "ant-001",
-    "titulo": "Introducción a la Antropología",
-    "subtitulo": "Fundamentos de antropología: cultura, evolución y diversidad humana",
-    "descripcion": "Fundamentos de la antropología: concepto de cultura, evolución humana, diversidad cultural, métodos de investigación etnográfica y antropología aplicada. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a la Antropolog├¡a",
+    "subtitulo": "Fundamentos de antropolog├¡a: cultura, evoluci├│n y diversidad humana",
+    "descripcion": "Fundamentos de la antropolog├¡a: concepto de cultura, evoluci├│n humana, diversidad cultural, m├®todos de investigaci├│n etnogr├ífica y antropolog├¡a aplicada. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "ANT",
     "nivel": "L0-L1",
     "cursoId": "ANT-001",
@@ -2237,13 +2237,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-001.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-001/course.json"
   },
   {
     "id": "rob-001",
-    "titulo": "Introducción a la Robótica",
-    "subtitulo": "Fundamentos de la robótica: historia, componentes, sensores, actuadores",
-    "descripcion": "Fundamentos de la robótica: historia, componentes, sensores, actuadores, cinemática básica y programación de robots móviles. Curso de nivel L0 para personas sin conocimientos previos de robótica.",
+    "titulo": "Introducci├│n a la Rob├│tica",
+    "subtitulo": "Fundamentos de la rob├│tica: historia, componentes, sensores, actuadores",
+    "descripcion": "Fundamentos de la rob├│tica: historia, componentes, sensores, actuadores, cinem├ítica b├ísica y programaci├│n de robots m├│viles. Curso de nivel L0 para personas sin conocimientos previos de rob├│tica.",
     "facultad": "ROB",
     "nivel": "L0-L1",
     "cursoId": "ROB-001",
@@ -2257,13 +2257,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-001.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-001/course.json"
   },
   {
     "id": "fin-001",
-    "titulo": "Introducción a las Finanzas",
-    "subtitulo": "Fundamentos financieros: dinero, ahorro, inversión y mercados",
-    "descripcion": "Fundamentos de las finanzas personales y corporativas: dinero, ahorro, inversión básica, mercados financieros y planificación financiera. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a las Finanzas",
+    "subtitulo": "Fundamentos financieros: dinero, ahorro, inversi├│n y mercados",
+    "descripcion": "Fundamentos de las finanzas personales y corporativas: dinero, ahorro, inversi├│n b├ísica, mercados financieros y planificaci├│n financiera. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "FIN",
     "nivel": "L0-L1",
     "cursoId": "FIN-001",
@@ -2277,13 +2277,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-001.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-001/course.json"
   },
   {
     "id": "ene-001",
-    "titulo": "Introducción a las Energías Renovables",
-    "subtitulo": "Fundamentos de energía solar, eólica, hidroeléctrica y energías limpias",
-    "descripcion": "Fundamentos de las energías renovables: energía solar, eólica, hidroeléctrica, biomasa, geotérmica y transición energética. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a las Energ├¡as Renovables",
+    "subtitulo": "Fundamentos de energ├¡a solar, e├│lica, hidroel├®ctrica y energ├¡as limpias",
+    "descripcion": "Fundamentos de las energ├¡as renovables: energ├¡a solar, e├│lica, hidroel├®ctrica, biomasa, geot├®rmica y transici├│n energ├®tica. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "ENE",
     "nivel": "L0-L1",
     "cursoId": "ENE-001",
@@ -2297,13 +2297,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-001.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-001/course.json"
   },
   {
     "id": "log-001",
-    "titulo": "Introducción a la Logística",
-    "subtitulo": "Fundamentos de supply chain, almacenamiento y distribución",
-    "descripcion": "Fundamentos de la logística y cadena de suministro: almacenamiento, distribución, transporte, inventarios y gestión de la supply chain. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a la Log├¡stica",
+    "subtitulo": "Fundamentos de supply chain, almacenamiento y distribuci├│n",
+    "descripcion": "Fundamentos de la log├¡stica y cadena de suministro: almacenamiento, distribuci├│n, transporte, inventarios y gesti├│n de la supply chain. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "LOG",
     "nivel": "L0-L1",
     "cursoId": "LOG-001",
@@ -2317,13 +2317,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-001.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-001/course.json"
   },
   {
     "id": "tur-001",
-    "titulo": "Introducción al Turismo y Hospitalidad",
-    "subtitulo": "Fundamentos del turismo, hospitalidad y servicios turísticos",
-    "descripcion": "Fundamentos del turismo y hospitalidad: destinos, servicios turísticos, atención al cliente, operaciones hoteleras y turismo sostenible. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n al Turismo y Hospitalidad",
+    "subtitulo": "Fundamentos del turismo, hospitalidad y servicios tur├¡sticos",
+    "descripcion": "Fundamentos del turismo y hospitalidad: destinos, servicios tur├¡sticos, atenci├│n al cliente, operaciones hoteleras y turismo sostenible. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "TUR",
     "nivel": "L0-L1",
     "cursoId": "TUR-001",
@@ -2337,13 +2337,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-001.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-001/course.json"
   },
   {
     "id": "ind-001",
-    "titulo": "Introducción a la Ingeniería Industrial",
-    "subtitulo": "Fundamentos de ingeniería industrial: procesos, calidad y productividad",
-    "descripcion": "Fundamentos de la ingeniería industrial: optimización de procesos, control de calidad, productividad, ergonomía y gestión de operaciones. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a la Ingenier├¡a Industrial",
+    "subtitulo": "Fundamentos de ingenier├¡a industrial: procesos, calidad y productividad",
+    "descripcion": "Fundamentos de la ingenier├¡a industrial: optimizaci├│n de procesos, control de calidad, productividad, ergonom├¡a y gesti├│n de operaciones. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "IND",
     "nivel": "L0-L1",
     "cursoId": "IND-001",
@@ -2357,13 +2357,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-001/course.json"
   },
   {
     "id": "far-001",
-    "titulo": "Introducción a la Farmacia y Biotecnología",
-    "subtitulo": "Fundamentos farmacéuticos, biotecnología y desarrollo de medicamentos",
-    "descripcion": "Fundamentos de la farmacia y biotecnología: desarrollo de medicamentos, biotecnología, control de calidad farmacéutica y aplicaciones terapéuticas. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a la Farmacia y Biotecnolog├¡a",
+    "subtitulo": "Fundamentos farmac├®uticos, biotecnolog├¡a y desarrollo de medicamentos",
+    "descripcion": "Fundamentos de la farmacia y biotecnolog├¡a: desarrollo de medicamentos, biotecnolog├¡a, control de calidad farmac├®utica y aplicaciones terap├®uticas. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "FAR",
     "nivel": "L0-L1",
     "cursoId": "FAR-001",
@@ -2377,13 +2377,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-001.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-001/course.json"
   },
   {
     "id": "rec-001",
-    "titulo": "Introducción a los Recursos Humanos",
-    "subtitulo": "Fundamentos de gestión del talento humano y reclutamiento",
-    "descripcion": "Fundamentos de recursos humanos: reclutamiento, selección, capacitación, evaluación de desempeño, relaciones laborales y gestión del talento. Curso de nivel L0 para personas sin conocimientos previos.",
+    "titulo": "Introducci├│n a los Recursos Humanos",
+    "subtitulo": "Fundamentos de gesti├│n del talento humano y reclutamiento",
+    "descripcion": "Fundamentos de recursos humanos: reclutamiento, selecci├│n, capacitaci├│n, evaluaci├│n de desempe├▒o, relaciones laborales y gesti├│n del talento. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "REC",
     "nivel": "L0-L1",
     "cursoId": "REC-001",
@@ -2397,13 +2397,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-001.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-001/course.json"
   },
   {
     "id": "fre-001",
-    "titulo": "Introducción al Freelance",
-    "subtitulo": "Fundamentos del trabajo independiente y cómo iniciar como freelancer",
-    "descripcion": "Curso introductorio para personas que quieren iniciar como freelancers. Cubre fundamentos del trabajo independiente, cómo definir servicios, establecer tarifas y conseguir los primeros clientes.",
+    "titulo": "Introducci├│n al Freelance",
+    "subtitulo": "Fundamentos del trabajo independiente y c├│mo iniciar como freelancer",
+    "descripcion": "Curso introductorio para personas que quieren iniciar como freelancers. Cubre fundamentos del trabajo independiente, c├│mo definir servicios, establecer tarifas y conseguir los primeros clientes.",
     "facultad": "FRE",
     "nivel": "L0-L1",
     "cursoId": "FRE-001",
@@ -2417,13 +2417,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-001.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-001/course.json"
   },
   {
     "id": "ven-001",
     "titulo": "Fundamentos de Ventas",
-    "subtitulo": "Cómo vender productos y servicios con confianza",
-    "descripcion": "Curso introductorio de ventas para emprendedores y profesionales. Cubre el proceso de ventas, prospección, presentación de productos y cierre de acuerdos.",
+    "subtitulo": "C├│mo vender productos y servicios con confianza",
+    "descripcion": "Curso introductorio de ventas para emprendedores y profesionales. Cubre el proceso de ventas, prospecci├│n, presentaci├│n de productos y cierre de acuerdos.",
     "facultad": "VEN",
     "nivel": "L0-L1",
     "cursoId": "VEN-001",
@@ -2437,13 +2437,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-001.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-001/course.json"
   },
   {
     "id": "emp-001",
-    "titulo": "Introducción al Emprendimiento",
-    "subtitulo": "Cómo iniciar un negocio desde cero y validar una idea",
-    "descripcion": "Curso introductorio de emprendimiento para personas que quieren crear su propio negocio. Cubre generación de ideas, validación de mercado y modelo de negocio básico.",
+    "titulo": "Introducci├│n al Emprendimiento",
+    "subtitulo": "C├│mo iniciar un negocio desde cero y validar una idea",
+    "descripcion": "Curso introductorio de emprendimiento para personas que quieren crear su propio negocio. Cubre generaci├│n de ideas, validaci├│n de mercado y modelo de negocio b├ísico.",
     "facultad": "EMP",
     "nivel": "L0-L1",
     "cursoId": "EMP-001",
@@ -2457,12 +2457,12 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-001.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-001/course.json"
   },
   {
     "id": "mkt-001",
     "titulo": "Fundamentos de Marketing Digital",
-    "subtitulo": "Cómo promover tu negocio o marca personal en internet",
+    "subtitulo": "C├│mo promover tu negocio o marca personal en internet",
     "descripcion": "Curso introductorio de marketing digital. Cubre estrategia de marketing, personal branding, redes sociales y marketing de contenidos para negocios y profesionales independientes.",
     "facultad": "MKT",
     "nivel": "L0-L1",
@@ -2477,13 +2477,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-001.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-001/course.json"
   },
   {
     "id": "neg-001",
     "titulo": "Fundamentos de Negocios",
-    "subtitulo": "Cómo crear y gestionar una empresa desde cero",
-    "descripcion": "Curso introductorio de administración de negocios. Cubre planeación estratégica, gestión de operaciones, recursos humanos y finanzas empresariales básicas.",
+    "subtitulo": "C├│mo crear y gestionar una empresa desde cero",
+    "descripcion": "Curso introductorio de administraci├│n de negocios. Cubre planeaci├│n estrat├®gica, gesti├│n de operaciones, recursos humanos y finanzas empresariales b├ísicas.",
     "facultad": "NEG",
     "nivel": "L0-L1",
     "cursoId": "NEG-001",
@@ -2497,13 +2497,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-001/course.json"
   },
   {
     "id": "com-001",
-    "titulo": "Comunicación Efectiva",
-    "subtitulo": "Cómo expresar tus ideas con claridad y conectar con otros",
-    "descripcion": "Curso introductorio de comunicación para negocios. Cubre fundamentos de comunicación, expresión oral y escrita, escucha activa y cómo comunicar mejor en el trabajo.",
+    "titulo": "Comunicaci├│n Efectiva",
+    "subtitulo": "C├│mo expresar tus ideas con claridad y conectar con otros",
+    "descripcion": "Curso introductorio de comunicaci├│n para negocios. Cubre fundamentos de comunicaci├│n, expresi├│n oral y escrita, escucha activa y c├│mo comunicar mejor en el trabajo.",
     "facultad": "COM",
     "nivel": "L0-L1",
     "cursoId": "COM-001",
@@ -2517,13 +2517,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-001.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-001/course.json"
   },
   {
     "id": "fne-001",
     "titulo": "Finanzas Personales para Emprendedores",
-    "subtitulo": "Cómo gestionar tu dinero personal y empresarial",
-    "descripcion": "Curso introductorio de finanzas para emprendedores. Cubre presupuestos personales y empresariales, ahorro, flujo de caja y conceptos básicos de inversión.",
+    "subtitulo": "C├│mo gestionar tu dinero personal y empresarial",
+    "descripcion": "Curso introductorio de finanzas para emprendedores. Cubre presupuestos personales y empresariales, ahorro, flujo de caja y conceptos b├ísicos de inversi├│n.",
     "facultad": "FNE",
     "nivel": "L0-L1",
     "cursoId": "FNE-001",
@@ -2537,13 +2537,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-001.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-001/course.json"
   },
   {
     "id": "ldr-001",
     "titulo": "Fundamentos de Liderazgo",
-    "subtitulo": "Cómo liderar equipos y gestionar personas con confianza",
-    "descripcion": "Curso introductorio de liderazgo para emprendedores y profesionales. Cubre estilos de liderazgo, comunicación de visión, gestión de equipos y motivación.",
+    "subtitulo": "C├│mo liderar equipos y gestionar personas con confianza",
+    "descripcion": "Curso introductorio de liderazgo para emprendedores y profesionales. Cubre estilos de liderazgo, comunicaci├│n de visi├│n, gesti├│n de equipos y motivaci├│n.",
     "facultad": "LDR",
     "nivel": "L0-L1",
     "cursoId": "LDR-001",
@@ -2557,13 +2557,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-001.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-001/course.json"
   },
   {
     "id": "hot-001",
-    "titulo": "Introducción a la Hotelería y Hospitalidad",
+    "titulo": "Introducci├│n a la Hoteler├¡a y Hospitalidad",
     "subtitulo": "Fundamentos de la industria hotelera y servicios de hospitalidad",
-    "descripcion": "Fundamentos de hotelería y hospitalidad: operaciones hoteleras, atención al cliente, recepción, limpieza, alimentos y bebidas, y gestión hotelera. Curso de nivel L0 para personas sin conocimientos previos.",
+    "descripcion": "Fundamentos de hoteler├¡a y hospitalidad: operaciones hoteleras, atenci├│n al cliente, recepci├│n, limpieza, alimentos y bebidas, y gesti├│n hotelera. Curso de nivel L0 para personas sin conocimientos previos.",
     "facultad": "HOT",
     "nivel": "L0-L1",
     "cursoId": "HOT-001",
@@ -2577,13 +2577,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-001.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-001/course.json"
   },
   {
     "id": "gast-001",
-    "titulo": "Fundamentos de Gastronomía y Cocina",
-    "subtitulo": "Técnicas básicas de cocina, seguridad alimentaria y gastronomía",
-    "descripcion": "Fundamentos de gastronomía y cocina: técnicas básicas de cocina, seguridad e higiene alimentaria, corte y preparación, cocciones básicas, y gastronomía internacional. Curso de nivel L0.",
+    "titulo": "Fundamentos de Gastronom├¡a y Cocina",
+    "subtitulo": "T├®cnicas b├ísicas de cocina, seguridad alimentaria y gastronom├¡a",
+    "descripcion": "Fundamentos de gastronom├¡a y cocina: t├®cnicas b├ísicas de cocina, seguridad e higiene alimentaria, corte y preparaci├│n, cocciones b├ísicas, y gastronom├¡a internacional. Curso de nivel L0.",
     "facultad": "GAST",
     "nivel": "L0-L1",
     "cursoId": "GAST-001",
@@ -2597,13 +2597,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-001.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-001/course.json"
   },
   {
     "id": "dep-001",
-    "titulo": "Fundamentos de Deportes y Educación Física",
-    "subtitulo": "Actividad física, salud, bienestar y entrenamiento básico",
-    "descripcion": "Fundamentos de deportes y educación física: actividad física, salud y bienestar, entrenamiento de fuerza, resistencia cardiovascular, flexibilidad, y deportes colectivos. Curso de nivel L0.",
+    "titulo": "Fundamentos de Deportes y Educaci├│n F├¡sica",
+    "subtitulo": "Actividad f├¡sica, salud, bienestar y entrenamiento b├ísico",
+    "descripcion": "Fundamentos de deportes y educaci├│n f├¡sica: actividad f├¡sica, salud y bienestar, entrenamiento de fuerza, resistencia cardiovascular, flexibilidad, y deportes colectivos. Curso de nivel L0.",
     "facultad": "DEP",
     "nivel": "L0-L1",
     "cursoId": "DEP-001",
@@ -2617,13 +2617,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-001.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-001/course.json"
   },
   {
     "id": "mod-001",
-    "titulo": "Fundamentos de Moda y Diseño de Moda",
-    "subtitulo": "Historia de la moda, dibujo de moda, textiles y confección",
-    "descripcion": "Fundamentos de moda y diseño: historia de la moda, dibujo e ilustración de moda, conocimiento de telas, patronaje, confección, y desarrollo de colecciones. Curso de nivel L0.",
+    "titulo": "Fundamentos de Moda y Dise├▒o de Moda",
+    "subtitulo": "Historia de la moda, dibujo de moda, textiles y confecci├│n",
+    "descripcion": "Fundamentos de moda y dise├▒o: historia de la moda, dibujo e ilustraci├│n de moda, conocimiento de telas, patronaje, confecci├│n, y desarrollo de colecciones. Curso de nivel L0.",
     "facultad": "MOD",
     "nivel": "L0-L1",
     "cursoId": "MOD-001",
@@ -2637,13 +2637,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-001.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-001/course.json"
   },
   {
     "id": "pel-001",
-    "titulo": "Fundamentos de Peluquería y Estética",
-    "subtitulo": "Técnicas básicas de peluquería, coloración y estética facial",
-    "descripcion": "Fundamentos de peluquería y estética: técnicas básicas de corte, coloración capilar, peinados, tratamientos capilares, maquillaje, y estética facial. Curso de nivel L0.",
+    "titulo": "Fundamentos de Peluquer├¡a y Est├®tica",
+    "subtitulo": "T├®cnicas b├ísicas de peluquer├¡a, coloraci├│n y est├®tica facial",
+    "descripcion": "Fundamentos de peluquer├¡a y est├®tica: t├®cnicas b├ísicas de corte, coloraci├│n capilar, peinados, tratamientos capilares, maquillaje, y est├®tica facial. Curso de nivel L0.",
     "facultad": "PEL",
     "nivel": "L0-L1",
     "cursoId": "PEL-001",
@@ -2657,13 +2657,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-001.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-001/course.json"
   },
   {
     "id": "joy-001",
-    "titulo": "Fundamentos de Joyería y Orfebrería",
-    "subtitulo": "Técnicas básicas de joyería, metales preciosos y engaste de piedras",
-    "descripcion": "Fundamentos de joyería y orfebrería: técnicas básicas, metales preciosos, soldadura, engaste de piedras, fundición, y diseño de joyas. Curso de nivel L0.",
+    "titulo": "Fundamentos de Joyer├¡a y Orfebrer├¡a",
+    "subtitulo": "T├®cnicas b├ísicas de joyer├¡a, metales preciosos y engaste de piedras",
+    "descripcion": "Fundamentos de joyer├¡a y orfebrer├¡a: t├®cnicas b├ísicas, metales preciosos, soldadura, engaste de piedras, fundici├│n, y dise├▒o de joyas. Curso de nivel L0.",
     "facultad": "JOY",
     "nivel": "L0-L1",
     "cursoId": "JOY-001",
@@ -2677,13 +2677,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-001.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-001/course.json"
   },
   {
     "id": "flo-001",
-    "titulo": "Fundamentos de Floristería y Jardinería",
-    "subtitulo": "Arreglos florales, jardinería básica y cuidado de plantas",
-    "descripcion": "Fundamentos de floristería y jardinería: tipos de flores, arreglos florales básicos, composición floral, jardinería, plantas de interior, y paisajismo básico. Curso de nivel L0.",
+    "titulo": "Fundamentos de Florister├¡a y Jardiner├¡a",
+    "subtitulo": "Arreglos florales, jardiner├¡a b├ísica y cuidado de plantas",
+    "descripcion": "Fundamentos de florister├¡a y jardiner├¡a: tipos de flores, arreglos florales b├ísicos, composici├│n floral, jardiner├¡a, plantas de interior, y paisajismo b├ísico. Curso de nivel L0.",
     "facultad": "FLO",
     "nivel": "L0-L1",
     "cursoId": "FLO-001",
@@ -2697,13 +2697,13 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-001.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-001/course.json"
   },
   {
     "id": "mec-001",
-    "titulo": "Fundamentos de Mecánica Automotriz",
-    "subtitulo": "Sistemas del vehículo, mantenimiento básico y diagnóstico automotriz",
-    "descripcion": "Fundamentos de mecánica automotriz: sistemas del vehículo, mantenimiento básico, motor, frenos, transmisión, suspensión, y diagnóstico automotriz. Curso de nivel L0.",
+    "titulo": "Fundamentos de Mec├ínica Automotriz",
+    "subtitulo": "Sistemas del veh├¡culo, mantenimiento b├ísico y diagn├│stico automotriz",
+    "descripcion": "Fundamentos de mec├ínica automotriz: sistemas del veh├¡culo, mantenimiento b├ísico, motor, frenos, transmisi├│n, suspensi├│n, y diagn├│stico automotriz. Curso de nivel L0.",
     "facultad": "MEC",
     "nivel": "L0-L1",
     "cursoId": "MEC-001",
@@ -2717,6 +2717,6 @@ window.CURSOS_L0 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-001.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-001/course.json"
   }
 ];

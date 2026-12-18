@@ -17,7 +17,7 @@ window.CURSOS = [
     "modulos": 9,
     "leccionesTotales": 56,
     "proyectos": 7,
-    "fichaAcademica": "docs/COURSE_SWE_BAC_001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-001/course.json"
   },
   {
     "id": "frontend",
@@ -37,7 +37,7 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 54,
     "proyectos": 7,
-    "fichaAcademica": "docs/COURSE_SWE_FRO_001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-001/course.json"
   },
   {
     "id": "ciencia-datos",
@@ -57,7 +57,7 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 56,
     "proyectos": 7,
-    "fichaAcademica": "docs/COURSE_DAT_DS_001.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-001/course.json"
   },
   {
     "id": "seguridad-web",
@@ -77,7 +77,7 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 57,
     "proyectos": 7,
-    "fichaAcademica": "docs/COURSE_SEC_APP_001.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-001/course.json"
   },
   {
     "id": "ciberseguridad",
@@ -97,6 +97,6 @@ window.CURSOS = [
     "modulos": 10,
     "leccionesTotales": 57,
     "proyectos": 7,
-    "fichaAcademica": "docs/COURSE_SEC_GEN_001.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-001/course.json"
   }
 ];

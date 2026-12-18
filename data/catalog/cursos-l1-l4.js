@@ -17,7 +17,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FRO-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-003/course.json"
   },
   {
     "id": "sec-gen-002",
@@ -37,7 +37,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-002.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-002/course.json"
   },
   {
     "id": "iai-ml-001",
@@ -57,7 +57,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_ML-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-ML-001/course.json"
   },
   {
     "id": "iai-ml-002",
@@ -77,7 +77,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_ML-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-ML-002/course.json"
   },
   {
     "id": "iai-ml-003",
@@ -97,7 +97,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_ML-003.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-ML-003/course.json"
   },
   {
     "id": "iai-ml-004",
@@ -117,7 +117,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_ML-004.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-ML-004/course.json"
   },
   {
     "id": "iai-dl-001",
@@ -137,7 +137,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_DL-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-DL-001/course.json"
   },
   {
     "id": "iai-dl-002",
@@ -157,7 +157,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_DL-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-DL-002/course.json"
   },
   {
     "id": "iai-nlp-001",
@@ -177,7 +177,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_NLP-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-001/course.json"
   },
   {
     "id": "iai-nlp-002",
@@ -197,7 +197,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_NLP-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-NLP-002/course.json"
   },
   {
     "id": "iai-cv-001",
@@ -217,7 +217,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_CV-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-CV-001/course.json"
   },
   {
     "id": "iai-gen-001",
@@ -237,7 +237,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_GEN-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-GEN-001/course.json"
   },
   {
     "id": "iai-gen-002",
@@ -257,7 +257,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_GEN-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-GEN-002/course.json"
   },
   {
     "id": "iai-gen-004",
@@ -277,7 +277,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_GEN-004.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-GEN-004/course.json"
   },
   {
     "id": "iai-agt-001",
@@ -297,7 +297,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_AGT-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-AGT-001/course.json"
   },
   {
     "id": "iai-agt-002",
@@ -317,7 +317,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_AGT-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-AGT-002/course.json"
   },
   {
     "id": "iai-agt-003",
@@ -337,7 +337,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_AGT-003.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-AGT-003/course.json"
   },
   {
     "id": "iai-res-001",
@@ -357,7 +357,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-001.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-001/course.json"
   },
   {
     "id": "iai-res-002",
@@ -377,7 +377,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-002.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-002/course.json"
   },
   {
     "id": "iai-res-003",
@@ -397,7 +397,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-003.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-003/course.json"
   },
   {
     "id": "iai-res-004",
@@ -417,7 +417,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-004.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-004/course.json"
   },
   {
     "id": "iai-res-005",
@@ -437,7 +437,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-005.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-005/course.json"
   },
   {
     "id": "iai-res-006",
@@ -457,7 +457,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-006.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-006/course.json"
   },
   {
     "id": "iai-res-007",
@@ -477,7 +477,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-007.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-007/course.json"
   },
   {
     "id": "iai-res-008",
@@ -497,7 +497,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IAI_RES-008.md"
+    "fichaAcademica": "content/facultades/inteligencia-artificial/cursos/IAI-RES-008/course.json"
   },
   {
     "id": "dat-ds-006",
@@ -517,7 +517,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-006.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-006/course.json"
   },
   {
     "id": "dat-ds-007",
@@ -537,7 +537,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-007.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-007/course.json"
   },
   {
     "id": "dat-ds-009",
@@ -557,7 +557,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DS-009.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DS-009/course.json"
   },
   {
     "id": "dat-de-001",
@@ -577,7 +577,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-001.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-001/course.json"
   },
   {
     "id": "dat-de-002",
@@ -597,7 +597,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-002.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-002/course.json"
   },
   {
     "id": "dat-de-003",
@@ -617,7 +617,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-003.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-003/course.json"
   },
   {
     "id": "dat-de-004",
@@ -637,7 +637,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-004.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-004/course.json"
   },
   {
     "id": "dat-de-005",
@@ -657,7 +657,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-005.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-005/course.json"
   },
   {
     "id": "dat-de-006",
@@ -677,7 +677,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_DE-006.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-DE-006/course.json"
   },
   {
     "id": "dat-bi-001",
@@ -697,7 +697,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_BI-001.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-BI-001/course.json"
   },
   {
     "id": "dat-bi-002",
@@ -717,7 +717,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_BI-002.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-BI-002/course.json"
   },
   {
     "id": "dat-bi-004",
@@ -737,7 +737,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DAT_BI-004.md"
+    "fichaAcademica": "content/facultades/ciencia-e-ingenieria-de-datos/cursos/DAT-BI-004/course.json"
   },
   {
     "id": "swe-fro-004",
@@ -756,7 +756,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FRO-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-004/course.json"
   },
   {
     "id": "swe-fro-005",
@@ -775,7 +775,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FRO-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-005/course.json"
   },
   {
     "id": "swe-fro-006",
@@ -794,7 +794,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FRO-006.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FRO-006/course.json"
   },
   {
     "id": "swe-bac-004",
@@ -813,7 +813,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_BAC-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-004/course.json"
   },
   {
     "id": "swe-bac-005",
@@ -832,7 +832,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_BAC-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-005/course.json"
   },
   {
     "id": "swe-bac-006",
@@ -851,7 +851,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_BAC-006.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-BAC-006/course.json"
   },
   {
     "id": "swe-ful-001",
@@ -870,7 +870,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FUL-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-001/course.json"
   },
   {
     "id": "swe-ful-002",
@@ -889,7 +889,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FUL-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-002/course.json"
   },
   {
     "id": "swe-ful-003",
@@ -908,7 +908,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FUL-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-003/course.json"
   },
   {
     "id": "swe-ful-004",
@@ -927,7 +927,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_FUL-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-FUL-004/course.json"
   },
   {
     "id": "swe-tst-001",
@@ -946,7 +946,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_TST-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-TST-001/course.json"
   },
   {
     "id": "swe-dev-001",
@@ -965,7 +965,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_DEV-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-DEV-001/course.json"
   },
   {
     "id": "swe-dev-002",
@@ -984,7 +984,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_DEV-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-DEV-002/course.json"
   },
   {
     "id": "swe-dev-003",
@@ -1003,7 +1003,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_DEV-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-DEV-003/course.json"
   },
   {
     "id": "swe-dev-004",
@@ -1022,7 +1022,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_DEV-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-DEV-004/course.json"
   },
   {
     "id": "swe-dev-005",
@@ -1041,7 +1041,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_DEV-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-DEV-005/course.json"
   },
   {
     "id": "swe-mob-001",
@@ -1060,7 +1060,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_MOB-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-MOB-001/course.json"
   },
   {
     "id": "swe-gam-001",
@@ -1079,7 +1079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SWE_GAM-001.md"
+    "fichaAcademica": "content/facultades/ingenieria-de-software/cursos/SWE-GAM-001/course.json"
   },
   {
     "id": "sec-gen-003",
@@ -1099,7 +1099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-003.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-003/course.json"
   },
   {
     "id": "sec-gen-004",
@@ -1119,7 +1119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-004.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-004/course.json"
   },
   {
     "id": "sec-gen-005",
@@ -1139,7 +1139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-005.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-005/course.json"
   },
   {
     "id": "sec-gen-006",
@@ -1159,7 +1159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-006.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-006/course.json"
   },
   {
     "id": "sec-gen-007",
@@ -1179,7 +1179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-007.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-007/course.json"
   },
   {
     "id": "sec-gen-008",
@@ -1199,7 +1199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 8,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-008.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-008/course.json"
   },
   {
     "id": "sec-gen-009",
@@ -1219,7 +1219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-009.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-009/course.json"
   },
   {
     "id": "sec-gen-010",
@@ -1239,7 +1239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-010.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-010/course.json"
   },
   {
     "id": "sec-gen-011",
@@ -1259,7 +1259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-011.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-011/course.json"
   },
   {
     "id": "sec-gen-012",
@@ -1279,7 +1279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-012.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-012/course.json"
   },
   {
     "id": "sec-gen-013",
@@ -1299,7 +1299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-013.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-013/course.json"
   },
   {
     "id": "sec-gen-014",
@@ -1319,7 +1319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-014.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-014/course.json"
   },
   {
     "id": "sec-gen-015",
@@ -1339,7 +1339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-015.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-015/course.json"
   },
   {
     "id": "sec-gen-016",
@@ -1359,7 +1359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-016.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-016/course.json"
   },
   {
     "id": "sec-gen-017",
@@ -1379,7 +1379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_GEN-017.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-GEN-017/course.json"
   },
   {
     "id": "sec-app-002",
@@ -1399,7 +1399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_APP-002.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-002/course.json"
   },
   {
     "id": "sec-app-003",
@@ -1419,7 +1419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_APP-003.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-003/course.json"
   },
   {
     "id": "sec-app-004",
@@ -1439,7 +1439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_APP-004.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-004/course.json"
   },
   {
     "id": "sec-app-005",
@@ -1459,7 +1459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_APP-005.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-APP-005/course.json"
   },
   {
     "id": "sec-ai-001",
@@ -1479,7 +1479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_SEC_AI-001.md"
+    "fichaAcademica": "content/facultades/ciberseguridad/cursos/SEC-AI-001/course.json"
   },
   {
     "id": "phy-002",
@@ -1499,7 +1499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 26,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_002.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-002/course.json"
   },
   {
     "id": "phy-003",
@@ -1519,7 +1519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_003.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-003/course.json"
   },
   {
     "id": "phy-004",
@@ -1539,7 +1539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_004.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-004/course.json"
   },
   {
     "id": "phy-005",
@@ -1559,7 +1559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_005.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-005/course.json"
   },
   {
     "id": "phy-006",
@@ -1579,7 +1579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_006.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-006/course.json"
   },
   {
     "id": "phy-007",
@@ -1599,7 +1599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_007.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-007/course.json"
   },
   {
     "id": "phy-008",
@@ -1619,7 +1619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_008.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-008/course.json"
   },
   {
     "id": "phy-009",
@@ -1639,7 +1639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_009.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-009/course.json"
   },
   {
     "id": "phy-010",
@@ -1659,7 +1659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PHY_010.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/PHY-010/course.json"
   },
   {
     "id": "eng-001",
@@ -1679,7 +1679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 8,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_001.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-001/course.json"
   },
   {
     "id": "eng-002",
@@ -1699,7 +1699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_002.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-002/course.json"
   },
   {
     "id": "eng-003",
@@ -1719,7 +1719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_003.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-003/course.json"
   },
   {
     "id": "eng-004",
@@ -1739,7 +1739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 22,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_004.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-004/course.json"
   },
   {
     "id": "eng-005",
@@ -1759,7 +1759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_005.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-005/course.json"
   },
   {
     "id": "eng-rob-001",
@@ -1779,7 +1779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_ROB-001.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-ROB-001/course.json"
   },
   {
     "id": "eng-006",
@@ -1799,7 +1799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_006.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-006/course.json"
   },
   {
     "id": "eng-007",
@@ -1819,7 +1819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 21,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_007.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-007/course.json"
   },
   {
     "id": "eng-008",
@@ -1839,7 +1839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENG_008.md"
+    "fichaAcademica": "content/facultades/fisica-e-ingenieria/cursos/ENG-008/course.json"
   },
   {
     "id": "chm-002",
@@ -1859,7 +1859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_002.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-002/course.json"
   },
   {
     "id": "chm-003",
@@ -1879,7 +1879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_003.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-003/course.json"
   },
   {
     "id": "chm-004",
@@ -1899,7 +1899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_004.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-004/course.json"
   },
   {
     "id": "chm-005",
@@ -1919,7 +1919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_005.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-005/course.json"
   },
   {
     "id": "chm-006",
@@ -1939,7 +1939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_006.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-006/course.json"
   },
   {
     "id": "chm-007",
@@ -1959,7 +1959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CHM_007.md"
+    "fichaAcademica": "content/facultades/quimica-y-ciencias-naturales/cursos/CHM-007/course.json"
   },
   {
     "id": "bio-002",
@@ -1979,7 +1979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_002.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-002/course.json"
   },
   {
     "id": "bio-003",
@@ -1999,7 +1999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 18,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_003.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-003/course.json"
   },
   {
     "id": "bio-004",
@@ -2019,7 +2019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_004.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-004/course.json"
   },
   {
     "id": "bio-005",
@@ -2039,7 +2039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_005.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-005/course.json"
   },
   {
     "id": "bio-006",
@@ -2059,7 +2059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 17,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_006.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-006/course.json"
   },
   {
     "id": "bio-007",
@@ -2079,7 +2079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 19,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIO_007.md"
+    "fichaAcademica": "content/facultades/biologia-y-ciencias-de-la-vida/cursos/BIO-007/course.json"
   },
   {
     "id": "bus-adm-001",
@@ -2099,7 +2099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ADM-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ADM-001/course.json"
   },
   {
     "id": "bus-eco-002",
@@ -2119,7 +2119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ECO-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ECO-002/course.json"
   },
   {
     "id": "bus-eco-003",
@@ -2139,7 +2139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ECO-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ECO-003/course.json"
   },
   {
     "id": "bus-acc-002",
@@ -2159,7 +2159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ACC-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ACC-002/course.json"
   },
   {
     "id": "bus-acc-003",
@@ -2179,7 +2179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_ACC-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-ACC-003/course.json"
   },
   {
     "id": "bus-fin-002",
@@ -2199,7 +2199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_FIN-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-FIN-002/course.json"
   },
   {
     "id": "bus-fin-003",
@@ -2219,7 +2219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_FIN-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-FIN-003/course.json"
   },
   {
     "id": "bus-fin-004",
@@ -2239,7 +2239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_FIN-004.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-FIN-004/course.json"
   },
   {
     "id": "bus-mkt-001",
@@ -2259,7 +2259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_MKT-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-MKT-001/course.json"
   },
   {
     "id": "bus-mkt-002",
@@ -2279,7 +2279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_MKT-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-MKT-002/course.json"
   },
   {
     "id": "bus-sal-001",
@@ -2299,7 +2299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_SAL-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-SAL-001/course.json"
   },
   {
     "id": "bus-sal-002",
@@ -2319,7 +2319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_SAL-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-SAL-002/course.json"
   },
   {
     "id": "bus-sal-003",
@@ -2339,7 +2339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_SAL-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-SAL-003/course.json"
   },
   {
     "id": "bus-sal-004",
@@ -2359,7 +2359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_SAL-004.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-SAL-004/course.json"
   },
   {
     "id": "bus-pro-001",
@@ -2379,7 +2379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-001/course.json"
   },
   {
     "id": "bus-pro-002",
@@ -2399,7 +2399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-002/course.json"
   },
   {
     "id": "bus-pro-003",
@@ -2419,7 +2419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-003/course.json"
   },
   {
     "id": "bus-pro-004",
@@ -2439,7 +2439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-004.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-004/course.json"
   },
   {
     "id": "bus-pro-005",
@@ -2459,7 +2459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-005.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-005/course.json"
   },
   {
     "id": "bus-pro-006",
@@ -2479,7 +2479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-006.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-006/course.json"
   },
   {
     "id": "bus-pro-007",
@@ -2499,7 +2499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_PRO-007.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-PRO-007/course.json"
   },
   {
     "id": "bus-ops-001",
@@ -2519,7 +2519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_OPS-001.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-OPS-001/course.json"
   },
   {
     "id": "bus-ops-002",
@@ -2539,7 +2539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 11,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_OPS-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-OPS-002/course.json"
   },
   {
     "id": "bus-ops-003",
@@ -2559,7 +2559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_OPS-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-OPS-003/course.json"
   },
   {
     "id": "bus-ops-004",
@@ -2579,7 +2579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 10,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BUS_OPS-004.md"
+    "fichaAcademica": "content/facultades/negocios-y-economia/cursos/BUS-OPS-004/course.json"
   },
   {
     "id": "des-004",
@@ -2599,7 +2599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_004.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-004/course.json"
   },
   {
     "id": "des-005",
@@ -2619,7 +2619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_005.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-005/course.json"
   },
   {
     "id": "des-006",
@@ -2639,7 +2639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_006.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-006/course.json"
   },
   {
     "id": "des-007",
@@ -2659,7 +2659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_007.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-007/course.json"
   },
   {
     "id": "des-008",
@@ -2679,7 +2679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_008.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-008/course.json"
   },
   {
     "id": "des-009",
@@ -2699,7 +2699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 27,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_009.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-009/course.json"
   },
   {
     "id": "des-010",
@@ -2719,7 +2719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_010.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-010/course.json"
   },
   {
     "id": "des-011",
@@ -2739,7 +2739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_011.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-011/course.json"
   },
   {
     "id": "des-012",
@@ -2759,7 +2759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 20,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_012.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-012/course.json"
   },
   {
     "id": "des-013",
@@ -2779,7 +2779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_013.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-013/course.json"
   },
   {
     "id": "des-014",
@@ -2799,7 +2799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_014.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-014/course.json"
   },
   {
     "id": "des-016",
@@ -2819,7 +2819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_016.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-016/course.json"
   },
   {
     "id": "des-017",
@@ -2839,7 +2839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_017.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-017/course.json"
   },
   {
     "id": "des-018",
@@ -2859,7 +2859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_018.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-018/course.json"
   },
   {
     "id": "des-019",
@@ -2879,7 +2879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DES_019.md"
+    "fichaAcademica": "content/facultades/diseno-y-creatividad/cursos/DES-019/course.json"
   },
   {
     "id": "hlt-002",
@@ -2899,7 +2899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_002.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-002/course.json"
   },
   {
     "id": "hlt-003",
@@ -2919,7 +2919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_003.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-003/course.json"
   },
   {
     "id": "hlt-004",
@@ -2939,7 +2939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_004.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-004/course.json"
   },
   {
     "id": "hlt-005",
@@ -2959,7 +2959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_005.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-005/course.json"
   },
   {
     "id": "hlt-006",
@@ -2979,7 +2979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_006.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-006/course.json"
   },
   {
     "id": "hlt-007",
@@ -2999,7 +2999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_007.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-007/course.json"
   },
   {
     "id": "hlt-008",
@@ -3019,7 +3019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_008.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-008/course.json"
   },
   {
     "id": "hlt-009",
@@ -3039,7 +3039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_009.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-009/course.json"
   },
   {
     "id": "hlt-010",
@@ -3059,7 +3059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_010.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-010/course.json"
   },
   {
     "id": "hlt-011",
@@ -3079,7 +3079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_011.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-011/course.json"
   },
   {
     "id": "hlt-012",
@@ -3099,7 +3099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_012.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-012/course.json"
   },
   {
     "id": "hlt-013",
@@ -3119,7 +3119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_013.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-013/course.json"
   },
   {
     "id": "hlt-014",
@@ -3139,7 +3139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_014.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-014/course.json"
   },
   {
     "id": "hlt-015",
@@ -3159,7 +3159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_015.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-015/course.json"
   },
   {
     "id": "hlt-016",
@@ -3179,7 +3179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HLT_016.md"
+    "fichaAcademica": "content/facultades/salud-y-rendimiento/cursos/HLT-016/course.json"
   },
   {
     "id": "hss-psy-002",
@@ -3199,7 +3199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 8,
     "leccionesTotales": 32,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY-002.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-002/course.json"
   },
   {
     "id": "hss-psy-003",
@@ -3219,7 +3219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY-003.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-003/course.json"
   },
   {
     "id": "hss-psy-004",
@@ -3239,7 +3239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY-004.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-004/course.json"
   },
   {
     "id": "hss-psy-005",
@@ -3259,7 +3259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY-005.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-005/course.json"
   },
   {
     "id": "hss-psy-006",
@@ -3279,7 +3279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 8,
     "leccionesTotales": 32,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_PSY-006.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-PSY-006/course.json"
   },
   {
     "id": "hss-soc-002",
@@ -3299,7 +3299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_SOC-002.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-SOC-002/course.json"
   },
   {
     "id": "hss-soc-003",
@@ -3319,7 +3319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_SOC-003.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-SOC-003/course.json"
   },
   {
     "id": "hss-pol-002",
@@ -3339,7 +3339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_POL-002.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-POL-002/course.json"
   },
   {
     "id": "hss-com-001",
@@ -3359,7 +3359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_COM-001.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-COM-001/course.json"
   },
   {
     "id": "hss-edu-001",
@@ -3379,7 +3379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_EDU-001.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-EDU-001/course.json"
   },
   {
     "id": "hss-edu-002",
@@ -3399,7 +3399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 7,
     "leccionesTotales": 28,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_EDU-002.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-EDU-002/course.json"
   },
   {
     "id": "hss-edu-003",
@@ -3419,7 +3419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HSS_EDU-003.md"
+    "fichaAcademica": "content/facultades/humanidades-y-ciencias-sociales/cursos/HSS-EDU-003/course.json"
   },
   {
     "id": "hum-002",
@@ -3439,7 +3439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 25,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_002.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-002/course.json"
   },
   {
     "id": "hum-003",
@@ -3459,7 +3459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_003.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-003/course.json"
   },
   {
     "id": "hum-004",
@@ -3479,7 +3479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_004.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-004/course.json"
   },
   {
     "id": "hum-005",
@@ -3499,7 +3499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 24,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_005.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-005/course.json"
   },
   {
     "id": "hum-006",
@@ -3519,7 +3519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_006.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-006/course.json"
   },
   {
     "id": "hum-008",
@@ -3539,7 +3539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_008.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-008/course.json"
   },
   {
     "id": "hum-010",
@@ -3559,7 +3559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_010.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-010/course.json"
   },
   {
     "id": "hum-011",
@@ -3579,7 +3579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_011.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-011/course.json"
   },
   {
     "id": "hum-012",
@@ -3599,7 +3599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_012.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-012/course.json"
   },
   {
     "id": "hum-013",
@@ -3619,7 +3619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_013.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-013/course.json"
   },
   {
     "id": "hum-014",
@@ -3639,7 +3639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_014.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-014/course.json"
   },
   {
     "id": "hum-015",
@@ -3659,7 +3659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_015.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-015/course.json"
   },
   {
     "id": "hum-016",
@@ -3679,7 +3679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 6,
     "leccionesTotales": 23,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HUM_016.md"
+    "fichaAcademica": "content/facultades/humanidades/cursos/HUM-016/course.json"
   },
   {
     "id": "law-002",
@@ -3699,7 +3699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 15,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-002.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-002/course.json"
   },
   {
     "id": "law-003",
@@ -3719,7 +3719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 16,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-003.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-003/course.json"
   },
   {
     "id": "law-004",
@@ -3739,7 +3739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-004.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-004/course.json"
   },
   {
     "id": "law-005",
@@ -3759,7 +3759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-005.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-005/course.json"
   },
   {
     "id": "law-006",
@@ -3779,7 +3779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-006.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-006/course.json"
   },
   {
     "id": "law-007",
@@ -3799,7 +3799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-007.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-007/course.json"
   },
   {
     "id": "law-008",
@@ -3819,7 +3819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-008.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-008/course.json"
   },
   {
     "id": "law-009",
@@ -3839,7 +3839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-009.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-009/course.json"
   },
   {
     "id": "law-010",
@@ -3859,7 +3859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LAW-010.md"
+    "fichaAcademica": "content/facultades/derecho/cursos/LAW-010/course.json"
   },
   {
     "id": "edu-002",
@@ -3879,7 +3879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-002.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-002/course.json"
   },
   {
     "id": "edu-003",
@@ -3899,7 +3899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-003.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-003/course.json"
   },
   {
     "id": "edu-004",
@@ -3919,7 +3919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-004.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-004/course.json"
   },
   {
     "id": "edu-005",
@@ -3939,7 +3939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-005.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-005/course.json"
   },
   {
     "id": "edu-006",
@@ -3959,7 +3959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-006.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-006/course.json"
   },
   {
     "id": "edu-007",
@@ -3979,7 +3979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-007.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-007/course.json"
   },
   {
     "id": "edu-008",
@@ -3999,7 +3999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-008.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-008/course.json"
   },
   {
     "id": "edu-009",
@@ -4019,7 +4019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-009.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-009/course.json"
   },
   {
     "id": "edu-010",
@@ -4039,7 +4039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDU-010.md"
+    "fichaAcademica": "content/facultades/educacion/cursos/EDU-010/course.json"
   },
   {
     "id": "env-002",
@@ -4059,7 +4059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-002.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-002/course.json"
   },
   {
     "id": "env-003",
@@ -4079,7 +4079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-003.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-003/course.json"
   },
   {
     "id": "env-004",
@@ -4099,7 +4099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-004.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-004/course.json"
   },
   {
     "id": "env-005",
@@ -4119,7 +4119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-005.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-005/course.json"
   },
   {
     "id": "env-006",
@@ -4139,7 +4139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-006.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-006/course.json"
   },
   {
     "id": "env-007",
@@ -4159,7 +4159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-007.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-007/course.json"
   },
   {
     "id": "env-008",
@@ -4179,7 +4179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-008.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-008/course.json"
   },
   {
     "id": "env-009",
@@ -4199,7 +4199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-009.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-009/course.json"
   },
   {
     "id": "env-010",
@@ -4219,7 +4219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENV-010.md"
+    "fichaAcademica": "content/facultades/ciencias-ambientales-y-sostenibilidad/cursos/ENV-010/course.json"
   },
   {
     "id": "art-002",
@@ -4239,7 +4239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-002.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-002/course.json"
   },
   {
     "id": "art-003",
@@ -4259,7 +4259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-003.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-003/course.json"
   },
   {
     "id": "art-004",
@@ -4279,7 +4279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-004.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-004/course.json"
   },
   {
     "id": "art-005",
@@ -4299,7 +4299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-005.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-005/course.json"
   },
   {
     "id": "art-006",
@@ -4319,7 +4319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-006.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-006/course.json"
   },
   {
     "id": "art-007",
@@ -4339,7 +4339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-007.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-007/course.json"
   },
   {
     "id": "art-008",
@@ -4359,7 +4359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-008.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-008/course.json"
   },
   {
     "id": "art-009",
@@ -4379,7 +4379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-009.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-009/course.json"
   },
   {
     "id": "art-010",
@@ -4399,7 +4399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ART-010.md"
+    "fichaAcademica": "content/facultades/artes-y-creatividad/cursos/ART-010/course.json"
   },
   {
     "id": "gov-002",
@@ -4419,7 +4419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-002.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-002/course.json"
   },
   {
     "id": "gov-003",
@@ -4439,7 +4439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-003.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-003/course.json"
   },
   {
     "id": "gov-004",
@@ -4459,7 +4459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-004.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-004/course.json"
   },
   {
     "id": "gov-005",
@@ -4479,7 +4479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-005.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-005/course.json"
   },
   {
     "id": "gov-006",
@@ -4499,7 +4499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-006.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-006/course.json"
   },
   {
     "id": "gov-007",
@@ -4519,7 +4519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-007.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-007/course.json"
   },
   {
     "id": "gov-008",
@@ -4539,7 +4539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-008.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-008/course.json"
   },
   {
     "id": "gov-009",
@@ -4559,7 +4559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-009.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-009/course.json"
   },
   {
     "id": "gov-010",
@@ -4579,7 +4579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GOV-010.md"
+    "fichaAcademica": "content/facultades/gobierno-y-politica-publica/cursos/GOV-010/course.json"
   },
   {
     "id": "arch-002",
@@ -4599,7 +4599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-002.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-002/course.json"
   },
   {
     "id": "arch-003",
@@ -4619,7 +4619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-003.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-003/course.json"
   },
   {
     "id": "arch-004",
@@ -4639,7 +4639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-004.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-004/course.json"
   },
   {
     "id": "arch-005",
@@ -4659,7 +4659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-005.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-005/course.json"
   },
   {
     "id": "arch-006",
@@ -4679,7 +4679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-006.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-006/course.json"
   },
   {
     "id": "arch-007",
@@ -4699,7 +4699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-007.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-007/course.json"
   },
   {
     "id": "arch-008",
@@ -4719,7 +4719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-008.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-008/course.json"
   },
   {
     "id": "arch-009",
@@ -4739,7 +4739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-009.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-009/course.json"
   },
   {
     "id": "arch-010",
@@ -4759,7 +4759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 5,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ARCH-010.md"
+    "fichaAcademica": "content/facultades/arquitectura-y-urbanismo/cursos/ARCH-010/course.json"
   },
   {
     "id": "ling-002",
@@ -4779,7 +4779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-002.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-002/course.json"
   },
   {
     "id": "ling-003",
@@ -4799,7 +4799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-003.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-003/course.json"
   },
   {
     "id": "ling-004",
@@ -4819,7 +4819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-004.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-004/course.json"
   },
   {
     "id": "ling-005",
@@ -4839,7 +4839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-005.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-005/course.json"
   },
   {
     "id": "ling-006",
@@ -4859,7 +4859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 12,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-006.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-006/course.json"
   },
   {
     "id": "ling-007",
@@ -4879,7 +4879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-007.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-007/course.json"
   },
   {
     "id": "ling-008",
@@ -4899,7 +4899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-008.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-008/course.json"
   },
   {
     "id": "ling-009",
@@ -4919,7 +4919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-009.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-009/course.json"
   },
   {
     "id": "ling-010",
@@ -4939,7 +4939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LING-010.md"
+    "fichaAcademica": "content/facultades/linguistica-y-literatura/cursos/LING-010/course.json"
   },
   {
     "id": "agr-002",
@@ -4959,7 +4959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-002.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-002/course.json"
   },
   {
     "id": "agr-003",
@@ -4979,7 +4979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-003.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-003/course.json"
   },
   {
     "id": "agr-004",
@@ -4999,7 +4999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-004.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-004/course.json"
   },
   {
     "id": "agr-005",
@@ -5019,7 +5019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-005.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-005/course.json"
   },
   {
     "id": "agr-006",
@@ -5039,7 +5039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-006.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-006/course.json"
   },
   {
     "id": "agr-007",
@@ -5059,7 +5059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-007.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-007/course.json"
   },
   {
     "id": "agr-008",
@@ -5079,7 +5079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-008.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-008/course.json"
   },
   {
     "id": "agr-009",
@@ -5099,7 +5099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-009.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-009/course.json"
   },
   {
     "id": "agr-010",
@@ -5119,7 +5119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AGR-010.md"
+    "fichaAcademica": "content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-010/course.json"
   },
   {
     "id": "med-002",
@@ -5139,7 +5139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-002.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-002/course.json"
   },
   {
     "id": "med-003",
@@ -5159,7 +5159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-003.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-003/course.json"
   },
   {
     "id": "med-004",
@@ -5179,7 +5179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-004.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-004/course.json"
   },
   {
     "id": "med-005",
@@ -5199,7 +5199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-005.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-005/course.json"
   },
   {
     "id": "med-006",
@@ -5219,7 +5219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-006.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-006/course.json"
   },
   {
     "id": "med-007",
@@ -5239,7 +5239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-007.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-007/course.json"
   },
   {
     "id": "med-008",
@@ -5259,7 +5259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-008.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-008/course.json"
   },
   {
     "id": "med-009",
@@ -5279,7 +5279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-009.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-009/course.json"
   },
   {
     "id": "med-010",
@@ -5299,7 +5299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MED-010.md"
+    "fichaAcademica": "content/facultades/medicina-y-ciencias-biomedicas/cursos/MED-010/course.json"
   },
   {
     "id": "eld-002",
@@ -5319,7 +5319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-002.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-002/course.json"
   },
   {
     "id": "eld-003",
@@ -5339,7 +5339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-003.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-003/course.json"
   },
   {
     "id": "eld-004",
@@ -5359,7 +5359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-004.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-004/course.json"
   },
   {
     "id": "eld-005",
@@ -5379,7 +5379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-005.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-005/course.json"
   },
   {
     "id": "eld-006",
@@ -5399,7 +5399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-006.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-006/course.json"
   },
   {
     "id": "eld-007",
@@ -5419,7 +5419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-007.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-007/course.json"
   },
   {
     "id": "eld-008",
@@ -5439,7 +5439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-008.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-008/course.json"
   },
   {
     "id": "eld-009",
@@ -5459,7 +5459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-009.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-009/course.json"
   },
   {
     "id": "eld-010",
@@ -5479,7 +5479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ELD-010.md"
+    "fichaAcademica": "content/facultades/derecho-ambiental-y-sostenibilidad/cursos/ELD-010/course.json"
   },
   {
     "id": "psy-002",
@@ -5499,7 +5499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-002.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-002/course.json"
   },
   {
     "id": "psy-003",
@@ -5519,7 +5519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-003.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-003/course.json"
   },
   {
     "id": "psy-004",
@@ -5539,7 +5539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-004.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-004/course.json"
   },
   {
     "id": "psy-005",
@@ -5559,7 +5559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-005.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-005/course.json"
   },
   {
     "id": "psy-006",
@@ -5579,7 +5579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-006.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-006/course.json"
   },
   {
     "id": "psy-007",
@@ -5599,7 +5599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-007.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-007/course.json"
   },
   {
     "id": "psy-008",
@@ -5619,7 +5619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-008.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-008/course.json"
   },
   {
     "id": "psy-009",
@@ -5639,7 +5639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-009.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-009/course.json"
   },
   {
     "id": "psy-010",
@@ -5659,7 +5659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PSY-010.md"
+    "fichaAcademica": "content/facultades/psicologia-clinica-y-salud-mental/cursos/PSY-010/course.json"
   },
   {
     "id": "dig-002",
@@ -5679,7 +5679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-002.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-002/course.json"
   },
   {
     "id": "dig-003",
@@ -5699,7 +5699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-003.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-003/course.json"
   },
   {
     "id": "dig-004",
@@ -5719,7 +5719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-004.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-004/course.json"
   },
   {
     "id": "dig-005",
@@ -5739,7 +5739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-005.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-005/course.json"
   },
   {
     "id": "dig-006",
@@ -5759,7 +5759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-006.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-006/course.json"
   },
   {
     "id": "dig-007",
@@ -5779,7 +5779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-007.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-007/course.json"
   },
   {
     "id": "dig-008",
@@ -5799,7 +5799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-008.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-008/course.json"
   },
   {
     "id": "dig-009",
@@ -5819,7 +5819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-009.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-009/course.json"
   },
   {
     "id": "dig-010",
@@ -5839,7 +5839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DIG-010.md"
+    "fichaAcademica": "content/facultades/arte-digital-y-multimedia/cursos/DIG-010/course.json"
   },
   {
     "id": "civ-002",
@@ -5859,7 +5859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-002/course.json"
   },
   {
     "id": "civ-003",
@@ -5879,7 +5879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-003/course.json"
   },
   {
     "id": "civ-004",
@@ -5899,7 +5899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-004/course.json"
   },
   {
     "id": "civ-005",
@@ -5919,7 +5919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-005/course.json"
   },
   {
     "id": "civ-006",
@@ -5939,7 +5939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-006.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-006/course.json"
   },
   {
     "id": "civ-007",
@@ -5959,7 +5959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-007.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-007/course.json"
   },
   {
     "id": "civ-008",
@@ -5979,7 +5979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-008.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-008/course.json"
   },
   {
     "id": "civ-009",
@@ -5999,7 +5999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-009.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-009/course.json"
   },
   {
     "id": "civ-010",
@@ -6019,7 +6019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_CIV-010.md"
+    "fichaAcademica": "content/facultades/ingenieria-civil-y-estructuras/cursos/CIV-010/course.json"
   },
   {
     "id": "eco-002",
@@ -6039,7 +6039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-002.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-002/course.json"
   },
   {
     "id": "eco-003",
@@ -6059,7 +6059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-003.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-003/course.json"
   },
   {
     "id": "eco-004",
@@ -6079,7 +6079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-004.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-004/course.json"
   },
   {
     "id": "eco-005",
@@ -6099,7 +6099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-005.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-005/course.json"
   },
   {
     "id": "eco-006",
@@ -6119,7 +6119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-006.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-006/course.json"
   },
   {
     "id": "eco-007",
@@ -6139,7 +6139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-007.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-007/course.json"
   },
   {
     "id": "eco-008",
@@ -6159,7 +6159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-008.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-008/course.json"
   },
   {
     "id": "eco-009",
@@ -6179,7 +6179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-009.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-009/course.json"
   },
   {
     "id": "eco-010",
@@ -6199,7 +6199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ECO-010.md"
+    "fichaAcademica": "content/facultades/economia-del-comportamiento/cursos/ECO-010/course.json"
   },
   {
     "id": "edi-002",
@@ -6219,7 +6219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-002.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-002/course.json"
   },
   {
     "id": "edi-003",
@@ -6239,7 +6239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-003.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-003/course.json"
   },
   {
     "id": "edi-004",
@@ -6259,7 +6259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-004.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-004/course.json"
   },
   {
     "id": "edi-005",
@@ -6279,7 +6279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-005.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-005/course.json"
   },
   {
     "id": "edi-006",
@@ -6299,7 +6299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-006.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-006/course.json"
   },
   {
     "id": "edi-007",
@@ -6319,7 +6319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-007.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-007/course.json"
   },
   {
     "id": "edi-008",
@@ -6339,7 +6339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-008.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-008/course.json"
   },
   {
     "id": "edi-009",
@@ -6359,7 +6359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-009.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-009/course.json"
   },
   {
     "id": "edi-010",
@@ -6379,7 +6379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EDI-010.md"
+    "fichaAcademica": "content/facultades/educacion-inicial-y-pedagogia/cursos/EDI-010/course.json"
   },
   {
     "id": "msc-002",
@@ -6399,7 +6399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-002.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-002/course.json"
   },
   {
     "id": "msc-003",
@@ -6419,7 +6419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-003.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-003/course.json"
   },
   {
     "id": "msc-004",
@@ -6439,7 +6439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-004.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-004/course.json"
   },
   {
     "id": "msc-005",
@@ -6459,7 +6459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-005.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-005/course.json"
   },
   {
     "id": "msc-006",
@@ -6479,7 +6479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-006.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-006/course.json"
   },
   {
     "id": "msc-007",
@@ -6499,7 +6499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-007.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-007/course.json"
   },
   {
     "id": "msc-008",
@@ -6519,7 +6519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-008.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-008/course.json"
   },
   {
     "id": "msc-009",
@@ -6539,7 +6539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-009.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-009/course.json"
   },
   {
     "id": "msc-010",
@@ -6559,7 +6559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 13,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MSC-010.md"
+    "fichaAcademica": "content/facultades/ciencia-de-materiales-y-nanotecnologia/cursos/MSC-010/course.json"
   },
   {
     "id": "gis-002",
@@ -6579,7 +6579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-002.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-002/course.json"
   },
   {
     "id": "gis-003",
@@ -6599,7 +6599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-003.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-003/course.json"
   },
   {
     "id": "gis-004",
@@ -6619,7 +6619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-004.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-004/course.json"
   },
   {
     "id": "gis-005",
@@ -6639,7 +6639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-005.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-005/course.json"
   },
   {
     "id": "gis-006",
@@ -6659,7 +6659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-006.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-006/course.json"
   },
   {
     "id": "gis-007",
@@ -6679,7 +6679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-007.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-007/course.json"
   },
   {
     "id": "gis-008",
@@ -6699,7 +6699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-008.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-008/course.json"
   },
   {
     "id": "gis-009",
@@ -6719,7 +6719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-009.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-009/course.json"
   },
   {
     "id": "gis-010",
@@ -6739,7 +6739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GIS-010.md"
+    "fichaAcademica": "content/facultades/ciencia-de-datos-geoespacial/cursos/GIS-010/course.json"
   },
   {
     "id": "blc-002",
@@ -6759,7 +6759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-002.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-002/course.json"
   },
   {
     "id": "blc-003",
@@ -6779,7 +6779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-003.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-003/course.json"
   },
   {
     "id": "blc-004",
@@ -6799,7 +6799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-004.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-004/course.json"
   },
   {
     "id": "blc-005",
@@ -6819,7 +6819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-005.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-005/course.json"
   },
   {
     "id": "blc-006",
@@ -6839,7 +6839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-006.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-006/course.json"
   },
   {
     "id": "blc-007",
@@ -6859,7 +6859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-007.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-007/course.json"
   },
   {
     "id": "blc-008",
@@ -6879,7 +6879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-008.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-008/course.json"
   },
   {
     "id": "blc-009",
@@ -6899,7 +6899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-009.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-009/course.json"
   },
   {
     "id": "blc-010",
@@ -6919,7 +6919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BLC-010.md"
+    "fichaAcademica": "content/facultades/blockchain-y-criptoactivos/cursos/BLC-010/course.json"
   },
   {
     "id": "bif-002",
@@ -6939,7 +6939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-002.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-002/course.json"
   },
   {
     "id": "bif-003",
@@ -6959,7 +6959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-003.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-003/course.json"
   },
   {
     "id": "bif-004",
@@ -6979,7 +6979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-004.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-004/course.json"
   },
   {
     "id": "bif-005",
@@ -6999,7 +6999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-005.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-005/course.json"
   },
   {
     "id": "bif-006",
@@ -7019,7 +7019,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-006.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-006/course.json"
   },
   {
     "id": "bif-007",
@@ -7039,7 +7039,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-007.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-007/course.json"
   },
   {
     "id": "bif-008",
@@ -7059,7 +7059,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-008.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-008/course.json"
   },
   {
     "id": "bif-009",
@@ -7079,7 +7079,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-009.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-009/course.json"
   },
   {
     "id": "bif-010",
@@ -7099,7 +7099,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_BIF-010.md"
+    "fichaAcademica": "content/facultades/bioinformatica/cursos/BIF-010/course.json"
   },
   {
     "id": "aer-002",
@@ -7119,7 +7119,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-002/course.json"
   },
   {
     "id": "aer-003",
@@ -7139,7 +7139,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-003/course.json"
   },
   {
     "id": "aer-004",
@@ -7159,7 +7159,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-004/course.json"
   },
   {
     "id": "aer-005",
@@ -7179,7 +7179,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-005/course.json"
   },
   {
     "id": "aer-006",
@@ -7199,7 +7199,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-006.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-006/course.json"
   },
   {
     "id": "aer-007",
@@ -7219,7 +7219,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-007.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-007/course.json"
   },
   {
     "id": "aer-008",
@@ -7239,7 +7239,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-008.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-008/course.json"
   },
   {
     "id": "aer-009",
@@ -7259,7 +7259,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-009.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-009/course.json"
   },
   {
     "id": "aer-010",
@@ -7279,7 +7279,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_AER-010.md"
+    "fichaAcademica": "content/facultades/ingenieria-aeroespacial/cursos/AER-010/course.json"
   },
   {
     "id": "jur-002",
@@ -7299,7 +7299,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-002.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-002/course.json"
   },
   {
     "id": "jur-003",
@@ -7319,7 +7319,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-003.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-003/course.json"
   },
   {
     "id": "jur-004",
@@ -7339,7 +7339,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-004.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-004/course.json"
   },
   {
     "id": "jur-005",
@@ -7359,7 +7359,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-005.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-005/course.json"
   },
   {
     "id": "jur-006",
@@ -7379,7 +7379,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-006.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-006/course.json"
   },
   {
     "id": "jur-007",
@@ -7399,7 +7399,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-007.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-007/course.json"
   },
   {
     "id": "jur-008",
@@ -7419,7 +7419,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-008.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-008/course.json"
   },
   {
     "id": "jur-009",
@@ -7439,7 +7439,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-009.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-009/course.json"
   },
   {
     "id": "jur-010",
@@ -7459,7 +7459,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JUR-010.md"
+    "fichaAcademica": "content/facultades/jurimetria-y-legal-tech/cursos/JUR-010/course.json"
   },
   {
     "id": "mar-002",
@@ -7479,7 +7479,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-002.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-002/course.json"
   },
   {
     "id": "mar-003",
@@ -7499,7 +7499,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-003.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-003/course.json"
   },
   {
     "id": "mar-004",
@@ -7519,7 +7519,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-004.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-004/course.json"
   },
   {
     "id": "mar-005",
@@ -7539,7 +7539,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-005.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-005/course.json"
   },
   {
     "id": "mar-006",
@@ -7559,7 +7559,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-006.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-006/course.json"
   },
   {
     "id": "mar-007",
@@ -7579,7 +7579,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-007.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-007/course.json"
   },
   {
     "id": "mar-008",
@@ -7599,7 +7599,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-008.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-008/course.json"
   },
   {
     "id": "mar-009",
@@ -7619,7 +7619,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-009.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-009/course.json"
   },
   {
     "id": "mar-010",
@@ -7639,7 +7639,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MAR-010.md"
+    "fichaAcademica": "content/facultades/ciencias-marinas-y-acuaticas/cursos/MAR-010/course.json"
   },
   {
     "id": "xr-002",
@@ -7659,7 +7659,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-002.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-002/course.json"
   },
   {
     "id": "xr-003",
@@ -7679,7 +7679,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-003.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-003/course.json"
   },
   {
     "id": "xr-004",
@@ -7699,7 +7699,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-004.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-004/course.json"
   },
   {
     "id": "xr-005",
@@ -7719,7 +7719,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-005.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-005/course.json"
   },
   {
     "id": "xr-006",
@@ -7739,7 +7739,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-006.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-006/course.json"
   },
   {
     "id": "xr-007",
@@ -7759,7 +7759,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-007.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-007/course.json"
   },
   {
     "id": "xr-008",
@@ -7779,7 +7779,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-008.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-008/course.json"
   },
   {
     "id": "xr-009",
@@ -7799,7 +7799,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-009.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-009/course.json"
   },
   {
     "id": "xr-010",
@@ -7819,7 +7819,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_XR-010.md"
+    "fichaAcademica": "content/facultades/realidad-extendida-e-inmersiva/cursos/XR-010/course.json"
   },
   {
     "id": "ant-002",
@@ -7839,7 +7839,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-002.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-002/course.json"
   },
   {
     "id": "ant-003",
@@ -7859,7 +7859,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-003.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-003/course.json"
   },
   {
     "id": "ant-004",
@@ -7879,7 +7879,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-004.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-004/course.json"
   },
   {
     "id": "ant-005",
@@ -7899,7 +7899,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-005.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-005/course.json"
   },
   {
     "id": "ant-006",
@@ -7919,7 +7919,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-006.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-006/course.json"
   },
   {
     "id": "ant-007",
@@ -7939,7 +7939,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-007.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-007/course.json"
   },
   {
     "id": "ant-008",
@@ -7959,7 +7959,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-008.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-008/course.json"
   },
   {
     "id": "ant-009",
@@ -7979,7 +7979,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-009.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-009/course.json"
   },
   {
     "id": "ant-010",
@@ -7999,7 +7999,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ANT-010.md"
+    "fichaAcademica": "content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/ANT-010/course.json"
   },
   // ================================================================
   // ROB (Robótica y Automatización) - cursos L1-L4
@@ -8022,7 +8022,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-002.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-002/course.json"
   },
   {
     "id": "rob-003",
@@ -8042,7 +8042,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-003.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-003/course.json"
   },
   {
     "id": "rob-004",
@@ -8062,7 +8062,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-004.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-004/course.json"
   },
   {
     "id": "rob-005",
@@ -8082,7 +8082,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-005.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-005/course.json"
   },
   {
     "id": "rob-006",
@@ -8102,7 +8102,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-006.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-006/course.json"
   },
   {
     "id": "rob-007",
@@ -8122,7 +8122,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-007.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-007/course.json"
   },
   {
     "id": "rob-008",
@@ -8142,7 +8142,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-008.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-008/course.json"
   },
   {
     "id": "rob-009",
@@ -8162,7 +8162,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-009.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-009/course.json"
   },
   {
     "id": "rob-010",
@@ -8182,7 +8182,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ROB-010.md"
+    "fichaAcademica": "content/facultades/robotica-y-automatizacion/cursos/ROB-010/course.json"
   },
   // ================================================================
   // FIN (Finanzas y FinTech) - cursos L1-L4
@@ -8205,7 +8205,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-002.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-002/course.json"
   },
   {
     "id": "fin-003",
@@ -8225,7 +8225,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-003.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-003/course.json"
   },
   {
     "id": "fin-004",
@@ -8245,7 +8245,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-004.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-004/course.json"
   },
   {
     "id": "fin-005",
@@ -8265,7 +8265,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-005.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-005/course.json"
   },
   {
     "id": "fin-006",
@@ -8285,7 +8285,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-006.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-006/course.json"
   },
   {
     "id": "fin-007",
@@ -8305,7 +8305,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-007.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-007/course.json"
   },
   {
     "id": "fin-008",
@@ -8325,7 +8325,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-008.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-008/course.json"
   },
   {
     "id": "fin-009",
@@ -8345,7 +8345,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-009.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-009/course.json"
   },
   {
     "id": "fin-010",
@@ -8365,7 +8365,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FIN-010.md"
+    "fichaAcademica": "content/facultades/finanzas-y-fintech/cursos/FIN-010/course.json"
   },
   // ================================================================
   // ENE (Energías Renovables) - cursos L1-L4
@@ -8388,7 +8388,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-002.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-002/course.json"
   },
   {
     "id": "ene-003",
@@ -8408,7 +8408,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-003.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-003/course.json"
   },
   {
     "id": "ene-004",
@@ -8428,7 +8428,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-004.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-004/course.json"
   },
   {
     "id": "ene-005",
@@ -8448,7 +8448,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-005.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-005/course.json"
   },
   {
     "id": "ene-006",
@@ -8468,7 +8468,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-006.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-006/course.json"
   },
   {
     "id": "ene-007",
@@ -8488,7 +8488,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-007.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-007/course.json"
   },
   {
     "id": "ene-008",
@@ -8508,7 +8508,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-008.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-008/course.json"
   },
   {
     "id": "ene-009",
@@ -8528,7 +8528,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-009.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-009/course.json"
   },
   {
     "id": "ene-010",
@@ -8548,7 +8548,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_ENE-010.md"
+    "fichaAcademica": "content/facultades/energias-renovables/cursos/ENE-010/course.json"
   },
   // ================================================================
   // LOG (Logística y Supply Chain) - cursos L1-L4
@@ -8571,7 +8571,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-002.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-002/course.json"
   },
   {
     "id": "log-003",
@@ -8591,7 +8591,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-003.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-003/course.json"
   },
   {
     "id": "log-004",
@@ -8611,7 +8611,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-004.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-004/course.json"
   },
   {
     "id": "log-005",
@@ -8631,7 +8631,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-005.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-005/course.json"
   },
   {
     "id": "log-006",
@@ -8651,7 +8651,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-006.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-006/course.json"
   },
   {
     "id": "log-007",
@@ -8671,7 +8671,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-007.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-007/course.json"
   },
   {
     "id": "log-008",
@@ -8691,7 +8691,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-008.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-008/course.json"
   },
   {
     "id": "log-009",
@@ -8711,7 +8711,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-009.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-009/course.json"
   },
   {
     "id": "log-010",
@@ -8731,7 +8731,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LOG-010.md"
+    "fichaAcademica": "content/facultades/logistica-y-supply-chain/cursos/LOG-010/course.json"
   },
   // ================================================================
   // TUR (Turismo y Hospitalidad) - cursos L1-L4
@@ -8754,7 +8754,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-002.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-002/course.json"
   },
   {
     "id": "tur-003",
@@ -8774,7 +8774,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-003.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-003/course.json"
   },
   {
     "id": "tur-004",
@@ -8794,7 +8794,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-004.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-004/course.json"
   },
   {
     "id": "tur-005",
@@ -8814,7 +8814,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-005.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-005/course.json"
   },
   {
     "id": "tur-006",
@@ -8834,7 +8834,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-006.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-006/course.json"
   },
   {
     "id": "tur-007",
@@ -8854,7 +8854,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-007.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-007/course.json"
   },
   {
     "id": "tur-008",
@@ -8874,7 +8874,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-008.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-008/course.json"
   },
   {
     "id": "tur-009",
@@ -8894,7 +8894,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-009.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-009/course.json"
   },
   {
     "id": "tur-010",
@@ -8914,7 +8914,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_TUR-010.md"
+    "fichaAcademica": "content/facultades/turismo-y-hospitalidad/cursos/TUR-010/course.json"
   },
   // ================================================================
   // IND (Ingeniería Industrial) - cursos L1-L4
@@ -8937,7 +8937,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-002.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-002/course.json"
   },
   {
     "id": "ind-003",
@@ -8957,7 +8957,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-003.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-003/course.json"
   },
   {
     "id": "ind-004",
@@ -8977,7 +8977,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-004.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-004/course.json"
   },
   {
     "id": "ind-005",
@@ -8997,7 +8997,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-005.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-005/course.json"
   },
   {
     "id": "ind-006",
@@ -9017,7 +9017,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-006.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-006/course.json"
   },
   {
     "id": "ind-007",
@@ -9037,7 +9037,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-007.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-007/course.json"
   },
   {
     "id": "ind-008",
@@ -9057,7 +9057,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-008.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-008/course.json"
   },
   {
     "id": "ind-009",
@@ -9077,7 +9077,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-009.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-009/course.json"
   },
   {
     "id": "ind-010",
@@ -9097,7 +9097,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_IND-010.md"
+    "fichaAcademica": "content/facultades/ingenieria-industrial/cursos/IND-010/course.json"
   },
   // ================================================================
   // FAR (Farmacia y Biotecnología) - cursos L1-L4
@@ -9120,7 +9120,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-002.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-002/course.json"
   },
   {
     "id": "far-003",
@@ -9140,7 +9140,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-003.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-003/course.json"
   },
   {
     "id": "far-004",
@@ -9160,7 +9160,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-004.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-004/course.json"
   },
   {
     "id": "far-005",
@@ -9180,7 +9180,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-005.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-005/course.json"
   },
   {
     "id": "far-006",
@@ -9200,7 +9200,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-006.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-006/course.json"
   },
   {
     "id": "far-007",
@@ -9220,7 +9220,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-007.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-007/course.json"
   },
   {
     "id": "far-008",
@@ -9240,7 +9240,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-008.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-008/course.json"
   },
   {
     "id": "far-009",
@@ -9260,7 +9260,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-009.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-009/course.json"
   },
   {
     "id": "far-010",
@@ -9280,7 +9280,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FAR-010.md"
+    "fichaAcademica": "content/facultades/farmacia-y-biotecnologia/cursos/FAR-010/course.json"
   },
   // ================================================================
   // REC (Recursos Humanos) - cursos L1-L4
@@ -9303,7 +9303,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-002.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-002/course.json"
   },
   {
     "id": "rec-003",
@@ -9323,7 +9323,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-003.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-003/course.json"
   },
   {
     "id": "rec-004",
@@ -9343,7 +9343,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-004.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-004/course.json"
   },
   {
     "id": "rec-005",
@@ -9363,7 +9363,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-005.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-005/course.json"
   },
   {
     "id": "rec-006",
@@ -9383,7 +9383,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-006.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-006/course.json"
   },
   {
     "id": "rec-007",
@@ -9403,7 +9403,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-007.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-007/course.json"
   },
   {
     "id": "rec-008",
@@ -9423,7 +9423,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-008.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-008/course.json"
   },
   {
     "id": "rec-009",
@@ -9443,7 +9443,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-009.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-009/course.json"
   },
   {
     "id": "rec-010",
@@ -9463,7 +9463,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_REC-010.md"
+    "fichaAcademica": "content/facultades/recursos-humanos/cursos/REC-010/course.json"
   },
   {
     "id": "fre-002",
@@ -9483,7 +9483,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-002.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-002/course.json"
   },
   {
     "id": "fre-003",
@@ -9503,7 +9503,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-003.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-003/course.json"
   },
   {
     "id": "fre-004",
@@ -9523,7 +9523,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-004.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-004/course.json"
   },
   {
     "id": "fre-005",
@@ -9543,7 +9543,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-005.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-005/course.json"
   },
   {
     "id": "fre-006",
@@ -9563,7 +9563,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-006.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-006/course.json"
   },
   {
     "id": "fre-007",
@@ -9583,7 +9583,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-007.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-007/course.json"
   },
   {
     "id": "fre-008",
@@ -9603,7 +9603,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-008.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-008/course.json"
   },
   {
     "id": "fre-009",
@@ -9623,7 +9623,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-009.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-009/course.json"
   },
   {
     "id": "fre-010",
@@ -9643,7 +9643,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FRE-010.md"
+    "fichaAcademica": "content/facultades/freelance-y-trabajo-independiente/cursos/FRE-010/course.json"
   },
   {
     "id": "ven-002",
@@ -9663,7 +9663,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-002.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-002/course.json"
   },
   {
     "id": "ven-003",
@@ -9683,7 +9683,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-003.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-003/course.json"
   },
   {
     "id": "ven-004",
@@ -9703,7 +9703,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-004.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-004/course.json"
   },
   {
     "id": "ven-005",
@@ -9723,7 +9723,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-005.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-005/course.json"
   },
   {
     "id": "ven-006",
@@ -9743,7 +9743,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-006.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-006/course.json"
   },
   {
     "id": "ven-007",
@@ -9763,7 +9763,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-007.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-007/course.json"
   },
   {
     "id": "ven-008",
@@ -9783,7 +9783,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-008.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-008/course.json"
   },
   {
     "id": "ven-009",
@@ -9803,7 +9803,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-009.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-009/course.json"
   },
   {
     "id": "ven-010",
@@ -9823,7 +9823,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_VEN-010.md"
+    "fichaAcademica": "content/facultades/ventas-y-negociacion/cursos/VEN-010/course.json"
   },
   {
     "id": "emp-002",
@@ -9843,7 +9843,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-002.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-002/course.json"
   },
   {
     "id": "emp-003",
@@ -9863,7 +9863,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-003.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-003/course.json"
   },
   {
     "id": "emp-004",
@@ -9883,7 +9883,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-004.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-004/course.json"
   },
   {
     "id": "emp-005",
@@ -9903,7 +9903,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-005.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-005/course.json"
   },
   {
     "id": "emp-006",
@@ -9923,7 +9923,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-006.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-006/course.json"
   },
   {
     "id": "emp-007",
@@ -9943,7 +9943,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-007.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-007/course.json"
   },
   {
     "id": "emp-008",
@@ -9963,7 +9963,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-008.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-008/course.json"
   },
   {
     "id": "emp-009",
@@ -9983,7 +9983,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-009.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-009/course.json"
   },
   {
     "id": "emp-010",
@@ -10003,7 +10003,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_EMP-010.md"
+    "fichaAcademica": "content/facultades/emprendimiento-y-startups/cursos/EMP-010/course.json"
   },
   {
     "id": "mkt-002",
@@ -10023,7 +10023,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-002.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-002/course.json"
   },
   {
     "id": "mkt-003",
@@ -10043,7 +10043,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-003.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-003/course.json"
   },
   {
     "id": "mkt-004",
@@ -10063,7 +10063,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-004.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-004/course.json"
   },
   {
     "id": "mkt-005",
@@ -10083,7 +10083,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-005.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-005/course.json"
   },
   {
     "id": "mkt-006",
@@ -10103,7 +10103,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-006.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-006/course.json"
   },
   {
     "id": "mkt-007",
@@ -10123,7 +10123,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-007.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-007/course.json"
   },
   {
     "id": "mkt-008",
@@ -10143,7 +10143,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-008.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-008/course.json"
   },
   {
     "id": "mkt-009",
@@ -10163,7 +10163,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-009.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-009/course.json"
   },
   {
     "id": "mkt-010",
@@ -10183,7 +10183,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MKT-010.md"
+    "fichaAcademica": "content/facultades/marketing-digital-y-personal-branding/cursos/MKT-010/course.json"
   },
   {
     "id": "neg-002",
@@ -10203,7 +10203,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-002.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-002/course.json"
   },
   {
     "id": "neg-003",
@@ -10223,7 +10223,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-003.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-003/course.json"
   },
   {
     "id": "neg-004",
@@ -10243,7 +10243,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-004.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-004/course.json"
   },
   {
     "id": "neg-005",
@@ -10263,7 +10263,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-005.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-005/course.json"
   },
   {
     "id": "neg-006",
@@ -10283,7 +10283,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-006.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-006/course.json"
   },
   {
     "id": "neg-007",
@@ -10303,7 +10303,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-007.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-007/course.json"
   },
   {
     "id": "neg-008",
@@ -10323,7 +10323,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-008.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-008/course.json"
   },
   {
     "id": "neg-009",
@@ -10343,7 +10343,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-009.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-009/course.json"
   },
   {
     "id": "neg-010",
@@ -10363,7 +10363,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_NEG-010.md"
+    "fichaAcademica": "content/facultades/negocios-y-gestion-emprendedora/cursos/NEG-010/course.json"
   },
   {
     "id": "com-002",
@@ -10383,7 +10383,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-002.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-002/course.json"
   },
   {
     "id": "com-003",
@@ -10403,7 +10403,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-003.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-003/course.json"
   },
   {
     "id": "com-004",
@@ -10423,7 +10423,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-004.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-004/course.json"
   },
   {
     "id": "com-005",
@@ -10443,7 +10443,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-005.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-005/course.json"
   },
   {
     "id": "com-006",
@@ -10463,7 +10463,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-006.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-006/course.json"
   },
   {
     "id": "com-007",
@@ -10483,7 +10483,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-007.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-007/course.json"
   },
   {
     "id": "com-008",
@@ -10503,7 +10503,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-008.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-008/course.json"
   },
   {
     "id": "com-009",
@@ -10523,7 +10523,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-009.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-009/course.json"
   },
   {
     "id": "com-010",
@@ -10543,7 +10543,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_COM-010.md"
+    "fichaAcademica": "content/facultades/comunicacion-y-oratoria-para-negocios/cursos/COM-010/course.json"
   },
   {
     "id": "fne-002",
@@ -10563,7 +10563,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-002.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-002/course.json"
   },
   {
     "id": "fne-003",
@@ -10583,7 +10583,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-003.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-003/course.json"
   },
   {
     "id": "fne-004",
@@ -10603,7 +10603,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-004.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-004/course.json"
   },
   {
     "id": "fne-005",
@@ -10623,7 +10623,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-005.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-005/course.json"
   },
   {
     "id": "fne-006",
@@ -10643,7 +10643,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-006.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-006/course.json"
   },
   {
     "id": "fne-007",
@@ -10663,7 +10663,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-007.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-007/course.json"
   },
   {
     "id": "fne-008",
@@ -10683,7 +10683,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-008.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-008/course.json"
   },
   {
     "id": "fne-009",
@@ -10703,7 +10703,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-009.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-009/course.json"
   },
   {
     "id": "fne-010",
@@ -10723,7 +10723,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FNE-010.md"
+    "fichaAcademica": "content/facultades/finanzas-para-emprendedores/cursos/FNE-010/course.json"
   },
   {
     "id": "ldr-002",
@@ -10743,7 +10743,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-002.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-002/course.json"
   },
   {
     "id": "ldr-003",
@@ -10763,7 +10763,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-003.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-003/course.json"
   },
   {
     "id": "ldr-004",
@@ -10783,7 +10783,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-004.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-004/course.json"
   },
   {
     "id": "ldr-005",
@@ -10803,7 +10803,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-005.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-005/course.json"
   },
   {
     "id": "ldr-006",
@@ -10823,7 +10823,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-006.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-006/course.json"
   },
   {
     "id": "ldr-007",
@@ -10843,7 +10843,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-007.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-007/course.json"
   },
   {
     "id": "ldr-008",
@@ -10863,7 +10863,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-008.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-008/course.json"
   },
   {
     "id": "ldr-009",
@@ -10883,7 +10883,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-009.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-009/course.json"
   },
   {
     "id": "ldr-010",
@@ -10903,7 +10903,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_LDR-010.md"
+    "fichaAcademica": "content/facultades/liderazgo-y-gestion-de-equipos/cursos/LDR-010/course.json"
   },
   {
     "id": "hot-002",
@@ -10923,7 +10923,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-002.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-002/course.json"
   },
   {
     "id": "hot-003",
@@ -10943,7 +10943,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-003.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-003/course.json"
   },
   {
     "id": "hot-004",
@@ -10963,7 +10963,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-004.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-004/course.json"
   },
   {
     "id": "hot-005",
@@ -10983,7 +10983,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-005.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-005/course.json"
   },
   {
     "id": "hot-006",
@@ -11003,7 +11003,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-006.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-006/course.json"
   },
   {
     "id": "hot-007",
@@ -11023,7 +11023,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-007.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-007/course.json"
   },
   {
     "id": "hot-008",
@@ -11043,7 +11043,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-008.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-008/course.json"
   },
   {
     "id": "hot-009",
@@ -11063,7 +11063,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-009.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-009/course.json"
   },
   {
     "id": "hot-010",
@@ -11083,7 +11083,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_HOT-010.md"
+    "fichaAcademica": "content/facultades/hoteleria-y-hospitalidad/cursos/HOT-010/course.json"
   },
   {
     "id": "gast-002",
@@ -11103,7 +11103,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-002.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-002/course.json"
   },
   {
     "id": "gast-003",
@@ -11123,7 +11123,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-003.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-003/course.json"
   },
   {
     "id": "gast-004",
@@ -11143,7 +11143,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-004.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-004/course.json"
   },
   {
     "id": "gast-005",
@@ -11163,7 +11163,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-005.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-005/course.json"
   },
   {
     "id": "gast-006",
@@ -11183,7 +11183,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-006.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-006/course.json"
   },
   {
     "id": "gast-007",
@@ -11203,7 +11203,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-007.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-007/course.json"
   },
   {
     "id": "gast-008",
@@ -11223,7 +11223,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-008.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-008/course.json"
   },
   {
     "id": "gast-009",
@@ -11243,7 +11243,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-009.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-009/course.json"
   },
   {
     "id": "gast-010",
@@ -11263,7 +11263,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_GAST-010.md"
+    "fichaAcademica": "content/facultades/gastronomia-y-cocina/cursos/GAST-010/course.json"
   },
   {
     "id": "dep-002",
@@ -11283,7 +11283,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-002.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-002/course.json"
   },
   {
     "id": "dep-003",
@@ -11303,7 +11303,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-003.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-003/course.json"
   },
   {
     "id": "dep-004",
@@ -11323,7 +11323,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-004.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-004/course.json"
   },
   {
     "id": "dep-005",
@@ -11343,7 +11343,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-005.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-005/course.json"
   },
   {
     "id": "dep-006",
@@ -11363,7 +11363,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-006.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-006/course.json"
   },
   {
     "id": "dep-007",
@@ -11383,7 +11383,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-007.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-007/course.json"
   },
   {
     "id": "dep-008",
@@ -11403,7 +11403,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-008.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-008/course.json"
   },
   {
     "id": "dep-009",
@@ -11423,7 +11423,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-009.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-009/course.json"
   },
   {
     "id": "dep-010",
@@ -11443,7 +11443,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_DEP-010.md"
+    "fichaAcademica": "content/facultades/deportes-y-educacion-fisica/cursos/DEP-010/course.json"
   },
   {
     "id": "mod-002",
@@ -11463,7 +11463,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-002.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-002/course.json"
   },
   {
     "id": "mod-003",
@@ -11483,7 +11483,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-003.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-003/course.json"
   },
   {
     "id": "mod-004",
@@ -11503,7 +11503,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-004.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-004/course.json"
   },
   {
     "id": "mod-005",
@@ -11523,7 +11523,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-005.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-005/course.json"
   },
   {
     "id": "mod-006",
@@ -11543,7 +11543,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-006.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-006/course.json"
   },
   {
     "id": "mod-007",
@@ -11563,7 +11563,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-007.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-007/course.json"
   },
   {
     "id": "mod-008",
@@ -11583,7 +11583,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-008.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-008/course.json"
   },
   {
     "id": "mod-009",
@@ -11603,7 +11603,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-009.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-009/course.json"
   },
   {
     "id": "mod-010",
@@ -11623,7 +11623,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MOD-010.md"
+    "fichaAcademica": "content/facultades/moda-y-diseno-de-moda/cursos/MOD-010/course.json"
   },
   {
     "id": "pel-002",
@@ -11643,7 +11643,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-002.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-002/course.json"
   },
   {
     "id": "pel-003",
@@ -11663,7 +11663,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-003.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-003/course.json"
   },
   {
     "id": "pel-004",
@@ -11683,7 +11683,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-004.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-004/course.json"
   },
   {
     "id": "pel-005",
@@ -11703,7 +11703,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-005.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-005/course.json"
   },
   {
     "id": "pel-006",
@@ -11723,7 +11723,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-006.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-006/course.json"
   },
   {
     "id": "pel-007",
@@ -11743,7 +11743,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-007.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-007/course.json"
   },
   {
     "id": "pel-008",
@@ -11763,7 +11763,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-008.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-008/course.json"
   },
   {
     "id": "pel-009",
@@ -11783,7 +11783,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-009.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-009/course.json"
   },
   {
     "id": "pel-010",
@@ -11803,7 +11803,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_PEL-010.md"
+    "fichaAcademica": "content/facultades/peluqueria-y-estetica/cursos/PEL-010/course.json"
   },
   {
     "id": "joy-002",
@@ -11823,7 +11823,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-002.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-002/course.json"
   },
   {
     "id": "joy-003",
@@ -11843,7 +11843,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-003.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-003/course.json"
   },
   {
     "id": "joy-004",
@@ -11863,7 +11863,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-004.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-004/course.json"
   },
   {
     "id": "joy-005",
@@ -11883,7 +11883,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-005.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-005/course.json"
   },
   {
     "id": "joy-006",
@@ -11903,7 +11903,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-006.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-006/course.json"
   },
   {
     "id": "joy-007",
@@ -11923,7 +11923,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-007.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-007/course.json"
   },
   {
     "id": "joy-008",
@@ -11943,7 +11943,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-008.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-008/course.json"
   },
   {
     "id": "joy-009",
@@ -11963,7 +11963,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-009.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-009/course.json"
   },
   {
     "id": "joy-010",
@@ -11983,7 +11983,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_JOY-010.md"
+    "fichaAcademica": "content/facultades/joyeria-y-orfebreria/cursos/JOY-010/course.json"
   },
   {
     "id": "flo-002",
@@ -12003,7 +12003,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-002.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-002/course.json"
   },
   {
     "id": "flo-003",
@@ -12023,7 +12023,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-003.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-003/course.json"
   },
   {
     "id": "flo-004",
@@ -12043,7 +12043,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-004.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-004/course.json"
   },
   {
     "id": "flo-005",
@@ -12063,7 +12063,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-005.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-005/course.json"
   },
   {
     "id": "flo-006",
@@ -12083,7 +12083,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-006.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-006/course.json"
   },
   {
     "id": "flo-007",
@@ -12103,7 +12103,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-007.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-007/course.json"
   },
   {
     "id": "flo-008",
@@ -12123,7 +12123,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-008.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-008/course.json"
   },
   {
     "id": "flo-009",
@@ -12143,7 +12143,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-009.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-009/course.json"
   },
   {
     "id": "flo-010",
@@ -12163,7 +12163,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_FLO-010.md"
+    "fichaAcademica": "content/facultades/floristeria-y-jardineria/cursos/FLO-010/course.json"
   },
   {
     "id": "mec-002",
@@ -12183,7 +12183,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-002.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-002/course.json"
   },
   {
     "id": "mec-003",
@@ -12203,7 +12203,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-003.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-003/course.json"
   },
   {
     "id": "mec-004",
@@ -12223,7 +12223,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-004.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-004/course.json"
   },
   {
     "id": "mec-005",
@@ -12243,7 +12243,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-005.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-005/course.json"
   },
   {
     "id": "mec-006",
@@ -12263,7 +12263,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-006.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-006/course.json"
   },
   {
     "id": "mec-007",
@@ -12283,7 +12283,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-007.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-007/course.json"
   },
   {
     "id": "mec-008",
@@ -12303,7 +12303,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-008.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-008/course.json"
   },
   {
     "id": "mec-009",
@@ -12323,7 +12323,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-009.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-009/course.json"
   },
   {
     "id": "mec-010",
@@ -12343,7 +12343,7 @@ window.CURSOS_L1_L4 = [
     "modulos": 4,
     "leccionesTotales": 14,
     "proyectos": 1,
-    "fichaAcademica": "docs/COURSE_MEC-010.md"
+    "fichaAcademica": "content/facultades/mecanica-automotriz/cursos/MEC-010/course.json"
   },
   {
     "id": "csc-dat-001",
