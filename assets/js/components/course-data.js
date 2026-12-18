@@ -51,14 +51,12 @@
       if (!course.config) return { total: 0, notStarted: 0, inProgress: 0, practiced: 0, mastered: 0, evaluations: 0, projects: 0 };
       var lessons = this.flatLessons(course.config);
       var prog = window.OK.Storage.get()[course.id] || { lecciones: {} };
-      var stats = { total: lessons.length, notStarted: 0, inProgress: 0, practiced: 0, mastered: 0, evaluations: 0, projects: 0 };
+      var stats = { total: lessons.length, done: 0, notStarted: 0, inProgress: 0, practiced: 0, mastered: 0, evaluations: 0, projects: 0 };
       lessons.forEach(function (l) {
         var key = window.OK.Storage.lessonKey(course.id, l.leccion.archivo);
         var est = (prog.lecciones && prog.lecciones[key]) ? prog.lecciones[key].estado : window.OK.MasteryState.NOT_STARTED;
         if (est === window.OK.MasteryState.NOT_STARTED) stats.notStarted++;
-        else if (est === window.OK.MasteryState.IN_PROGRESS) stats.inProgress++;
-        else if (est === window.OK.MasteryState.PRACTICED) stats.practiced++;
-        else if (est === window.OK.MasteryState.MASTERED) stats.mastered++;
+        else { stats.done++; if (est === window.OK.MasteryState.IN_PROGRESS) stats.inProgress++; else if (est === window.OK.MasteryState.PRACTICED) stats.practiced++; else if (est === window.OK.MasteryState.MASTERED) stats.mastered++; }
       });
       stats.evaluations = (prog.evaluaciones || []).length;
       stats.projects = (prog.proyectos || []).length;

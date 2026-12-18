@@ -10,7 +10,11 @@
       options = options || {};
       var stats = window.OK.CourseData.courseStats(course);
       var pub = window.OK.Publication;
-      var evalResult = pub.evaluate(course);
+      var evalResult = null;
+      // Solo evaluar checklist si el curso tiene campos académicos (objectives, prerequisites, etc.)
+      if (course.objectives || course.prerequisites || course.modules || course.evaluations || course.bibliography) {
+        evalResult = pub.evaluate(course);
+      }
       var statusColor = pub.color(course.status);
       var isFav = options.isFavorite === true;
       var onFavToggle = options.onFavoriteToggle;
@@ -27,7 +31,7 @@
         '<div class="subtitulo">' + (course.subtitulo || "") + '</div>' +
         '<div class="status-badge ' + course.status + '">' + pub.label(course.status) + '</div>' +
         '<div class="descripcion">' + (course.descripcion || "") + '</div>' +
-        '<div class="checklist-chip">Checklist: <strong>' + evalResult.cumplidos + '/' + evalResult.total + '</strong> (' + evalResult.porcentaje + '%)</div>' +
+        '<div class="checklist-chip">Checklist: ' + (evalResult ? '<strong>' + evalResult.cumplidos + '/' + evalResult.total + '</strong> (' + evalResult.porcentaje + '%)' : 'sin datos') + '</div>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' +
         (stats.total ? (stats.done / stats.total) * 100 : 0) + '%"></div></div>' +
         '<div class="progress-label">' + stats.done + " / " + stats.total + " lecciones</div>" +
