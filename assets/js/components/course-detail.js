@@ -142,7 +142,7 @@
         }).join("");
         fichaHtml =
           '  <div style="margin-bottom:16px; padding:14px; background:var(--bg-code); border:1px solid var(--border); border-radius:var(--radius-sm);">' +
-          '    <div style="font-size:0.8rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Contenido del curso (' + flat.length + ' lecciones, ' + stats.done + ' completadas)</div>' +
+          '    <div style="font-size:0.8rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;">Contenido del curso (' + flat.length + ' lecciones, ' + stats.mastered + ' dominadas)</div>' +
           '    <div style="font-size:0.85rem; color:var(--text-dim); margin-bottom:8px;"><strong>Nivel:</strong> ' + this.nivelNombre(course.nivel) + ' · <strong>ID:</strong> ' + (course.cursoId || course.id) + ' · <strong>Facultad:</strong> ' + this.facultadNombre(course.facultad) + '</div>' +
           '    <div style="max-height:300px; overflow-y:auto;">' + modulosHtml + '</div>' +
           '  </div>';

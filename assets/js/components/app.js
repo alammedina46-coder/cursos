@@ -140,9 +140,11 @@
       this.state.courses.forEach(function (course) {
         if (!course.config) return;
         var lessons = window.OK.CourseData.flatLessons(course.config);
-        var prog = window.OK.Storage.get()[course.id] || { completadas: [] };
+        var prog = window.OK.Storage.get()[course.id] || { lecciones: {} };
         var done = lessons.filter(function (l) {
-          return prog.completadas.indexOf(window.OK.Storage.lessonKey(course.id, l.leccion.archivo)) !== -1;
+          var key = window.OK.Storage.lessonKey(course.id, l.leccion.archivo);
+          var lessonProg = (prog.lecciones && prog.lecciones[key]) || {};
+          return lessonProg.estado === window.OK.MasteryState.MASTERED;
         }).length;
         totalLecciones += lessons.length;
         totalCompletadas += done;

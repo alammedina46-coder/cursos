@@ -62,12 +62,14 @@
     updateDots: function (course, containerId) {
       var sidebar = document.getElementById(containerId || "sidebarLessons");
       var lessons = window.OK.CourseData.flatLessons(course.config);
-      var prog = window.OK.Storage.get()[course.id] || { completadas: [] };
+      var prog = window.OK.Storage.get()[course.id] || { lecciones: {} };
       sidebar.querySelectorAll(".lesson-item").forEach(function (el) {
         var idx = Number(el.dataset.index);
         var l = lessons[idx];
         if (!l) return;
-        var isDone = prog.completadas.indexOf(window.OK.Storage.lessonKey(course.id, l.leccion.archivo)) !== -1;
+        var key = window.OK.Storage.lessonKey(course.id, l.leccion.archivo);
+        var lessonProg = (prog.lecciones && prog.lecciones[key]) || {};
+        var isDone = lessonProg.estado === window.OK.MasteryState.MASTERED;
         var dot = el.querySelector(".lesson-dot");
         if (dot) dot.classList.toggle("done", isDone);
       });
