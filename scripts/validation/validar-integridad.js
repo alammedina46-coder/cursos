@@ -162,25 +162,26 @@ var todosCursoIds = [];
   });
 });
 
-// Verificar que todas las fichas docs/COURSE_*.md tengan un curso correspondiente en el portal.
+// Verificar que todas las fichas docs/COURSE_*.md (excepto COURSE_STANDARD.md) tengan un curso correspondiente en el portal.
 var fichasDocs = fs.readdirSync(path.join(ROOT, "docs")).filter(function (f) {
-  return f.startsWith("COURSE_") && f.endsWith(".md");
+  return f.startsWith("COURSE_") && f.endsWith(".md") && f !== "COURSE_STANDARD.md";
 });
 
 fichasDocs.forEach(function (f) {
-  // Extraer cursoId del nombre del archivo (ej: COURSE_SWE_FRO-003.md -> SWE-FRO-003)
-  var nombreSinExt = f.replace("COURSE_", "").replace(".md", "");
-  // Normalizar: COURSE_SWE_FRO-003 -> SWE-FRO-003
-  var cursoIdDoc = nombreSinExt.replace(/^([A-Z]+)_([A-Z]+)-/, "$1-$2-");
+  // El nombre del archivo sigue el estándar COURSE_<ID>.md
+  // Ej: COURSE_CSC-ALG-001.md -> CSC-ALG-001 ; COURSE_CSC-ALG.md -> CSC-ALG
+  // Algunos usan guion bajo: COURSE_MAT_ALG_001.md -> MAT_ALG_001
+  var cursoIdDoc = f.replace("COURSE_", "").replace(".md", "").replace(/_/g, "-");
 
   var encontrado = todosCursoIds.indexOf(cursoIdDoc) !== -1;
   if (!encontrado) {
-    // También intentar con formato COURSE_SWE_BAC-002.md (guion bajo entre facultad y código)
-    // Algunos archivos usan COURSE_SWE_BAC-002.md y otros COURSE_SWE_BAC-002.md
-    // Verificar si el cursoId existe con formato alternativo
-    var altCursoId = nombreSinExt.replace(/_/g, "-");
-    if (todosCursoIds.indexOf(altCursoId) === -1) {
-      addWarning("Ficha docs/ sin curso correspondiente en el portal: " + f + " (cursoId aproximado: " + cursoIdDoc + ")");
+    // Búsqueda por prefijo: cuando el nombre de archivo no lleva el sufijo numérico
+    // Ej: archivo "CSC-ALG" debe encontrar cursoId "CSC-ALG-001"
+    var encontradoPorPrefijo = todosCursoIds.some(function (cid) {
+      return cid.indexOf(cursoIdDoc + "-") === 0;
+    });
+    if (!encontradoPorPrefijo) {
+      addWarning("Ficha docs/ sin curso correspondiente en el portal: " + f + " (cursoId extraído: " + cursoIdDoc + ")");
     }
   }
 });

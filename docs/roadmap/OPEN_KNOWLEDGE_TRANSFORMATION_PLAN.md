@@ -160,34 +160,28 @@ No hay dependencias de npm ni package.json. El proyecto funciona con tecnología
 - Archivos analizados: `data/catalog/cursos-l0.js`, `data/catalog/cursos-l1-l4.js`, `data/catalog/courses.js` + directorio `docs/`
 - Criterios verificados por curso: `id`, `cursoId`, `facultad`, `nivel`, `color`, `fichaAcademica` (existencia de archivo), `rutaConfig` (existencia cuando htmlDisponible=true)
 - Criterios globales: IDs únicos, cursoIds únicos, fichas huérfanas en docs/
-- Resultado: **0 errores, 10 advertencias** (9 son falsos positivos del validador; ver sección A.15)
+- Resultado: **0 errores, 0 advertencias** (validador corregido; ver sección A.14b)
 
-**Limitaciones del validador (falsos positivos conocidos):**
-- El validador extrae el cursoId del nombre de archivo `COURSE_<X>.md` usando un regex que espera formato `COURSE_<FACULTAD>_<DEPARTAMENTO>-<NUMERO>.md` y extrae solo `<FACULTAD>-<DEPARTAMENTO>` (sin el sufijo numérico). Los archivos reales siguen el estándar `COURSE_<FACULTAD>-<DEPARTAMENTO>-<NUMERO>.md`, por lo que la extracción produce IDs incompletos (ej: "CSC-ALG" en lugar de "CSC-ALG-001") que no coinciden con ningún `cursoId` del catálogo.
-- Las 9 advertencias de "ficha sin curso correspondiente" son **falsos positivos**: los 9 cursos existen en el catálogo (CSC-ALG-001, CSC-DAT-001, DAT-ML-001, IAI-NLP-003, LNG-ORA-001, LNG-RED-001, LRN-PRO-001, SWE-ARC-001, SWE-PAT-001). Solo `COURSE_STANDARD.md` no es una ficha de curso (es el documento estándar) y su advertencia es correcta.
+**Corrección del validador de fichas (ejecutado el 21 de diciembre de 2026):**
+- El validador original extraía el cursoId del nombre de archivo `COURSE_<X>.md` con un regex que requería guion bajo entre facultad y departamento, lo que producía falsos positivos para archivos como `COURSE_CSC-ALG.md` (sin sufijo numérico).
+- Se corrigió el validador para: (1) normalizar guiones bajos a guiones, (2) extraer el ID interno completo del nombre del archivo, (3) hacer búsqueda por prefijo cuando el nombre de archivo no lleva el sufijo numérico (ej: archivo `CSC-ALG` encuentra cursoId `CSC-ALG-001`), y (4) excluir `COURSE_STANDARD.md` porque es un documento normativo, no una ficha de curso.
+- Tras la corrección, el validador reporta **0 errores, 0 advertencias**.
 - El validador no verifica calidad pedagógica, completitud de lecciones HTML, ni consistencia entre fichas académicas y contenido real.
 
-**Estimaciones originales (reemplazadas por datos reales):**
-- El plan original estimaba ~1,266 cursos y 65 fichas faltantes. Estas cifras eran estimaciones no verificadas.
-- Datos reales verificados: **767 cursos totales** (5 programacion + 136 L0 + 626 L1-L4), **0 IDs duplicados**, **0 cursos sin ficha académica**, **0 rutas de ficha inexistentes**.
-- Los 767 registros representan cursos únicos (verificados por `cursoId` único). No se contaron duplicados entre registros porque el validador confirma unicidad.
+**Fichas correspondientes a cursos existentes (verificadas por ID interno):**
+| Ficha | ID interno | Facultad | Nivel | Estado editorial | Relación con catálogo |
+|-------|-----------|----------|-------|------------------|----------------------|
+| `COURSE_CSC-ALG.md` | CSC-ALG-001 | CSC | L2-L3 | draft | Existe en catálogo con ID completo |
+| `COURSE_CSC-DAT.md` | CSC-DAT-001 | CSC | L2 | draft | Existe en catálogo con ID completo |
+| `COURSE_DAT-ML.md` | DAT-ML-001 | DAT | L2 | draft | Existe en catálogo con ID completo |
+| `COURSE_IAI-NLP.md` | IAI-NLP-003 | IAI | L3 | draft | Existe en catálogo con ID completo |
+| `COURSE_LNG-ORA.md` | LNG-ORA-001 | LNG | L1 | draft | Existe en catálogo con ID completo |
+| `COURSE_LNG-RED.md` | LNG-RED-001 | LNG | L1 | draft | Existe en catálogo con ID completo |
+| `COURSE_LRN-PRO.md` | LRN-PRO-001 | LRN | L1 | draft | Existe en catálogo con ID completo |
+| `COURSE_SWE-ARC.md` | SWE-ARC-001 | SWE | L3 | draft | Existe en catálogo con ID completo |
+| `COURSE_SWE-PAT.md` | SWE-PAT-001 | SWE | L3 | draft | Existe en catálogo con ID completo |
 
-### A.14b. Fichas huérfanas revisadas (9 advertencias del validador)
-
-| Ficha | ID interno | Estado en catálogo | Clasificación recomendada |
-|-------|-----------|-------------------|--------------------------|
-| COURSE_CSC-ALG.md | CSC-ALG-001 | Existe en catálogo (CSC, L2-L3) | ready_to_link |
-| COURSE_CSC-DAT.md | CSC-DAT-001 | Existe en catálogo (CSC, L2) | ready_to_link |
-| COURSE_DAT-ML.md | DAT-ML-001 | Existe en catálogo (DAT, L2) | ready_to_link |
-| COURSE_IAI-NLP.md | IAI-NLP-003 | Existe en catálogo (IAI, L3) | ready_to_link |
-| COURSE_LNG-ORA.md | LNG-ORA-001 | Existe en catálogo (LNG, L1) | ready_to_link |
-| COURSE_LNG-RED.md | LNG-RED-001 | Existe en catálogo (LNG, L1) | ready_to_link |
-| COURSE_LRN-PRO.md | LRN-PRO-001 | Existe en catálogo (LRN, L1) | ready_to_link |
-| COURSE_SWE-ARC.md | SWE-ARC-001 | Existe en catálogo (SWE, L3) | ready_to_link |
-| COURSE_SWE-PAT.md | SWE-PAT-001 | Existe en catálogo (SWE, L3) | ready_to_link |
-| COURSE_STANDARD.md | N/A | Es el documento estándar de cursos | archived (no es ficha de curso) |
-
-Todas las fichas tienen estado `draft`, versión 1.0.0, checklist de publicación (13 ítems) y módulos/lecciones estructurados. Ninguna se elimina.
+Estas 9 fichas **no son huérfanas**: sus IDs internos completos existen en el catálogo. Deben vincularse a sus cursos mediante verificación de IDs internos, no por coincidencia de nombre. Ninguna se elimina ni se duplica.
 
 ### A.15. Riesgos potenciales
 
