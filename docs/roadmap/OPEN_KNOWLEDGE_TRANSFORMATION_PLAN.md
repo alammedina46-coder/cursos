@@ -140,20 +140,54 @@ No hay dependencias de npm ni package.json. El proyecto funciona con tecnología
 | `definicion-cursos-*.js` | Definiciones de cursos por facultad | Múltiples, uno por facultad |
 | Varios scripts de corrección | Corregir typos, duplicados, integridad | En raíz |
 
-### A.14. Problemas confirmados (evidencia observada)
+### A.14. Problemas confirmados (evidencia observada, actualizado al cierre de Fase 0)
 
-| ID | Problema | Evidencia | Impacto | Prioridad |
-|----|----------|-----------|---------|-----------|
-| P0-01 | IDs duplicados entre cursos-l0.js y cursos-l1-l4.js | swe-fro-002, swe-tst-002, swe-bac-002, dat-ds-002, swe-fro-003 aparecen en ambos | Confusión en catálogo, posible renderizado duplicado | P0 |
-| P0-02 | Faltan fichas docs/COURSE_*.md para 65 cursos L1-L4 de BUS, HLT, HSS, HUM | validar-integridad.js reporta "Falta fichaAcademica" | Cursos sin metadatos académicos completos | P0 |
-| P0-03 | Rutas fichaAcademica con guion bajo vs guion | COURSE_SEC_GEN_003.md vs COURSE_SEC_GEN-003.md | Enlaces rotos en modal de detalle | P1 |
-| P1-01 | BUS tiene 28 cursos integrados, especificaciones mencionan 30 | Lectura truncada de ESPECIFICACIONES_CURSOS_RESTANTES.md | Cobertura incompleta de facultad BUS | P2 |
-| P1-02 | Scripts sueltos en raíz (~30 archivos JS) | Inspección de directorio | Difícil mantenimiento | P2 |
-| P1-03 | Estructura inconsistente: cursos-l0/, cursos-l1-l4/, programacion/ | Inspección de directorios | Sin criterio unificado | P1 |
-| P2-01 | README.md desactualizado | Describe solo 5 cursos de programacion/ | Falta documentación real | P3 |
-| P2-02 | docs/ sin subcategorías | Todos los documentos planos | Difícil navegación | P2 |
-| P2-03 | Sin carpeta tests/ | Pruebas sueltas en raíz | Sin estándar de pruebas | P2 |
-| P2-04 | Sin carpeta scripts/ | Scripts de generación no organizados | Sin estándar de herramientas | P2 |
+| ID | Problema | Evidencia | Impacto | Prioridad | Estado |
+|----|----------|-----------|---------|-----------|--------|
+| P0-01 | IDs duplicados entre cursos-l0.js y cursos-l1-l4.js | `validar-integridad.js` reporta 0 duplicados en 767 cursos | Ninguno (ya corregido) | P0 | ✅ Resuelto |
+| P0-02 | Faltan fichas docs/COURSE_*.md para cursos L1-L4 | `validar-integridad.js` reporta 0 cursos sin fichaAcademica | Ninguno (ya corregido) | P0 | ✅ Resuelto |
+| P0-03 | Rutas fichaAcademica con guion bajo vs guion | COURSE_SEC_GEN_003.md vs COURSE_SEC_GEN-003.md | Enlaces rotos en modal de detalle | P1 | Pendiente |
+| P1-01 | BUS tiene 28 cursos integrados, especificaciones mencionan 30 | Lectura truncada de ESPECIFICACIONES_CURSOS_RESTANTES.md | Cobertura incompleta de facultad BUS | P2 | Pendiente |
+| P1-02 | Scripts sueltos en raíz (~30 archivos JS) | Inspección de directorio | Difícil mantenimiento | P2 | ✅ Parcial (movidos a scripts/) |
+| P1-03 | Estructura inconsistente: cursos-l0/, cursos-l1-l4/, programacion/ | Inspección de directorios | Sin criterio unificado | P1 | Pendiente |
+| P2-01 | README.md desactualizado | Describe solo 5 cursos de programacion/ | Falta documentación real | P3 | Pendiente |
+| P2-02 | docs/ sin subcategorías | Todos los documentos planos | Difícil navegación | P2 | ✅ Parcial (carpetas existen, docs planos) |
+| P2-03 | Sin carpeta tests/ | Pruebas sueltas en raíz | Sin estándar de pruebas | P2 | ✅ Hecho (tests/ existe) |
+| P2-04 | Sin carpeta scripts/ | Scripts de generación no organizados | Sin estándar de herramientas | P2 | ✅ Hecho (scripts/ existe) |
+
+**Método de validación (ejecutado el 21 de diciembre de 2026):**
+- Comando: `node scripts/validation/validar-integridad.js`
+- Archivos analizados: `data/catalog/cursos-l0.js`, `data/catalog/cursos-l1-l4.js`, `data/catalog/courses.js` + directorio `docs/`
+- Criterios verificados por curso: `id`, `cursoId`, `facultad`, `nivel`, `color`, `fichaAcademica` (existencia de archivo), `rutaConfig` (existencia cuando htmlDisponible=true)
+- Criterios globales: IDs únicos, cursoIds únicos, fichas huérfanas en docs/
+- Resultado: **0 errores, 10 advertencias** (9 son falsos positivos del validador; ver sección A.15)
+
+**Limitaciones del validador (falsos positivos conocidos):**
+- El validador extrae el cursoId del nombre de archivo `COURSE_<X>.md` usando un regex que espera formato `COURSE_<FACULTAD>_<DEPARTAMENTO>-<NUMERO>.md` y extrae solo `<FACULTAD>-<DEPARTAMENTO>` (sin el sufijo numérico). Los archivos reales siguen el estándar `COURSE_<FACULTAD>-<DEPARTAMENTO>-<NUMERO>.md`, por lo que la extracción produce IDs incompletos (ej: "CSC-ALG" en lugar de "CSC-ALG-001") que no coinciden con ningún `cursoId` del catálogo.
+- Las 9 advertencias de "ficha sin curso correspondiente" son **falsos positivos**: los 9 cursos existen en el catálogo (CSC-ALG-001, CSC-DAT-001, DAT-ML-001, IAI-NLP-003, LNG-ORA-001, LNG-RED-001, LRN-PRO-001, SWE-ARC-001, SWE-PAT-001). Solo `COURSE_STANDARD.md` no es una ficha de curso (es el documento estándar) y su advertencia es correcta.
+- El validador no verifica calidad pedagógica, completitud de lecciones HTML, ni consistencia entre fichas académicas y contenido real.
+
+**Estimaciones originales (reemplazadas por datos reales):**
+- El plan original estimaba ~1,266 cursos y 65 fichas faltantes. Estas cifras eran estimaciones no verificadas.
+- Datos reales verificados: **767 cursos totales** (5 programacion + 136 L0 + 626 L1-L4), **0 IDs duplicados**, **0 cursos sin ficha académica**, **0 rutas de ficha inexistentes**.
+- Los 767 registros representan cursos únicos (verificados por `cursoId` único). No se contaron duplicados entre registros porque el validador confirma unicidad.
+
+### A.14b. Fichas huérfanas revisadas (9 advertencias del validador)
+
+| Ficha | ID interno | Estado en catálogo | Clasificación recomendada |
+|-------|-----------|-------------------|--------------------------|
+| COURSE_CSC-ALG.md | CSC-ALG-001 | Existe en catálogo (CSC, L2-L3) | ready_to_link |
+| COURSE_CSC-DAT.md | CSC-DAT-001 | Existe en catálogo (CSC, L2) | ready_to_link |
+| COURSE_DAT-ML.md | DAT-ML-001 | Existe en catálogo (DAT, L2) | ready_to_link |
+| COURSE_IAI-NLP.md | IAI-NLP-003 | Existe en catálogo (IAI, L3) | ready_to_link |
+| COURSE_LNG-ORA.md | LNG-ORA-001 | Existe en catálogo (LNG, L1) | ready_to_link |
+| COURSE_LNG-RED.md | LNG-RED-001 | Existe en catálogo (LNG, L1) | ready_to_link |
+| COURSE_LRN-PRO.md | LRN-PRO-001 | Existe en catálogo (LRN, L1) | ready_to_link |
+| COURSE_SWE-ARC.md | SWE-ARC-001 | Existe en catálogo (SWE, L3) | ready_to_link |
+| COURSE_SWE-PAT.md | SWE-PAT-001 | Existe en catálogo (SWE, L3) | ready_to_link |
+| COURSE_STANDARD.md | N/A | Es el documento estándar de cursos | archived (no es ficha de curso) |
+
+Todas las fichas tienen estado `draft`, versión 1.0.0, checklist de publicación (13 ítems) y módulos/lecciones estructurados. Ninguna se elimina.
 
 ### A.15. Riesgos potenciales
 

@@ -92,7 +92,7 @@ El modelo es independiente de la tecnología de almacenamiento. Actualmente se u
 | `id` | Texto | Identificador | `MAT-ALG-001-E01` |
 | `curso_id` | Texto | Referencia al curso | `MAT-ALG-001` |
 | `tipo` | Texto | `diagnostica`, `formativa`, `practica`, `integradora`, `final` | `formativa` |
-| `objetivos_mesados` | Lista | Objetivos verificados | `["Resolver ecuaciones lineales"]` |
+| `objetivos_evaluados` | Lista | Objetivos verificados | `["Resolver ecuaciones lineales"]` |
 | `criterio_aprobacion` | Texto | Condición para aprobar | `>= 70%` |
 | `preguntas` | Lista | Preguntas o tareas | `[{texto, tipo, respuesta_correcta}]` |
 
@@ -105,7 +105,7 @@ El modelo es independiente de la tecnología de almacenamiento. Actualmente se u
 | `titulo` | Texto | Título del proyecto | `Sistema de gestión de inventarios` |
 | `descripcion` | Texto | Qué se debe entregar | `Programa que gestione productos...` |
 | `entregables` | Lista | Archivos o trabajos requeridos | `["codigo.py", "documentacion.md"]` |
-| `ruberica` | Objeto | Criterios de evaluación | `{criterios: [...], puntaje_maximo: 100}` |
+| `rubrica` | Objeto | Criterios de evaluación | `{criterios: [...], puntaje_maximo: 100}` |
 
 ### 2.8. Progreso del estudiante
 

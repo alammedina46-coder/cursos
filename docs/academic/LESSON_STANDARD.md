@@ -15,7 +15,7 @@ Este estándar define la estructura que debe tener cada lección en Open Knowled
 
 ## 2. Elementos generales de cada lección
 
-Cada lección debe incluir, como mínimo, los siguientes apartados:
+Cada lección debe incluir, como mínimo, los siguientes **15 elementos generales**:
 
 | # | Elemento | Descripción | Obligatorio |
 |---|----------|-------------|-------------|
@@ -34,6 +34,8 @@ Cada lección debe incluir, como mínimo, los siguientes apartados:
 | 13 | Resumen | Síntesis de los puntos clave | Sí |
 | 14 | Evaluación de comprensión | Preguntas o tareas para verificar el aprendizaje | Sí |
 | 15 | Fuentes y referencias | Bibliografía y fuentes verificables | Sí |
+
+> **Nota:** Estos 15 elementos son el estándar base para todas las disciplinas. Cada área puede agregar elementos específicos (ver Sección 3) o adaptar el énfasis de ciertos bloques, pero no se reduce el conjunto base por debajo de estos 15 elementos. Algunas fichas académicas anteriores hacen referencia a "13 bloques COURSE_STANDARD": esa cifra es un error de nomenclatura; el estándar vigente es **15 elementos generales** definidos en este documento (LESSON_STANDARD.md), no en COURSE_STANDARD.md.
 
 ---
 
