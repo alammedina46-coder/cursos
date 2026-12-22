@@ -4,7 +4,7 @@
 **Etapa:** Resolución post-Fase 1 (antes de Fase 2)  
 **Versión:** 1.0.0  
 **Estado:** Borrador para revisión  
-**Fecha:** 21 de diciembre de 2026  
+**Fecha:** 22 de diciembre de 2026  
 
 ---
 
@@ -18,8 +18,8 @@ Esta etapa resuelve las inconsistencias académicas, estructurales y documentale
 |------|---------------|---------|
 | Facultades | 64 categorías en el catálogo real vs 15 facultades conceptuales en la arquitectura académica | Requiere mapeo y decisión académica |
 | Fichas Markdown | 774 archivos COURSE_*.md: 1 normativa, 764 con correspondencia en catálogo JS, 9 de nivel departamento (sin sufijo numérico) | Ninguna es huérfana; todas tienen propósito documentado |
-| JSON/Markdown | 767 registros JSON en catálogo; 773 fichas MD no referenciadas desde JS | Se propone contrato de datos con JSON como fuente de identidad |
-| Prerrequisitos | Los 9 prerrequisitos reportados como "inexistentes" en realidad SÍ existen en el catálogo JS | El informe AUDITORIA_PRERREQUISITOS.md contenía un error; no hay referencias rotas |
+| JSON/Markdown | 767 registros JSON en catálogo; 773 fichas MD (764 curso + 9 departamento); todas con correspondencia en JS; 0 huérfanas | Se propone contrato de datos con JSON como fuente de identidad |
+| Prerreferencias | 12 prerreferencias en 9 fichas MD; todas existen en el catálogo JS; 0 referencias rotas | El informe anterior contenía error (decía 9 y 8 inexistentes); corregido en Fase 1.5 |
 | Estados editoriales | 287 published, 480 draft. Campo real: `estadoEditorial` | Falta definir criterios verificables para estados intermedios |
 | Indicador L0 | 3 cursos nivel exacto L0, 84 nivel L0-L1 (de 136 en cursos-l0.js) | El indicador "solo 3 cursos L0" es técnicamente correcto pero incompleto |
 | README | Describe solo 5 cursos de programacion/ (desactualizado) | Requiere actualización para reflejar 767 cursos y 64 facultades |
@@ -453,11 +453,11 @@ Los 3 cursos L0 exactos:
 |---|----------|------|---------------|
 | D-01 | Las 9 fichas COURSE_*.md sin correspondencia numérica son fichas de departamento, no huérfanas | Fichas Markdown | Sus IDs internos (CSC-ALG, CSC-DAT, etc.) describen departamentos académicos válidos |
 | D-02 | COURSE_STANDARD.md se excluye de validación de fichas de curso | Validación | Es documento normativo, no ficha de curso |
-| D-03 | Los 9 prerrequisitos reportados como "inexistentes" SÍ existen en el catálogo JS | Prerrequisitos | Verificación directa contra catálogo JS confirma existencia de todos los 9 IDs |
+| D-03 | Los 12 prerreferidos reportados como "inexistentes" SÍ existen en el catálogo JS | Prerreferencias | Verificación directa contra catálogo JS confirma existencia de todos los 12 IDs |
 | D-04 | JSON es fuente de verdad para identidad (cursoId, slug, facultad, departamento, estado) | Contrato JSON/MD | El catálogo JS es el registro operativo del portal |
-| D-05 | Markdown es fuente de verdad para prerrequisitos, descripción extensa, explicaciones, checklist de publicación | Contrato JSON/MD | JSON tiene prerequisites:[] vacío; MD contiene los datos reales |
-| D-06 | No hay referencias de prerrequisito rotas; no se requiere corrección de IDs | Prerrequisitos | Los 9 IDs referenciados existen en JS |
-| D-07 | El indicador L0 se corrige a: 3 cursos nivel exacto L0 + 84 nivel L0-L1 | Cobertura L0 | Medición completa del nivel L0 en el catálogo |
+| D-05 | Markdown es fuente de verdad para prerreferencias, descripción extensa, explicaciones, checklist de publicación | Contrato JSON/MD | JSON tiene prerequisites:[] vacío; MD contiene los 12 prerreferidos reales |
+| D-06 | No hay referencias de prerreferencia rotas; no se requiere corrección de IDs | Prerreferencias | Los 12 IDs referenciados existen en JS |
+| D-07 | El indicador L0 se corrige a: 3 cursos nivel exacto L0 + 84 nivel L0-L1 (todos los 3 L0 exactos están published) | Cobertura L0 | Medición completa del nivel L0 en el catálogo |
 
 ---
 
@@ -469,7 +469,7 @@ Los 3 cursos L0 exactos:
 | P-02 | ¿Son BUS y NEG facultades duplicadas o complementarias? | Facultades | Comité académico |
 | P-03 | ¿Son LNG y COM facultades duplicadas o complementarias? | Facultades | Comité académico |
 | P-04 | ¿Qué formato es canónico para fichas académicas: JSON o Markdown? | Contrato JSON/MD | Equipo técnico + académico |
-| P-05 | ¿Sincronizar los 11 prerrequisitos de MD al catálogo JS? | Prerrequisitos | Equipo técnico |
+| P-05 | ¿Sincronizar las 12 prerreferencias de MD al catálogo JS? | Prerreferencias | Equipo técnico + académico |
 | P-06 | ¿Definir criterios verificables para estados intermedios (in_progress, in_review, approved, planned)? | Estados editoriales | Comité académico |
 | P-07 | ¿Verificar individualmente los 287 cursos publicados contra el checklist de 13 ítems? | Estados editoriales | Comité académico |
 | P-08 | ¿Corregir informe de cobertura curricular con datos L0 actualizados? | Documentación | Equipo de documentación |
@@ -485,7 +485,7 @@ Los 3 cursos L0 exactos:
 | R2 | 64 facultades vs 15 arquitectónicas sin mapeo definitivo | Alta | Definir mapeo antes de Fase 2 |
 | R3 | 480 cursos en draft, solo 287 published | Media | Definir criterios de publicación y revisar |
 | R4 | `prerrequisites` vacío en JS vs 11 relaciones en MD | Media | Sincronizar después de decisión P-05 |
-| R5 | 773 fichas MD no referenciadas desde JS | Media | Definir contrato JSON/MD y referenciar |
+| R5 | 9 cursos JS con solo ficha de departamento MD (sin ficha de curso específica) | Media | Definir si se necesitan fichas de curso específicas para estos 9 cursos |
 | R6 | 14 pares con títulos repetidos (posibles duplicados semánticos) | Baja | Revisar individualmente antes de Fase 2 |
 | R7 | README desactualizado (describe solo 5 cursos) | Baja | Actualizar en esta etapa |
 
@@ -494,12 +494,35 @@ Los 3 cursos L0 exactos:
 ## 11. Recomendaciones para Fase 2
 
 1. **Definir mapeo de facultades** (decisión P-01) antes de cualquier migración física.
-2. **Sincronizar prerrequisitos** de MD al catálogo JS (decisión P-05).
+2. **Sincronizar las 12 prerreferencias** de MD al catálogo JS (decisión P-05).
 3. **Definir criterios de publicación** para estados intermedios (decisión P-06).
 4. **Actualizar README.md** para reflejar 767 cursos, 64 facultades, progreso en localStorage.
-5. **Crear scripts de validación** que no modifiquen contenido: verificación de IDs, prerrequisitos, estados editoriales, referencias cruzadas JSON/MD.
+5. **Crear scripts de validación** que no modifiquen contenido: verificación de IDs, prerreferencias, estados editoriales, referencias cruzadas JSON/MD.
 6. **No migrar físicamente** carpetas ni archivos hasta que las decisiones P-01 a P-09 estén resueltas.
 7. **No implementar backend ni autenticación** en Fase 2 (se evalúa en fases posteriores).
+8. **Crear fichas de curso específicas** para los 9 cursos que solo tienen ficha de departamento (CSC-DAT-001, CSC-ALG-001, IAI-NLP-003, DAT-ML-001, SWE-ARC-001, SWE-PAT-001, LNG-RED-001, LNG-ORA-001, LRN-PRO-001).
+
+---
+
+## 12. Trabajo completado en Fase 1.5
+
+Esta sección resume el trabajo adicional de validación y cierre arquitectónico ejecutado después de la resolución post-Fase 1:
+
+| Área | Documento generado | Hallazgo clave |
+|------|-------------------|----------------|
+| Inventario de facultades | `docs/fase1.5/INVENTARIO_64_FACULTADES.md` | 64 facultades, 767 cursos, 73 departamentos; matemática cierra: 155+105+480+27=767 |
+| Conciliación JSON/MD | `docs/fase1.5/CONCILIACION_JSON_MARKDOWN.md` | 774 archivos MD; 0 huérfanas; 9 cursos JS solo con ficha de departamento |
+| Inventario de prerreferencias | `docs/fase1.5/INVENTARIO_PRERREQUISITOS.md` | 12 prerreferencias (no 11); todas existen en JS; 0 referencias rotas |
+| Contrato híbrido | `docs/architecture/DATA_MODEL_HYBRID.md` | Fuente de verdad por campo definida; JSON=identidad, MD=prerreferencias |
+| Ciclo de vida editorial | `docs/academic/EDITORIAL_LIFECYCLE.md` | Criterios verificables para 7 estados editoriales |
+| Plan de auditoría publicación | `docs/fase1.5/AUDITORIA_PUBLICACION_PLAN.md` | Criterios para auditar los 287 cursos published |
+| Cobertura L0 corregida | `docs/fase1/COBERTURA_CURRICULAR.md` | 3 cursos L0 exacto (todos published) + 84 L0-L1; datos corregidos |
+
+**Decisiones adoptadas en Fase 1.5:** Ninguna nueva (todas las 7 decisiones D-01 a D-07 ya estaban adoptadas; se corrigieron los números de respaldo).
+
+**Decisiones pendientes:** P-01 a P-09 (sin cambios, excepto P-05 actualizado a 12 prerreferencias).
+
+**Riesgos:** R1 a R7 (R5 corregido: 9 cursos con solo ficha de departamento, no 773 fichas huérfanas).
 
 ---
 
