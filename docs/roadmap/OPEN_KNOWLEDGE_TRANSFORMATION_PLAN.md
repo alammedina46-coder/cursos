@@ -346,12 +346,50 @@ El archivo `cursos.zip` no existe en el entorno de trabajo (búsqueda recursiva 
 
 ---
 
+## I. Estado de las fases (actualizado al cierre de Fase 2A)
+
+| Fase | Nombre | Estado | Entregables principales | Fecha |
+|------|--------|--------|------------------------|-------|
+| 0 | Auditoría y documentación | ✅ Cerrada | Auditoría de cierre con documentación corregida, inventario, matriz inconsistencias, informe fichas huérfanas, resultados validaciones, riesgos abiertos | 21/12/2026 |
+| 1 | Normalización académica | ✅ Cerrada | 10 entregables en docs/fase1/ + SOFTWARE_ARCHITECTURE.md | 21/12/2026 |
+| 1.5 | Cierre arquitectónico | ✅ Cerrada | 7 entregables en docs/fase1.5/ + DATA_MODEL_HYBRID.md + EDITORIAL_LIFECYCLE.md + README.md actualizado | 22/12/2026 |
+| 2A | Preparación de migración y reorganización | ✅ Cerrada | 6 entregables en docs/fase2/ (INVENTARIO_ESTRUCTURA_ACTUAL, MAPA_DEPENDENCIAS, ARQUITECTURA_OBJETIVO, PLAN_MIGRACION_GRADUAL, ESTRATEGIA_VALIDACION, INFORME_FASE_2A) | 22/12/2026 |
+| 2B | Ejecución de migración gradual | ⏳ Pendiente de aprobación | Migración física de 767 cursos en 6 bloques (piloto → facultades pequeñas → medianas → grandes → adicionales → programacion/) | Pendiente |
+| 3 | Refactorización técnica | ⏳ Pendiente | Portal modular, carga optimizada, accesibilidad | Pendiente |
+| 4-8 | Fases restantes | ⏳ Pendiente | Estándares académicos, auditoría de contenidos, cobertura curricular, evaluación, validación final | Pendiente |
+
+### Decisiones pendientes de aprobación (P-01 a P-09)
+
+| ID | Decisión | Área | Estado |
+|----|----------|------|--------|
+| P-01 | Mapeo de 64 facultades a 15 facultades arquitectónicas | Facultades | Pendiente (requiere evidencia académica) |
+| P-02 | BUS vs NEG: ¿duplicadas o complementarias? | Facultades | Pendiente |
+| P-03 | LNG vs COM: ¿duplicadas o complementarias? | Facultades | Pendiente |
+| P-04 | Formato canónico de ficha académica: JSON o Markdown | Contrato JSON/MD | Pendiente |
+| P-05 | Sincronizar 12 prerreferencias de MD al catálogo JS | Prerreferencias | Pendiente |
+| P-06 | Criterios verificables para estados intermedios | Estados editoriales | Definidos documentalmente (EDITORIAL_LIFECYCLE.md), no implementados |
+| P-07 | Verificar 287 cursos publicados contra checklist de 13 ítems | Estados editoriales | Pendiente (auditoría) |
+| P-08 | Corregir informe de cobertura curricular con datos L0 | Documentación | ✅ Hecho (Fase 1.5) |
+| P-09 | Actualizar README.md con estado real del proyecto | Documentación | ✅ Hecho (Fase 1.5) |
+
+### Riesgos abiertos del proyecto
+
+| ID | Riesgo | Severidad |
+|----|--------|-----------|
+| R1 | Progreso solo en localStorage (no hay login ni sincronización entre celular y compu) | Alta |
+| R2 | 64 facultades vs 15 conceptuales sin mapeo definido | Alta |
+| R3 | 480 cursos en draft, solo 287 published | Media |
+| R4 | `prerequisites: []` vacío en catálogo JS | Media |
+| R5 | 9 cursos con solo ficha de departamento (sin ficha de curso específica) | Media |
+| R6 | 14 pares con títulos repetidos | Baja |
+
 ## Próximos pasos
 
-1. **Revisar y aprobar este documento** (Fase 0) antes de cualquier modificación masiva.
-2. Una vez aprobado, iniciar Fase 1 (Normalización académica).
-3. Trabajar por fases pequeñas y verificables.
-4. Ejecutar `validar-integridad.js` y servidor local después de cada cambio.
-5. Documentar decisiones importantes en `docs/decisions/`.
+1. **Revisar y aprobar este documento** antes de cualquier modificación masiva.
+2. **Aprobar o rechazar iniciar Fase 2B** (migración física gradual de 767 cursos).
+3. **Resolver decisiones P-01 a P-07** (P-08 y P-09 ya resueltas).
+4. Trabajar por fases pequeñas y verificables.
+5. Ejecutar `validar-integridad.js` y servidor local después de cada cambio.
+6. Documentar decisiones importantes en `docs/decisions/`.
 
 @1694@
