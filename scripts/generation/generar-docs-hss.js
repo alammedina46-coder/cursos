@@ -193,7 +193,7 @@ cursos.forEach(function (curso) {
 | **Versión** | 1.0.0 |
 | **Estado** | draft |
 | **Duración** | ${extra.duracion || "4-6 semanas"} |
-| **URL** | cursos-l1-l4/${curso.id}/index.html |
+| **URL** | content/facultades/humanidades-y-ciencias-sociales/cursos/${curso.cursoId}/index.html |
 | **Ficha académica** | docs/COURSE_${curso.cursoId.replace("-", "_")}.md |
 | **Fecha creación** | ${fechaHoy} |
 

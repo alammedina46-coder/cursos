@@ -194,7 +194,7 @@ function generarDoc(curso, extra) {
 | **Versión** | 1.0.0 |
 | **Estado** | draft |
 | **Duración** | ${extra.duracion} |
-| **URL** | cursos-l1-l4/${curso.id}/ |
+| **URL** | content/facultades/humanidades/cursos/${curso.cursoId}/ |
 | **Ficha académica** | docs/COURSE_HUM_${curso.cursoId.split("-")[1].padStart(3, "0")}.md |
 | **Fecha creación** | 2026-12-07 |
 

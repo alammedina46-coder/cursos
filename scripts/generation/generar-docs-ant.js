@@ -134,7 +134,7 @@ function generarFicha(curso) {
   `**Versión:** 1.0.0\n` +
   `**Estado:** draft\n` +
   `**Duración:** ${extra.duracion || "6-8 semanas"}\n` +
-  `**URL:** cursos-l1-l4/${curso.id}/index.html\n` +
+  `**URL:** content/facultades/antropologia-y-ciencias-sociales-aplicadas/cursos/${curso.cursoId}/index.html\n` +
   `**Ficha académica:** docs/COURSE_${curso.facultad}-${curso.cursoId.split("-")[1]}.md\n` +
   `**Fecha de creación:** ${new Date().toISOString().split("T")[0]}\n\n` +
   `---\n\n` +

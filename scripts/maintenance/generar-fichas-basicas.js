@@ -45,6 +45,19 @@ function facultadNombre(cod) {
   return map[cod] || cod;
 }
 
+// Mapeo código de facultad → nombre de carpeta en content/facultades/
+function facultadCarpeta(cod) {
+  const map = {
+    "SWE": "ingenieria-de-software", "DAT": "ciencia-e-ingenieria-de-datos", "SEC": "ciberseguridad",
+    "MAT": "matematicas", "CSC": "ciencias-de-la-computacion", "IAI": "inteligencia-artificial",
+    "PHY": "fisica-e-ingenieria", "CHM": "quimica-y-ciencias-naturales", "BIO": "biologia-y-ciencias-de-la-vida",
+    "BUS": "negocios-y-economia", "DES": "diseno-y-creatividad", "LNG": "idiomas-y-comunicacion",
+    "HLT": "salud-y-rendimiento", "HSS": "humanidades-y-ciencias-sociales", "HUM": "humanidades",
+    "LRN": "aprendizaje-y-desarrollo-profesional"
+  };
+  return map[cod] || cod.toLowerCase();
+}
+
 const hoy = new Date().toISOString().split("T")[0];
 
 let creados = 0;
@@ -71,7 +84,7 @@ for (const c of sinFicha) {
 **Versión:** 1.0.0
 **Estado:** draft
 **Duración:** 4-6 semanas
-**URL:** cursos-l1-l4/${c.id}/
+**URL:** content/facultades/${facultadCarpeta(c.facultad)}/cursos/${c.cursoId}/
 **Ficha académica:** docs/${archivo}
 **Fecha creación:** ${hoy}
 

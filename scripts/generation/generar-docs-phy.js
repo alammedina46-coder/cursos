@@ -242,7 +242,7 @@ function generarDoc(curso, info) {
 **Versión:** 1.0.0
 **Estado:** Borrador (draft)
 **Duración estimada:** ${info.duracion}
-**URL del curso:** cursos-l1-l4/${curso.id}/index.html
+**URL del curso:** content/facultades/fisica-e-ingenieria/cursos/${curso.cursoId}/index.html
 **Ficha académica:** docs/COURSE_${curso.cursoId.replace("-", "_")}.md
 **Fecha de creación:** 9 de diciembre de 2026
 **Última actualización:** 9 de diciembre de 2026

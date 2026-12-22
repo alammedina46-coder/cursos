@@ -150,7 +150,7 @@ cursos.forEach(curso => {
     `**Versión:** 1.0.0\n` +
     `**Estado:** draft\n` +
     `**Duración:** ${extra.duracion || "6-8 semanas"}\n` +
-    `**URL:** ${curso.nivel.startsWith("L0") ? "cursos-l0/" : "cursos-l1-l4/"}${curso.id}/index.html\n` +
+    `**URL:** content/facultades/arquitectura-y-urbanismo/cursos/${curso.cursoId}/index.html\n` +
     `**Ficha académica:** docs/COURSE_ARCH-${curso.id.split("-")[1].toUpperCase().padStart(3, "0")}.md\n` +
     `**Fecha de creación:** ${fecha}\n` +
     `**Descripción:** ${curso.descripcion}\n` +

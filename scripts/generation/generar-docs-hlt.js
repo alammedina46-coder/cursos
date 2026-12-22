@@ -210,7 +210,7 @@ cursos.forEach(function (curso) {
   `- **Versión:** 1.0.0\n` +
   `- **Estado:** draft\n` +
   `- **Duración:** ${extra.duracion || "4-6 semanas"}\n` +
-  `- **URL:** cursos-l1-l4/${curso.id}/index.html\n` +
+  `- **URL:** content/facultades/salud-y-rendimiento/cursos/${curso.cursoId}/index.html\n` +
   `- **Ficha académica:** docs/COURSE_${curso.cursoId.replace("-", "_")}.md\n` +
   `- **Fecha creación:** ${fecha}\n` +
   `- **Descripción:** ${curso.descripcion}\n` +

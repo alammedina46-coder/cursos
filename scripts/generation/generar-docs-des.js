@@ -211,7 +211,7 @@ function generarDoc(curso) {
   doc += `**version:** 1.0.0\n`;
   doc += `**estado:** draft\n`;
   doc += `**duracion:** ${extra.duracion || "4-6 semanas"}\n`;
-  doc += `**url:** cursos-l1-l4/${slugify(curso.titulo)}/\n`;
+  doc += `**url:** content/facultades/diseno-y-creatividad/cursos/${curso.cursoId}/\n`;
   doc += `**fichaAcademica:** docs/COURSE_${curso.cursoId.replace(/-/g, "_")}.md\n`;
   doc += `**fechaCreacion:** ${DATE}\n`;
   doc += `---\n\n`;

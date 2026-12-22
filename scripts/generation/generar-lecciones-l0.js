@@ -10,8 +10,41 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname; // C:\...\cursos
-const DEST_BASE = path.join(ROOT, "cursos-l0");
-const ASSETS_REL_FROM_LESSON = "../../../../assets"; // desde cursos-l0/<curso>/lecciones/modulo-X/
+
+// Mapeo código de facultad → nombre de carpeta en content/facultades/
+const FACULTAD_NOMBRE_CARPETA = {
+  "MAT": "matematicas", "CSC": "ciencias-de-la-computacion", "IAI": "inteligencia-artificial",
+  "DAT": "ciencia-e-ingenieria-de-datos", "SWE": "ingenieria-de-software", "SEC": "ciberseguridad",
+  "PHY": "fisica-e-ingenieria", "CHM": "quimica-y-ciencias-naturales", "BIO": "biologia-y-ciencias-de-la-vida",
+  "BUS": "negocios-y-economia", "DES": "diseno-y-creatividad", "LNG": "idiomas-y-comunicacion",
+  "HLT": "salud-y-rendimiento", "HSS": "humanidades-y-ciencias-sociales", "HUM": "humanidades",
+  "LRN": "aprendizaje-y-desarrollo-profesional",
+  "LAW": "derecho", "EDU": "educacion", "ENV": "ciencias-ambientales-y-sostenibilidad",
+  "ART": "artes-y-creatividad", "GOV": "gobierno-y-politica-publica", "ARCH": "arquitectura-y-urbanismo",
+  "LING": "linguistica-y-literatura", "AGR": "agricultura-y-ciencias-alimentarias",
+  "MED": "medicina-y-ciencias-biomedicas", "ELD": "derecho-ambiental-y-sostenibilidad",
+  "PSY": "psicologia-clinica-y-salud-mental", "DIG": "arte-digital-y-multimedia",
+  "CIV": "ingenieria-civil-y-estructuras", "ECO": "economia-del-comportamiento",
+  "EDI": "educacion-inicial-y-pedagogia", "MSC": "ciencia-de-materiales-y-nanotecnologia",
+  "GIS": "ciencia-de-datos-geoespacial", "BLC": "blockchain-y-criptoactivos",
+  "BIF": "bioinformatica", "AER": "ingenieria-aeroespacial", "JUR": "jurimetria-y-legal-tech",
+  "MAR": "ciencias-marinas-y-acuaticas", "XR": "realidad-extendida-e-inmersiva",
+  "ANT": "antropologia-y-ciencias-sociales-aplicadas",
+  "ROB": "robotica-y-automatizacion", "FIN": "finanzas-y-fintech", "ENE": "energias-renovables",
+  "LOG": "logistica-y-supply-chain", "TUR": "turismo-y-hospitalidad", "IND": "ingenieria-industrial",
+  "FAR": "farmacia-y-biotecnologia", "REC": "recursos-humanos",
+  "FRE": "freelance-y-trabajo-independiente", "VEN": "ventas-y-negociacion",
+  "EMP": "emprendimiento-y-startups", "MKT": "marketing-digital-y-personal-branding",
+  "NEG": "negocios-y-gestion-emprendedora", "COM": "comunicacion-y-oratoria-para-negocios",
+  "FNE": "finanzas-para-emprendedores", "LDR": "liderazgo-y-gestion-de-equipos",
+  "HOT": "hoteleria-y-hospitalidad", "GAST": "gastronomia-y-cocina",
+  "DEP": "deportes-y-educacion-fisica", "MOD": "moda-y-diseno-de-moda",
+  "PEL": "peluqueria-y-estetica", "JOY": "joyeria-y-orfebreria",
+  "FLO": "floristeria-y-jardineria", "MEC": "mecanica-automotriz",
+};
+
+const DEST_BASE = path.join(ROOT, "content", "facultades");
+const ASSETS_REL_FROM_LESSON = "../../../../../../assets"; // desde content/facultades/<fac>/cursos/<id>/lecciones/modulo-X/
 
 // ------------------------------------------------------------
 // Definición de cursos L0 con módulos y lecciones
@@ -367,7 +400,8 @@ function generarHTMLLeccion(curso, moduloIdx, leccionIdx, leccion, modulo) {
   <script src="${ASSETS_REL_FROM_LESSON}/js/lesson.js"></script>
   <script>
     (function() {
-      var cfgPath = "${ASSETS_REL_FROM_LESSON.replace(/\.\.\//g, "../")}/cursos-l0/${curso.id}/config.js";
+      var facCarpeta = FACULTAD_NOMBRE_CARPETA[curso.facultad];
+      var cfgPath = "${ASSETS_REL_FROM_LESSON.replace(/\.\.\//g, "../")}/content/facultades/${facCarpeta}/cursos/${curso.cursoId}/config.js";
       // lesson.js lee state.cfg y state.curso desde la URL query string
       // El index.html del curso pasa los parámetros correctos
     })();
@@ -453,7 +487,8 @@ function generarTodo() {
   var resumen = [];
 
   cursos.forEach(function (curso) {
-    var cursoDir = path.join(DEST_BASE, curso.id);
+    var facCarpeta = FACULTAD_NOMBRE_CARPETA[curso.facultad];
+    var cursoDir = path.join(DEST_BASE, facCarpeta, "cursos", curso.cursoId);
     ensureDir(cursoDir);
     ensureDir(path.join(cursoDir, "lecciones"));
 

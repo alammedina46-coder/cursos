@@ -101,6 +101,16 @@ const infoExtra = {
   }
 };
 
+// Mapeo código facultad → carpeta en content/facultades/
+const facultadCarpeta = {
+  CSC: "ciencias-de-la-computacion",
+  IAI: "inteligencia-artificial",
+  DAT: "ciencia-e-ingenieria-de-datos",
+  SWE: "ingenieria-de-software",
+  LNG: "idiomas-y-comunicacion",
+  LRN: "aprendizaje-y-desarrollo-profesional"
+};
+
 // ------------------------------------------------------------
 // Genera una ficha académica COURSE_*.md con 17 campos
 // ------------------------------------------------------------
@@ -124,7 +134,7 @@ function generarFicha(curso) {
   `**Versión:** 1.0.0\n` +
   `**Estado:** draft\n` +
   `**Duración:** ${extra.duracion || "6-8 semanas"}\n` +
-  `**URL:** cursos-l1-l4/${curso.id}/index.html\n` +
+  `**URL:** content/facultades/${facultadCarpeta[curso.facultad]}/cursos/${curso.cursoId}/index.html\n` +
   `**Ficha académica:** docs/COURSE_${curso.facultad}-${curso.cursoId.split("-")[1]}.md\n` +
   `**Fecha de creación:** ${new Date().toISOString().split("T")[0]}\n\n` +
   `---\n\n` +

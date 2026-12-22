@@ -28,11 +28,9 @@ let leccionesConContenidoGenerico = [];
 let cursosSinLeccionesHTML = [];
 let cursosAuditados = new Set();
 
-// Buscar en cursos-l0 y cursos-l1-l4 (ya migrados a content/facultades/ en Fase 2, pero las rutas old también existen)
-// Revisar ambas ubicaciones
+// Buscar en content/facultades/ (fuente canónica desde Fase 2B)
+// Las ubicaciones antiguas (cursos-l0/, cursos-l1-l4/) se mantienen como copias de respaldo pero no se auditan como fuente principal
 const locations = [
-  "cursos-l0",
-  "cursos-l1-l4",
   path.join("content", "facultades")
 ];
 

@@ -12,6 +12,18 @@ const facultades = [
   { prefix: "mec", Facultad: "MEC", color: "#0984e3" },
 ];
 
+// Mapeo código de facultad → nombre de carpeta en content/facultades/
+const FACULTAD_CARPETA = {
+  "HOT": "hoteleria-y-hospitalidad",
+  "GAST": "gastronomia-y-cocina",
+  "DEP": "deportes-y-educacion-fisica",
+  "MOD": "moda-y-diseno-de-moda",
+  "PEL": "peluqueria-y-estetica",
+  "JOY": "joyeria-y-orfebreria",
+  "FLO": "floristeria-y-jardineria",
+  "MEC": "mecanica-automotriz",
+};
+
 // Descripciones por facultad y curso (002-010)
 const descs = {
   hot: {
@@ -143,7 +155,7 @@ for (const f of facultades) {
     "reviewer": null,
     "last_reviewed": null,
     "color": "${f.color}",
-    "rutaConfig": "cursos-l1-l4/${id}/config.js",
+    "rutaConfig": "content/facultades/${FACULTAD_CARPETA[f.Facultad]}/cursos/${cursoId}/config.js",
     "htmlDisponible": true,
     "modulos": 4,
     "leccionesTotales": 14,

@@ -242,7 +242,7 @@ function generarDoc(curso, info) {
 **Versión:** 1.0.0
 **Estado:** Borrador (draft)
 **Duración estimada:** ${info.duracion}
-**URL del curso:** cursos-l0/${curso.id}/index.html
+**URL del curso:** content/facultades/matematicas/cursos/${curso.cursoId}/index.html
 **Ficha académica:** docs/COURSE_${curso.cursoId.replace("-", "_")}.md
 **Fecha de creación:** 6 de diciembre de 2026
 **Última actualización:** 6 de diciembre de 2026
