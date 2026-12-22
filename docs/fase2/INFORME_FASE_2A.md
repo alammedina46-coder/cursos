@@ -194,6 +194,61 @@ La Fase 2A está completa. Se presentan:
 - ✅ Pruebas necesarias (existentes y por crear)
 - ✅ Lista exacta de archivos creados (6 documentos en `docs/fase2/`)
 
-**🛑 DETENIDO.** Esperando aprobación explícita antes de ejecutar cualquier migración física (Fase 2B).
+---
 
-También pendiente de aprobación: las 9 decisiones (P-01 a P-09) y la inclusión de login/backend en una fase futura para sincronización de progreso entre dispositivos.
+## 11. Fase 2B: Piloto de Migración Física (COMPLETADO)
+
+### 11.1. Resumen del piloto
+
+| Elemento | Valor |
+|----------|-------|
+| Curso piloto | AGR-001 — Introducción a la Agricultura y Ciencias Alimentarias |
+| Facultad | AGR (Agricultura y Ciencias Alimentarias) |
+| Nivel | L0-L1 |
+| Estado editorial | draft |
+| Módulos | 4 |
+| Lecciones | 14 |
+| Ficha MD | `docs/COURSE_AGR-001.md` |
+| `rutaConfig` | `content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-001/config.js` |
+| Resultado del piloto | **APROBADO** |
+
+### 11.2. Hallazgo clave del piloto
+
+**TODOS los 767 cursos JS ya tienen `rutaConfig` empezando con `content/facultades/`**. La migración del catálogo a la nueva ubicación ya está completa. Los archivos físicos existen en AMBAS ubicaciones (`cursos-l0/`/`cursos-l1-l4/` originales Y `content/facultades/` nuevas), creando duplicados físicos que no fueron eliminados por restricción de no eliminar archivos.
+
+El piloto AGR-001 confirmó:
+- `config.js` existe en `content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-001/` ✅
+- `course.json` existe en la misma ubicación ✅
+- `index.html` existe en la misma ubicación ✅
+- `lecciones/` con 4 módulos existe en la misma ubicación ✅
+- `validar-integridad.js`: 0 errores, 0 advertencias ✅
+- Persistencia `localStorage` (clave `progreso_cursos_v2`) no afectada ✅
+
+### 11.3. Archivos creados en Fase 2B
+
+| # | Archivo | Contenido |
+|---|---------|-----------|
+| 7 | `docs/fase2/PILOTO_CURSO_SELECCIONADO.md` | Selección y justificación del curso piloto AGR-001 |
+| 8 | `docs/fase2/RESULTADOS_MIGRACION_PILOTO.md` | Resultados y comparativa antes/después del piloto |
+| 9 | `docs/fase2/VALIDACION_ANTES_DESPUES.md` | Matriz de validación detallada (20 pruebas) |
+| 10 | `docs/fase2/PROCEDIMIENTO_REVERSIÓN_PILOTO.md` | Procedimiento de reversión (no se requirió ejecutar) |
+
+### 11.4. Conclusión de Fase 2B
+
+El piloto está **APROBADO**. La arquitectura objetivo es coherente con el estado actual:
+- Todos los cursos ya referencian `content/facultades/` en su `rutaConfig`
+- Los archivos físicos ya existen en la nueva ubicación
+- El validador de integridad reporta 0 errores
+- No hay impacto en la persistencia localStorage
+
+**Se puede proponer el siguiente bloque (facultades pequeñas, 27 cursos) sujeto a:**
+1. Aprobación explícita del usuario
+2. Resolución de decisiones pendientes P-01 a P-07
+
+---
+
+## 12. Condición de cierre actualizada
+
+**🛑 DETENIDO.** Fase 2A y 2B completadas. Esperando aprobación explícita antes de ejecutar el siguiente bloque de migración física (facultades pequeñas, 27 cursos).
+
+También pendiente de aprobación: las 9 decisiones (P-01 a P-09, con P-08 y P-09 ya resueltas) y la inclusión de login/backend en una fase futura para sincronización de progreso entre dispositivos.
