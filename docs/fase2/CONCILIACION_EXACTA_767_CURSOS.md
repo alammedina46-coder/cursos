@@ -1,19 +1,19 @@
 # Open Knowledge — Conciliación Exacta de 767 Cursos
 
 **Proyecto:** Open Knowledge  
-**Etapa:** Fase 2B.2 — Adaptación de dependencias a la fuente canónica  
-**Tarea:** 1 — Conciliación exacta de cursos  
-**Versión:** 1.0.0  
+**Etapa:** Fase 2B.3 — Adaptación controlada de herramientas activas  
+**Tarea:** 1.1 — Conciliación de cursos  
+**Versión:** 1.1.0  
 **Fecha:** 22 de diciembre de 2026  
-**Estado:** Borrador — Solo inspección y documentación (sin modificaciones físicas)
+**Estado:** Final
 
 ---
 
 ## 1. Resumen ejecutivo
 
-Se conciliaron exactamente los 767 cursos del catálogo JS contra las estructuras físicas en `cursos-l0/`, `cursos-l1-l4/` y `content/facultades/`.
+Se conciliaron exactamente los 767 cursos del catálogo JS contra las estructuras físicas. Se separaron claramente los **cursos reales** de las **fichas de departamento** (que no son cursos individuales).
 
-**Resultado:** Los 767 cursos del catálogo tienen representación física en `content/facultades/`. 753 cursos existen en ambas ubicaciones (con diferencia de case en nombres de directorio). 14 cursos existen solo en `content/facultades/` (9 fichas de departamento + 5 cursos de programacion/). 0 cursos están exclusivamente en ubicación antigua. 0 cursos carecen de directorio físico.
+**Resultado clave:** De los 767 cursos del catálogo, 753 tienen directorio físico en ambas ubicaciones (con diferencia de case). 14 cursos existen solo en `content/facultades/`. De esos 14, 9 son fichas de departamento (no cursos individuales) y 5 son cursos de `programacion/`.
 
 ---
 
@@ -22,141 +22,100 @@ Se conciliaron exactamente los 767 cursos del catálogo JS contra las estructura
 | Métrica | Valor |
 |---------|-------|
 | Total cursos en catálogo JS | 767 |
-| Cursos en `cursos-l0/` | 136 |
-| Cursos en `cursos-l1-l4/` | 619 |
+| Cursos en `cursos-l0/` (directorios físicos) | 136 |
+| Cursos en `cursos-l1-l4/` (directorios físicos) | 619 |
 | Total directorios antiguos | 753 |
-| Cursos en `content/facultades/` | 767 |
+| Cursos en `content/facultades/` (directorios físicos) | 767 |
 | En ambas ubicaciones (por ID, ignorando case) | 753 |
-| Exclusivo de ubicación antigua | 0 |
-| Exclusivo de ubicación nueva | 14 |
+| Exclusivos de ubicación antigua | 0 |
+| Exclusivos de ubicación nueva | 14 |
 | Sin directorio físico en ninguna ubicación | 0 |
-| Directorios antiguos no en catálogo | 0 |
-| Directorios nuevos no en catálogo | 0 |
 
 **Verificación:** 753 + 0 + 14 + 0 = 767 ✅
 
 ---
 
-## 3. Clasificacion detallada
+## 3. Desglose de los 14 cursos exclusivos de `content/facultades/`
 
-### 3.1. Presentes en ambas ubicaciones (753 cursos)
+De los 14 cursos que solo tienen directorio en la ubicación nueva, 9 son **fichas de departamento** (no cursos individuales) y 5 son **cursos de programacion/**.
 
-Estos 753 cursos tienen directorio físico en `cursos-l0/` o `cursos-l1-l4/` (nombres en minúscula) y en `content/facultades/` (nombres en MAYÚSCULA). La diferencia de case es sistemática: antiguo usa `slug` en minúscula, nuevo usa `cursoId` en MAYÚSCULA.
+### 3.1. Fichas de departamento (9 — NO son cursos individuales)
+
+Estos 9 cursos del catálogo representan fichas académicas de departamento, no cursos con lecciones individuales:
+
+| cursoId | Facultad | Tipo | ¿Es curso individual? |
+|---------|----------|------|----------------------|
+| CSC-DAT-001 | ingenieria-de-computacion | Ficha de departamento | No |
+| CSC-ALG-001 | ingenieria-de-computacion | Ficha de departamento | No |
+| IAI-NLP-003 | inteligencia-artificial | Ficha de departamento | No |
+| DAT-ML-001 | ciencia-e-ingenieria-de-datos | Ficha de departamento | No |
+| SWE-ARC-001 | ingenieria-de-software | Ficha de departamento | No |
+| SWE-PAT-001 | ingenieria-de-software | Ficha de departamento | No |
+| LNG-RED-001 | linguistica | Ficha de departamento | No |
+| LNG-ORA-001 | linguistica | Ficha de departamento | No |
+| LRN-PRO-001 | aprendizaje | Ficha de departamento | No |
+
+**Total fichas de departamento: 9** (no contabilizarse como cursos individuales)
+
+### 3.2. Cursos de programacion/ (5 — SÍ son cursos individuales)
+
+Estos 5 cursos pertenecen al catálogo `courses.js` (programacion/) y existen únicamente en `content/facultades/`:
+
+| cursoId | slug | Facultad | ¿En antiguo? | ¿En nuevo? | Es curso individual |
+|---------|------|----------|--------------|------------|----------------------|
+| SWE-BAC-001 | backend | ingenieria-de-software | No | Sí | Sí |
+| SWE-FRO-001 | frontend | ingenieria-de-software | No | Sí | Sí |
+| DAT-DS-001 | ciencia-datos | ciencia-e-ingenieria-de-datos | No | Sí | Sí |
+| SEC-APP-001 | seguridad-web | ciberseguridad | No | Sí | Sí |
+| SEC-GEN-001 | ciberseguridad | ciberseguridad | No | Sí | Sí |
+
+**Total cursos de programacion/: 5** (todos son cursos individuales)
+
+---
+
+## 4. Cursos en ambas ubicaciones (753)
+
+Estos 753 cursos tienen directorio físico en `cursos-l0/` o `cursos-l1-l4/` (nombres en minúscula) y en `content/facultades/` (nombres en MAYÚSCULA).
+
+**Diferencia de case sistemática:**
+- Ubicación antigua: slug en minúscula (ej: `mat-ari-001`, `csc-fou-001`)
+- Ubicación nueva: cursoId en MAYÚSCULA (ej: `MAT-ARI-001`, `CSC-FOU-001`)
 
 Ejemplos:
 - `cursos-l0/mat-ari-001/` ↔ `content/facultades/matematicas/cursos/MAT-ARI-001/`
 - `cursos-l1-l4/csc-fou-001/` ↔ `content/facultades/ingenieria-de-software/cursos/CSC-FOU-001/`
-- `cursos-l0/agr-001/` ↔ `content/facultades/agricultura-y-ciencias-alimentarias/cursos/AGR-001/`
-
-### 3.2. Exclusivos de ubicación nueva (14 cursos)
-
-Estos 14 cursos tienen directorio físico solo en `content/facultades/`. No tienen equivalente en `cursos-l0/` ni `cursos-l1-l4/`.
-
-#### 3.2.1. Fichas de departamento (9 cursos)
-
-| cursoId | Facultad | Observación |
-|---------|----------|-------------|
-| CSC-DAT-001 | ingenieria-de-computacion | Ficha de departamento CSC-DAT |
-| CSC-ALG-001 | ingenieria-de-computacion | Ficha de departamento CSC-ALG |
-| IAI-NLP-003 | inteligencia-artificial | Ficha de departamento IAI-NLP |
-| DAT-ML-001 | ciencia-e-ingenieria-de-datos | Ficha de departamento DAT-ML |
-| SWE-ARC-001 | ingenieria-de-software | Ficha de departamento SWE-ARC |
-| SWE-PAT-001 | ingenieria-de-software | Ficha de departamento SWE-PAT |
-| LNG-RED-001 | linguistica | Ficha de departamento LNG-RED |
-| LNG-ORA-001 | linguistica | Ficha de departamento LNG-ORA |
-| LRN-PRO-001 | aprendizaje | Ficha de departamento LRN-PRO |
-
-Estos 9 cursos pertenecen al catálogo `cursos-l1-l4.js` pero nunca tuvieron directorio físico en la ubicación antigua. Existen únicamente en `content/facultades/`.
-
-#### 3.2.2. Cursos de programacion/ (5 cursos)
-
-| cursoId | Facultad | Observación |
-|---------|----------|-------------|
-| SWE-BAC-001 | ingenieria-de-software | Backend |
-| SWE-FRO-001 | ingenieria-de-software | Frontend |
-| DAT-DS-001 | ciencia-e-ingenieria-de-datos | Ciencia de datos |
-| SEC-APP-001 | ciberseguridad | Seguridad aplicada |
-| SEC-GEN-001 | ciberseguridad | Seguridad general |
-
-Estos 5 cursos pertenecen al catálogo `courses.js` (programacion/) y existen únicamente en `content/facultades/`.
-
-### 3.3. Exclusivos de ubicación antigua (0 cursos)
-
-Ningún curso tiene directorio físico solo en `cursos-l0/` o `cursos-l1-l4/`. Todos los directorios antiguos tienen correspondencia en `content/facultades/`.
-
-### 3.4. Sin directorio físico (0 cursos)
-
-Todos los 767 cursos del catálogo JS tienen representación física en `content/facultades/`.
-
-### 3.5. Cursos de programacion/
-
-Los 5 cursos de `courses.js` (programacion/) están todos en `content/facultades/` y ninguno en la ubicación antigua:
-
-| cursoId | slug | en antiguo | en nuevo |
-|---------|------|------------|----------|
-| SWE-BAC-001 | backend | No | Sí |
-| SWE-FRO-001 | frontend | No | Sí |
-| DAT-DS-001 | ciencia-datos | No | Sí |
-| SEC-APP-001 | seguridad-web | No | Sí |
-| SEC-GEN-001 | ciberseguridad | No | Sí |
 
 ---
 
-## 4. Diferencia de case en nombres de directorio
+## 5. Resumen por tipo de entidad
 
-Todos los 753 cursos presentes en ambas ubicaciones tienen nombres de directorio que difieren en case:
+| Tipo de entidad | Cantidad | ¿Es curso individual? | Contabilizarse como curso? |
+|-----------------|----------|----------------------|---------------------------|
+| Cursos en ambas ubicaciones | 753 | Sí | Sí |
+| Cursos exclusivos de nuevo (programacion/) | 5 | Sí | Sí |
+| Fichas de departamento exclusivas de nuevo | 9 | No | **No** |
+| **Total cursos individuales** | **758** | | |
+| Total entradas en catálogo JS | 767 | | Sí (incluye fichas de depto) |
 
-| Ubicación | Formato | Ejemplo |
-|-----------|---------|---------|
-| `cursos-l0/` / `cursos-l1-l4/` | minúscula (slug) | `mat-ari-001`, `csc-fou-001` |
-| `content/facultades/` | MAYÚSCULA (cursoId) | `MAT-ARI-001`, `CSC-FOU-001` |
-
-Esta diferencia es sistemática y no representa inconsistencia: el catálogo JS almacena ambos valores (`id` en minúscula, `cursoId` en MAYÚSCULA) y `rutaConfig` apunta siempre a `content/facultades/` con el cursoId en MAYÚSCULA.
-
----
-
-## 5. Cursos L1-L4 sin directorio antiguo (9 cursos)
-
-De los 626 cursos L1-L4 en el catálogo, 9 no tienen directorio físico en `cursos-l1-l4/`. Todos existen en `content/facultades/`:
-
-| cursoId | en `content/facultades/` |
-|---------|--------------------------|
-| CSC-DAT-001 | Sí |
-| CSC-ALG-001 | Sí |
-| IAI-NLP-003 | Sí |
-| DAT-ML-001 | Sí |
-| SWE-ARC-001 | Sí |
-| SWE-PAT-001 | Sí |
-| LNG-RED-001 | Sí |
-| LNG-ORA-001 | Sí |
-| LRN-PRO-001 | Sí |
-
-Estos son los mismos 9 cursos de fichas de departamento listados en la sección 3.2.1.
+**Nota:** El catálogo JS tiene 767 entradas, pero solo 758 son cursos individuales. Las 9 entradas restantes son fichas de departamento que no representan cursos individuales con lecciones.
 
 ---
 
 ## 6. Conclusión de la conciliación
 
-1. **`content/facultades/` contiene todos los 767 cursos** del catálogo JS. Es la única ubicación física completa.
-2. **Las ubicaciones antiguas contienen 753 de los 767 cursos** (faltan los 14 cursos exclusivos de nuevo).
-3. **No hay cursos sin representación física** en `content/facultades/`.
-4. **No hay directorios huérfanos** (sin correspondencia en el catálogo) en ninguna ubicación.
-5. **La diferencia de case (minúscula vs MAYÚSCULA)** es sistemática y documentada.
-6. **La fuente canónica es `content/facultades/`** — contiene todos los cursos, incluye `course.json` en cada uno, y es referenciada por `rutaConfig` en el catálogo JS.
+1. **767 entradas en el catálogo JS** (incluyendo 9 fichas de departamento)
+2. **758 cursos individuales** (753 en ambas ubicaciones + 5 exclusivos de nuevo)
+3. **9 fichas de departamento** (exclusivas de `content/facultades/`, no son cursos individuales)
+4. **0 cursos sin representación física** en `content/facultades/`
+5. **0 directorios huérfanos** (sin correspondencia en el catálogo)
 
 ---
 
-## 7. Archivo de soporte
+## 7. Condición de cierre Tarea 1.1
 
-El detalle completo de los 767 cursos con su clasificación está en el reporte JSON generado durante el análisis (archivo temporal, ya eliminado).
+✅ Conciliación exacta de los 767 cursos completada  
+✅ Separados cursos individuales (758) de fichas de departamento (9)  
+✅ Identificados los 5 cursos de programacion/ con correspondencia exacta  
+✅ No se realizaron modificaciones físicas
 
----
-
-## 8. Condición de cierre Tarea 1
-
-✅ Conciliación exacta de los 767 cursos completada.  
-✅ Clasificados en: presentes en ambas (753), exclusivos de nuevo (14), exclusivos de antiguo (0), sin directorio (0).  
-✅ Identificados individualmente los 14 cursos exclusivos de `content/facultades/`.  
-✅ No se realizaron eliminaciones ni cambios de contenido.
-
-**Siguiente:** Tarea 2 — Clasificar las 10.016 referencias legacy.
+**Siguiente:** Tarea 1.2 — Clasificar las referencias legacy.
